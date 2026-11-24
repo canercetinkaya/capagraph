@@ -43,3 +43,8 @@ next-env.d.ts
 # Capagraph private internal evidence archive (copyright-safe audit vault)
 /.internal_evidence_vault/
 
+# python bytecode
+__pycache__/
+*.py[cod]
+
+
