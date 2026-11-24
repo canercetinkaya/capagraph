@@ -187,6 +187,16 @@ def run_benchmark() -> int:
         ("ECO-18", "GTB DLP has support 'none' on native M365 Copilot prompt DLP", r'id:\s*"gtb-dlp"[\s\S]*?"dlp-copilot-mip-dspm":\s*\{\s*level:\s*"none"'),
         ("ECO-19", "Forcepoint DLP has support 'none' on native M365 Copilot prompt DLP", r'id:\s*"forcepoint-dlp"[\s\S]*?"dlp-copilot-mip-dspm":\s*\{\s*level:\s*"none"'),
         ("ECO-20", "Okta + Zscaler overlaps entra-suite", r'id:\s*"okta-zscaler-stack"[\s\S]*?overlapsM365Suite:\s*"entra-suite"'),
+        ("ECO-21", "Netskope One SSE is modeled as hybrid_overlap", r'id:\s*"netskope-one-sse"[\s\S]*?relationship:\s*"hybrid_overlap"'),
+        ("ECO-22", "Mimecast Email Security overlaps defender-suite", r'id:\s*"mimecast-email-sec"[\s\S]*?overlapsM365Suite:\s*"defender-suite"'),
+        ("ECO-23", "CyberArk PAM is modeled as fills_native_gap (Entra PIM != SSH/RDP Vault)", r'id:\s*"cyberark-pam"[\s\S]*?relationship:\s*"fills_native_gap"'),
+        ("ECO-24", "Rubrik M365 Backup is modeled as fills_native_gap", r'id:\s*"rubrik-m365-backup"[\s\S]*?relationship:\s*"fills_native_gap"'),
+        ("ECO-25", "SailPoint IGA overlaps entra-suite as hybrid_overlap", r'id:\s*"sailpoint-iga"[\s\S]*?relationship:\s*"hybrid_overlap"'),
+        ("ECO-26", "Sophos Intercept X overlaps defender-suite", r'id:\s*"sophos-intercept-x"[\s\S]*?overlapsM365Suite:\s*"defender-suite"'),
+        ("ECO-27", "Cloudflare One Zero Trust overlaps entra-suite", r'id:\s*"cloudflare-zero-trust"[\s\S]*?overlapsM365Suite:\s*"entra-suite"'),
+        ("ECO-28", "NinjaOne RMM is modeled as integrates_enhances alongside Intune", r'id:\s*"ninjaone-rmm"[\s\S]*?relationship:\s*"integrates_enhances"'),
+        ("ECO-29", "Citrix DaaS is modeled as hybrid_overlap against M365 AVD rights", r'id:\s*"citrix-daas"[\s\S]*?relationship:\s*"hybrid_overlap"'),
+        ("ECO-30", "Atlassian Confluence & Jira is modeled as integrates_enhances", r'id:\s*"atlassian-confluence-jira"[\s\S]*?relationship:\s*"integrates_enhances"'),
     ]
     for qid, label, regex_pat in vendor_checks:
         add_q(qid, label, lambda rp=regex_pat: re.search(rp, catalog_ts) is not None)
@@ -199,7 +209,7 @@ def run_benchmark() -> int:
     add_q("GOV-03", "Official Microsoft SKU index contains >= 600 SKUs", lambda: ms_index["stats"]["totalOfficialSkus"] >= 600)
     add_q("GOV-04", "Official Microsoft SKU index contains >= 750 unique Service Plans", lambda: ms_index["stats"]["totalUniqueServicePlans"] >= 750)
     add_q("GOV-05", "Source Policy Registry enforces VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING", lambda: registry.get("editorialRule") == "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING")
-    add_q("GOV-06", "Source Policy Registry covers >= 24 enterprise vendors", lambda: len(registry.get("policies", [])) >= 24)
+    add_q("GOV-06", "Source Policy Registry covers >= 35 enterprise vendors", lambda: len(registry.get("policies", [])) >= 35)
     add_q("GOV-07", "Every vendor policy has tosReviewed=true", lambda: all(p.get("tosReviewed") is True for p in registry["policies"]))
     add_q("GOV-08", "Every vendor policy enforces trademarkLogoPermission=false by default", lambda: all(p.get("trademarkLogoPermission") is False for p in registry["policies"]))
     add_q("GOV-09", "Microsoft policy registers both Learn MCP and Release Communications MCP", lambda: len(registry["policies"][0].get("mcpEndpoints", [])) == 2)

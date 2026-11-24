@@ -1528,6 +1528,312 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       },
     },
   },
+  {
+    id: "netskope-one-sse",
+    vendor: "Netskope",
+    productName: "Netskope One SSE (CASB, SWG, ZTNA & DLP)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 16.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Satır içi bulut uygulama denetimi (CASB), güvenli web ağ geçidi (SWG), ZTNA ve çoklu SaaS/GenAI veri koruma platformu.",
+      en: "Unified inline CASB, SWG, ZTNA, and multi-SaaS/GenAI DLP platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Netskope harici SaaS ve genel GenAI trafiğinde derin CASB/DLP sağlar; M365 Copilot içindeki Graph duyarlılık etiketleri için Purview MPIP ile entegre çalıştırılır.",
+      en: "Netskope excels at multi-SaaS inline CASB/DLP, while Purview MPIP governs internal M365 Graph & Copilot label inheritance.",
+    },
+    officialUrl: "https://www.netskope.com/products/security-service-edge",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Küresel NewEdge ağı üzerinden SWG, CASB ve ZTNA sağlar; Entra Internet/Private Access ile örtüşür.",
+          en: "Delivers SWG, CASB, and ZTNA over NewEdge; overlaps Entra Internet/Private Access.",
+        },
+        citationUrl: "https://www.netskope.com/products/security-service-edge",
+      },
+      "dlp-teams-endpoint": {
+        level: "full",
+        architectureNote: {
+          tr: "Ağ ve uç nokta DLP politikalarını tek motorda birleştirir; Purview Endpoint DLP ile kısmen çakışır.",
+          en: "Unifies inline web/cloud and endpoint DLP; overlaps Purview Endpoint DLP.",
+        },
+        citationUrl: "https://www.netskope.com/products/data-loss-prevention",
+      },
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Tarayıcı tabanlı AI istemlerini denetler ancak M365 Copilot içindeki yerel Graph etiket kalıtımı Purview gerektirir.",
+          en: "Monitors browser GenAI prompts, while internal M365 Graph Copilot label enforcement requires Purview.",
+        },
+        citationUrl: "https://www.netskope.com/products/data-loss-prevention",
+      },
+    },
+  },
+  {
+    id: "mimecast-email-sec",
+    vendor: "Mimecast",
+    productName: "Mimecast Advanced Email & Collaboration Security",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 6.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Bulut e-posta güvenlik ağ geçidi (SEG) ve API tabanlı M365 kimlik avı, BEC koruması ve e-posta sürekliliği.",
+      en: "Cloud SEG and API-based M365 anti-phishing, BEC protection, and email continuity.",
+    },
+    partnerPitchBrief: {
+      tr: "MDO P2 (Defender Suite / E5) kimlik avı ve sandbox katmanını ikame eder; yalnızca bağımsız e-posta kesinti sürekliliği (Continuity) şartsa korunur.",
+      en: "Defender for Office 365 P2 consolidates anti-phishing & sandboxing unless standalone mailbox outage continuity is mandated.",
+    },
+    officialUrl: "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "URL yeniden yazma, ek kum havuzu ve BEC koruması sağlar; Defender for Office 365 P2 ile doğrudan çakışır.",
+          en: "Provides URL rewriting, attachment sandboxing, and BEC defense; directly overlaps MDO P2.",
+        },
+        citationUrl: "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      },
+    },
+  },
+  {
+    id: "cyberark-pam",
+    vendor: "CyberArk",
+    productName: "CyberArk Privileged Access Manager & Identity Security",
+    category: "identity_zero_trust",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 9.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Sunucu/veritabanı ayrıcalıklı parola kasası (Vault), SSH/RDP oturum kaydı, sır yönetimi (Secrets) ve uç nokta yetki denetimi.",
+      en: "Enterprise credential vaulting, SSH/RDP session recording, secrets management, and privilege security.",
+    },
+    partnerPitchBrief: {
+      tr: "Entra ID P2 PIM yalnızca bulut/Entra rollerinde tam zamanında (JIT) yetki verir; sunucu/SSH/veritabanı parola kasası ve oturum kaydı için CyberArk yerel boşluğu doldurur.",
+      en: "Entra PIM covers Entra/Azure RBAC JIT roles, NOT SSH/RDP server password vaulting or session recording—CyberArk fills this native gap.",
+    },
+    officialUrl: "https://www.cyberark.com/products/privileged-access-manager/",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Entra SSO ve Koşullu Erişim ile entegre çalışarak hibrit sunucu/OT ayrıcalıklı hesap kasası boşluğunu doldurur.",
+          en: "Integrates with Entra SSO & Conditional Access while filling server/OT credential vaulting and session isolation gaps.",
+        },
+        citationUrl: "https://www.cyberark.com/products/privileged-access-manager/",
+      },
+    },
+  },
+  {
+    id: "rubrik-m365-backup",
+    vendor: "Rubrik",
+    productName: "Rubrik Security Cloud for Microsoft 365",
+    category: "backup_continuity",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 4.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Sıfır güven hava boşluklu (air-gapped) M365 yedekleme, fidye yazılımı anomali tespiti ve M365 Backup Storage hızlı kurtarma entegrasyonu.",
+      en: "Zero-trust air-gapped M365 SaaS backup, ransomware anomaly hunting, and rapid bulk recovery.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5/E7 lisansları izole yedekleme içermez; Rubrik hem kendi hava boşluklu kasası hem de Microsoft 365 Backup API entegrasyonuyla kritik iş sürekliliği sağlar.",
+      en: "M365 user suites exclude air-gapped SaaS backup; Rubrik fills the ransomware point-in-time recovery gap alongside Purview retention.",
+    },
+    officialUrl: "https://www.rubrik.com/products/microsoft-365-backup",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "backup-immutable-pitr": {
+        level: "full",
+        architectureNote: {
+          tr: "Exchange, SharePoint, OneDrive, Teams ve Entra ID nesneleri için değiştirilemez noktasal geri yükleme sağlar.",
+          en: "Delivers immutable point-in-time restore across Exchange, SharePoint, OneDrive, Teams, and Entra ID.",
+        },
+        citationUrl: "https://www.rubrik.com/products/microsoft-365-backup",
+      },
+    },
+  },
+  {
+    id: "sailpoint-iga",
+    vendor: "SailPoint",
+    productName: "SailPoint Identity Security Cloud (IGA)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 8.5,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Karmaşık kurumsal ERP (SAP, Oracle, Mainframe) uygulama bağlayıcıları, görev ayrılığı (SoD) denetimi ve rol madenciliği.",
+      en: "Deep enterprise IGA with SAP/Oracle/Mainframe connectors, Segregation of Duties (SoD), and AI role mining.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart İK -> AD/Entra yaşam döngüsü için Entra ID Governance yeterlidir; ancak derin SAP GRC / Mainframe SoD kuralları olan kurumlarda SailPoint Entra ile birlikte çalışır.",
+      en: "Entra ID Governance handles HR-driven lifecycle & access reviews, while SailPoint coexists when deep SAP/Mainframe SoD governance is required.",
+    },
+    officialUrl: "https://www.sailpoint.com/products/identity-security-cloud",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Derin SoD ve yüzlerce on-prem/ERP bağlayıcısı sunar; standart erişim gözden geçirmelerinde Entra Suite ile örtüşür.",
+          en: "Provides deep SoD & legacy ERP connectors; overlaps Entra ID Governance on standard lifecycle workflows.",
+        },
+        citationUrl: "https://www.sailpoint.com/products/identity-security-cloud",
+      },
+    },
+  },
+  {
+    id: "sophos-intercept-x",
+    vendor: "Sophos",
+    productName: "Sophos Intercept X Advanced with XDR / MDR",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 7.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Fidye yazılımı kripto koruması (CryptoGuard), derin öğrenme tabanlı uç nokta XDR ve 7/24 yönetilen tehdit yanıtı (MDR).",
+      en: "Anti-ransomware CryptoGuard, deep-learning endpoint XDR, and optional 24/7 MDR service.",
+    },
+    partnerPitchBrief: {
+      tr: "Sophos yalnızca yazılım EDR olarak kullanılıyorsa Defender P2 / Defender for Business ile konsolide edilir; 7/24 Sophos MDR hizmeti alınıyorsa M365 telemetrisiyle entegre korunabilir.",
+      en: "Consolidates into Defender for Endpoint P2 / Business unless the customer relies on Sophos 24/7 Managed Detection & Response (MDR).",
+    },
+    officialUrl: "https://www.sophos.com/en-us/products/endpoint-antivirus",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Tam uç nokta EDR/XDR koruması sağlar; Defender for Endpoint P2 ile doğrudan çakışır.",
+          en: "Full endpoint EDR/XDR protection; directly overlaps Defender for Endpoint P2.",
+        },
+        citationUrl: "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      },
+    },
+  },
+  {
+    id: "cloudflare-zero-trust",
+    vendor: "Cloudflare",
+    productName: "Cloudflare One (Zero Trust ZTNA, SWG & RBI)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 7.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Küresel anycast ağ üzerinde VPN'siz ZTNA, DNS/HTTP filtreleme (SWG), uzak tarayıcı izolasyonu (RBI) ve CASB.",
+      en: "Global anycast VPN-less ZTNA, DNS/HTTP SWG, Remote Browser Isolation (RBI), and CASB.",
+    },
+    partnerPitchBrief: {
+      tr: "Microsoft 365 ve özel uygulama erişiminde Entra Suite (Internet + Private Access) ile örtüşür; ancak Cloudflare WAF/CDN ve Uzak Tarayıcı İzolasyonu (RBI) kullanan yapılarda Entra ID SSO ile entegre çalışır.",
+      en: "Overlaps Entra Internet & Private Access on ZTNA/SWG, while offering native Remote Browser Isolation (RBI) integrated with Entra ID.",
+    },
+    officialUrl: "https://www.cloudflare.com/zero-trust/",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "ZTNA ve SWG sağlar ancak Entra ID Governance (IGA) yaşam döngüsü özelliklerini içermez.",
+          en: "Delivers ZTNA, SWG, and RBI; does not replace Entra ID Governance lifecycle workflows.",
+        },
+        citationUrl: "https://www.cloudflare.com/zero-trust/",
+      },
+    },
+  },
+  {
+    id: "ninjaone-rmm",
+    vendor: "NinjaOne",
+    productName: "NinjaOne Endpoint Management, Patching & Remote Control",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 4.0,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Gerçek zamanlı uzaktan izleme ve yönetim (RMM), Windows/macOS/Linux sunucu ve 3. parti uygulama yama otomasyonu, hızlı uzak bağlantı.",
+      en: "Real-time RMM scripting, cross-OS server & 3rd-party patching, and instant remote control.",
+    },
+    partnerPitchBrief: {
+      tr: "Intune P1 MDM politikalarını uygularken NinjaOne sunucu yamalama, anlık betik çalıştırma ve MSP çoklu-müşteri RMM operasyonlarında Intune'u tamamlar (Remote Help ihtiyacını da karşılar).",
+      en: "Pairs with Intune P1 MDM by adding real-time RMM scripting, Linux/Windows server patching, and fast helpdesk remote control.",
+    },
+    officialUrl: "https://www.ninjaone.com/endpoint-management/",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "full",
+        architectureNote: {
+          tr: "Hızlı uzak masaüstü kontrolü ve 3. parti uygulama yamalamada güçlüdür; Intune P1 ile birlikte sıkça kullanılır.",
+          en: "Strong real-time patching and remote control; frequently deployed alongside Intune P1.",
+        },
+        citationUrl: "https://www.ninjaone.com/endpoint-management/",
+      },
+    },
+  },
+  {
+    id: "citrix-daas",
+    vendor: "Citrix",
+    productName: "Citrix DaaS & Virtual Apps and Desktops",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 15.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "HDX protokolü ile sanal uygulama yayını, çoklu oturum VDI ve hibrit Azure Virtual Desktop (AVD) yönetim katmanı.",
+      en: "HDX virtual app delivery, multi-session VDI, and hybrid Azure Virtual Desktop orchestration.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5/F3/BP lisansları Azure Virtual Desktop (AVD) işletim sistemi erişim hakkını ücretsiz içerir! Basit VDI senaryolarında Citrix katmanı doğrudan AVD/Windows 365'e sadeleştirilebilir.",
+      en: "M365 E3/E5/BP already include Azure Virtual Desktop (AVD) OS rights; standard VDI workloads can consolidate onto native AVD unless specialized HDX/on-prem hypervisors are required.",
+    },
+    officialUrl: "https://www.citrix.com/platform/citrix-daas.html",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Sanal masaüstü/uygulama teslimi sağlar; fiziksel uç nokta MDM için yine Intune P1 kullanılır.",
+          en: "Delivers virtualized apps/desktops while relying on Intune P1 for physical endpoint MDM.",
+        },
+        citationUrl: "https://www.citrix.com/platform/citrix-daas.html",
+      },
+    },
+  },
+  {
+    id: "atlassian-confluence-jira",
+    vendor: "Atlassian",
+    productName: "Jira & Confluence Cloud Enterprise",
+    category: "collaboration_meetings",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 11.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Yazılım geliştirme çevik proje takibi (Jira) ve mühendislik bilgi tabanı/dokümantasyon (Confluence) platformu.",
+      en: "Agile software project tracking (Jira) and structured engineering knowledge base (Confluence).",
+    },
+    partnerPitchBrief: {
+      tr: "Genel kurumsal dokümanlarda SharePoint/Loop kullanılsa da yazılım ekiplerinde Jira/Confluence standarttır; M365 Copilot Graph Connector ve Entra ID SSO ile entegre korunması önerilir.",
+      en: "Coexists with Teams & SharePoint in engineering orgs via official M365 Copilot Graph Connectors and Entra ID SSO.",
+    },
+    officialUrl: "https://www.atlassian.com/enterprise/cloud",
+    lastVerified: "2026-11-24",
+    capabilities: {
+      "collab-chat-meetings-webinars": {
+        level: "partial",
+        architectureNote: {
+          tr: "Asenkron wiki ve görev takibi sağlar; gerçek zamanlı toplantı/ses için Microsoft Teams ile entegre çalışır.",
+          en: "Provides async wiki & issue tracking; integrates into Microsoft Teams for live meetings & chat.",
+        },
+        citationUrl: "https://www.atlassian.com/enterprise/cloud",
+      },
+    },
+  },
 ];
 
 export const SCENARIO_PRESETS: ScenarioPreset[] = [

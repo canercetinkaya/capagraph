@@ -27,9 +27,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "1.0.0",
+    version: "1.1.0",
     phase:
-      "Phase 3 Complete — Capagraph v1.0 Enterprise Release (Graph SubscribedSkus Audit, Multi-Client CSP Portfolio & Verified ISV Portal)",
+      "Capagraph v1.1 — 34 Tier-A Ecosystem Vendors, MILP Solver, Neuro-Symbolic Advisor & Graph Tenant Audit",
     storage: dbStatus,
     metrics: {
       ontologyDomains: ontology?.stats?.domains ?? 12,

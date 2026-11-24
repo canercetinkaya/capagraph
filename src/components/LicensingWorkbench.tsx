@@ -361,7 +361,7 @@ export default function LicensingWorkbench() {
                 whiteSpace: "nowrap",
               }}
             >
-              {locale === "tr" ? "Karşılaştırma Dizini (24+)" : "Compare Index (24+)"}
+              {locale === "tr" ? "Karşılaştırma Dizini (34+)" : "Compare Index (34+)"}
             </Link>
 
             <div className="lang-switch" role="group" aria-label="Language switch">

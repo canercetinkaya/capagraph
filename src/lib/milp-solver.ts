@@ -369,21 +369,33 @@ export function solveMilpLicenseMix(params: {
   const keptEdr =
     competitorSelections["crowdstrike-falcon"] === "keep" ||
     competitorSelections["sentinelone-singularity"] === "keep" ||
-    competitorSelections["paloalto-cortex-xdr"] === "keep";
+    competitorSelections["paloalto-cortex-xdr"] === "keep" ||
+    competitorSelections["sophos-intercept-x"] === "keep";
   const migratingEdr =
     competitorSelections["crowdstrike-falcon"] === "migrate" ||
     competitorSelections["sentinelone-singularity"] === "migrate" ||
-    competitorSelections["paloalto-cortex-xdr"] === "migrate";
+    competitorSelections["paloalto-cortex-xdr"] === "migrate" ||
+    competitorSelections["sophos-intercept-x"] === "migrate";
 
   const keptEmailSec =
     competitorSelections["trendmicro-email"] === "keep" ||
-    competitorSelections["proofpoint-core-email"] === "keep";
+    competitorSelections["proofpoint-core-email"] === "keep" ||
+    competitorSelections["mimecast-email-sec"] === "keep";
   const migratingEmailSec =
     competitorSelections["trendmicro-email"] === "migrate" ||
-    competitorSelections["proofpoint-core-email"] === "migrate";
+    competitorSelections["proofpoint-core-email"] === "migrate" ||
+    competitorSelections["mimecast-email-sec"] === "migrate";
 
-  const keptIamSse = competitorSelections["okta-zscaler-stack"] === "keep";
-  const migratingIamSse = competitorSelections["okta-zscaler-stack"] === "migrate";
+  const keptIamSse =
+    competitorSelections["okta-zscaler-stack"] === "keep" ||
+    competitorSelections["netskope-one-sse"] === "keep" ||
+    competitorSelections["sailpoint-iga"] === "keep" ||
+    competitorSelections["cloudflare-zero-trust"] === "keep";
+  const migratingIamSse =
+    competitorSelections["okta-zscaler-stack"] === "migrate" ||
+    competitorSelections["netskope-one-sse"] === "migrate" ||
+    competitorSelections["sailpoint-iga"] === "migrate" ||
+    competitorSelections["cloudflare-zero-trust"] === "migrate";
 
   const migratingZoomVoice =
     competitorSelections["zoom-workplace-phone"] === "migrate" ||
@@ -391,10 +403,12 @@ export function solveMilpLicenseMix(params: {
   const migratingTableau = competitorSelections["tableau-cloud"] === "migrate";
   const migratingTeamViewer =
     competitorSelections["teamviewer-tensor"] === "migrate" ||
-    competitorSelections["omnissa-ws1"] === "migrate";
+    competitorSelections["omnissa-ws1"] === "migrate" ||
+    competitorSelections["ninjaone-rmm"] === "migrate";
   const migratingDlp =
     competitorSelections["gtb-dlp"] === "migrate" ||
-    competitorSelections["forcepoint-dlp"] === "migrate";
+    competitorSelections["forcepoint-dlp"] === "migrate" ||
+    competitorSelections["netskope-one-sse"] === "migrate";
 
   const wantsAdvancedPurviewGlobal =
     migratingDlp ||

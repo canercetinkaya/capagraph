@@ -80,7 +80,17 @@ const VENDOR_ALIASES: VendorAliasRule[] = [
   { competitorId: "tableau-cloud", aliases: ["tableau"] },
   { competitorId: "qlik-cloud-analytics", aliases: ["qlik"] },
   { competitorId: "servicenow-itsm", aliases: ["servicenow", "service now"] },
-  { competitorId: "dropbox-box-enterprise", aliases: ["dropbox", "box enterprise"] },
+  { competitorId: "dropbox-enterprise", aliases: ["dropbox", "box enterprise"] },
+  { competitorId: "netskope-one-sse", aliases: ["netskope"] },
+  { competitorId: "mimecast-email-sec", aliases: ["mimecast"] },
+  { competitorId: "cyberark-pam", aliases: ["cyberark"] },
+  { competitorId: "rubrik-m365-backup", aliases: ["rubrik"] },
+  { competitorId: "sailpoint-iga", aliases: ["sailpoint"] },
+  { competitorId: "sophos-intercept-x", aliases: ["sophos", "intercept x"] },
+  { competitorId: "cloudflare-zero-trust", aliases: ["cloudflare", "cloudflare one"] },
+  { competitorId: "ninjaone-rmm", aliases: ["ninjaone", "ninja rmm"] },
+  { competitorId: "citrix-daas", aliases: ["citrix", "citrix daas"] },
+  { competitorId: "atlassian-confluence-jira", aliases: ["atlassian", "jira", "confluence"] },
 ];
 
 const MIGRATE_KEYWORDS = [
