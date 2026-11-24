@@ -112,36 +112,39 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception:
             pass
 
-    # 3. GitHub Models API (gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
+    # 3. GitHub Models API (openai/gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
     gh_token = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", "")
     if gh_token:
-        url = "https://models.inference.ai.azure.com/chat/completions"
-        payload = {
-            "model": "gpt-4o-mini",
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-        }
-        try:
-            req = urllib.request.Request(
-                url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {gh_token}",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            content = body["choices"][0]["message"]["content"]
-            parsed = _extract_json_object(content)
-            if parsed is not None:
-                return parsed, "github_models_gpt4o_mini"
-        except Exception:
-            pass
+        for gh_url, gh_model in [
+            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
+            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+        ]:
+            payload = {
+                "model": gh_model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": 0.0,
+                "response_format": {"type": "json_object"},
+            }
+            try:
+                req = urllib.request.Request(
+                    gh_url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Authorization": f"Bearer {gh_token}",
+                    },
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                content = body["choices"][0]["message"]["content"]
+                parsed = _extract_json_object(content)
+                if parsed is not None:
+                    return parsed, "github_models_gpt4o_mini"
+            except Exception:
+                continue
 
     return None, "deterministic_extractive_fallback"
