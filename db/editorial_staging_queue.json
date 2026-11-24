@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-11-24T18:33:23.144078+00:00",
+  "pipelineStatus": "healthy",
+  "sampleVerifiedClaims": [
+    {
+      "subjectType": "m365_sku",
+      "subjectId": "purview-suite",
+      "capabilityNodeId": "data_security.endpoint_dlp.windows_agentless_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "Windows 10 ve Windows 11 cihazlarda ek DLP ajanı kurulumu gerektirmeden işletim sistemi düzeyinde dosya ve pano denetimi uygular.",
+      "factSummaryEn": "Enforces endpoint file, USB, and clipboard controls natively on Windows 10/11 without deploying a separate DLP agent.",
+      "confidenceScore": 0.96,
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+      "sourceSha256": "53f1b63249f7e6b641c8c44b6110275930401279109801f4c3e439b470456ea5",
+      "internalArchiveRef": ".internal_evidence_vault/microsoft/20261124T183323Z_53f1b63249f7.txt",
+      "asOfDate": "2026-11-24",
+      "llmProviderMode": "deterministic_schema_validator",
+      "similarityGuardPassed": true,
+      "verificationStatus": "auto_extracted"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-11-24T13:18:21.554508+00:00",
+  "whitelisted_domains": [
+    "gttb.com",
+    "learn.microsoft.com",
+    "www.crowdstrike.com",
+    "www.forcepoint.com",
+    "www.microsoft.com",
+    "www.okta.com",
+    "www.proofpoint.com",
+    "www.sentinelone.com",
+    "www.trendmicro.com"
+  ],
+  "detected_changes_requiring_mct_review": [],
+  "sources": [
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Purview Service Description (DLP, Copilot, FLW, Purview Suite)",
+      "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "sha256": "5e13038f51435b02b6f7c776dc51e116fc42b7ea9f70471bcd1e02f45f577c18",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:18.509472+00:00",
+      "sample_excerpt": "Microsoft Purview service description - Service Descriptions | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Lear"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "MicrosoftPurview DLP for Microsoft 365 Copilot Location",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
+      "sha256": "ca271b4320df29a5bbaad602d5141a4f07ab44240cd680fda52d964cf8a5cf23",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:18.740768+00:00",
+      "sample_excerpt": "Microsoft Purview DLP for Microsoft 365 Copilot and Cowork | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Learn "
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Defender Service Description",
+      "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description",
+      "sha256": "2e1bc6c2a7c8c159b97302a136917e98db482e672d953ec87952cb3548654c48",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:18.951455+00:00",
+      "sample_excerpt": "Microsoft Defender service description - Service Descriptions | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Lea"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Entra Licensing",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
+      "sha256": "d002829da9a22626de99d0686de03e951babf404829e73d4eb90ed79f69ea728",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:19.207700+00:00",
+      "sample_excerpt": "Microsoft Entra licensing - Microsoft Entra | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Learn Ask Learn Readi"
+    },
+    {
+      "vendor": "gtb",
+      "topic": "GTB Endpoint Enterprise DLP Official Specification",
+      "url": "https://gttb.com/endpoint-enterprise-dlp/",
+      "sha256": "3807611bf750b360a34a2674155751b0c6821187948a6a22fe5bf706be8fb0ca",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:20.418062+00:00",
+      "sample_excerpt": "Endpoint Protector - EDR and DLP for the Enterprise Toggle navigation Products Free Cloud Trial Cloud Data Protection Cloud Data Protect Data Security as a Service Azure Information Protection Box Enterprise DLP Dropbox Enterprise DLP Google for Work Data Loss Prevention Microsoft Teams Data Protection More Compliance &amp; Regulatory Requirements Data Detect and Respond (DDR) Solution Data Loss P"
+    },
+    {
+      "vendor": "crowdstrike",
+      "topic": "CrowdStrike Falcon Insight XDR Official Platform",
+      "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+      "sha256": "98d56ae100643e05afcfe8024b2c14f929443fdf566a02458daebd831620bb8e",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:21.019695+00:00",
+      "sample_excerpt": "Detect and Defeat the Adversary | CrowdStrike Falcon® Insight XDR Skip to Main Content Java4Shell &amp; NGINX2Root: Find exposures, monitor post-exploit activity, and remediate faster with CrowdStrike guidance. Learn more Experienced a breach? Blog Contact us Careers Latest Innovations Platform Platform Cross-Domain Detection &amp; Response Endpoint Security The leader in EPP and EDR, built to sec"
+    },
+    {
+      "vendor": "trendmicro",
+      "topic": "TrendAI Vision One Email and Collaboration Security",
+      "url": "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
+      "sha256": "c22cdef9708031d5c5481f3b9f0003296f9ab9a95b0401c5308486ddc0855858",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T13:18:21.554440+00:00",
+      "sample_excerpt": "--> --> Email and Collaboration Security | TrendAI (US) Skip to main content Join us at Join us at AWS re:Invent AWS re:Invent 0 6 d : 0 2 h : 4 1 m : 3 8 s Shrink exposure time to zero See how Take our threat hunt challenge Learn more Connect with security leaders Connect Under Attack? Support Partners Login Search English (U.S.) English English (U.S.) English (U.K.) Español (España) Español (Méx"
+    }
+  ]
+}

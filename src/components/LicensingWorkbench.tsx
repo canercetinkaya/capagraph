@@ -1,0 +1,978 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import {
+  AudienceLens,
+  CAPABILITIES,
+  CATEGORY_LABELS,
+  COMPETITOR_PRODUCTS,
+  CompetitorAction,
+  Locale,
+  RELATIONSHIP_LABELS,
+  SCENARIO_PRESETS,
+  WorkforcePersona,
+} from "@/data/catalog";
+import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
+import CapabilityMatrixView from "./CapabilityMatrixView";
+import OfficialCatalogExplorerView from "./OfficialCatalogExplorerView";
+import OfficialSyncAndMcpView from "./OfficialSyncAndMcpView";
+
+type ActiveTab = "optimizer" | "matrix" | "official_catalog" | "learn" | "mcp";
+
+function formatUsd(val: number): string {
+  return `$${Math.round(val).toLocaleString("en-US")}`;
+}
+
+export default function LicensingWorkbench() {
+  const defaultPreset = SCENARIO_PRESETS[0];
+
+  const [locale, setLocale] = useState<Locale>("tr");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("optimizer");
+  const [lens, setLens] = useState<AudienceLens>("architect");
+  const [selectedPresetId, setSelectedPresetId] = useState<string>(defaultPreset.id);
+  const [agreementMode, setAgreementMode] = useState<AgreementMode>("ea_enterprise");
+  const [copiedPitch, setCopiedPitch] = useState<boolean>(false);
+
+  const [personas, setPersonas] = useState<WorkforcePersona[]>(defaultPreset.personas);
+  const [competitorSelections, setCompetitorSelections] = useState<
+    Record<string, CompetitorAction>
+  >(defaultPreset.competitorSelections);
+  const [requiredCapabilities, setRequiredCapabilities] = useState<string[]>(
+    defaultPreset.requiredCapabilities
+  );
+  const [privatePriceOverrides, setPrivatePriceOverrides] = useState<Record<string, number>>({});
+
+  function loadPreset(presetId: string) {
+    const found = SCENARIO_PRESETS.find((p) => p.id === presetId);
+    if (!found) return;
+    setSelectedPresetId(found.id);
+    setPersonas(found.personas.map((p) => ({ ...p, name: { ...p.name } })));
+    setCompetitorSelections({ ...found.competitorSelections });
+    setRequiredCapabilities([...found.requiredCapabilities]);
+    if (presetId === "partner-coexistence-pitch") {
+      setAgreementMode("csp_hybrid_cap");
+      setLens("partner_pitch");
+    } else {
+      setAgreementMode("ea_enterprise");
+    }
+  }
+
+  function updatePersona(index: number, patch: Partial<WorkforcePersona>) {
+    setSelectedPresetId("custom");
+    setPersonas((prev) =>
+      prev.map((item, idx) => (idx === index ? { ...item, ...patch } : item))
+    );
+  }
+
+  function addPersona() {
+    setSelectedPresetId("custom");
+    setPersonas((prev) => [
+      ...prev,
+      {
+        id: `p-custom-${Date.now()}`,
+        name: {
+          tr: `Yeni Çalışan Profili ${prev.length + 1}`,
+          en: `Custom Workforce Persona ${prev.length + 1}`,
+        },
+        seats: 100,
+        currentSkuHint: "m365-e3",
+        needsDesktopOffice: true,
+        usesOnPremOffice: false,
+        mobileOrWebOnly: false,
+        needsMailbox: true,
+        needsCopilot: false,
+        needsAdvancedDlp: true,
+      },
+    ]);
+  }
+
+  function removePersona(index: number) {
+    if (personas.length <= 1) return;
+    setSelectedPresetId("custom");
+    setPersonas((prev) => prev.filter((_, idx) => idx !== index));
+  }
+
+  function setCompetitorAction(compId: string, action: CompetitorAction) {
+    setSelectedPresetId("custom");
+    setCompetitorSelections((prev) => ({ ...prev, [compId]: action }));
+  }
+
+  function toggleCapability(capId: string) {
+    setSelectedPresetId("custom");
+    setRequiredCapabilities((prev) =>
+      prev.includes(capId) ? prev.filter((id) => id !== capId) : [...prev, capId]
+    );
+  }
+
+  const result = useMemo(
+    () =>
+      runDeterministicOptimizer({
+        personas,
+        competitorSelections,
+        requiredCapabilities,
+        agreementMode,
+        privatePriceOverrides,
+      }),
+    [personas, competitorSelections, requiredCapabilities, agreementMode, privatePriceOverrides]
+  );
+
+  function copyPartnerExecutiveBrief() {
+    const lines = [
+      locale === "tr"
+        ? `=== CAPAGRAPH (capagraph.com) — KAYNAK DOĞRULAMALI MİMARİ & TCO ÖZETİ (${result.totalSeats} Kullanıcı) ===`
+        : `=== CAPAGRAPH (capagraph.com) — SOURCE-VERIFIED ARCHITECTURE & TCO BRIEF (${result.totalSeats} Seats) ===`,
+      "",
+      ...result.prescriptions.map(
+        (p) =>
+          `• ${p.personaName[locale]} (${p.totalSeats}): ` +
+          p.slices
+            .map(
+              (s) =>
+                `${s.seats}x ${s.baseSku.name}${
+                  s.addons.length ? " + " + s.addons.map((a) => a.shortName).join(" + ") : ""
+                } ($${s.unitMonthlyUsd}/u)`
+            )
+            .join("; ")
+      ),
+      "",
+      `${
+        locale === "tr" ? "Optimum Aylık Lisans Toplamı" : "Optimal Monthly Licensing Spend"
+      }: ${formatUsd(result.optimalM365MonthlyUsd)}/mo`,
+      `${
+        locale === "tr"
+          ? "Yıllık Konsolidasyon + Aşırı Lisanslama Tasarrufu"
+          : "Annual Consolidation + Right-Sizing Savings"
+      }: ${formatUsd(
+        Math.max(0, result.savingsVsBlanketE5AnnualUsd) + result.retiredThirdPartySavingsAnnualUsd
+      )}/yr`,
+      "",
+      ...result.overlapFindings.map(
+        (f) => `- ${f.vendorAndProduct}: ${f.partnerPitchBrief[locale]} (${f.officialUrl})`
+      ),
+    ];
+    navigator.clipboard?.writeText(lines.join("\n"));
+    setCopiedPitch(true);
+    setTimeout(() => setCopiedPitch(false), 2500);
+  }
+
+  return (
+    <div>
+      <header className="site-header">
+        <div className="header-inner">
+          <div className="brand-group">
+            <span className="brand-mark">
+              <span className="brand-square" aria-hidden="true" />
+              Capagraph
+            </span>
+            <span className="brand-edition">
+              {locale === "tr"
+                ? "capagraph.com · Bağımsız Yetenek Grafiği & Lisans Karar Zekâsı"
+                : "capagraph.com · Independent Capability Graph & Licensing Intelligence"}
+            </span>
+          </div>
+
+          <div className="header-controls">
+            <nav className="nav-tabs" aria-label="Workspace navigation">
+              <button
+                id="tab-optimizer"
+                type="button"
+                className={`nav-tab ${activeTab === "optimizer" ? "active" : ""}`}
+                onClick={() => setActiveTab("optimizer")}
+              >
+                {locale === "tr" ? "1. Karar & TCO Motoru" : "1. Decision & TCO Engine"}
+              </button>
+              <button
+                id="tab-matrix"
+                type="button"
+                className={`nav-tab ${activeTab === "matrix" ? "active" : ""}`}
+                onClick={() => setActiveTab("matrix")}
+              >
+                {locale === "tr" ? "2. Ekosistem Matrisi" : "2. Ecosystem Matrix"}
+              </button>
+              <button
+                id="tab-official-catalog"
+                type="button"
+                className={`nav-tab ${activeTab === "official_catalog" ? "active" : ""}`}
+                onClick={() => setActiveTab("official_catalog")}
+              >
+                {locale === "tr"
+                  ? "3. Ontoloji v1 & 620 SKU"
+                  : "3. Ontology v1 & 620 SKUs"}
+              </button>
+              <button
+                id="tab-learn"
+                type="button"
+                className={`nav-tab ${activeTab === "learn" ? "active" : ""}`}
+                onClick={() => setActiveTab("learn")}
+              >
+                {locale === "tr" ? "4. Resmi Veri İzleme" : "4. Official Doc Watch"}
+              </button>
+              <button
+                id="tab-mcp"
+                type="button"
+                className={`nav-tab ${activeTab === "mcp" ? "active" : ""}`}
+                onClick={() => setActiveTab("mcp")}
+              >
+                {locale === "tr" ? "5. MCP & Azure IaC" : "5. MCP & Azure IaC"}
+              </button>
+            </nav>
+
+            <div className="lang-switch" role="group" aria-label="Language switch">
+              <button
+                id="lang-tr"
+                type="button"
+                className={`lang-btn ${locale === "tr" ? "active" : ""}`}
+                onClick={() => setLocale("tr")}
+              >
+                TR
+              </button>
+              <button
+                id="lang-en"
+                type="button"
+                className={`lang-btn ${locale === "en" ? "active" : ""}`}
+                onClick={() => setLocale("en")}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-shell">
+        <div className="hero-banner">
+          <div className="hero-copy">
+            <h1>
+              {locale === "tr"
+                ? "Microsoft 365 ve Küresel Yazılım Ekosistemi İçin Tek Doğru Resmi Karar Platformu"
+                : "The Official Decision & Licensing Engine Across Microsoft 365 and 100s of Ecosystem Tools"}
+            </h1>
+            <p>
+              {locale === "tr"
+                ? "Müşteriler, satış ekipleri, çözüm mimarları ve hem Microsoft hem 3. parti ISV partnerları için; iletişimden siber güvenliğe, yedeklemeden iş zekasına kadar tüm ürünleri resmi kaynaklarla kıyaslayın, konsolide edin veya birlikte kurgulayın."
+                : "Built for IT buyers, sales teams, architects, and both Microsoft & 3rd-party ISV partners—compare, consolidate, or co-architect across collaboration, voice, backup, UEM, BI, security, and AI."}
+            </p>
+          </div>
+
+          {/* 3-Role Audience Lens Switcher */}
+          <div>
+            <div
+              style={{
+                fontSize: "0.75rem",
+                fontWeight: 700,
+                color: "var(--ink-secondary)",
+                marginBottom: "0.35rem",
+              }}
+            >
+              {locale === "tr" ? "KULLANICI BAKIŞ AÇISI (ROL MODU):" : "AUDIENCE VIEW MODE:"}
+            </div>
+            <div className="nav-tabs" role="group" aria-label="Audience lens">
+              <button
+                id="lens-architect"
+                type="button"
+                className={`nav-tab ${lens === "architect" ? "active" : ""}`}
+                onClick={() => setLens("architect")}
+              >
+                {locale === "tr" ? "Teknik Mimar" : "Architect"}
+              </button>
+              <button
+                id="lens-sales"
+                type="button"
+                className={`nav-tab ${lens === "sales_cfo" ? "active" : ""}`}
+                onClick={() => setLens("sales_cfo")}
+              >
+                {locale === "tr" ? "Satış & CFO (TCO)" : "Sales & CFO"}
+              </button>
+              <button
+                id="lens-partner"
+                type="button"
+                className={`nav-tab ${lens === "partner_pitch" ? "active" : ""}`}
+                onClick={() => setLens("partner_pitch")}
+              >
+                {locale === "tr" ? "Partner Sunum Modu" : "Partner Pitch"}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {activeTab === "optimizer" && (
+          <>
+            <div className="preset-strip" role="region" aria-label="Scenario presets">
+              {SCENARIO_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  id={`preset-${preset.id}`}
+                  type="button"
+                  className={`preset-btn ${selectedPresetId === preset.id ? "selected" : ""}`}
+                  onClick={() => loadPreset(preset.id)}
+                >
+                  <span className="preset-tag">{preset.badge[locale]}</span>
+                  <span className="preset-title">{preset.title[locale]}</span>
+                  <span className="preset-desc">{preset.description[locale]}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="workbench-grid">
+              {/* LEFT INPUT COLUMN */}
+              <div>
+                <section className="panel" aria-labelledby="personas-heading">
+                  <div className="panel-header">
+                    <div>
+                      <h2 id="personas-heading" className="panel-title">
+                        {locale === "tr"
+                          ? "Adım 1 — Çalışan Profilleri & İş Yükü İhtiyaçları"
+                          : "Step 1 — Workforce Personas & Workload Needs"}
+                      </h2>
+                      <p className="panel-subtitle">
+                        {locale === "tr"
+                          ? "Masaüstü, On-Prem, Saha/Mobil, Bulut Santral (Ses), Power BI, Copilot ve Purview ihtiyaçlarını tanımlayın."
+                          : "Configure Desktop, On-Prem, Frontline, Cloud Voice, Power BI, Copilot, and Purview needs."}
+                      </p>
+                    </div>
+                    <button
+                      id="btn-add-persona"
+                      type="button"
+                      className="btn-secondary"
+                      onClick={addPersona}
+                    >
+                      {locale === "tr" ? "+ Profil Ekle" : "+ Add Persona"}
+                    </button>
+                  </div>
+
+                  <div style={{ marginBottom: "0.9rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                    <button
+                      id="mode-ea"
+                      type="button"
+                      className={`btn-secondary ${agreementMode === "ea_enterprise" ? "active" : ""}`}
+                      onClick={() => setAgreementMode("ea_enterprise")}
+                    >
+                      {locale === "tr"
+                        ? "Sözleşme: Kurumsal (EA / Enterprise + F1/F3)"
+                        : "Agreement: Enterprise Standard (EA)"}
+                    </button>
+                    <button
+                      id="mode-csp-300"
+                      type="button"
+                      className={`btn-secondary ${agreementMode === "csp_hybrid_cap" ? "active" : ""}`}
+                      onClick={() => setAgreementMode("csp_hybrid_cap")}
+                    >
+                      {locale === "tr"
+                        ? "Sözleşme: CSP / MCA (İlk 300 Business Premium Kotası)"
+                        : "Agreement: CSP / MCA (300-Seat Business Cap)"}
+                    </button>
+                  </div>
+
+                  <div className="persona-list">
+                    {personas.map((p, idx) => (
+                      <div key={p.id} className="persona-row">
+                        <div className="persona-top">
+                          <input
+                            id={`persona-name-${idx}`}
+                            type="text"
+                            className="persona-name-input"
+                            value={p.name[locale]}
+                            onChange={(e) =>
+                              updatePersona(idx, {
+                                name: { ...p.name, [locale]: e.target.value },
+                              })
+                            }
+                          />
+                          <div className="seat-input-wrap">
+                            <label htmlFor={`persona-seats-${idx}`}>
+                              {locale === "tr" ? "Kişi:" : "Seats:"}
+                            </label>
+                            <input
+                              id={`persona-seats-${idx}`}
+                              type="number"
+                              min={0}
+                              max={100000}
+                              className="seat-input"
+                              value={p.seats}
+                              onChange={(e) =>
+                                updatePersona(idx, {
+                                  seats: Math.max(0, Number(e.target.value) || 0),
+                                })
+                              }
+                            />
+                            {personas.length > 1 && (
+                              <button
+                                id={`remove-persona-${idx}`}
+                                type="button"
+                                className="btn-secondary"
+                                onClick={() => removePersona(idx)}
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="persona-flags">
+                          <label className={`flag-chip ${p.needsDesktopOffice ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.needsDesktopOffice}
+                              onChange={(e) =>
+                                updatePersona(idx, {
+                                  needsDesktopOffice: e.target.checked,
+                                  mobileOrWebOnly: e.target.checked ? false : p.mobileOrWebOnly,
+                                })
+                              }
+                            />
+                            {locale === "tr" ? "Masaüstü Office" : "Desktop Office"}
+                          </label>
+
+                          <label className={`flag-chip ${p.usesOnPremOffice ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.usesOnPremOffice}
+                              onChange={(e) =>
+                                updatePersona(idx, { usesOnPremOffice: e.target.checked })
+                              }
+                            />
+                            {locale === "tr" ? "On-Prem Office" : "On-Prem Office"}
+                          </label>
+
+                          <label className={`flag-chip ${p.mobileOrWebOnly ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.mobileOrWebOnly}
+                              onChange={(e) =>
+                                updatePersona(idx, {
+                                  mobileOrWebOnly: e.target.checked,
+                                  needsDesktopOffice: e.target.checked ? false : p.needsDesktopOffice,
+                                })
+                              }
+                            />
+                            {locale === "tr" ? "Saha Mobil/Web" : "Mobile/Web FLW"}
+                          </label>
+
+                          <label className={`flag-chip ${p.needsMailbox ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.needsMailbox}
+                              onChange={(e) =>
+                                updatePersona(idx, { needsMailbox: e.target.checked })
+                              }
+                            />
+                            {locale === "tr" ? "E-Posta" : "Mailbox"}
+                          </label>
+
+                          <label className={`flag-chip ${Boolean(p.needsCloudVoice) ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={Boolean(p.needsCloudVoice)}
+                              onChange={(e) =>
+                                updatePersona(idx, { needsCloudVoice: e.target.checked })
+                              }
+                            />
+                            {locale === "tr" ? "Bulut Santral (Phone)" : "Teams Phone"}
+                          </label>
+
+                          <label className={`flag-chip ${Boolean(p.needsPowerBi) ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={Boolean(p.needsPowerBi)}
+                              onChange={(e) =>
+                                updatePersona(idx, { needsPowerBi: e.target.checked })
+                              }
+                            />
+                            Power BI Pro
+                          </label>
+
+                          <label className={`flag-chip ${p.needsCopilot ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.needsCopilot}
+                              onChange={(e) =>
+                                updatePersona(idx, { needsCopilot: e.target.checked })
+                              }
+                            />
+                            Copilot
+                          </label>
+
+                          <label className={`flag-chip ${p.needsAdvancedDlp ? "checked" : ""}`}>
+                            <input
+                              type="checkbox"
+                              checked={p.needsAdvancedDlp}
+                              onChange={(e) =>
+                                updatePersona(idx, { needsAdvancedDlp: e.target.checked })
+                              }
+                            />
+                            {locale === "tr" ? "Gelişmiş DLP" : "Advanced DLP"}
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="panel" aria-labelledby="stack-heading">
+                  <div className="panel-header">
+                    <div>
+                      <h2 id="stack-heading" className="panel-title">
+                        {locale === "tr"
+                          ? "Adım 2 — Mevcut 3. Parti Ekosistem Envanteri (10 Kategori)"
+                          : "Step 2 — Existing 3rd-Party Ecosystem Stack"}
+                      </h2>
+                      <p className="panel-subtitle">
+                        {locale === "tr"
+                          ? "İkame edilebilir (Slack, Zoom, Tableau), kısmi çakışan (GTB, Okta) ve tamamlayıcı (Veeam, Jamf, DocuSign) ürünleri seçin."
+                          : "Select replaceable, hybrid-overlapping, and complementary ISV solutions in the customer estate."}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="callout amber" style={{ marginTop: 0, marginBottom: "0.85rem" }}>
+                    {locale === "tr"
+                      ? "Fiyat Gizliliği Kuralı: Girdiğiniz özel sözleşme birim fiyatları ($/kullanıcı) yalnızca tarayıcı belleğinizde tutulur; veritabanına kaydedilmez ve hiç kimseyle paylaşılmaz."
+                      : "Pricing Privacy Rule: Custom unit prices ($/seat) entered below stay strictly in local browser memory and are never persisted or shared."}
+                  </div>
+
+                  <div className="competitor-list">
+                    {COMPETITOR_PRODUCTS.map((comp) => {
+                      const currentAction = competitorSelections[comp.id] || "none";
+                      const isSynergy =
+                        comp.relationship === "fills_native_gap" ||
+                        comp.relationship === "integrates_enhances";
+                      const activePrice =
+                        typeof privatePriceOverrides[comp.id] === "number"
+                          ? privatePriceOverrides[comp.id]
+                          : comp.indicativePriceUsd;
+                      return (
+                        <div key={comp.id} className="competitor-item">
+                          <div className="comp-meta">
+                            <strong>
+                              {comp.vendor} — {comp.productName}
+                            </strong>
+                            <span>
+                              {CATEGORY_LABELS[comp.category][locale]} ·{" "}
+                              <strong
+                                style={{
+                                  display: "inline",
+                                  fontSize: "0.74rem",
+                                  color: isSynergy ? "var(--emerald-ink)" : "var(--amber-ink)",
+                                }}
+                              >
+                                {RELATIONSHIP_LABELS[comp.relationship][locale]}
+                              </strong>
+                            </span>
+                          </div>
+
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                            <label
+                              style={{
+                                fontSize: "0.73rem",
+                                fontFamily: "var(--font-mono)",
+                                color: "var(--ink-secondary)",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "0.25rem",
+                              }}
+                            >
+                              $/u:
+                              <input
+                                type="number"
+                                min={0}
+                                step={0.5}
+                                className="seat-input"
+                                style={{ width: "68px", padding: "0.24rem 0.4rem", fontSize: "0.78rem" }}
+                                value={activePrice}
+                                onChange={(e) =>
+                                  setPrivatePriceOverrides((prev) => ({
+                                    ...prev,
+                                    [comp.id]: Math.max(0, Number(e.target.value) || 0),
+                                  }))
+                                }
+                              />
+                            </label>
+
+                            <div className="action-segmented" role="group" aria-label={comp.productName}>
+                              <button
+                                id={`comp-${comp.id}-none`}
+                                type="button"
+                                className={`seg-btn ${currentAction === "none" ? "active-none" : ""}`}
+                                onClick={() => setCompetitorAction(comp.id, "none")}
+                              >
+                                {locale === "tr" ? "Yok" : "None"}
+                              </button>
+                              <button
+                                id={`comp-${comp.id}-keep`}
+                                type="button"
+                                className={`seg-btn ${currentAction === "keep" ? "active-keep" : ""}`}
+                                onClick={() => setCompetitorAction(comp.id, "keep")}
+                              >
+                                {isSynergy
+                                  ? locale === "tr"
+                                    ? "Birlikte Kullan"
+                                    : "Coexist"
+                                  : locale === "tr"
+                                  ? "Korunacak"
+                                  : "Keep"}
+                              </button>
+                              {!isSynergy && (
+                                <button
+                                  id={`comp-${comp.id}-migrate`}
+                                  type="button"
+                                  className={`seg-btn ${currentAction === "migrate" ? "active-migrate" : ""}`}
+                                  onClick={() => setCompetitorAction(comp.id, "migrate")}
+                                >
+                                  {locale === "tr" ? "M365'e Konsolide Et" : "Consolidate"}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="panel" aria-labelledby="caps-heading">
+                  <div className="panel-header">
+                    <h2 id="caps-heading" className="panel-title">
+                      {locale === "tr"
+                        ? "Adım 3 — Hedeflenen Yetenek Kriterleri"
+                        : "Step 3 — Required Enterprise Capabilities"}
+                    </h2>
+                  </div>
+
+                  <div className="cap-checklist">
+                    {CAPABILITIES.map((cap) => (
+                      <label key={cap.id} className="cap-check-row">
+                        <input
+                          id={`cap-check-${cap.id}`}
+                          type="checkbox"
+                          checked={requiredCapabilities.includes(cap.id)}
+                          onChange={() => toggleCapability(cap.id)}
+                        />
+                        <div className="cap-check-text">
+                          <strong>{cap.name[locale]}</strong>
+                          <span>{cap.description[locale]}</span>
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </section>
+              </div>
+
+              {/* RIGHT RESULTS COLUMN (TAILORED BY AUDIENCE LENS) */}
+              <div>
+                <div className="kpi-strip">
+                  <div className="kpi-box optimal">
+                    <span className="kpi-label">
+                      {locale === "tr"
+                        ? "Optimum Hibrit M365 Aylık Tutar"
+                        : "Optimal Hybrid M365 Monthly"}
+                    </span>
+                    <span className="kpi-value">
+                      {formatUsd(result.optimalM365MonthlyUsd)}
+                    </span>
+                    <span className="kpi-note">
+                      {result.totalSeats.toLocaleString("en-US")}{" "}
+                      {locale === "tr" ? "kullanıcı · sıfır çakışma" : "seats · zero overlap"}
+                    </span>
+                  </div>
+
+                  <div className="kpi-box">
+                    <span className="kpi-label">
+                      {locale === "tr"
+                        ? "Yıllık 3. Parti Konsolidasyon Kazancı"
+                        : "Annual 3rd-Party Consolidation Savings"}
+                    </span>
+                    <span className="kpi-value" style={{ color: "var(--emerald-ink)" }}>
+                      {formatUsd(result.retiredThirdPartySavingsAnnualUsd)}
+                    </span>
+                    <span className="kpi-note">
+                      {locale === "tr"
+                        ? "M365 içine taşınan ikame ürünlerden"
+                        : "From retiring overlapping SaaS tools"}
+                    </span>
+                  </div>
+
+                  <div className="kpi-box">
+                    <span className="kpi-label">
+                      {locale === "tr"
+                        ? "Yıllık Önlenen Aşırı Lisanslama (vs E5)"
+                        : "Annual Prevented M365 Waste (vs All-E5)"}
+                    </span>
+                    <span className="kpi-value">
+                      {formatUsd(Math.max(0, result.savingsVsBlanketE5AnnualUsd))}
+                    </span>
+                    <span className="kpi-note">
+                      {locale === "tr"
+                        ? `Tümüne E7 verilmesine kıyasla: ${formatUsd(
+                            Math.max(0, result.savingsVsBlanketE7AnnualUsd)
+                          )}/yıl`
+                        : `Vs blanket E7: ${formatUsd(
+                            Math.max(0, result.savingsVsBlanketE7AnnualUsd)
+                          )}/yr`}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Partner Pitch Builder Banner when Partner or Sales Lens is active */}
+                {(lens === "partner_pitch" || lens === "sales_cfo") && (
+                  <section className="panel" style={{ borderColor: "var(--accent-primary)" }}>
+                    <div className="panel-header">
+                      <div>
+                        <h2 className="panel-title">
+                          {lens === "partner_pitch"
+                            ? locale === "tr"
+                              ? "Partner Müşteri Sunum Özeti (Microsoft CSP & 3. Parti ISV Tarafsız Kartı)"
+                              : "Partner Customer Pitch Card (Neutral Microsoft CSP & 3rd-Party ISV Brief)"
+                            : locale === "tr"
+                            ? "CFO & Satın Alma Yenileme Özeti (Toplam Sahip Olma Maliyeti - TCO)"
+                            : "CFO & Procurement Renewal Executive Summary"}
+                        </h2>
+                        <p className="panel-subtitle">
+                          {locale === "tr"
+                            ? "Müşteri toplantısında hangi ürünlerin M365 ile birleştirileceğini ve hangi 3. parti ürünlerin resmi olarak M365'i tamamladığını tek bakışta sunun."
+                            : "Present clearly which tools consolidate into M365 and which 3rd-party ISV tools officially complement M365."}
+                        </p>
+                      </div>
+                      <button
+                        id="btn-copy-pitch"
+                        type="button"
+                        className="btn-primary"
+                        onClick={copyPartnerExecutiveBrief}
+                      >
+                        {copiedPitch
+                          ? locale === "tr"
+                            ? "Panoya Kopyalandı ✓"
+                            : "Copied to Clipboard ✓"
+                          : locale === "tr"
+                          ? "Teklif Özetini Kopyala"
+                          : "Copy Proposal Brief"}
+                      </button>
+                    </div>
+
+                    <div className="delta-grid">
+                      {result.overlapFindings.map((item) => (
+                        <div key={item.competitorId} className="delta-row">
+                          <div className="delta-top">
+                            <strong>{item.vendorAndProduct}</strong>
+                            <span
+                              className={`status-tag ${
+                                item.action === "migrate"
+                                  ? "full"
+                                  : item.relationship === "fills_native_gap" ||
+                                    item.relationship === "integrates_enhances"
+                                  ? "full"
+                                  : "partial"
+                              }`}
+                            >
+                              {RELATIONSHIP_LABELS[item.relationship][locale]}
+                            </span>
+                          </div>
+                          <p className="rationale-text" style={{ color: "var(--ink-primary)" }}>
+                            {item.partnerPitchBrief[locale]}
+                          </p>
+                          <div className="citation-links">
+                            <a
+                              href={item.officialUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="doc-link"
+                            >
+                              {item.officialUrl} ↗
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* Per-Persona Prescriptions */}
+                <section className="panel" aria-labelledby="prescription-heading">
+                  <div className="panel-header">
+                    <div>
+                      <h2 id="prescription-heading" className="panel-title">
+                        {locale === "tr"
+                          ? "Önerilen Persona Bazlı M365 Lisans Reçetesi"
+                          : "Recommended Per-Persona M365 Licensing Prescription"}
+                      </h2>
+                      <p className="panel-subtitle">
+                        {locale === "tr"
+                          ? "Resmi String_Id kodları, önkoşullar ve çoklu iş yükü başabaş noktaları (örn. E3 + eklentiler vs E5) hesaplandı."
+                          : "Evaluates official String_Id SKUs, prerequisites, and multi-workload break-even points."}
+                      </p>
+                    </div>
+                  </div>
+
+                  {result.architecturalInsights.map((insight, idx) => (
+                    <div
+                      key={idx}
+                      className="callout emerald"
+                      style={{ marginBottom: "0.9rem", marginTop: 0 }}
+                    >
+                      {insight[locale]}
+                    </div>
+                  ))}
+
+                  {result.prescriptions.map((pres) => (
+                    <div key={pres.personaId} className="prescription-block">
+                      <div className="prescription-head">
+                        <h4>
+                          {pres.personaName[locale]} ({pres.totalSeats}{" "}
+                          {locale === "tr" ? "kişi" : "seats"})
+                        </h4>
+                        <span className="mono-price">
+                          {formatUsd(pres.totalMonthlyUsd)} / {locale === "tr" ? "ay" : "mo"}
+                        </span>
+                      </div>
+
+                      {pres.slices.map((slice, sIdx) => (
+                        <div
+                          key={sIdx}
+                          style={{ marginBottom: sIdx < pres.slices.length - 1 ? "0.75rem" : 0 }}
+                        >
+                          <div className="sku-formula">
+                            <span style={{ fontSize: "0.78rem", fontWeight: 600 }}>
+                              {slice.seats}×
+                            </span>
+                            <a
+                              href={slice.baseSku.officialDocUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="sku-badge"
+                            >
+                              {slice.baseSku.name}
+                              {lens === "architect" ? ` [${slice.baseSku.officialStringId}]` : ""} (
+                              ${slice.baseSku.listPriceUsd}) ↗
+                            </a>
+                            {slice.addons.map((addon) => (
+                              <React.Fragment key={addon.id}>
+                                <span>+</span>
+                                <a
+                                  href={addon.officialDocUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="sku-badge addon"
+                                >
+                                  {addon.shortName}
+                                  {lens === "architect" ? ` [${addon.officialStringId}]` : ""} ($
+                                  {addon.listPriceUsd}) ↗
+                                </a>
+                              </React.Fragment>
+                            ))}
+                            <span className="mono-price" style={{ marginLeft: "auto" }}>
+                              ${slice.unitMonthlyUsd.toFixed(2)}/{locale === "tr" ? "kişi" : "user"}
+                            </span>
+                          </div>
+                          <p className="rationale-text">{slice.rationale[locale]}</p>
+                        </div>
+                      ))}
+
+                      {pres.warnings.map((w, wIdx) => (
+                        <div key={wIdx} className="callout amber">
+                          {w[locale]}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </section>
+
+                {/* Technical Capability Delta (Especially prominent in Architect Lens) */}
+                {result.migrationDeltas.length > 0 && (
+                  <section className="panel" aria-labelledby="delta-heading">
+                    <div className="panel-header">
+                      <div>
+                        <h2 id="delta-heading" className="panel-title">
+                          {locale === "tr"
+                            ? "Teknik Yetenek Fark & Boşluk Analizi (Resmi Doküman Kanıtlı)"
+                            : "Technical Capability Parity, Gains & Native Gap Analysis"}
+                        </h2>
+                      </div>
+                    </div>
+
+                    <div className="delta-grid">
+                      {result.migrationDeltas.map((delta) => (
+                        <div
+                          key={`${delta.competitorName}-${delta.capabilityId}`}
+                          className="delta-row"
+                        >
+                          <div className="delta-top">
+                            <strong>{delta.capabilityName[locale]}</strong>
+                            <span
+                              className={`status-tag ${
+                                delta.deltaType === "ecosystem_gain"
+                                  ? "full"
+                                  : delta.deltaType === "watchout_gap"
+                                  ? "partial"
+                                  : "none"
+                              }`}
+                            >
+                              {delta.deltaType === "ecosystem_gain"
+                                ? locale === "tr"
+                                  ? "M365 Ekosistem Kazanımı"
+                                  : "Net-New M365 Gain"
+                                : delta.deltaType === "watchout_gap"
+                                ? locale === "tr"
+                                  ? "Mimari Fark / Tamamlayıcı Boşluk"
+                                  : "Architectural Gap / Watchout"
+                                : locale === "tr"
+                                ? "Doğrudan İkame"
+                                : "Direct Parity"}
+                            </span>
+                          </div>
+                          <p className="rationale-text">{delta.summary[locale]}</p>
+                          <div className="citation-links">
+                            <a
+                              href={delta.microsoftDocUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="doc-link"
+                            >
+                              Microsoft Learn ↗
+                            </a>
+                            <a
+                              href={delta.competitorDocUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="doc-link"
+                            >
+                              {delta.competitorName}{" "}
+                              {locale === "tr" ? "Resmi Dokümanı" : "Official Doc"} ↗
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === "matrix" && <CapabilityMatrixView locale={locale} />}
+        {activeTab === "official_catalog" && <OfficialCatalogExplorerView locale={locale} />}
+        {activeTab === "learn" && <OfficialSyncAndMcpView locale={locale} mode="learn" />}
+        {activeTab === "mcp" && <OfficialSyncAndMcpView locale={locale} mode="mcp" />}
+
+        <footer
+          style={{
+            marginTop: "2.5rem",
+            paddingTop: "1.25rem",
+            borderTop: "1px solid var(--border-subtle)",
+            fontSize: "0.77rem",
+            color: "var(--ink-secondary)",
+            lineHeight: 1.6,
+          }}
+        >
+          <strong>
+            {locale === "tr"
+              ? "Bağımsızlık, Marka ve Sorumluluk Beyanı (24 Kasım 2026 Sürümü):"
+              : "Editorial Independence, Trademark & Liability Notice (As of Nov 24, 2026):"}
+          </strong>{" "}
+          {locale === "tr"
+            ? "Bu platform bağımsız bir karar zekâsı altyapısıdır; Microsoft Corporation veya listelenen üçüncü taraf üreticilerle bağlantılı değildir ve onlar tarafından onaylanmamıştır. Satıcı ödemeleri sıralamayı veya yetenek eşlemesini kesinlikle değiştiremez. Sunulan çıktılar resmi dokümanlara dayalı teknik/mali analiz niteliğindedir; bağlayıcı lisans hakları resmi Microsoft Product Terms ve ilgili üretici sözleşmelerindedir."
+            : "Independent decision intelligence platform; not affiliated with or endorsed by Microsoft Corporation or listed vendors. Vendor payments never alter rankings or capability mappings. Outputs constitute source-backed guidance; legally binding entitlements reside in official Microsoft Product Terms and vendor agreements."}
+        </footer>
+      </main>
+    </div>
+  );
+}

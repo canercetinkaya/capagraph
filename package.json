@@ -1,0 +1,33 @@
+{
+  "name": "capagraph",
+  "version": "0.4.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "check:compliance": "python3 scripts/compliance_ci_gate.py",
+    "test:accuracy": "python3 scripts/run_accuracy_benchmark.py",
+    "seed:postgres": "python3 scripts/seed_postgresql.py",
+    "build:ontology": "python3 scripts/build_ontology_v1.py",
+    "run:agents": "python3 scripts/capagraph_agent_pipeline.py",
+    "sync:official": "python3 scripts/official_sync_colab.py",
+    "sync:ms-skus": "python3 scripts/ingest_microsoft_official_catalog.py"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5"
+  }
+}

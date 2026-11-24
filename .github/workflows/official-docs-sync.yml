@@ -1,0 +1,55 @@
+name: Official Vendor Documentation Watchlist Sync
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC to detect Microsoft Learn & Competitor doc updates
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  detect-official-doc-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout M365-Plans repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Official Microsoft 620+ SKU CSV, Vendor Sync, Compliance & 105-Q Accuracy Gate
+        run: |
+          python3 scripts/ingest_microsoft_official_catalog.py
+          python3 scripts/official_sync_colab.py
+          python3 scripts/compliance_ci_gate.py
+          python3 scripts/run_accuracy_benchmark.py
+
+      - name: Check for snapshot changes
+        id: diff_check
+        run: |
+          if git diff --quiet db/official_watchlist_snapshot.json db/microsoft_official_skus_index.json db/microsoft_roadmap_snapshot.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create MCT Review Pull Request on Detected Changes
+        if: steps.diff_check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="automated/official-docs-sync-$(date +%Y%m%d)"
+          git config user.name "m365plans-official-bot"
+          git config user.email "noreply@github.com"
+          git checkout -b "$BRANCH"
+          git add db/official_watchlist_snapshot.json db/microsoft_official_skus_index.json db/microsoft_roadmap_snapshot.json
+          git commit -m "chore(data): official vendor documentation change detected for MCT review"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "Official Licensing Doc Update Detected — MCT Verification Required" \
+            --body "Automated SHA-256 check detected updates in whitelisted official vendor pages (`learn.microsoft.com` / competitor docs). Review `db/official_watchlist_snapshot.json` before merging."
