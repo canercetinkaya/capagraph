@@ -5,42 +5,81 @@ import {
   CompetitorAction,
   M365_SKUS,
   SCENARIO_PRESETS,
+  WorkforcePersona,
 } from "@/data/catalog";
-import { runDeterministicOptimizer } from "@/lib/optimizer";
+import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
+import { solveMilpLicenseMix } from "@/lib/milp-solver";
+import { analyzeNaturalLanguageAdvisory } from "@/lib/advisor-engine";
 
 const MCP_SERVER_INFO = {
   name: "capagraph-mcp-server",
-  version: "1.0.0",
+  version: "1.2.0",
   protocolVersion: "2025-03-26",
   description:
-    "Capagraph (capagraph.com) — Independent, official-fact-grounded enterprise software capability graph and licensing optimization MCP server.",
+    "Capagraph (capagraph.com) — Independent, official-fact-grounded enterprise software capability graph, MILP integer license solver, and neuro-symbolic advisor MCP server.",
 };
 
 const MCP_TOOLS = [
   {
     name: "optimize_m365_licensing",
     description:
-      "Deterministically computes the lowest-cost compliant Microsoft 365 SKU + Add-on basket per workforce persona while accounting for retained or migrating 3rd-party tools (CrowdStrike, GTB DLP, Trend Micro, Forcepoint, SentinelOne, Proofpoint, Okta).",
+      "Deterministically computes the lowest-cost compliant Microsoft 365 SKU + Add-on basket per workforce persona across EA, CSP Hybrid 300-seat cap, or Global MILP Multi-Regime mode.",
     inputSchema: {
       type: "object",
       properties: {
         presetId: {
           type: "string",
           description:
-            "Optional preset scenario ID ('gtb-copilot-enterprise', 'smb-300-cap', 'frontline-heavy-okta').",
+            "Optional preset scenario ID ('gtb-copilot-enterprise', 'smb-300-cap', 'frontline-heavy-okta', 'partner-coexistence-pitch').",
         },
         agreementMode: {
           type: "string",
-          enum: ["ea_enterprise", "csp_hybrid_cap"],
-          default: "ea_enterprise",
+          enum: ["ea_enterprise", "csp_hybrid_cap", "milp_global_optimal"],
+          default: "milp_global_optimal",
         },
+      },
+    },
+  },
+  {
+    name: "solve_milp_license_mix",
+    description:
+      "Runs the exact Capagraph Piecewise-TUM Integer Linear Solver over custom workforce personas and 3rd-party tool selections, returning the provably optimal SKU mix and MilpProofCertificate.",
+    inputSchema: {
+      type: "object",
+      required: ["personas"],
+      properties: {
+        personas: {
+          type: "array",
+          description: "Array of WorkforcePersona objects with seat counts and workload flags.",
+        },
+        competitorSelections: {
+          type: "object",
+          description: "Map of competitorId -> 'keep' | 'migrate' | 'none'.",
+        },
+        requiredCapabilities: {
+          type: "array",
+          items: { type: "string" },
+        },
+      },
+    },
+  },
+  {
+    name: "ask_capagraph_advisor",
+    description:
+      "Parses natural language discovery notes (Turkish or English), executes the MILP solver across all 3 contract regimes, and returns official Microsoft SKU String IDs and vendor citations.",
+    inputSchema: {
+      type: "object",
+      required: ["prompt"],
+      properties: {
+        prompt: { type: "string" },
+        locale: { type: "string", enum: ["tr", "en"], default: "en" },
       },
     },
   },
   {
     name: "compare_competitor_with_m365",
     description:
-      "Returns official-citation-backed capability parity, ecosystem gains, and architectural watchouts between a 3rd-party product (e.g., 'gtb-dlp', 'crowdstrike-falcon', 'trendmicro-email') and Microsoft 365 (E3, Purview Suite, E5, E7).",
+      "Returns official-citation-backed capability parity, ecosystem gains, and architectural watchouts between a 3rd-party product and Microsoft 365 (E3, Purview Suite, E5, E7).",
     inputSchema: {
       type: "object",
       required: ["competitorId"],
@@ -105,12 +144,7 @@ export async function POST(request: NextRequest) {
           jsonrpc: "2.0",
           id,
           result: {
-            content: [
-              {
-                type: "text",
-                text: JSON.stringify(M365_SKUS, null, 2),
-              },
-            ],
+            content: [{ type: "text", text: JSON.stringify(M365_SKUS, null, 2) }],
           },
         });
       }
@@ -125,16 +159,22 @@ export async function POST(request: NextRequest) {
           });
         }
         const rows = CAPABILITIES.filter(
-          (cap) => comp.capabilities[cap.id] || cap.category === comp.category || cap.isCriticalForCopilot
+          (cap) =>
+            comp.capabilities[cap.id] ||
+            cap.category === comp.category ||
+            cap.isCriticalForCopilot
         ).map((cap) => ({
           capabilityId: cap.id,
           capability: cap.name.en,
           competitorSupport: comp.capabilities[cap.id]?.level || "none",
-          competitorNote: comp.capabilities[cap.id]?.architectureNote.en || "Not supported natively.",
+          competitorNote:
+            comp.capabilities[cap.id]?.architectureNote.en || "Not supported natively.",
           competitorOfficialUrl: comp.capabilities[cap.id]?.citationUrl || comp.officialUrl,
           m365E3: cap.skuSupport["m365-e3"]?.level || "none",
           m365E3PlusPurviewSuite:
-            cap.skuSupport["purview-suite"]?.level || cap.skuSupport["m365-e3"]?.level || "none",
+            cap.skuSupport["purview-suite"]?.level ||
+            cap.skuSupport["m365-e3"]?.level ||
+            "none",
           m365E5: cap.skuSupport["m365-e5"]?.level || "none",
           microsoftOfficialUrl:
             cap.skuSupport["purview-suite"]?.citationUrl ||
@@ -168,23 +208,71 @@ export async function POST(request: NextRequest) {
       if (toolName === "optimize_m365_licensing") {
         const preset =
           SCENARIO_PRESETS.find((p) => p.id === args.presetId) || SCENARIO_PRESETS[0];
+        const mode: AgreementMode =
+          args.agreementMode === "csp_hybrid_cap" ||
+          args.agreementMode === "ea_enterprise" ||
+          args.agreementMode === "milp_global_optimal"
+            ? args.agreementMode
+            : "milp_global_optimal";
         const result = runDeterministicOptimizer({
           personas: preset.personas,
           competitorSelections: preset.competitorSelections as Record<string, CompetitorAction>,
           requiredCapabilities: preset.requiredCapabilities,
-          agreementMode: args.agreementMode === "csp_hybrid_cap" ? "csp_hybrid_cap" : "ea_enterprise",
+          agreementMode: mode,
         });
 
         return NextResponse.json({
           jsonrpc: "2.0",
           id,
           result: {
-            content: [
-              {
-                type: "text",
-                text: JSON.stringify(result, null, 2),
-              },
-            ],
+            content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          },
+        });
+      }
+
+      if (toolName === "solve_milp_license_mix") {
+        const personas: WorkforcePersona[] =
+          Array.isArray(args.personas) && args.personas.length > 0
+            ? args.personas
+            : SCENARIO_PRESETS[0].personas;
+        const milpOut = solveMilpLicenseMix({
+          personas,
+          competitorSelections: (args.competitorSelections || {}) as Record<
+            string,
+            CompetitorAction
+          >,
+          requiredCapabilities: Array.isArray(args.requiredCapabilities)
+            ? args.requiredCapabilities
+            : [],
+        });
+
+        return NextResponse.json({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [{ type: "text", text: JSON.stringify(milpOut, null, 2) }],
+          },
+        });
+      }
+
+      if (toolName === "ask_capagraph_advisor") {
+        const prompt = String(args.prompt || "").trim();
+        if (!prompt) {
+          return NextResponse.json({
+            jsonrpc: "2.0",
+            id,
+            error: { code: -32602, message: "Missing required argument: prompt" },
+          });
+        }
+        const adv = analyzeNaturalLanguageAdvisory(
+          prompt,
+          args.locale === "tr" ? "tr" : "en"
+        );
+        return NextResponse.json({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [{ type: "text", text: JSON.stringify(adv, null, 2) }],
           },
         });
       }

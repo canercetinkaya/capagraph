@@ -17,8 +17,15 @@ import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import CapabilityMatrixView from "./CapabilityMatrixView";
 import OfficialCatalogExplorerView from "./OfficialCatalogExplorerView";
 import OfficialSyncAndMcpView from "./OfficialSyncAndMcpView";
+import SourceGroundedAdvisorView from "./SourceGroundedAdvisorView";
 
-type ActiveTab = "optimizer" | "matrix" | "official_catalog" | "learn" | "mcp";
+type ActiveTab =
+  | "optimizer"
+  | "advisor"
+  | "matrix"
+  | "official_catalog"
+  | "learn"
+  | "mcp";
 
 interface SavedScenarioRecord {
   id: string;
@@ -82,7 +89,11 @@ export default function LicensingWorkbench() {
             setPersonas(payload.p);
             setCompetitorSelections(payload.c);
             setRequiredCapabilities(payload.r);
-            if (payload.m === "csp_hybrid_cap" || payload.m === "ea_enterprise") {
+            if (
+              payload.m === "csp_hybrid_cap" ||
+              payload.m === "ea_enterprise" ||
+              payload.m === "milp_global_optimal"
+            ) {
               setAgreementMode(payload.m);
             }
           }
@@ -286,12 +297,20 @@ export default function LicensingWorkbench() {
                 {locale === "tr" ? "1. Karar & TCO Motoru" : "1. Decision & TCO Engine"}
               </button>
               <button
+                id="tab-advisor"
+                type="button"
+                className={`nav-tab ${activeTab === "advisor" ? "active" : ""}`}
+                onClick={() => setActiveTab("advisor")}
+              >
+                {locale === "tr" ? "2. Doğal Dil & MILP Danışmanı" : "2. AI & MILP Advisor"}
+              </button>
+              <button
                 id="tab-matrix"
                 type="button"
                 className={`nav-tab ${activeTab === "matrix" ? "active" : ""}`}
                 onClick={() => setActiveTab("matrix")}
               >
-                {locale === "tr" ? "2. Ekosistem Matrisi" : "2. Ecosystem Matrix"}
+                {locale === "tr" ? "3. Ekosistem Matrisi" : "3. Ecosystem Matrix"}
               </button>
               <button
                 id="tab-official-catalog"
@@ -300,8 +319,8 @@ export default function LicensingWorkbench() {
                 onClick={() => setActiveTab("official_catalog")}
               >
                 {locale === "tr"
-                  ? "3. Ontoloji v1 & 620 SKU"
-                  : "3. Ontology v1 & 620 SKUs"}
+                  ? "4. Ontoloji v1 & 620 SKU"
+                  : "4. Ontology v1 & 620 SKUs"}
               </button>
               <button
                 id="tab-learn"
@@ -309,7 +328,7 @@ export default function LicensingWorkbench() {
                 className={`nav-tab ${activeTab === "learn" ? "active" : ""}`}
                 onClick={() => setActiveTab("learn")}
               >
-                {locale === "tr" ? "4. Resmi Veri İzleme" : "4. Official Doc Watch"}
+                {locale === "tr" ? "5. Resmi Veri İzleme" : "5. Official Doc Watch"}
               </button>
               <button
                 id="tab-mcp"
@@ -317,7 +336,7 @@ export default function LicensingWorkbench() {
                 className={`nav-tab ${activeTab === "mcp" ? "active" : ""}`}
                 onClick={() => setActiveTab("mcp")}
               >
-                {locale === "tr" ? "5. MCP & Azure IaC" : "5. MCP & Azure IaC"}
+                {locale === "tr" ? "6. MCP & Azure IaC" : "6. MCP & Azure IaC"}
               </button>
             </nav>
 
@@ -368,9 +387,11 @@ export default function LicensingWorkbench() {
           <div style={{ fontSize: "0.85rem", marginTop: "0.25rem", color: "#334155" }}>
             {locale === "tr" ? "Toplam Kapsam" : "Total Scope"}: {result.totalSeats}{" "}
             {locale === "tr" ? "Kullanıcı" : "Seats"} ·{" "}
-            {agreementMode === "ea_enterprise"
-              ? "Enterprise Agreement (EA / MCA-E)"
-              : "CSP / Hybrid 300-Seat Business Cap"}
+            {agreementMode === "milp_global_optimal"
+              ? result.milpCertificate?.selectedRegimeLabel[locale] || "MILP Global Optimal"
+              : agreementMode === "ea_enterprise"
+                ? "Enterprise Agreement (EA / MCA-E)"
+                : "CSP / Hybrid 300-Seat Business Cap"}
           </div>
         </div>
 
@@ -559,8 +580,8 @@ export default function LicensingWorkbench() {
                       onClick={() => setAgreementMode("ea_enterprise")}
                     >
                       {locale === "tr"
-                        ? "Sözleşme: Kurumsal (EA / Enterprise + F1/F3)"
-                        : "Agreement: Enterprise Standard (EA)"}
+                        ? "Sözleşme: Kurumsal (EA Liste)"
+                        : "Agreement: Enterprise (EA List)"}
                     </button>
                     <button
                       id="mode-csp-300"
@@ -569,8 +590,18 @@ export default function LicensingWorkbench() {
                       onClick={() => setAgreementMode("csp_hybrid_cap")}
                     >
                       {locale === "tr"
-                        ? "Sözleşme: CSP / MCA (İlk 300 Business Premium Kotası)"
-                        : "Agreement: CSP / MCA (300-Seat Business Cap)"}
+                        ? "Sözleşme: CSP Hibrit (İlk 300 Business)"
+                        : "Agreement: CSP Hybrid (300 Business Cap)"}
+                    </button>
+                    <button
+                      id="mode-milp"
+                      type="button"
+                      className={`btn-secondary ${agreementMode === "milp_global_optimal" ? "active" : ""}`}
+                      onClick={() => setAgreementMode("milp_global_optimal")}
+                    >
+                      {locale === "tr"
+                        ? "MILP Küresel Optimum (EA Kademe + 300 CSP)"
+                        : "MILP Global Optimum (EA Tier + 300 CSP)"}
                     </button>
                   </div>
 
@@ -1013,6 +1044,36 @@ export default function LicensingWorkbench() {
                     </div>
                   </div>
 
+                  {result.milpCertificate && (
+                    <div
+                      style={{
+                        marginBottom: "0.9rem",
+                        padding: "0.75rem 0.9rem",
+                        borderRadius: "var(--radius-sm)",
+                        border: "1px solid var(--accent-primary)",
+                        background: "var(--bg-elevated)",
+                        fontSize: "0.8rem",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap", marginBottom: "0.35rem" }}>
+                        <strong>
+                          {result.milpCertificate.solverEngine} —{" "}
+                          {result.milpCertificate.selectedRegimeLabel[locale]}
+                        </strong>
+                        <span className="status-tag full">
+                          {result.milpCertificate.optimalityStatus}
+                        </span>
+                      </div>
+                      {result.milpCertificate.activeBindingConstraints.length > 0 && (
+                        <ul style={{ margin: 0, paddingLeft: "1.1rem", color: "var(--ink-secondary)", lineHeight: 1.45 }}>
+                          {result.milpCertificate.activeBindingConstraints.map((bc, bIdx) => (
+                            <li key={bIdx}>{bc[locale]}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+
                   {result.architecturalInsights.map((insight, idx) => (
                     <div
                       key={idx}
@@ -1159,6 +1220,19 @@ export default function LicensingWorkbench() {
           </>
         )}
 
+        {activeTab === "advisor" && (
+          <SourceGroundedAdvisorView
+            locale={locale}
+            onApplyScenarioToWorkbench={(payload) => {
+              setSelectedPresetId("advisor");
+              setPersonas(payload.personas);
+              setCompetitorSelections(payload.competitorSelections);
+              setRequiredCapabilities(payload.requiredCapabilities);
+              setAgreementMode(payload.agreementMode);
+              setActiveTab("optimizer");
+            }}
+          />
+        )}
         {activeTab === "matrix" && <CapabilityMatrixView locale={locale} />}
         {activeTab === "official_catalog" && <OfficialCatalogExplorerView locale={locale} />}
         {activeTab === "learn" && <OfficialSyncAndMcpView locale={locale} mode="learn" />}

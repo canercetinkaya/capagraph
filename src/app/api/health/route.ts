@@ -14,19 +14,22 @@ async function readDbJsonSafe(fileName: string) {
 }
 
 export async function GET() {
-  const [dbStatus, ontology, skuIndex, roadmap, benchmark] = await Promise.all([
-    checkPostgresConnectivity(),
-    readDbJsonSafe("ontology_v1.json"),
-    readDbJsonSafe("microsoft_official_skus_index.json"),
-    readDbJsonSafe("microsoft_roadmap_snapshot.json"),
-    readDbJsonSafe("accuracy_benchmark_report.json"),
-  ]);
+  const [dbStatus, ontology, skuIndex, roadmap, benchmark, milpReport] =
+    await Promise.all([
+      checkPostgresConnectivity(),
+      readDbJsonSafe("ontology_v1.json"),
+      readDbJsonSafe("microsoft_official_skus_index.json"),
+      readDbJsonSafe("microsoft_roadmap_snapshot.json"),
+      readDbJsonSafe("accuracy_benchmark_report.json"),
+      readDbJsonSafe("milp_verification_report.json"),
+    ]);
 
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "0.5.0",
-    phase: "Phase 1 — Public Beta, Programmatic SEO & Scenario Workspace",
+    version: "0.6.0",
+    phase:
+      "Phase 2 — Exact MILP Solver, Neuro-Symbolic Advisor & Evidence Audit Queue",
     storage: dbStatus,
     metrics: {
       ontologyDomains: ontology?.stats?.domains ?? 12,
@@ -37,6 +40,7 @@ export async function GET() {
       modeledCommercialM365Plans: M365_SKUS.length,
       modeledEcosystemProducts: COMPETITOR_PRODUCTS.length,
       programmaticSeoCompareRoutes: COMPETITOR_PRODUCTS.length,
+      milpVerification: milpReport ?? null,
       accuracyBenchmark: benchmark
         ? {
             totalQuestions: benchmark.totalQuestions,

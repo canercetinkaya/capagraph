@@ -458,7 +458,7 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
           <button
             id="mcp-btn-optimize"
             type="button"
-            className="btn-primary"
+            className="btn-secondary"
             onClick={() =>
               invokeLocalMcp({
                 jsonrpc: "2.0",
@@ -468,13 +468,72 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
                   name: "optimize_m365_licensing",
                   arguments: {
                     presetId: "global-enterprise-renewal",
-                    agreementMode: "ea_enterprise",
+                    agreementMode: "milp_global_optimal",
                   },
                 },
               })
             }
           >
-            3. optimize_m365_licensing
+            3. optimize_m365_licensing (MILP)
+          </button>
+          <button
+            id="mcp-btn-milp-cliff"
+            type="button"
+            className="btn-secondary"
+            onClick={() =>
+              invokeLocalMcp({
+                jsonrpc: "2.0",
+                id: 4,
+                method: "tools/call",
+                params: {
+                  name: "solve_milp_license_mix",
+                  arguments: {
+                    personas: [
+                      {
+                        id: "p-ea-cliff",
+                        name: { tr: "Kurumsal 2500 Kullanıcı", en: "Enterprise 2500 Cohort" },
+                        seats: 2500,
+                        currentSkuHint: "m365-e5",
+                        needsDesktopOffice: true,
+                        usesOnPremOffice: false,
+                        mobileOrWebOnly: false,
+                        needsMailbox: true,
+                        needsCopilot: false,
+                        needsAdvancedDlp: true,
+                        needsCloudVoice: true,
+                        needsPowerBi: true,
+                      },
+                    ],
+                    competitorSelections: {},
+                    requiredCapabilities: ["dlp-teams-endpoint", "voice-cloud-pbx-pstn"],
+                  },
+                },
+              })
+            }
+          >
+            4. solve_milp_license_mix (2500-Seat EA Cliff)
+          </button>
+          <button
+            id="mcp-btn-advisor"
+            type="button"
+            className="btn-primary"
+            onClick={() =>
+              invokeLocalMcp({
+                jsonrpc: "2.0",
+                id: 5,
+                method: "tools/call",
+                params: {
+                  name: "ask_capagraph_advisor",
+                  arguments: {
+                    prompt:
+                      "450 merkez ofis kullanıcımız E3'te, 300 saha F1'de, CrowdStrike kalacak, GTB DLP yerine Purview'a geçilecek.",
+                    locale: locale,
+                  },
+                },
+              })
+            }
+          >
+            5. ask_capagraph_advisor
           </button>
         </div>
 

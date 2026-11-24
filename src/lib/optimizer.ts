@@ -8,8 +8,12 @@ import {
   M365Sku,
   WorkforcePersona,
 } from "@/data/catalog";
+import { MilpProofCertificate, solveMilpLicenseMix } from "./milp-solver";
 
-export type AgreementMode = "ea_enterprise" | "csp_hybrid_cap";
+export type AgreementMode =
+  | "ea_enterprise"
+  | "csp_hybrid_cap"
+  | "milp_global_optimal";
 
 export interface PersonaAllocationSlice {
   seats: number;
@@ -67,6 +71,7 @@ export interface OptimizationResult {
   overlapFindings: OverlapFinding[];
   migrationDeltas: MigrationDeltaItem[];
   architecturalInsights: LocalizedText[];
+  milpCertificate?: MilpProofCertificate;
 }
 
 function getSku(id: string): M365Sku {
@@ -142,11 +147,39 @@ export function runDeterministicOptimizer(params: {
 
   const wantsIntuneSuite = migratingTeamViewer;
 
-  let remainingBusinessCap = agreementMode === "csp_hybrid_cap" ? 300 : 0;
+  let milpCertificate: MilpProofCertificate | undefined;
   const prescriptions: PersonaPrescription[] = [];
 
-  for (const persona of personas) {
-    if (persona.seats <= 0) continue;
+  if (agreementMode === "milp_global_optimal") {
+    const milpOut = solveMilpLicenseMix({
+      personas,
+      competitorSelections,
+      requiredCapabilities,
+      businessCapLimit: 300,
+    });
+    milpCertificate = milpOut.certificate;
+    for (const sol of milpOut.prescriptions) {
+      prescriptions.push({
+        personaId: sol.personaId,
+        personaName: sol.personaName,
+        totalSeats: sol.totalSeats,
+        slices: sol.slices.map((sl) => ({
+          seats: sl.seats,
+          baseSku: sl.baseSku,
+          addons: sl.addons,
+          unitMonthlyUsd: sl.effectiveUnitMonthlyUsd,
+          subtotalMonthlyUsd: sl.subtotalMonthlyUsd,
+          rationale: sl.rationale,
+        })),
+        totalMonthlyUsd: sol.totalMonthlyUsd,
+        warnings: sol.warnings,
+      });
+    }
+  } else {
+    let remainingBusinessCap = agreementMode === "csp_hybrid_cap" ? 300 : 0;
+
+    for (const persona of personas) {
+      if (persona.seats <= 0) continue;
 
     const warnings: LocalizedText[] = [];
     const slices: PersonaAllocationSlice[] = [];
@@ -316,17 +349,20 @@ export function runDeterministicOptimizer(params: {
     }
 
     const personaMonthly = slices.reduce((sum, s) => sum + s.subtotalMonthlyUsd, 0);
-    prescriptions.push({
-      personaId: persona.id,
-      personaName: persona.name,
-      totalSeats: persona.seats,
-      slices,
-      totalMonthlyUsd: personaMonthly,
-      warnings,
-    });
+      prescriptions.push({
+        personaId: persona.id,
+        personaName: persona.name,
+        totalSeats: persona.seats,
+        slices,
+        totalMonthlyUsd: personaMonthly,
+        warnings,
+      });
+    }
   }
 
-  const optimalM365MonthlyUsd = prescriptions.reduce((sum, p) => sum + p.totalMonthlyUsd, 0);
+  const optimalM365MonthlyUsd = Number(
+    prescriptions.reduce((sum, p) => sum + p.totalMonthlyUsd, 0).toFixed(2)
+  );
 
   let retainedThirdPartyMonthlyUsd = 0;
   let retiredThirdPartySavingsMonthlyUsd = 0;
@@ -473,6 +509,36 @@ export function runDeterministicOptimizer(params: {
   }
 
   const architecturalInsights: LocalizedText[] = [];
+  if (milpCertificate) {
+    architecturalInsights.push({
+      tr: `MILP Küresel Eniyileme Kanıtı (${milpCertificate.selectedRegimeLabel.tr}): ${milpCertificate.feasibleRegimesEvaluated} sözleşme rejimi ve ${milpCertificate.candidateBundlesEvaluated} aday paket taranarak küresel minimum kanıtlandı.${
+        milpCertificate.eaVolumeDiscountSavingsMonthlyUsd > 0
+          ? ` EA kademe indirimiyle ayda ek $${milpCertificate.eaVolumeDiscountSavingsMonthlyUsd.toLocaleString(
+              "en-US"
+            )} kazanıldı.`
+          : ""
+      }${
+        milpCertificate.optimalVsGreedyCapSavingsAnnualUsd > 0
+          ? ` 300-koltuk havuzunun en yüksek marjinal tasarruflu profillere atanması sıralı (greedy) tahsise göre yılda ekstra $${milpCertificate.optimalVsGreedyCapSavingsAnnualUsd.toLocaleString(
+              "en-US"
+            )} tasarruf sağladı.`
+          : ""
+      }`,
+      en: `MILP Global Optimality Certificate (${milpCertificate.selectedRegimeLabel.en}): Evaluated ${milpCertificate.feasibleRegimesEvaluated} contract regimes and ${milpCertificate.candidateBundlesEvaluated} candidate bundles to prove global minimum.${
+        milpCertificate.eaVolumeDiscountSavingsMonthlyUsd > 0
+          ? ` EA volume tier saved an extra $${milpCertificate.eaVolumeDiscountSavingsMonthlyUsd.toLocaleString(
+              "en-US"
+            )}/mo.`
+          : ""
+      }${
+        milpCertificate.optimalVsGreedyCapSavingsAnnualUsd > 0
+          ? ` Optimal 300-seat pool allocation beat greedy sequential assignment by $${milpCertificate.optimalVsGreedyCapSavingsAnnualUsd.toLocaleString(
+              "en-US"
+            )}/yr.`
+          : ""
+      }`,
+    });
+  }
   if (retiredThirdPartySavingsAnnualUsd > 0) {
     architecturalInsights.push({
       tr: `Konsolidasyon Etkisi: Seçtiğiniz 3. parti ürünlerin M365 içine taşınmasıyla yıllık tahmini ~$${retiredThirdPartySavingsAnnualUsd.toLocaleString(
@@ -506,5 +572,6 @@ export function runDeterministicOptimizer(params: {
     overlapFindings,
     migrationDeltas,
     architecturalInsights,
+    milpCertificate,
   };
 }

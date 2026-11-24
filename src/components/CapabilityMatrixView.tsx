@@ -50,6 +50,15 @@ export default function CapabilityMatrixView({ locale }: Props) {
     url: string;
   } | null>(null);
 
+  const [showDisputeForm, setShowDisputeForm] = useState<boolean>(false);
+  const [submitterRole, setSubmitterRole] = useState<
+    "enterprise_architect" | "mct_mvp_reviewer" | "isv_vendor"
+  >("enterprise_architect");
+  const [proposedStatus, setProposedStatus] = useState<SupportLevel>("full");
+  const [evidenceUrlInput, setEvidenceUrlInput] = useState<string>("");
+  const [claimSummaryInput, setClaimSummaryInput] = useState<string>("");
+  const [disputeFeedback, setDisputeFeedback] = useState<string>("");
+
   const selectedCompetitor =
     COMPETITOR_PRODUCTS.find((c) => c.id === selectedCompetitorId) || COMPETITOR_PRODUCTS[0];
 
@@ -58,6 +67,42 @@ export default function CapabilityMatrixView({ locale }: Props) {
     if (onlyCopilotCritical && !cap.isCriticalForCopilot) return false;
     return true;
   });
+
+  async function submitOfficialEvidence(e: React.FormEvent) {
+    e.preventDefault();
+    if (!inspectedCell) return;
+    setDisputeFeedback("");
+    try {
+      const res = await fetch("/api/disputes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submitterRole,
+          targetCapabilityTitle: inspectedCell.title,
+          targetProductOrSku: inspectedCell.columnName,
+          proposedSupportStatus: proposedStatus,
+          evidenceUrl: evidenceUrlInput,
+          claimSummary: claimSummaryInput,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDisputeFeedback(data?.error || "Submission rejected.");
+      } else {
+        setDisputeFeedback(
+          locale === "tr"
+            ? `Kanıt kaydı denetim kuyruğuna alındı (${data.submission.id}) ✓`
+            : `Evidence logged into editorial audit queue (${data.submission.id}) ✓`
+        );
+        setEvidenceUrlInput("");
+        setClaimSummaryInput("");
+      }
+    } catch {
+      setDisputeFeedback(
+        locale === "tr" ? "Bağlantı hatası oluştu." : "Network error submitting evidence."
+      );
+    }
+  }
 
   function resolveSkuColumn(
     cap: (typeof CAPABILITIES)[number],
@@ -104,8 +149,8 @@ export default function CapabilityMatrixView({ locale }: Props) {
           </h2>
           <p className="panel-subtitle">
             {locale === "tr"
-              ? "Herhangi bir hücreye tıklayarak ilgili özelliğin resmi Microsoft Learn veya üretici doküman kanıtını inceleyebilirsiniz."
-              : "Click any cell to inspect the exact architectural note and verified official vendor documentation URL."}
+              ? "Herhangi bir hücreye tıklayarak ilgili özelliğin resmi Microsoft Learn veya üretici doküman kanıtını inceleyebilir ya da resmi HTTPS kanıtıyla düzeltme bildirebilirsiniz."
+              : "Click any cell to inspect verified official vendor documentation or submit an auditable HTTPS evidence update."}
           </p>
         </div>
 
@@ -175,15 +220,31 @@ export default function CapabilityMatrixView({ locale }: Props) {
                 {inspectedCell.columnName}
               </span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
               <span className={`status-tag ${inspectedCell.level}`}>
                 {levelBadgeLabel(inspectedCell.level, locale)}
               </span>
               <button
+                id="btn-toggle-dispute-form"
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setShowDisputeForm((v) => !v);
+                  setDisputeFeedback("");
+                }}
+              >
+                {locale === "tr"
+                  ? "Kanıt Gönder / Güncelleme Bildir"
+                  : "Submit Official Evidence / Dispute"}
+              </button>
+              <button
                 id="close-citation-drawer"
                 type="button"
                 className="btn-secondary"
-                onClick={() => setInspectedCell(null)}
+                onClick={() => {
+                  setInspectedCell(null);
+                  setShowDisputeForm(false);
+                }}
               >
                 {locale === "tr" ? "Kapat" : "Close"}
               </button>
@@ -203,6 +264,96 @@ export default function CapabilityMatrixView({ locale }: Props) {
               ({inspectedCell.url})
             </a>
           </div>
+
+          {showDisputeForm && (
+            <form
+              onSubmit={submitOfficialEvidence}
+              style={{
+                marginTop: "0.85rem",
+                paddingTop: "0.85rem",
+                borderTop: "1px solid var(--border-subtle)",
+                display: "grid",
+                gap: "0.55rem",
+              }}
+            >
+              <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
+                {locale === "tr"
+                  ? "ISV / MCT / MİMAR RESMİ KANIT BİLDİRİMİ (Satıcı ödemeleri yetenek eşlemesini asla değiştirmez):"
+                  : "ISV / MCT / ARCHITECT EVIDENCE SUBMISSION (Vendor payments never alter mappings):"}
+              </div>
+              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                <select
+                  aria-label="Submitter role"
+                  className="search-input"
+                  style={{ maxWidth: "220px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
+                  value={submitterRole}
+                  onChange={(e) =>
+                    setSubmitterRole(
+                      e.target.value as
+                        | "enterprise_architect"
+                        | "mct_mvp_reviewer"
+                        | "isv_vendor"
+                    )
+                  }
+                >
+                  <option value="enterprise_architect">
+                    {locale === "tr" ? "Kurumsal Mimar / Müşteri" : "Enterprise Architect"}
+                  </option>
+                  <option value="mct_mvp_reviewer">
+                    {locale === "tr" ? "MCT / MVP Hakem" : "MCT / MVP Reviewer"}
+                  </option>
+                  <option value="isv_vendor">
+                    {locale === "tr" ? "Üretici / ISV Temsilcisi" : "ISV Vendor Representative"}
+                  </option>
+                </select>
+
+                <select
+                  aria-label="Proposed support level"
+                  className="search-input"
+                  style={{ maxWidth: "180px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
+                  value={proposedStatus}
+                  onChange={(e) => setProposedStatus(e.target.value as SupportLevel)}
+                >
+                  <option value="full">{locale === "tr" ? "Öneri: Tam Destek" : "Proposed: Full"}</option>
+                  <option value="partial">{locale === "tr" ? "Öneri: Kısmi" : "Proposed: Partial"}</option>
+                  <option value="none">{locale === "tr" ? "Öneri: Yok" : "Proposed: None"}</option>
+                </select>
+
+                <input
+                  type="url"
+                  required
+                  className="search-input"
+                  style={{ flex: 1, minWidth: "240px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
+                  value={evidenceUrlInput}
+                  onChange={(e) => setEvidenceUrlInput(e.target.value)}
+                  placeholder="https://learn.microsoft.com/... (Resmi HTTPS Kanıt URL)"
+                />
+              </div>
+              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                <input
+                  type="text"
+                  required
+                  className="search-input"
+                  style={{ flex: 1, minWidth: "260px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
+                  value={claimSummaryInput}
+                  onChange={(e) => setClaimSummaryInput(e.target.value)}
+                  placeholder={
+                    locale === "tr"
+                      ? "Sürüm notu veya resmi dokümandaki olgusal değişikliği kısaca özetleyin..."
+                      : "Briefly state the factual entitlement or release-note update..."
+                  }
+                />
+                <button type="submit" className="btn-primary">
+                  {locale === "tr" ? "Denetim Kuyruğuna Gönder" : "Submit to Audit Queue"}
+                </button>
+              </div>
+              {disputeFeedback && (
+                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--emerald-ink)" }}>
+                  {disputeFeedback}
+                </div>
+              )}
+            </form>
+          )}
         </div>
       )}
 
