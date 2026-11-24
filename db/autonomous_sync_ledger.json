@@ -2,8 +2,8 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-11-24T23:29:24.147828+00:00",
-  "completedAt": "2026-11-24T23:29:47.132667+00:00",
+  "startedAt": "2026-11-24T23:31:19.708996+00:00",
+  "completedAt": "2026-11-24T23:31:43.378592+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
@@ -13,18 +13,18 @@
   "microsoftRoadmapTracked": 2397,
   "extractorCritic": {
     "activeProvider": "deterministic_extractive_fallback",
-    "totalVerifiedFacts": 4,
-    "newlyPromotedInLastRun": 4
+    "totalVerifiedFacts": 7,
+    "newlyPromotedInLastRun": 5
   },
   "autoOnboarding": {
-    "totalAutoOnboardedDossiers": 1,
+    "totalAutoOnboardedDossiers": 2,
     "newlyVerifiedInLastRun": 1
   },
   "steps": [
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 1.38,
+      "durationSec": 1.19,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
@@ -34,25 +34,25 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 20.13,
+      "durationSec": 20.67,
       "exitCode": 0,
       "logTail": [
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 58, \"reachableUrlsVerified\": 48, \"changedDocsDetected\": 2, \"totalAutoVerifiedFacts\": 4, \"newlyPromotedFacts\": 4, \"quarantinedClaims\": 0, \"activeLlmProvider\": \"deterministic_extractive_fallback\"}"
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 58, \"reachableUrlsVerified\": 48, \"changedDocsDetected\": 5, \"totalAutoVerifiedFacts\": 7, \"newlyPromotedFacts\": 5, \"quarantinedClaims\": 0, \"activeLlmProvider\": \"deterministic_extractive_fallback\"}"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
       "status": "passed",
-      "durationSec": 1.07,
+      "durationSec": 1.62,
       "exitCode": 0,
       "logTail": [
-        "[OK] Auto-Onboarding Agent completed: 1 dossiers tracked (1 newly verified via deterministic_extractive_fallback)."
+        "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (1 newly verified via deterministic_extractive_fallback)."
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.05,
+      "durationSec": 0.02,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 35 vendor policies verified, 110 official HTTPS citations validated, 0 copyright/neutrality violations."
@@ -61,7 +61,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.1,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 95.0%] -> PASSED"
@@ -70,7 +70,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.25,
+      "durationSec": 0.12,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."

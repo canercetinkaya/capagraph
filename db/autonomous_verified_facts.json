@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-24T23:29:45.619099+00:00",
+  "updatedAt": "2026-11-24T23:31:41.545891+00:00",
   "activeProvider": "deterministic_extractive_fallback",
-  "totalVerifiedFacts": 4,
-  "newlyPromotedInLastRun": 4,
+  "totalVerifiedFacts": 7,
+  "newlyPromotedInLastRun": 5,
   "facts": [
     {
       "vendorSlug": "microsoft",
@@ -39,12 +39,12 @@
       "factSummaryTr": "DROPBOX resmi dokümanı (/business) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official DROPBOX documentation (/business) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://www.dropbox.com/business",
-      "sourceSha256": "527050a7b1524402c1f9e6d22d55cd619b22cb3868ad4ebbfc51bf3f51b87aa1",
+      "sourceSha256": "3b42c9f53efdfacbec9b65d4b6ce4c0c326cc12c05e3def37d678e783a2af6f2",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-24T23:29:45.617798+00:00"
+      "verifiedAt": "2026-11-24T23:31:41.468839+00:00"
     },
     {
       "vendorSlug": "mimecast",
@@ -53,12 +53,54 @@
       "factSummaryTr": "MIMECAST resmi dokümanı (/products/email-security-with-targeted-t) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official MIMECAST documentation (/products/email-security-with-targeted-t) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "sourceSha256": "b4af81e117c03531e9826b293de42ded820e70e6e742c7ff8339f652851cbcfa",
+      "sourceSha256": "91b37218b9f383b25e52628702e65b66d1db8bc4c1b026f35dccd5af21a637ad",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-24T23:29:45.619086+00:00"
+      "verifiedAt": "2026-11-24T23:31:41.497696+00:00"
+    },
+    {
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "GOOGLE-WORKSPACE resmi dokümanı (/pricing) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official GOOGLE-WORKSPACE documentation (/pricing) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://workspace.google.com/pricing",
+      "sourceSha256": "41350efefc5078ce0493978dd3be188fd7cae05f04edb16feae33febf9142970",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:31:41.447603+00:00"
+    },
+    {
+      "vendorSlug": "sophos",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "SOPHOS resmi dokümanı (/en-us/products/endpoint-antivirus) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official SOPHOS documentation (/en-us/products/endpoint-antivirus) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "sourceSha256": "ffd6bfa2da21caf1f4319ba10428e6e4c06eecfb9496f7a9ff1d638abde7c702",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:31:41.516697+00:00"
+    },
+    {
+      "vendorSlug": "ninjaone",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "NINJAONE resmi dokümanı (/endpoint-management/) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official NINJAONE documentation (/endpoint-management/) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.ninjaone.com/endpoint-management/",
+      "sourceSha256": "1647fdb715af33b38b3ec720940aa98050596bc0f1d7a2c066667b31ddc845fa",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:31:41.545868+00:00"
     }
   ]
 }

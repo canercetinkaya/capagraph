@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-24T23:29:46.698813+00:00",
-  "totalAutoOnboardedDossiers": 1,
+  "updatedAt": "2026-11-24T23:31:43.175173+00:00",
+  "totalAutoOnboardedDossiers": 2,
   "newlyVerifiedInLastRun": 1,
   "providerUsed": "deterministic_extractive_fallback",
   "verifiedDossiers": [
@@ -22,6 +22,25 @@
       "sourceSha256": "5a3815d18be575409522fa0917987459af8334f89b6b74a4d1ffbebd60d21688",
       "llmProvider": "deterministic_extractive_fallback",
       "verifiedAt": "2026-11-24T23:29:46.469236+00:00"
+    },
+    {
+      "id": "beyondtrust-privileged-remote",
+      "vendor": "BeyondTrust",
+      "productName": "BeyondTrust Privileged Remote Access & Endpoint Privilege Management",
+      "officialUrl": "https://www.beyondtrust.com/products/privileged-remote-access",
+      "allowedHost": "www.beyondtrust.com",
+      "relationship": "fills_native_gap",
+      "m365Counterpart": "entra-suite",
+      "factSummary": {
+        "tr": "BeyondTrust Privileged Remote Access & Endpoint Privilege Management, Microsoft 365 (entra-suite) karşısında 'fills_native_gap' mimari ilişkisiyle resmi kaynak üzerinden doğrulandı.",
+        "en": "BeyondTrust Privileged Remote Access & Endpoint Privilege Management verified via official documentation with 'fills_native_gap' posture relative to Microsoft 365 (entra-suite)."
+      },
+      "evidenceQuoteVerified": true,
+      "confidenceScore": 0.91,
+      "status": "auto_promoted_verified",
+      "sourceSha256": "b8eca89b2f6e667a2d79a1493c794fa2a6ec959fd2e445a5d0dc96d5e7018dcd",
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:31:43.175129+00:00"
     }
   ]
 }
