@@ -70,14 +70,17 @@ async function lookupOfficialMicrosoftCatalogMatches(stringIds: string[]) {
     for (const item of parsed.skus || []) {
       if (wanted.has(String(item.stringId || "").toUpperCase())) {
         skus.push({
-          productDisplayName: item.productDisplayName,
+          productDisplayName: item.productName || item.productDisplayName || item.stringId,
           stringId: item.stringId,
           guid: item.guid,
           servicePlansCount: Array.isArray(item.servicePlans) ? item.servicePlans.length : 0,
           sampleServicePlans: Array.isArray(item.servicePlans)
             ? item.servicePlans
                 .slice(0, 5)
-                .map((sp: { servicePlanName?: string }) => sp.servicePlanName || "")
+                .map(
+                  (sp: { friendlyName?: string; code?: string; servicePlanName?: string }) =>
+                    sp.friendlyName || sp.code || sp.servicePlanName || ""
+                )
                 .filter(Boolean)
             : [],
         });

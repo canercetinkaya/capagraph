@@ -1,0 +1,46 @@
+name: Capagraph Compliance, Accuracy & MILP CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify-capagraph:
+    name: Compliance-as-Code, 105-Q Accuracy, MILP Proof & Next.js 16 Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Compliance-as-Code Gate (25 Vendor Policies & Official HTTPS Citations)
+        run: npm run check:compliance
+
+      - name: Run 105-Question Licensing & Ecosystem Accuracy Benchmark (>=95% Gate)
+        run: npm run test:accuracy
+
+      - name: Run Exact Piecewise-TUM MILP Mathematical Verification Suite
+        run: npm run test:milp
+
+      - name: TypeScript & ESLint Verification
+        run: npx tsc --noEmit && npm run lint
+
+      - name: Next.js 16 Production Build (43 Routes + Cache Components)
+        run: npm run build

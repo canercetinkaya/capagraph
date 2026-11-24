@@ -17,11 +17,13 @@ import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import CapabilityMatrixView from "./CapabilityMatrixView";
 import OfficialCatalogExplorerView from "./OfficialCatalogExplorerView";
 import OfficialSyncAndMcpView from "./OfficialSyncAndMcpView";
+import PartnerPortfolioAndGraphView from "./PartnerPortfolioAndGraphView";
 import SourceGroundedAdvisorView from "./SourceGroundedAdvisorView";
 
 type ActiveTab =
   | "optimizer"
   | "advisor"
+  | "graph_portfolio"
   | "matrix"
   | "official_catalog"
   | "learn"
@@ -305,12 +307,20 @@ export default function LicensingWorkbench() {
                 {locale === "tr" ? "2. Doğal Dil & MILP Danışmanı" : "2. AI & MILP Advisor"}
               </button>
               <button
+                id="tab-graph-portfolio"
+                type="button"
+                className={`nav-tab ${activeTab === "graph_portfolio" ? "active" : ""}`}
+                onClick={() => setActiveTab("graph_portfolio")}
+              >
+                {locale === "tr" ? "3. Graph Keşfi & CSP Portföy" : "3. Graph Audit & CSP Hub"}
+              </button>
+              <button
                 id="tab-matrix"
                 type="button"
                 className={`nav-tab ${activeTab === "matrix" ? "active" : ""}`}
                 onClick={() => setActiveTab("matrix")}
               >
-                {locale === "tr" ? "3. Ekosistem Matrisi" : "3. Ecosystem Matrix"}
+                {locale === "tr" ? "4. Ekosistem Matrisi" : "4. Ecosystem Matrix"}
               </button>
               <button
                 id="tab-official-catalog"
@@ -319,8 +329,8 @@ export default function LicensingWorkbench() {
                 onClick={() => setActiveTab("official_catalog")}
               >
                 {locale === "tr"
-                  ? "4. Ontoloji v1 & 620 SKU"
-                  : "4. Ontology v1 & 620 SKUs"}
+                  ? "5. Ontoloji v1 & 620 SKU"
+                  : "5. Ontology v1 & 620 SKUs"}
               </button>
               <button
                 id="tab-learn"
@@ -328,7 +338,7 @@ export default function LicensingWorkbench() {
                 className={`nav-tab ${activeTab === "learn" ? "active" : ""}`}
                 onClick={() => setActiveTab("learn")}
               >
-                {locale === "tr" ? "5. Resmi Veri İzleme" : "5. Official Doc Watch"}
+                {locale === "tr" ? "6. Resmi Veri İzleme" : "6. Official Doc Watch"}
               </button>
               <button
                 id="tab-mcp"
@@ -336,7 +346,7 @@ export default function LicensingWorkbench() {
                 className={`nav-tab ${activeTab === "mcp" ? "active" : ""}`}
                 onClick={() => setActiveTab("mcp")}
               >
-                {locale === "tr" ? "6. MCP & Azure IaC" : "6. MCP & Azure IaC"}
+                {locale === "tr" ? "7. MCP & Azure IaC" : "7. MCP & Azure IaC"}
               </button>
             </nav>
 
@@ -1225,6 +1235,19 @@ export default function LicensingWorkbench() {
             locale={locale}
             onApplyScenarioToWorkbench={(payload) => {
               setSelectedPresetId("advisor");
+              setPersonas(payload.personas);
+              setCompetitorSelections(payload.competitorSelections);
+              setRequiredCapabilities(payload.requiredCapabilities);
+              setAgreementMode(payload.agreementMode);
+              setActiveTab("optimizer");
+            }}
+          />
+        )}
+        {activeTab === "graph_portfolio" && (
+          <PartnerPortfolioAndGraphView
+            locale={locale}
+            onApplyScenarioToWorkbench={(payload) => {
+              setSelectedPresetId("graph_audit");
               setPersonas(payload.personas);
               setCompetitorSelections(payload.competitorSelections);
               setRequiredCapabilities(payload.requiredCapabilities);

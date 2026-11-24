@@ -10,13 +10,21 @@ import {
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { solveMilpLicenseMix } from "@/lib/milp-solver";
 import { analyzeNaturalLanguageAdvisory } from "@/lib/advisor-engine";
+import {
+  OfficialSkuCatalogEntry,
+  SAMPLE_GRAPH_TENANTS,
+  auditGraphTenantPayload,
+  parseGraphOrCsvTenantInput,
+} from "@/lib/graph-tenant-audit";
+import { promises as fs } from "fs";
+import path from "path";
 
 const MCP_SERVER_INFO = {
   name: "capagraph-mcp-server",
-  version: "1.2.0",
+  version: "1.3.0",
   protocolVersion: "2025-03-26",
   description:
-    "Capagraph (capagraph.com) — Independent, official-fact-grounded enterprise software capability graph, MILP integer license solver, and neuro-symbolic advisor MCP server.",
+    "Capagraph (capagraph.com) — Independent enterprise capability graph, MILP integer license solver, neuro-symbolic advisor, and Microsoft Graph subscribedSkus audit MCP server.",
 };
 
 const MCP_TOOLS = [
@@ -73,6 +81,20 @@ const MCP_TOOLS = [
       properties: {
         prompt: { type: "string" },
         locale: { type: "string", enum: ["tr", "en"], default: "en" },
+      },
+    },
+  },
+  {
+    name: "audit_graph_subscribed_skus",
+    description:
+      "Audits a read-only Microsoft Graph GET /v1.0/subscribedSkus payload or CSV against 620 official Microsoft SKU GUIDs, detecting unassigned shelfware, SPE_F1=F3 traps, and MILP renewal savings.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        payload: {
+          description:
+            "Graph subscribedSkus JSON ({ value: [...] }) or CSV string. Defaults to sample 890-seat holding tenant if omitted.",
+        },
       },
     },
   },
@@ -273,6 +295,31 @@ export async function POST(request: NextRequest) {
           id,
           result: {
             content: [{ type: "text", text: JSON.stringify(adv, null, 2) }],
+          },
+        });
+      }
+
+      if (toolName === "audit_graph_subscribed_skus") {
+        const rawPayload = args.payload ?? SAMPLE_GRAPH_TENANTS[0].payload;
+        const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload);
+        let officialCatalog: OfficialSkuCatalogEntry[] = [];
+        try {
+          const raw = await fs.readFile(
+            path.join(process.cwd(), "db", "microsoft_official_skus_index.json"),
+            "utf-8"
+          );
+          const parsed = JSON.parse(raw);
+          officialCatalog = Array.isArray(parsed.skus) ? parsed.skus : [];
+        } catch {}
+        const report = auditGraphTenantPayload({
+          normalizedSkus,
+          officialCatalog,
+        });
+        return NextResponse.json({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [{ type: "text", text: JSON.stringify(report, null, 2) }],
           },
         });
       }
