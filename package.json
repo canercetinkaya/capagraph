@@ -1,6 +1,6 @@
 {
   "name": "capagraph",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,6 +13,8 @@
     "seed:postgres": "python3 scripts/seed_postgresql.py",
     "build:ontology": "python3 scripts/build_ontology_v1.py",
     "run:agents": "python3 scripts/capagraph_agent_pipeline.py",
+    "run:onboard": "python3 scripts/auto_onboard_vendor_agent.py",
+    "run:autonomous": "python3 scripts/autonomous_orchestrator.py",
     "sync:official": "python3 scripts/official_sync_colab.py",
     "sync:ms-skus": "python3 scripts/ingest_microsoft_official_catalog.py"
   },

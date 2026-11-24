@@ -1,80 +1,392 @@
 {
-  "generated_at": "2026-11-24T13:18:21.554508+00:00",
-  "whitelisted_domains": [
-    "gttb.com",
-    "learn.microsoft.com",
-    "www.crowdstrike.com",
-    "www.forcepoint.com",
-    "www.microsoft.com",
-    "www.okta.com",
-    "www.proofpoint.com",
-    "www.sentinelone.com",
-    "www.trendmicro.com"
-  ],
-  "detected_changes_requiring_mct_review": [],
+  "generated_at": "2026-11-24T23:29:45.611097+00:00",
+  "total_watched_urls": 58,
+  "reachable_verified_urls": 48,
+  "detected_changes_count": 2,
   "sources": [
     {
       "vendor": "microsoft",
-      "topic": "Microsoft Purview Service Description (DLP, Copilot, FLW, Purview Suite)",
+      "topic": "Microsoft Corporation (/en-us/office365/servicedescriptions/microsoft-365-serv)",
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "sha256": "5e13038f51435b02b6f7c776dc51e116fc42b7ea9f70471bcd1e02f45f577c18",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:18.509472+00:00",
-      "sample_excerpt": "Microsoft Purview service description - Service Descriptions | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Lear"
+      "checked_at": "2026-11-24T23:29:26.189598+00:00"
     },
     {
       "vendor": "microsoft",
-      "topic": "MicrosoftPurview DLP for Microsoft 365 Copilot Location",
-      "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
-      "sha256": "ca271b4320df29a5bbaad602d5141a4f07ab44240cd680fda52d964cf8a5cf23",
+      "topic": "Microsoft Corporation (/blog/microsoft-security-blog/introducing-new-security-)",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/introducing-new-security-and-compliance-add-ons-for-microsoft-365-business-premi/4449297",
+      "sha256": "88b9cdd383d47f91c1eeb8d6a1aa7192a1690ab52e787ffdc558c4d4369b0eb8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:18.740768+00:00",
-      "sample_excerpt": "Microsoft Purview DLP for Microsoft 365 Copilot and Cowork | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Learn "
+      "checked_at": "2026-11-24T23:29:32.719530+00:00"
     },
     {
       "vendor": "microsoft",
-      "topic": "Microsoft Defender Service Description",
+      "topic": "Microsoft Corporation (/en-us/office365/servicedescriptions/microsoft-365-serv)",
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description",
       "sha256": "2e1bc6c2a7c8c159b97302a136917e98db482e672d953ec87952cb3548654c48",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:18.951455+00:00",
-      "sample_excerpt": "Microsoft Defender service description - Service Descriptions | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Lea"
+      "checked_at": "2026-11-24T23:29:26.193069+00:00"
     },
     {
       "vendor": "microsoft",
-      "topic": "Microsoft Entra Licensing",
+      "topic": "Microsoft Corporation (/en-us/entra/fundamentals/licensing)",
       "url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
       "sha256": "d002829da9a22626de99d0686de03e951babf404829e73d4eb90ed79f69ea728",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:19.207700+00:00",
-      "sample_excerpt": "Microsoft Entra licensing - Microsoft Entra | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info about Internet Explorer and Microsoft Edge Table of contents Exit editor mode Ask Learn Ask Learn Readi"
+      "checked_at": "2026-11-24T23:29:26.165600+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/mem/intune/fundamentals/intune-add-ons)",
+      "url": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/intune-add-ons",
+      "sha256": "6531736446e063c19923368bd19d1bafc48195a759ab288da6f515349657638e",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.613832+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/microsoftteams/teams-add-on-licensing/microsoft-)",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "sha256": "42671d55e31ca94a4df7be16bc033d9ea20d5cbbf1f3a9db3147652dec287c54",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.440232+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/power-bi/fundamentals/service-features-license-t)",
+      "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type",
+      "sha256": "64cf9a4e3e20c78a9e680ba9b4ba930eb481692486ef34b591ee10b2a8f94687",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.444488+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/copilot/microsoft-365/microsoft-365-copilot-lice)",
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-licensing",
+      "sha256": "1125873e9980dd9b4c3f4a7dcec1ebcdc58a8908a3fa6fd12188503226410b84",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.739412+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/purview/dlp-microsoft365-copilot-location-learn-)",
+      "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
+      "sha256": "ca271b4320df29a5bbaad602d5141a4f07ab44240cd680fda52d964cf8a5cf23",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.752112+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/purview/endpoint-dlp-learn-about)",
+      "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+      "sha256": "53f1b63249f7e6b641c8c44b6110275930401279109801f4c3e439b470456ea5",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.769102+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/purview/sensitivity-labels)",
+      "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels",
+      "sha256": "59c01131d5aaa5235551a3896fd89ceb4ee97b4587599da6ec526008f2db42fb",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.866351+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/purview/ai-m365-copilot)",
+      "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot",
+      "sha256": "aaf66184c86bcd0c026f51000c88342718116d34befa6f3108df118cb6e493cf",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:26.989705+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/mem/intune/fundamentals/licenses)",
+      "url": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/licenses",
+      "sha256": "ea2911036c8d8da09b4779c7bac0f2a728be44b7a385563d8f3e8576ec118f9a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:30.932590+00:00"
+    },
+    {
+      "vendor": "microsoft",
+      "topic": "Microsoft Corporation (/en-us/microsoft-365/backup/backup-overview)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+      "sha256": "253186479d4b4c77cd9f4b3fc37cabcdbd3e4fc80e5fe8736640c71fd05797d2",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:30.714811+00:00"
+    },
+    {
+      "vendor": "slack",
+      "topic": "Slack Technologies, LLC (Salesforce) (/pricing)",
+      "url": "https://slack.com/pricing",
+      "sha256": "31516cdb48a913369d0bdd1926567cbb7e80dad5d3966f44454bb424410c3c3a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:27.475050+00:00"
+    },
+    {
+      "vendor": "zoom",
+      "topic": "Zoom Communications, Inc. (/en/pricing/)",
+      "url": "https://www.zoom.com/en/pricing/",
+      "sha256": "e9e6c4acb51e18f794ceddc305a1a83d7177bcc4ca55f8f2075a9a66d3e7a96d",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:28.347313+00:00"
+    },
+    {
+      "vendor": "zoom",
+      "topic": "Zoom Communications, Inc. (/en/products/voip-phone/)",
+      "url": "https://www.zoom.com/en/products/voip-phone/",
+      "sha256": "b3fbef3a073e92f189620273c8ee89de303cd5c42d5686cf82fa01b54f9dc15f",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:28.095012+00:00"
+    },
+    {
+      "vendor": "veeam",
+      "topic": "Veeam Software Group GmbH (/products/saas/backup-microsoft-office-365.html)",
+      "url": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
+      "sha256": "4c70ad9b10911bbdf7732fdc421947967163c1aaf6ebf218787812232e0fb337",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:28.501323+00:00"
+    },
+    {
+      "vendor": "jamf",
+      "topic": "Jamf Software, LLC (/products/jamf-pro/)",
+      "url": "https://www.jamf.com/products/jamf-pro/",
+      "sha256": "4eed362d38a00a6482cb08219df2638e38e4fe3d9c6b4e6a26da60bdbedaef57",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:28.508883+00:00"
+    },
+    {
+      "vendor": "teamviewer",
+      "topic": "TeamViewer Germany GmbH (/en/integrations/microsoft-intune/)",
+      "url": "https://www.teamviewer.com/en/integrations/microsoft-intune/",
+      "sha256": "214e44ded29bdf322b01234e48bd5016b33d32490f19465b20489e5c4419aab3",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:28.827895+00:00"
+    },
+    {
+      "vendor": "docusign",
+      "topic": "DocuSign, Inc. (/integrations/microsoft)",
+      "url": "https://www.docusign.com/integrations/microsoft",
+      "sha256": "9176d416b1bd2eea76dcbae0e466c7780610bdb40d71a5e7cb47605db41f8255",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:29.308912+00:00"
     },
     {
       "vendor": "gtb",
-      "topic": "GTB Endpoint Enterprise DLP Official Specification",
+      "topic": "GTB Technologies, Inc. (/endpoint-enterprise-dlp/)",
       "url": "https://gttb.com/endpoint-enterprise-dlp/",
       "sha256": "3807611bf750b360a34a2674155751b0c6821187948a6a22fe5bf706be8fb0ca",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:20.418062+00:00",
-      "sample_excerpt": "Endpoint Protector - EDR and DLP for the Enterprise Toggle navigation Products Free Cloud Trial Cloud Data Protection Cloud Data Protect Data Security as a Service Azure Information Protection Box Enterprise DLP Dropbox Enterprise DLP Google for Work Data Loss Prevention Microsoft Teams Data Protection More Compliance &amp; Regulatory Requirements Data Detect and Respond (DDR) Solution Data Loss P"
+      "checked_at": "2026-11-24T23:29:30.257064+00:00"
     },
     {
       "vendor": "crowdstrike",
-      "topic": "CrowdStrike Falcon Insight XDR Official Platform",
+      "topic": "CrowdStrike, Inc. (/en-us/platform/endpoint-security/falcon-insight-xdr/)",
       "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
       "sha256": "98d56ae100643e05afcfe8024b2c14f929443fdf566a02458daebd831620bb8e",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:21.019695+00:00",
-      "sample_excerpt": "Detect and Defeat the Adversary | CrowdStrike Falcon® Insight XDR Skip to Main Content Java4Shell &amp; NGINX2Root: Find exposures, monitor post-exploit activity, and remediate faster with CrowdStrike guidance. Learn more Experienced a breach? Blog Contact us Careers Latest Innovations Platform Platform Cross-Domain Detection &amp; Response Endpoint Security The leader in EPP and EDR, built to sec"
+      "checked_at": "2026-11-24T23:29:30.119566+00:00"
     },
     {
       "vendor": "trendmicro",
-      "topic": "TrendAI Vision One Email and Collaboration Security",
+      "topic": "Trend Micro Incorporated (/en_us/business/products/email-and-collaboration.html)",
       "url": "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
-      "sha256": "c22cdef9708031d5c5481f3b9f0003296f9ab9a95b0401c5308486ddc0855858",
+      "sha256": "508d583ab3017e156af40eedad6286953879ce2c92b3bdfa5f98b12b14f56aa1",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-24T13:18:21.554440+00:00",
-      "sample_excerpt": "--> --> Email and Collaboration Security | TrendAI (US) Skip to main content Join us at Join us at AWS re:Invent AWS re:Invent 0 6 d : 0 2 h : 4 1 m : 3 8 s Shrink exposure time to zero See how Take our threat hunt challenge Learn more Connect with security leaders Connect Under Attack? Support Partners Login Search English (U.S.) English English (U.S.) English (U.K.) Español (España) Español (Méx"
+      "checked_at": "2026-11-24T23:29:30.887872+00:00"
+    },
+    {
+      "vendor": "okta-zscaler",
+      "topic": "Okta, Inc. & Zscaler, Inc. (/products/identity-governance/)",
+      "url": "https://www.okta.com/products/identity-governance/",
+      "sha256": "8a7c253495422adf393de6eaf5745ffadf329c7d3091516f785d8770361e648a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:30.615221+00:00"
+    },
+    {
+      "vendor": "okta-zscaler",
+      "topic": "Okta, Inc. & Zscaler, Inc. (/products-and-solutions/zero-trust-exchange)",
+      "url": "https://www.zscaler.com/products-and-solutions/zero-trust-exchange",
+      "sha256": "999c1d48ad9593f21553d64647e001eeedaf9e3e2790fdd4aa9ee3630f8c274d",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.044977+00:00"
+    },
+    {
+      "vendor": "google-workspace",
+      "topic": "Google LLC (/pricing)",
+      "url": "https://workspace.google.com/pricing",
+      "sha256": "cdf43174ec27f4602fac3b9f87d3aa26a4cb3da8d3d5b772f1b5710aa3240ef5",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:30.875860+00:00"
+    },
+    {
+      "vendor": "google-workspace",
+      "topic": "Google LLC (/a/answer/9646351)",
+      "url": "https://support.google.com/a/answer/9646351",
+      "sha256": "8aa7c9f4e9f192cfa7206746a047444644dedd18d33e76bee297fbd61de9b80a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.220602+00:00"
+    },
+    {
+      "vendor": "dropbox",
+      "topic": "Dropbox, Inc. (/business)",
+      "url": "https://www.dropbox.com/business",
+      "sha256": "527050a7b1524402c1f9e6d22d55cd619b22cb3868ad4ebbfc51bf3f51b87aa1",
+      "changed_since_last_run": true,
+      "checked_at": "2026-11-24T23:29:33.026371+00:00"
+    },
+    {
+      "vendor": "ringcentral",
+      "topic": "RingCentral, Inc. (/office/plansandpricing.html)",
+      "url": "https://www.ringcentral.com/office/plansandpricing.html",
+      "sha256": "843f51e25545030c7dc518cef245bf20935047ac233d29bcf0f82c6445c861ab",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.336255+00:00"
+    },
+    {
+      "vendor": "avepoint",
+      "topic": "AvePoint, Inc. (/products/cloud/backup)",
+      "url": "https://www.avepoint.com/products/cloud/backup",
+      "sha256": "c1b2e237283ba976ed87a235f90e87bf2d003b3815cfe473bf0bcc18dd5f8eb3",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.436469+00:00"
+    },
+    {
+      "vendor": "omnissa",
+      "topic": "Omnissa, LLC (Workspace ONE) (/)",
+      "url": "https://www.omnissa.com/",
+      "sha256": "721c0008a729192c45db4308b160174c513b8ace465172da04a0b27eb0e9a269",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:45.607297+00:00"
+    },
+    {
+      "vendor": "adobe",
+      "topic": "Adobe Inc. (/acrobat/business/integrations/microsoft-office-365.htm)",
+      "url": "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
+      "sha256": "74718a98aadebb3a175900adc8d6dd0dc73c342dff2fe2e4050319a20e000f3a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.590900+00:00"
+    },
+    {
+      "vendor": "uipath",
+      "topic": "UiPath, Inc. (/)",
+      "url": "https://www.uipath.com/",
+      "sha256": "4d6d21d293b8bf0853a2d36966d2c1a845c76ac879bb09d738d2222028b60138",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:31.821819+00:00"
+    },
+    {
+      "vendor": "openai",
+      "topic": "OpenAI OpCo, LLC (/chatgpt/enterprise/)",
+      "url": "https://openai.com/chatgpt/enterprise/",
+      "sha256": "bff4e9dc9df1023918dfcbe297ed2970f457579ebe1b938864ae49a11577811a",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:32.142076+00:00"
+    },
+    {
+      "vendor": "forcepoint",
+      "topic": "Forcepoint LLC (/product/dlp-data-loss-prevention)",
+      "url": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+      "sha256": "1ba10cc28274d7872db49d856f413dd026f60852660b025d00b43731ead28c26",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:32.322308+00:00"
+    },
+    {
+      "vendor": "varonis",
+      "topic": "Varonis Systems, Inc. (/)",
+      "url": "https://www.varonis.com/",
+      "sha256": "5a6ee6ce590ad2cac307cfbdf596a053bbfc7b235062db96eb0276ef087f685e",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:32.482691+00:00"
+    },
+    {
+      "vendor": "paloalto",
+      "topic": "Palo Alto Networks, Inc. (/)",
+      "url": "https://www.paloaltonetworks.com/",
+      "sha256": "af7bf3136b87afe777d6ad2bf168b54f777d83af95eedb8c67389bb97e4bd9c9",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:33.153737+00:00"
+    },
+    {
+      "vendor": "proofpoint",
+      "topic": "Proofpoint, Inc. (/us/products/email-protection)",
+      "url": "https://www.proofpoint.com/us/products/email-protection",
+      "sha256": "41dfe7dd44eed56875ae4bd29f273ae7fab637b78e4dcf136f00dbaa400b0ac9",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:32.846897+00:00"
+    },
+    {
+      "vendor": "netskope",
+      "topic": "Netskope, Inc. (/products/security-service-edge)",
+      "url": "https://www.netskope.com/products/security-service-edge",
+      "sha256": "15197cba7113ab2d868d01784a506c6444cc149685f1a01948ca2cc3180bca4e",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:33.017825+00:00"
+    },
+    {
+      "vendor": "netskope",
+      "topic": "Netskope, Inc. (/products/data-loss-prevention)",
+      "url": "https://www.netskope.com/products/data-loss-prevention",
+      "sha256": "61010ebe06ed42f064aff976a3f7d0b03539a1bf495d5213aa3c3567dd835cf2",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:33.123860+00:00"
+    },
+    {
+      "vendor": "mimecast",
+      "topic": "Mimecast Services Limited (/products/email-security-with-targeted-threat-protectio)",
+      "url": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "sha256": "b4af81e117c03531e9826b293de42ded820e70e6e742c7ff8339f652851cbcfa",
+      "changed_since_last_run": true,
+      "checked_at": "2026-11-24T23:29:33.764225+00:00"
+    },
+    {
+      "vendor": "cyberark",
+      "topic": "CyberArk Software Ltd. (/products/privileged-access-manager/)",
+      "url": "https://www.cyberark.com/products/privileged-access-manager/",
+      "sha256": "f13c14d4cf3dc41ebe7cf531799902b61bc9d0244f4a46236ea87c2c0513d063",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:33.652614+00:00"
+    },
+    {
+      "vendor": "sailpoint",
+      "topic": "SailPoint Technologies, Inc. (/products/identity-security-cloud)",
+      "url": "https://www.sailpoint.com/products/identity-security-cloud",
+      "sha256": "621026874a54e23003daf72b7f854dea6f08efc3c94b242085474886ddfbe800",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:33.754570+00:00"
+    },
+    {
+      "vendor": "sophos",
+      "topic": "Sophos Ltd. (/en-us/products/endpoint-antivirus)",
+      "url": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "sha256": "103e1ae5f4ba6dd11a0ac60aa0a34f44a2f00126f4d1e9a7e1e5b281395f7045",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:34.042344+00:00"
+    },
+    {
+      "vendor": "cloudflare",
+      "topic": "Cloudflare, Inc. (/zero-trust/)",
+      "url": "https://www.cloudflare.com/zero-trust/",
+      "sha256": "6d8f49d496223b4ecfcc1b1bd608fb8b69bff3f461f1ba76529c5aeeb66aca02",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:34.147359+00:00"
+    },
+    {
+      "vendor": "ninjaone",
+      "topic": "NinjaOne, LLC (/endpoint-management/)",
+      "url": "https://www.ninjaone.com/endpoint-management/",
+      "sha256": "54c42da210a9c3ba10dd835c25abfaac4374013c931cf1b42d79e6b468b5d301",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:34.118527+00:00"
+    },
+    {
+      "vendor": "atlassian",
+      "topic": "Atlassian Corporation (/enterprise/cloud)",
+      "url": "https://www.atlassian.com/enterprise/cloud",
+      "sha256": "e4f48c0dfd3e5e5cb55cefe530c69c6462344847d709ea09d0fd3d507f613b18",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-24T23:29:34.675392+00:00"
     }
   ]
 }

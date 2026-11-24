@@ -14,7 +14,7 @@ async function readDbJsonSafe(fileName: string) {
 }
 
 export async function GET() {
-  const [dbStatus, ontology, skuIndex, roadmap, benchmark, milpReport] =
+  const [dbStatus, ontology, skuIndex, roadmap, benchmark, milpReport, autoLedger] =
     await Promise.all([
       checkPostgresConnectivity(),
       readDbJsonSafe("ontology_v1.json"),
@@ -22,15 +22,24 @@ export async function GET() {
       readDbJsonSafe("microsoft_roadmap_snapshot.json"),
       readDbJsonSafe("accuracy_benchmark_report.json"),
       readDbJsonSafe("milp_verification_report.json"),
+      readDbJsonSafe("autonomous_sync_ledger.json"),
     ]);
 
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "1.1.0",
+    version: "1.2.0",
     phase:
-      "Capagraph v1.1 — 34 Tier-A Ecosystem Vendors, MILP Solver, Neuro-Symbolic Advisor & Graph Tenant Audit",
+      "Capagraph v1.2 — Zero-Touch Autonomous Multi-Agent Orchestrator Active (Daily 03:15 UTC)",
     storage: dbStatus,
+    autonomousOrchestrator: autoLedger
+      ? {
+          mode: autoLedger.mode,
+          scheduleCron: autoLedger.scheduleCron,
+          lastCompletedAt: autoLedger.completedAt,
+          autoDeployApproved: autoLedger.autoDeployApproved,
+        }
+      : null,
     metrics: {
       ontologyDomains: ontology?.stats?.domains ?? 12,
       ontologyTotalGraphNodes: ontology?.stats?.totalOntologyGraphNodes ?? 237,

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-24T14:07:52.619911+00:00",
-  "totalRoadmapFeaturesTracked": 2401,
+  "generatedAt": "2026-11-24T23:29:25.489063+00:00",
+  "totalRoadmapFeaturesTracked": 2397,
   "items": [
     {
       "id": 581967,
@@ -4078,18 +4078,6 @@
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=502530"
     },
     {
-      "id": 502543,
-      "title": "Microsoft Copilot (Microsoft 365): [Copilot Extensibility] Users can explore third-party content in Copilot chat with deep citations and side-by-side previews",
-      "description": "Drive Copilot chat engagement for 3P content via deep citations, inline citations, side by side preview experiences. Note: This roadmap item is no longer accurate and will be removed from the roadmap. We apologize for any inconvenience.",
-      "status": "Cancelled",
-      "gaDate": "March CY2026",
-      "modified": "2026-11-06",
-      "products": [
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=502543"
-    },
-    {
       "id": 502542,
       "title": "Microsoft Copilot (Microsoft 365): [Copilot Extensibility] Improve discovery of Champion connector prompts for Users",
       "description": "Improve discovery of Champion connector prompts - inline suggestive pre &amp; post prompts, prompt library.",
@@ -4273,6 +4261,18 @@
         "Dynamics 365 Commerce"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577748"
+    },
+    {
+      "id": 577544,
+      "title": "Microsoft 365: [Education] Microsoft Learning Zone - Improve Lesson Insights",
+      "description": "See where your class is struggling and which students need support, with lesson-level results for every student. Aggregated responses show the mistakes many students made in a lesson. You can then open each student's answers to plan targeted follow-up. #education",
+      "status": "In development",
+      "gaDate": "December CY2026",
+      "modified": "2026-11-05",
+      "products": [
+        "Microsoft 365"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577544"
     }
   ]
 }

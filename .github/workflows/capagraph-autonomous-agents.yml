@@ -1,0 +1,72 @@
+name: Capagraph Zero-Touch Autonomous Multi-Agent Sync
+
+on:
+  schedule:
+    # Runs automatically every day at 03:15 UTC (06:15 TRT) — zero manual intervention required
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: capagraph-autonomous-sync
+  cancel-in-progress: false
+
+jobs:
+  autonomous-intelligence-cycle:
+    name: 4-Agent Sync + Dual Critic Gate + Zero-Touch Auto-Promote
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Execute Autonomous Multi-Agent Orchestrator (GitHub Models gpt-4o-mini / Gemini / Azure OpenAI)
+        env:
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+        run: python3 scripts/autonomous_orchestrator.py
+
+      - name: Sync Verified Graph to PostgreSQL (When DATABASE_URL Secret is Active)
+        if: ${{ env.DATABASE_URL != '' }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run seed:postgres
+
+      - name: Pre-Promotion Production Build Gate (Next.js 16 + TypeScript + ESLint)
+        run: npx tsc --noEmit && npm run lint && npm run build
+
+      - name: Zero-Touch Auto-Commit & Deploy Verified Knowledge Graph Updates
+        run: |
+          git config user.name "capagraph-autonomous-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add db/
+          if git diff --cached --quiet; then
+            echo "No knowledge graph changes to commit."
+          else
+            git commit -m "chore(autonomous-agents): sync verified M365 SKUs, roadmap & vendor facts [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

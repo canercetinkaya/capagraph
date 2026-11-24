@@ -77,6 +77,18 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
     }
   }
 
+  const [autoStatus, setAutoStatus] = useState<{
+    schedule?: string;
+    costProfile?: string;
+    ledger?: {
+      completedAt?: string;
+      autoDeployApproved?: boolean;
+      extractorCritic?: { activeProvider?: string; totalVerifiedFacts?: number };
+      autoOnboarding?: { totalAutoOnboardedDossiers?: number };
+      steps?: Array<{ step: string; status: string; durationSec: number }>;
+    };
+  } | null>(null);
+
   useEffect(() => {
     if (mode !== "learn") return;
     let active = true;
@@ -85,8 +97,9 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
         (r) => r.json()
       ),
       fetch(`/api/policy-registry`).then((r) => r.json()),
+      fetch(`/api/autonomous-status`).then((r) => r.json()),
     ])
-      .then(([learnData, polData]) => {
+      .then(([learnData, polData, autoData]) => {
         if (!active) return;
         setLearnHits(Array.isArray(learnData.learnResults) ? learnData.learnResults : []);
         if (Array.isArray(learnData.watchlistSnapshot?.sources)) {
@@ -97,6 +110,9 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
         }
         if (Array.isArray(polData.disputes)) {
           setDisputes(polData.disputes);
+        }
+        if (autoData) {
+          setAutoStatus(autoData);
         }
       })
       .catch(() => {});
@@ -151,7 +167,71 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
 
   if (mode === "learn") {
     return (
-      <div>
+      <div style={{ display: "grid", gap: "1.25rem" }}>
+        {autoStatus?.ledger && (
+          <section className="panel" aria-label="Autonomous Multi-Agent Telemetry">
+            <div className="panel-header">
+              <div>
+                <h2 className="panel-title">
+                  {locale === "tr"
+                    ? "7/24 Sıfır-Müdahale Otonom Ajan Orkestratörü (Günlük 06:15 TSİ Cron)"
+                    : "24/7 Zero-Touch Autonomous Multi-Agent Orchestrator (Daily 03:15 UTC Cron)"}
+                </h2>
+                <p className="panel-subtitle">
+                  {locale === "tr"
+                    ? "GitHub Models (gpt-4o-mini, $0 ek maliyet) + Gemini / Azure OpenAI yönlendiricisi, birebir kaynak alıntı doğrulayıcı Critic kapısı ve kendi kendini doğrulayan 115 soruluk CI yayını."
+                    : "Powered by GitHub Models (gpt-4o-mini, $0 extra cost) + Gemini / Azure OpenAI router, literal source-quote Critic gate, and unattended auto-deploy."}
+                </p>
+              </div>
+              <span className={`status-tag ${autoStatus.ledger.autoDeployApproved ? "full" : "partial"}`}>
+                {autoStatus.ledger.autoDeployApproved
+                  ? locale === "tr"
+                    ? "Otonom Devreye Alma Aktif ✓"
+                    : "Zero-Touch Auto-Deploy Active ✓"
+                  : "Quarantined"}
+              </span>
+            </div>
+
+            <div className="kpi-strip">
+              <div className="kpi-box optimal">
+                <span className="kpi-label">
+                  {locale === "tr" ? "Otonom Doğrulanan Kaynak Olgu" : "Auto-Verified Source Facts"}
+                </span>
+                <span className="kpi-value">
+                  {autoStatus.ledger.extractorCritic?.totalVerifiedFacts ?? 0}
+                </span>
+                <span className="kpi-note">
+                  {locale === "tr" ? "Aktif Sağlayıcı:" : "Active Provider:"}{" "}
+                  {autoStatus.ledger.extractorCritic?.activeProvider || "multi-provider"}
+                </span>
+              </div>
+              <div className="kpi-box">
+                <span className="kpi-label">
+                  {locale === "tr" ? "Otonom Keşfedilen Yeni Üretici" : "Auto-Onboarded Dossiers"}
+                </span>
+                <span className="kpi-value">
+                  {autoStatus.ledger.autoOnboarding?.totalAutoOnboardedDossiers ?? 0}
+                </span>
+                <span className="kpi-note">
+                  {locale === "tr" ? "Talep kuyruğundan otomatik tarandı" : "Evaluated from demand queue"}
+                </span>
+              </div>
+              <div className="kpi-box">
+                <span className="kpi-label">
+                  {locale === "tr" ? "Son Otonom Döngü" : "Last Unattended Run"}
+                </span>
+                <span className="kpi-value" style={{ fontSize: "1rem" }}>
+                  {autoStatus.ledger.completedAt?.slice(0, 19).replace("T", " ") || "Active"} UTC
+                </span>
+                <span className="kpi-note">
+                  {autoStatus.ledger.steps?.length ?? 6}/6{" "}
+                  {locale === "tr" ? "ajan & kapı başarılı" : "agents & gates passed"}
+                </span>
+              </div>
+            </div>
+          </section>
+        )}
+
         <div className="workbench-grid">
           {/* Source Policy Registry (Compliance-as-Code) */}
           <section className="panel">

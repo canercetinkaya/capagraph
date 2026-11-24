@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""
+Capagraph Best Price-Performance Multi-Provider LLM Router (scripts/lib/llm_router.py)
+
+Provider Priority (Zero-Cost / Highest ROI First):
+  1. GitHub Models API (models.inference.ai.azure.com -> gpt-4o-mini) using built-in
+     GITHUB_TOKEN in GitHub Actions ($0 extra cost, zero manual key management).
+  2. Google Gemini API (generativelanguage.googleapis.com -> gemini-2.5-flash) via
+     GEMINI_API_KEY (ultra-fast, massive context, AI Pro friendly).
+  3. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY (MCT credit).
+  4. Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+from typing import Any
+
+
+def detect_active_provider() -> str:
+    if os.getenv("AZURE_OPENAI_ENDPOINT") and os.getenv("AZURE_OPENAI_API_KEY"):
+        return "azure_openai"
+    if os.getenv("GEMINI_API_KEY"):
+        return "google_gemini_flash"
+    if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN"):
+        return "github_models_gpt4o_mini"
+    return "deterministic_extractive_fallback"
+
+
+def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        obj = json.loads(cleaned)
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        match = re.search(r"\{[\s\S]*\}", cleaned)
+        if match:
+            try:
+                obj = json.loads(match.group(0))
+                return obj if isinstance(obj, dict) else None
+            except Exception:
+                return None
+    return None
+
+
+def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 25) -> tuple[dict[str, Any] | None, str]:
+    """
+    Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
+    Returns (parsed_json_dict_or_None, provider_used).
+    """
+    # 1. Azure OpenAI (when explicitly configured on MCT / Production)
+    az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
+    az_key = os.getenv("AZURE_OPENAI_API_KEY", "")
+    az_deploy = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini")
+    if az_endpoint and az_key:
+        url = f"{az_endpoint}/openai/deployments/{az_deploy}/chat/completions?api-version=2024-08-01-preview"
+        payload = {
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "api-key": az_key},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, "azure_openai"
+        except Exception:
+            pass
+
+    # 2. Google Gemini 2.5 Flash (AI Pro / Gemini API)
+    gemini_key = os.getenv("GEMINI_API_KEY", "")
+    if gemini_key:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+        payload = {
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": {
+                "temperature": 0.0,
+                "responseMimeType": "application/json",
+            },
+        }
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, "google_gemini_flash"
+        except Exception:
+            pass
+
+    # 3. GitHub Models API (gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
+    gh_token = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    if gh_token:
+        url = "https://models.inference.ai.azure.com/chat/completions"
+        payload = {
+            "model": "gpt-4o-mini",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {gh_token}",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, "github_models_gpt4o_mini"
+        except Exception:
+            pass
+
+    return None, "deterministic_extractive_fallback"

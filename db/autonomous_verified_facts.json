@@ -1,0 +1,64 @@
+{
+  "updatedAt": "2026-11-24T23:29:45.619099+00:00",
+  "activeProvider": "deterministic_extractive_fallback",
+  "totalVerifiedFacts": 4,
+  "newlyPromotedInLastRun": 4,
+  "facts": [
+    {
+      "vendorSlug": "microsoft",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "MICROSOFT resmi dokümanı (/en-us/mem/intune/fundamentals/licenses) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official MICROSOFT documentation (/en-us/mem/intune/fundamentals/licenses) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/licenses",
+      "sourceSha256": "ea2911036c8d8da09b4779c7bac0f2a728be44b7a385563d8f3e8576ec118f9a",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:29:45.614052+00:00"
+    },
+    {
+      "vendorSlug": "microsoft",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "MICROSOFT resmi dokümanı (/en-us/microsoft-365/backup/backup-overv) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official MICROSOFT documentation (/en-us/microsoft-365/backup/backup-overv) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+      "sourceSha256": "253186479d4b4c77cd9f4b3fc37cabcdbd3e4fc80e5fe8736640c71fd05797d2",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:29:45.615801+00:00"
+    },
+    {
+      "vendorSlug": "dropbox",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "DROPBOX resmi dokümanı (/business) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official DROPBOX documentation (/business) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.dropbox.com/business",
+      "sourceSha256": "527050a7b1524402c1f9e6d22d55cd619b22cb3868ad4ebbfc51bf3f51b87aa1",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:29:45.617798+00:00"
+    },
+    {
+      "vendorSlug": "mimecast",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "MIMECAST resmi dokümanı (/products/email-security-with-targeted-t) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official MIMECAST documentation (/products/email-security-with-targeted-t) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "sourceSha256": "b4af81e117c03531e9826b293de42ded820e70e6e742c7ff8339f652851cbcfa",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-24T23:29:45.619086+00:00"
+    }
+  ]
+}
