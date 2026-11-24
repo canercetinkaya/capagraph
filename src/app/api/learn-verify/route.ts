@@ -31,7 +31,6 @@ export async function GET(request: NextRequest) {
       )}&locale=en-us&$top=6`;
       const res = await fetch(apiUrl, {
         headers: { Accept: "application/json" },
-        next: { revalidate: 3600 },
       });
       if (!res.ok) {
         throw new Error(`Microsoft Learn API HTTP ${res.status}`);

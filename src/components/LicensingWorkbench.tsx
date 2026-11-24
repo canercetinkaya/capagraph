@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   AudienceLens,
   CAPABILITIES,
@@ -19,6 +20,18 @@ import OfficialSyncAndMcpView from "./OfficialSyncAndMcpView";
 
 type ActiveTab = "optimizer" | "matrix" | "official_catalog" | "learn" | "mcp";
 
+interface SavedScenarioRecord {
+  id: string;
+  label: string;
+  savedAt: string;
+  agreementMode: AgreementMode;
+  personas: WorkforcePersona[];
+  competitorSelections: Record<string, CompetitorAction>;
+  requiredCapabilities: string[];
+}
+
+const STORAGE_KEY = "capagraph_saved_scenarios_v1";
+
 function formatUsd(val: number): string {
   return `$${Math.round(val).toLocaleString("en-US")}`;
 }
@@ -32,6 +45,7 @@ export default function LicensingWorkbench() {
   const [selectedPresetId, setSelectedPresetId] = useState<string>(defaultPreset.id);
   const [agreementMode, setAgreementMode] = useState<AgreementMode>("ea_enterprise");
   const [copiedPitch, setCopiedPitch] = useState<boolean>(false);
+  const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
 
   const [personas, setPersonas] = useState<WorkforcePersona[]>(defaultPreset.personas);
   const [competitorSelections, setCompetitorSelections] = useState<
@@ -41,6 +55,108 @@ export default function LicensingWorkbench() {
     defaultPreset.requiredCapabilities
   );
   const [privatePriceOverrides, setPrivatePriceOverrides] = useState<Record<string, number>>({});
+
+  const [savedScenarios, setSavedScenarios] = useState<SavedScenarioRecord[]>([]);
+  const [scenarioTitleInput, setScenarioTitleInput] = useState<string>("");
+
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) setSavedScenarios(parsed);
+        }
+      } catch {}
+
+      const params = new URLSearchParams(window.location.search);
+      const focusComp = params.get("focus");
+      const encodedScenario = params.get("scenario");
+
+      if (encodedScenario) {
+        try {
+          const jsonStr = decodeURIComponent(escape(window.atob(encodedScenario)));
+          const payload = JSON.parse(jsonStr);
+          if (Array.isArray(payload.p) && payload.c && Array.isArray(payload.r)) {
+            setSelectedPresetId("shared");
+            setPersonas(payload.p);
+            setCompetitorSelections(payload.c);
+            setRequiredCapabilities(payload.r);
+            if (payload.m === "csp_hybrid_cap" || payload.m === "ea_enterprise") {
+              setAgreementMode(payload.m);
+            }
+          }
+        } catch {}
+      } else if (focusComp && COMPETITOR_PRODUCTS.some((c) => c.id === focusComp)) {
+        const comp = COMPETITOR_PRODUCTS.find((c) => c.id === focusComp)!;
+        const action: CompetitorAction =
+          comp.relationship === "fills_native_gap" ||
+          comp.relationship === "integrates_enhances"
+            ? "keep"
+            : "migrate";
+        setSelectedPresetId("custom");
+        setCompetitorSelections((prev) => ({ ...prev, [focusComp]: action }));
+      }
+    });
+  }, []);
+
+  const result = useMemo(
+    () =>
+      runDeterministicOptimizer({
+        personas,
+        competitorSelections,
+        requiredCapabilities,
+        agreementMode,
+        privatePriceOverrides,
+      }),
+    [personas, competitorSelections, requiredCapabilities, agreementMode, privatePriceOverrides]
+  );
+
+  function saveCurrentScenario() {
+    const label =
+      scenarioTitleInput.trim() ||
+      `${locale === "tr" ? "Müşteri Senaryosu" : "Client Scenario"} (${result.totalSeats} seats)`;
+    const nextItem: SavedScenarioRecord = {
+      id: `sc-${Date.now()}`,
+      label,
+      savedAt: new Date().toISOString().slice(0, 10),
+      agreementMode,
+      personas,
+      competitorSelections,
+      requiredCapabilities,
+    };
+    const updated = [nextItem, ...savedScenarios].slice(0, 15);
+    setSavedScenarios(updated);
+    setScenarioTitleInput("");
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    } catch {}
+  }
+
+  function loadSavedScenario(id: string) {
+    const found = savedScenarios.find((s) => s.id === id);
+    if (!found) return;
+    setSelectedPresetId("saved");
+    setAgreementMode(found.agreementMode);
+    setPersonas(found.personas);
+    setCompetitorSelections(found.competitorSelections);
+    setRequiredCapabilities(found.requiredCapabilities);
+  }
+
+  function copyShareableScenarioLink() {
+    // Privacy-by-design: privatePriceOverrides are NEVER included in shared URLs
+    const compact = {
+      m: agreementMode,
+      p: personas,
+      c: competitorSelections,
+      r: requiredCapabilities,
+    };
+    const encoded = window.btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+    const shareUrl = `${window.location.origin}/?scenario=${encodeURIComponent(encoded)}`;
+    navigator.clipboard?.writeText(shareUrl);
+    setCopiedShareUrl(true);
+    setTimeout(() => setCopiedShareUrl(false), 2500);
+  }
 
   function loadPreset(presetId: string) {
     const found = SCENARIO_PRESETS.find((p) => p.id === presetId);
@@ -103,18 +219,6 @@ export default function LicensingWorkbench() {
       prev.includes(capId) ? prev.filter((id) => id !== capId) : [...prev, capId]
     );
   }
-
-  const result = useMemo(
-    () =>
-      runDeterministicOptimizer({
-        personas,
-        competitorSelections,
-        requiredCapabilities,
-        agreementMode,
-        privatePriceOverrides,
-      }),
-    [personas, competitorSelections, requiredCapabilities, agreementMode, privatePriceOverrides]
-  );
 
   function copyPartnerExecutiveBrief() {
     const lines = [
@@ -217,6 +321,20 @@ export default function LicensingWorkbench() {
               </button>
             </nav>
 
+            <Link
+              id="nav-compare-index"
+              href="/compare"
+              className="btn-secondary"
+              style={{
+                textDecoration: "none",
+                fontSize: "0.78rem",
+                padding: "0.38rem 0.72rem",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {locale === "tr" ? "Karşılaştırma Dizini (24+)" : "Compare Index (24+)"}
+            </Link>
+
             <div className="lang-switch" role="group" aria-label="Language switch">
               <button
                 id="lang-tr"
@@ -240,6 +358,22 @@ export default function LicensingWorkbench() {
       </header>
 
       <main className="main-shell">
+        <div className="print-only-header">
+          <div style={{ fontSize: "1.2rem", fontWeight: 800 }}>
+            Capagraph (capagraph.com) —{" "}
+            {locale === "tr"
+              ? "Kaynak Doğrulamalı Kurumsal Lisans & Mimari Teklif Özeti"
+              : "Source-Verified Enterprise Licensing & Architecture Proposal"}
+          </div>
+          <div style={{ fontSize: "0.85rem", marginTop: "0.25rem", color: "#334155" }}>
+            {locale === "tr" ? "Toplam Kapsam" : "Total Scope"}: {result.totalSeats}{" "}
+            {locale === "tr" ? "Kullanıcı" : "Seats"} ·{" "}
+            {agreementMode === "ea_enterprise"
+              ? "Enterprise Agreement (EA / MCA-E)"
+              : "CSP / Hybrid 300-Seat Business Cap"}
+          </div>
+        </div>
+
         <div className="hero-banner">
           <div className="hero-copy">
             <h1>
@@ -313,9 +447,86 @@ export default function LicensingWorkbench() {
               ))}
             </div>
 
+            <div className="workspace-action-bar" role="region" aria-label="Scenario workspace actions">
+              <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                <input
+                  id="scenario-title-input"
+                  type="text"
+                  className="search-input"
+                  style={{ minWidth: "210px", padding: "0.42rem 0.68rem", fontSize: "0.82rem" }}
+                  value={scenarioTitleInput}
+                  onChange={(e) => setScenarioTitleInput(e.target.value)}
+                  placeholder={
+                    locale === "tr"
+                      ? "Senaryo adı (ör. Holding 2026 Yenileme)..."
+                      : "Scenario title (e.g. Q3 EA Renewal)..."
+                  }
+                />
+                <button
+                  id="btn-save-scenario"
+                  type="button"
+                  className="btn-secondary"
+                  onClick={saveCurrentScenario}
+                >
+                  {locale === "tr" ? "Senaryoyu Kaydet" : "Save Scenario"}
+                </button>
+
+                {savedScenarios.length > 0 && (
+                  <select
+                    id="select-saved-scenario"
+                    aria-label={locale === "tr" ? "Kayıtlı senaryolar" : "Saved scenarios"}
+                    className="search-input"
+                    style={{ minWidth: "190px", padding: "0.42rem 0.65rem", fontSize: "0.82rem" }}
+                    defaultValue=""
+                    onChange={(e) => {
+                      if (e.target.value) loadSavedScenario(e.target.value);
+                    }}
+                  >
+                    <option value="">
+                      {locale === "tr"
+                        ? `Kayıtlı Senaryo Yükle (${savedScenarios.length})`
+                        : `Load Saved Scenario (${savedScenarios.length})`}
+                    </option>
+                    {savedScenarios.map((sc) => (
+                      <option key={sc.id} value={sc.id}>
+                        {sc.label} ({sc.savedAt})
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
+              <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
+                <button
+                  id="btn-share-scenario"
+                  type="button"
+                  className="btn-secondary"
+                  onClick={copyShareableScenarioLink}
+                >
+                  {copiedShareUrl
+                    ? locale === "tr"
+                      ? "Link Kopyalandı (Özel Fiyatlar Hariç)"
+                      : "Link Copied (Private Prices Excluded)"
+                    : locale === "tr"
+                      ? "Paylaşılabilir Senaryo Linki"
+                      : "Copy Shareable Scenario Link"}
+                </button>
+                <button
+                  id="btn-print-proposal"
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => window.print()}
+                >
+                  {locale === "tr"
+                    ? "PDF / Yazdırılabilir Teklif"
+                    : "Print / PDF Proposal"}
+                </button>
+              </div>
+            </div>
+
             <div className="workbench-grid">
               {/* LEFT INPUT COLUMN */}
-              <div>
+              <div className="no-print-col">
                 <section className="panel" aria-labelledby="personas-heading">
                   <div className="panel-header">
                     <div>
