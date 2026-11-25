@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -15,15 +16,14 @@ interface Props {
 }
 
 const MATRIX_SKU_COLUMNS = [
-  { id: "m365-f1", label: "M365 F1 ($2.25)" },
-  { id: "m365-f3", label: "M365 F3 ($8)" },
-  { id: "m365-f3+flw", label: "F3 + Purview FLW ($13.5)" },
-  { id: "o365-e1", label: "O365 E1 ($10)" },
-  { id: "m365-bp", label: "Bus. Prem ($22)" },
-  { id: "m365-e3", label: "M365 E3 ($39)" },
-  { id: "m365-e3+purview", label: "E3 + Purview Suite ($51)" },
-  { id: "m365-e5", label: "M365 E5 ($60)" },
-  { id: "m365-e7", label: "M365 E7 ($99)" },
+  { id: "m365-f1", label: "M365 F1", price: "$2.25" },
+  { id: "m365-f3", label: "M365 F3", price: "$8" },
+  { id: "m365-f3+flw", label: "F3 + Purview", price: "$13.5" },
+  { id: "m365-bp", label: "Bus. Prem", price: "$22" },
+  { id: "m365-e3", label: "M365 E3", price: "$39" },
+  { id: "m365-e3+purview", label: "E3 + Purview", price: "$51" },
+  { id: "m365-e5", label: "M365 E5", price: "$60" },
+  { id: "m365-e7", label: "M365 E7", price: "$99" },
 ];
 
 function rankLevel(level: SupportLevel): number {
@@ -33,14 +33,14 @@ function rankLevel(level: SupportLevel): number {
 }
 
 function levelBadgeLabel(level: SupportLevel, locale: Locale): string {
-  if (level === "full") return locale === "tr" ? "Tam Destek" : "Full";
-  if (level === "partial") return locale === "tr" ? "Kısmi / Sınırlı" : "Partial";
-  return locale === "tr" ? "Yok" : "None";
+  if (level === "full") return locale === "tr" ? "Tam" : "Full";
+  if (level === "partial") return locale === "tr" ? "Kısmi" : "Partial";
+  return "—";
 }
 
 export default function CapabilityMatrixView({ locale }: Props) {
   const [selectedCategory, setSelectedCategory] = useState<CapabilityCategory | "all">("all");
-  const [selectedCompetitorId, setSelectedCompetitorId] = useState<string>("gtb-dlp");
+  const [selectedCompetitorId, setSelectedCompetitorId] = useState<string>("crowdstrike-falcon");
   const [onlyCopilotCritical, setOnlyCopilotCritical] = useState<boolean>(false);
   const [inspectedCell, setInspectedCell] = useState<{
     title: string;
@@ -91,16 +91,14 @@ export default function CapabilityMatrixView({ locale }: Props) {
       } else {
         setDisputeFeedback(
           locale === "tr"
-            ? `Kanıt kaydı denetim kuyruğuna alındı (${data.submission.id}) ✓`
-            : `Evidence logged into editorial audit queue (${data.submission.id}) ✓`
+            ? `Kanıt kaydı alındı (${data.submission.id}) ✓`
+            : `Evidence logged (${data.submission.id}) ✓`
         );
         setEvidenceUrlInput("");
         setClaimSummaryInput("");
       }
     } catch {
-      setDisputeFeedback(
-        locale === "tr" ? "Bağlantı hatası oluştu." : "Network error submitting evidence."
-      );
+      setDisputeFeedback(locale === "tr" ? "Bağlantı hatası." : "Network error.");
     }
   }
 
@@ -133,7 +131,9 @@ export default function CapabilityMatrixView({ locale }: Props) {
     const entry = cap.skuSupport[colId];
     return {
       level: entry?.level || "none",
-      note: entry?.note[locale] || (locale === "tr" ? "Bu pakette yer almaz." : "Not included in this plan."),
+      note:
+        entry?.note[locale] ||
+        (locale === "tr" ? "Bu pakette yer almaz." : "Not included in this plan."),
       url: entry?.citationUrl || "https://learn.microsoft.com/",
     };
   }
@@ -143,30 +143,23 @@ export default function CapabilityMatrixView({ locale }: Props) {
       <div className="panel-header">
         <div>
           <h2 id="matrix-heading" className="panel-title">
-            {locale === "tr"
-              ? "Resmi Kaynak Doğrulamalı M365 Paket & Rakip Yetenek Matrisi"
-              : "Official-Citation M365 Plan & Competitor Capability Matrix"}
+            {locale === "tr" ? "Ürün & Paket Karşılaştırma Matrisi" : "Product & Plan Comparison Matrix"}
           </h2>
           <p className="panel-subtitle">
             {locale === "tr"
-              ? "Herhangi bir hücreye tıklayarak ilgili özelliğin resmi Microsoft Learn veya üretici doküman kanıtını inceleyebilir ya da resmi HTTPS kanıtıyla düzeltme bildirebilirsiniz."
-              : "Click any cell to inspect verified official vendor documentation or submit an auditable HTTPS evidence update."}
+              ? "Detay ve resmi doküman kanıtı için herhangi bir kutucuğa tıklayın."
+              : "Click any status badge to inspect the architectural note and official source."}
           </p>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
-          <label
-            htmlFor="competitor-compare-select"
-            style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--ink-secondary)" }}
-          >
-            {locale === "tr" ? "Karşılaştırılan Rakip:" : "Compared Competitor:"}
-          </label>
           <select
             id="competitor-compare-select"
+            aria-label={locale === "tr" ? "Karşılaştırılan Ürün" : "Compared Product"}
             value={selectedCompetitorId}
             onChange={(e) => setSelectedCompetitorId(e.target.value)}
             className="persona-name-input"
-            style={{ minWidth: "230px" }}
+            style={{ minWidth: "240px" }}
           >
             {COMPETITOR_PRODUCTS.map((comp) => (
               <option key={comp.id} value={comp.id}>
@@ -174,25 +167,32 @@ export default function CapabilityMatrixView({ locale }: Props) {
               </option>
             ))}
           </select>
+          <Link
+            href={`/compare/${selectedCompetitor.id}-vs-microsoft-365`}
+            className="btn-secondary"
+            style={{ textDecoration: "none" }}
+          >
+            {locale === "tr" ? "Özet Kartı Aç ↗" : "Full Summary ↗"}
+          </Link>
         </div>
       </div>
 
-      <div className="matrix-toolbar">
+      <div className="matrix-toolbar" style={{ marginBottom: "0.85rem" }}>
         <div className="filter-pills">
           <button
             id="filter-cat-all"
             type="button"
-            className={`btn-secondary ${selectedCategory === "all" ? "active" : ""}`}
+            className={`template-pill ${selectedCategory === "all" ? "active" : ""}`}
             onClick={() => setSelectedCategory("all")}
           >
-            {locale === "tr" ? "Tüm Yetenekler" : "All Capabilities"}
+            {locale === "tr" ? "Tümü" : "All"}
           </button>
           {(Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map((catKey) => (
             <button
               key={catKey}
               id={`filter-cat-${catKey}`}
               type="button"
-              className={`btn-secondary ${selectedCategory === catKey ? "active" : ""}`}
+              className={`template-pill ${selectedCategory === catKey ? "active" : ""}`}
               onClick={() => setSelectedCategory(catKey)}
             >
               {CATEGORY_LABELS[catKey][locale]}
@@ -207,20 +207,18 @@ export default function CapabilityMatrixView({ locale }: Props) {
             checked={onlyCopilotCritical}
             onChange={(e) => setOnlyCopilotCritical(e.target.checked)}
           />
-          {locale === "tr" ? "Yalnızca Copilot İçin Kritik Olanlar" : "Copilot-Critical Only"}
+          {locale === "tr" ? "Copilot İçin Kritik" : "Copilot-Critical"}
         </label>
       </div>
 
       {inspectedCell && (
-        <div className="citation-drawer" role="region" aria-live="polite">
+        <div className="citation-drawer" role="region" aria-live="polite" style={{ marginBottom: "1rem", marginTop: 0 }}>
           <div className="delta-top">
             <div>
-              <strong>{inspectedCell.title}</strong> —{" "}
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.82rem" }}>
-                {inspectedCell.columnName}
-              </span>
+              <strong>{inspectedCell.title}</strong> ·{" "}
+              <span style={{ color: "var(--ink-secondary)" }}>{inspectedCell.columnName}</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
               <span className={`status-tag ${inspectedCell.level}`}>
                 {levelBadgeLabel(inspectedCell.level, locale)}
               </span>
@@ -233,9 +231,7 @@ export default function CapabilityMatrixView({ locale }: Props) {
                   setDisputeFeedback("");
                 }}
               >
-                {locale === "tr"
-                  ? "Kanıt Gönder / Güncelleme Bildir"
-                  : "Submit Official Evidence / Dispute"}
+                {locale === "tr" ? "Düzeltme Bildir" : "Report Update"}
               </button>
               <button
                 id="close-citation-drawer"
@@ -246,133 +242,110 @@ export default function CapabilityMatrixView({ locale }: Props) {
                   setShowDisputeForm(false);
                 }}
               >
-                {locale === "tr" ? "Kapat" : "Close"}
+                ×
               </button>
             </div>
           </div>
-          <p className="rationale-text" style={{ color: "var(--ink-primary)" }}>
+          <p className="rationale-text" style={{ color: "var(--ink-primary)", margin: "0.45rem 0" }}>
             {inspectedCell.note}
           </p>
-          <div className="citation-links">
-            <a
-              href={inspectedCell.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="doc-link"
-            >
-              {locale === "tr" ? "Resmi Dokümanı Aç ↗ " : "Open Official Documentation ↗ "}
-              ({inspectedCell.url})
-            </a>
-          </div>
+          <a
+            href={inspectedCell.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="doc-link"
+          >
+            {locale === "tr" ? "Resmi Kaynağı Görüntüle ↗" : "View Official Source ↗"}
+          </a>
 
           {showDisputeForm && (
             <form
               onSubmit={submitOfficialEvidence}
               style={{
-                marginTop: "0.85rem",
-                paddingTop: "0.85rem",
+                marginTop: "0.75rem",
+                paddingTop: "0.75rem",
                 borderTop: "1px solid var(--border-subtle)",
-                display: "grid",
-                gap: "0.55rem",
+                display: "flex",
+                gap: "0.5rem",
+                flexWrap: "wrap",
               }}
             >
-              <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
-                {locale === "tr"
-                  ? "ISV / MCT / MİMAR RESMİ KANIT BİLDİRİMİ (Satıcı ödemeleri yetenek eşlemesini asla değiştirmez):"
-                  : "ISV / MCT / ARCHITECT EVIDENCE SUBMISSION (Vendor payments never alter mappings):"}
-              </div>
-              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                <select
-                  aria-label="Submitter role"
-                  className="search-input"
-                  style={{ maxWidth: "220px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
-                  value={submitterRole}
-                  onChange={(e) =>
-                    setSubmitterRole(
-                      e.target.value as
-                        | "enterprise_architect"
-                        | "mct_mvp_reviewer"
-                        | "isv_vendor"
-                    )
-                  }
-                >
-                  <option value="enterprise_architect">
-                    {locale === "tr" ? "Kurumsal Mimar / Müşteri" : "Enterprise Architect"}
-                  </option>
-                  <option value="mct_mvp_reviewer">
-                    {locale === "tr" ? "MCT / MVP Hakem" : "MCT / MVP Reviewer"}
-                  </option>
-                  <option value="isv_vendor">
-                    {locale === "tr" ? "Üretici / ISV Temsilcisi" : "ISV Vendor Representative"}
-                  </option>
-                </select>
-
-                <select
-                  aria-label="Proposed support level"
-                  className="search-input"
-                  style={{ maxWidth: "180px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
-                  value={proposedStatus}
-                  onChange={(e) => setProposedStatus(e.target.value as SupportLevel)}
-                >
-                  <option value="full">{locale === "tr" ? "Öneri: Tam Destek" : "Proposed: Full"}</option>
-                  <option value="partial">{locale === "tr" ? "Öneri: Kısmi" : "Proposed: Partial"}</option>
-                  <option value="none">{locale === "tr" ? "Öneri: Yok" : "Proposed: None"}</option>
-                </select>
-
-                <input
-                  type="url"
-                  required
-                  className="search-input"
-                  style={{ flex: 1, minWidth: "240px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
-                  value={evidenceUrlInput}
-                  onChange={(e) => setEvidenceUrlInput(e.target.value)}
-                  placeholder="https://learn.microsoft.com/... (Resmi HTTPS Kanıt URL)"
-                />
-              </div>
-              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                <input
-                  type="text"
-                  required
-                  className="search-input"
-                  style={{ flex: 1, minWidth: "260px", padding: "0.4rem 0.6rem", fontSize: "0.8rem" }}
-                  value={claimSummaryInput}
-                  onChange={(e) => setClaimSummaryInput(e.target.value)}
-                  placeholder={
-                    locale === "tr"
-                      ? "Sürüm notu veya resmi dokümandaki olgusal değişikliği kısaca özetleyin..."
-                      : "Briefly state the factual entitlement or release-note update..."
-                  }
-                />
-                <button type="submit" className="btn-primary">
-                  {locale === "tr" ? "Denetim Kuyruğuna Gönder" : "Submit to Audit Queue"}
-                </button>
-              </div>
+              <select
+                aria-label="Role"
+                className="search-input"
+                style={{ maxWidth: "180px", padding: "0.38rem 0.55rem", fontSize: "0.8rem" }}
+                value={submitterRole}
+                onChange={(e) =>
+                  setSubmitterRole(
+                    e.target.value as "enterprise_architect" | "mct_mvp_reviewer" | "isv_vendor"
+                  )
+                }
+              >
+                <option value="enterprise_architect">{locale === "tr" ? "Mimar / Müşteri" : "Architect"}</option>
+                <option value="mct_mvp_reviewer">MCT / MVP</option>
+                <option value="isv_vendor">{locale === "tr" ? "Üretici (ISV)" : "ISV Vendor"}</option>
+              </select>
+              <select
+                aria-label="Status"
+                className="search-input"
+                style={{ maxWidth: "130px", padding: "0.38rem 0.55rem", fontSize: "0.8rem" }}
+                value={proposedStatus}
+                onChange={(e) => setProposedStatus(e.target.value as SupportLevel)}
+              >
+                <option value="full">{locale === "tr" ? "Tam" : "Full"}</option>
+                <option value="partial">{locale === "tr" ? "Kısmi" : "Partial"}</option>
+                <option value="none">{locale === "tr" ? "Yok" : "None"}</option>
+              </select>
+              <input
+                type="url"
+                required
+                className="search-input"
+                style={{ minWidth: "200px", padding: "0.38rem 0.55rem", fontSize: "0.8rem" }}
+                value={evidenceUrlInput}
+                onChange={(e) => setEvidenceUrlInput(e.target.value)}
+                placeholder="https://... (Resmi Doküman URL)"
+              />
+              <input
+                type="text"
+                required
+                className="search-input"
+                style={{ flex: 1, minWidth: "200px", padding: "0.38rem 0.55rem", fontSize: "0.8rem" }}
+                value={claimSummaryInput}
+                onChange={(e) => setClaimSummaryInput(e.target.value)}
+                placeholder={locale === "tr" ? "Kısa açıklama..." : "Brief note..."}
+              />
+              <button type="submit" className="btn-primary">
+                {locale === "tr" ? "Gönder" : "Submit"}
+              </button>
               {disputeFeedback && (
-                <div style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--emerald-ink)" }}>
+                <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--emerald-ink)" }}>
                   {disputeFeedback}
-                </div>
+                </span>
               )}
             </form>
           )}
         </div>
       )}
 
-      <div className="matrix-scroll" style={{ marginTop: "1rem" }}>
-        <table className="matrix-table">
+      <div className="matrix-scroll">
+        <table className="matrix-table clean-cells">
           <thead>
             <tr>
               <th style={{ minWidth: "240px" }}>
-                {locale === "tr" ? "Yetenek / Özellik" : "Capability / Feature"}
+                {locale === "tr" ? "Yetenek" : "Capability"}
               </th>
-              <th className="competitor-col" style={{ minWidth: "210px" }}>
+              <th className="competitor-col" style={{ minWidth: "150px", textAlign: "center" }}>
                 {selectedCompetitor.vendor}
-                <div style={{ fontWeight: 500, fontSize: "0.74rem" }}>
-                  {selectedCompetitor.productName}
+                <div style={{ fontWeight: 500, fontSize: "0.72rem" }}>
+                  {selectedCompetitor.productName.slice(0, 26)}
                 </div>
               </th>
               {MATRIX_SKU_COLUMNS.map((col) => (
-                <th key={col.id} style={{ minWidth: "132px" }}>
+                <th key={col.id} style={{ minWidth: "102px", textAlign: "center" }}>
                   {col.label}
+                  <div style={{ fontWeight: 500, fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                    {col.price}
+                  </div>
                 </th>
               ))}
             </tr>
@@ -384,21 +357,20 @@ export default function CapabilityMatrixView({ locale }: Props) {
               const compNote =
                 compEntry?.architectureNote[locale] ||
                 (locale === "tr"
-                  ? "Bu rakip ürünün kapsam alanı dışındadır."
-                  : "Outside this vendor product's functional scope.");
+                  ? "Bu ürünün kapsam alanı dışındadır."
+                  : "Outside this product's functional scope.");
               const compUrl = compEntry?.citationUrl || selectedCompetitor.officialUrl;
 
               return (
                 <tr key={cap.id}>
                   <td>
-                    <strong>{cap.name[locale]}</strong>
-                    <span className="cell-note-preview">{cap.description[locale]}</span>
+                    <strong style={{ fontSize: "0.84rem" }}>{cap.name[locale]}</strong>
                   </td>
 
-                  <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
+                  <td style={{ background: "hsla(36, 86%, 96%, 0.45)", textAlign: "center" }}>
                     <button
                       type="button"
-                      className="matrix-cell-btn"
+                      className="matrix-pill-btn"
                       onClick={() =>
                         setInspectedCell({
                           title: cap.name[locale],
@@ -412,21 +384,20 @@ export default function CapabilityMatrixView({ locale }: Props) {
                       <span className={`status-tag ${compLevel}`}>
                         {levelBadgeLabel(compLevel, locale)}
                       </span>
-                      <span className="cell-note-preview">{compNote}</span>
                     </button>
                   </td>
 
                   {MATRIX_SKU_COLUMNS.map((col) => {
                     const resolved = resolveSkuColumn(cap, col.id);
                     return (
-                      <td key={col.id}>
+                      <td key={col.id} style={{ textAlign: "center" }}>
                         <button
                           type="button"
-                          className="matrix-cell-btn"
+                          className="matrix-pill-btn"
                           onClick={() =>
                             setInspectedCell({
                               title: cap.name[locale],
-                              columnName: col.label,
+                              columnName: `${col.label} (${col.price})`,
                               level: resolved.level,
                               note: resolved.note,
                               url: resolved.url,
@@ -436,7 +407,6 @@ export default function CapabilityMatrixView({ locale }: Props) {
                           <span className={`status-tag ${resolved.level}`}>
                             {levelBadgeLabel(resolved.level, locale)}
                           </span>
-                          <span className="cell-note-preview">{resolved.note}</span>
                         </button>
                       </td>
                     );

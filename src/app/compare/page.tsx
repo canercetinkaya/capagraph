@@ -29,29 +29,22 @@ export default async function CompareDirectoryPage() {
               <span className="brand-square" aria-hidden="true" />
               Capagraph
             </Link>
-            <span className="brand-edition">
-              capagraph.com/compare · Programmatic Capability & Licensing Index
-            </span>
           </div>
 
           <div className="header-controls">
             <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>
-              ← Karar & TCO Motoruna Dön (Decision Engine)
+              ← Planlayıcıya Dön
             </Link>
           </div>
         </div>
       </header>
 
       <main className="main-shell">
-        <div className="hero-banner">
-          <div className="hero-copy">
-            <h1>
-              Kaynak Doğrulamalı Ürün Karşılaştırma & Lisans Çakışma Dizini (Kademe A / B / C)
-            </h1>
-            <p>
-              Her bir karşılaştırma kartı yalnızca resmi üretici dokümanlarına dayanır; ürünün Microsoft 365 ile doğrudan ikame mi olduğunu, kısmi mi çakıştığını yoksa yerel bir boşluğu mu doldurduğunu kanıtlarıyla gösterir.
-            </p>
-          </div>
+        <div className="calm-hero" style={{ marginBottom: "1.75rem" }}>
+          <h1>Microsoft 365 vs 34+ Kurumsal Yazılım Karşılaştırma Rehberi</h1>
+          <p className="calm-hero-sub">
+            Hangi ürünün Microsoft 365 ile birleştirilebileceğini, hangisinin tamamlayıcı olduğunu resmi kaynaklarla inceleyin.
+          </p>
         </div>
 
         {categories.map((catKey) => {
@@ -61,9 +54,7 @@ export default async function CompareDirectoryPage() {
             <section key={catKey} className="panel">
               <div className="panel-header">
                 <div>
-                  <h2 className="panel-title">
-                    {CATEGORY_LABELS[catKey].tr} / {CATEGORY_LABELS[catKey].en}
-                  </h2>
+                  <h2 className="panel-title">{CATEGORY_LABELS[catKey].tr}</h2>
                 </div>
               </div>
 

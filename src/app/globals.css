@@ -976,3 +976,336 @@ body {
   }
 }
 
+/* ============================================================================
+   Capagraph v2.0 — Effortless Clarity & Progressive Disclosure UX
+   ============================================================================ */
+
+.calm-hero {
+  max-width: 920px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.calm-hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.calm-hero-sub {
+  margin: 0 auto 1.25rem;
+  max-width: 620px;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+.quick-magic-bar {
+  display: flex;
+  gap: 0.55rem;
+  background: var(--bg-surface);
+  padding: 0.45rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quick-magic-bar:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px hsla(213, 84%, 38%, 0.12), var(--shadow-md);
+}
+
+.quick-magic-input {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.quick-template-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.template-pill {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.template-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  background: var(--bg-elevated);
+}
+
+.template-pill.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-surface);
+  font-weight: 600;
+}
+
+/* Two-Column Calm Configurator */
+.clarity-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 5.2fr) minmax(360px, 6.8fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .clarity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sticky-summary-col {
+  position: sticky;
+  top: 4.8rem;
+}
+
+@media (max-width: 980px) {
+  .sticky-summary-col {
+    position: static;
+  }
+}
+
+/* Progressive Step Cards */
+.step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.step-card.open {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.step-trigger {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.step-trigger:hover {
+  background: var(--bg-elevated);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-muted);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-card.open .step-num {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.step-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.step-title-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.step-badge-summary {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--bg-muted);
+  padding: 0.2rem 0.58rem;
+  border-radius: 6px;
+}
+
+.step-body {
+  padding: 0.25rem 1.2rem 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Compact Active Vendor Chips & Picker */
+.active-stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.stack-chip.migrate {
+  background: var(--emerald-bg);
+  border-color: var(--emerald-border);
+  color: var(--emerald-ink);
+}
+
+.stack-chip.keep {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.stack-chip button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 0.2rem;
+  opacity: 0.8;
+}
+
+.stack-chip button:hover {
+  opacity: 1;
+}
+
+.compact-vendor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.compact-vendor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+}
+
+.compact-vendor-row:hover {
+  background: var(--bg-elevated);
+}
+
+/* Calm Details Disclosure */
+.calm-details {
+  margin-top: 0.65rem;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+}
+
+.calm-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-ink);
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.calm-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.calm-details[open] summary {
+  margin-bottom: 0.45rem;
+}
+
+/* Clean Pill Matrix Cells */
+.matrix-table.clean-cells td {
+  vertical-align: middle;
+  padding: 0.62rem 0.65rem;
+}
+
+.matrix-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.15rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.matrix-pill-btn:hover {
+  transform: scale(1.04);
+  border-color: var(--border-strong);
+}
+
+@media print {
+  .calm-hero,
+  .quick-magic-bar,
+  .quick-template-row,
+  .step-card {
+    display: none !important;
+  }
+  .clarity-grid {
+    display: block !important;
+  }
+}
+
+

@@ -28,9 +28,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "1.2.0",
+    version: "2.0.0",
     phase:
-      "Capagraph v1.2 — Zero-Touch Autonomous Multi-Agent Orchestrator Active (Daily 03:15 UTC)",
+      "Capagraph v2.0 — Effortless Clarity Guided UX + Autonomous Cloud Engine",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {
