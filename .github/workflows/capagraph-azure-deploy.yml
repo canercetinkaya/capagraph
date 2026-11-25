@@ -11,6 +11,7 @@ on:
       - "Dockerfile"
       - "package.json"
       - "next.config.ts"
+      - ".github/workflows/capagraph-azure-deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +26,8 @@ jobs:
   deploy-to-azure:
     name: Provision Bicep, Build ACR Image, Seed PostgreSQL 16 & Update ACA
     runs-on: ubuntu-latest
-    # Runs automatically as soon as AZURE_CLIENT_ID is configured!
-    if: ${{ vars.AZURE_CLIENT_ID != '' || secrets.AZURE_CLIENT_ID != '' }}
+    # Runs automatically whenever AZURE_CLIENT_ID repo variable is configured!
+    if: ${{ vars.AZURE_CLIENT_ID != '' }}
 
     steps:
       - name: Checkout repository
