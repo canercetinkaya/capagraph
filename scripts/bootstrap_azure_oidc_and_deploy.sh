@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Capagraph — Automatic Azure Entra OIDC + GitHub Secrets Bootstrapper
+# (scripts/bootstrap_azure_oidc_and_deploy.sh)
+#
+# Creates a passwordless Entra ID Federated Identity Credential scoped strictly
+# to repo:canercetinkaya/capagraph:ref:refs/heads/main, grants Contributor +
+# User Access Administrator on rg-capagraph-dev, wires GitHub Actions secrets,
+# and triggers the live Azure deployment!
+# ==============================================================================
+set -euo pipefail
+
+REPO="canercetinkaya/capagraph"
+RG_NAME="${AZURE_RESOURCE_GROUP:-rg-capagraph-dev}"
+LOCATION="${AZURE_LOCATION:-swedencentral}"
+APP_DISPLAY_NAME="capagraph-github-oidc-deployer"
+
+echo "==> [1/6] Verifying Azure Subscription & Tenant..."
+SUB_ID=$(az account show --query id -o tsv)
+TENANT_ID=$(az account show --query tenantId -o tsv)
+SUB_NAME=$(az account show --query name -o tsv)
+echo "    Subscription: ${SUB_NAME} (${SUB_ID}) | Tenant: ${TENANT_ID}"
+
+echo "==> [2/6] Creating Resource Group '${RG_NAME}' in '${LOCATION}'..."
+az group create --name "${RG_NAME}" --location "${LOCATION}" --output none
+RG_ID=$(az group show --name "${RG_NAME}" --query id -o tsv)
+
+echo "==> [3/6] Creating / Resolving Entra Application & Service Principal '${APP_DISPLAY_NAME}'..."
+APP_ID=$(az ad app list --display-name "${APP_DISPLAY_NAME}" --query "[0].appId" -o tsv)
+if [[ -z "${APP_ID}" || "${APP_ID}" == "None" ]]; then
+  APP_ID=$(az ad app create --display-name "${APP_DISPLAY_NAME}" --query appId -o tsv)
+fi
+APP_OBJ_ID=$(az ad app show --id "${APP_ID}" --query id -o tsv)
+
+SP_OBJ_ID=$(az ad sp list --filter "appId eq '${APP_ID}'" --query "[0].id" -o tsv)
+if [[ -z "${SP_OBJ_ID}" || "${SP_OBJ_ID}" == "None" ]]; then
+  SP_OBJ_ID=$(az ad sp create --id "${APP_ID}" --query id -o tsv)
+fi
+
+echo "==> [4/6] Configuring Passwordless GitHub OIDC Federated Credential for ${REPO}..."
+EXISTING_CRED=$(az ad app federated-credential list --id "${APP_OBJ_ID}" --query "[?name=='github-main-branch'].name | [0]" -o tsv || true)
+if [[ -z "${EXISTING_CRED}" ]]; then
+  az ad app federated-credential create --id "${APP_OBJ_ID}" --parameters "{
+    \"name\": \"github-main-branch\",
+    \"issuer\": \"https://token.actions.githubusercontent.com\",
+    \"subject\": \"repo:${REPO}:ref:refs/heads/main\",
+    \"description\": \"Capagraph Zero-Touch CI/CD on main\",
+    \"audiences\": [\"api://AzureADTokenExchange\"]
+  }" --output none
+fi
+
+echo "==> [5/6] Scoping Least-Privilege RBAC strictly to Resource Group '${RG_NAME}'..."
+# Contributor (b24988ac-6180-42a0-ab88-20f7382dd24c) + Role Based Access Control Administrator (f58310d9-a9f6-439a-9e8d-f62e7b41a168) for AcrPull assignment
+for ROLE_ID in "b24988ac-6180-42a0-ab88-20f7382dd24c" "f58310d9-a9f6-439a-9e8d-f62e7b41a168"; do
+  az role assignment create \
+    --assignee-object-id "${SP_OBJ_ID}" \
+    --assignee-principal-type ServicePrincipal \
+    --role "${ROLE_ID}" \
+    --scope "${RG_ID}" \
+    --output none 2>/dev/null || true
+done
+
+echo "==> [6/6] Wiring GitHub Secrets/Variables into '${REPO}' & Triggering Cloud Deployment..."
+PG_RAND_PASS="CapagraphPg!$(openssl rand -hex 12)9aA"
+
+gh secret set AZURE_CLIENT_ID -R "${REPO}" --body "${APP_ID}"
+gh secret set AZURE_TENANT_ID -R "${REPO}" --body "${TENANT_ID}"
+gh secret set AZURE_SUBSCRIPTION_ID -R "${REPO}" --body "${SUB_ID}"
+gh secret set POSTGRES_ADMIN_PASSWORD -R "${REPO}" --body "${PG_RAND_PASS}"
+
+gh variable set AZURE_CLIENT_ID -R "${REPO}" --body "${APP_ID}"
+gh variable set AZURE_RESOURCE_GROUP -R "${REPO}" --body "${RG_NAME}"
+gh variable set AZURE_LOCATION -R "${REPO}" --body "${LOCATION}"
+gh variable set CAPAGRAPH_ENV -R "${REPO}" --body "dev"
+
+echo "✅ OIDC Federation + GitHub Secrets Configured! Triggering capagraph-azure-deploy.yml..."
+gh workflow run capagraph-azure-deploy.yml -R "${REPO}" --ref main

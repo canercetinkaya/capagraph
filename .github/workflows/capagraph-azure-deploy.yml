@@ -1,0 +1,127 @@
+name: Capagraph Zero-Touch Azure Cloud Deployment (OIDC + Bicep + ACA + PostgreSQL)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "db/**"
+      - "config/**"
+      - "infra/**"
+      - "Dockerfile"
+      - "package.json"
+      - "next.config.ts"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: capagraph-azure-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-to-azure:
+    name: Provision Bicep, Build ACR Image, Seed PostgreSQL 16 & Update ACA
+    runs-on: ubuntu-latest
+    # Runs automatically as soon as AZURE_CLIENT_ID is configured!
+    if: ${{ vars.AZURE_CLIENT_ID != '' || secrets.AZURE_CLIENT_ID != '' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Passwordless Azure Login (Entra Workload Identity Federation OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Ensure Resource Group & Deploy Bicep IaC (PostgreSQL 16 AGE/pgvector + ACR + Blob + ACA)
+        id: infra
+        env:
+          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
+          LOCATION: ${{ vars.AZURE_LOCATION || 'swedencentral' }}
+          ENV_TYPE: ${{ vars.CAPAGRAPH_ENV || 'dev' }}
+          PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+        run: |
+          az group create --name "$RG_NAME" --location "$LOCATION" --output none
+          OUT=$(az deployment group create \
+            --resource-group "$RG_NAME" \
+            --template-file infra/main.bicep \
+            --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" \
+            --query "properties.outputs" -o json)
+          ACR_NAME=$(echo "$OUT" | jq -r '.acrName.value')
+          ACR_SERVER=$(echo "$OUT" | jq -r '.acrLoginServer.value')
+          PG_SERVER=$(echo "$OUT" | jq -r '.postgresServerName.value')
+          PG_FQDN=$(echo "$OUT" | jq -r '.postgresFqdn.value')
+          APP_NAME=$(echo "$OUT" | jq -r '.containerAppName.value')
+          APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
+          echo "acr_name=$ACR_NAME" >> "$GITHUB_OUTPUT"
+          echo "acr_server=$ACR_SERVER" >> "$GITHUB_OUTPUT"
+          echo "pg_server=$PG_SERVER" >> "$GITHUB_OUTPUT"
+          echo "pg_fqdn=$PG_FQDN" >> "$GITHUB_OUTPUT"
+          echo "app_name=$APP_NAME" >> "$GITHUB_OUTPUT"
+          echo "app_url=$APP_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Build & Push Capagraph Next.js 16 Standalone Image inside Azure ACR
+        env:
+          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
+          ACR_NAME: ${{ steps.infra.outputs.acr_name }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          az acr build \
+            --registry "$ACR_NAME" \
+            --resource-group "$RG_NAME" \
+            --image "capagraph:${IMAGE_TAG}" \
+            --image "capagraph:latest" \
+            .
+
+      - name: Apply Schema & Seed 25,600+ Verified Graph Statements into PostgreSQL 16
+        env:
+          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
+          PG_SERVER: ${{ steps.infra.outputs.pg_server }}
+          PG_FQDN: ${{ steps.infra.outputs.pg_fqdn }}
+          PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+        run: |
+          RUNNER_IP=$(curl -s https://api.ipify.org)
+          RULE_NAME="gh-runner-${GITHUB_RUN_ID}"
+          az postgres flexible-server firewall-rule create \
+            --resource-group "$RG_NAME" \
+            --name "$PG_SERVER" \
+            --rule-name "$RULE_NAME" \
+            --start-ip-address "$RUNNER_IP" \
+            --end-ip-address "$RUNNER_IP" \
+            --output none
+          trap 'az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" --name "$PG_SERVER" --rule-name "$RULE_NAME" --yes --output none || true' EXIT
+          PGPASSWORD="$PG_PASS" psql "host=$PG_FQDN port=5432 dbname=capability_graph_db user=graphadmin sslmode=require" -f db/schema.sql
+          pip install -q psycopg[binary]
+          DATABASE_URL="postgresql://graphadmin:${PG_PASS}@${PG_FQDN}:5432/capability_graph_db?sslmode=require" python3 scripts/seed_postgresql.py --apply
+
+      - name: Roll Out New Container Revision to Azure Container Apps & Smoke-Test /api/health
+        env:
+          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
+          ENV_TYPE: ${{ vars.CAPAGRAPH_ENV || 'dev' }}
+          PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+          ACR_SERVER: ${{ steps.infra.outputs.acr_server }}
+          APP_URL: ${{ steps.infra.outputs.app_url }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          az deployment group create \
+            --resource-group "$RG_NAME" \
+            --template-file infra/main.bicep \
+            --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" containerImage="${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
+            --output none
+          echo "Deployed Live URL: $APP_URL"
+          for i in 1 2 3 4 5; do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "${APP_URL}/api/health" || echo "000")
+            echo "Health probe attempt $i -> HTTP $STATUS"
+            if [ "$STATUS" = "200" ]; then
+              curl -s "${APP_URL}/api/health" | jq .
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
