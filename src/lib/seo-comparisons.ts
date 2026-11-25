@@ -28,8 +28,10 @@ export interface ComparisonPageModel {
     competitorCitationUrl: string;
     e3Level: SupportLevel;
     e3NoteEn: string;
+    e3NoteTr: string;
     e5Level: SupportLevel;
     e5NoteEn: string;
+    e5NoteTr: string;
     addonOrSuiteLevel: SupportLevel;
     microsoftCitationUrl: string;
   }[];
@@ -77,8 +79,10 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       competitorCitationUrl: cEntry?.citationUrl || comp.officialUrl,
       e3Level: e3?.level || "none",
       e3NoteEn: e3?.note.en || "Not included in M365 E3.",
+      e3NoteTr: e3?.note.tr || "M365 E3 paketinde dahil değildir.",
       e5Level: e5?.level || "none",
       e5NoteEn: e5?.note.en || "Not included in M365 E5.",
+      e5NoteTr: e5?.note.tr || "M365 E5 paketinde dahil değildir.",
       addonOrSuiteLevel: suite?.level || "none",
       microsoftCitationUrl:
         suite?.citationUrl || e5?.citationUrl || "https://learn.microsoft.com/",
@@ -108,8 +112,8 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     relationshipLabelEn: RELATIONSHIP_LABELS[comp.relationship].en,
     relationshipLabelTr: RELATIONSHIP_LABELS[comp.relationship].tr,
     counterpartSkuName: counterpartSku
-      ? `${counterpartSku.name} ($${counterpartSku.listPriceUsd}/u)`
-      : "Complementary (No Direct Base SKU Overlap)",
+      ? `${counterpartSku.name} ($${counterpartSku.listPriceUsd}/kişi)`
+      : "Tamamlayıcı Ürün (Doğrudan Çakışan M365 Paketi Yok)",
     counterpartPriceUsd: counterpartSku ? counterpartSku.listPriceUsd : null,
     relevantCapabilities: relevantCaps,
     faqItems,

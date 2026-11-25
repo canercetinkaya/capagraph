@@ -517,12 +517,301 @@ const TEAMS_DOC =
 const INTUNE_DOC = "https://learn.microsoft.com/en-us/mem/intune/fundamentals/licenses";
 const BACKUP_DOC = "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview";
 
+const OFFICE_APPS_DOC =
+  "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-applications-service-description/office-applications-service-description";
+const EXCHANGE_DOC =
+  "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits";
+
 export const CAPABILITIES: Capability[] = [
+  {
+    id: "core-office-desktop-apps",
+    category: "collaboration_meetings",
+    name: {
+      tr: "Masaüstü & Mobil Office Uygulamaları (Word, Excel, PowerPoint, Outlook)",
+      en: "Desktop & Mobile Office Apps (Word, Excel, PowerPoint, Outlook)",
+    },
+    description: {
+      tr: "Bilgisayara kurulan tam sürüm Word, Excel, PowerPoint, Outlook uygulamaları ile Web ve mobil düzenleme hakları.",
+      en: "Installable desktop Word, Excel, PowerPoint, and Outlook apps alongside Web and mobile editing rights.",
+    },
+    isCriticalForCopilot: false,
+    skuSupport: {
+      "m365-f1": {
+        level: "none",
+        note: {
+          tr: "Masaüstü uygulama yok; Web/Mobil üzerinde yalnızca salt-okunur görüntüleme.",
+          en: "No desktop apps; read-only viewing on Web and mobile.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "m365-f3": {
+        level: "partial",
+        note: {
+          tr: "Masaüstü kurulum yok; yalnızca Web ve mobil (10.1 inç altı ekran) düzenleme.",
+          en: "No desktop install; Web and mobile (under 10.1-inch screen) editing only.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "o365-e1": {
+        level: "partial",
+        note: {
+          tr: "Masaüstü Office içermez; yalnızca tarayıcı (Web) ve mobil Office içerir.",
+          en: "Excludes desktop Office apps; Web and mobile apps only.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "m365-bp": {
+        level: "full",
+        note: {
+          tr: "Tam Masaüstü, Web ve Mobil Office uygulamaları (5 cihaza kadar kurulum) dahildir.",
+          en: "Full Desktop, Web, and Mobile Office apps (up to 5 devices/user) included.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "m365-e3": {
+        level: "full",
+        note: {
+          tr: "Kurumsal Masaüstü Office (Microsoft 365 Apps for Enterprise) + Paylaşımlı Bilgisayar Aktivasyonu dahildir.",
+          en: "Microsoft 365 Apps for Enterprise + Shared Computer Activation (VDI/RDS) included.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "m365-e5": {
+        level: "full",
+        note: {
+          tr: "Kurumsal Masaüstü, Web ve Mobil Office tam sürüm dahildir.",
+          en: "Full Microsoft 365 Apps for Enterprise across desktop, web, and mobile.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+      "m365-e7": {
+        level: "full",
+        note: {
+          tr: "Tam Masaüstü Office + uygulama içi yerleşik Microsoft 365 Copilot dahildir.",
+          en: "Full Desktop Office + built-in Microsoft 365 Copilot included.",
+        },
+        citationUrl: OFFICE_APPS_DOC,
+      },
+    },
+  },
+  {
+    id: "core-exchange-mailbox",
+    category: "collaboration_meetings",
+    name: {
+      tr: "Kurumsal E-Posta, Takvim & Arşiv (Exchange Online + OneDrive Bulut Depolama)",
+      en: "Enterprise Email, Calendar & Archive (Exchange Online + OneDrive Storage)",
+    },
+    description: {
+      tr: "Kullanıcıya özel e-posta kutusu kapasitesi, paylaşımlı takvim, hukuki arşiv ve kişisel OneDrive bulut alanı.",
+      en: "Dedicated Exchange mailbox storage, shared calendars, archiving, and personal OneDrive cloud storage.",
+    },
+    isCriticalForCopilot: false,
+    skuSupport: {
+      "m365-f1": {
+        level: "none",
+        note: {
+          tr: "E-posta kutusu (Exchange mailbox) içermez; yalnızca Teams takvimi ve 2 GB OneDrive vardır.",
+          en: "Excludes Exchange mailbox; includes Teams calendar and 2 GB OneDrive only.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "m365-f3": {
+        level: "partial",
+        note: {
+          tr: "2 GB saha e-posta kutusu (Kiosk) ve 2 GB OneDrive alanı içerir.",
+          en: "Includes 2 GB frontline mailbox and 2 GB OneDrive storage.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "o365-e1": {
+        level: "full",
+        note: {
+          tr: "50 GB Exchange posta kutusu + 1 TB OneDrive depolama dahildir.",
+          en: "Includes 50 GB Exchange Plan 1 mailbox + 1 TB OneDrive storage.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "m365-bp": {
+        level: "full",
+        note: {
+          tr: "50 GB posta kutusu + 1.5 TB'a kadar genişleyen e-posta arşivi + 1 TB OneDrive dahildir.",
+          en: "50 GB mailbox + auto-expanding archive + 1 TB OneDrive included.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "m365-e3": {
+        level: "full",
+        note: {
+          tr: "100 GB posta kutusu + sınırsız arşiv (Auto-Expanding) + 1–5 TB+ OneDrive dahildir.",
+          en: "100 GB Exchange Plan 2 mailbox + unlimited archive + 1–5 TB+ OneDrive.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "m365-e5": {
+        level: "full",
+        note: {
+          tr: "100 GB posta kutusu + sınırsız arşiv + 1–5 TB+ OneDrive dahildir.",
+          en: "100 GB mailbox + unlimited archive + 1–5 TB+ OneDrive included.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+      "m365-e7": {
+        level: "full",
+        note: {
+          tr: "100 GB posta kutusu + sınırsız arşiv + Outlook içinde yerleşik Copilot dahildir.",
+          en: "100 GB mailbox + unlimited archive + built-in Copilot in Outlook.",
+        },
+        citationUrl: EXCHANGE_DOC,
+      },
+    },
+  },
+  {
+    id: "core-intune-mdm",
+    category: "endpoint_uem_remote",
+    name: {
+      tr: "Temel Cihaz & Mobil Uygulama Yönetimi (Microsoft Intune Plan 1 / Autopilot)",
+      en: "Core Device & Mobile App Management (Microsoft Intune Plan 1 / Autopilot)",
+    },
+    description: {
+      tr: "Windows Autopilot sıfır-dokunuş kurulum, BitLocker disk şifreleme, iOS/Android/macOS cihaz uyumluluk politikaları.",
+      en: "Windows Autopilot zero-touch provisioning, BitLocker policies, and iOS/Android/macOS MDM/MAM compliance.",
+    },
+    isCriticalForCopilot: false,
+    skuSupport: {
+      "m365-f1": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1 tam dahildir.",
+          en: "Microsoft Intune Plan 1 included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "m365-f3": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1 tam dahildir.",
+          en: "Microsoft Intune Plan 1 included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "o365-e1": {
+        level: "none",
+        note: {
+          tr: "Office 365 E1 içinde Intune cihaz yönetimi yoktur.",
+          en: "Office 365 E1 excludes Microsoft Intune.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "m365-bp": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1 ve Windows Autopilot tam dahildir.",
+          en: "Intune Plan 1 and Windows Autopilot included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "m365-e3": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1, Autopilot ve Configuration Manager ortak yönetimi dahildir.",
+          en: "Intune Plan 1, Autopilot, and ConfigMgr co-management included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "m365-e5": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1 dahildir.",
+          en: "Intune Plan 1 included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+      "m365-e7": {
+        level: "full",
+        note: {
+          tr: "Intune Plan 1 dahildir.",
+          en: "Intune Plan 1 included.",
+        },
+        citationUrl: INTUNE_DOC,
+      },
+    },
+  },
+  {
+    id: "core-entra-sso-mfa",
+    category: "identity_zero_trust",
+    name: {
+      tr: "Tek Oturum Açma (SSO), MFA & Cihaz/Konum Bazlı Koşullu Erişim (Entra ID P1)",
+      en: "Single Sign-On (SSO), MFA & Conditional Access Policies (Entra ID P1)",
+    },
+    description: {
+      tr: "Tüm bulut uygulamalarına tek şifreyle giriş, çok faktörlü doğrulama (MFA), self-servis parola sıfırlama ve Koşullu Erişim.",
+      en: "Enterprise app SSO, MFA, self-service password reset (SSPR), and Conditional Access policies.",
+    },
+    isCriticalForCopilot: false,
+    skuSupport: {
+      "m365-f1": {
+        level: "full",
+        note: {
+          tr: "Entra ID Plan 1 (Koşullu Erişim + SSO) tam dahildir.",
+          en: "Entra ID Plan 1 (Conditional Access + SSO) included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "m365-f3": {
+        level: "full",
+        note: {
+          tr: "Entra ID Plan 1 tam dahildir.",
+          en: "Entra ID Plan 1 included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "o365-e1": {
+        level: "partial",
+        note: {
+          tr: "Yalnızca ücretsiz temel MFA (Security Defaults); Koşullu Erişim (Entra P1) içermez.",
+          en: "Free baseline MFA only; excludes Conditional Access (Entra ID P1).",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "m365-bp": {
+        level: "full",
+        note: {
+          tr: "Entra ID Plan 1 (Koşullu Erişim, SSO ve SSPR) tam dahildir.",
+          en: "Entra ID Plan 1 (Conditional Access, SSO, SSPR) included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "m365-e3": {
+        level: "full",
+        note: {
+          tr: "Entra ID Plan 1 tam dahildir.",
+          en: "Entra ID Plan 1 included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "m365-e5": {
+        level: "full",
+        note: {
+          tr: "Entra ID Plan 1 + Plan 2 (Risk tabanlı kimlik koruma ve PIM) dahildir.",
+          en: "Entra ID Plan 1 + Plan 2 (Risk-based protection & PIM) included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+      "m365-e7": {
+        level: "full",
+        note: {
+          tr: "Entra ID P1 + P2 + tam Entra Suite dahildir.",
+          en: "Entra ID P1 + P2 + full Entra Suite included.",
+        },
+        citationUrl: ENTRA_DOC,
+      },
+    },
+  },
   {
     id: "collab-chat-meetings-webinars",
     category: "collaboration_meetings",
     name: {
-      tr: "Kurumsal Mesajlaşma, Video Toplantı, Webinar & Ortak Çalışma",
+      tr: "Kurumsal Mesajlaşma, Video Toplantı, Webinar & Ortak Çalışma (Teams)",
       en: "Enterprise Messaging, Video Conferencing, Webinars & Co-Authoring",
     },
     description: {

@@ -185,12 +185,12 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: listUnit,
       channel: "frontline",
-      rationaleTr: `MILP Saha Ataması: ${baseSku.shortName} + ${
-        addons.map((a) => a.shortName).join(" + ") || "Temel"
-      } ile koltuk başına $${listUnit.toFixed(2)} optimum birim maliyet sağlandı.`,
-      rationaleEn: `MILP Frontline Allocation: ${baseSku.shortName} + ${
-        addons.map((a) => a.shortName).join(" + ") || "Base"
-      } achieves $${listUnit.toFixed(2)}/seat optimal unit cost.`,
+      rationaleTr: `Saha/Mobil Paket: ${baseSku.shortName}${
+        addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
+      } ($${listUnit.toFixed(2)}/kişi).`,
+      rationaleEn: `Frontline Bundle: ${baseSku.shortName}${
+        addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
+      } ($${listUnit.toFixed(2)}/seat).`,
     });
   }
 
@@ -220,18 +220,18 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: effUnit,
       channel: "ea_enterprise",
-      rationaleTr: `MILP Kurumsal Modüler Küme: M365 E3 + ${
-        addons.map((a) => a.shortName).join(" + ") || "Temel"
+      rationaleTr: `Modüler Kurumsal Paket: M365 E3${
+        addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
       }${
         enterpriseDiscountRate > 0
-          ? ` (%${Math.round(enterpriseDiscountRate * 100)} EA kademe indirimiyle $${effUnit.toFixed(2)}/koltuk)`
-          : ` ($${effUnit.toFixed(2)}/koltuk)`
+          ? ` (%${Math.round(enterpriseDiscountRate * 100)} kurumsal adet indirimiyle $${effUnit.toFixed(2)}/kişi)`
+          : ` ($${effUnit.toFixed(2)}/kişi)`
       }.`,
-      rationaleEn: `MILP Modular Enterprise Bundle: M365 E3 + ${
-        addons.map((a) => a.shortName).join(" + ") || "Base"
+      rationaleEn: `Modular Enterprise Bundle: M365 E3${
+        addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
       }${
         enterpriseDiscountRate > 0
-          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% EA tier discount)`
+          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% volume discount)`
           : ` ($${effUnit.toFixed(2)}/seat)`
       }.`,
     });
@@ -259,20 +259,20 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: effUnit,
       channel: "ea_enterprise",
-      rationaleTr: `MILP Çoklu İş Yükü Konsolidasyonu: M365 E5${
+      rationaleTr: `Tam Kurumsal Paket: M365 E5${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
       }${
         enterpriseDiscountRate > 0
-          ? ` (%${Math.round(enterpriseDiscountRate * 100)} EA kademe indirimiyle $${effUnit.toFixed(2)}/koltuk)`
-          : ` ($${effUnit.toFixed(2)}/koltuk)`
-      }.`,
-      rationaleEn: `MILP Multi-Workload Consolidation: M365 E5${
+          ? ` (%${Math.round(enterpriseDiscountRate * 100)} kurumsal adet indirimiyle $${effUnit.toFixed(2)}/kişi)`
+          : ` ($${effUnit.toFixed(2)}/kişi)`
+      } — eklentileri ayrı almaktan daha ekonomik.`,
+      rationaleEn: `Full Enterprise Suite: M365 E5${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
       }${
         enterpriseDiscountRate > 0
-          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% EA tier discount)`
+          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% volume discount)`
           : ` ($${effUnit.toFixed(2)}/seat)`
-      }.`,
+      } — cheaper than buying add-ons separately.`,
     });
   }
 
@@ -296,12 +296,12 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: effUnit,
       channel: "ea_enterprise",
-      rationaleTr: `MILP Frontier Suite Birleşimi: M365 E7${
+      rationaleTr: `Birleşik E7 Paketi: M365 E7${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } (Copilot + Entra Suite + E5 birleşik optimumu, $${effUnit.toFixed(2)}/koltuk).`,
-      rationaleEn: `MILP Frontier Suite Optimum: M365 E7${
+      } (Copilot + Entra Suite + E5 bir arada, $${effUnit.toFixed(2)}/kişi).`,
+      rationaleEn: `All-in-One E7 Suite: M365 E7${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } ($${effUnit.toFixed(2)}/seat bundled optimum).`,
+      } (Copilot + Entra Suite + E5 bundled at $${effUnit.toFixed(2)}/seat).`,
     });
   }
 
@@ -340,12 +340,12 @@ function buildBusinessCandidateIfEligible(params: {
     listUnitUsd: unit,
     effectiveUnitUsd: unit,
     channel: "csp_business",
-    rationaleTr: `MILP Küresel 300-Koltuk CSP Havuzu: Business Premium + ${
-      addons.map((a) => a.shortName).join(" + ") || "Temel"
-    } ($${unit.toFixed(2)}/koltuk) en yüksek marjinal tasarruflu profile tahsis edildi.`,
-    rationaleEn: `MILP Global 300-Seat CSP Pool: Business Premium + ${
-      addons.map((a) => a.shortName).join(" + ") || "Base"
-    } ($${unit.toFixed(2)}/seat) allocated to highest marginal-savings persona.`,
+    rationaleTr: `300 Koltuk Business Avantajı: Business Premium${
+      addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
+    } ($${unit.toFixed(2)}/kişi).`,
+    rationaleEn: `300-Seat Business Pool Advantage: Business Premium${
+      addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
+    } ($${unit.toFixed(2)}/seat).`,
   };
 }
 
@@ -424,9 +424,15 @@ export function solveMilpLicenseMix(params: {
 
   const wantsEntraSuite =
     migratingIamSse ||
-    (requiredCapabilities.includes("iam-ztna-sse-governance") && !keptIamSse && migratingIamSse);
+    (requiredCapabilities.includes("iam-ztna-sse-governance") && !keptIamSse);
 
-  const wantsIntuneSuite = migratingTeamViewer;
+  const wantsIntuneSuite =
+    migratingTeamViewer ||
+    (requiredCapabilities.includes("uem-mdm-remote-apple") &&
+      competitorSelections["teamviewer-tensor"] !== "keep" &&
+      competitorSelections["jamf-pro"] !== "keep" &&
+      competitorSelections["ninjaone-rmm"] !== "keep" &&
+      competitorSelections["omnissa-ws1"] !== "keep");
 
   const activePersonas = personas.filter((p) => p.seats > 0);
   let totalCandidateBundlesEvaluated = 0;
@@ -447,8 +453,14 @@ export function solveMilpLicenseMix(params: {
     const perPersonaChoices = activePersonas.map((persona, idx) => {
       const needsPurview =
         persona.needsAdvancedDlp || wantsAdvancedPurviewGlobal || persona.needsCopilot;
-      const needsVoice = Boolean(persona.needsCloudVoice) || migratingZoomVoice;
-      const needsBi = Boolean(persona.needsPowerBi) || migratingTableau;
+      const needsVoice =
+        Boolean(persona.needsCloudVoice) ||
+        migratingZoomVoice ||
+        requiredCapabilities.includes("voice-cloud-pbx");
+      const needsBi =
+        Boolean(persona.needsPowerBi) ||
+        migratingTableau ||
+        requiredCapabilities.includes("bi-enterprise-analytics");
 
       const { best: nonBus, evaluatedCount } = buildBestNonBusinessCandidate({
         persona,

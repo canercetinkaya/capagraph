@@ -18,13 +18,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const model = buildComparisonModelBySlug(slug);
   if (!model) {
-    return { title: "Comparison Not Found | Capagraph" };
+    return { title: "Karşılaştırma Bulunamadı | Capagraph" };
   }
   const { competitor } = model;
   return {
-    title: `${competitor.vendor} ${competitor.productName} vs Microsoft 365 (E3, E5, E7) — Official Licensing & Capability Comparison | Capagraph`,
-    description: `Independent, source-verified capability parity and licensing overlap analysis between ${competitor.vendor} ${competitor.productName} and Microsoft 365 (${model.counterpartSkuName}).`,
+    title: `${competitor.vendor} ${competitor.productName} vs Microsoft 365 (E3, E5, E7) — Resmi Yetenek & Lisans Karşılaştırması | Capagraph`,
+    description: `${competitor.vendor} ${competitor.productName} ile Microsoft 365 (${model.counterpartSkuName}) arasındaki resmi kaynaklı özellik ve lisans karşılaştırması.`,
   };
+}
+
+function formatSupportBadgeTr(level: "full" | "partial" | "none"): string {
+  if (level === "full") return "✓ Tam Destek";
+  if (level === "partial") return "◐ Kısmi";
+  return "— Kapsam Dışı";
 }
 
 export default async function ComparisonDetailPage({
@@ -63,7 +69,7 @@ export default async function ComparisonDetailPage({
       />
 
       <header className="site-header">
-        <div className="header-inner">
+        <div className="header-inner" style={{ maxWidth: "1460px" }}>
           <div className="brand-group">
             <Link href="/" className="brand-mark" style={{ textDecoration: "none" }}>
               <span className="brand-square" aria-hidden="true" />
@@ -71,20 +77,21 @@ export default async function ComparisonDetailPage({
             </Link>
             <span className="brand-edition">
               <Link href="/compare" className="doc-link">
-                Karşılaştırma Dizini (/compare)
+                Ürün Rehberi
               </Link>{" "}
               / {competitor.vendor}
             </span>
           </div>
 
           <div className="header-controls">
-            <Link
-              href={`/?focus=${encodeURIComponent(competitor.id)}`}
-              className="btn-primary"
-              style={{ textDecoration: "none" }}
-            >
-              Bu Ürünü TCO Motorunda Simüle Et →
-            </Link>
+            <nav className="nav-tabs" aria-label="Ana Menü">
+              <Link href="/" className="nav-tab" style={{ textDecoration: "none" }}>
+                Özellik & Paket Matrisi
+              </Link>
+              <Link href="/compare" className="nav-tab active" style={{ textDecoration: "none" }}>
+                Ürün Karşılaştırma Rehberi (34)
+              </Link>
+            </nav>
           </div>
         </div>
       </header>
@@ -93,39 +100,41 @@ export default async function ComparisonDetailPage({
         <div className="hero-banner">
           <div className="hero-copy">
             <h1>
-              {competitor.vendor} ({competitor.productName}) vs Microsoft 365 — Yetenek & Lisans Analizi
+              {competitor.vendor} ({competitor.productName}) vs Microsoft 365
             </h1>
             <p>{competitor.summary.tr}</p>
-            <p style={{ marginTop: "0.35rem", fontSize: "0.86rem" }}>
-              <em>EN:</em> {competitor.summary.en}
-            </p>
           </div>
 
-          <div className="trust-stamp">
-            <strong>DOĞRULANMIŞ KADEME-A KAYDI</strong>
-            <span>Son Kontrol: {competitor.lastVerified}</span>
+          <div>
+            <Link
+              href={`/?focus=${encodeURIComponent(competitor.id)}`}
+              className="btn-primary"
+              style={{ textDecoration: "none", display: "inline-block" }}
+            >
+              Matriste Seçili Olarak Aç →
+            </Link>
           </div>
         </div>
 
         <div className="kpi-strip">
           <div className="kpi-box optimal">
-            <span className="kpi-label">Ekosistem İlişki Sınıfı / Relationship</span>
-            <span className="kpi-value" style={{ fontSize: "1.08rem" }}>
+            <span className="kpi-label">Microsoft 365 İle İlişkisi</span>
+            <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
               {model.relationshipLabelTr}
             </span>
-            <span className="kpi-note">{model.relationshipLabelEn}</span>
+            <span className="kpi-note">{model.categoryLabelTr}</span>
           </div>
 
           <div className="kpi-box">
-            <span className="kpi-label">Karşılık Gelen Microsoft Paketi / Counterpart SKU</span>
-            <span className="kpi-value" style={{ fontSize: "1.08rem" }}>
+            <span className="kpi-label">Karşılık Gelen Microsoft 365 Paketi</span>
+            <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
               {model.counterpartSkuName}
             </span>
-            <span className="kpi-note">Kategori: {model.categoryLabelTr}</span>
+            <span className="kpi-note">Son doğrulama: {competitor.lastVerified}</span>
           </div>
 
           <div className="kpi-box">
-            <span className="kpi-label">Doğrulanmış Resmi Üretici Kaynağı</span>
+            <span className="kpi-label">Resmi Üretici Dokümanı</span>
             <span className="kpi-value" style={{ fontSize: "1.02rem" }}>
               <a
                 href={competitor.officialUrl}
@@ -133,44 +142,37 @@ export default async function ComparisonDetailPage({
                 rel="noopener noreferrer"
                 className="doc-link"
               >
-                {competitor.vendor} Resmi Doküman ↗
+                {competitor.vendor} Resmi Sayfası ↗
               </a>
             </span>
-            <span className="kpi-note">Yalnızca olgu saklanır (facts_only)</span>
+            <span className="kpi-note">Doğrudan üretici kaynağı</span>
           </div>
         </div>
 
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">
-              Mimari ve Ticari Değerlendirme Özeti (Partner & Müşteri Rehberi)
-            </h2>
+            <h2 className="panel-title">Karar Özeti: Korunmalı mı, M365&apos;e Geçilmeli mi?</h2>
           </div>
           <div className="callout emerald" style={{ marginTop: 0 }}>
-            <strong>TR:</strong> {competitor.partnerPitchBrief.tr}
-          </div>
-          <div className="callout amber">
-            <strong>EN:</strong> {competitor.partnerPitchBrief.en}
+            {competitor.partnerPitchBrief.tr}
           </div>
         </section>
 
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">
-              Yetenek ve Alt-Lisans Karşılaştırma Tablosu (Resmi Kanıtlı)
-            </h2>
+            <h2 className="panel-title">Özellik Bazlı Karşılaştırma ve Resmi Kaynaklar</h2>
           </div>
 
           <div className="matrix-scroll">
             <table className="matrix-table">
               <thead>
                 <tr>
-                  <th>Yetenek / Capability</th>
+                  <th>Özellik</th>
                   <th className="competitor-col">
                     {competitor.vendor} ({competitor.productName})
                   </th>
                   <th>Microsoft 365 E3 ($39)</th>
-                  <th>Modüler Eklenti / M365 E5 ($60)</th>
+                  <th>Eklenti / Microsoft 365 E5 ($60)</th>
                   <th>Resmi Kaynaklar</th>
                 </tr>
               </thead>
@@ -179,25 +181,24 @@ export default async function ComparisonDetailPage({
                   <tr key={row.id}>
                     <td>
                       <strong>{row.nameTr}</strong>
-                      <span className="cell-note-preview">{row.nameEn}</span>
                     </td>
                     <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
                       <span className={`status-tag ${row.competitorLevel}`}>
-                        {row.competitorLevel.toUpperCase()}
+                        {formatSupportBadgeTr(row.competitorLevel)}
                       </span>
                       <span className="cell-note-preview">{row.competitorNoteTr}</span>
                     </td>
                     <td>
                       <span className={`status-tag ${row.e3Level}`}>
-                        {row.e3Level.toUpperCase()}
+                        {formatSupportBadgeTr(row.e3Level)}
                       </span>
-                      <span className="cell-note-preview">{row.e3NoteEn}</span>
+                      <span className="cell-note-preview">{row.e3NoteTr}</span>
                     </td>
                     <td>
                       <span className={`status-tag ${row.addonOrSuiteLevel}`}>
-                        {row.addonOrSuiteLevel.toUpperCase()}
+                        {formatSupportBadgeTr(row.addonOrSuiteLevel)}
                       </span>
-                      <span className="cell-note-preview">{row.e5NoteEn}</span>
+                      <span className="cell-note-preview">{row.e5NoteTr}</span>
                     </td>
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
@@ -226,31 +227,25 @@ export default async function ComparisonDetailPage({
           </div>
         </section>
 
-        <section className="panel">
-          <div className="panel-header">
-            <h2 className="panel-title">Sıkça Sorulan Lisanslama Soruları (FAQ)</h2>
-          </div>
-          <div className="delta-grid">
-            {model.faqItems.map((faq, idx) => (
-              <div key={idx} className="delta-row">
-                <strong>{faq.question}</strong>
-                <p className="rationale-text">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <footer
           style={{
             marginTop: "2rem",
             paddingTop: "1.2rem",
             borderTop: "1px solid var(--border-subtle)",
-            fontSize: "0.76rem",
+            fontSize: "0.77rem",
             color: "var(--ink-secondary)",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: "0.75rem",
           }}
         >
-          Bağımsız Capagraph Karar Zekâsı (24 Kasım 2026 Sürümü) · Microsoft Corporation veya{" "}
-          {competitor.vendor} ile bağlantılı değildir. Bağlayıcı hükümler resmi Product Terms ve üretici sözleşmelerindedir.
+          <span>
+            Capagraph bağımsız bir karşılaştırma rehberidir; tüm özellik notları resmi üretici kaynaklarına dayanır.
+          </span>
+          <Link href="/compare" className="doc-link">
+            ← Tüm 34 Ürüne Dön
+          </Link>
         </footer>
       </main>
     </div>

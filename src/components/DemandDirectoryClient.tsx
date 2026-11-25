@@ -64,21 +64,21 @@ export default function DemandDirectoryClient() {
       setVendors(data.vendors);
       setCustomName("");
       setCustomUrl("");
-      setStatusMsg("Üretici Kademe C -> A doğrulama kuyruğuna eklendi (+1 Talep Sinyali).");
+      setStatusMsg("Ürün öneriniz eklendi. En çok talep edilen ürünler matrise öncelikli eklenir.");
     } else {
-      setStatusMsg(data.error || "Geçerli bir HTTPS resmi adres girin.");
+      setStatusMsg(data.error || "Lütfen geçerli bir HTTPS ürün adresi girin.");
     }
   }
 
   return (
-    <section className="panel" style={{ marginTop: "1.75rem" }} aria-labelledby="tier-bc-heading">
+    <section className="panel" style={{ marginTop: "1.75rem" }} aria-labelledby="upcoming-vendors-heading">
       <div className="panel-header">
         <div>
-          <h2 id="tier-bc-heading" className="panel-title">
-            Kademe B & C Dizin — Talep Sinyali İle Önceliklendirilen Üreticiler
+          <h2 id="upcoming-vendors-heading" className="panel-title">
+            Aradığınız Ürün Listede Yok mu? Karşılaştırma İsteğinizi İletin
           </h2>
           <p className="panel-subtitle">
-            En çok oy/talep alan ürünler ajan hattı ve uzman (MCT/MVP) editör kurulunda otomatik olarak Kademe A (Derin Karşılaştırma) sırasının en üstüne çıkar.
+            Kullandığınız farklı bir yazılım varsa aşağıdan oy verebilir veya resmi adresini ekleyebilirsiniz.
           </p>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function DemandDirectoryClient() {
           id="req-vendor-name"
           type="text"
           className="search-input"
-          placeholder="Listede olmayan üretici adı (örn. Fortinet FortiEDR, Saviynt...)"
+          placeholder="Ürün adı (örn. Fortinet FortiEDR, Trellix DLP...)"
           value={customName}
           onChange={(e) => setCustomName(e.target.value)}
           required
@@ -97,13 +97,13 @@ export default function DemandDirectoryClient() {
           id="req-vendor-url"
           type="url"
           className="search-input"
-          placeholder="https://... (Resmi üretici doküman veya ürün adresi)"
+          placeholder="https://... (Üretici web veya doküman adresi)"
           value={customUrl}
           onChange={(e) => setCustomUrl(e.target.value)}
           required
         />
         <button id="req-vendor-submit" type="submit" className="btn-primary">
-          + Kuyruğa Ekle
+          + Ürün Öner
         </button>
       </form>
 
@@ -116,7 +116,7 @@ export default function DemandDirectoryClient() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
           gap: "0.75rem",
         }}
       >
@@ -124,12 +124,10 @@ export default function DemandDirectoryClient() {
           <div key={v.id} className="delta-row">
             <div className="delta-top">
               <strong>{v.vendor}</strong>
-              <span className={`status-tag ${v.tier === "B" ? "partial" : "none"}`}>
-                Kademe {v.tier}
-              </span>
+              <span className="status-tag partial">İnceleme Sırasında</span>
             </div>
             <p className="rationale-text" style={{ marginBottom: "0.5rem" }}>
-              {v.productName} · <span style={{ color: "var(--ink-muted)" }}>{v.domain}</span>
+              {v.productName}
             </p>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <a href={v.officialUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
@@ -142,8 +140,8 @@ export default function DemandDirectoryClient() {
                 onClick={() => voteVendor(v.id)}
               >
                 {votedIds[v.id]
-                  ? `Talep Edildi (${v.demandVotes})`
-                  : `Derin Analiz İste (${v.demandVotes})`}
+                  ? `Oy Verildi (${v.demandVotes})`
+                  : `+1 Karşılaştırma İste (${v.demandVotes})`}
               </button>
             </div>
           </div>

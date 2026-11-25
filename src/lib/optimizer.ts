@@ -157,9 +157,15 @@ export function runDeterministicOptimizer(params: {
 
   const wantsEntraSuite =
     migratingIamSse ||
-    (requiredCapabilities.includes("iam-ztna-sse-governance") && !keptIamSse && migratingIamSse);
+    (requiredCapabilities.includes("iam-ztna-sse-governance") && !keptIamSse);
 
-  const wantsIntuneSuite = migratingTeamViewer;
+  const wantsIntuneSuite =
+    migratingTeamViewer ||
+    (requiredCapabilities.includes("uem-mdm-remote-apple") &&
+      competitorSelections["teamviewer-tensor"] !== "keep" &&
+      competitorSelections["jamf-pro"] !== "keep" &&
+      competitorSelections["ninjaone-rmm"] !== "keep" &&
+      competitorSelections["omnissa-ws1"] !== "keep");
 
   let milpCertificate: MilpProofCertificate | undefined;
   const prescriptions: PersonaPrescription[] = [];
@@ -199,8 +205,14 @@ export function runDeterministicOptimizer(params: {
     const slices: PersonaAllocationSlice[] = [];
     const needsPurview =
       persona.needsAdvancedDlp || wantsAdvancedPurviewGlobal || persona.needsCopilot;
-    const needsVoice = Boolean(persona.needsCloudVoice) || migratingZoomVoice;
-    const needsBi = Boolean(persona.needsPowerBi) || migratingTableau;
+    const needsVoice =
+      Boolean(persona.needsCloudVoice) ||
+      migratingZoomVoice ||
+      requiredCapabilities.includes("voice-cloud-pbx");
+    const needsBi =
+      Boolean(persona.needsPowerBi) ||
+      migratingTableau ||
+      requiredCapabilities.includes("bi-enterprise-analytics");
 
     if (persona.usesOnPremOffice) {
       warnings.push({
