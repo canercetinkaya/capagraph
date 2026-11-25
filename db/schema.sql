@@ -20,7 +20,7 @@ CREATE EXTENSION IF NOT EXISTS "age";
 -- SELECT create_graph('ecosystem_capability_graph');
 
 -- 1. SOURCE POLICY REGISTRY ("Compliance-as-Code" — No agent runs without an active policy)
-CREATE TABLE source_policy_registry (
+CREATE TABLE IF NOT EXISTS source_policy_registry (
     vendor_slug VARCHAR(64) PRIMARY KEY,
     vendor_legal_name VARCHAR(255) NOT NULL,
     allowed_domains TEXT[] NOT NULL,
@@ -51,7 +51,7 @@ CREATE TABLE source_policy_registry (
 );
 
 -- 2. Functional Domains (Category-by-Category Expansion Skeleton)
-CREATE TABLE ecosystem_domains (
+CREATE TABLE IF NOT EXISTS ecosystem_domains (
     slug VARCHAR(64) PRIMARY KEY,
     name_tr VARCHAR(255) NOT NULL,
     name_en VARCHAR(255) NOT NULL,
@@ -59,7 +59,7 @@ CREATE TABLE ecosystem_domains (
 );
 
 -- 3. Official Microsoft 620+ SKUs & 796+ Service Plan Graph
-CREATE TABLE microsoft_official_skus (
+CREATE TABLE IF NOT EXISTS microsoft_official_skus (
     sku_guid UUID NOT NULL,
     string_id VARCHAR(128) NOT NULL,
     product_display_name VARCHAR(512) NOT NULL,
@@ -75,13 +75,13 @@ CREATE TABLE microsoft_official_skus (
     PRIMARY KEY (sku_guid, string_id)
 );
 
-CREATE TABLE microsoft_service_plans (
+CREATE TABLE IF NOT EXISTS microsoft_service_plans (
     service_plan_id UUID PRIMARY KEY,
     service_plan_code VARCHAR(128) NOT NULL,
     friendly_name VARCHAR(512) NOT NULL
 );
 
-CREATE TABLE microsoft_sku_service_plans (
+CREATE TABLE IF NOT EXISTS microsoft_sku_service_plans (
     sku_guid UUID NOT NULL,
     string_id VARCHAR(128) NOT NULL,
     service_plan_id UUID NOT NULL REFERENCES microsoft_service_plans(service_plan_id) ON DELETE CASCADE,
@@ -90,7 +90,7 @@ CREATE TABLE microsoft_sku_service_plans (
 );
 
 -- 4. Canonical Capability Ontology (300 -> 1,000+ Nodes)
-CREATE TABLE capabilities (
+CREATE TABLE IF NOT EXISTS capabilities (
     id VARCHAR(96) PRIMARY KEY,
     parent_capability_id VARCHAR(96) REFERENCES capabilities(id),
     domain_slug VARCHAR(64) NOT NULL REFERENCES ecosystem_domains(slug),
@@ -101,7 +101,7 @@ CREATE TABLE capabilities (
 );
 
 -- 5. Ecosystem ISV Products (Tier A Deep / Tier B Auto / Tier C Directory + Demand Signal)
-CREATE TABLE ecosystem_products (
+CREATE TABLE IF NOT EXISTS ecosystem_products (
     id VARCHAR(80) PRIMARY KEY,
     vendor_slug VARCHAR(64) NOT NULL REFERENCES source_policy_registry(vendor_slug),
     domain_slug VARCHAR(64) NOT NULL REFERENCES ecosystem_domains(slug),
@@ -122,7 +122,7 @@ CREATE TABLE ecosystem_products (
 );
 
 -- 6. Structured Fact & Provenance Vault (Copyright-Safe: Stores Facts + Private Archive Pointer)
-CREATE TABLE capability_facts (
+CREATE TABLE IF NOT EXISTS capability_facts (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     subject_type VARCHAR(24) NOT NULL CHECK (subject_type IN ('m365_sku', 'ecosystem_product')),
     subject_id VARCHAR(80) NOT NULL,
@@ -146,7 +146,7 @@ CREATE TABLE capability_facts (
 );
 
 -- 7. Integration Edges (Feeds Apache AGE Graph: e.g., "CrowdStrike -> sends_alerts_to -> Microsoft Sentinel")
-CREATE TABLE product_integration_edges (
+CREATE TABLE IF NOT EXISTS product_integration_edges (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     source_product_id VARCHAR(80) NOT NULL,
     edge_type VARCHAR(48) NOT NULL CHECK (edge_type IN (
@@ -163,7 +163,7 @@ CREATE TABLE product_integration_edges (
 );
 
 -- 8. Auditable Dispute / Objection & Vendor Evidence Submission Workflow
-CREATE TABLE fact_disputes_and_submissions (
+CREATE TABLE IF NOT EXISTS fact_disputes_and_submissions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     fact_id UUID REFERENCES capability_facts(id) ON DELETE SET NULL,
     product_id VARCHAR(80) NOT NULL,

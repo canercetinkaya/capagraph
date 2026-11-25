@@ -91,15 +91,15 @@ jobs:
           RULE_NAME="gh-runner-${GITHUB_RUN_ID}"
           az postgres flexible-server firewall-rule create \
             --resource-group "$RG_NAME" \
-            --name "$PG_SERVER" \
-            --rule-name "$RULE_NAME" \
+            --server-name "$PG_SERVER" \
+            --name "$RULE_NAME" \
             --start-ip-address "$RUNNER_IP" \
             --end-ip-address "$RUNNER_IP" \
             --output none
-          trap 'az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" --name "$PG_SERVER" --rule-name "$RULE_NAME" --yes --output none || true' EXIT
-          PGPASSWORD="$PG_PASS" psql "host=$PG_FQDN port=5432 dbname=capability_graph_db user=graphadmin sslmode=require" -f db/schema.sql
-          pip install -q psycopg[binary]
-          DATABASE_URL="postgresql://graphadmin:${PG_PASS}@${PG_FQDN}:5432/capability_graph_db?sslmode=require" python3 scripts/seed_postgresql.py --apply
+          trap 'az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" --server-name "$PG_SERVER" --name "$RULE_NAME" --yes --output none || true' EXIT
+          ENCODED_PASS=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["PG_PASS"], safe=""))')
+          export DATABASE_URL="postgresql://graphadmin:${ENCODED_PASS}@${PG_FQDN}:5432/capability_graph_db?sslmode=require"
+          python3 scripts/seed_postgresql.py
 
       - name: Roll Out New Container Revision to Azure Container Apps & Smoke-Test /api/health
         env:
