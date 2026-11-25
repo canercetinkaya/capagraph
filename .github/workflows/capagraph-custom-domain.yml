@@ -48,7 +48,7 @@ jobs:
           echo "env_name=$ENV_NAME" >> "$GITHUB_OUTPUT"
           echo "fqdn=$FQDN" >> "$GITHUB_OUTPUT"
 
-      - name: Bind capagraph.com & www.capagraph.com + Issue Free Managed TLS Certificates
+      - name: Bind www.capagraph.com & capagraph.com + Issue Free Managed TLS Certificates
         if: ${{ inputs.action == 'bind' }}
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
@@ -56,13 +56,14 @@ jobs:
           ENV_NAME: ${{ steps.dnsinfo.outputs.env_name }}
         run: |
           az extension add --name containerapp --upgrade --yes || true
-          echo "[1/2] Binding apex domain capagraph.com (HTTP Managed Certificate)..."
-          az containerapp hostname add --hostname "capagraph.com" -g "$RG_NAME" -n "$APP_NAME" || true
-          az containerapp hostname bind --hostname "capagraph.com" -g "$RG_NAME" -n "$APP_NAME" --environment "$ENV_NAME" --validation-method HTTP
 
-          echo "[2/2] Binding www.capagraph.com (CNAME Managed Certificate)..."
+          echo "[1/2] Binding www.capagraph.com (CNAME Managed Certificate)..."
           az containerapp hostname add --hostname "www.capagraph.com" -g "$RG_NAME" -n "$APP_NAME" || true
           az containerapp hostname bind --hostname "www.capagraph.com" -g "$RG_NAME" -n "$APP_NAME" --environment "$ENV_NAME" --validation-method CNAME
+
+          echo "[2/2] Binding apex domain capagraph.com (HTTP Managed Certificate)..."
+          az containerapp hostname add --hostname "capagraph.com" -g "$RG_NAME" -n "$APP_NAME" || true
+          az containerapp hostname bind --hostname "capagraph.com" -g "$RG_NAME" -n "$APP_NAME" --environment "$ENV_NAME" --validation-method HTTP || echo "WARN_APEX_SSL_PENDING: Remove extra parked A records on @ if HTTP challenge failed."
 
           echo "=== BOUND CUSTOM DOMAINS ==="
           az containerapp hostname list -g "$RG_NAME" -n "$APP_NAME" -o json

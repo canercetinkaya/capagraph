@@ -11,7 +11,6 @@ on:
       - "Dockerfile"
       - "package.json"
       - "next.config.ts"
-      - ".github/workflows/capagraph-azure-deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +39,7 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Ensure Resource Group & Deploy Bicep IaC (PostgreSQL 16 AGE/pgvector + ACR + Blob + ACA)
+      - name: Resolve or Provision Infrastructure (Preserving Bound Custom Domains & TLS)
         id: infra
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
@@ -48,18 +47,27 @@ jobs:
           ENV_TYPE: ${{ vars.CAPAGRAPH_ENV || 'dev' }}
           PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
         run: |
-          az group create --name "$RG_NAME" --location "$LOCATION" --output none
-          OUT=$(az deployment group create \
-            --resource-group "$RG_NAME" \
-            --template-file infra/main.bicep \
-            --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" \
-            --query "properties.outputs" -o json)
-          ACR_NAME=$(echo "$OUT" | jq -r '.acrName.value')
-          ACR_SERVER=$(echo "$OUT" | jq -r '.acrLoginServer.value')
-          PG_SERVER=$(echo "$OUT" | jq -r '.postgresServerName.value')
-          PG_FQDN=$(echo "$OUT" | jq -r '.postgresFqdn.value')
-          APP_NAME=$(echo "$OUT" | jq -r '.containerAppName.value')
-          APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
+          APP_NAME="capagraph-app-${ENV_TYPE}"
+          if az containerapp show -n "$APP_NAME" -g "$RG_NAME" >/dev/null 2>&1; then
+            ACR_NAME=$(az acr list -g "$RG_NAME" --query "[0].name" -o tsv)
+            ACR_SERVER=$(az acr list -g "$RG_NAME" --query "[0].loginServer" -o tsv)
+            PG_SERVER=$(az postgres flexible-server list -g "$RG_NAME" --query "[0].name" -o tsv)
+            PG_FQDN=$(az postgres flexible-server list -g "$RG_NAME" --query "[0].fullyQualifiedDomainName" -o tsv)
+            FQDN=$(az containerapp show -n "$APP_NAME" -g "$RG_NAME" --query "properties.configuration.ingress.fqdn" -o tsv)
+            APP_URL="https://${FQDN}"
+          else
+            az group create --name "$RG_NAME" --location "$LOCATION" --output none
+            OUT=$(az deployment group create \
+              --resource-group "$RG_NAME" \
+              --template-file infra/main.bicep \
+              --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" \
+              --query "properties.outputs" -o json)
+            ACR_NAME=$(echo "$OUT" | jq -r '.acrName.value')
+            ACR_SERVER=$(echo "$OUT" | jq -r '.acrLoginServer.value')
+            PG_SERVER=$(echo "$OUT" | jq -r '.postgresServerName.value')
+            PG_FQDN=$(echo "$OUT" | jq -r '.postgresFqdn.value')
+            APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
+          fi
           echo "acr_name=$ACR_NAME" >> "$GITHUB_OUTPUT"
           echo "acr_server=$ACR_SERVER" >> "$GITHUB_OUTPUT"
           echo "pg_server=$PG_SERVER" >> "$GITHUB_OUTPUT"
@@ -80,7 +88,7 @@ jobs:
             --image "capagraph:latest" \
             .
 
-      - name: Apply Schema & Seed 25,600+ Verified Graph Statements into PostgreSQL 16
+      - name: Apply Schema & Seed Verified Graph Statements into PostgreSQL 16 (<3s Batched)
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
           PG_SERVER: ${{ steps.infra.outputs.pg_server }}
@@ -101,19 +109,18 @@ jobs:
           export DATABASE_URL="postgresql://graphadmin:${ENCODED_PASS}@${PG_FQDN}:5432/capability_graph_db?sslmode=require"
           python3 scripts/seed_postgresql.py
 
-      - name: Roll Out New Container Revision to Azure Container Apps & Smoke-Test /api/health
+      - name: Roll Out New Container Revision (Preserving Custom Domains) & Smoke-Test /api/health
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
-          ENV_TYPE: ${{ vars.CAPAGRAPH_ENV || 'dev' }}
-          PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+          APP_NAME: ${{ steps.infra.outputs.app_name }}
           ACR_SERVER: ${{ steps.infra.outputs.acr_server }}
           APP_URL: ${{ steps.infra.outputs.app_url }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
-          az deployment group create \
+          az containerapp update \
+            --name "$APP_NAME" \
             --resource-group "$RG_NAME" \
-            --template-file infra/main.bicep \
-            --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" containerImage="${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
+            --image "${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
             --output none
           echo "Deployed Live URL: $APP_URL"
           for i in 1 2 3 4 5; do
