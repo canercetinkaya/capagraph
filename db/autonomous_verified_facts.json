@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-24T23:31:41.545891+00:00",
+  "updatedAt": "2026-11-25T12:50:21.366697+00:00",
   "activeProvider": "deterministic_extractive_fallback",
-  "totalVerifiedFacts": 7,
-  "newlyPromotedInLastRun": 5,
+  "totalVerifiedFacts": 11,
+  "newlyPromotedInLastRun": 6,
   "facts": [
     {
       "vendorSlug": "microsoft",
@@ -67,12 +67,12 @@
       "factSummaryTr": "GOOGLE-WORKSPACE resmi dokümanı (/pricing) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official GOOGLE-WORKSPACE documentation (/pricing) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://workspace.google.com/pricing",
-      "sourceSha256": "41350efefc5078ce0493978dd3be188fd7cae05f04edb16feae33febf9142970",
+      "sourceSha256": "bab760e7a6cafc993e010f26f0025de6876b000e1689267518ddf4806394fac6",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-24T23:31:41.447603+00:00"
+      "verifiedAt": "2026-11-25T12:50:20.938938+00:00"
     },
     {
       "vendorSlug": "sophos",
@@ -81,12 +81,12 @@
       "factSummaryTr": "SOPHOS resmi dokümanı (/en-us/products/endpoint-antivirus) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official SOPHOS documentation (/en-us/products/endpoint-antivirus) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
-      "sourceSha256": "ffd6bfa2da21caf1f4319ba10428e6e4c06eecfb9496f7a9ff1d638abde7c702",
+      "sourceSha256": "3cc1bb34e4afd40c49a86394a6b18c1a2f1ac89ef0b68a2a55df491d231e416a",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-24T23:31:41.516697+00:00"
+      "verifiedAt": "2026-11-25T12:50:21.366678+00:00"
     },
     {
       "vendorSlug": "ninjaone",
@@ -101,6 +101,62 @@
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
       "verifiedAt": "2026-11-24T23:31:41.545868+00:00"
+    },
+    {
+      "vendorSlug": "microsoft",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "MICROSOFT resmi dokümanı (/en-us/office365/servicedescriptions/off) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official MICROSOFT documentation (/en-us/office365/servicedescriptions/off) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-applications-service-description/office-applications-service-description",
+      "sourceSha256": "5534b16290487b780db855645717ec9a8bf28784a37a9ab544ac7aeef6b9e838",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-25T12:50:20.325500+00:00"
+    },
+    {
+      "vendorSlug": "microsoft",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "MICROSOFT resmi dokümanı (/en-us/office365/servicedescriptions/exc) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official MICROSOFT documentation (/en-us/office365/servicedescriptions/exc) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "sourceSha256": "e960307176cfb915fa6dde18648a06de422569e337225bd7fd6ca482e2d52e5f",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-25T12:50:20.528584+00:00"
+    },
+    {
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "TRENDMICRO resmi dokümanı (/en_us/business/products/email-and-colla) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official TRENDMICRO documentation (/en_us/business/products/email-and-colla) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
+      "sourceSha256": "daec4ff57c603421c714c540a1f92982cfb1c039c470183d91bb93749e920194",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-25T12:50:20.726790+00:00"
+    },
+    {
+      "vendorSlug": "avepoint",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "AVEPOINT resmi dokümanı (/products/cloud/backup) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official AVEPOINT documentation (/products/cloud/backup) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
+      "sourceSha256": "0ef0f80a8efa5b043b015333638d1500d5c8687f96b0687ebcddca75785c699f",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-25T12:50:21.143888+00:00"
     }
   ]
 }
