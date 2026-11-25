@@ -28,9 +28,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "3.0.0",
+    version: "4.0.0",
     phase:
-      "Capagraph v3.0 — Unified Single-Screen Capability & Competitor Matrix",
+      "Capagraph v4.0 — 52 Atomic Sub-Feature Drilldown, Add-on Stacking Matrix & 62 Competitor Benchmark",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {
@@ -47,6 +47,7 @@ export async function GET() {
       officialServicePlansIndexed: skuIndex?.stats?.totalUniqueServicePlans ?? 796,
       liveRoadmapItemsTracked: roadmap?.totalRoadmapFeaturesTracked ?? 2401,
       modeledCommercialM365Plans: M365_SKUS.length,
+      modeledAtomicSubFeatures: 52,
       modeledEcosystemProducts: COMPETITOR_PRODUCTS.length,
       programmaticSeoCompareRoutes: COMPETITOR_PRODUCTS.length,
       milpVerification: milpReport ?? null,

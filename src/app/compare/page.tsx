@@ -10,15 +10,16 @@ import { getComparisonSlug } from "@/lib/seo-comparisons";
 import DemandDirectoryClient from "@/components/DemandDirectoryClient";
 
 export const metadata: Metadata = {
-  title: "34+ Kurumsal Yazılım vs Microsoft 365 Karşılaştırma Rehberi | Capagraph",
+  title: `${COMPETITOR_PRODUCTS.length}+ Kurumsal Yazılım vs Microsoft 365 Karşılaştırma Rehberi | Capagraph`,
   description:
-    "CrowdStrike, GTB DLP, Veeam, Zoom, Slack, Okta, Zscaler ve 30+ kurumsal yazılımın Microsoft 365 (Business Premium, E3, E5, E7) ile resmi kaynaklı yetenek ve lisans karşılaştırması.",
+    "CrowdStrike, Symantec DLP, Trellix, GTB DLP, Veeam, Druva, Commvault, Zoom, Webex, Slack, Okta, Cisco Duo ve 60+ kurumsal yazılımın Microsoft 365 ve eklentileriyle resmi kaynaklı karşılaştırması.",
 };
 
 export default async function CompareDirectoryPage() {
   "use cache";
 
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
+  const totalCount = COMPETITOR_PRODUCTS.length;
 
   return (
     <div>
@@ -30,17 +31,17 @@ export default async function CompareDirectoryPage() {
               Capagraph
             </Link>
             <span className="brand-edition">
-              Microsoft 365 & Kurumsal Yazılım Karşılaştırma Matrisi
+              M365 Ana Paketler + Eklenti (Add-on) Matrisi & {totalCount} Rakip Kıyaslama
             </span>
           </div>
 
           <div className="header-controls">
             <nav className="nav-tabs" aria-label="Ana Menü">
               <Link href="/" className="nav-tab" style={{ textDecoration: "none" }}>
-                Özellik & Paket Matrisi
+                Özellik, Eklenti & Profil Matrisi
               </Link>
               <span className="nav-tab active">
-                Ürün Karşılaştırma Rehberi (34)
+                Ürün Karşılaştırma Rehberi ({totalCount})
               </span>
             </nav>
           </div>
@@ -50,13 +51,13 @@ export default async function CompareDirectoryPage() {
       <main className="main-shell">
         <div className="v3-top-intro" style={{ marginBottom: "1.5rem" }}>
           <div>
-            <h1>34 Kurumsal Yazılım vs Microsoft 365 Karşılaştırma Rehberi</h1>
+            <h1>{totalCount} Kurumsal Yazılım vs Microsoft 365 & Eklenti (Add-on) Rehberi</h1>
             <p>
-              Kullandığınız ürünün Microsoft 365 ile birleştirilip birleştirilemeyeceğini veya hangi boşluğu doldurduğunu resmi dokümanlarla inceleyin.
+              Kullandığınız ürünün Microsoft 365 ana paketleri veya eklentileriyle (Purview, Defender, Entra, Intune, Teams Phone, Power BI) alt-özellik bazında nasıl örtüştüğünü resmi dokümanlarla inceleyin.
             </p>
           </div>
           <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>
-            ← Matriste Kendi Ortamınızı Seçin
+            ← Matriste Kendi Ortamınızı Kurun
           </Link>
         </div>
 
@@ -67,7 +68,9 @@ export default async function CompareDirectoryPage() {
             <section key={catKey} className="panel">
               <div className="panel-header">
                 <div>
-                  <h2 className="panel-title">{CATEGORY_LABELS[catKey].tr}</h2>
+                  <h2 className="panel-title">
+                    {CATEGORY_LABELS[catKey].tr} ({items.length} Ürün)
+                  </h2>
                 </div>
               </div>
 

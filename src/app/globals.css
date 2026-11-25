@@ -1965,3 +1965,233 @@ body {
     position: static !important;
   }
 }
+/* ============================================================================
+   Capagraph v4.0 — Atomic Sub-Feature Drilldown, Persona Profiling & Add-On Matrix
+   ============================================================================ */
+
+/* Expandable Persona Profiling & Add-On Stacking Panel */
+.v4-profile-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.v4-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.v4-profile-header h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.v4-profile-header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.v4-persona-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.v4-persona-table th {
+  text-align: left;
+  padding: 0.52rem 0.65rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+}
+
+.v4-persona-table td {
+  padding: 0.58rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.v4-persona-name-input {
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 0.28rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  width: 195px;
+}
+
+.v4-persona-seat-input {
+  width: 72px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 0.28rem 0.45rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.v4-need-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.v4-need-chip {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.48rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.v4-need-chip.on {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* Add-On Eligibility & Break-Even Reference Table */
+.v4-addon-matrix-wrap {
+  margin-top: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.v4-addon-matrix-head {
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.v4-addon-matrix-head h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.v4-addon-matrix-head p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+/* Atomic Sub-Feature Drilldown Table inside Expanded Row */
+.v4-subfeature-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.v4-subfeature-bar {
+  padding: 0.55rem 0.9rem;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+}
+
+.v4-subfeature-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.v4-subfeature-table th {
+  padding: 0.45rem 0.5rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-align: center;
+  font-size: 0.73rem;
+}
+
+.v4-subfeature-table th:first-child {
+  text-align: left;
+  padding-left: 0.85rem;
+  width: 34%;
+}
+
+.v4-subfeature-table td {
+  padding: 0.48rem 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.v4-subfeature-table td:first-child {
+  text-align: left;
+  padding-left: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.v4-guid-pill {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.66rem;
+  background: var(--bg-muted);
+  color: var(--ink-secondary);
+  padding: 0.08rem 0.36rem;
+  border-radius: 4px;
+  margin-left: 0.4rem;
+}
+
+.v4-drill-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 0.32rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.v4-drill-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}

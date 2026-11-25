@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import {
   buildComparisonModelBySlug,
   getAllComparisonSlugs,
@@ -22,15 +23,15 @@ export async function generateMetadata({
   }
   const { competitor } = model;
   return {
-    title: `${competitor.vendor} ${competitor.productName} vs Microsoft 365 (E3, E5, E7) — Resmi Yetenek & Lisans Karşılaştırması | Capagraph`,
-    description: `${competitor.vendor} ${competitor.productName} ile Microsoft 365 (${model.counterpartSkuName}) arasındaki resmi kaynaklı özellik ve lisans karşılaştırması.`,
+    title: `${competitor.vendor} ${competitor.productName} vs Microsoft 365 (E3, E5, E7 & Add-ons) — Alt-Özellik Karşılaştırması | Capagraph`,
+    description: `${competitor.vendor} ${competitor.productName} ile Microsoft 365 (${model.counterpartSkuName}) arasındaki alt-özellik (Service Plan) ve resmi doküman karşılaştırması.`,
   };
 }
 
 function formatSupportBadgeTr(level: "full" | "partial" | "none"): string {
-  if (level === "full") return "✓ Tam Destek";
+  if (level === "full") return "✓ Tam";
   if (level === "partial") return "◐ Kısmi";
-  return "— Kapsam Dışı";
+  return "— Yok";
 }
 
 export default async function ComparisonDetailPage({
@@ -47,6 +48,7 @@ export default async function ComparisonDetailPage({
   }
 
   const { competitor } = model;
+  const totalCount = COMPETITOR_PRODUCTS.length;
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -77,7 +79,7 @@ export default async function ComparisonDetailPage({
             </Link>
             <span className="brand-edition">
               <Link href="/compare" className="doc-link">
-                Ürün Rehberi
+                Ürün Rehberi ({totalCount})
               </Link>{" "}
               / {competitor.vendor}
             </span>
@@ -86,10 +88,14 @@ export default async function ComparisonDetailPage({
           <div className="header-controls">
             <nav className="nav-tabs" aria-label="Ana Menü">
               <Link href="/" className="nav-tab" style={{ textDecoration: "none" }}>
-                Özellik & Paket Matrisi
+                Özellik, Eklenti & Profil Matrisi
               </Link>
-              <Link href="/compare" className="nav-tab active" style={{ textDecoration: "none" }}>
-                Ürün Karşılaştırma Rehberi (34)
+              <Link
+                href="/compare"
+                className="nav-tab active"
+                style={{ textDecoration: "none" }}
+              >
+                Ürün Karşılaştırma Rehberi ({totalCount})
               </Link>
             </nav>
           </div>
@@ -111,7 +117,7 @@ export default async function ComparisonDetailPage({
               className="btn-primary"
               style={{ textDecoration: "none", display: "inline-block" }}
             >
-              Matriste Seçili Olarak Aç →
+              Matriste Seçili Olarak Aç & Maliyet Hesapla →
             </Link>
           </div>
         </div>
@@ -126,7 +132,7 @@ export default async function ComparisonDetailPage({
           </div>
 
           <div className="kpi-box">
-            <span className="kpi-label">Karşılık Gelen Microsoft 365 Paketi</span>
+            <span className="kpi-label">Karşılık Gelen M365 Ana Paket / Eklenti</span>
             <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
               {model.counterpartSkuName}
             </span>
@@ -145,29 +151,111 @@ export default async function ComparisonDetailPage({
                 {competitor.vendor} Resmi Sayfası ↗
               </a>
             </span>
-            <span className="kpi-note">Doğrudan üretici kaynağı</span>
+            <span className="kpi-note">Tahmini gösterge birim: ~${competitor.indicativePriceUsd}/kişi</span>
           </div>
         </div>
 
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">Karar Özeti: Korunmalı mı, M365&apos;e Geçilmeli mi?</h2>
+            <h2 className="panel-title">
+              Mimari & Lisanslama Kararı: Korunmalı mı, M365 Eklentisine Geçilmeli mi?
+            </h2>
           </div>
           <div className="callout emerald" style={{ marginTop: 0 }}>
             {competitor.partnerPitchBrief.tr}
           </div>
         </section>
 
+        {/* NEW: Atomic Sub-Feature & Service Plan Table */}
+        {model.relevantSubFeatures.length > 0 && (
+          <section className="panel">
+            <div className="panel-header">
+              <div>
+                <h2 className="panel-title">
+                  Alt-Özellik (Sub-Feature) & Resmi Service Plan Karşılaştırma Tablosu
+                </h2>
+                <p className="panel-subtitle">
+                  Ana başlıkların altındaki tekil teknik yeteneklerin {competitor.vendor}, Business Premium, E3, E5 ve modüler eklentilerdeki (Add-on) karşılığı.
+                </p>
+              </div>
+            </div>
+
+            <div className="matrix-scroll">
+              <table className="matrix-table">
+                <thead>
+                  <tr>
+                    <th>Alt Özellik & Microsoft Service Plan Kodu</th>
+                    <th className="competitor-col">{competitor.vendor}</th>
+                    <th>Business Prem ($22)</th>
+                    <th>M365 E3 ($39)</th>
+                    <th>M365 E5 ($60)</th>
+                    <th>Açan M365 Eklentisi (Add-on)</th>
+                    <th>Kanıt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {model.relevantSubFeatures.map((sf) => (
+                    <tr key={sf.id}>
+                      <td>
+                        <strong>{sf.nameTr}</strong>
+                        {sf.servicePlanCode && (
+                          <span className="v4-guid-pill">{sf.servicePlanCode}</span>
+                        )}
+                      </td>
+                      <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
+                        <span className={`status-tag ${sf.competitorLevel}`}>
+                          {formatSupportBadgeTr(sf.competitorLevel)}
+                        </span>
+                        <span className="cell-note-preview">{sf.competitorNoteTr}</span>
+                      </td>
+                      <td>
+                        <span className={`status-tag ${sf.bpLevel}`}>
+                          {formatSupportBadgeTr(sf.bpLevel)}
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`status-tag ${sf.e3Level}`}>
+                          {formatSupportBadgeTr(sf.e3Level)}
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`status-tag ${sf.e5Level}`}>
+                          {formatSupportBadgeTr(sf.e5Level)}
+                        </span>
+                      </td>
+                      <td>
+                        <span style={{ fontSize: "0.8rem", fontWeight: 600 }}>
+                          {sf.addonUnlockText}
+                        </span>
+                      </td>
+                      <td>
+                        <a
+                          href={sf.microsoftDocUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="doc-link"
+                        >
+                          Learn ↗
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         <section className="panel">
           <div className="panel-header">
-            <h2 className="panel-title">Özellik Bazlı Karşılaştırma ve Resmi Kaynaklar</h2>
+            <h2 className="panel-title">Üst Seviye Yetenek Özeti ve Resmi Doküman Bağlantıları</h2>
           </div>
 
           <div className="matrix-scroll">
             <table className="matrix-table">
               <thead>
                 <tr>
-                  <th>Özellik</th>
+                  <th>Ana Yetenek Grubu</th>
                   <th className="competitor-col">
                     {competitor.vendor} ({competitor.productName})
                   </th>
@@ -244,7 +332,7 @@ export default async function ComparisonDetailPage({
             Capagraph bağımsız bir karşılaştırma rehberidir; tüm özellik notları resmi üretici kaynaklarına dayanır.
           </span>
           <Link href="/compare" className="doc-link">
-            ← Tüm 34 Ürüne Dön
+            ← Tüm {totalCount} Ürüne Dön
           </Link>
         </footer>
       </main>

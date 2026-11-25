@@ -99,49 +99,79 @@ export function runDeterministicOptimizer(params: {
 
   const totalSeats = personas.reduce((acc, p) => acc + Math.max(0, p.seats), 0);
 
-  const keptEdr =
-    competitorSelections["crowdstrike-falcon"] === "keep" ||
-    competitorSelections["sentinelone-singularity"] === "keep" ||
-    competitorSelections["paloalto-cortex-xdr"] === "keep" ||
-    competitorSelections["sophos-intercept-x"] === "keep";
-  const migratingEdr =
-    competitorSelections["crowdstrike-falcon"] === "migrate" ||
-    competitorSelections["sentinelone-singularity"] === "migrate" ||
-    competitorSelections["paloalto-cortex-xdr"] === "migrate" ||
-    competitorSelections["sophos-intercept-x"] === "migrate";
+  const edrIds = [
+    "crowdstrike-falcon",
+    "sentinelone-singularity",
+    "paloalto-cortex-xdr",
+    "sophos-intercept-x",
+    "kaspersky-next-edr",
+    "bitdefender-gravityzone",
+    "fortinet-fortiedr",
+    "eset-protect-enterprise",
+    "checkpoint-harmony-endpoint",
+  ];
+  const keptEdr = edrIds.some((id) => competitorSelections[id] === "keep");
+  const migratingEdr = edrIds.some((id) => competitorSelections[id] === "migrate");
 
-  const keptEmailSec =
-    competitorSelections["trendmicro-email"] === "keep" ||
-    competitorSelections["proofpoint-core-email"] === "keep" ||
-    competitorSelections["mimecast-email-sec"] === "keep";
-  const migratingEmailSec =
-    competitorSelections["trendmicro-email"] === "migrate" ||
-    competitorSelections["proofpoint-core-email"] === "migrate" ||
-    competitorSelections["mimecast-email-sec"] === "migrate";
+  const emailSecIds = [
+    "trendmicro-email",
+    "proofpoint-core-email",
+    "mimecast-email-sec",
+    "abnormal-email-security",
+    "barracuda-email-protection",
+    "knowbe4-security-awareness",
+  ];
+  const keptEmailSec = emailSecIds.some((id) => competitorSelections[id] === "keep");
+  const migratingEmailSec = emailSecIds.some(
+    (id) => competitorSelections[id] === "migrate"
+  );
 
-  const keptIamSse =
-    competitorSelections["okta-zscaler-stack"] === "keep" ||
-    competitorSelections["netskope-one-sse"] === "keep" ||
-    competitorSelections["sailpoint-iga"] === "keep" ||
-    competitorSelections["cloudflare-zero-trust"] === "keep";
-  const migratingIamSse =
-    competitorSelections["okta-zscaler-stack"] === "migrate" ||
-    competitorSelections["netskope-one-sse"] === "migrate" ||
-    competitorSelections["sailpoint-iga"] === "migrate" ||
-    competitorSelections["cloudflare-zero-trust"] === "migrate";
+  const iamSseIds = [
+    "okta-zscaler-stack",
+    "netskope-one-sse",
+    "sailpoint-iga",
+    "cloudflare-zero-trust",
+    "cisco-duo-umbrella",
+    "ping-identity-workforce",
+  ];
+  const keptIamSse = iamSseIds.some((id) => competitorSelections[id] === "keep");
+  const migratingIamSse = iamSseIds.some(
+    (id) => competitorSelections[id] === "migrate"
+  );
 
-  const migratingZoomVoice =
-    competitorSelections["zoom-workplace-phone"] === "migrate" ||
-    competitorSelections["ringcentral-ex"] === "migrate";
-  const migratingTableau = competitorSelections["tableau-cloud"] === "migrate";
-  const migratingTeamViewer =
-    competitorSelections["teamviewer-tensor"] === "migrate" ||
-    competitorSelections["omnissa-ws1"] === "migrate" ||
-    competitorSelections["ninjaone-rmm"] === "migrate";
-  const migratingDlp =
-    competitorSelections["gtb-dlp"] === "migrate" ||
-    competitorSelections["forcepoint-dlp"] === "migrate" ||
-    competitorSelections["netskope-one-sse"] === "migrate";
+  const migratingZoomVoice = [
+    "zoom-workplace-phone",
+    "ringcentral-ex",
+    "cisco-webex-suite",
+    "eight-by-eight-voice",
+  ].some((id) => competitorSelections[id] === "migrate");
+
+  const migratingTableau = [
+    "tableau-cloud",
+    "qlik-sense-enterprise",
+  ].some((id) => competitorSelections[id] === "migrate");
+
+  const uemSuiteIds = [
+    "teamviewer-tensor",
+    "omnissa-ws1",
+    "ninjaone-rmm",
+    "manageengine-endpoint-central",
+    "ivanti-neurons-uem",
+    "beyondtrust-epm-pra",
+    "anydesk-enterprise",
+  ];
+  const migratingTeamViewer = uemSuiteIds.some(
+    (id) => competitorSelections[id] === "migrate"
+  );
+
+  const migratingDlp = [
+    "gtb-dlp",
+    "forcepoint-dlp",
+    "netskope-one-sse",
+    "trellix-dlp",
+    "symantec-dlp",
+    "digital-guardian-dlp",
+  ].some((id) => competitorSelections[id] === "migrate");
 
   const wantsAdvancedPurviewGlobal =
     migratingDlp ||

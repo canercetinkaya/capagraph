@@ -7,6 +7,24 @@ import {
   RELATIONSHIP_LABELS,
   SupportLevel,
 } from "@/data/catalog";
+import {
+  SUB_FEATURES,
+  evaluateCompetitorOnSubFeature,
+} from "@/data/subfeatures";
+
+export interface ComparisonSubFeatureRow {
+  id: string;
+  nameTr: string;
+  nameEn: string;
+  servicePlanCode?: string;
+  competitorLevel: SupportLevel;
+  competitorNoteTr: string;
+  bpLevel: SupportLevel;
+  e3Level: SupportLevel;
+  e5Level: SupportLevel;
+  addonUnlockText: string;
+  microsoftDocUrl: string;
+}
 
 export interface ComparisonPageModel {
   slug: string;
@@ -35,6 +53,7 @@ export interface ComparisonPageModel {
     addonOrSuiteLevel: SupportLevel;
     microsoftCitationUrl: string;
   }[];
+  relevantSubFeatures: ComparisonSubFeatureRow[];
   faqItems: { question: string; answer: string }[];
 }
 
@@ -54,9 +73,11 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
 
   const counterpartSku = M365_SKUS.find((s) => s.id === comp.overlapsM365Suite) || null;
 
-  const relevantCaps = CAPABILITIES.filter(
+  const relevantCapObjs = CAPABILITIES.filter(
     (cap) => Boolean(comp.capabilities[cap.id]) || cap.category === comp.category
-  ).map((cap) => {
+  );
+
+  const relevantCaps = relevantCapObjs.map((cap) => {
     const cEntry = comp.capabilities[cap.id];
     const e3 = cap.skuSupport["m365-e3"];
     const e5 = cap.skuSupport["m365-e5"];
@@ -89,6 +110,32 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     };
   });
 
+  const relevantCapIds = new Set(relevantCapObjs.map((c) => c.id));
+  const relevantSubFeatures: ComparisonSubFeatureRow[] = SUB_FEATURES.filter((sf) =>
+    relevantCapIds.has(sf.parentCapabilityId)
+  ).map((sf) => {
+    const compEval = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
+    const addonNames = sf.unlockedByAddons
+      .map((aid) => M365_SKUS.find((s) => s.id === aid))
+      .filter(Boolean)
+      .map((s) => `${s!.shortName} (+$${s!.listPriceUsd})`)
+      .join(" / ");
+
+    return {
+      id: sf.id,
+      nameTr: sf.name.tr,
+      nameEn: sf.name.en,
+      servicePlanCode: sf.servicePlanCode,
+      competitorLevel: compEval.level,
+      competitorNoteTr: compEval.note,
+      bpLevel: sf.basePlanSupport["m365-bp"] ?? "none",
+      e3Level: sf.basePlanSupport["m365-e3"] ?? "none",
+      e5Level: sf.basePlanSupport["m365-e5"] ?? "none",
+      addonUnlockText: addonNames || "—",
+      microsoftDocUrl: sf.microsoftDocUrl,
+    };
+  });
+
   const faqItems = [
     {
       question: `Does Microsoft 365 E3 or E5 replace ${comp.vendor} ${comp.productName}?`,
@@ -97,7 +144,7 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       }". ${comp.partnerPitchBrief.en}`,
     },
     {
-      question: `Which Microsoft 365 license overlaps with ${comp.productName}?`,
+      question: `Which Microsoft 365 license or add-on overlaps with ${comp.productName}?`,
       answer: counterpartSku
         ? `The primary Microsoft licensing counterpart is ${counterpartSku.name} [${counterpartSku.officialStringId}] (US commercial list price $${counterpartSku.listPriceUsd}/user/month). Organizations retaining ${comp.productName} should avoid paying twice for overlapping add-on suites.`
         : `${comp.productName} addresses capabilities not bundled inside standard M365 E3/E5/E7 per-user licenses, acting as a complementary ecosystem integration rather than a duplicate SKU.`,
@@ -116,6 +163,7 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       : "Tamamlayıcı Ürün (Doğrudan Çakışan M365 Paketi Yok)",
     counterpartPriceUsd: counterpartSku ? counterpartSku.listPriceUsd : null,
     relevantCapabilities: relevantCaps,
+    relevantSubFeatures,
     faqItems,
   };
 }
