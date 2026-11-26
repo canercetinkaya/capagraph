@@ -35,6 +35,7 @@ import {
   isTeamsDependentSubFeature,
 } from "@/lib/licensing-regimes";
 import SiteNav from "@/components/SiteNav";
+import { useLocale } from "@/components/LocaleProvider";
 import TenantCsvAuditPanel from "@/components/TenantCsvAuditPanel";
 import ExecutiveDecisionBriefPanel from "@/components/ExecutiveDecisionBriefPanel";
 import AddonEligibilityMatrix from "@/components/AddonEligibilityMatrix";
@@ -615,7 +616,7 @@ export default function LicensingWorkbench({
   mode?: "reference" | "planner";
 }) {
   const isPlanner = mode === "planner";
-  const [locale, setLocale] = useState<Locale>("tr");
+  const { dataLocale: locale } = useLocale();
 
   const [officeSeats, setOfficeSeats] = useState<number>(250);
   const [frontlineSeats, setFrontlineSeats] = useState<number>(0);
@@ -1120,34 +1121,9 @@ export default function LicensingWorkbench({
     });
   }
 
-  const langSwitchNode = (
-    <div className="lang-switch" role="group" aria-label="Language">
-      <button
-        id="lang-tr-btn"
-        type="button"
-        className={`lang-btn ${locale === "tr" ? "active" : ""}`}
-        onClick={() => setLocale("tr")}
-      >
-        TR
-      </button>
-      <button
-        id="lang-en-btn"
-        type="button"
-        className={`lang-btn ${locale === "en" ? "active" : ""}`}
-        onClick={() => setLocale("en")}
-      >
-        EN
-      </button>
-    </div>
-  );
-
   return (
     <div>
-      <SiteNav
-        active={isPlanner ? "planner" : "matrix"}
-        locale={locale}
-        rightSlot={langSwitchNode}
-      />
+      <SiteNav active={isPlanner ? "planner" : "matrix"} />
 
       <main className="matrix-workbench-shell">
         <div className="print-only-header">

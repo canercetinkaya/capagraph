@@ -1,40 +1,35 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { TRUST_STATUS } from "@/lib/trust-status";
+import { useLocale } from "@/components/LocaleProvider";
+import { SUPPORTED_UI_LOCALES, type UiLocale } from "@/lib/i18n";
 
 export type ActiveTab = "matrix" | "planner" | "compare" | "updates";
 
 interface SiteNavProps {
   active: ActiveTab;
-  locale?: "tr" | "en";
   rightSlot?: React.ReactNode;
 }
 
 /**
- * Shared 4-destination portal navigation + compact live verification badge.
+ * Shared 4-destination portal navigation + unified 6-language global switcher.
+ * Automatically persists user choice and defaults to browser language on first visit.
  */
-export default function SiteNav({ active, locale = "tr", rightSlot }: SiteNavProps) {
-  const t = TRUST_STATUS;
-  const tabs: { id: ActiveTab; href: string; tr: string; en: string }[] = [
-    { id: "matrix", href: "/", tr: "Yetenek Matrisi", en: "Capability Matrix" },
-    {
-      id: "planner",
-      href: "/planner",
-      tr: "Paket & Profil Planlayıcı",
-      en: "Plan & Persona Builder",
-    },
+export default function SiteNav({ active, rightSlot }: SiteNavProps) {
+  const { uiLocale, setUiLocale, t } = useLocale();
+  const trust = TRUST_STATUS;
+
+  const tabs: { id: ActiveTab; href: string; label: string }[] = [
+    { id: "matrix", href: "/", label: t.nav.matrix },
+    { id: "planner", href: "/planner", label: t.nav.planner },
     {
       id: "compare",
       href: "/compare",
-      tr: `Rakip Rehberi (${t.competitors})`,
-      en: `Competitors (${t.competitors})`,
+      label: `${t.nav.compare} (${trust.competitors})`,
     },
-    {
-      id: "updates",
-      href: "/updates",
-      tr: "Resmi Kaynak & Roadmap",
-      en: "Official Sources & Roadmap",
-    },
+    { id: "updates", href: "/updates", label: t.nav.updates },
   ];
 
   return (
@@ -45,20 +40,18 @@ export default function SiteNav({ active, locale = "tr", rightSlot }: SiteNavPro
             <span className="brand-square" aria-hidden="true" />
             Capagraph
           </Link>
-          <Link href="/updates" className="v5-trust-pill" title={t.schedule}>
+          <Link href="/updates" className="v5-trust-pill" title={trust.schedule}>
             <span className="v5-trust-dot" aria-hidden="true" />
-            {locale === "tr"
-              ? `Resmi kaynak · ${t.lastVerifiedDateTr}`
-              : `Verified · ${t.lastVerifiedDateTr}`}
+            {`${t.nav.verified} · ${trust.lastVerifiedDateTr}`}
           </Link>
         </div>
 
         <div className="header-controls">
-          <nav className="nav-tabs" aria-label={locale === "tr" ? "Ana Menü" : "Main menu"}>
+          <nav className="nav-tabs" aria-label={t.nav.mainMenuAria}>
             {tabs.map((tab) =>
               tab.id === active ? (
                 <span key={tab.id} className="nav-tab active" aria-current="page">
-                  {tab[locale]}
+                  {tab.label}
                 </span>
               ) : (
                 <Link
@@ -67,12 +60,30 @@ export default function SiteNav({ active, locale = "tr", rightSlot }: SiteNavPro
                   className="nav-tab"
                   style={{ textDecoration: "none" }}
                 >
-                  {tab[locale]}
+                  {tab.label}
                 </Link>
               )
             )}
           </nav>
           {rightSlot}
+          <label className="v7-lang-select-wrap" aria-label={t.nav.languageAria}>
+            <span className="v7-lang-globe" aria-hidden="true">
+              🌐
+            </span>
+            <select
+              id="global-lang-select"
+              className="v7-lang-select"
+              value={uiLocale}
+              onChange={(e) => setUiLocale(e.target.value as UiLocale)}
+              aria-label={t.nav.languageAria}
+            >
+              {SUPPORTED_UI_LOCALES.map((loc) => (
+                <option key={loc.code} value={loc.code}>
+                  {loc.shortLabel} · {loc.nativeName}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
     </header>

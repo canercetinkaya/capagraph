@@ -10,22 +10,24 @@ import {
   RELATIONSHIP_LABELS,
 } from "@/data/catalog";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { useLocale } from "@/components/LocaleProvider";
 
 export default function CompareDirectoryFilterClient() {
+  const { dataLocale, t } = useLocale();
   const [query, setQuery] = useState<string>("");
   const [relFilter, setRelFilter] = useState<"all" | EcosystemRelationship>("all");
   const [catFilter, setCatFilter] = useState<"all" | CapabilityCategory>("all");
 
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
-  const q = query.trim().toLocaleLowerCase("tr");
+  const q = query.trim().toLowerCase();
 
   const filtered = useMemo(() => {
     return COMPETITOR_PRODUCTS.filter((c) => {
       if (relFilter !== "all" && c.relationship !== relFilter) return false;
       if (catFilter !== "all" && c.category !== catFilter) return false;
       if (!q) return true;
-      const hay = `${c.vendor} ${c.productName} ${c.summary.tr} ${c.summary.en} ${CATEGORY_LABELS[c.category].tr}`
-        .toLocaleLowerCase("tr");
+      const hay =
+        `${c.vendor} ${c.productName} ${c.summary.tr} ${c.summary.en} ${CATEGORY_LABELS[c.category].tr} ${CATEGORY_LABELS[c.category].en}`.toLowerCase();
       return hay.includes(q);
     });
   }, [q, relFilter, catFilter]);
@@ -43,21 +45,39 @@ export default function CompareDirectoryFilterClient() {
 
   return (
     <div>
-      <section className="v5-matrix-toolbar" style={{ borderRadius: "var(--radius-md)", border: "1px solid var(--border-subtle)", marginBottom: "1.25rem" }}>
+      <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
+        <div>
+          <h1 style={{ marginBottom: 0 }}>
+            {COMPETITOR_PRODUCTS.length} {t.compare.pageTitleSuffix}
+          </h1>
+        </div>
+        <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
+          {t.common.backToMatrix}
+        </Link>
+      </div>
+
+      <section
+        className="v5-matrix-toolbar"
+        style={{
+          borderRadius: "var(--radius-md)",
+          border: "1px solid var(--border-subtle)",
+          marginBottom: "1.25rem",
+        }}
+      >
         <div className="v5-search-wrap">
           <input
             type="search"
             className="v5-search-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="67 kurumsal yazılım veya kategori ara (örn: CrowdStrike, Symantec DLP, Veeam, Zoom, CyberArk, Jamf, Okta, Zscaler...)"
+            placeholder={t.compare.searchPlaceholder}
           />
           {query && (
             <button
               type="button"
               className="v5-search-clear"
               onClick={() => setQuery("")}
-              aria-label="Temizle"
+              aria-label={t.common.reset}
             >
               ✕
             </button>
@@ -65,41 +85,41 @@ export default function CompareDirectoryFilterClient() {
         </div>
 
         <div className="v5-lens-row">
-          <div className="v5-lens-group" role="group" aria-label="İlişki Türü Filtresi">
+          <div className="v5-lens-group" role="group" aria-label={t.compare.relAll}>
             <button
               type="button"
               className={`v5-lens-chip ${relFilter === "all" ? "active" : ""}`}
               onClick={() => setRelFilter("all")}
             >
-              Tümü ({COMPETITOR_PRODUCTS.length})
+              {t.compare.relAll} ({COMPETITOR_PRODUCTS.length})
             </button>
             <button
               type="button"
               className={`v5-lens-chip ${relFilter === "replaces" ? "active" : ""}`}
               onClick={() => setRelFilter("replaces")}
             >
-              Konsolidasyon / İkame ({relCounts.replaces})
+              {t.compare.relReplaces} ({relCounts.replaces})
             </button>
             <button
               type="button"
               className={`v5-lens-chip ${relFilter === "hybrid_overlap" ? "active" : ""}`}
               onClick={() => setRelFilter("hybrid_overlap")}
             >
-              Kısmi Çakışma ({relCounts.hybrid_overlap})
+              {t.compare.relHybrid} ({relCounts.hybrid_overlap})
             </button>
             <button
               type="button"
               className={`v5-lens-chip ${relFilter === "fills_native_gap" ? "active" : ""}`}
               onClick={() => setRelFilter("fills_native_gap")}
             >
-              M365 Boşluğunu Dolduran ({relCounts.fills_native_gap})
+              {t.compare.relGap} ({relCounts.fills_native_gap})
             </button>
             <button
               type="button"
               className={`v5-lens-chip ${relFilter === "integrates_enhances" ? "active" : ""}`}
               onClick={() => setRelFilter("integrates_enhances")}
             >
-              Entegre Güçlendirici ({relCounts.integrates_enhances})
+              {t.compare.relEnhances} ({relCounts.integrates_enhances})
             </button>
           </div>
         </div>
@@ -110,7 +130,7 @@ export default function CompareDirectoryFilterClient() {
             className={`v5-jump-chip ${catFilter === "all" ? "active" : ""}`}
             onClick={() => setCatFilter("all")}
           >
-            Tüm Kategoriler
+            {t.compare.allCategories}
           </button>
           {categories.map((catKey) => {
             const cnt = COMPETITOR_PRODUCTS.filter((c) => c.category === catKey).length;
@@ -122,7 +142,7 @@ export default function CompareDirectoryFilterClient() {
                 className={`v5-jump-chip ${catFilter === catKey ? "active" : ""}`}
                 onClick={() => setCatFilter((prev) => (prev === catKey ? "all" : catKey))}
               >
-                {CATEGORY_LABELS[catKey].tr} ({cnt})
+                {CATEGORY_LABELS[catKey][dataLocale]} ({cnt})
               </button>
             );
           })}
@@ -131,7 +151,7 @@ export default function CompareDirectoryFilterClient() {
 
       {filtered.length === 0 && (
         <div className="panel" style={{ textAlign: "center", padding: "2rem" }}>
-          Aramanızla eşleşen ürün bulunamadı. Aşağıdaki talep kutusundan yeni üretici incelemesi önerebilirsiniz.
+          {t.compare.noResults}
         </div>
       )}
 
@@ -143,7 +163,7 @@ export default function CompareDirectoryFilterClient() {
             <div className="panel-header">
               <div>
                 <h2 className="panel-title">
-                  {CATEGORY_LABELS[catKey].tr} ({items.length} Ürün)
+                  {CATEGORY_LABELS[catKey][dataLocale]} ({items.length})
                 </h2>
               </div>
             </div>
@@ -152,29 +172,50 @@ export default function CompareDirectoryFilterClient() {
               {items.map((comp) => {
                 const slug = getComparisonSlug(comp);
                 return (
-                  <div key={comp.id} className="preset-btn" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "0.6rem" }}>
+                  <div
+                    key={comp.id}
+                    className="preset-btn"
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      gap: "0.6rem",
+                    }}
+                  >
                     <div>
                       <span className="preset-tag">
-                        {RELATIONSHIP_LABELS[comp.relationship].tr}
+                        {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
                       </span>
                       <Link
                         href={`/compare/${slug}`}
                         className="preset-title"
-                        style={{ textDecoration: "none", display: "block", marginTop: "0.2rem" }}
+                        style={{
+                          textDecoration: "none",
+                          display: "block",
+                          marginTop: "0.2rem",
+                        }}
                       >
                         {comp.vendor} ({comp.productName}) vs Microsoft 365
                       </Link>
-                      <span className="preset-desc">{comp.summary.tr}</span>
+                      <span className="preset-desc">{comp.summary[dataLocale]}</span>
                     </div>
-                    <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", paddingTop: "0.35rem", borderTop: "1px solid var(--border-subtle)" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "0.75rem",
+                        flexWrap: "wrap",
+                        paddingTop: "0.35rem",
+                        borderTop: "1px solid var(--border-subtle)",
+                      }}
+                    >
                       <Link href={`/compare/${slug}`} className="doc-link">
-                        Detay Rehber →
+                        {t.compare.openDetail}
                       </Link>
                       <Link href={`/?focus=${comp.id}`} className="doc-link">
-                        Matriste Kıyasla →
+                        {t.nav.matrix} →
                       </Link>
                       <Link href={`/planner?focus=${comp.id}`} className="doc-link">
-                        Reçetede Dene →
+                        {t.nav.planner} →
                       </Link>
                     </div>
                   </div>

@@ -30,9 +30,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "7.1.0",
+    version: "7.2.0",
     phase:
-      "Capagraph v7.1 — Full 52-SKU Official Microsoft 365 Add-on Matrix, Regimes, Live Roadmap, CSV Audit & Decision Brief",
+      "Capagraph v7.2 — Unified 6-Language Global i18n Engine (Browser Auto-Detect + Persistent Cross-Tab State), 54-SKU Add-on Matrix & Live Roadmap",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {

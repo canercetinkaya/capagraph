@@ -2807,3 +2807,39 @@ body {
   font-weight: 700;
 }
 
+/* Unified Global 6-Language Selector in SiteNav */
+.v7-lang-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.45rem 0.22rem 0.5rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  transition: border-color 0.14s ease;
+}
+
+.v7-lang-select-wrap:hover,
+.v7-lang-select-wrap:focus-within {
+  border-color: var(--accent-primary);
+}
+
+.v7-lang-globe {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.v7-lang-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  padding-right: 0.2rem;
+  outline: none;
+}
+
+

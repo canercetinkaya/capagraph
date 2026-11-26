@@ -1,0 +1,318 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import type { ComparisonPageModel } from "@/lib/seo-comparisons";
+import { useLocale } from "@/components/LocaleProvider";
+
+interface Props {
+  model: ComparisonPageModel;
+  totalCount: number;
+}
+
+export default function CompareDetailView({ model, totalCount }: Props) {
+  const { dataLocale, t } = useLocale();
+  const isTr = dataLocale === "tr";
+  const { competitor } = model;
+
+  const formatBadge = (level: "full" | "partial" | "none") => {
+    if (level === "full") return t.common.included;
+    if (level === "partial") return t.common.partial;
+    return t.common.missing;
+  };
+
+  return (
+    <main className="main-shell">
+      <div
+        style={{
+          marginBottom: "0.75rem",
+          fontSize: "0.82rem",
+          color: "var(--ink-muted)",
+        }}
+      >
+        <Link href="/compare" className="doc-link">
+          ← {t.compare.detailBreadcrumb} ({totalCount})
+        </Link>{" "}
+        /{" "}
+        <strong>
+          {competitor.vendor} ({competitor.productName})
+        </strong>
+      </div>
+
+      <div className="hero-banner">
+        <div className="hero-copy">
+          <h1>
+            {competitor.vendor} ({competitor.productName}) vs Microsoft 365
+          </h1>
+          <p>{competitor.summary[dataLocale]}</p>
+        </div>
+
+        <div>
+          <Link
+            href={`/?focus=${encodeURIComponent(competitor.id)}`}
+            className="btn-primary"
+            style={{ textDecoration: "none", display: "inline-block" }}
+          >
+            {t.compare.detailOpenMatrix}
+          </Link>
+        </div>
+      </div>
+
+      <div className="kpi-strip">
+        <div className="kpi-box optimal">
+          <span className="kpi-label">{t.compare.detailRelationship}</span>
+          <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
+            {isTr ? model.relationshipLabelTr : model.relationshipLabelEn}
+          </span>
+          <span className="kpi-note">
+            {isTr ? model.categoryLabelTr : model.categoryLabelEn}
+          </span>
+        </div>
+
+        <div className="kpi-box">
+          <span className="kpi-label">{t.compare.detailCounterpart}</span>
+          <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
+            {model.counterpartSkuName}
+          </span>
+          <span className="kpi-note">
+            {t.compare.detailVerified}: {competitor.lastVerified}
+          </span>
+        </div>
+
+        <div className="kpi-box">
+          <span className="kpi-label">
+            {isTr ? "Resmi Üretici Dokümanı" : "Official Vendor Documentation"}
+          </span>
+          <span className="kpi-value" style={{ fontSize: "1.02rem" }}>
+            <a
+              href={competitor.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="doc-link"
+            >
+              {competitor.vendor} ↗
+            </a>
+          </span>
+          <span className="kpi-note">
+            {isTr ? "Son doğrulama" : "Verified"}: {competitor.lastVerified}
+          </span>
+        </div>
+      </div>
+
+      <section className="panel">
+        <div className="panel-header">
+          <h2 className="panel-title">
+            {isTr
+              ? "Mimari & Lisanslama Kararı: Korunmalı mı, M365'e Geçilmeli mi?"
+              : "Architecture & Licensing Guidance: Coexist or Consolidate into M365?"}
+          </h2>
+        </div>
+        <div className="callout emerald" style={{ marginTop: 0 }}>
+          {competitor.partnerPitchBrief[dataLocale]}
+        </div>
+      </section>
+
+      {model.relevantSubFeatures.length > 0 && (
+        <section className="panel">
+          <div className="panel-header">
+            <div>
+              <h2 className="panel-title">
+                {model.relevantSubFeatures.length} · {t.compare.detailFeatureTable}
+              </h2>
+            </div>
+          </div>
+
+          <div className="matrix-scroll">
+            <table className="matrix-table">
+              <thead>
+                <tr>
+                  <th>
+                    {isTr
+                      ? "Alt Özellik & Microsoft Service Plan"
+                      : "Sub-Feature & Service Plan Code"}
+                  </th>
+                  <th className="competitor-col">{competitor.vendor}</th>
+                  <th>Business Premium</th>
+                  <th>Microsoft 365 E3</th>
+                  <th>Microsoft 365 E5</th>
+                  <th>{isTr ? "Açan M365 Eklentisi" : "Unlocking Add-on"}</th>
+                  <th>{isTr ? "Kanıt" : "Doc"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {model.relevantSubFeatures.map((sf, idx) => {
+                  const subcat = isTr ? sf.subcategoryTr : sf.subcategoryEn;
+                  const prevSubcat =
+                    idx > 0
+                      ? isTr
+                        ? model.relevantSubFeatures[idx - 1].subcategoryTr
+                        : model.relevantSubFeatures[idx - 1].subcategoryEn
+                      : null;
+                  return (
+                    <React.Fragment key={sf.id}>
+                      {subcat !== prevSubcat && (
+                        <tr className="v5-subcat-row">
+                          <td colSpan={7}>{subcat}</td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td>
+                          <strong>{isTr ? sf.nameTr : sf.nameEn}</strong>
+                          {sf.servicePlanCode && (
+                            <span className="v4-guid-pill">{sf.servicePlanCode}</span>
+                          )}
+                        </td>
+                        <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
+                          <span className={`status-tag ${sf.competitorLevel}`}>
+                            {formatBadge(sf.competitorLevel)}
+                          </span>
+                          {isTr && (
+                            <span className="cell-note-preview">
+                              {sf.competitorNoteTr}
+                            </span>
+                          )}
+                        </td>
+                        <td>
+                          <span className={`status-tag ${sf.bpLevel}`}>
+                            {formatBadge(sf.bpLevel)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className={`status-tag ${sf.e3Level}`}>
+                            {formatBadge(sf.e3Level)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className={`status-tag ${sf.e5Level}`}>
+                            {formatBadge(sf.e5Level)}
+                          </span>
+                        </td>
+                        <td>
+                          <span style={{ fontSize: "0.8rem", fontWeight: 600 }}>
+                            {sf.addonUnlockText}
+                          </span>
+                        </td>
+                        <td>
+                          <a
+                            href={sf.microsoftDocUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="doc-link"
+                          >
+                            Learn ↗
+                          </a>
+                        </td>
+                      </tr>
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <section className="panel">
+        <div className="panel-header">
+          <h2 className="panel-title">
+            {isTr
+              ? "Üst Seviye Yetenek Özeti & Resmi Kaynaklar"
+              : "High-Level Capability Summary & Official Sources"}
+          </h2>
+        </div>
+
+        <div className="matrix-scroll">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>{isTr ? "Ana Yetenek Grubu" : "Capability Domain"}</th>
+                <th className="competitor-col">
+                  {competitor.vendor} ({competitor.productName})
+                </th>
+                <th>Microsoft 365 E3</th>
+                <th>{isTr ? "Eklenti / Microsoft 365 E5" : "Add-on / Microsoft 365 E5"}</th>
+                <th>{isTr ? "Resmi Kaynaklar" : "Official Sources"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {model.relevantCapabilities.map((row) => (
+                <tr key={row.id}>
+                  <td>
+                    <strong>{isTr ? row.nameTr : row.nameEn}</strong>
+                  </td>
+                  <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
+                    <span className={`status-tag ${row.competitorLevel}`}>
+                      {formatBadge(row.competitorLevel)}
+                    </span>
+                    <span className="cell-note-preview">
+                      {isTr ? row.competitorNoteTr : row.competitorNoteEn}
+                    </span>
+                  </td>
+                  <td>
+                    <span className={`status-tag ${row.e3Level}`}>
+                      {formatBadge(row.e3Level)}
+                    </span>
+                    <span className="cell-note-preview">
+                      {isTr ? row.e3NoteTr : row.e3NoteEn}
+                    </span>
+                  </td>
+                  <td>
+                    <span className={`status-tag ${row.addonOrSuiteLevel}`}>
+                      {formatBadge(row.addonOrSuiteLevel)}
+                    </span>
+                    <span className="cell-note-preview">
+                      {isTr ? row.e5NoteTr : row.e5NoteEn}
+                    </span>
+                  </td>
+                  <td>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                      <a
+                        href={row.competitorCitationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="doc-link"
+                      >
+                        {competitor.vendor} ↗
+                      </a>
+                      <a
+                        href={row.microsoftCitationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="doc-link"
+                      >
+                        Microsoft Learn ↗
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer
+        style={{
+          marginTop: "2rem",
+          paddingTop: "1.2rem",
+          borderTop: "1px solid var(--border-subtle)",
+          fontSize: "0.77rem",
+          color: "var(--ink-secondary)",
+          display: "flex",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "0.75rem",
+        }}
+      >
+        <span>
+          {isTr
+            ? "Capagraph bağımsız bir karşılaştırma rehberidir; tüm özellik notları resmi üretici kaynaklarına dayanır."
+            : "Capagraph is an independent reference guide; all capability facts cite official vendor documentation."}
+        </span>
+        <Link href="/compare" className="doc-link">
+          ← {t.compare.detailBreadcrumb} ({totalCount})
+        </Link>
+      </footer>
+    </main>
+  );
+}

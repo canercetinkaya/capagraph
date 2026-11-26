@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 
 interface DirectoryVendor {
   id: string;
@@ -13,6 +14,7 @@ interface DirectoryVendor {
 }
 
 export default function DemandDirectoryClient() {
+  const { dataLocale, t } = useLocale();
   const [vendors, setVendors] = useState<DirectoryVendor[]>([]);
   const [votedIds, setVotedIds] = useState<Record<string, boolean>>({});
   const [customName, setCustomName] = useState<string>("");
@@ -64,22 +66,33 @@ export default function DemandDirectoryClient() {
       setVendors(data.vendors);
       setCustomName("");
       setCustomUrl("");
-      setStatusMsg("Ürün öneriniz eklendi. En çok talep edilen ürünler matrise öncelikli eklenir.");
+      setStatusMsg(
+        dataLocale === "tr"
+          ? "Ürün öneriniz eklendi. En çok talep edilen ürünler matrise öncelikli eklenir."
+          : "Your vendor request has been recorded. Top-voted tools are prioritized next."
+      );
     } else {
-      setStatusMsg(data.error || "Lütfen geçerli bir HTTPS ürün adresi girin.");
+      setStatusMsg(
+        data.error ||
+          (dataLocale === "tr"
+            ? "Lütfen geçerli bir HTTPS ürün adresi girin."
+            : "Please enter a valid HTTPS official documentation URL.")
+      );
     }
   }
 
   return (
-    <section className="panel" style={{ marginTop: "1.75rem" }} aria-labelledby="upcoming-vendors-heading">
+    <section
+      className="panel"
+      style={{ marginTop: "1.75rem" }}
+      aria-labelledby="upcoming-vendors-heading"
+    >
       <div className="panel-header">
         <div>
           <h2 id="upcoming-vendors-heading" className="panel-title">
-            Aradığınız Ürün Listede Yok mu? Karşılaştırma İsteğinizi İletin
+            {t.compare.demandTitle}
           </h2>
-          <p className="panel-subtitle">
-            Kullandığınız farklı bir yazılım varsa aşağıdan oy verebilir veya resmi adresini ekleyebilirsiniz.
-          </p>
+          <p className="panel-subtitle">{t.compare.demandSubtitle}</p>
         </div>
       </div>
 
@@ -88,7 +101,7 @@ export default function DemandDirectoryClient() {
           id="req-vendor-name"
           type="text"
           className="search-input"
-          placeholder="Ürün adı (örn. Fortinet FortiEDR, Trellix DLP...)"
+          placeholder={t.compare.demandNamePlaceholder}
           value={customName}
           onChange={(e) => setCustomName(e.target.value)}
           required
@@ -97,13 +110,13 @@ export default function DemandDirectoryClient() {
           id="req-vendor-url"
           type="url"
           className="search-input"
-          placeholder="https://... (Üretici web veya doküman adresi)"
+          placeholder={t.compare.demandUrlPlaceholder}
           value={customUrl}
           onChange={(e) => setCustomUrl(e.target.value)}
           required
         />
         <button id="req-vendor-submit" type="submit" className="btn-primary">
-          + Ürün Öner
+          + {t.compare.demandSubmit}
         </button>
       </form>
 
@@ -124,14 +137,21 @@ export default function DemandDirectoryClient() {
           <div key={v.id} className="delta-row">
             <div className="delta-top">
               <strong>{v.vendor}</strong>
-              <span className="status-tag partial">İnceleme Sırasında</span>
+              <span className="status-tag partial">
+                {dataLocale === "tr" ? "İnceleme Sırasında" : "In Queue"}
+              </span>
             </div>
             <p className="rationale-text" style={{ marginBottom: "0.5rem" }}>
               {v.productName}
             </p>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <a href={v.officialUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                Resmi Site ↗
+              <a
+                href={v.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="doc-link"
+              >
+                {dataLocale === "tr" ? "Resmi Site ↗" : "Official Site ↗"}
               </a>
               <button
                 id={`vote-${v.id}`}
@@ -140,8 +160,8 @@ export default function DemandDirectoryClient() {
                 onClick={() => voteVendor(v.id)}
               >
                 {votedIds[v.id]
-                  ? `Oy Verildi (${v.demandVotes})`
-                  : `+1 Karşılaştırma İste (${v.demandVotes})`}
+                  ? `${t.compare.demandVoted} (${v.demandVotes})`
+                  : `+1 ${t.compare.demandVote} (${v.demandVotes})`}
               </button>
             </div>
           </div>

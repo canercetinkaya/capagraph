@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "@/components/LocaleProvider";
+import type { UiDictionary } from "@/lib/i18n";
 
 export interface RoadmapClientItem {
   id: number;
@@ -42,11 +45,22 @@ interface DiffComparison {
   onlyInB: OfficialServicePlan[];
 }
 
+interface TrustSummaryProps {
+  lastVerifiedDateTr: string;
+  lastVerifiedTimeUtc: string;
+  officialSkus: number;
+  servicePlans: number;
+  csvMappings: number;
+  competitors: number;
+  allGatesPassed: boolean;
+}
+
 interface Props {
   roadmapItems: RoadmapClientItem[];
   totalRoadmapTracked: number;
   watchlistSources: WatchlistClientSource[];
   changedWatchCount: number;
+  trustSummary?: TrustSummaryProps;
 }
 
 const POPULAR_SKU_PRESETS = [
@@ -56,11 +70,14 @@ const POPULAR_SKU_PRESETS = [
   { label: "M365 F1 vs M365 F3", a: "M365_F1_COMM", b: "SPE_F1" },
 ];
 
-function statusLabelTr(st: string): { label: string; cls: "included" | "addon" | "partial" | "missing" } {
+function statusLabelLocalized(
+  st: string,
+  t: UiDictionary
+): { label: string; cls: "included" | "addon" | "partial" | "missing" } {
   const s = st.toLowerCase();
-  if (s.includes("launch")) return { label: "Yayında (Launched)", cls: "included" };
-  if (s.includes("rolling")) return { label: "Dağıtımda (Rolling out)", cls: "addon" };
-  if (s.includes("develop")) return { label: "Geliştirmede", cls: "partial" };
+  if (s.includes("launch")) return { label: t.updates.statusLaunched, cls: "included" };
+  if (s.includes("rolling")) return { label: t.updates.statusRolling, cls: "addon" };
+  if (s.includes("develop")) return { label: t.updates.statusDeveloping, cls: "partial" };
   return { label: st, cls: "missing" };
 }
 
@@ -69,7 +86,9 @@ export default function OfficialUpdatesExplorerClient({
   totalRoadmapTracked,
   watchlistSources,
   changedWatchCount,
+  trustSummary,
 }: Props) {
+  const { uiLocale, dataLocale, t } = useLocale();
   const [activeTab, setActiveTab] = useState<"roadmap" | "skus" | "sources">("roadmap");
 
   // Roadmap filter state
@@ -155,8 +174,53 @@ export default function OfficialUpdatesExplorerClient({
 
   return (
     <div>
+      <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
+        <div>
+          <h1 style={{ marginBottom: 0 }}>{t.updates.pageTitle}</h1>
+        </div>
+        <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
+          {t.common.backToMatrix}
+        </Link>
+      </div>
+
+      {trustSummary && (
+        <section className="v5-proof-strip" aria-label={t.updates.officialCatalog}>
+          <div className="v5-proof-metric">
+            <span className="v5-proof-kicker">{t.updates.lastCheck}</span>
+            <strong>{trustSummary.lastVerifiedDateTr}</strong>
+            <small>
+              {trustSummary.lastVerifiedTimeUtc} · {t.updates.dailyAuto}
+            </small>
+          </div>
+          <div className="v5-proof-metric">
+            <span className="v5-proof-kicker">{t.updates.officialCatalog}</span>
+            <strong>
+              {trustSummary.officialSkus.toLocaleString(uiLocale)} SKU ·{" "}
+              {trustSummary.servicePlans.toLocaleString(uiLocale)} Plan
+            </strong>
+            <small>
+              {trustSummary.csvMappings.toLocaleString(uiLocale)} {t.updates.csvRecords}
+            </small>
+          </div>
+          <div className="v5-proof-metric">
+            <span className="v5-proof-kicker">{t.updates.roadmapTitle}</span>
+            <strong>{totalRoadmapTracked.toLocaleString(uiLocale)}</strong>
+            <small>{t.updates.roadmapSub}</small>
+          </div>
+          <div className="v5-proof-metric">
+            <span className="v5-proof-kicker">{t.updates.accuracyAudit}</span>
+            <strong>
+              115/115 · {trustSummary.competitors} {t.nav.compare}
+            </strong>
+            <small>
+              {trustSummary.allGatesPassed ? t.updates.verifiedOk : t.updates.checking}
+            </small>
+          </div>
+        </section>
+      )}
+
       {/* Clean 3-Segment Sub-Navigation */}
-      <div className="v5-updates-tabs" role="tablist" aria-label="Resmi Takip Bölümleri">
+      <div className="v5-updates-tabs" role="tablist" aria-label={t.updates.pageTitle}>
         <button
           type="button"
           role="tab"
@@ -164,8 +228,10 @@ export default function OfficialUpdatesExplorerClient({
           className={`v5-updates-tab ${activeTab === "roadmap" ? "active" : ""}`}
           onClick={() => setActiveTab("roadmap")}
         >
-          <strong>Microsoft 365 Yol Haritası ({totalRoadmapTracked.toLocaleString("tr-TR")})</strong>
-          <span>Yeni çıkan, dağıtımdaki ve geliştirilen resmi M365 özellikleri</span>
+          <strong>
+            {t.updates.tabRoadmap} ({totalRoadmapTracked.toLocaleString(uiLocale)})
+          </strong>
+          <span>{t.updates.tabRoadmapSub}</span>
         </button>
 
         <button
@@ -175,8 +241,8 @@ export default function OfficialUpdatesExplorerClient({
           className={`v5-updates-tab ${activeTab === "skus" ? "active" : ""}`}
           onClick={() => setActiveTab("skus")}
         >
-          <strong>Resmi Microsoft 620 SKU & 796 Service Plan Sözlüğü</strong>
-          <span>Kiracı lisans kodlarını arayın veya iki paketin farkını satır satır kıyaslayın</span>
+          <strong>{t.updates.tabSkus}</strong>
+          <span>{t.updates.tabSkusSub}</span>
         </button>
 
         <button
@@ -186,15 +252,24 @@ export default function OfficialUpdatesExplorerClient({
           className={`v5-updates-tab ${activeTab === "sources" ? "active" : ""}`}
           onClick={() => setActiveTab("sources")}
         >
-          <strong>İzlenen Resmi Kaynaklar & Değişiklik Kaydı ({changedWatchCount} Güncelleme)</strong>
-          <span>Günlük kontrol edilen resmi üretici dokümanları ve değişiklik durumu</span>
+          <strong>
+            {t.updates.tabSources} ({changedWatchCount})
+          </strong>
+          <span>{t.updates.tabSourcesSub}</span>
         </button>
       </div>
 
       {/* TAB 1: LIVE M365 ROADMAP */}
       {activeTab === "roadmap" && (
         <section className="panel">
-          <div className="v5-matrix-toolbar" style={{ marginBottom: "1rem", borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)" }}>
+          <div
+            className="v5-matrix-toolbar"
+            style={{
+              marginBottom: "1rem",
+              borderRadius: "var(--radius-sm)",
+              border: "1px solid var(--border-subtle)",
+            }}
+          >
             <div className="v5-search-wrap">
               <input
                 type="search"
@@ -204,7 +279,7 @@ export default function OfficialUpdatesExplorerClient({
                   setRmQuery(e.target.value);
                   setRmLimit(36);
                 }}
-                placeholder="Microsoft 365 yol haritasında özellik adı, ürün veya Feature ID ara (örn: Copilot, DLP, Teams, Purview, Intune, 582052...)"
+                placeholder={t.updates.roadmapSearch}
               />
               {rmQuery && (
                 <button
@@ -224,28 +299,28 @@ export default function OfficialUpdatesExplorerClient({
                   className={`v5-lens-chip ${rmStatus === "all" ? "active" : ""}`}
                   onClick={() => setRmStatus("all")}
                 >
-                  Tüm Durumlar ({roadmapItems.length} Güncel Kayıt)
+                  {t.updates.allStatuses} ({roadmapItems.length})
                 </button>
                 <button
                   type="button"
                   className={`v5-lens-chip ${rmStatus === "launched" ? "active" : ""}`}
                   onClick={() => setRmStatus("launched")}
                 >
-                  Yayında (Launched)
+                  {t.updates.statusLaunched}
                 </button>
                 <button
                   type="button"
                   className={`v5-lens-chip ${rmStatus === "rolling out" ? "active" : ""}`}
                   onClick={() => setRmStatus("rolling out")}
                 >
-                  Dağıtımda (Rolling out)
+                  {t.updates.statusRolling}
                 </button>
                 <button
                   type="button"
                   className={`v5-lens-chip ${rmStatus === "in development" ? "active" : ""}`}
                   onClick={() => setRmStatus("in development")}
                 >
-                  Geliştirmede (In development)
+                  {t.updates.statusDeveloping}
                 </button>
               </div>
             </div>
@@ -256,7 +331,7 @@ export default function OfficialUpdatesExplorerClient({
                 className={`v5-jump-chip ${rmProduct === "all" ? "active" : ""}`}
                 onClick={() => setRmProduct("all")}
               >
-                Tüm M365 Ürünleri
+                {t.updates.allProducts}
               </button>
               {topProducts.map(([prod, cnt]) => (
                 <button
@@ -273,13 +348,13 @@ export default function OfficialUpdatesExplorerClient({
 
           <div className="v5-roadmap-grid">
             {filteredRoadmap.slice(0, rmLimit).map((item) => {
-              const badge = statusLabelTr(item.status);
+              const badge = statusLabelLocalized(item.status, t);
               return (
                 <article key={item.id} className="v5-roadmap-card">
                   <div className="v5-roadmap-top">
                     <span className={`v3-badge ${badge.cls}`}>{badge.label}</span>
                     <span className="v5-roadmap-meta">
-                      ID #{item.id} · Hedef GA: <strong>{item.gaDate || "—"}</strong>
+                      ID #{item.id} · GA: <strong>{item.gaDate || "—"}</strong>
                     </span>
                   </div>
                   <h3 className="v5-roadmap-title">{item.title}</h3>
@@ -298,7 +373,7 @@ export default function OfficialUpdatesExplorerClient({
                       rel="noopener noreferrer"
                       className="doc-link"
                     >
-                      Resmi Roadmap ↗
+                      Roadmap ↗
                     </a>
                   </div>
                 </article>
@@ -313,7 +388,7 @@ export default function OfficialUpdatesExplorerClient({
                 className="btn-secondary"
                 onClick={() => setRmLimit((n) => n + 48)}
               >
-                Daha Fazla Göster ({filteredRoadmap.length - rmLimit} kayıt daha)
+                {t.updates.loadMore} (+{filteredRoadmap.length - rmLimit})
               </button>
             </div>
           )}
@@ -326,12 +401,8 @@ export default function OfficialUpdatesExplorerClient({
           <section className="panel">
             <div className="panel-header">
               <div>
-                <h2 className="panel-title">
-                  İki Resmi Microsoft Lisans Paketini Service Plan Düzeyinde Kıyasla
-                </h2>
-                <p className="panel-subtitle">
-                  Microsoft&apos;un resmi lisanslama referans tablosundaki (620 SKU · 796 Service Plan) gerçek teknik alt servis farklarını anında görün.
-                </p>
+                <h2 className="panel-title">{t.updates.skuCompareTitle}</h2>
+                <p className="panel-subtitle">{t.updates.tabSkusSub}</p>
               </div>
               <div className="v3-preset-pills">
                 {POPULAR_SKU_PRESETS.map((pr) => (
@@ -503,12 +574,8 @@ export default function OfficialUpdatesExplorerClient({
         <section className="panel">
           <div className="panel-header">
             <div>
-              <h2 className="panel-title">
-                Günlük İzlenen Resmi Dokümanlar & SHA-256 Değişiklik Kaydı
-              </h2>
-              <p className="panel-subtitle">
-                Capagraph, Microsoft Learn ve kurumsal üreticilerin resmi hizmet açıklaması sayfalarını düzenli olarak tarar ve içerik değiştiğinde işaretler.
-              </p>
+              <h2 className="panel-title">{t.updates.tabSources}</h2>
+              <p className="panel-subtitle">{t.updates.tabSourcesSub}</p>
             </div>
             <div className="v3-preset-pills">
               <button
@@ -516,14 +583,14 @@ export default function OfficialUpdatesExplorerClient({
                 className={`v3-pill ${!onlyChangedSources ? "active" : ""}`}
                 onClick={() => setOnlyChangedSources(false)}
               >
-                Tüm İzlenen Kaynaklar ({watchlistSources.length})
+                {t.common.all} ({watchlistSources.length})
               </button>
               <button
                 type="button"
                 className={`v3-pill ${onlyChangedSources ? "active" : ""}`}
                 onClick={() => setOnlyChangedSources(true)}
               >
-                Son Taramada Değişenler ({changedWatchCount})
+                {t.updates.onlyChanged} ({changedWatchCount})
               </button>
             </div>
           </div>
@@ -534,7 +601,7 @@ export default function OfficialUpdatesExplorerClient({
               className="v5-search-input"
               value={srcQuery}
               onChange={(e) => setSrcQuery(e.target.value)}
-              placeholder="Üretici veya resmi doküman URL'si filtrele (örn: microsoft, crowdstrike, google, sophos...)"
+              placeholder={t.updates.sourcesSearch}
             />
           </div>
 
@@ -542,10 +609,10 @@ export default function OfficialUpdatesExplorerClient({
             <table className="matrix-table">
               <thead>
                 <tr>
-                  <th>Üretici</th>
-                  <th>İzlenen Resmi Kaynak Başlığı</th>
-                  <th>Son Kontrol Durumu</th>
-                  <th>Bağlantı</th>
+                  <th>{dataLocale === "tr" ? "Üretici" : "Vendor"}</th>
+                  <th>{dataLocale === "tr" ? "İzlenen Resmi Kaynak" : "Official Source"}</th>
+                  <th>{dataLocale === "tr" ? "Durum" : "Status"}</th>
+                  <th>{dataLocale === "tr" ? "Bağlantı" : "Link"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -557,9 +624,9 @@ export default function OfficialUpdatesExplorerClient({
                     <td>{s.topic}</td>
                     <td>
                       {s.changed_since_last_run ? (
-                        <span className="v3-badge addon">Güncelleme Tespit Edildi</span>
+                        <span className="v3-badge addon">{t.updates.changedBadge}</span>
                       ) : (
-                        <span className="v3-badge included">✓ Doğrulandı (Değişiklik Yok)</span>
+                        <span className="v3-badge included">✓ {t.updates.noChangeBadge}</span>
                       )}
                     </td>
                     <td>
@@ -569,7 +636,7 @@ export default function OfficialUpdatesExplorerClient({
                         rel="noopener noreferrer"
                         className="doc-link"
                       >
-                        Resmi Dokümanı Aç ↗
+                        Docs ↗
                       </a>
                     </td>
                   </tr>
