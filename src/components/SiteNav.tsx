@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TRUST_STATUS } from "@/lib/trust-status";
 import { useLocale } from "@/components/LocaleProvider";
 import { SUPPORTED_UI_LOCALES, type UiLocale } from "@/lib/i18n";
+import CapagraphLogo from "@/components/CapagraphLogo";
 
 export type ActiveTab = "matrix" | "planner" | "compare" | "updates";
 
@@ -37,8 +38,8 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       <div className="header-inner" style={{ maxWidth: "1460px" }}>
         <div className="brand-group">
           <Link href="/" className="brand-mark" style={{ textDecoration: "none" }}>
-            <span className="brand-square" aria-hidden="true" />
-            Capagraph
+            <CapagraphLogo size={26} />
+            <span>Capagraph</span>
           </Link>
           <Link href="/updates" className="v5-trust-pill" title={trust.schedule}>
             <span className="v5-trust-dot" aria-hidden="true" />

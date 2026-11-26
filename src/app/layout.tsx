@@ -18,9 +18,58 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Capagraph — Enterprise Capability Graph & Licensing Decision Engine",
+  metadataBase: new URL("https://capagraph.com"),
+  title: {
+    default: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
+    template: "%s | Capagraph",
+  },
   description:
-    "Independent, source-verified capability graph and licensing optimization platform across Microsoft 365 and hundreds of third-party enterprise software ecosystems (capagraph.com).",
+    "Independent, source-verified capability graph, 54 official Add-on eligibility rules, 620 Microsoft SKU Service Plan mappings, and 67 enterprise software comparisons (capagraph.com).",
+  applicationName: "Capagraph",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://capagraph.com",
+    siteName: "Capagraph",
+    title: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
+    description:
+      "Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, 620 Service Plan mappings, and 67 enterprise vendor comparisons.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
+    description:
+      "Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, and 67 enterprise vendor comparisons.",
+  },
+};
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://capagraph.com/#organization",
+      name: "Capagraph",
+      url: "https://capagraph.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://capagraph.com/logo.svg",
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://capagraph.com/#website",
+      url: "https://capagraph.com",
+      name: "Capagraph",
+      publisher: { "@id": "https://capagraph.com/#organization" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -31,6 +80,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD),
+          }}
+        />
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

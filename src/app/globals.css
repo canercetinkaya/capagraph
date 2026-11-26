@@ -1,41 +1,42 @@
 :root {
-  /* Editorial Architectural Palette — Warm Alabaster & Slate Ink */
-  --bg-canvas: hsl(40, 22%, 96.5%);
-  --bg-surface: hsl(0, 0%, 100%);
-  --bg-elevated: hsl(38, 25%, 98.5%);
-  --bg-muted: hsl(38, 16%, 93%);
-  --bg-hover: hsl(212, 32%, 96%);
+  /* Capagraph Brand Palette — Deep Navy (#0F172A) & Electric Cobalt (#2563EB) on Crisp Slate (#F8FAFC) */
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --bg-subtle: #F1F5F9;
+  --bg-muted: #E8ECF1;
+  --bg-hover: #EFF6FF;
 
-  --border-subtle: hsl(35, 14%, 87%);
-  --border-strong: hsl(215, 16%, 76%);
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
 
-  --ink-primary: hsl(216, 33%, 11%);
-  --ink-secondary: hsl(215, 16%, 36%);
-  --ink-muted: hsl(215, 12%, 52%);
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
 
-  /* Brand & Action — Deep Azure Cobalt */
-  --accent-primary: hsl(213, 84%, 38%);
-  --accent-primary-hover: hsl(213, 88%, 31%);
-  --accent-soft: hsl(213, 75%, 94.5%);
-  --accent-ink: hsl(214, 86%, 26%);
+  /* Brand & Action — Concept 1 Electric Cobalt */
+  --accent-primary: #2563EB;
+  --accent-primary-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-ink: #1E40AF;
 
-  /* Semantic Statuses */
-  --emerald-bg: hsl(156, 52%, 93.5%);
-  --emerald-ink: hsl(158, 72%, 23%);
-  --emerald-border: hsl(156, 42%, 78%);
+  /* Semantic Statuses (WCAG AA >= 4.5:1 verified) */
+  --emerald-bg: #ECFDF5;
+  --emerald-ink: #065F46;
+  --emerald-border: #A7F3D0;
 
-  --amber-bg: hsl(36, 86%, 93.5%);
-  --amber-ink: hsl(30, 84%, 28%);
-  --amber-border: hsl(35, 68%, 76%);
+  --amber-bg: #FFFBEB;
+  --amber-ink: #92400E;
+  --amber-border: #FDE68A;
 
-  --crimson-bg: hsl(354, 70%, 95%);
-  --crimson-ink: hsl(354, 72%, 34%);
-  --crimson-border: hsl(354, 55%, 82%);
+  --crimson-bg: #FEF2F2;
+  --crimson-ink: #991B1B;
+  --crimson-border: #FECACA;
 
   /* Tactile Depth */
-  --shadow-sm: 0 1px 2px hsla(216, 33%, 11%, 0.04), 0 1px 1px hsla(216, 33%, 11%, 0.03);
-  --shadow-md: 0 4px 14px hsla(216, 33%, 11%, 0.055), 0 1px 3px hsla(216, 33%, 11%, 0.04);
-  --shadow-lg: 0 14px 34px hsla(216, 33%, 11%, 0.09), 0 2px 6px hsla(216, 33%, 11%, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -99,7 +100,7 @@ kbd {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: hsla(40, 22%, 97.5%, 0.92);
+  background: rgba(248, 250, 252, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
 }
