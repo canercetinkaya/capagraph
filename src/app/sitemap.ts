@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/updates`,
+      lastModified,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
   ];
 
   const comparisonRoutes: MetadataRoute.Sitemap = COMPETITOR_PRODUCTS.map((comp) => ({

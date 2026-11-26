@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,7 @@ import {
   buildComparisonModelBySlug,
   getAllComparisonSlugs,
 } from "@/lib/seo-comparisons";
+import SiteNav from "@/components/SiteNav";
 
 export function generateStaticParams() {
   return getAllComparisonSlugs();
@@ -70,39 +72,15 @@ export default async function ComparisonDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <header className="site-header">
-        <div className="header-inner" style={{ maxWidth: "1460px" }}>
-          <div className="brand-group">
-            <Link href="/" className="brand-mark" style={{ textDecoration: "none" }}>
-              <span className="brand-square" aria-hidden="true" />
-              Capagraph
-            </Link>
-            <span className="brand-edition">
-              <Link href="/compare" className="doc-link">
-                Ürün Rehberi ({totalCount})
-              </Link>{" "}
-              / {competitor.vendor}
-            </span>
-          </div>
-
-          <div className="header-controls">
-            <nav className="nav-tabs" aria-label="Ana Menü">
-              <Link href="/" className="nav-tab" style={{ textDecoration: "none" }}>
-                Özellik, Eklenti & Profil Matrisi
-              </Link>
-              <Link
-                href="/compare"
-                className="nav-tab active"
-                style={{ textDecoration: "none" }}
-              >
-                Ürün Karşılaştırma Rehberi ({totalCount})
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <SiteNav active="compare" />
 
       <main className="main-shell">
+        <div style={{ marginBottom: "0.75rem", fontSize: "0.82rem", color: "var(--ink-muted)" }}>
+          <Link href="/compare" className="doc-link">
+            ← Tüm {totalCount} Ürün Rehberi
+          </Link>{" "}
+          / <strong>{competitor.vendor} ({competitor.productName})</strong>
+        </div>
         <div className="hero-banner">
           <div className="hero-copy">
             <h1>
@@ -172,7 +150,7 @@ export default async function ComparisonDetailPage({
             <div className="panel-header">
               <div>
                 <h2 className="panel-title">
-                  Alt-Özellik (Sub-Feature) & Resmi Service Plan Karşılaştırma Tablosu
+                  {model.relevantSubFeatures.length} Atomik Yetenek & Resmi Service Plan Karşılaştırma Tablosu
                 </h2>
                 <p className="panel-subtitle">
                   Ana başlıkların altındaki tekil teknik yeteneklerin {competitor.vendor}, Business Premium, E3, E5 ve modüler eklentilerdeki (Add-on) karşılığı.
@@ -194,8 +172,15 @@ export default async function ComparisonDetailPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {model.relevantSubFeatures.map((sf) => (
-                    <tr key={sf.id}>
+                  {model.relevantSubFeatures.map((sf, idx) => (
+                    <React.Fragment key={sf.id}>
+                    {(idx === 0 ||
+                      model.relevantSubFeatures[idx - 1].subcategoryTr !== sf.subcategoryTr) && (
+                      <tr className="v5-subcat-row">
+                        <td colSpan={7}>{sf.subcategoryTr}</td>
+                      </tr>
+                    )}
+                    <tr>
                       <td>
                         <strong>{sf.nameTr}</strong>
                         {sf.servicePlanCode && (
@@ -239,6 +224,7 @@ export default async function ComparisonDetailPage({
                         </a>
                       </td>
                     </tr>
+                    </React.Fragment>
                   ))}
                 </tbody>
               </table>

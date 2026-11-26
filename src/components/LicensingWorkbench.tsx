@@ -17,12 +17,15 @@ import {
   WorkforcePersona,
 } from "@/data/catalog";
 import {
-  SUB_FEATURES,
+  ALL_SUB_FEATURES,
   SubFeatureItem,
   evaluateCompetitorOnSubFeature,
+  groupSubFeaturesBySubcategory,
+  subFeatureSearchText,
 } from "@/data/subfeatures";
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import SiteNav from "@/components/SiteNav";
 
 const BASE_PLAN_IDS = [
   "m365-f1",
@@ -525,28 +528,79 @@ function getPlanCellDisplay(
   };
 }
 
+type MatrixLens = "all" | "needed" | "e3_e5_diff" | "gaps";
+
 function getSubFeaturePlanBadge(
   sub: SubFeatureItem,
   planId: string,
-  locale: Locale
-): { kind: "included" | "addon" | "partial" | "missing"; text: string } {
+  locale: Locale,
+  priceOverrides?: Record<string, number>
+): { kind: "included" | "addon" | "partial" | "missing"; text: string; tooltip?: string } {
   const baseLvl: SupportLevel = sub.basePlanSupport[planId] ?? "none";
+  const matchedCode = sub.matchedServicePlans?.[planId];
+
+  if (sub.kind === "rule") {
+    if (baseLvl === "full") {
+      return {
+        kind: "partial",
+        text: locale === "tr" ? "⚖ Kural Geçerli" : "⚖ Rule Applies",
+        tooltip: sub.ruleNote?.[locale],
+      };
+    }
+    return {
+      kind: "missing",
+      text: locale === "tr" ? "— Kısıt Yok" : "— No Cap",
+    };
+  }
+
   if (baseLvl === "full") {
-    return { kind: "included", text: locale === "tr" ? "✓ Dahil" : "✓ Included" };
+    return {
+      kind: "included",
+      text: locale === "tr" ? "✓ Dahil" : "✓ Included",
+      tooltip: matchedCode
+        ? `${locale === "tr" ? "Resmi CSV Plan Kodu" : "Official CSV Plan"}: ${matchedCode}`
+        : undefined,
+    };
   }
 
   for (const addonId of sub.unlockedByAddons) {
     const addonSku = M365_SKUS.find((s) => s.id === addonId);
     if (addonSku?.eligibleBaseSkus?.includes(planId)) {
+      const effPrice = priceOverrides?.[addonSku.id] ?? addonSku.listPriceUsd;
       return {
         kind: "addon",
-        text: `+$${addonSku.listPriceUsd} ${addonSku.shortName.split(" ")[0]}`,
+        text: `+$${effPrice} ${addonSku.shortName.split(" ")[0]}`,
+        tooltip: addonSku.name,
       };
     }
   }
 
   if (baseLvl === "partial") {
-    return { kind: "partial", text: locale === "tr" ? "◐ Kısmi" : "◐ Partial" };
+    return {
+      kind: "partial",
+      text: locale === "tr" ? "◐ Kısmi" : "◐ Partial",
+      tooltip: sub.ruleNote?.[locale] || matchedCode,
+    };
+  }
+
+  if (sub.provenance === "separate_sku") {
+    return {
+      kind: "missing",
+      text: locale === "tr" ? "Ayrı SKU" : "Sep. SKU",
+      tooltip: sub.separateSku?.[locale],
+    };
+  }
+
+  if (sub.provenance === "third_party") {
+    return {
+      kind: "missing",
+      text: locale === "tr" ? "— 3. Parti" : "— 3rd Party",
+      tooltip:
+        sub.ruleNote?.[locale] ||
+        (locale === "tr"
+          ? "Standart Microsoft 365 paketlerinde yer almaz; ekosistem ürünü gerektirir."
+          : "Not included in standard Microsoft 365 suites; requires ecosystem product."),
+    };
   }
 
   return { kind: "missing", text: "—" };
@@ -563,8 +617,12 @@ export default function LicensingWorkbench() {
     WorkforcePersona[] | null
   >(null);
 
-  // Interactive Multi-Department Persona Profiling Editor toggle
+  // Interactive Multi-Department Persona Profiling & Negotiated Price Override toggles
   const [showPersonaProfiler, setShowPersonaProfiler] = useState<boolean>(false);
+  const [showPriceDrawer, setShowPriceDrawer] = useState<boolean>(false);
+  const [privatePriceOverrides, setPrivatePriceOverrides] = useState<
+    Record<string, number>
+  >({});
 
   const [agreementMode, setAgreementMode] =
     useState<AgreementMode>("milp_global_optimal");
@@ -574,10 +632,13 @@ export default function LicensingWorkbench() {
     Record<string, CompetitorAction>
   >({});
 
-  // Default to expanding Purview DLP row's atomic sub-features or user-clicked row
-  const [expandedRowId, setExpandedRowId] = useState<string | null>(
-    "dlp-teams-endpoint"
-  );
+  // Multi-row expansion + full-capacity instant search & smart filter lenses
+  const [expandedRowIds, setExpandedRowIds] = useState<string[]>([
+    "dlp-teams-endpoint",
+  ]);
+  const [matrixQuery, setMatrixQuery] = useState<string>("");
+  const [matrixLens, setMatrixLens] = useState<MatrixLens>("all");
+  const [activeSectionFilter, setActiveSectionFilter] = useState<string>("all");
   const [focusedPlanInRow, setFocusedPlanInRow] = useState<string>("m365-e3");
 
   const [showAssistant, setShowAssistant] = useState<boolean>(false);
@@ -586,6 +647,24 @@ export default function LicensingWorkbench() {
   const [magicStatus, setMagicStatus] = useState<string>("");
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [printDateStr, setPrintDateStr] = useState<string>("");
+
+  function toggleExpandedRow(capId: string) {
+    setExpandedRowIds((prev) =>
+      prev.includes(capId) ? prev.filter((x) => x !== capId) : [...prev, capId]
+    );
+  }
+
+  function applyDiscountPercent(pct: number) {
+    if (pct <= 0) {
+      setPrivatePriceOverrides({});
+      return;
+    }
+    const next: Record<string, number> = {};
+    for (const s of M365_SKUS) {
+      next[s.id] = Number((s.listPriceUsd * (1 - pct / 100)).toFixed(2));
+    }
+    setPrivatePriceOverrides(next);
+  }
 
   const activePersonas = useMemo(() => {
     if (customPersonasOverride && customPersonasOverride.length > 0) {
@@ -625,6 +704,9 @@ export default function LicensingWorkbench() {
             setShowPersonaProfiler(true);
             setCompetitorSelections(payload.c);
             setRequiredCapabilities(payload.r);
+            if (payload.pr && typeof payload.pr === "object") {
+              setPrivatePriceOverrides(payload.pr);
+            }
             if (
               payload.m === "csp_hybrid_cap" ||
               payload.m === "ea_enterprise" ||
@@ -647,7 +729,7 @@ export default function LicensingWorkbench() {
           ids.includes(focusComp)
         );
         if (matchingRow) {
-          setExpandedRowId(matchingRow[0]);
+          setExpandedRowIds([matchingRow[0]]);
         }
       }
     });
@@ -660,8 +742,15 @@ export default function LicensingWorkbench() {
         competitorSelections,
         requiredCapabilities,
         agreementMode,
+        privatePriceOverrides,
       }),
-    [activePersonas, competitorSelections, requiredCapabilities, agreementMode]
+    [
+      activePersonas,
+      competitorSelections,
+      requiredCapabilities,
+      agreementMode,
+      privatePriceOverrides,
+    ]
   );
 
   const recommendedBaseSkuIds = useMemo(() => {
@@ -762,9 +851,9 @@ export default function LicensingWorkbench() {
       Array.from(new Set([...CORE_DEFAULT_CHECKED, ...found.requiredCapabilities]))
     );
     if (presetId === "gtb-copilot-enterprise") {
-      setExpandedRowId("dlp-teams-endpoint");
+      setExpandedRowIds(["dlp-teams-endpoint"]);
     } else {
-      setExpandedRowId("uem-mdm-remote-apple");
+      setExpandedRowIds(["uem-mdm-remote-apple"]);
     }
     setMagicStatus("");
   }
@@ -868,7 +957,7 @@ export default function LicensingWorkbench() {
     });
 
     if (newCompId !== "none") {
-      setExpandedRowId(capId);
+      setExpandedRowIds((prev) => (prev.includes(capId) ? prev : [...prev, capId]));
     }
   }
 
@@ -936,6 +1025,10 @@ export default function LicensingWorkbench() {
         Object.entries(competitorSelections).filter(([, v]) => v !== "none")
       ),
       r: requiredCapabilities,
+      pr:
+        Object.keys(privatePriceOverrides).length > 0
+          ? privatePriceOverrides
+          : undefined,
     };
     const encoded = window.btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
     const url = `${window.location.origin}${window.location.pathname}?scenario=${encoded}`;
@@ -954,62 +1047,64 @@ export default function LicensingWorkbench() {
   ).length;
 
   const totalCompetitorsCount = COMPETITOR_PRODUCTS.length;
+  const totalAtomicCount = ALL_SUB_FEATURES.length;
+  const normalizedQuery = matrixQuery.trim().toLocaleLowerCase("tr");
+
+  function filterAtomicSubFeaturesForCap(capId: string): SubFeatureItem[] {
+    const baseList = ALL_SUB_FEATURES.filter((sf) => sf.parentCapabilityId === capId);
+    return baseList.filter((sf) => {
+      if (matrixLens === "e3_e5_diff") {
+        const e3 = sf.basePlanSupport["m365-e3"] ?? "none";
+        const e5 = sf.basePlanSupport["m365-e5"] ?? "none";
+        if (e3 === e5 && sf.unlockedByAddons.length === 0) return false;
+      } else if (matrixLens === "gaps") {
+        if (
+          sf.provenance !== "third_party" &&
+          sf.provenance !== "separate_sku"
+        ) {
+          return false;
+        }
+      }
+      if (!normalizedQuery) return true;
+      const hay = subFeatureSearchText(sf);
+      if (hay.includes(normalizedQuery)) return true;
+      const rowComps = ROW_COMPETITOR_MAP[capId] || [];
+      return rowComps.some((cid) => {
+        const c = COMPETITOR_PRODUCTS.find((x) => x.id === cid);
+        return (
+          c &&
+          `${c.vendor} ${c.productName}`
+            .toLocaleLowerCase("tr")
+            .includes(normalizedQuery)
+        );
+      });
+    });
+  }
+
+  const langSwitchNode = (
+    <div className="lang-switch" role="group" aria-label="Language">
+      <button
+        id="lang-tr-btn"
+        type="button"
+        className={`lang-btn ${locale === "tr" ? "active" : ""}`}
+        onClick={() => setLocale("tr")}
+      >
+        TR
+      </button>
+      <button
+        id="lang-en-btn"
+        type="button"
+        className={`lang-btn ${locale === "en" ? "active" : ""}`}
+        onClick={() => setLocale("en")}
+      >
+        EN
+      </button>
+    </div>
+  );
 
   return (
     <div>
-      <header className="site-header">
-        <div className="header-inner" style={{ maxWidth: "1460px" }}>
-          <div className="brand-group">
-            <span className="brand-mark">
-              <span className="brand-square" aria-hidden="true" />
-              Capagraph
-            </span>
-            <span className="brand-edition">
-              {locale === "tr"
-                ? `M365 Ana Paketler + Eklenti (Add-on) Matrisi & ${totalCompetitorsCount} Rakip Kıyaslama`
-                : `M365 Base + Add-on Matrix & ${totalCompetitorsCount} Competitor Benchmark`}
-            </span>
-          </div>
-
-          <div className="header-controls">
-            <nav className="nav-tabs" aria-label="Ana Menü">
-              <span className="nav-tab active">
-                {locale === "tr"
-                  ? "Özellik, Eklenti & Profil Matrisi"
-                  : "Feature, Add-on & Persona Matrix"}
-              </span>
-              <Link
-                href="/compare"
-                className="nav-tab"
-                style={{ textDecoration: "none" }}
-              >
-                {locale === "tr"
-                  ? `Ürün Karşılaştırma Rehberi (${totalCompetitorsCount})`
-                  : `Product Directory (${totalCompetitorsCount})`}
-              </Link>
-            </nav>
-
-            <div className="lang-switch" role="group" aria-label="Language">
-              <button
-                id="lang-tr-btn"
-                type="button"
-                className={`lang-btn ${locale === "tr" ? "active" : ""}`}
-                onClick={() => setLocale("tr")}
-              >
-                TR
-              </button>
-              <button
-                id="lang-en-btn"
-                type="button"
-                className={`lang-btn ${locale === "en" ? "active" : ""}`}
-                onClick={() => setLocale("en")}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <SiteNav active="matrix" locale={locale} rightSlot={langSwitchNode} />
 
       <main className="matrix-workbench-shell">
         <div className="print-only-header">
@@ -1024,13 +1119,13 @@ export default function LicensingWorkbench() {
           <div>
             <h1>
               {locale === "tr"
-                ? "Microsoft 365 Paketleri, Eklenti (Add-on) Kuralları & Alt-Özellik Matrisi"
-                : "Microsoft 365 Plans, Add-on Stacking Rules & Sub-Feature Matrix"}
+                ? "Microsoft 365 Paketleri, Eklenti (Add-on) Kuralları & Tam Kapasite Yetenek Matrisi"
+                : "Microsoft 365 Plans, Add-on Stacking Rules & Full-Capacity Capability Matrix"}
             </h1>
             <p>
               {locale === "tr"
-                ? `52 alt yeteneği Service Plan kodları ve resmi kaynaklarıyla satır satır inceleyin; ${totalCompetitorsCount} rakip ürünle kıyaslayın ve departman profilinize göre Ana Paket + Eklenti (Add-on) optimumunu görün.`
-                : `Inspect 52 atomic sub-features with official Service Plan codes, compare against ${totalCompetitorsCount} enterprise tools, and model per-persona Base + Add-on bundles.`}
+                ? `${totalAtomicCount} atomik yeteneği resmi Microsoft CSV Service Plan kodları ve kaynaklarıyla eksiksiz inceleyin; ${totalCompetitorsCount} kurumsal yazılımla kıyaslayın ve departman profilinize göre Ana Paket + Eklenti optimumunu görün.`
+                : `Explore all ${totalAtomicCount} atomic capabilities mapped to official Microsoft Service Plan codes, benchmark against ${totalCompetitorsCount} enterprise tools, and compute optimal Base + Add-on mixes.`}
             </p>
           </div>
 
@@ -1044,6 +1139,24 @@ export default function LicensingWorkbench() {
               {locale === "tr"
                 ? `Departman / Profil Matrisi (${activePersonas.length})`
                 : `Persona Profiles (${activePersonas.length})`}
+            </button>
+            <button
+              id="toggle-price-btn"
+              type="button"
+              className={`v3-pill ${
+                showPriceDrawer || Object.keys(privatePriceOverrides).length > 0
+                  ? "active"
+                  : ""
+              }`}
+              onClick={() => setShowPriceDrawer((prev) => !prev)}
+            >
+              {locale === "tr"
+                ? Object.keys(privatePriceOverrides).length > 0
+                  ? "Özel Fiyat Aktif ✓"
+                  : "Özel Fiyat / İskonto"
+                : Object.keys(privatePriceOverrides).length > 0
+                ? "Custom Pricing ✓"
+                : "Custom / EA Pricing"}
             </button>
             <button
               id="toggle-assistant-btn"
@@ -1077,6 +1190,79 @@ export default function LicensingWorkbench() {
             </button>
           </div>
         </div>
+
+        {showPriceDrawer && (
+          <section
+            className="v4-profile-panel"
+            aria-label="Kuruma Özel İndirimli Birim Fiyatlar"
+          >
+            <div className="v4-profile-header">
+              <div>
+                <h2>
+                  {locale === "tr"
+                    ? "Kuruma Özel İndirimli Fiyat (EA / CSP İskonto) Simülatörü"
+                    : "Negotiated Unit Price (EA / CSP Discount) Simulator"}
+                </h2>
+                <p>
+                  {locale === "tr"
+                    ? "Microsoft veya iş ortağınızdan aldığınız özel birim fiyatları girin; tüm E3 + Add-on vs E5/E7 başabaş hesapları anında özel fiyatlarınıza göre güncellensin."
+                    : "Enter negotiated EA/CSP unit prices; all Base + Add-on vs E5/E7 break-even calculations update immediately."}
+                </p>
+              </div>
+              <div className="v3-preset-pills">
+                <button
+                  type="button"
+                  className="v3-pill"
+                  onClick={() => applyDiscountPercent(10)}
+                >
+                  -10% EA/CSP
+                </button>
+                <button
+                  type="button"
+                  className="v3-pill"
+                  onClick={() => applyDiscountPercent(18)}
+                >
+                  -18% Kurumsal
+                </button>
+                <button
+                  type="button"
+                  className="v3-pill"
+                  onClick={() => applyDiscountPercent(0)}
+                >
+                  {locale === "tr" ? "Liste Fiyatına Sıfırla" : "Reset List Prices"}
+                </button>
+              </div>
+            </div>
+
+            <div className="v5-price-grid">
+              {M365_SKUS.map((sku) => {
+                const val = privatePriceOverrides[sku.id] ?? sku.listPriceUsd;
+                return (
+                  <label key={sku.id} className="v5-price-item">
+                    <span>
+                      <strong>{sku.shortName}</strong>{" "}
+                      <small>(Liste: ${sku.listPriceUsd})</small>
+                    </span>
+                    <input
+                      type="number"
+                      step="0.25"
+                      min={0}
+                      max={500}
+                      value={val}
+                      onChange={(e) => {
+                        const num = Number(e.target.value);
+                        setPrivatePriceOverrides((prev) => ({
+                          ...prev,
+                          [sku.id]: Number.isFinite(num) && num >= 0 ? num : sku.listPriceUsd,
+                        }));
+                      }}
+                    />
+                  </label>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Top Bar: Quick Seat Counts + Sample Scenarios */}
         <section
@@ -1515,11 +1701,124 @@ export default function LicensingWorkbench() {
           </div>
         </section>
 
-        {/* MAIN INTERACTIVE MATRIX WITH 52 ATOMIC SUB-FEATURE DRILLDOWN */}
+        {/* MAIN INTERACTIVE MATRIX WITH FULL 196-CAPABILITY ATOMIC DRILLDOWN */}
         <section
           className="v3-matrix-card"
           aria-label="Microsoft 365 Özellik, Alt-Yetenek ve Rakip Matrisi"
         >
+          {/* v5 Full-Capacity Zero-Clutter Search & Smart Filter Bar */}
+          <div className="v5-matrix-toolbar">
+            <div className="v5-search-wrap">
+              <input
+                id="v5-matrix-search"
+                type="search"
+                className="v5-search-input"
+                value={matrixQuery}
+                onChange={(e) => setMatrixQuery(e.target.value)}
+                placeholder={
+                  locale === "tr"
+                    ? `${totalAtomicCount} atomik yetenek, resmi Service Plan kodu veya ${totalCompetitorsCount} rakip ürün ara (örn: BitLocker, LAPS, EDM, USB, Walkie Talkie, ZTNA, Customer Key, Symantec...)`
+                    : `Search ${totalAtomicCount} atomic capabilities, Service Plan IDs, or ${totalCompetitorsCount} tools (e.g., BitLocker, LAPS, EDM, USB, ZTNA, Symantec...)`
+                }
+              />
+              {matrixQuery && (
+                <button
+                  type="button"
+                  className="v5-search-clear"
+                  onClick={() => setMatrixQuery("")}
+                  aria-label="Aramayı temizle"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            <div className="v5-lens-row">
+              <div className="v5-lens-group" role="group" aria-label="Görünüm Filtresi">
+                <button
+                  type="button"
+                  className={`v5-lens-chip ${matrixLens === "all" ? "active" : ""}`}
+                  onClick={() => setMatrixLens("all")}
+                >
+                  {locale === "tr"
+                    ? `Tam Kapasite (${totalAtomicCount})`
+                    : `Full Capacity (${totalAtomicCount})`}
+                </button>
+                <button
+                  type="button"
+                  className={`v5-lens-chip ${matrixLens === "needed" ? "active" : ""}`}
+                  onClick={() => setMatrixLens("needed")}
+                >
+                  {locale === "tr"
+                    ? `Seçili İhtiyaçlarım (${requiredCapabilities.length})`
+                    : `My Selected Needs (${requiredCapabilities.length})`}
+                </button>
+                <button
+                  type="button"
+                  className={`v5-lens-chip ${matrixLens === "e3_e5_diff" ? "active" : ""}`}
+                  onClick={() => setMatrixLens("e3_e5_diff")}
+                >
+                  {locale === "tr"
+                    ? "Sadece E3 vs E5 / Eklenti Farkları"
+                    : "E3 vs E5 / Add-on Deltas Only"}
+                </button>
+                <button
+                  type="button"
+                  className={`v5-lens-chip ${matrixLens === "gaps" ? "active" : ""}`}
+                  onClick={() => setMatrixLens("gaps")}
+                >
+                  {locale === "tr"
+                    ? "M365 Dışı Boşluk & Ayrı SKU'lar"
+                    : "3rd-Party Gaps & Separate SKUs"}
+                </button>
+              </div>
+
+              <div className="v5-lens-group">
+                <button
+                  type="button"
+                  className="v5-lens-chip"
+                  onClick={() =>
+                    setExpandedRowIds(
+                      expandedRowIds.length === CAPABILITIES.length
+                        ? []
+                        : CAPABILITIES.map((c) => c.id)
+                    )
+                  }
+                >
+                  {expandedRowIds.length === CAPABILITIES.length
+                    ? locale === "tr"
+                      ? "▲ Tüm Alt Özellikleri Daralt"
+                      : "▲ Collapse All"
+                    : locale === "tr"
+                    ? `▼ Tüm ${totalAtomicCount} Alt Özelliği Aç`
+                    : `▼ Expand All ${totalAtomicCount} Items`}
+                </button>
+              </div>
+            </div>
+
+            <div className="v5-section-jump">
+              <button
+                type="button"
+                className={`v5-jump-chip ${activeSectionFilter === "all" ? "active" : ""}`}
+                onClick={() => setActiveSectionFilter("all")}
+              >
+                {locale === "tr" ? "Tüm Bölümler (5)" : "All Sections (5)"}
+              </button>
+              {MATRIX_SECTIONS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={`v5-jump-chip ${activeSectionFilter === s.id ? "active" : ""}`}
+                  onClick={() =>
+                    setActiveSectionFilter((prev) => (prev === s.id ? "all" : s.id))
+                  }
+                >
+                  {s.title[locale]}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="v3-matrix-legend-bar">
             <div className="v3-legend-items">
               <span className="v3-legend-dot">
@@ -1533,12 +1832,12 @@ export default function LicensingWorkbench() {
                   : "Stackable via add-on"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge partial">◐ Kısmi</span>
-                {locale === "tr" ? "Temel kapsam" : "Baseline only"}
+                <span className="v3-badge partial">◐ Kısmi / ⚖ Kural</span>
+                {locale === "tr" ? "Temel kapsam / Lisans kuralı" : "Baseline / Rule"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge missing">—</span>
-                {locale === "tr" ? "İçermez" : "Excluded"}
+                <span className="v3-badge missing">— / Ayrı SKU / 3. Parti</span>
+                {locale === "tr" ? "Pakette yok" : "Excluded"}
               </span>
             </div>
 
@@ -1549,8 +1848,8 @@ export default function LicensingWorkbench() {
                     ? `${activeKeptOrMigratedCount} mevcut ürün seçili`
                     : `${activeKeptOrMigratedCount} tool(s) selected`
                   : locale === "tr"
-                  ? "Alt-özellik (Service Plan) kırılımı için satırlardaki 'Alt Özellikler' butonuna tıklayın"
-                  : "Click 'Sub-Features' on any row for atomic Service Plan drilldown"}
+                  ? "Her satırdaki 'Alt Özellik & Kanıt Kırılımı' ile 30 alt kategorideki tüm resmi Service Plan detaylarını açın"
+                  : "Click 'Sub-Feature & Proof Breakdown' on any row to inspect official Service Plan mappings"}
               </strong>
             </div>
           </div>
@@ -1561,8 +1860,8 @@ export default function LicensingWorkbench() {
                 <tr>
                   <th className="col-feature">
                     {locale === "tr"
-                      ? "İhtiyacım Var & Yetenek Grubu (52 Alt Özellik)"
-                      : "Required & Capability Group (52 Sub-Features)"}
+                      ? `İhtiyacım Var & Yetenek Grubu (${totalAtomicCount} Atomik Yetenek)`
+                      : `Required & Capability Group (${totalAtomicCount} Atomic Items)`}
                   </th>
                   <th className="col-competitor">
                     {locale === "tr"
@@ -1571,6 +1870,7 @@ export default function LicensingWorkbench() {
                   </th>
                   {BASE_PLAN_IDS.map((planId) => {
                     const sku = M365_SKUS.find((s) => s.id === planId)!;
+                    const effPrice = privatePriceOverrides[planId] ?? sku.listPriceUsd;
                     const isRec = recommendedBaseSkuIds.has(planId);
                     return (
                       <th
@@ -1583,7 +1883,7 @@ export default function LicensingWorkbench() {
                           </span>
                         )}
                         <span className="v3-plan-title">{sku.shortName}</span>
-                        <span className="v3-plan-price">${sku.listPriceUsd}</span>
+                        <span className="v3-plan-price">${effPrice}</span>
                         {sku.maxOrgSeats ? (
                           <span className="v3-plan-cap">≤{sku.maxOrgSeats} kişi</span>
                         ) : sku.includesCopilot ? (
@@ -1600,359 +1900,434 @@ export default function LicensingWorkbench() {
               </thead>
 
               <tbody>
-                {MATRIX_SECTIONS.map((section) => (
-                  <React.Fragment key={section.id}>
-                    <tr className="v3-group-row">
-                      <td colSpan={2 + BASE_PLAN_IDS.length}>
-                        {section.title[locale]}
-                      </td>
-                    </tr>
+                {MATRIX_SECTIONS.filter(
+                  (sec) => activeSectionFilter === "all" || sec.id === activeSectionFilter
+                ).map((section) => {
+                  const visibleCapIds = section.capabilityIds.filter((cid) => {
+                    if (matrixLens === "needed" && !requiredCapabilities.includes(cid)) {
+                      return false;
+                    }
+                    const capObj = CAPABILITIES.find((c) => c.id === cid);
+                    if (!capObj) return false;
+                    const matchingSubs = filterAtomicSubFeaturesForCap(cid);
+                    if (normalizedQuery) {
+                      const parentMatch = `${capObj.name.tr} ${capObj.name.en} ${capObj.description.tr}`
+                        .toLocaleLowerCase("tr")
+                        .includes(normalizedQuery);
+                      return parentMatch || matchingSubs.length > 0;
+                    }
+                    if (matrixLens === "e3_e5_diff" || matrixLens === "gaps") {
+                      return matchingSubs.length > 0;
+                    }
+                    return true;
+                  });
 
-                    {section.capabilityIds.map((capId) => {
-                      const cap = CAPABILITIES.find((c) => c.id === capId);
-                      if (!cap) return null;
+                  if (visibleCapIds.length === 0) return null;
 
-                      const rowSubFeatures = SUB_FEATURES.filter(
-                        (sf) => sf.parentCapabilityId === cap.id
-                      );
-                      const isChecked = requiredCapabilities.includes(cap.id);
-                      const rowCandidates = (ROW_COMPETITOR_MAP[cap.id] || [])
-                        .map((cid) => COMPETITOR_PRODUCTS.find((c) => c.id === cid))
-                        .filter((c): c is CompetitorProduct => Boolean(c));
+                  return (
+                    <React.Fragment key={section.id}>
+                      <tr className="v3-group-row">
+                        <td colSpan={2 + BASE_PLAN_IDS.length}>
+                          {section.title[locale]}
+                        </td>
+                      </tr>
 
-                      const selectedComp = getSelectedCompetitorForRow(cap.id);
-                      const selectedAction = selectedComp
-                        ? competitorSelections[selectedComp.id] || "none"
-                        : "none";
-                      const isExpanded = expandedRowId === cap.id;
+                      {visibleCapIds.map((capId) => {
+                        const cap = CAPABILITIES.find((c) => c.id === capId);
+                        if (!cap) return null;
 
-                      const focusedSku =
-                        M365_SKUS.find((s) => s.id === focusedPlanInRow) ||
-                        M365_SKUS.find((s) => s.id === "m365-e5")!;
-                      const focusedPlanInfo = getPlanCellDisplay(
-                        cap,
-                        focusedSku.id,
-                        locale
-                      );
-                      const compCapDetail = selectedComp
-                        ? selectedComp.capabilities[cap.id]
-                        : undefined;
+                        const totalRowSubCount = ALL_SUB_FEATURES.filter(
+                          (sf) => sf.parentCapabilityId === cap.id
+                        ).length;
+                        const rowSubFeatures = filterAtomicSubFeaturesForCap(cap.id);
+                        const groupedSubcategories = groupSubFeaturesBySubcategory(
+                          rowSubFeatures,
+                          locale
+                        );
 
-                      return (
-                        <React.Fragment key={cap.id}>
-                          <tr
-                            className={`v3-feature-row ${
-                              isChecked ? "row-needed" : ""
-                            }`}
-                          >
-                            {/* Column 1: Checkbox + Feature Name + Atomic Sub-Feature Drilldown Trigger */}
-                            <td className="v3-feature-cell">
-                              <label className="v3-feature-label">
-                                <input
-                                  id={`chk-${cap.id}`}
-                                  type="checkbox"
-                                  className="v3-feature-checkbox"
-                                  checked={isChecked}
-                                  onChange={() => toggleFeatureCheckbox(cap.id)}
-                                />
-                                <span>
-                                  <span className="v3-feature-name">
-                                    {cap.name[locale]}
+                        const isChecked = requiredCapabilities.includes(cap.id);
+                        const rowCandidates = (ROW_COMPETITOR_MAP[cap.id] || [])
+                          .map((cid) => COMPETITOR_PRODUCTS.find((c) => c.id === cid))
+                          .filter((c): c is CompetitorProduct => Boolean(c));
+
+                        const selectedComp = getSelectedCompetitorForRow(cap.id);
+                        const selectedAction = selectedComp
+                          ? competitorSelections[selectedComp.id] || "none"
+                          : "none";
+                        const autoExpandFromFilter =
+                          Boolean(normalizedQuery) ||
+                          matrixLens === "e3_e5_diff" ||
+                          matrixLens === "gaps";
+                        const isExpanded =
+                          autoExpandFromFilter || expandedRowIds.includes(cap.id);
+
+                        const focusedSku =
+                          M365_SKUS.find((s) => s.id === focusedPlanInRow) ||
+                          M365_SKUS.find((s) => s.id === "m365-e5")!;
+                        const focusedPlanInfo = getPlanCellDisplay(
+                          cap,
+                          focusedSku.id,
+                          locale
+                        );
+                        const compCapDetail = selectedComp
+                          ? selectedComp.capabilities[cap.id]
+                          : undefined;
+
+                        return (
+                          <React.Fragment key={cap.id}>
+                            <tr
+                              className={`v3-feature-row ${
+                                isChecked ? "row-needed" : ""
+                              }`}
+                            >
+                              {/* Column 1: Checkbox + Feature Name + Full-Capacity Sub-Feature Drilldown Trigger */}
+                              <td className="v3-feature-cell">
+                                <label className="v3-feature-label">
+                                  <input
+                                    id={`chk-${cap.id}`}
+                                    type="checkbox"
+                                    className="v3-feature-checkbox"
+                                    checked={isChecked}
+                                    onChange={() => toggleFeatureCheckbox(cap.id)}
+                                  />
+                                  <span>
+                                    <span className="v3-feature-name">
+                                      {cap.name[locale]}
+                                    </span>
+                                    <span className="v3-feature-sub">
+                                      {cap.description[locale]}
+                                    </span>
                                   </span>
-                                  <span className="v3-feature-sub">
-                                    {cap.description[locale]}
-                                  </span>
-                                </span>
-                              </label>
-                              <div style={{ paddingLeft: "1.65rem" }}>
-                                <button
-                                  type="button"
-                                  className="v4-drill-btn"
-                                  onClick={() =>
-                                    setExpandedRowId(isExpanded ? null : cap.id)
-                                  }
-                                >
-                                  {isExpanded
-                                    ? locale === "tr"
-                                      ? `▲ Alt Özellikleri Gizle (${rowSubFeatures.length})`
-                                      : `▲ Hide Sub-Features (${rowSubFeatures.length})`
-                                    : locale === "tr"
-                                    ? `▼ Alt Özellik & Kanıt Kırılımı (${rowSubFeatures.length})`
-                                    : `▼ Sub-Feature & Proof Breakdown (${rowSubFeatures.length})`}
-                                </button>
-                              </div>
-                            </td>
-
-                            {/* Column 2: Competitor Dropdown + Keep/Migrate */}
-                            <td className="v3-comp-cell">
-                              <select
-                                id={`sel-${cap.id}`}
-                                aria-label={`${cap.name[locale]} mevcut ürün seçimi`}
-                                className={`v3-comp-select ${
-                                  selectedComp ? "has-value" : ""
-                                }`}
-                                value={selectedComp ? selectedComp.id : "none"}
-                                onChange={(e) =>
-                                  handleRowCompetitorSelect(cap.id, e.target.value)
-                                }
-                              >
-                                <option value="none">
-                                  {locale === "tr"
-                                    ? `— Mevcut Ürün Seç (${rowCandidates.length}) —`
-                                    : `— Select Current Tool (${rowCandidates.length}) —`}
-                                </option>
-                                {rowCandidates.map((cand) => (
-                                  <option key={cand.id} value={cand.id}>
-                                    {cand.vendor} — {cand.productName.split("(")[0].trim()}
-                                  </option>
-                                ))}
-                              </select>
-
-                              {selectedComp && (
-                                <div className="v3-comp-actions">
-                                  <div
-                                    className="v3-action-toggle"
-                                    role="group"
-                                    aria-label="Koru veya M365'e Geç"
-                                  >
-                                    <button
-                                      type="button"
-                                      className={
-                                        selectedAction === "keep"
-                                          ? "active-keep"
-                                          : ""
-                                      }
-                                      onClick={() =>
-                                        setCompetitorActionInline(
-                                          selectedComp.id,
-                                          "keep"
-                                        )
-                                      }
-                                    >
-                                      {locale === "tr" ? "Koru" : "Keep"}
-                                    </button>
-                                    <button
-                                      type="button"
-                                      className={
-                                        selectedAction === "migrate"
-                                          ? "active-migrate"
-                                          : ""
-                                      }
-                                      onClick={() =>
-                                        setCompetitorActionInline(
-                                          selectedComp.id,
-                                          "migrate"
-                                        )
-                                      }
-                                    >
-                                      {locale === "tr" ? "M365'e Geç" : "Move to M365"}
-                                    </button>
-                                  </div>
-
+                                </label>
+                                <div style={{ paddingLeft: "1.65rem" }}>
                                   <button
                                     type="button"
-                                    className="v3-compare-trigger"
-                                    onClick={() =>
-                                      setExpandedRowId(isExpanded ? null : cap.id)
-                                    }
+                                    className="v4-drill-btn"
+                                    onClick={() => toggleExpandedRow(cap.id)}
                                   >
                                     {isExpanded
                                       ? locale === "tr"
-                                        ? "Kapat ▲"
-                                        : "Close ▲"
+                                        ? `▲ Alt Özellikleri Gizle (${rowSubFeatures.length}/${totalRowSubCount})`
+                                        : `▲ Hide Sub-Features (${rowSubFeatures.length}/${totalRowSubCount})`
                                       : locale === "tr"
-                                      ? "Detaylı Kıyasla ▼"
-                                      : "Deep Compare ▼"}
+                                      ? `▼ Alt Özellik & Kanıt Kırılımı (${totalRowSubCount} Atomik Yetenek · ${groupedSubcategories.length} Alt Grup)`
+                                      : `▼ Sub-Feature & Proof Breakdown (${totalRowSubCount} Atomic · ${groupedSubcategories.length} Subgroups)`}
                                   </button>
                                 </div>
-                              )}
-                            </td>
+                              </td>
 
-                            {/* Columns 3..9: 7 Base Plans */}
-                            {BASE_PLAN_IDS.map((planId) => {
-                              const cell = getPlanCellDisplay(cap, planId, locale);
-                              const isRecCol = recommendedBaseSkuIds.has(planId);
-                              return (
-                                <td
-                                  key={planId}
-                                  className={`v3-plan-cell ${
-                                    isRecCol ? "recommended" : ""
+                              {/* Column 2: Competitor Dropdown + Keep/Migrate */}
+                              <td className="v3-comp-cell">
+                                <select
+                                  id={`sel-${cap.id}`}
+                                  aria-label={`${cap.name[locale]} mevcut ürün seçimi`}
+                                  className={`v3-comp-select ${
+                                    selectedComp ? "has-value" : ""
                                   }`}
+                                  value={selectedComp ? selectedComp.id : "none"}
+                                  onChange={(e) =>
+                                    handleRowCompetitorSelect(cap.id, e.target.value)
+                                  }
                                 >
-                                  <button
-                                    type="button"
-                                    className="v3-cell-btn"
-                                    onClick={() => {
-                                      setFocusedPlanInRow(planId);
-                                      setExpandedRowId(cap.id);
-                                    }}
-                                    title={cell.detailNote}
-                                  >
-                                    <span className={`v3-badge ${cell.badgeKind}`}>
-                                      {cell.label}
-                                    </span>
-                                    {cell.microHint && (
-                                      <span className="v3-cell-micro">
-                                        {cell.microHint}
-                                      </span>
-                                    )}
-                                  </button>
-                                </td>
-                              );
-                            })}
-                          </tr>
+                                  <option value="none">
+                                    {locale === "tr"
+                                      ? `— Mevcut Ürün Seç (${rowCandidates.length}) —`
+                                      : `— Select Current Tool (${rowCandidates.length}) —`}
+                                  </option>
+                                  {rowCandidates.map((cand) => (
+                                    <option key={cand.id} value={cand.id}>
+                                      {cand.vendor} — {cand.productName.split("(")[0].trim()}
+                                    </option>
+                                  ))}
+                                </select>
 
-                          {/* DEEP ATOMIC SUB-FEATURE & VERIFIED CITATION DRILLDOWN */}
-                          {isExpanded && (
-                            <tr className="v3-expand-row">
-                              <td colSpan={2 + BASE_PLAN_IDS.length}>
-                                {/* 1. Sub-Feature Atomic Table across all 7 Base Plans + Add-on Unlocks + Selected Competitor */}
-                                {rowSubFeatures.length > 0 && (
-                                  <div className="v4-subfeature-panel">
-                                    <div className="v4-subfeature-bar">
-                                      <strong>
-                                        {locale === "tr"
-                                          ? `Alt-Özellik & Resmi Service Plan Kırılımı — ${cap.name.tr}`
-                                          : `Atomic Sub-Feature & Service Plan Breakdown — ${cap.name.en}`}
-                                      </strong>
+                                {selectedComp && (
+                                  <div className="v3-comp-actions">
+                                    <div
+                                      className="v3-action-toggle"
+                                      role="group"
+                                      aria-label="Koru veya M365'e Geç"
+                                    >
                                       <button
                                         type="button"
-                                        className="v3-compare-trigger"
-                                        onClick={() => setExpandedRowId(null)}
+                                        className={
+                                          selectedAction === "keep"
+                                            ? "active-keep"
+                                            : ""
+                                        }
+                                        onClick={() =>
+                                          setCompetitorActionInline(
+                                            selectedComp.id,
+                                            "keep"
+                                          )
+                                        }
                                       >
-                                        {locale === "tr" ? "Kapat ✕" : "Close ✕"}
+                                        {locale === "tr" ? "Koru" : "Keep"}
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className={
+                                          selectedAction === "migrate"
+                                            ? "active-migrate"
+                                            : ""
+                                        }
+                                        onClick={() =>
+                                          setCompetitorActionInline(
+                                            selectedComp.id,
+                                            "migrate"
+                                          )
+                                        }
+                                      >
+                                        {locale === "tr" ? "M365'e Geç" : "Move to M365"}
                                       </button>
                                     </div>
 
-                                    <div className="v3-matrix-scroll">
-                                      <table className="v4-subfeature-table">
-                                        <thead>
-                                          <tr>
-                                            <th>
-                                              {locale === "tr"
-                                                ? "Alt Özellik & Microsoft Service Plan Kodu"
-                                                : "Atomic Sub-Feature & Service Plan ID"}
-                                            </th>
-                                            {selectedComp && (
-                                              <th
-                                                style={{
-                                                  background: "hsl(39, 55%, 94%)",
-                                                  minWidth: "150px",
-                                                }}
-                                              >
-                                                {selectedComp.vendor}
-                                              </th>
-                                            )}
-                                            {BASE_PLAN_IDS.map((pid) => {
-                                              const s = M365_SKUS.find(
-                                                (x) => x.id === pid
-                                              )!;
-                                              return (
-                                                <th key={pid}>{s.shortName}</th>
-                                              );
-                                            })}
-                                            <th>
-                                              {locale === "tr"
-                                                ? "Resmi Kanıt"
-                                                : "Official Doc"}
-                                            </th>
-                                          </tr>
-                                        </thead>
-                                        <tbody>
-                                          {rowSubFeatures.map((sf) => {
-                                            const compEval = selectedComp
-                                              ? evaluateCompetitorOnSubFeature(
-                                                  sf,
-                                                  selectedComp.id,
-                                                  locale
-                                                )
-                                              : null;
-                                            return (
-                                              <tr key={sf.id}>
-                                                <td>
-                                                  {sf.name[locale]}
-                                                  {sf.servicePlanCode && (
-                                                    <span className="v4-guid-pill">
-                                                      {sf.servicePlanCode}
-                                                    </span>
-                                                  )}
-                                                </td>
-                                                {selectedComp && compEval && (
-                                                  <td
-                                                    style={{
-                                                      background:
-                                                        "hsla(39, 55%, 96%, 0.65)",
-                                                    }}
-                                                    title={compEval.note}
-                                                  >
-                                                    <span
-                                                      className={`v3-badge ${
-                                                        compEval.level === "full"
-                                                          ? "included"
-                                                          : compEval.level ===
-                                                            "partial"
-                                                          ? "partial"
-                                                          : "missing"
-                                                      }`}
-                                                    >
-                                                      {compEval.level === "full"
-                                                        ? locale === "tr"
-                                                          ? "✓ Tam"
-                                                          : "✓ Full"
-                                                        : compEval.level ===
-                                                          "partial"
-                                                        ? locale === "tr"
-                                                          ? "◐ Kısmi"
-                                                          : "◐ Partial"
-                                                        : "— Yok"}
-                                                    </span>
-                                                    <div
-                                                      style={{
-                                                        fontSize: "0.69rem",
-                                                        color:
-                                                          "var(--ink-secondary)",
-                                                        marginTop: "0.18rem",
-                                                      }}
-                                                    >
-                                                      {compEval.note}
-                                                    </div>
-                                                  </td>
-                                                )}
-                                                {BASE_PLAN_IDS.map((pid) => {
-                                                  const b =
-                                                    getSubFeaturePlanBadge(
-                                                      sf,
-                                                      pid,
-                                                      locale
-                                                    );
-                                                  return (
-                                                    <td key={pid}>
-                                                      <span
-                                                        className={`v3-badge ${b.kind}`}
-                                                      >
-                                                        {b.text}
-                                                      </span>
-                                                    </td>
-                                                  );
-                                                })}
-                                                <td>
-                                                  <a
-                                                    href={sf.microsoftDocUrl}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="doc-link"
-                                                  >
-                                                    Learn ↗
-                                                  </a>
-                                                </td>
-                                              </tr>
-                                            );
-                                          })}
-                                        </tbody>
-                                      </table>
-                                    </div>
+                                    <button
+                                      type="button"
+                                      className="v3-compare-trigger"
+                                      onClick={() => toggleExpandedRow(cap.id)}
+                                    >
+                                      {isExpanded
+                                        ? locale === "tr"
+                                          ? "Kapat ▲"
+                                          : "Close ▲"
+                                        : locale === "tr"
+                                        ? "Detaylı Kıyasla ▼"
+                                        : "Deep Compare ▼"}
+                                    </button>
                                   </div>
                                 )}
+                              </td>
+
+                              {/* Columns 3..9: 7 Base Plans */}
+                              {BASE_PLAN_IDS.map((planId) => {
+                                const cell = getPlanCellDisplay(cap, planId, locale);
+                                const isRecCol = recommendedBaseSkuIds.has(planId);
+                                return (
+                                  <td
+                                    key={planId}
+                                    className={`v3-plan-cell ${
+                                      isRecCol ? "recommended" : ""
+                                    }`}
+                                  >
+                                    <button
+                                      type="button"
+                                      className="v3-cell-btn"
+                                      onClick={() => {
+                                        setFocusedPlanInRow(planId);
+                                        if (!expandedRowIds.includes(cap.id)) {
+                                          setExpandedRowIds((prev) => [
+                                            ...prev,
+                                            cap.id,
+                                          ]);
+                                        }
+                                      }}
+                                      title={cell.detailNote}
+                                    >
+                                      <span className={`v3-badge ${cell.badgeKind}`}>
+                                        {cell.label}
+                                      </span>
+                                      {cell.microHint && (
+                                        <span className="v3-cell-micro">
+                                          {cell.microHint}
+                                        </span>
+                                      )}
+                                    </button>
+                                  </td>
+                                );
+                              })}
+                            </tr>
+
+                            {/* DEEP FULL-CAPACITY SUBCATEGORY-GROUPED SUB-FEATURE & PROVENANCE DRILLDOWN */}
+                            {isExpanded && (
+                              <tr className="v3-expand-row">
+                                <td colSpan={2 + BASE_PLAN_IDS.length}>
+                                  {rowSubFeatures.length > 0 && (
+                                    <div className="v4-subfeature-panel">
+                                      <div className="v4-subfeature-bar">
+                                        <strong>
+                                          {locale === "tr"
+                                            ? `Tam Kapasite Atomik Yetenek & Resmi Service Plan Kırılımı — ${cap.name.tr} (${rowSubFeatures.length} Yetenek)`
+                                            : `Full-Capacity Atomic Capability & Service Plan Breakdown — ${cap.name.en} (${rowSubFeatures.length} Items)`}
+                                        </strong>
+                                        {!autoExpandFromFilter && (
+                                          <button
+                                            type="button"
+                                            className="v3-compare-trigger"
+                                            onClick={() => toggleExpandedRow(cap.id)}
+                                          >
+                                            {locale === "tr" ? "Kapat ✕" : "Close ✕"}
+                                          </button>
+                                        )}
+                                      </div>
+
+                                      <div className="v3-matrix-scroll">
+                                        <table className="v4-subfeature-table">
+                                          <thead>
+                                            <tr>
+                                              <th>
+                                                {locale === "tr"
+                                                  ? "Atomik Yetenek, Resmi Service Plan Kodu & Lisans Kaynağı"
+                                                  : "Atomic Capability, Official Service Plan ID & Provenance"}
+                                              </th>
+                                              {selectedComp && (
+                                                <th
+                                                  style={{
+                                                    background: "hsl(39, 55%, 94%)",
+                                                    minWidth: "155px",
+                                                  }}
+                                                >
+                                                  {selectedComp.vendor}
+                                                </th>
+                                              )}
+                                              {BASE_PLAN_IDS.map((pid) => {
+                                                const s = M365_SKUS.find(
+                                                  (x) => x.id === pid
+                                                )!;
+                                                return (
+                                                  <th key={pid}>{s.shortName}</th>
+                                                );
+                                              })}
+                                              <th>
+                                                {locale === "tr"
+                                                  ? "Resmi Kanıt"
+                                                  : "Official Doc"}
+                                              </th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {groupedSubcategories.map((grp) => (
+                                              <React.Fragment key={grp.label}>
+                                                <tr className="v5-subcat-row">
+                                                  <td
+                                                    colSpan={
+                                                      2 +
+                                                      BASE_PLAN_IDS.length +
+                                                      (selectedComp ? 1 : 0)
+                                                    }
+                                                  >
+                                                    {grp.label} ({grp.items.length})
+                                                  </td>
+                                                </tr>
+                                                {grp.items.map((sf) => {
+                                                  const compEval = selectedComp
+                                                    ? evaluateCompetitorOnSubFeature(
+                                                        sf,
+                                                        selectedComp.id,
+                                                        locale
+                                                      )
+                                                    : null;
+                                                  return (
+                                                    <tr key={sf.id}>
+                                                      <td>
+                                                        <div>
+                                                          {sf.name[locale]}
+                                                          {sf.servicePlanCode && (
+                                                            <span className="v4-guid-pill">
+                                                              {sf.servicePlanCode}
+                                                            </span>
+                                                          )}
+                                                          {sf.provenance === "csv" && (
+                                                            <span className="v5-prov-tag csv">
+                                                              CSV
+                                                            </span>
+                                                          )}
+                                                        </div>
+                                                        {sf.separateSku && (
+                                                          <div className="v5-sub-micro">
+                                                            {locale === "tr"
+                                                              ? `Ayrı Microsoft Lisansı: ${sf.separateSku.tr}`
+                                                              : `Separate Microsoft SKU: ${sf.separateSku.en}`}
+                                                          </div>
+                                                        )}
+                                                        {sf.ruleNote && (
+                                                          <div className="v5-sub-micro">
+                                                            {sf.ruleNote[locale]}
+                                                          </div>
+                                                        )}
+                                                      </td>
+                                                      {selectedComp && compEval && (
+                                                        <td
+                                                          style={{
+                                                            background:
+                                                              "hsla(39, 55%, 96%, 0.65)",
+                                                          }}
+                                                          title={compEval.note}
+                                                        >
+                                                          <span
+                                                            className={`v3-badge ${
+                                                              compEval.level === "full"
+                                                                ? "included"
+                                                                : compEval.level ===
+                                                                  "partial"
+                                                                ? "partial"
+                                                                : "missing"
+                                                            }`}
+                                                          >
+                                                            {compEval.level === "full"
+                                                              ? locale === "tr"
+                                                                ? "✓ Tam"
+                                                                : "✓ Full"
+                                                              : compEval.level ===
+                                                                "partial"
+                                                              ? locale === "tr"
+                                                                ? "◐ Kısmi"
+                                                                : "◐ Partial"
+                                                              : "— Yok"}
+                                                          </span>
+                                                          <div
+                                                            style={{
+                                                              fontSize: "0.69rem",
+                                                              color:
+                                                                "var(--ink-secondary)",
+                                                              marginTop: "0.18rem",
+                                                            }}
+                                                          >
+                                                            {compEval.note}
+                                                          </div>
+                                                        </td>
+                                                      )}
+                                                      {BASE_PLAN_IDS.map((pid) => {
+                                                        const b =
+                                                          getSubFeaturePlanBadge(
+                                                            sf,
+                                                            pid,
+                                                            locale,
+                                                            privatePriceOverrides
+                                                          );
+                                                        return (
+                                                          <td
+                                                            key={pid}
+                                                            title={b.tooltip}
+                                                          >
+                                                            <span
+                                                              className={`v3-badge ${b.kind}`}
+                                                            >
+                                                              {b.text}
+                                                            </span>
+                                                          </td>
+                                                        );
+                                                      })}
+                                                      <td>
+                                                        <a
+                                                          href={sf.microsoftDocUrl}
+                                                          target="_blank"
+                                                          rel="noopener noreferrer"
+                                                          className="doc-link"
+                                                        >
+                                                          Learn ↗
+                                                        </a>
+                                                      </td>
+                                                    </tr>
+                                                  );
+                                                })}
+                                              </React.Fragment>
+                                            ))}
+                                          </tbody>
+                                        </table>
+                                      </div>
+                                    </div>
+                                  )}
 
                                 {/* 2. Side-by-Side Architectural Summary & Official Vendor Source Links */}
                                 <div className="v3-expand-grid">
@@ -2062,9 +2437,10 @@ export default function LicensingWorkbench() {
                           )}
                         </React.Fragment>
                       );
-                    })}
-                  </React.Fragment>
-                ))}
+                      })}
+                    </React.Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -2272,14 +2648,21 @@ export default function LicensingWorkbench() {
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v4.0 — 16 M365 Ana/Eklenti Paketi, 52 Alt Özellik (Service Plan) ve ${totalCompetitorsCount} Kurumsal Yazılım Resmi Kanıt Matrisi.`
-              : `Capagraph v4.0 — 16 M365 Base/Add-on SKUs, 52 Atomic Sub-Features & ${totalCompetitorsCount} Verified Enterprise Software Competitors.`}
+              ? `Capagraph v5.0 — 16 M365 Ana/Eklenti Paketi, ${totalAtomicCount} Atomik Yetenek (620 Resmi SKU / 796 Service Plan) ve ${totalCompetitorsCount} Kurumsal Yazılım Resmi Kanıt Matrisi.`
+              : `Capagraph v5.0 — 16 M365 Base/Add-on SKUs, ${totalAtomicCount} Atomic Capabilities (620 Official SKUs) & ${totalCompetitorsCount} Enterprise Competitors.`}
           </span>
-          <Link href="/compare" className="doc-link">
-            {locale === "tr"
-              ? `Tüm ${totalCompetitorsCount} Kurumsal Yazılım Kıyaslama Rehberini Aç →`
-              : `Browse All ${totalCompetitorsCount} Enterprise Software Guides →`}
-          </Link>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <Link href="/updates" className="doc-link">
+              {locale === "tr"
+                ? "Canlı Resmi Kaynak & M365 Yol Haritası Takibi →"
+                : "Live Official Sources & M365 Roadmap →"}
+            </Link>
+            <Link href="/compare" className="doc-link">
+              {locale === "tr"
+                ? `Tüm ${totalCompetitorsCount} Kurumsal Yazılım Rehberi →`
+                : `Browse All ${totalCompetitorsCount} Software Guides →`}
+            </Link>
+          </div>
         </footer>
       </main>
     </div>

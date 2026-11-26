@@ -8,7 +8,7 @@ import {
   SupportLevel,
 } from "@/data/catalog";
 import {
-  SUB_FEATURES,
+  ALL_SUB_FEATURES,
   evaluateCompetitorOnSubFeature,
 } from "@/data/subfeatures";
 
@@ -17,6 +17,9 @@ export interface ComparisonSubFeatureRow {
   nameTr: string;
   nameEn: string;
   servicePlanCode?: string;
+  subcategoryTr: string;
+  subcategoryEn: string;
+  provenance: string;
   competitorLevel: SupportLevel;
   competitorNoteTr: string;
   bpLevel: SupportLevel;
@@ -111,7 +114,7 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
   });
 
   const relevantCapIds = new Set(relevantCapObjs.map((c) => c.id));
-  const relevantSubFeatures: ComparisonSubFeatureRow[] = SUB_FEATURES.filter((sf) =>
+  const relevantSubFeatures: ComparisonSubFeatureRow[] = ALL_SUB_FEATURES.filter((sf) =>
     relevantCapIds.has(sf.parentCapabilityId)
   ).map((sf) => {
     const compEval = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
@@ -126,12 +129,16 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       nameTr: sf.name.tr,
       nameEn: sf.name.en,
       servicePlanCode: sf.servicePlanCode,
+      subcategoryTr: sf.subcategory?.tr ?? "Lisans Karar Noktaları",
+      subcategoryEn: sf.subcategory?.en ?? "Licensing Decision Points",
+      provenance: sf.provenance ?? "curated",
       competitorLevel: compEval.level,
       competitorNoteTr: compEval.note,
       bpLevel: sf.basePlanSupport["m365-bp"] ?? "none",
       e3Level: sf.basePlanSupport["m365-e3"] ?? "none",
       e5Level: sf.basePlanSupport["m365-e5"] ?? "none",
-      addonUnlockText: addonNames || "—",
+      addonUnlockText:
+        addonNames || (sf.separateSku ? `Ayrı SKU: ${sf.separateSku.tr}` : "—"),
       microsoftDocUrl: sf.microsoftDocUrl,
     };
   });

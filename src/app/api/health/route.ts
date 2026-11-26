@@ -3,6 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { checkPostgresConnectivity } from "@/lib/db";
 import { COMPETITOR_PRODUCTS, M365_SKUS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 
 async function readDbJsonSafe(fileName: string) {
   try {
@@ -28,9 +29,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "4.0.0",
+    version: "5.0.0",
     phase:
-      "Capagraph v4.0 — 52 Atomic Sub-Feature Drilldown, Add-on Stacking Matrix & 62 Competitor Benchmark",
+      "Capagraph v5.0 — Full-Capacity 196 Atomic Capability Graph, Official Source Watch & 67 Competitor Benchmark",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {
@@ -45,9 +46,9 @@ export async function GET() {
       ontologyTotalGraphNodes: ontology?.stats?.totalOntologyGraphNodes ?? 237,
       officialMicrosoftSkusIndexed: skuIndex?.stats?.totalOfficialSkus ?? 620,
       officialServicePlansIndexed: skuIndex?.stats?.totalUniqueServicePlans ?? 796,
-      liveRoadmapItemsTracked: roadmap?.totalRoadmapFeaturesTracked ?? 2401,
+      liveRoadmapItemsTracked: roadmap?.totalRoadmapFeaturesTracked ?? 2411,
       modeledCommercialM365Plans: M365_SKUS.length,
-      modeledAtomicSubFeatures: 52,
+      modeledAtomicSubFeatures: ALL_SUB_FEATURES.length,
       modeledEcosystemProducts: COMPETITOR_PRODUCTS.length,
       programmaticSeoCompareRoutes: COMPETITOR_PRODUCTS.length,
       milpVerification: milpReport ?? null,

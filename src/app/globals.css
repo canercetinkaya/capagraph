@@ -2195,3 +2195,408 @@ body {
   border-color: var(--accent-primary);
   background: var(--accent-soft);
 }
+
+
+/* =========================================================================
+   Capagraph v5.0 — Full-Capacity Zero-Clutter Surface & Live Official Trust
+   ========================================================================= */
+
+.v5-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.v5-trust-pill:hover {
+  border-color: var(--emerald-primary, #1f7a4c);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.v5-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f7a4c;
+  box-shadow: 0 0 0 3px rgba(31, 122, 76, 0.16);
+  flex-shrink: 0;
+}
+
+.v5-trust-meta {
+  color: var(--ink-muted);
+  font-weight: 500;
+  padding-left: 0.45rem;
+  border-left: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1020px) {
+  .v5-trust-meta {
+    display: none;
+  }
+}
+
+.v5-matrix-toolbar {
+  padding: 0.85rem 1rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.v5-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v5-search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.86rem;
+  padding: 0.56rem 2.2rem 0.56rem 0.85rem;
+  border: 1px solid var(--border-strong, var(--border-subtle));
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.v5-search-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.v5-search-clear {
+  position: absolute;
+  right: 0.55rem;
+  appearance: none;
+  border: none;
+  background: var(--bg-muted);
+  color: var(--ink-secondary);
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v5-lens-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.v5-lens-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.v5-lens-chip {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.v5-lens-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+}
+
+.v5-lens-chip.active {
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  border-color: var(--ink-primary);
+}
+
+.v5-section-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.15rem;
+}
+
+.v5-jump-chip {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.v5-jump-chip:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-secondary);
+}
+
+.v5-jump-chip.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.v5-subcat-row td {
+  background: var(--bg-subtle) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary) !important;
+  padding: 0.38rem 0.85rem !important;
+  text-align: left !important;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.v5-prov-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.06rem 0.32rem;
+  border-radius: 3px;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.v5-prov-tag.csv {
+  background: rgba(31, 122, 76, 0.12);
+  color: #18633d;
+}
+
+.v5-sub-micro {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-top: 0.16rem;
+  line-height: 1.35;
+}
+
+.v5-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 0.55rem;
+}
+
+.v5-price-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.v5-price-item input {
+  width: 74px;
+  padding: 0.24rem 0.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: right;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+/* Official Source & Live Roadmap Center (/updates) */
+.v5-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.v5-proof-metric {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 10px);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.v5-proof-kicker {
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.v5-proof-metric strong {
+  font-size: 1.12rem;
+  color: var(--ink-primary);
+}
+
+.v5-proof-metric small {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+}
+
+.v5-updates-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.v5-updates-tab {
+  appearance: none;
+  text-align: left;
+  font-family: inherit;
+  padding: 0.85rem 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 10px);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.v5-updates-tab strong {
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.v5-updates-tab span {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.v5-updates-tab.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.v5-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.85rem;
+}
+
+.v5-roadmap-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.v5-roadmap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.v5-roadmap-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.v5-roadmap-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.v5-roadmap-desc {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.v5-roadmap-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.v5-roadmap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.v5-diff-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+.v5-plan-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.v5-plan-chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.48rem;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+.v5-plan-chip.highlight {
+  background: rgba(31, 122, 76, 0.1);
+  border-color: rgba(31, 122, 76, 0.35);
+}

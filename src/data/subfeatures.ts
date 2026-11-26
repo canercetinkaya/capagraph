@@ -1,4 +1,5 @@
 import { COMPETITOR_PRODUCTS, Locale, SupportLevel } from "./catalog";
+import { ONTOLOGY_SUB_FEATURES } from "./subfeatures.generated";
 
 export interface SubFeatureItem {
   id: string;
@@ -15,6 +16,21 @@ export interface SubFeatureItem {
     string,
     { level: SupportLevel; noteTr: string; noteEn: string }
   >;
+  /** v5 ontology fields (generated from db/ontology_v1.json × official SKU CSV) */
+  ontologyId?: string;
+  domainName?: { tr: string; en: string };
+  subcategory?: { tr: string; en: string };
+  /** csv = proven by official Service Plan membership; rule = documented licensing rule;
+   *  third_party = not offered by Microsoft; separate_sku = separately sold Microsoft product */
+  provenance?: "csv" | "rule" | "third_party" | "separate_sku" | "curated";
+  /** planId -> official Service Plan code that proves inclusion */
+  matchedServicePlans?: Record<string, string>;
+  separateSku?: { tr: string; en: string };
+  ruleNote?: { tr: string; en: string };
+  /** "rule" rows describe licensing constraints; a filled badge means "rule applies" */
+  kind?: "feature" | "rule";
+  /** Curated decision item that carries competitor-specific parity logic */
+  curatedRef?: string;
 }
 
 const DOC_APPS =
@@ -1199,6 +1215,11 @@ export function evaluateCompetitorOnSubFeature(
   compId: string,
   locale: Locale
 ): { level: SupportLevel; note: string } {
+  if (sub.curatedRef) {
+    const curated = SUB_FEATURES.find((s) => s.id === sub.curatedRef);
+    if (curated) return evaluateCompetitorOnSubFeature(curated, compId, locale);
+  }
+
   if (sub.competitorNotes && sub.competitorNotes[compId]) {
     const entry = sub.competitorNotes[compId];
     return {
@@ -1344,4 +1365,58 @@ export function evaluateCompetitorOnSubFeature(
         ? "Bu alt yetenek ürünün birincil kapsamı dışındadır."
         : "Outside primary scope of this product.",
   };
+}
+
+const CURATED_SUBCATEGORY = {
+  tr: "Lisans Karar Noktaları (Uzman Özeti)",
+  en: "Licensing Decision Points (Expert Summary)",
+};
+
+const REFERENCED_CURATED_IDS = new Set(
+  ONTOLOGY_SUB_FEATURES.map((s) => s.curatedRef).filter(Boolean) as string[]
+);
+
+/**
+ * v5 full-capacity catalogue: every atomic ontology node (official-CSV-mapped)
+ * plus curated decision items that have no 1:1 ontology node. No truncation.
+ */
+export const ALL_SUB_FEATURES: SubFeatureItem[] = [
+  ...ONTOLOGY_SUB_FEATURES,
+  ...SUB_FEATURES.filter((s) => !REFERENCED_CURATED_IDS.has(s.id)).map((s) => ({
+    ...s,
+    subcategory: CURATED_SUBCATEGORY,
+    provenance: "curated" as const,
+  })),
+];
+
+export function subFeatureSearchText(sf: SubFeatureItem): string {
+  return [
+    sf.name.tr,
+    sf.name.en,
+    sf.servicePlanCode ?? "",
+    sf.subcategory?.tr ?? "",
+    sf.subcategory?.en ?? "",
+    sf.domainName?.tr ?? "",
+    sf.separateSku?.en ?? "",
+    ...Object.values(sf.matchedServicePlans ?? {}),
+  ]
+    .join(" ")
+    .toLocaleLowerCase("tr");
+}
+
+export function groupSubFeaturesBySubcategory(
+  items: SubFeatureItem[],
+  locale: Locale
+): { label: string; items: SubFeatureItem[] }[] {
+  const order: string[] = [];
+  const map = new Map<string, SubFeatureItem[]>();
+  for (const it of items) {
+    const label = it.subcategory?.[locale] ?? CURATED_SUBCATEGORY[locale];
+    if (!map.has(label)) {
+      map.set(label, []);
+      order.push(label);
+    }
+    map.get(label)!.push(it);
+  }
+  return order.map((label) => ({ label, items: map.get(label)! }));
 }
