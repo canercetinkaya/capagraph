@@ -37,28 +37,7 @@ import {
 import SiteNav from "@/components/SiteNav";
 import TenantCsvAuditPanel from "@/components/TenantCsvAuditPanel";
 import ExecutiveDecisionBriefPanel from "@/components/ExecutiveDecisionBriefPanel";
-
-const BASE_PLAN_IDS = [
-  "m365-f1",
-  "m365-f3",
-  "o365-e1",
-  "m365-bp",
-  "m365-e3",
-  "m365-e5",
-  "m365-e7",
-] as const;
-
-const ADDON_PLAN_IDS = [
-  "purview-suite",
-  "purview-suite-bp",
-  "purview-suite-flw",
-  "defender-suite",
-  "entra-suite",
-  "intune-suite",
-  "teams-phone",
-  "power-bi-pro",
-  "m365-copilot",
-] as const;
+import AddonEligibilityMatrix from "@/components/AddonEligibilityMatrix";
 
 interface MatrixSectionGroup {
   id: string;
@@ -2005,6 +1984,15 @@ export default function LicensingWorkbench({
                   {s.title[locale]}
                 </button>
               ))}
+              <a
+                href="#addon-matrix"
+                className="v5-jump-chip"
+                style={{ textDecoration: "none", fontWeight: 700 }}
+              >
+                {locale === "tr"
+                  ? "↓ Tam Eklenti Matrisi (52 SKU)"
+                  : "↓ Full Add-on Matrix (52 SKUs)"}
+              </a>
             </div>
           </div>
 
@@ -2715,226 +2703,15 @@ export default function LicensingWorkbench({
           </div>
         </section>
 
-        {/* EXPLICIT MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
-        <section
-          className="v4-addon-matrix-wrap"
-          aria-label="Microsoft 365 Eklenti (Add-on) Uygunluk Matrisi"
-        >
-          <div className="v4-addon-matrix-head">
-            <div>
-              <h2 style={{ marginBottom: 0 }}>
-                {locale === "tr"
-                  ? "Microsoft 365 Eklenti (Add-on) Önkoşul & Üst Paket Geçiş Tablosu"
-                  : "Microsoft 365 Add-on Eligibility & Suite Upgrade Rules"}
-              </h2>
-            </div>
-          </div>
-
-          <div className="v3-matrix-scroll">
-            <table className="v3-unified-table">
-              <thead>
-                <tr>
-                  <th className="col-feature">
-                    {locale === "tr"
-                      ? "Eklenti Paketi (Add-on SKU)"
-                      : "Add-on Suite"}
-                  </th>
-                  <th style={{ minWidth: "105px" }}>
-                    {showCostMode
-                      ? locale === "tr"
-                        ? "Birim Ek"
-                        : "Add-on Unit"
-                      : locale === "tr"
-                      ? "Tip"
-                      : "Type"}
-                  </th>
-                  {BASE_PLAN_IDS.map((pid) => {
-                    const s = M365_SKUS.find((x) => x.id === pid)!;
-                    const effBase = privatePriceOverrides[pid] ?? s.listPriceUsd;
-                    return (
-                      <th key={pid} className="col-plan">
-                        <span className="v3-plan-title">{s.shortName}</span>
-                        {showCostMode ? (
-                          <span className="v3-plan-price">
-                            {CURRENCY_SYMBOL[currency]}
-                            {effBase}
-                          </span>
-                        ) : (
-                          <span className="v3-plan-cap">{s.officialStringId}</span>
-                        )}
-                      </th>
-                    );
-                  })}
-                  <th style={{ minWidth: "210px", textAlign: "left" }}>
-                    {locale === "tr" ? "Temel Kural" : "Key Rule"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {ADDON_PLAN_IDS.map((addonId) => {
-                  const addon = M365_SKUS.find((s) => s.id === addonId)!;
-                  const effAddon =
-                    privatePriceOverrides[addonId] ?? addon.listPriceUsd;
-                  const isUsedInCurrentMix = recommendedAddonIds.has(addonId);
-
-                  let breakEvenNote =
-                    locale === "tr"
-                      ? "Uygun ana paket üzerine modüler eklenir."
-                      : "Stacks modularly onto eligible base plans.";
-                  if (addonId === "purview-suite") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "3. parti EDR korunuyorsa E3 + Purview önerilir."
-                        : "Ideal on E3 when retaining 3rd-party EDR.";
-                  } else if (addonId === "defender-suite") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "Defender + Purview birlikteyse → doğrudan M365 E5 seçilir."
-                        : "Defender + Purview together → choose M365 E5.";
-                  } else if (addonId === "intune-suite") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "E5 ve E7 içinde dahil değildir; ayrı eklenir."
-                        : "Not bundled in E5 or E7; requires add-on.";
-                  } else if (addonId === "entra-suite") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "E3/E5'te ayrı eklentidir; M365 E7 içinde dahildir."
-                        : "Add-on on E3/E5; bundled inside M365 E7.";
-                  } else if (addonId === "m365-copilot") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "E5 + Entra + Copilot birlikteyse → M365 E7 seçilir."
-                        : "E5 + Entra + Copilot together → choose M365 E7.";
-                  } else if (addonId === "purview-suite-bp") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "Yalnızca Business Premium (≤300 kişi) içindir."
-                        : "For Business Premium (≤300 seats) only.";
-                  } else if (addonId === "purview-suite-flw") {
-                    breakEvenNote =
-                      locale === "tr"
-                        ? "Yalnızca saha paketleri (F1 / F3) içindir."
-                        : "For Frontline F1 / F3 plans only.";
-                  }
-
-                  return (
-                    <tr
-                      key={addonId}
-                      className={`v3-feature-row ${
-                        isUsedInCurrentMix ? "row-needed" : ""
-                      }`}
-                    >
-                      <td className="v3-feature-cell">
-                        <span className="v3-feature-name">
-                          {addon.shortName}
-                          {isUsedInCurrentMix && (
-                            <span
-                              className="v3-plan-rec-tag"
-                              style={{ marginLeft: "0.45rem" }}
-                            >
-                              {locale === "tr" ? "Reçetede Aktif" : "Active"}
-                            </span>
-                          )}
-                        </span>
-                        <span className="v3-feature-sub">
-                          <code style={{ fontSize: "0.7rem" }}>
-                            {addon.officialStringId}
-                          </code>{" "}
-                          ·{" "}
-                          <a
-                            href={addon.officialDocUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="doc-link"
-                          >
-                            Learn ↗
-                          </a>
-                        </span>
-                      </td>
-                      <td style={{ textAlign: "center", fontWeight: 600, fontSize: "0.75rem" }}>
-                        {showCostMode ? (
-                          <strong>
-                            +{CURRENCY_SYMBOL[currency]}
-                            {effAddon}
-                          </strong>
-                        ) : locale === "tr" ? (
-                          "Kullanıcı Eklentisi"
-                        ) : (
-                          "User Add-on"
-                        )}
-                      </td>
-                      {BASE_PLAN_IDS.map((baseId) => {
-                        const baseSku = M365_SKUS.find((s) => s.id === baseId)!;
-                        const effBase =
-                          privatePriceOverrides[baseId] ?? baseSku.listPriceUsd;
-                        const eligible =
-                          addon.eligibleBaseSkus?.includes(baseId) ?? false;
-
-                        const alreadyBundledInE5 =
-                          (baseId === "m365-e5" || baseId === "m365-e7") &&
-                          [
-                            "purview-suite",
-                            "defender-suite",
-                            "teams-phone",
-                            "power-bi-pro",
-                          ].includes(addonId);
-                        const alreadyBundledInE7 =
-                          baseId === "m365-e7" &&
-                          ["entra-suite", "m365-copilot"].includes(addonId);
-
-                        if (alreadyBundledInE5 || alreadyBundledInE7) {
-                          return (
-                            <td key={baseId} className="v3-plan-cell">
-                              <span className="v3-badge included">
-                                {locale === "tr" ? "✓ Pakette Var" : "✓ Bundled"}
-                              </span>
-                            </td>
-                          );
-                        }
-
-                        if (eligible) {
-                          const combined = effBase + effAddon;
-                          return (
-                            <td key={baseId} className="v3-plan-cell">
-                              <span className="v3-badge addon">
-                                {showCostMode
-                                  ? `= ${CURRENCY_SYMBOL[currency]}${combined.toFixed(
-                                      combined % 1 ? 2 : 0
-                                    )}`
-                                  : locale === "tr"
-                                  ? "+ Eklenebilir"
-                                  : "+ Eligible"}
-                              </span>
-                            </td>
-                          );
-                        }
-
-                        return (
-                          <td key={baseId} className="v3-plan-cell">
-                            <span className="v3-badge missing">
-                              {locale === "tr" ? "Uygun Değil" : "Ineligible"}
-                            </span>
-                          </td>
-                        );
-                      })}
-                      <td
-                        style={{
-                          padding: "0.55rem 0.85rem",
-                          fontSize: "0.77rem",
-                          color: "var(--ink-secondary)",
-                          lineHeight: 1.4,
-                        }}
-                      >
-                        {breakEvenNote}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        {/* FULL 52-SKU OFFICIAL MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
+        <AddonEligibilityMatrix
+          locale={locale}
+          licensingRegime={regime}
+          showCostMode={showCostMode}
+          currencySymbol={CURRENCY_SYMBOL[currency]}
+          privatePriceOverrides={privatePriceOverrides}
+          recommendedAddonIds={recommendedAddonIds}
+        />
 
         <footer
           style={{
@@ -2951,8 +2728,8 @@ export default function LicensingWorkbench({
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v7.0 · ${totalAtomicCount} Yetenek · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
-              : `Capagraph v7.0 · ${totalAtomicCount} Capabilities · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
+              ? `Capagraph v7.1 · ${totalAtomicCount} Yetenek · 52 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
+              : `Capagraph v7.1 · ${totalAtomicCount} Capabilities · 52 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/planner" className="doc-link">

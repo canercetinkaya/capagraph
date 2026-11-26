@@ -2680,3 +2680,130 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Full 52-SKU Official Add-on Matrix Controls & Expandable Proof Drawer */
+.v7-addon-search {
+  min-width: 260px;
+  max-width: 340px;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.77rem;
+  font-family: inherit;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.v7-addon-search:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.v7-addon-filter-bar {
+  padding: 0.65rem 1.15rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.v7-addon-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.v7-addon-lens-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.v7-addon-lens-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.v7-lens-pill {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.v7-lens-pill:hover {
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+}
+
+.v7-lens-pill.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #fff;
+}
+
+.v7-addon-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.v7-addon-detail-drawer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+  padding: 0.7rem 0.95rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.v7-addon-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.v7-addon-detail-k {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--ink-muted);
+}
+
+.v7-addon-detail-v {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  line-height: 1.42;
+}
+
+.v7-sp-chip {
+  font-size: 0.67rem;
+  padding: 0.14rem 0.38rem;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.v7-sp-chip.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+

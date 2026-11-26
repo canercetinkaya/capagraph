@@ -4,6 +4,7 @@ import path from "path";
 import { checkPostgresConnectivity } from "@/lib/db";
 import { COMPETITOR_PRODUCTS, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import { OFFICIAL_ADDON_MATRIX } from "@/data/addon-matrix";
 
 async function readDbJsonSafe(fileName: string) {
   try {
@@ -29,9 +30,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "7.0.0",
+    version: "7.1.0",
     phase:
-      "Capagraph v7.0 — Commercial/EEA/Education Regimes, Inline Live M365 Roadmap, Tenant CSV Audit & Executive Decision Brief",
+      "Capagraph v7.1 — Full 52-SKU Official Microsoft 365 Add-on Matrix, Regimes, Live Roadmap, CSV Audit & Decision Brief",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {
@@ -48,6 +49,7 @@ export async function GET() {
       officialServicePlansIndexed: skuIndex?.stats?.totalUniqueServicePlans ?? 796,
       liveRoadmapItemsTracked: roadmap?.totalRoadmapFeaturesTracked ?? 2411,
       modeledCommercialM365Plans: M365_SKUS.length,
+      modeledOfficialAddonSkus: OFFICIAL_ADDON_MATRIX.length,
       modeledAtomicSubFeatures: ALL_SUB_FEATURES.length,
       modeledEcosystemProducts: COMPETITOR_PRODUCTS.length,
       programmaticSeoCompareRoutes: COMPETITOR_PRODUCTS.length,
