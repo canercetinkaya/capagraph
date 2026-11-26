@@ -29,9 +29,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "5.1.0",
+    version: "6.0.0",
     phase:
-      "Capagraph v5.1 — Capability-First License BoM Default, Opt-in Multi-Currency Quote Simulator & 196 Atomic Graph",
+      "Capagraph v6.0 — Neutral Capability Reference Matrix (/), Dedicated Persona Planner (/planner), Concise 67-Vendor Guide & Live Official Roadmap",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {

@@ -168,10 +168,13 @@ export default function CompareDirectoryFilterClient() {
                     </div>
                     <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", paddingTop: "0.35rem", borderTop: "1px solid var(--border-subtle)" }}>
                       <Link href={`/compare/${slug}`} className="doc-link">
-                        Atomik Karşılaştırma Rehberi →
+                        Detay Rehber →
                       </Link>
                       <Link href={`/?focus=${comp.id}`} className="doc-link">
-                        Matriste Hesapla →
+                        Matriste Kıyasla →
+                      </Link>
+                      <Link href={`/planner?focus=${comp.id}`} className="doc-link">
+                        Reçetede Dene →
                       </Link>
                     </div>
                   </div>

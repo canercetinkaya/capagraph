@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { TRUST_STATUS, formatNumberTr } from "@/lib/trust-status";
+import { TRUST_STATUS } from "@/lib/trust-status";
 
-type ActiveTab = "matrix" | "compare" | "updates";
+export type ActiveTab = "matrix" | "planner" | "compare" | "updates";
 
 interface SiteNavProps {
   active: ActiveTab;
@@ -11,23 +11,28 @@ interface SiteNavProps {
 }
 
 /**
- * Shared, calm 3-destination navigation + live trust pill.
- * Works in both Server and Client components (no hooks).
+ * Shared 4-destination portal navigation + compact live verification badge.
  */
 export default function SiteNav({ active, locale = "tr", rightSlot }: SiteNavProps) {
   const t = TRUST_STATUS;
   const tabs: { id: ActiveTab; href: string; tr: string; en: string }[] = [
-    { id: "matrix", href: "/", tr: "Özellik & Paket Matrisi", en: "Feature & Plan Matrix" },
+    { id: "matrix", href: "/", tr: "Yetenek Matrisi", en: "Capability Matrix" },
+    {
+      id: "planner",
+      href: "/planner",
+      tr: "Paket & Profil Planlayıcı",
+      en: "Plan & Persona Builder",
+    },
     {
       id: "compare",
       href: "/compare",
-      tr: `Rakip Ürün Rehberi (${t.competitors})`,
-      en: `Competitor Guide (${t.competitors})`,
+      tr: `Rakip Rehberi (${t.competitors})`,
+      en: `Competitors (${t.competitors})`,
     },
     {
       id: "updates",
       href: "/updates",
-      tr: "Resmi Kaynak & Yol Haritası",
+      tr: "Resmi Kaynak & Roadmap",
       en: "Official Sources & Roadmap",
     },
   ];
@@ -43,13 +48,8 @@ export default function SiteNav({ active, locale = "tr", rightSlot }: SiteNavPro
           <Link href="/updates" className="v5-trust-pill" title={t.schedule}>
             <span className="v5-trust-dot" aria-hidden="true" />
             {locale === "tr"
-              ? `Resmi kaynak doğrulamalı · Son kontrol ${t.lastVerifiedDateTr}`
-              : `Official-source verified · Last check ${t.lastVerifiedDateTr}`}
-            <span className="v5-trust-meta">
-              {formatNumberTr(t.officialSkus)} SKU · {formatNumberTr(t.atomicCapabilities)}{" "}
-              {locale === "tr" ? "yetenek" : "capabilities"} · {t.competitors}{" "}
-              {locale === "tr" ? "rakip" : "vendors"}
-            </span>
+              ? `Resmi kaynak · ${t.lastVerifiedDateTr}`
+              : `Verified · ${t.lastVerifiedDateTr}`}
           </Link>
         </div>
 

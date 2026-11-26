@@ -28,39 +28,37 @@ export default async function OfficialUpdatesPage() {
       <SiteNav active="updates" />
 
       <main className="main-shell">
-        <div className="v3-top-intro" style={{ marginBottom: "1.25rem" }}>
+        <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
           <div>
-            <h1>Resmi Kaynak Doğrulama & Canlı Microsoft 365 Değişiklik Takip Merkezi</h1>
-            <p>
-              Capagraph üzerindeki her lisans kuralı, alt-özellik eşleşmesi ve rakip analizi doğrudan Microsoft&apos;un resmi CSV referans tablosuna, Microsoft Learn belgelerine ve 67 kurumsal üreticinin resmi dokümanlarına dayanır; her gün otomatik kontrol edilir.
-            </p>
+            <h1 style={{ marginBottom: 0 }}>
+              Resmi Kaynak Doğrulama & Canlı Microsoft 365 Yol Haritası
+            </h1>
           </div>
-          <Link href="/" className="btn-primary" style={{ textDecoration: "none" }}>
-            ← Matrise Dön
+          <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
+            ← Yetenek Matrisine Dön
           </Link>
         </div>
 
-        {/* Clean, Authoritative Verification Summary Strip */}
         <section className="v5-proof-strip" aria-label="Canlı Resmi Doğrulama Özeti">
           <div className="v5-proof-metric">
-            <span className="v5-proof-kicker">Son Otonom Resmi Kontrol</span>
+            <span className="v5-proof-kicker">Son Kontrol</span>
             <strong>{t.lastVerifiedDateTr}</strong>
-            <small>{t.lastVerifiedTimeUtc} · Günlük Otomatik Tarama</small>
+            <small>{t.lastVerifiedTimeUtc} · Günlük Otomatik</small>
           </div>
           <div className="v5-proof-metric">
-            <span className="v5-proof-kicker">Resmi Microsoft Lisans Kataloğu</span>
-            <strong>{formatNumberTr(t.officialSkus)} SKU · {formatNumberTr(t.servicePlans)} Servis</strong>
-            <small>{formatNumberTr(t.csvMappings)} resmi Microsoft CSV eşleşmesi</small>
+            <span className="v5-proof-kicker">Resmi Microsoft Kataloğu</span>
+            <strong>{formatNumberTr(t.officialSkus)} SKU · {formatNumberTr(t.servicePlans)} Plan</strong>
+            <small>{formatNumberTr(t.csvMappings)} resmi CSV kaydı</small>
           </div>
           <div className="v5-proof-metric">
-            <span className="v5-proof-kicker">Canlı Microsoft 365 Roadmap</span>
+            <span className="v5-proof-kicker">M365 Yol Haritası</span>
             <strong>{formatNumberTr(t.roadmapTracked)} Özellik</strong>
-            <small>Yayında, dağıtımda ve geliştirilen maddeler</small>
+            <small>Yayında · Dağıtımda · Geliştirmede</small>
           </div>
           <div className="v5-proof-metric">
-            <span className="v5-proof-kicker">Doğruluk & Kaynak Denetimi</span>
+            <span className="v5-proof-kicker">Doğruluk Denetimi</span>
             <strong>115/115 Test · {t.competitors} Üretici</strong>
-            <small>{t.allGatesPassed ? "✓ Tüm doğruluk ve telif kapıları geçti" : "Kontrol ediliyor"}</small>
+            <small>{t.allGatesPassed ? "✓ Doğrulandı" : "Kontrol ediliyor"}</small>
           </div>
         </section>
 

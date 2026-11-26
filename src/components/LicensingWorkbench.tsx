@@ -619,13 +619,18 @@ function getSubFeaturePlanBadge(
   return { kind: "missing", text: "—" };
 }
 
-export default function LicensingWorkbench() {
+export default function LicensingWorkbench({
+  mode = "reference",
+}: {
+  mode?: "reference" | "planner";
+}) {
+  const isPlanner = mode === "planner";
   const [locale, setLocale] = useState<Locale>("tr");
 
-  const [officeSeats, setOfficeSeats] = useState<number>(100);
+  const [officeSeats, setOfficeSeats] = useState<number>(250);
   const [frontlineSeats, setFrontlineSeats] = useState<number>(0);
   const [copilotSeats, setCopilotSeats] = useState<number>(0);
-  const [activePresetTag, setActivePresetTag] = useState<string>("clean-100");
+  const [activePresetTag, setActivePresetTag] = useState<string>("ent-250");
   const [customPersonasOverride, setCustomPersonasOverride] = useState<
     WorkforcePersona[] | null
   >(null);
@@ -638,18 +643,18 @@ export default function LicensingWorkbench() {
     Record<string, number>
   >({});
 
+  // Default to pure Enterprise (E3/E5/F3) so SMB Business Premium is never pushed unless explicitly chosen
   const [agreementMode, setAgreementMode] =
-    useState<AgreementMode>("milp_global_optimal");
-  const [requiredCapabilities, setRequiredCapabilities] =
-    useState<string[]>(CORE_DEFAULT_CHECKED);
+    useState<AgreementMode>("ea_enterprise");
+  const [requiredCapabilities, setRequiredCapabilities] = useState<string[]>(
+    isPlanner ? CORE_DEFAULT_CHECKED : []
+  );
   const [competitorSelections, setCompetitorSelections] = useState<
     Record<string, CompetitorAction>
   >({});
 
-  // Multi-row expansion + full-capacity instant search & smart filter lenses
-  const [expandedRowIds, setExpandedRowIds] = useState<string[]>([
-    "dlp-teams-endpoint",
-  ]);
+  // Start clean & collapsed on Reference Matrix so all 15 groups fit calmly on one screen
+  const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
   const [matrixQuery, setMatrixQuery] = useState<string>("");
   const [matrixLens, setMatrixLens] = useState<MatrixLens>("all");
   const [activeSectionFilter, setActiveSectionFilter] = useState<string>("all");
@@ -684,8 +689,10 @@ export default function LicensingWorkbench() {
     if (customPersonasOverride && customPersonasOverride.length > 0) {
       return customPersonasOverride;
     }
-    const wantsDesktop = requiredCapabilities.includes("core-office-desktop-apps");
-    const wantsMailbox = requiredCapabilities.includes("core-exchange-mailbox");
+    const effectiveReqs =
+      requiredCapabilities.length > 0 ? requiredCapabilities : CORE_DEFAULT_CHECKED;
+    const wantsDesktop = effectiveReqs.includes("core-office-desktop-apps");
+    const wantsMailbox = effectiveReqs.includes("core-exchange-mailbox");
     return buildSimplePersonas(
       officeSeats,
       frontlineSeats,
@@ -707,6 +714,20 @@ export default function LicensingWorkbench() {
       const params = new URLSearchParams(window.location.search);
       const focusComp = params.get("focus");
       const encodedScenario = params.get("scenario");
+      const capsParam = params.get("caps");
+
+      if (capsParam) {
+        const validCaps = capsParam
+          .split(",")
+          .filter((id) => CAPABILITIES.some((c) => c.id === id));
+        if (validCaps.length > 0) {
+          setRequiredCapabilities(
+            isPlanner
+              ? Array.from(new Set([...CORE_DEFAULT_CHECKED, ...validCaps]))
+              : validCaps
+          );
+        }
+      }
 
       if (encodedScenario) {
         try {
@@ -747,14 +768,15 @@ export default function LicensingWorkbench() {
         }
       }
     });
-  }, []);
+  }, [isPlanner]);
 
   const result = useMemo(
     () =>
       runDeterministicOptimizer({
         personas: activePersonas,
         competitorSelections,
-        requiredCapabilities,
+        requiredCapabilities:
+          requiredCapabilities.length > 0 ? requiredCapabilities : CORE_DEFAULT_CHECKED,
         agreementMode,
         privatePriceOverrides,
       }),
@@ -767,18 +789,21 @@ export default function LicensingWorkbench() {
     ]
   );
 
+  // On Reference Matrix (/), NEVER highlight any plan column as 'Recommended' — 100% neutral!
   const recommendedBaseSkuIds = useMemo(() => {
     const ids = new Set<string>();
+    if (!isPlanner) return ids;
     for (const p of result.prescriptions) {
       for (const sl of p.slices) {
         ids.add(sl.baseSku.id);
       }
     }
     return ids;
-  }, [result]);
+  }, [result, isPlanner]);
 
   const recommendedAddonIds = useMemo(() => {
     const ids = new Set<string>();
+    if (!isPlanner) return ids;
     for (const p of result.prescriptions) {
       for (const sl of p.slices) {
         for (const a of sl.addons) {
@@ -787,7 +812,7 @@ export default function LicensingWorkbench() {
       }
     }
     return ids;
-  }, [result]);
+  }, [result, isPlanner]);
 
   const aggregatedBundles = useMemo(() => {
     const map = new Map<
@@ -828,8 +853,13 @@ export default function LicensingWorkbench() {
     return Array.from(map.values());
   }, [result, locale]);
 
-  function applyCleanBaseline(seats: number) {
-    setActivePresetTag(seats === 1 ? "unit-1" : "clean-100");
+  function applyCleanBaseline(
+    seats: number,
+    modeOverride: AgreementMode = "ea_enterprise",
+    tag = "ent-250"
+  ) {
+    setActivePresetTag(tag);
+    setAgreementMode(modeOverride);
     setCustomPersonasOverride(null);
     setShowPersonaProfiler(false);
     setOfficeSeats(seats);
@@ -844,6 +874,7 @@ export default function LicensingWorkbench() {
     const found = SCENARIO_PRESETS.find((p) => p.id === presetId);
     if (!found) return;
     setActivePresetTag(found.id);
+    setAgreementMode("milp_global_optimal");
     setCustomPersonasOverride(
       found.personas.map((p) => ({ ...p, name: { ...p.name } }))
     );
@@ -1118,90 +1149,125 @@ export default function LicensingWorkbench() {
 
   return (
     <div>
-      <SiteNav active="matrix" locale={locale} rightSlot={langSwitchNode} />
+      <SiteNav
+        active={isPlanner ? "planner" : "matrix"}
+        locale={locale}
+        rightSlot={langSwitchNode}
+      />
 
       <main className="matrix-workbench-shell">
         <div className="print-only-header">
-          <strong>Capagraph — Microsoft 365 Paket, Eklenti (Add-on) & Rakip Analiz Raporu</strong>
-          <div>
-            {printDateStr ? `Tarih: ${printDateStr} · ` : ""}Toplam Kullanıcı:{" "}
-            {result.totalSeats}
-          </div>
+          <strong>Capagraph — Microsoft 365 Paket, Eklenti & Ekosistem Raporu</strong>
+          {isPlanner && (
+            <div>
+              {printDateStr ? `Tarih: ${printDateStr} · ` : ""}Toplam Kullanıcı:{" "}
+              {result.totalSeats}
+            </div>
+          )}
         </div>
 
-        <div className="v3-top-intro">
+        {/* Compact, Low-Prose Top Bar */}
+        <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
           <div>
-            <h1>
-              {locale === "tr"
-                ? "Microsoft 365 Paketleri, Eklenti (Add-on) Kuralları & Tam Kapasite Yetenek Matrisi"
-                : "Microsoft 365 Plans, Add-on Stacking Rules & Full-Capacity Capability Matrix"}
+            <h1 style={{ marginBottom: 0 }}>
+              {isPlanner
+                ? locale === "tr"
+                  ? "Paket, Departman Profili & Lisans Reçetesi Planlayıcı"
+                  : "Plan, Workforce Persona & License BoM Builder"
+                : locale === "tr"
+                ? "Microsoft 365 Yetenek, Eklenti & Ekosistem Referans Matrisi"
+                : "Microsoft 365 Capability, Add-on & Ecosystem Reference Matrix"}
             </h1>
-            <p>
-              {locale === "tr"
-                ? `${totalAtomicCount} atomik yeteneği resmi Microsoft CSV Service Plan kodları ve kaynaklarıyla eksiksiz inceleyin; ${totalCompetitorsCount} kurumsal yazılımla kıyaslayın ve departman profilinize göre Ana Paket + Eklenti optimumunu görün.`
-                : `Explore all ${totalAtomicCount} atomic capabilities mapped to official Microsoft Service Plan codes, benchmark against ${totalCompetitorsCount} enterprise tools, and compute optimal Base + Add-on mixes.`}
-            </p>
           </div>
 
           <div className="v3-action-group">
-            <button
-              id="toggle-profiler-btn"
-              type="button"
-              className={`v3-pill ${showPersonaProfiler ? "active" : ""}`}
-              onClick={openOrTogglePersonaEditor}
-            >
-              {locale === "tr"
-                ? `Departman / Profil Matrisi (${activePersonas.length})`
-                : `Persona Profiles (${activePersonas.length})`}
-            </button>
-            <button
-              id="toggle-cost-mode-btn"
-              type="button"
-              className={`v3-pill ${showCostMode ? "active" : ""}`}
-              onClick={() => setShowCostMode((prev) => !prev)}
-            >
-              {locale === "tr"
-                ? showCostMode
-                  ? `Maliyet Simülasyonu Açık (${CURRENCY_SYMBOL[currency]}) ✓`
-                  : "Maliyet & Teklif Simülatörü"
-                : showCostMode
-                ? `Cost Simulation On (${CURRENCY_SYMBOL[currency]}) ✓`
-                : "Cost & Quote Simulator"}
-            </button>
-            <button
-              id="toggle-assistant-btn"
-              type="button"
-              className={`v3-pill ${showAssistant ? "active" : ""}`}
-              onClick={() => setShowAssistant((prev) => !prev)}
-            >
-              {locale === "tr" ? "Yazarak Kur" : "Describe Setup"}
-            </button>
-            <button
-              id="share-scenario-btn"
-              type="button"
-              className="v3-pill"
-              onClick={copyShareLink}
-            >
-              {copiedShareUrl
-                ? locale === "tr"
-                  ? "Link Kopyalandı ✓"
-                  : "Link Copied ✓"
-                : locale === "tr"
-                ? "Link Paylaş"
-                : "Share Link"}
-            </button>
-            <button
-              id="print-pdf-btn"
-              type="button"
-              className="v3-pill"
-              onClick={() => window.print()}
-            >
-              {locale === "tr" ? "Reçete / PDF İndir" : "Export BoM / PDF"}
-            </button>
+            {!isPlanner ? (
+              <>
+                {requiredCapabilities.length > 0 ? (
+                  <Link
+                    href={`/planner?caps=${requiredCapabilities.join(",")}`}
+                    className="btn-primary"
+                    style={{ textDecoration: "none", fontSize: "0.8rem", padding: "0.42rem 0.85rem" }}
+                  >
+                    {locale === "tr"
+                      ? `Seçilen ${requiredCapabilities.length} Yetenekle Paket Planla →`
+                      : `Plan Bundle for ${requiredCapabilities.length} Selected →`}
+                  </Link>
+                ) : (
+                  <Link
+                    href="/planner"
+                    className="v3-pill"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {locale === "tr"
+                      ? "Paket & Profil Planlayıcı →"
+                      : "Plan & Persona Builder →"}
+                  </Link>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  id="toggle-profiler-btn"
+                  type="button"
+                  className={`v3-pill ${showPersonaProfiler ? "active" : ""}`}
+                  onClick={openOrTogglePersonaEditor}
+                >
+                  {locale === "tr"
+                    ? `Departman Profilleri (${activePersonas.length})`
+                    : `Personas (${activePersonas.length})`}
+                </button>
+                <button
+                  id="toggle-cost-mode-btn"
+                  type="button"
+                  className={`v3-pill ${showCostMode ? "active" : ""}`}
+                  onClick={() => setShowCostMode((prev) => !prev)}
+                >
+                  {locale === "tr"
+                    ? showCostMode
+                      ? `Maliyet Açık (${CURRENCY_SYMBOL[currency]}) ✓`
+                      : "Maliyet Simülatörü"
+                    : showCostMode
+                    ? `Cost On (${CURRENCY_SYMBOL[currency]}) ✓`
+                    : "Cost Simulator"}
+                </button>
+                <button
+                  id="toggle-assistant-btn"
+                  type="button"
+                  className={`v3-pill ${showAssistant ? "active" : ""}`}
+                  onClick={() => setShowAssistant((prev) => !prev)}
+                >
+                  {locale === "tr" ? "Yazarak Kur" : "Describe"}
+                </button>
+                <button
+                  id="share-scenario-btn"
+                  type="button"
+                  className="v3-pill"
+                  onClick={copyShareLink}
+                >
+                  {copiedShareUrl
+                    ? locale === "tr"
+                      ? "Kopyalandı ✓"
+                      : "Copied ✓"
+                    : locale === "tr"
+                    ? "Paylaş"
+                    : "Share"}
+                </button>
+                <button
+                  id="print-pdf-btn"
+                  type="button"
+                  className="v3-pill"
+                  onClick={() => window.print()}
+                >
+                  {locale === "tr" ? "PDF İndir" : "PDF"}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
-        {showCostMode && (
+        {/* PLANNER-ONLY CONTROLS: Cost Drawer, Seat Inputs, Persona Profiler & Recipe Banner */}
+        {isPlanner && showCostMode && (
           <section
             className="v4-profile-panel"
             aria-label="İsteğe Bağlı Maliyet ve Kurumsal Teklif Simülatörü"
@@ -1210,14 +1276,9 @@ export default function LicensingWorkbench() {
               <div>
                 <h2>
                   {locale === "tr"
-                    ? "Maliyet & Kuruma Özel Teklif Birim Fiyat Simülatörü (İsteğe Bağlı)"
-                    : "Optional Cost & Negotiated Partner Quote Simulator"}
+                    ? "Teklif Birim Fiyat & İskonto Simülatörü"
+                    : "Partner Quote & Discount Simulator"}
                 </h2>
-                <p>
-                  {locale === "tr"
-                    ? "Microsoft anlaşma fiyatları bölgeye, CSP/EA kanalına ve kuruma göre değişir. Kendi iş ortağı teklif birim fiyatlarınızı veya kurumsal iskonto oranınızı girerek gerçek bütçenizi simüle edin; kapatıldığında ekran saf lisans reçetesi moduna döner."
-                    : "Enterprise prices vary by region and EA/CSP agreement. Enter your partner-quoted unit prices or discount tier to simulate exact spend, or close to return to pure capability & BoM mode."}
-                </p>
               </div>
               <div className="v3-preset-pills">
                 {(["USD", "EUR", "TRY"] as CurrencyCode[]).map((curCode) => (
@@ -1249,14 +1310,14 @@ export default function LicensingWorkbench() {
                   className="v3-pill"
                   onClick={() => applyDiscountPercent(0)}
                 >
-                  {locale === "tr" ? "Referans Orana Sıfırla" : "Reset Reference"}
+                  {locale === "tr" ? "Sıfırla" : "Reset"}
                 </button>
                 <button
                   type="button"
                   className="v3-pill"
                   onClick={() => setShowCostMode(false)}
                 >
-                  {locale === "tr" ? "Fiyatları Gizle ✕" : "Hide Prices ✕"}
+                  ✕
                 </button>
               </div>
             </div>
@@ -1293,174 +1354,165 @@ export default function LicensingWorkbench() {
           </section>
         )}
 
-        {/* Top Bar: Quick Seat Counts + Sample Scenarios */}
-        <section
-          className="v3-control-strip"
-          aria-label="Kullanıcı Sayıları ve Hazır Senaryolar"
-        >
-          <div className="v3-control-row">
-            <div className="v3-seat-inputs">
-              <div className="v3-seat-field">
-                <label htmlFor="seats-office-input">
-                  {locale === "tr" ? "Ofis Çalışanı:" : "Office Users:"}
-                </label>
-                <input
-                  id="seats-office-input"
-                  type="number"
-                  min={0}
-                  max={250000}
-                  value={officeSeats}
-                  onChange={(e) =>
-                    onSeatInputChange("office", Number(e.target.value))
-                  }
-                />
+        {isPlanner && (
+          <section
+            className="v3-control-strip"
+            aria-label="Kullanıcı Sayıları ve Ölçek Seçimi"
+          >
+            <div className="v3-control-row">
+              <div className="v3-seat-inputs">
+                <div className="v3-seat-field">
+                  <label htmlFor="seats-office-input">
+                    {locale === "tr" ? "Ofis:" : "Office:"}
+                  </label>
+                  <input
+                    id="seats-office-input"
+                    type="number"
+                    min={0}
+                    max={250000}
+                    value={officeSeats}
+                    onChange={(e) =>
+                      onSeatInputChange("office", Number(e.target.value))
+                    }
+                  />
+                </div>
+
+                <div className="v3-seat-field">
+                  <label htmlFor="seats-flw-input">
+                    {locale === "tr" ? "Saha:" : "Frontline:"}
+                  </label>
+                  <input
+                    id="seats-flw-input"
+                    type="number"
+                    min={0}
+                    max={250000}
+                    value={frontlineSeats}
+                    onChange={(e) =>
+                      onSeatInputChange("frontline", Number(e.target.value))
+                    }
+                  />
+                </div>
+
+                <div className="v3-seat-field">
+                  <label htmlFor="seats-copilot-input">Copilot:</label>
+                  <input
+                    id="seats-copilot-input"
+                    type="number"
+                    min={0}
+                    max={250000}
+                    value={copilotSeats}
+                    onChange={(e) =>
+                      onSeatInputChange("copilot", Number(e.target.value))
+                    }
+                  />
+                </div>
               </div>
 
-              <div className="v3-seat-field">
-                <label htmlFor="seats-flw-input">
-                  {locale === "tr" ? "Saha / Mobil:" : "Frontline:"}
-                </label>
-                <input
-                  id="seats-flw-input"
-                  type="number"
-                  min={0}
-                  max={250000}
-                  value={frontlineSeats}
-                  onChange={(e) =>
-                    onSeatInputChange("frontline", Number(e.target.value))
+              <div className="v3-preset-pills">
+                <span className="v3-preset-label">
+                  {locale === "tr" ? "Lisans Ölçeği:" : "Scale:"}
+                </span>
+                <button
+                  id="preset-ent-250"
+                  type="button"
+                  className={`v3-pill ${activePresetTag === "ent-250" ? "active" : ""}`}
+                  onClick={() => applyCleanBaseline(250, "ea_enterprise", "ent-250")}
+                >
+                  {locale === "tr" ? "Kurumsal Standart (E3 / E5)" : "Enterprise (E3 / E5)"}
+                </button>
+                <button
+                  id="preset-smb-100"
+                  type="button"
+                  className={`v3-pill ${activePresetTag === "smb-100" ? "active" : ""}`}
+                  onClick={() =>
+                    applyCleanBaseline(100, "milp_global_optimal", "smb-100")
                   }
-                />
-              </div>
-
-              <div className="v3-seat-field">
-                <label htmlFor="seats-copilot-input">
-                  {locale === "tr" ? "Copilot AI:" : "Copilot AI:"}
-                </label>
-                <input
-                  id="seats-copilot-input"
-                  type="number"
-                  min={0}
-                  max={250000}
-                  value={copilotSeats}
-                  onChange={(e) =>
-                    onSeatInputChange("copilot", Number(e.target.value))
-                  }
-                />
+                >
+                  {locale === "tr"
+                    ? "KOBİ ≤300 Havuzu (Business)"
+                    : "SMB ≤300 Pool (Business)"}
+                </button>
+                <button
+                  id="preset-gtb-demo"
+                  type="button"
+                  className={`v3-pill ${
+                    activePresetTag === "gtb-copilot-enterprise" ? "active" : ""
+                  }`}
+                  onClick={() => applySamplePreset("gtb-copilot-enterprise")}
+                >
+                  {locale === "tr"
+                    ? "Vaka: 1.250 Kişi + CrowdStrike"
+                    : "Case: 1,250 + CrowdStrike"}
+                </button>
+                <button
+                  id="preset-smb-demo"
+                  type="button"
+                  className={`v3-pill ${
+                    activePresetTag === "partner-coexistence-pitch" ? "active" : ""
+                  }`}
+                  onClick={() => applySamplePreset("partner-coexistence-pitch")}
+                >
+                  {locale === "tr"
+                    ? "Vaka: 380 Kişi Karma"
+                    : "Case: 380 Hybrid"}
+                </button>
               </div>
             </div>
 
-            <div className="v3-preset-pills">
-              <span className="v3-preset-label">
-                {locale === "tr" ? "Hazır Senaryolar:" : "Presets:"}
-              </span>
-              <button
-                id="preset-unit-1"
-                type="button"
-                className={`v3-pill ${activePresetTag === "unit-1" ? "active" : ""}`}
-                onClick={() => applyCleanBaseline(1)}
+            {showAssistant && (
+              <form
+                onSubmit={runMagicSetup}
+                className="quick-magic-bar"
+                style={{ marginTop: "0.2rem" }}
               >
-                {locale === "tr" ? "1 Kişi (Tekil Paket)" : "1 User"}
-              </button>
-              <button
-                id="preset-clean-100"
-                type="button"
-                className={`v3-pill ${activePresetTag === "clean-100" ? "active" : ""}`}
-                onClick={() => applyCleanBaseline(100)}
+                <input
+                  id="v3-magic-input"
+                  type="text"
+                  className="quick-magic-input"
+                  value={magicPrompt}
+                  onChange={(e) => setMagicPrompt(e.target.value)}
+                  placeholder={
+                    locale === "tr"
+                      ? "Örn: 450 ofis, 200 saha çalışanımız var; CrowdStrike kalacak, 100 kişiye Copilot..."
+                      : "e.g., 450 office, 200 frontline; keep CrowdStrike, 100 Copilot..."
+                  }
+                />
+                <button
+                  id="v3-magic-submit"
+                  type="submit"
+                  className="btn-primary"
+                  disabled={magicLoading}
+                >
+                  {magicLoading ? "..." : locale === "tr" ? "Uygula" : "Apply"}
+                </button>
+              </form>
+            )}
+            {magicStatus && (
+              <div
+                style={{
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                  color: "var(--emerald-ink)",
+                }}
               >
-                {locale === "tr" ? "100 Kişi Temiz" : "100 Clean"}
-              </button>
-              <button
-                id="preset-gtb-demo"
-                type="button"
-                className={`v3-pill ${
-                  activePresetTag === "gtb-copilot-enterprise" ? "active" : ""
-                }`}
-                onClick={() => applySamplePreset("gtb-copilot-enterprise")}
-              >
-                {locale === "tr"
-                  ? "Vaka: CrowdStrike + GTB DLP (1.250 Kişi)"
-                  : "Case: CrowdStrike + GTB DLP"}
-              </button>
-              <button
-                id="preset-smb-demo"
-                type="button"
-                className={`v3-pill ${
-                  activePresetTag === "partner-coexistence-pitch" ? "active" : ""
-                }`}
-                onClick={() => applySamplePreset("partner-coexistence-pitch")}
-              >
-                {locale === "tr"
-                  ? "Vaka: 380 Kişi (300 Kotası + Eklentiler)"
-                  : "Case: 380 Users (300-Cap Split)"}
-              </button>
-            </div>
-          </div>
+                {magicStatus}
+              </div>
+            )}
+          </section>
+        )}
 
-          {showAssistant && (
-            <form
-              onSubmit={runMagicSetup}
-              className="quick-magic-bar"
-              style={{ marginTop: "0.2rem" }}
-            >
-              <input
-                id="v3-magic-input"
-                type="text"
-                className="quick-magic-input"
-                value={magicPrompt}
-                onChange={(e) => setMagicPrompt(e.target.value)}
-                placeholder={
-                  locale === "tr"
-                    ? "Örn: 450 ofis, 200 saha çalışanımız var; CrowdStrike kalacak, Symantec DLP'den çıkıp 100 kişiye Copilot alacağız..."
-                    : "e.g., 450 office and 200 frontline staff; keep CrowdStrike, migrate off Symantec DLP, add 100 Copilot seats..."
-                }
-              />
-              <button
-                id="v3-magic-submit"
-                type="submit"
-                className="btn-primary"
-                disabled={magicLoading}
-              >
-                {magicLoading
-                  ? locale === "tr"
-                    ? "Hesaplanıyor..."
-                    : "Applying..."
-                  : locale === "tr"
-                  ? "Profilleri Kur"
-                  : "Configure"}
-              </button>
-            </form>
-          )}
-          {magicStatus && (
-            <div
-              style={{
-                fontSize: "0.8rem",
-                fontWeight: 600,
-                color: "var(--emerald-ink)",
-              }}
-            >
-              {magicStatus}
-            </div>
-          )}
-        </section>
-
-        {/* WORKFORCE PERSONA PROFILING & ADD-ON ALLOCATION MATRIX */}
-        {showPersonaProfiler && (
+        {isPlanner && showPersonaProfiler && (
           <section
             className="v4-profile-panel"
-            aria-label="Departman Profilleme ve Eklenti Atama Matrisi"
+            aria-label="Departman Profilleme Matrisi"
           >
             <div className="v4-profile-header">
               <div>
                 <h2>
                   {locale === "tr"
-                    ? "Kullanıcı / Departman Profilleme & Modüler Eklenti (Add-on) Atama Matrisi"
-                    : "Workforce Persona Profiling & Modular Add-on Allocation Matrix"}
+                    ? "Departman Profilleme & Modüler Eklenti Ataması"
+                    : "Department Persona & Add-on Assignment"}
                 </h2>
-                <p>
-                  {locale === "tr"
-                    ? "Her departmanın gerçek ihtiyacını (Masaüstü Ofis, Saha/Mobil, Purview DLP, Bulut Telefon, Power BI, Copilot) ayrı ayrı işaretleyin; motor her gruba özel Ana Paket + Eklenti kombinasyonunu çıkarsın."
-                    : "Toggle exact workload needs per department to compute each group's optimal Base SKU + Add-on stack."}
-                </p>
               </div>
               <button
                 id="add-persona-group-btn"
@@ -1468,7 +1520,7 @@ export default function LicensingWorkbench() {
                 className="btn-secondary"
                 onClick={addCustomPersonaGroup}
               >
-                {locale === "tr" ? "+ Yeni Departman / Grup Ekle" : "+ Add Group"}
+                {locale === "tr" ? "+ Departman Ekle" : "+ Add Group"}
               </button>
             </div>
 
@@ -1476,26 +1528,18 @@ export default function LicensingWorkbench() {
               <table className="v4-persona-table">
                 <thead>
                   <tr>
-                    <th>{locale === "tr" ? "Departman / Grup Adı" : "Group Name"}</th>
+                    <th>{locale === "tr" ? "Departman" : "Group"}</th>
                     <th>{locale === "tr" ? "Kişi" : "Seats"}</th>
-                    <th>
-                      {locale === "tr"
-                        ? "Bu Grubun İhtiyaçları (Tıklayarak Aç/Kapat)"
-                        : "Workload Needs (Click to Toggle)"}
-                    </th>
-                    <th>
-                      {locale === "tr"
-                        ? "Atanan Ana Paket + Eklentiler (Add-on)"
-                        : "Assigned Base Plan + Add-ons"}
-                    </th>
+                    <th>{locale === "tr" ? "İhtiyaçlar" : "Workloads"}</th>
+                    <th>{locale === "tr" ? "Atanan Paket + Eklenti" : "Assigned Bundle"}</th>
                     <th>
                       {showCostMode
                         ? locale === "tr"
-                          ? "Aylık Tutar"
+                          ? "Aylık"
                           : "Monthly"
                         : locale === "tr"
-                        ? "Lisans Ailesi"
-                        : "License Family"}
+                        ? "Aile"
+                        : "Family"}
                     </th>
                     <th />
                   </tr>
@@ -1579,7 +1623,7 @@ export default function LicensingWorkbench() {
                                 })
                               }
                             >
-                              {locale === "tr" ? "E-Posta Kutusu" : "Mailbox"}
+                              {locale === "tr" ? "E-Posta" : "Mailbox"}
                             </button>
                             <button
                               type="button"
@@ -1592,7 +1636,7 @@ export default function LicensingWorkbench() {
                                 })
                               }
                             >
-                              {locale === "tr" ? "Purview İleri DLP" : "Purview DLP"}
+                              Purview DLP
                             </button>
                             <button
                               type="button"
@@ -1605,7 +1649,7 @@ export default function LicensingWorkbench() {
                                 })
                               }
                             >
-                              {locale === "tr" ? "Teams Phone" : "Teams Phone"}
+                              Teams Phone
                             </button>
                             <button
                               type="button"
@@ -1665,14 +1709,10 @@ export default function LicensingWorkbench() {
                             <span className="v4-guid-pill" style={{ marginLeft: 0 }}>
                               {pers.mobileOrWebOnly
                                 ? locale === "tr"
-                                  ? "Saha (F-Serisi)"
+                                  ? "Saha (F)"
                                   : "Frontline"
                                 : presc?.slices[0]?.baseSku.id === "m365-bp"
-                                ? locale === "tr"
-                                  ? "Business (≤300)"
-                                  : "Business (≤300)"
-                                : locale === "tr"
-                                ? "Kurumsal (Enterprise)"
+                                ? "Business ≤300"
                                 : "Enterprise"}
                             </span>
                           )}
@@ -1697,118 +1737,91 @@ export default function LicensingWorkbench() {
           </section>
         )}
 
-        {/* Live Recommendation Strip: Pure License Recipe (BoM) by default, Cost Simulation when opted in */}
-        <section className="v3-rec-banner" aria-label="Optimal Lisans Reçetesi">
-          <div>
-            <span className="v3-rec-kicker">
-              {locale === "tr"
-                ? `Optimal Lisans Reçetesi / Teklif Listesi (${result.totalSeats.toLocaleString(
-                    "en-US"
-                  )} Kullanıcı)`
-                : `Optimal License Prescription / BoM (${result.totalSeats.toLocaleString(
-                    "en-US"
-                  )} Users)`}
-            </span>
-            <div className="v3-rec-packages">
-              {aggregatedBundles.map((b) => (
-                <span key={b.title} className="v3-pkg-badge">
-                  {b.seats}× {b.title}
-                  {showCostMode && (
-                    <small>
-                      {" "}
-                      ({CURRENCY_SYMBOL[currency]}
-                      {b.unitUsd.toFixed(2)}/{locale === "tr" ? "kişi" : "u"})
-                    </small>
-                  )}
-                </span>
-              ))}
+        {isPlanner && (
+          <section className="v3-rec-banner" aria-label="Optimal Lisans Reçetesi">
+            <div>
+              <span className="v3-rec-kicker">
+                {locale === "tr"
+                  ? `Optimal Lisans Reçetesi (${result.totalSeats.toLocaleString(
+                      "en-US"
+                    )} Kullanıcı)`
+                  : `Optimal License Prescription (${result.totalSeats.toLocaleString(
+                      "en-US"
+                    )} Users)`}
+              </span>
+              <div className="v3-rec-packages">
+                {aggregatedBundles.map((b) => (
+                  <span key={b.title} className="v3-pkg-badge">
+                    {b.seats}× {b.title}
+                    {showCostMode && (
+                      <small>
+                        {" "}
+                        ({CURRENCY_SYMBOL[currency]}
+                        {b.unitUsd.toFixed(2)}/{locale === "tr" ? "kişi" : "u"})
+                      </small>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="v3-rec-price-block">
-            {showCostMode ? (
-              <>
-                <span className="v3-rec-kicker">
-                  {locale === "tr"
-                    ? "Simüle Edilen Aylık Toplam"
-                    : "Simulated Monthly Total"}
-                </span>
-                <div className="v3-rec-total">
-                  {formatMoney(result.optimalM365MonthlyUsd, currency)}
-                  <span>/{locale === "tr" ? "ay" : "mo"}</span>
-                </div>
-                <span className="v3-rec-sub">
-                  {locale === "tr"
-                    ? `Ortalama ${CURRENCY_SYMBOL[currency]}${perUserAvg}/kişi · Tek tip E5'e göre yılda ${formatMoney(
-                        Math.max(0, result.savingsVsBlanketE5AnnualUsd),
-                        currency
-                      )} avantaj`
-                    : `Avg ${CURRENCY_SYMBOL[currency]}${perUserAvg}/u · Saves ${formatMoney(
-                        Math.max(0, result.savingsVsBlanketE5AnnualUsd),
-                        currency
-                      )}/yr vs all-E5`}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="v3-rec-kicker">
-                  {locale === "tr"
-                    ? "Lisans Mimari Özeti"
-                    : "Licensing Architecture"}
-                </span>
-                <div className="v3-rec-total" style={{ fontSize: "1.18rem" }}>
-                  {locale === "tr"
-                    ? `${recommendedBaseSkuIds.size} Ana Paket · ${recommendedAddonIds.size} Eklenti`
-                    : `${recommendedBaseSkuIds.size} Base · ${recommendedAddonIds.size} Add-on`}
-                </div>
-                <span className="v3-rec-sub">
-                  <button
-                    type="button"
-                    className="doc-link"
-                    style={{
-                      background: "none",
-                      border: "none",
-                      padding: 0,
-                      cursor: "pointer",
-                      fontFamily: "inherit",
-                      fontSize: "inherit",
-                    }}
-                    onClick={() => setShowCostMode(true)}
-                  >
+            <div className="v3-rec-price-block">
+              {showCostMode ? (
+                <>
+                  <span className="v3-rec-kicker">
+                    {locale === "tr" ? "Simüle Aylık Toplam" : "Simulated Monthly"}
+                  </span>
+                  <div className="v3-rec-total">
+                    {formatMoney(result.optimalM365MonthlyUsd, currency)}
+                    <span>/{locale === "tr" ? "ay" : "mo"}</span>
+                  </div>
+                  <span className="v3-rec-sub">
                     {locale === "tr"
-                      ? "Kendi teklif fiyatınızla bütçe simüle edin →"
-                      : "Simulate budget with your quote →"}
-                  </button>
-                </span>
-              </>
-            )}
-          </div>
+                      ? `Ort. ${CURRENCY_SYMBOL[currency]}${perUserAvg}/kişi`
+                      : `Avg ${CURRENCY_SYMBOL[currency]}${perUserAvg}/u`}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="v3-rec-kicker">
+                    {locale === "tr" ? "Atanan Mimari" : "Architecture"}
+                  </span>
+                  <div className="v3-rec-total" style={{ fontSize: "1.14rem" }}>
+                    {locale === "tr"
+                      ? `${recommendedBaseSkuIds.size} Ana Paket · ${recommendedAddonIds.size} Eklenti`
+                      : `${recommendedBaseSkuIds.size} Base · ${recommendedAddonIds.size} Add-on`}
+                  </div>
+                  <span className="v3-rec-sub">
+                    <button
+                      type="button"
+                      className="doc-link"
+                      style={{
+                        background: "none",
+                        border: "none",
+                        padding: 0,
+                        cursor: "pointer",
+                        fontFamily: "inherit",
+                        fontSize: "inherit",
+                      }}
+                      onClick={() => setShowCostMode(true)}
+                    >
+                      {locale === "tr"
+                        ? "Teklif fiyatıyla bütçe simüle et →"
+                        : "Simulate with partner quote →"}
+                    </button>
+                  </span>
+                </>
+              )}
+            </div>
 
-          <div>
-            <span className="v3-rec-kicker">
-              {locale === "tr"
-                ? "Mimari Atama & Başabaş Gerekçesi"
-                : "Assignment & Break-Even Rationale"}
-            </span>
-            <p className="v3-rec-why">
-              {aggregatedBundles[0]?.rationale}
-              {result.retiredThirdPartySavingsMonthlyUsd > 0 &&
-                (showCostMode
-                  ? locale === "tr"
-                    ? ` M365'e taşınan 3. parti ürünlerden ayrıca ~${formatMoney(
-                        result.retiredThirdPartySavingsMonthlyUsd,
-                        currency
-                      )}/ay harici lisans tasarrufu öngörülür.`
-                    : ` Consolidating selected 3rd-party tools retires ~${formatMoney(
-                        result.retiredThirdPartySavingsMonthlyUsd,
-                        currency
-                      )}/mo.`
-                  : locale === "tr"
-                  ? " Seçilen 3. parti ürünlerin M365 yetenekleriyle konsolidasyonu mükerrer lisans ihtiyacını ortadan kaldırır."
-                  : " Consolidating selected 3rd-party tools into M365 eliminates duplicate licensing.")}
-            </p>
-          </div>
-        </section>
+            <div>
+              <span className="v3-rec-kicker">
+                {locale === "tr" ? "Atama Gerekçesi" : "Rationale"}
+              </span>
+              <p className="v3-rec-why">{aggregatedBundles[0]?.rationale}</p>
+            </div>
+          </section>
+        )}
 
         {/* MAIN INTERACTIVE MATRIX WITH FULL 196-CAPABILITY ATOMIC DRILLDOWN */}
         <section
@@ -1932,35 +1945,31 @@ export default function LicensingWorkbench() {
             <div className="v3-legend-items">
               <span className="v3-legend-dot">
                 <span className="v3-badge included">✓ Dahil</span>
-                {locale === "tr" ? "Ana pakette gelir" : "In base plan"}
+                {locale === "tr" ? "Pakette" : "Included"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge addon">+ Eklenti (Add-on)</span>
-                {locale === "tr"
-                  ? "Üst pakete çıkmadan eklenebilir"
-                  : "Stackable via add-on"}
+                <span className="v3-badge addon">+ Eklenti</span>
+                {locale === "tr" ? "Add-on ile" : "Via add-on"}
               </span>
               <span className="v3-legend-dot">
                 <span className="v3-badge partial">◐ Kısmi / ⚖ Kural</span>
-                {locale === "tr" ? "Temel kapsam / Lisans kuralı" : "Baseline / Rule"}
+                {locale === "tr" ? "Temel / Kural" : "Baseline / Rule"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge missing">— / Ayrı SKU / 3. Parti</span>
-                {locale === "tr" ? "Pakette yok" : "Excluded"}
+                <span className="v3-badge missing">— / Ayrı / 3. Parti</span>
+                {locale === "tr" ? "Hariç" : "Excluded"}
               </span>
             </div>
 
-            <div>
-              <strong>
-                {activeKeptOrMigratedCount > 0
-                  ? locale === "tr"
-                    ? `${activeKeptOrMigratedCount} mevcut ürün seçili`
-                    : `${activeKeptOrMigratedCount} tool(s) selected`
-                  : locale === "tr"
-                  ? "Her satırdaki 'Alt Özellik & Kanıt Kırılımı' ile 30 alt kategorideki tüm resmi Service Plan detaylarını açın"
-                  : "Click 'Sub-Feature & Proof Breakdown' on any row to inspect official Service Plan mappings"}
-              </strong>
-            </div>
+            {activeKeptOrMigratedCount > 0 && (
+              <div>
+                <strong>
+                  {locale === "tr"
+                    ? `${activeKeptOrMigratedCount} ürün seçili`
+                    : `${activeKeptOrMigratedCount} selected`}
+                </strong>
+              </div>
+            )}
           </div>
 
           <div className="v3-matrix-scroll">
@@ -1969,13 +1978,17 @@ export default function LicensingWorkbench() {
                 <tr>
                   <th className="col-feature">
                     {locale === "tr"
-                      ? `İhtiyacım Var & Yetenek Grubu (${totalAtomicCount} Atomik Yetenek)`
-                      : `Required & Capability Group (${totalAtomicCount} Atomic Items)`}
+                      ? `Yetenek Alanı (${totalAtomicCount} Alt Özellik)`
+                      : `Capability Domain (${totalAtomicCount} Items)`}
                   </th>
                   <th className="col-competitor">
-                    {locale === "tr"
-                      ? `Bende Bu Var (${totalCompetitorsCount} Ürün)`
-                      : `I Have This (${totalCompetitorsCount} Tools)`}
+                    {isPlanner
+                      ? locale === "tr"
+                        ? `Mevcut Ürün (${totalCompetitorsCount})`
+                        : `Current Tool (${totalCompetitorsCount})`
+                      : locale === "tr"
+                      ? `Rakip Kıyasla (${totalCompetitorsCount})`
+                      : `Compare Vendor (${totalCompetitorsCount})`}
                   </th>
                   {BASE_PLAN_IDS.map((planId) => {
                     const sku = M365_SKUS.find((s) => s.id === planId)!;
@@ -1988,7 +2001,7 @@ export default function LicensingWorkbench() {
                       >
                         {isRec && (
                           <span className="v3-plan-rec-tag">
-                            {locale === "tr" ? "Önerilen" : "Active"}
+                            {locale === "tr" ? "Reçetede" : "Assigned"}
                           </span>
                         )}
                         <span className="v3-plan-title">{sku.shortName}</span>
@@ -2094,47 +2107,43 @@ export default function LicensingWorkbench() {
                                 isChecked ? "row-needed" : ""
                               }`}
                             >
-                              {/* Column 1: Checkbox + Feature Name + Full-Capacity Sub-Feature Drilldown Trigger */}
+                              {/* Column 1: Concise Title + Expandable Count (No redundant description wall!) */}
                               <td className="v3-feature-cell">
-                                <label className="v3-feature-label">
-                                  <input
-                                    id={`chk-${cap.id}`}
-                                    type="checkbox"
-                                    className="v3-feature-checkbox"
-                                    checked={isChecked}
-                                    onChange={() => toggleFeatureCheckbox(cap.id)}
-                                  />
-                                  <span>
+                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
+                                  <label className="v3-feature-label" style={{ marginBottom: 0 }}>
+                                    <input
+                                      id={`chk-${cap.id}`}
+                                      type="checkbox"
+                                      className="v3-feature-checkbox"
+                                      checked={isChecked}
+                                      onChange={() => toggleFeatureCheckbox(cap.id)}
+                                    />
                                     <span className="v3-feature-name">
                                       {cap.name[locale]}
                                     </span>
-                                    <span className="v3-feature-sub">
-                                      {cap.description[locale]}
-                                    </span>
-                                  </span>
-                                </label>
-                                <div style={{ paddingLeft: "1.65rem" }}>
+                                  </label>
                                   <button
                                     type="button"
                                     className="v4-drill-btn"
+                                    style={{ marginTop: 0 }}
                                     onClick={() => toggleExpandedRow(cap.id)}
                                   >
                                     {isExpanded
                                       ? locale === "tr"
-                                        ? `▲ Alt Özellikleri Gizle (${rowSubFeatures.length}/${totalRowSubCount})`
-                                        : `▲ Hide Sub-Features (${rowSubFeatures.length}/${totalRowSubCount})`
+                                        ? `▲ Gizle (${rowSubFeatures.length})`
+                                        : `▲ Hide (${rowSubFeatures.length})`
                                       : locale === "tr"
-                                      ? `▼ Alt Özellik & Kanıt Kırılımı (${totalRowSubCount} Atomik Yetenek · ${groupedSubcategories.length} Alt Grup)`
-                                      : `▼ Sub-Feature & Proof Breakdown (${totalRowSubCount} Atomic · ${groupedSubcategories.length} Subgroups)`}
+                                      ? `▼ ${totalRowSubCount} Alt Özellik`
+                                      : `▼ ${totalRowSubCount} Sub-Features`}
                                   </button>
                                 </div>
                               </td>
 
-                              {/* Column 2: Competitor Dropdown + Keep/Migrate */}
+                              {/* Column 2: Competitor Dropdown (+ Keep/Migrate only in Planner) */}
                               <td className="v3-comp-cell">
                                 <select
                                   id={`sel-${cap.id}`}
-                                  aria-label={`${cap.name[locale]} mevcut ürün seçimi`}
+                                  aria-label={`${cap.name[locale]} rakip seçimi`}
                                   className={`v3-comp-select ${
                                     selectedComp ? "has-value" : ""
                                   }`}
@@ -2145,8 +2154,8 @@ export default function LicensingWorkbench() {
                                 >
                                   <option value="none">
                                     {locale === "tr"
-                                      ? `— Mevcut Ürün Seç (${rowCandidates.length}) —`
-                                      : `— Select Current Tool (${rowCandidates.length}) —`}
+                                      ? `— Rakip Seç (${rowCandidates.length}) —`
+                                      : `— Compare (${rowCandidates.length}) —`}
                                   </option>
                                   {rowCandidates.map((cand) => (
                                     <option key={cand.id} value={cand.id}>
@@ -2155,7 +2164,7 @@ export default function LicensingWorkbench() {
                                   ))}
                                 </select>
 
-                                {selectedComp && (
+                                {selectedComp && isPlanner && (
                                   <div className="v3-comp-actions">
                                     <div
                                       className="v3-action-toggle"
@@ -2192,23 +2201,9 @@ export default function LicensingWorkbench() {
                                           )
                                         }
                                       >
-                                        {locale === "tr" ? "M365'e Geç" : "Move to M365"}
+                                        {locale === "tr" ? "M365'e Geç" : "Migrate"}
                                       </button>
                                     </div>
-
-                                    <button
-                                      type="button"
-                                      className="v3-compare-trigger"
-                                      onClick={() => toggleExpandedRow(cap.id)}
-                                    >
-                                      {isExpanded
-                                        ? locale === "tr"
-                                          ? "Kapat ▲"
-                                          : "Close ▲"
-                                        : locale === "tr"
-                                        ? "Detaylı Kıyasla ▼"
-                                        : "Deep Compare ▼"}
-                                    </button>
                                   </div>
                                 )}
                               </td>
@@ -2567,23 +2562,18 @@ export default function LicensingWorkbench() {
           </div>
         </section>
 
-        {/* EXPLICIT MICROSOFT 365 ADD-ON ELIGIBILITY, PREREQUISITES & BREAK-EVEN MATRIX */}
+        {/* EXPLICIT MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
         <section
           className="v4-addon-matrix-wrap"
-          aria-label="Microsoft 365 Eklenti (Add-on) Uygunluk ve Başabaş Matrisi"
+          aria-label="Microsoft 365 Eklenti (Add-on) Uygunluk Matrisi"
         >
           <div className="v4-addon-matrix-head">
             <div>
-              <h2>
+              <h2 style={{ marginBottom: 0 }}>
                 {locale === "tr"
-                  ? "Microsoft 365 Eklenti (Add-on) Paketleri, Önkoşul (Prerequisite) & Üst Paket Geçiş Kuralları"
-                  : "Microsoft 365 Add-on Suites, Base Prerequisites & Suite Upgrade Rules"}
+                  ? "Microsoft 365 Eklenti (Add-on) Önkoşul & Üst Paket Geçiş Tablosu"
+                  : "Microsoft 365 Add-on Eligibility & Suite Upgrade Rules"}
               </h2>
-              <p>
-                {locale === "tr"
-                  ? "Hangi eklentinin (Purview, Defender, Entra, Intune, Teams Phone, Power BI, Copilot) hangi ana paketin üzerine eklenebildiğini ve ne zaman tekil eklenti yerine üst pakete (E5 / E7) geçilmesi gerektiğini gösterir."
-                  : "Shows which base SKUs qualify for each add-on and when upgrading to full M365 E5/E7 beats stacking standalone add-ons."}
-              </p>
             </div>
           </div>
 
@@ -2593,8 +2583,8 @@ export default function LicensingWorkbench() {
                 <tr>
                   <th className="col-feature">
                     {locale === "tr"
-                      ? "Eklenti Paketi (Add-on SKU) & Resmi Kodu"
-                      : "Add-on Suite & Official SKU ID"}
+                      ? "Eklenti Paketi (Add-on SKU)"
+                      : "Add-on Suite"}
                   </th>
                   <th style={{ minWidth: "105px" }}>
                     {showCostMode
@@ -2602,8 +2592,8 @@ export default function LicensingWorkbench() {
                         ? "Birim Ek"
                         : "Add-on Unit"
                       : locale === "tr"
-                      ? "Lisans Tipi"
-                      : "License Type"}
+                      ? "Tip"
+                      : "Type"}
                   </th>
                   {BASE_PLAN_IDS.map((pid) => {
                     const s = M365_SKUS.find((x) => x.id === pid)!;
@@ -2622,10 +2612,8 @@ export default function LicensingWorkbench() {
                       </th>
                     );
                   })}
-                  <th style={{ minWidth: "250px", textAlign: "left" }}>
-                    {locale === "tr"
-                      ? "Kritik Lisanslama & Başabaş Mimari Kuralı"
-                      : "Key Licensing & Break-Even Architectural Rule"}
+                  <th style={{ minWidth: "210px", textAlign: "left" }}>
+                    {locale === "tr" ? "Temel Kural" : "Key Rule"}
                   </th>
                 </tr>
               </thead>
@@ -2636,32 +2624,45 @@ export default function LicensingWorkbench() {
                     privatePriceOverrides[addonId] ?? addon.listPriceUsd;
                   const isUsedInCurrentMix = recommendedAddonIds.has(addonId);
 
-                  let breakEvenNote = addon.summary[locale];
+                  let breakEvenNote =
+                    locale === "tr"
+                      ? "Uygun ana paket üzerine modüler eklenir."
+                      : "Stacks modularly onto eligible base plans.";
                   if (addonId === "purview-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "CrowdStrike veya SentinelOne gibi 3. parti EDR korunuyorsa, tam E5'e çıkmak yerine E3 + Purview Suite modüler kombinasyonu mükerrer güvenlik ödemesini önler."
-                        : "When retaining 3rd-party EDR, stacking Purview Suite onto E3 avoids paying twice for Defender while unlocking full DLP/MPIP.";
+                        ? "3. parti EDR korunuyorsa E3 + Purview önerilir."
+                        : "Ideal on E3 when retaining 3rd-party EDR.";
                   } else if (addonId === "defender-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "BAŞABAŞ KURALI: E3 üzerine hem Defender Suite hem Purview Suite birlikte eklendiğinde toplam lisans yükü doğrudan M365 E5 paketini aşar; ikisi birlikte gerektiğinde E5 tercih edilmelidir (üstelik Teams Phone + Power BI Pro kazandırır)."
-                        : "BREAK-EVEN RULE: Stacking both Defender Suite and Purview Suite onto E3 exceeds full M365 E5; choose E5 when both are needed (also unlocks Teams Phone + Power BI Pro).";
+                        ? "Defender + Purview birlikteyse → doğrudan M365 E5 seçilir."
+                        : "Defender + Purview together → choose M365 E5.";
                   } else if (addonId === "intune-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "KRİTİK KURAL: Intune Suite (Remote Help, EPM, Cloud PKI) M365 E5 ve E7 paketlerinin bile içinde DAHİL DEĞİLDİR; ihtiyaç duyulan kullanıcılara ayrıca eklenmelidir."
-                        : "WATCHOUT: Intune Suite (Remote Help, EPM, Cloud PKI) is NOT bundled inside M365 E5 or E7; must be assigned as a separate add-on.";
+                        ? "E5 ve E7 içinde dahil değildir; ayrı eklenir."
+                        : "Not bundled in E5 or E7; requires add-on.";
                   } else if (addonId === "entra-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "ZTNA + SWG + IGA paketi M365 E3 ve E5 üzerinde ayrı eklentidir; ancak birleşik M365 E7 paketinin içinde yerleşik olarak gelir."
-                        : "Separate add-on on M365 E3/E5, but natively bundled inside M365 E7.";
+                        ? "E3/E5'te ayrı eklentidir; M365 E7 içinde dahildir."
+                        : "Add-on on E3/E5; bundled inside M365 E7.";
                   } else if (addonId === "m365-copilot") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "BAŞABAŞ KURALI: M365 E5 + Entra Suite + Copilot üçlüsü aynı kullanıcıda istendiğinde, tekil toplam yerine doğrudan birleşik M365 E7 paketi daha avantajlıdır."
-                        : "BREAK-EVEN RULE: When a user needs M365 E5 + Entra Suite + Copilot together, unified M365 E7 beats licensing them separately.";
+                        ? "E5 + Entra + Copilot birlikteyse → M365 E7 seçilir."
+                        : "E5 + Entra + Copilot together → choose M365 E7.";
+                  } else if (addonId === "purview-suite-bp") {
+                    breakEvenNote =
+                      locale === "tr"
+                        ? "Yalnızca Business Premium (≤300 kişi) içindir."
+                        : "For Business Premium (≤300 seats) only.";
+                  } else if (addonId === "purview-suite-flw") {
+                    breakEvenNote =
+                      locale === "tr"
+                        ? "Yalnızca saha paketleri (F1 / F3) içindir."
+                        : "For Frontline F1 / F3 plans only.";
                   }
 
                   return (
@@ -2797,19 +2798,20 @@ export default function LicensingWorkbench() {
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v5.1 — 16 M365 Ana/Eklenti Paketi, ${totalAtomicCount} Atomik Yetenek (620 Resmi SKU / 796 Service Plan) ve ${totalCompetitorsCount} Kurumsal Yazılım Resmi Kanıt Matrisi.`
-              : `Capagraph v5.1 — 16 M365 Base/Add-on SKUs, ${totalAtomicCount} Atomic Capabilities (620 Official SKUs) & ${totalCompetitorsCount} Enterprise Competitors.`}
+              ? `Capagraph v6.0 · ${totalAtomicCount} Yetenek · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
+              : `Capagraph v6.0 · ${totalAtomicCount} Capabilities · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <Link href="/planner" className="doc-link">
+              {locale === "tr" ? "Paket Planlayıcı →" : "Plan Builder →"}
+            </Link>
             <Link href="/updates" className="doc-link">
-              {locale === "tr"
-                ? "Canlı Resmi Kaynak & M365 Yol Haritası Takibi →"
-                : "Live Official Sources & M365 Roadmap →"}
+              {locale === "tr" ? "Resmi Kaynak & Roadmap →" : "Sources & Roadmap →"}
             </Link>
             <Link href="/compare" className="doc-link">
               {locale === "tr"
-                ? `Tüm ${totalCompetitorsCount} Kurumsal Yazılım Rehberi →`
-                : `Browse All ${totalCompetitorsCount} Software Guides →`}
+                ? `Rakip Rehberi (${totalCompetitorsCount}) →`
+                : `Competitors (${totalCompetitorsCount}) →`}
             </Link>
           </div>
         </footer>
