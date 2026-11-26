@@ -30,9 +30,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "7.3.0",
+    version: "7.4.0",
     phase:
-      "Capagraph v7.3 — Concept 1 Vector Brand Identity (SVG + Favicon + OG + JSON-LD), Navy/Cobalt Palette & IBM Plex Sans + JetBrains Mono Typography",
+      "Capagraph v7.4 — Mobile-First Responsive Architecture (2-Row Sticky Header, Sticky Matrix Column, Swipeable Filter Strips) + Concept 1 Identity",
     storage: dbStatus,
     autonomousOrchestrator: autoLedger
       ? {

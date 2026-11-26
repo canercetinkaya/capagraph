@@ -2875,4 +2875,253 @@ kbd {
   outline: none;
 }
 
+/* ============================================================================
+   MOBILE & TABLET RESPONSIVE ARCHITECTURE (<= 768px & <= 560px)
+   ============================================================================ */
+body {
+  overflow-x: clip;
+}
+
+.v3-matrix-scroll,
+.matrix-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .header-inner {
+    padding: 0.6rem 0.9rem;
+    gap: 0.55rem;
+  }
+
+  .brand-group {
+    order: 1;
+    align-items: center;
+  }
+
+  .header-controls {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 0.42rem 0.72rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    font-size: 14px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .v7-lang-select {
+    font-size: 0.78rem !important;
+  }
+
+  .matrix-workbench-shell,
+  .main-shell {
+    padding: 0.85rem 0.75rem 2.2rem !important;
+  }
+
+  .v3-top-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .v3-top-intro h1,
+  .hero-copy h1 {
+    font-size: 1.25rem;
+    line-height: 1.28;
+  }
+
+  .hero-banner {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .panel {
+    padding: 0.9rem;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  /* Collapse multi-line chip walls into clean single-row swipe strips */
+  .v5-lens-group,
+  .v5-section-jump,
+  .v7-addon-cat-pills,
+  .v3-preset-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 0.25rem;
+  }
+
+  .v5-lens-group::-webkit-scrollbar,
+  .v5-section-jump::-webkit-scrollbar,
+  .v7-addon-cat-pills::-webkit-scrollbar,
+  .v3-preset-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v5-lens-chip,
+  .v5-jump-chip,
+  .v4-need-chip,
+  .v3-pill,
+  .v7-lens-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .v5-matrix-toolbar,
+  .v7-addon-filter-bar,
+  .v4-addon-matrix-head,
+  .v3-matrix-legend-bar {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .v7-addon-search {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Sticky first column on horizontal swipe for both Capability & Add-on tables */
+  .v3-unified-table {
+    min-width: 780px;
+    font-size: 0.78rem;
+  }
+
+  .v3-unified-table thead th.col-feature {
+    position: sticky;
+    left: 0;
+    z-index: 14;
+    min-width: 158px;
+    max-width: 175px;
+    width: 165px;
+    padding-left: 0.65rem;
+    background: var(--bg-elevated);
+    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .v3-unified-table tbody td.v3-feature-cell {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    min-width: 158px;
+    max-width: 175px;
+    padding: 0.55rem 0.65rem;
+    background: var(--bg-surface);
+    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .v3-unified-table tbody tr.row-needed td.v3-feature-cell {
+    background: #F8FAFF;
+  }
+
+  .v3-unified-table thead th.col-competitor {
+    min-width: 155px;
+  }
+
+  .v3-unified-table thead th.col-plan {
+    min-width: 82px;
+    padding: 0.5rem 0.35rem;
+  }
+
+  .v3-plan-title {
+    font-size: 0.75rem;
+  }
+
+  .v3-plan-cap {
+    font-size: 0.62rem;
+  }
+
+  .v3-badge {
+    font-size: 0.68rem;
+    padding: 0.16rem 0.4rem;
+  }
+
+  /* Unconstrain card grids so nothing overflows 375px screens */
+  .v5-roadmap-grid,
+  .v3-expanded-grid,
+  .v5-updates-tabs,
+  .v5-proof-strip,
+  .v7-addon-detail-drawer,
+  .v7-roadmap-strip-items,
+  .preset-strip {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .v3-rec-banner {
+    padding: 0.9rem;
+  }
+
+  .v3-controls-bar,
+  .v3-action-bar,
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-action-bar > *,
+  .search-bar > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .v5-trust-pill {
+    display: none;
+  }
+
+  .brand-mark {
+    font-size: 1.02rem;
+    gap: 0.4rem;
+  }
+
+  .v7-addon-legend {
+    display: none;
+  }
+
+  .v3-matrix-legend-bar {
+    gap: 0.35rem;
+  }
+}
+
+
 

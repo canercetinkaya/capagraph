@@ -47,25 +47,26 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           </Link>
         </div>
 
+        <nav className="nav-tabs" aria-label={t.nav.mainMenuAria}>
+          {tabs.map((tab) =>
+            tab.id === active ? (
+              <span key={tab.id} className="nav-tab active" aria-current="page">
+                {tab.label}
+              </span>
+            ) : (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                className="nav-tab"
+                style={{ textDecoration: "none" }}
+              >
+                {tab.label}
+              </Link>
+            )
+          )}
+        </nav>
+
         <div className="header-controls">
-          <nav className="nav-tabs" aria-label={t.nav.mainMenuAria}>
-            {tabs.map((tab) =>
-              tab.id === active ? (
-                <span key={tab.id} className="nav-tab active" aria-current="page">
-                  {tab.label}
-                </span>
-              ) : (
-                <Link
-                  key={tab.id}
-                  href={tab.href}
-                  className="nav-tab"
-                  style={{ textDecoration: "none" }}
-                >
-                  {tab.label}
-                </Link>
-              )
-            )}
-          </nav>
           {rightSlot}
           <label className="v7-lang-select-wrap" aria-label={t.nav.languageAria}>
             <svg
