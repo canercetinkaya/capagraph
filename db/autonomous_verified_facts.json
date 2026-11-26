@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-25T12:50:21.366697+00:00",
+  "updatedAt": "2026-11-26T12:28:09.054663+00:00",
   "activeProvider": "deterministic_extractive_fallback",
-  "totalVerifiedFacts": 11,
+  "totalVerifiedFacts": 14,
   "newlyPromotedInLastRun": 6,
   "facts": [
     {
@@ -39,12 +39,12 @@
       "factSummaryTr": "DROPBOX resmi dokümanı (/business) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official DROPBOX documentation (/business) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://www.dropbox.com/business",
-      "sourceSha256": "3b42c9f53efdfacbec9b65d4b6ce4c0c326cc12c05e3def37d678e783a2af6f2",
+      "sourceSha256": "527050a7b1524402c1f9e6d22d55cd619b22cb3868ad4ebbfc51bf3f51b87aa1",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-24T23:31:41.468839+00:00"
+      "verifiedAt": "2026-11-26T12:28:09.054655+00:00"
     },
     {
       "vendorSlug": "mimecast",
@@ -67,12 +67,12 @@
       "factSummaryTr": "GOOGLE-WORKSPACE resmi dokümanı (/pricing) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official GOOGLE-WORKSPACE documentation (/pricing) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://workspace.google.com/pricing",
-      "sourceSha256": "bab760e7a6cafc993e010f26f0025de6876b000e1689267518ddf4806394fac6",
+      "sourceSha256": "674249913eb146e2afb9132e1a5ce63a004a81ff60699459ec800e8e1640823e",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-25T12:50:20.938938+00:00"
+      "verifiedAt": "2026-11-26T12:28:08.946590+00:00"
     },
     {
       "vendorSlug": "sophos",
@@ -137,12 +137,12 @@
       "factSummaryTr": "TRENDMICRO resmi dokümanı (/en_us/business/products/email-and-colla) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
       "factSummaryEn": "Official TRENDMICRO documentation (/en_us/business/products/email-and-colla) verified via SHA-256 integrity and policy gate.",
       "officialSourceUrl": "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
-      "sourceSha256": "daec4ff57c603421c714c540a1f92982cfb1c039c470183d91bb93749e920194",
+      "sourceSha256": "c6139d52b6f5ee610786316cf1e7d8ae21541b666dcc3577e339d13a2d37255d",
       "quoteVerifiedInSource": true,
       "copyrightGuardPassed": true,
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
-      "verifiedAt": "2026-11-25T12:50:20.726790+00:00"
+      "verifiedAt": "2026-11-26T12:28:08.725486+00:00"
     },
     {
       "vendorSlug": "avepoint",
@@ -157,6 +157,48 @@
       "confidenceScore": 0.93,
       "llmProvider": "deterministic_extractive_fallback",
       "verifiedAt": "2026-11-25T12:50:21.143888+00:00"
+    },
+    {
+      "vendorSlug": "slack",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "SLACK resmi dokümanı (/pricing) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official SLACK documentation (/pricing) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://slack.com/pricing",
+      "sourceSha256": "e59e34047d65881fe22d9ecda2d315d52e33470f6423ea8b9d9aff2e1e366004",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-26T12:28:08.512237+00:00"
+    },
+    {
+      "vendorSlug": "zoom",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "ZOOM resmi dokümanı (/en/products/voip-phone/) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official ZOOM documentation (/en/products/voip-phone/) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
+      "sourceSha256": "3a20cb01e5cdd573c893db5a2086222ae44fc71a1dc78be4e8141a9f9844c308",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-26T12:28:08.624869+00:00"
+    },
+    {
+      "vendorSlug": "okta-zscaler",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "OKTA-ZSCALER resmi dokümanı (/products/identity-governance/) SHA-256 bütünlük ve politika kontrolünden geçirildi.",
+      "factSummaryEn": "Official OKTA-ZSCALER documentation (/products/identity-governance/) verified via SHA-256 integrity and policy gate.",
+      "officialSourceUrl": "https://www.okta.com/products/identity-governance/",
+      "sourceSha256": "c29fbc425cb84ba7648078a995066d3ef6b2185b7d141f4efbe81e8f5520642e",
+      "quoteVerifiedInSource": true,
+      "copyrightGuardPassed": true,
+      "confidenceScore": 0.93,
+      "llmProvider": "deterministic_extractive_fallback",
+      "verifiedAt": "2026-11-26T12:28:08.834546+00:00"
     }
   ]
 }
