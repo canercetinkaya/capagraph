@@ -185,12 +185,12 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: listUnit,
       channel: "frontline",
-      rationaleTr: `Saha/Mobil Paket: ${baseSku.shortName}${
+      rationaleTr: `Saha/Mobil Reçete: ${baseSku.shortName}${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } ($${listUnit.toFixed(2)}/kişi).`,
-      rationaleEn: `Frontline Bundle: ${baseSku.shortName}${
+      } — web/mobil ve paylaşımlı cihaz kurallarına uygun saha lisansı.`,
+      rationaleEn: `Frontline Prescription: ${baseSku.shortName}${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } ($${listUnit.toFixed(2)}/seat).`,
+      } — tailored for web/mobile frontline governance.`,
     });
   }
 
@@ -220,20 +220,12 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: effUnit,
       channel: "ea_enterprise",
-      rationaleTr: `Modüler Kurumsal Paket: M365 E3${
+      rationaleTr: `Modüler Kurumsal Reçete: M365 E3${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      }${
-        enterpriseDiscountRate > 0
-          ? ` (%${Math.round(enterpriseDiscountRate * 100)} kurumsal adet indirimiyle $${effUnit.toFixed(2)}/kişi)`
-          : ` ($${effUnit.toFixed(2)}/kişi)`
-      }.`,
-      rationaleEn: `Modular Enterprise Bundle: M365 E3${
+      } — mevcut 3. parti yatırımlarla çakışan gereksiz üst paket bileşenleri dışarıda bırakıldı.`,
+      rationaleEn: `Modular Enterprise Prescription: M365 E3${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      }${
-        enterpriseDiscountRate > 0
-          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% volume discount)`
-          : ` ($${effUnit.toFixed(2)}/seat)`
-      }.`,
+      } — avoids redundant suite overlap while unlocking required workloads.`,
     });
   }
 
@@ -261,18 +253,10 @@ function buildBestNonBusinessCandidate(params: {
       channel: "ea_enterprise",
       rationaleTr: `Tam Kurumsal Paket: M365 E5${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      }${
-        enterpriseDiscountRate > 0
-          ? ` (%${Math.round(enterpriseDiscountRate * 100)} kurumsal adet indirimiyle $${effUnit.toFixed(2)}/kişi)`
-          : ` ($${effUnit.toFixed(2)}/kişi)`
-      } — eklentileri ayrı almaktan daha ekonomik.`,
+      } — birden fazla ileri güvenlik/uyumluluk/ses iş yükü birlikte gerektiğinden tekil eklenti yığmaktan daha avantajlıdır.`,
       rationaleEn: `Full Enterprise Suite: M365 E5${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      }${
-        enterpriseDiscountRate > 0
-          ? ` ($${effUnit.toFixed(2)}/seat with ${Math.round(enterpriseDiscountRate * 100)}% volume discount)`
-          : ` ($${effUnit.toFixed(2)}/seat)`
-      } — cheaper than buying add-ons separately.`,
+      } — more advantageous than stacking multiple standalone add-ons on E3.`,
     });
   }
 
@@ -296,12 +280,12 @@ function buildBestNonBusinessCandidate(params: {
       listUnitUsd: listUnit,
       effectiveUnitUsd: effUnit,
       channel: "ea_enterprise",
-      rationaleTr: `Birleşik E7 Paketi: M365 E7${
+      rationaleTr: `Birleşik E7 Reçetesi: M365 E7${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } (Copilot + Entra Suite + E5 bir arada, $${effUnit.toFixed(2)}/kişi).`,
-      rationaleEn: `All-in-One E7 Suite: M365 E7${
+      } — Copilot, Entra Suite ve E5 yeteneklerini tek kurumsal pakette birleştirir.`,
+      rationaleEn: `Unified E7 Prescription: M365 E7${
         addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-      } (Copilot + Entra Suite + E5 bundled at $${effUnit.toFixed(2)}/seat).`,
+      } — consolidates Copilot, Entra Suite, and E5 under a single SKU.`,
     });
   }
 
@@ -320,7 +304,7 @@ function buildBusinessCandidateIfEligible(params: {
   const { persona, needsPurview, needsVoice, needsBi, wantsEntraSuite, wantsIntuneSuite } =
     params;
 
-  // Microsoft Entra Suite requires Enterprise E3/E5 base; Frontline workers already beat Business Premium at $2.25-$13.50
+  // Microsoft Entra Suite requires Enterprise E3/E5 base; Frontline workers already beat Business Premium
   if (wantsEntraSuite) return null;
   if (persona.mobileOrWebOnly && !persona.needsDesktopOffice) return null;
 
@@ -340,12 +324,12 @@ function buildBusinessCandidateIfEligible(params: {
     listUnitUsd: unit,
     effectiveUnitUsd: unit,
     channel: "csp_business",
-    rationaleTr: `300 Koltuk Business Avantajı: Business Premium${
+    rationaleTr: `300 Koltuk Business Havuzu: Business Premium${
       addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-    } ($${unit.toFixed(2)}/kişi).`,
-    rationaleEn: `300-Seat Business Pool Advantage: Business Premium${
+    } — 300 kullanıcı tavanı dahilinde masaüstü Office, Intune ve temel Defender/DLP sağlar.`,
+    rationaleEn: `300-Seat Business Pool: Business Premium${
       addons.length ? " + " + addons.map((a) => a.shortName).join(" + ") : ""
-    } ($${unit.toFixed(2)}/seat).`,
+    } — delivers desktop Office, Intune, and baseline Defender/DLP within the 300-seat tenant cap.`,
   };
 }
 

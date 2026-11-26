@@ -354,12 +354,11 @@ export function runDeterministicOptimizer(params: {
             unitMonthlyUsd: e7Cost,
             subtotalMonthlyUsd: e7Cost * seatsLeft,
             rationale: {
-              tr: "Copilot + Entra Suite + Purview + Ses/BI aynı anda istendiği için Mayıs 2026 M365 E7 (\$99) tekil toplamdan daha ekonomiktir.",
-              en: "Because Copilot, Entra Suite, Purview, and Voice/BI are simultaneously needed, M365 E7 (\$99) beats separate add-ons.",
+              tr: "Copilot, Entra Suite, Purview ve Ses/BI aynı anda istendiği için M365 E7 paketi tekil eklenti toplamından daha avantajlıdır.",
+              en: "Because Copilot, Entra Suite, Purview, and Voice/BI are simultaneously needed, unified M365 E7 beats separate add-ons.",
             },
           });
         } else if (e5Cost <= modularCost) {
-          // Crucial multi-workload insight: Even if CrowdStrike is kept, if a persona needs E3 ($39) + Purview ($12) + Teams Phone ($10) + Power BI Pro ($10) = $71, M365 E5 ($60) is $11/seat CHEAPER!
           slices.push({
             seats: seatsLeft,
             baseSku: e5,
@@ -369,16 +368,12 @@ export function runDeterministicOptimizer(params: {
             rationale: {
               tr:
                 needsVoice || needsBi
-                  ? `Çoklu İş Yükü Avantajı: Bu profilde Purview + Teams Phone (\$10) + Power BI Pro (\$10) birlikte istendiği için E3 + eklentiler (\$${modularCost}) yerine doğrudan M365 E5 (\$60) seçilerek kişi başı \$${(
-                      modularCost - e5Cost
-                    ).toFixed(0)} tasarruf edildi!`
-                  : `Hem Defender hem Purview gerektiği için E3 + iki eklenti (\$63) yerine doğrudan M365 E5 (\$60) seçildi.`,
+                  ? "Çoklu İş Yükü Avantajı: Bu profilde Purview + Teams Phone + Power BI Pro birlikte istendiği için E3 + eklentiler yerine doğrudan M365 E5 daha avantajlıdır."
+                  : "Hem Defender Suite hem Purview Suite gerektiği için E3 üzerine iki eklenti yığmak yerine doğrudan M365 E5 seçildi.",
               en:
                 needsVoice || needsBi
-                  ? `Multi-Workload Win: Because Purview + Teams Phone (\$10) + Power BI Pro (\$10) are needed together, M365 E5 (\$60) beats modular E3 + add-ons (\$${modularCost}) by \$${(
-                      modularCost - e5Cost
-                    ).toFixed(0)}/seat!`
-                  : `M365 E5 (\$60) beats E3 + Defender + Purview (\$63).`,
+                  ? "Multi-Workload Advantage: Because Purview, Teams Phone, and Power BI Pro are needed together, full M365 E5 beats stacking add-ons on E3."
+                  : "Full M365 E5 beats stacking both Defender Suite and Purview Suite onto E3.",
             },
           });
         } else {
@@ -389,15 +384,12 @@ export function runDeterministicOptimizer(params: {
             unitMonthlyUsd: modularCost,
             subtotalMonthlyUsd: modularCost * seatsLeft,
             rationale: {
-              tr: `Mevcut yatırımlarınızla çakışmayan modüler kurgu: M365 E3 + ${
+              tr: `Mevcut yatırımlarınızla çakışmayan modüler reçete: M365 E3 + ${
                 modularAddons.map((a) => a.shortName).join(" + ") || "Temel"
-              } (Tam E5'e göre koltuk başına \$${Math.max(
-                0,
-                e5Cost - modularCost
-              ).toFixed(0)} daha ekonomik).`,
-              en: `Zero-overlap modular stack: M365 E3 + ${
+              } — tam E5'e çıkmadan yalnızca gerekli iş yükleri eklendi.`,
+              en: `Zero-overlap modular prescription: M365 E3 + ${
                 modularAddons.map((a) => a.shortName).join(" + ") || "Base"
-              } (saves \$${Math.max(0, e5Cost - modularCost).toFixed(0)}/seat vs E5).`,
+              } — unlocks needed workloads without over-licensing E5.`,
             },
           });
         }

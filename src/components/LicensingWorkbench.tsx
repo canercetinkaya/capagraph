@@ -257,8 +257,16 @@ const CORE_DEFAULT_CHECKED = [
   "core-entra-sso-mfa",
 ];
 
-function formatUsd(val: number): string {
-  return `$${Math.round(val).toLocaleString("en-US")}`;
+type CurrencyCode = "USD" | "EUR" | "TRY";
+
+const CURRENCY_SYMBOL: Record<CurrencyCode, string> = {
+  USD: "$",
+  EUR: "€",
+  TRY: "₺",
+};
+
+function formatMoney(val: number, cur: CurrencyCode = "USD"): string {
+  return `${CURRENCY_SYMBOL[cur]}${Math.round(val).toLocaleString("en-US")}`;
 }
 
 function buildSimplePersonas(
@@ -466,15 +474,15 @@ function getPlanCellDisplay(
     };
   }
 
-  const addonChecks: { addonId: string; shortTagTr: string; shortTagEn: string }[] = [
-    { addonId: "purview-suite", shortTagTr: "+$12 Purview", shortTagEn: "+$12 Purview" },
-    { addonId: "purview-suite-bp", shortTagTr: "+$10 Purview", shortTagEn: "+$10 Purview" },
-    { addonId: "purview-suite-flw", shortTagTr: "+$5.5 Purview", shortTagEn: "+$5.5 Purview" },
-    { addonId: "defender-suite", shortTagTr: "+$12 Defender", shortTagEn: "+$12 Defender" },
-    { addonId: "entra-suite", shortTagTr: "+$12 Entra", shortTagEn: "+$12 Entra" },
-    { addonId: "intune-suite", shortTagTr: "+$10 Intune", shortTagEn: "+$10 Intune" },
-    { addonId: "teams-phone", shortTagTr: "+$10 Phone", shortTagEn: "+$10 Phone" },
-    { addonId: "power-bi-pro", shortTagTr: "+$10 PBI Pro", shortTagEn: "+$10 PBI Pro" },
+  const addonChecks: { addonId: string; shortTag: string }[] = [
+    { addonId: "purview-suite", shortTag: "+ Purview" },
+    { addonId: "purview-suite-bp", shortTag: "+ Purview" },
+    { addonId: "purview-suite-flw", shortTag: "+ Purview" },
+    { addonId: "defender-suite", shortTag: "+ Defender" },
+    { addonId: "entra-suite", shortTag: "+ Entra" },
+    { addonId: "intune-suite", shortTag: "+ Intune" },
+    { addonId: "teams-phone", shortTag: "+ Phone" },
+    { addonId: "power-bi-pro", shortTag: "+ PBI Pro" },
   ];
 
   for (const cand of addonChecks) {
@@ -484,16 +492,16 @@ function getPlanCellDisplay(
     if (addonSku?.eligibleBaseSkus?.includes(planId)) {
       return {
         badgeKind: "addon",
-        label: locale === "tr" ? cand.shortTagTr : cand.shortTagEn,
+        label: cand.shortTag,
         microHint:
           level === "partial"
             ? locale === "tr"
               ? "Temeli dahil"
               : "Base partial"
             : locale === "tr"
-            ? "Ek paketle"
+            ? "Eklenti"
             : "Add-on",
-        detailNote: `${detailNote} (${addonSku.shortName}: +$${addonSku.listPriceUsd})`,
+        detailNote: `${detailNote} (${addonSku.shortName})`,
         citationUrl: addonSup.citationUrl || citationUrl,
       };
     }
@@ -534,7 +542,9 @@ function getSubFeaturePlanBadge(
   sub: SubFeatureItem,
   planId: string,
   locale: Locale,
-  priceOverrides?: Record<string, number>
+  priceOverrides?: Record<string, number>,
+  showCostMode?: boolean,
+  currency: CurrencyCode = "USD"
 ): { kind: "included" | "addon" | "partial" | "missing"; text: string; tooltip?: string } {
   const baseLvl: SupportLevel = sub.basePlanSupport[planId] ?? "none";
   const matchedCode = sub.matchedServicePlans?.[planId];
@@ -567,9 +577,12 @@ function getSubFeaturePlanBadge(
     const addonSku = M365_SKUS.find((s) => s.id === addonId);
     if (addonSku?.eligibleBaseSkus?.includes(planId)) {
       const effPrice = priceOverrides?.[addonSku.id] ?? addonSku.listPriceUsd;
+      const shortAddon = addonSku.shortName.split(" ")[0];
       return {
         kind: "addon",
-        text: `+$${effPrice} ${addonSku.shortName.split(" ")[0]}`,
+        text: showCostMode
+          ? `+${CURRENCY_SYMBOL[currency]}${effPrice} ${shortAddon}`
+          : `+ ${shortAddon}`,
         tooltip: addonSku.name,
       };
     }
@@ -617,9 +630,10 @@ export default function LicensingWorkbench() {
     WorkforcePersona[] | null
   >(null);
 
-  // Interactive Multi-Department Persona Profiling & Negotiated Price Override toggles
+  // Capability-First Default: Cost Simulation is opt-in (off by default)
   const [showPersonaProfiler, setShowPersonaProfiler] = useState<boolean>(false);
-  const [showPriceDrawer, setShowPriceDrawer] = useState<boolean>(false);
+  const [showCostMode, setShowCostMode] = useState<boolean>(false);
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [privatePriceOverrides, setPrivatePriceOverrides] = useState<
     Record<string, number>
   >({});
@@ -1141,22 +1155,18 @@ export default function LicensingWorkbench() {
                 : `Persona Profiles (${activePersonas.length})`}
             </button>
             <button
-              id="toggle-price-btn"
+              id="toggle-cost-mode-btn"
               type="button"
-              className={`v3-pill ${
-                showPriceDrawer || Object.keys(privatePriceOverrides).length > 0
-                  ? "active"
-                  : ""
-              }`}
-              onClick={() => setShowPriceDrawer((prev) => !prev)}
+              className={`v3-pill ${showCostMode ? "active" : ""}`}
+              onClick={() => setShowCostMode((prev) => !prev)}
             >
               {locale === "tr"
-                ? Object.keys(privatePriceOverrides).length > 0
-                  ? "Özel Fiyat Aktif ✓"
-                  : "Özel Fiyat / İskonto"
-                : Object.keys(privatePriceOverrides).length > 0
-                ? "Custom Pricing ✓"
-                : "Custom / EA Pricing"}
+                ? showCostMode
+                  ? `Maliyet Simülasyonu Açık (${CURRENCY_SYMBOL[currency]}) ✓`
+                  : "Maliyet & Teklif Simülatörü"
+                : showCostMode
+                ? `Cost Simulation On (${CURRENCY_SYMBOL[currency]}) ✓`
+                : "Cost & Quote Simulator"}
             </button>
             <button
               id="toggle-assistant-btn"
@@ -1186,30 +1196,40 @@ export default function LicensingWorkbench() {
               className="v3-pill"
               onClick={() => window.print()}
             >
-              {locale === "tr" ? "PDF İndir" : "Export PDF"}
+              {locale === "tr" ? "Reçete / PDF İndir" : "Export BoM / PDF"}
             </button>
           </div>
         </div>
 
-        {showPriceDrawer && (
+        {showCostMode && (
           <section
             className="v4-profile-panel"
-            aria-label="Kuruma Özel İndirimli Birim Fiyatlar"
+            aria-label="İsteğe Bağlı Maliyet ve Kurumsal Teklif Simülatörü"
           >
             <div className="v4-profile-header">
               <div>
                 <h2>
                   {locale === "tr"
-                    ? "Kuruma Özel İndirimli Fiyat (EA / CSP İskonto) Simülatörü"
-                    : "Negotiated Unit Price (EA / CSP Discount) Simulator"}
+                    ? "Maliyet & Kuruma Özel Teklif Birim Fiyat Simülatörü (İsteğe Bağlı)"
+                    : "Optional Cost & Negotiated Partner Quote Simulator"}
                 </h2>
                 <p>
                   {locale === "tr"
-                    ? "Microsoft veya iş ortağınızdan aldığınız özel birim fiyatları girin; tüm E3 + Add-on vs E5/E7 başabaş hesapları anında özel fiyatlarınıza göre güncellensin."
-                    : "Enter negotiated EA/CSP unit prices; all Base + Add-on vs E5/E7 break-even calculations update immediately."}
+                    ? "Microsoft anlaşma fiyatları bölgeye, CSP/EA kanalına ve kuruma göre değişir. Kendi iş ortağı teklif birim fiyatlarınızı veya kurumsal iskonto oranınızı girerek gerçek bütçenizi simüle edin; kapatıldığında ekran saf lisans reçetesi moduna döner."
+                    : "Enterprise prices vary by region and EA/CSP agreement. Enter your partner-quoted unit prices or discount tier to simulate exact spend, or close to return to pure capability & BoM mode."}
                 </p>
               </div>
               <div className="v3-preset-pills">
+                {(["USD", "EUR", "TRY"] as CurrencyCode[]).map((curCode) => (
+                  <button
+                    key={curCode}
+                    type="button"
+                    className={`v3-pill ${currency === curCode ? "active" : ""}`}
+                    onClick={() => setCurrency(curCode)}
+                  >
+                    {curCode} ({CURRENCY_SYMBOL[curCode]})
+                  </button>
+                ))}
                 <button
                   type="button"
                   className="v3-pill"
@@ -1229,7 +1249,14 @@ export default function LicensingWorkbench() {
                   className="v3-pill"
                   onClick={() => applyDiscountPercent(0)}
                 >
-                  {locale === "tr" ? "Liste Fiyatına Sıfırla" : "Reset List Prices"}
+                  {locale === "tr" ? "Referans Orana Sıfırla" : "Reset Reference"}
+                </button>
+                <button
+                  type="button"
+                  className="v3-pill"
+                  onClick={() => setShowCostMode(false)}
+                >
+                  {locale === "tr" ? "Fiyatları Gizle ✕" : "Hide Prices ✕"}
                 </button>
               </div>
             </div>
@@ -1241,13 +1268,15 @@ export default function LicensingWorkbench() {
                   <label key={sku.id} className="v5-price-item">
                     <span>
                       <strong>{sku.shortName}</strong>{" "}
-                      <small>(Liste: ${sku.listPriceUsd})</small>
+                      <small style={{ color: "var(--ink-muted)" }}>
+                        ({sku.officialStringId})
+                      </small>
                     </span>
                     <input
                       type="number"
                       step="0.25"
                       min={0}
-                      max={500}
+                      max={100000}
                       value={val}
                       onChange={(e) => {
                         const num = Number(e.target.value);
@@ -1330,7 +1359,7 @@ export default function LicensingWorkbench() {
                 className={`v3-pill ${activePresetTag === "unit-1" ? "active" : ""}`}
                 onClick={() => applyCleanBaseline(1)}
               >
-                {locale === "tr" ? "1 Kişi (Birim Fiyat)" : "1 User"}
+                {locale === "tr" ? "1 Kişi (Tekil Paket)" : "1 User"}
               </button>
               <button
                 id="preset-clean-100"
@@ -1459,7 +1488,15 @@ export default function LicensingWorkbench() {
                         ? "Atanan Ana Paket + Eklentiler (Add-on)"
                         : "Assigned Base Plan + Add-ons"}
                     </th>
-                    <th>{locale === "tr" ? "Aylık Tutar" : "Monthly"}</th>
+                    <th>
+                      {showCostMode
+                        ? locale === "tr"
+                          ? "Aylık Tutar"
+                          : "Monthly"
+                        : locale === "tr"
+                        ? "Lisans Ailesi"
+                        : "License Family"}
+                    </th>
                     <th />
                   </tr>
                 </thead>
@@ -1594,7 +1631,7 @@ export default function LicensingWorkbench() {
                                 })
                               }
                             >
-                              Copilot ($30)
+                              M365 Copilot
                             </button>
                           </div>
                         </td>
@@ -1604,17 +1641,41 @@ export default function LicensingWorkbench() {
                               <span key={sIdx} className="v3-pkg-badge">
                                 {sl.seats}× {sl.baseSku.shortName}
                                 {sl.addons.length > 0 &&
-                                  ` + ${sl.addons.map((a) => a.shortName).join(" + ")}`}{" "}
-                                <small>(${sl.unitMonthlyUsd.toFixed(2)})</small>
+                                  ` + ${sl.addons.map((a) => a.shortName).join(" + ")}`}
+                                {showCostMode && (
+                                  <small>
+                                    {" "}
+                                    ({CURRENCY_SYMBOL[currency]}
+                                    {sl.unitMonthlyUsd.toFixed(2)})
+                                  </small>
+                                )}
                               </span>
                             ))}
                           </div>
                         </td>
                         <td>
-                          <strong>
-                            {presc ? formatUsd(presc.totalMonthlyUsd) : "$0"}/
-                            {locale === "tr" ? "ay" : "mo"}
-                          </strong>
+                          {showCostMode ? (
+                            <strong>
+                              {presc
+                                ? formatMoney(presc.totalMonthlyUsd, currency)
+                                : `${CURRENCY_SYMBOL[currency]}0`}
+                              /{locale === "tr" ? "ay" : "mo"}
+                            </strong>
+                          ) : (
+                            <span className="v4-guid-pill" style={{ marginLeft: 0 }}>
+                              {pers.mobileOrWebOnly
+                                ? locale === "tr"
+                                  ? "Saha (F-Serisi)"
+                                  : "Frontline"
+                                : presc?.slices[0]?.baseSku.id === "m365-bp"
+                                ? locale === "tr"
+                                  ? "Business (≤300)"
+                                  : "Business (≤300)"
+                                : locale === "tr"
+                                ? "Kurumsal (Enterprise)"
+                                : "Enterprise"}
+                            </span>
+                          )}
                         </td>
                         <td>
                           {activePersonas.length > 1 && (
@@ -1636,67 +1697,115 @@ export default function LicensingWorkbench() {
           </section>
         )}
 
-        {/* Live Recommendation Strip */}
-        <section className="v3-rec-banner" aria-label="Önerilen Paket Özeti">
+        {/* Live Recommendation Strip: Pure License Recipe (BoM) by default, Cost Simulation when opted in */}
+        <section className="v3-rec-banner" aria-label="Optimal Lisans Reçetesi">
           <div>
             <span className="v3-rec-kicker">
               {locale === "tr"
-                ? `En Uygun Ana Paket + Eklenti (Add-on) Dağılımı (${result.totalSeats.toLocaleString(
+                ? `Optimal Lisans Reçetesi / Teklif Listesi (${result.totalSeats.toLocaleString(
                     "en-US"
                   )} Kullanıcı)`
-                : `Optimal Base + Add-on Mix (${result.totalSeats.toLocaleString(
+                : `Optimal License Prescription / BoM (${result.totalSeats.toLocaleString(
                     "en-US"
                   )} Users)`}
             </span>
             <div className="v3-rec-packages">
               {aggregatedBundles.map((b) => (
                 <span key={b.title} className="v3-pkg-badge">
-                  {b.seats}× {b.title}{" "}
-                  <small>
-                    (${b.unitUsd.toFixed(2)}/{locale === "tr" ? "kişi" : "u"})
-                  </small>
+                  {b.seats}× {b.title}
+                  {showCostMode && (
+                    <small>
+                      {" "}
+                      ({CURRENCY_SYMBOL[currency]}
+                      {b.unitUsd.toFixed(2)}/{locale === "tr" ? "kişi" : "u"})
+                    </small>
+                  )}
                 </span>
               ))}
             </div>
           </div>
 
           <div className="v3-rec-price-block">
-            <span className="v3-rec-kicker">
-              {locale === "tr"
-                ? "Tahmini Aylık M365 Maliyeti"
-                : "Est. Monthly M365 Cost"}
-            </span>
-            <div className="v3-rec-total">
-              {formatUsd(result.optimalM365MonthlyUsd)}
-              <span>/{locale === "tr" ? "ay" : "mo"}</span>
-            </div>
-            <span className="v3-rec-sub">
-              {locale === "tr"
-                ? `Ortalama $${perUserAvg}/kişi · Herkese tek tip E5 almaya göre yılda ${formatUsd(
-                    Math.max(0, result.savingsVsBlanketE5AnnualUsd)
-                  )} tasarruf`
-                : `Avg $${perUserAvg}/u · Saves ${formatUsd(
-                    Math.max(0, result.savingsVsBlanketE5AnnualUsd)
-                  )}/yr vs all-E5`}
-            </span>
+            {showCostMode ? (
+              <>
+                <span className="v3-rec-kicker">
+                  {locale === "tr"
+                    ? "Simüle Edilen Aylık Toplam"
+                    : "Simulated Monthly Total"}
+                </span>
+                <div className="v3-rec-total">
+                  {formatMoney(result.optimalM365MonthlyUsd, currency)}
+                  <span>/{locale === "tr" ? "ay" : "mo"}</span>
+                </div>
+                <span className="v3-rec-sub">
+                  {locale === "tr"
+                    ? `Ortalama ${CURRENCY_SYMBOL[currency]}${perUserAvg}/kişi · Tek tip E5'e göre yılda ${formatMoney(
+                        Math.max(0, result.savingsVsBlanketE5AnnualUsd),
+                        currency
+                      )} avantaj`
+                    : `Avg ${CURRENCY_SYMBOL[currency]}${perUserAvg}/u · Saves ${formatMoney(
+                        Math.max(0, result.savingsVsBlanketE5AnnualUsd),
+                        currency
+                      )}/yr vs all-E5`}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="v3-rec-kicker">
+                  {locale === "tr"
+                    ? "Lisans Mimari Özeti"
+                    : "Licensing Architecture"}
+                </span>
+                <div className="v3-rec-total" style={{ fontSize: "1.18rem" }}>
+                  {locale === "tr"
+                    ? `${recommendedBaseSkuIds.size} Ana Paket · ${recommendedAddonIds.size} Eklenti`
+                    : `${recommendedBaseSkuIds.size} Base · ${recommendedAddonIds.size} Add-on`}
+                </div>
+                <span className="v3-rec-sub">
+                  <button
+                    type="button"
+                    className="doc-link"
+                    style={{
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      cursor: "pointer",
+                      fontFamily: "inherit",
+                      fontSize: "inherit",
+                    }}
+                    onClick={() => setShowCostMode(true)}
+                  >
+                    {locale === "tr"
+                      ? "Kendi teklif fiyatınızla bütçe simüle edin →"
+                      : "Simulate budget with your quote →"}
+                  </button>
+                </span>
+              </>
+            )}
           </div>
 
           <div>
             <span className="v3-rec-kicker">
               {locale === "tr"
-                ? "Eklenti (Add-on) & Maliyet Gerekçesi"
-                : "Add-on & Break-Even Logic"}
+                ? "Mimari Atama & Başabaş Gerekçesi"
+                : "Assignment & Break-Even Rationale"}
             </span>
             <p className="v3-rec-why">
               {aggregatedBundles[0]?.rationale}
               {result.retiredThirdPartySavingsMonthlyUsd > 0 &&
-                (locale === "tr"
-                  ? ` M365'e taşınan ürünlerden ayrıca ~${formatUsd(
-                      result.retiredThirdPartySavingsMonthlyUsd
-                    )}/ay 3. parti lisans tasarrufu sağlanır.`
-                  : ` Retires ~${formatUsd(
-                      result.retiredThirdPartySavingsMonthlyUsd
-                    )}/mo in 3rd-party spend.`)}
+                (showCostMode
+                  ? locale === "tr"
+                    ? ` M365'e taşınan 3. parti ürünlerden ayrıca ~${formatMoney(
+                        result.retiredThirdPartySavingsMonthlyUsd,
+                        currency
+                      )}/ay harici lisans tasarrufu öngörülür.`
+                    : ` Consolidating selected 3rd-party tools retires ~${formatMoney(
+                        result.retiredThirdPartySavingsMonthlyUsd,
+                        currency
+                      )}/mo.`
+                  : locale === "tr"
+                  ? " Seçilen 3. parti ürünlerin M365 yetenekleriyle konsolidasyonu mükerrer lisans ihtiyacını ortadan kaldırır."
+                  : " Consolidating selected 3rd-party tools into M365 eliminates duplicate licensing.")}
             </p>
           </div>
         </section>
@@ -1883,7 +1992,12 @@ export default function LicensingWorkbench() {
                           </span>
                         )}
                         <span className="v3-plan-title">{sku.shortName}</span>
-                        <span className="v3-plan-price">${effPrice}</span>
+                        {showCostMode && (
+                          <span className="v3-plan-price">
+                            {CURRENCY_SYMBOL[currency]}
+                            {effPrice}
+                          </span>
+                        )}
                         {sku.maxOrgSeats ? (
                           <span className="v3-plan-cap">≤{sku.maxOrgSeats} kişi</span>
                         ) : sku.includesCopilot ? (
@@ -2293,7 +2407,9 @@ export default function LicensingWorkbench() {
                                                             sf,
                                                             pid,
                                                             locale,
-                                                            privatePriceOverrides
+                                                            privatePriceOverrides,
+                                                            showCostMode,
+                                                            currency
                                                           );
                                                         return (
                                                           <td
@@ -2336,9 +2452,7 @@ export default function LicensingWorkbench() {
                                       <div className="v3-expand-head">
                                         <strong>
                                           {selectedComp.vendor} —{" "}
-                                          {selectedComp.productName} (~$
-                                          {selectedComp.indicativePriceUsd}/
-                                          {locale === "tr" ? "kişi" : "u"})
+                                          {selectedComp.productName}
                                         </strong>
                                         <span className="v3-badge partial">
                                           {
@@ -2394,8 +2508,15 @@ export default function LicensingWorkbench() {
                                   <div className="v3-expand-box microsoft-side">
                                     <div className="v3-expand-head">
                                       <strong>
-                                        Microsoft 365 ({focusedSku.name} — $
-                                        {focusedSku.listPriceUsd})
+                                        Microsoft 365 ({focusedSku.name} ·{" "}
+                                        {focusedSku.officialStringId}
+                                        {showCostMode
+                                          ? ` · ${CURRENCY_SYMBOL[currency]}${
+                                              privatePriceOverrides[focusedSku.id] ??
+                                              focusedSku.listPriceUsd
+                                            }`
+                                          : ""}
+                                        )
                                       </strong>
                                       <span
                                         className={`v3-badge ${focusedPlanInfo.badgeKind}`}
@@ -2426,7 +2547,7 @@ export default function LicensingWorkbench() {
                                       >
                                         {focusedSku.shortName}{" "}
                                         {locale === "tr"
-                                          ? "Resmi Fiyat & Paket Sayfası ↗"
+                                          ? "Resmi Paket Sayfası ↗"
                                           : "Official Plan Page ↗"}
                                       </a>
                                     </div>
@@ -2455,13 +2576,13 @@ export default function LicensingWorkbench() {
             <div>
               <h2>
                 {locale === "tr"
-                  ? "Microsoft 365 Eklenti (Add-on) Paketleri, Önkoşul (Prerequisite) & Başabaş Matrisi"
-                  : "Microsoft 365 Add-on Suites, Base Prerequisites & Break-Even Matrix"}
+                  ? "Microsoft 365 Eklenti (Add-on) Paketleri, Önkoşul (Prerequisite) & Üst Paket Geçiş Kuralları"
+                  : "Microsoft 365 Add-on Suites, Base Prerequisites & Suite Upgrade Rules"}
               </h2>
               <p>
                 {locale === "tr"
-                  ? "Hangi eklentinin (Purview, Defender, Entra, Intune, Teams Phone, Power BI, Copilot) hangi ana paketin üzerine alınabildiğini ve hangi noktada tam M365 E5/E7'ye geçmenin daha ucuz olduğunu gösterir."
-                  : "Shows which base SKUs qualify for each add-on and when upgrading to full M365 E5/E7 becomes cheaper than stacking add-ons."}
+                  ? "Hangi eklentinin (Purview, Defender, Entra, Intune, Teams Phone, Power BI, Copilot) hangi ana paketin üzerine eklenebildiğini ve ne zaman tekil eklenti yerine üst pakete (E5 / E7) geçilmesi gerektiğini gösterir."
+                  : "Shows which base SKUs qualify for each add-on and when upgrading to full M365 E5/E7 beats stacking standalone add-ons."}
               </p>
             </div>
           </div>
@@ -2475,56 +2596,72 @@ export default function LicensingWorkbench() {
                       ? "Eklenti Paketi (Add-on SKU) & Resmi Kodu"
                       : "Add-on Suite & Official SKU ID"}
                   </th>
-                  <th style={{ minWidth: "95px" }}>
-                    {locale === "tr" ? "Ek Fiyat" : "Add-on Price"}
+                  <th style={{ minWidth: "105px" }}>
+                    {showCostMode
+                      ? locale === "tr"
+                        ? "Birim Ek"
+                        : "Add-on Unit"
+                      : locale === "tr"
+                      ? "Lisans Tipi"
+                      : "License Type"}
                   </th>
                   {BASE_PLAN_IDS.map((pid) => {
                     const s = M365_SKUS.find((x) => x.id === pid)!;
+                    const effBase = privatePriceOverrides[pid] ?? s.listPriceUsd;
                     return (
                       <th key={pid} className="col-plan">
                         <span className="v3-plan-title">{s.shortName}</span>
-                        <span className="v3-plan-price">${s.listPriceUsd}</span>
+                        {showCostMode ? (
+                          <span className="v3-plan-price">
+                            {CURRENCY_SYMBOL[currency]}
+                            {effBase}
+                          </span>
+                        ) : (
+                          <span className="v3-plan-cap">{s.officialStringId}</span>
+                        )}
                       </th>
                     );
                   })}
-                  <th style={{ minWidth: "240px", textAlign: "left" }}>
+                  <th style={{ minWidth: "250px", textAlign: "left" }}>
                     {locale === "tr"
-                      ? "Kritik Lisanslama & Başabaş Kuralı"
-                      : "Key Licensing & Break-Even Rule"}
+                      ? "Kritik Lisanslama & Başabaş Mimari Kuralı"
+                      : "Key Licensing & Break-Even Architectural Rule"}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {ADDON_PLAN_IDS.map((addonId) => {
                   const addon = M365_SKUS.find((s) => s.id === addonId)!;
+                  const effAddon =
+                    privatePriceOverrides[addonId] ?? addon.listPriceUsd;
                   const isUsedInCurrentMix = recommendedAddonIds.has(addonId);
 
                   let breakEvenNote = addon.summary[locale];
                   if (addonId === "purview-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "CrowdStrike/SentinelOne korunuyorsa E3 ($39) + Purview ($12) = $51 ile E5'ten ($60) kişi başı $9 ucuzdur."
-                        : "When retaining 3rd-party EDR, E3 ($39) + Purview ($12) = $51 saves $9/u vs E5 ($60).";
+                        ? "CrowdStrike veya SentinelOne gibi 3. parti EDR korunuyorsa, tam E5'e çıkmak yerine E3 + Purview Suite modüler kombinasyonu mükerrer güvenlik ödemesini önler."
+                        : "When retaining 3rd-party EDR, stacking Purview Suite onto E3 avoids paying twice for Defender while unlocking full DLP/MPIP.";
                   } else if (addonId === "defender-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "DİKKAT: Hem Defender ($12) hem Purview ($12) lazımsa E3+ikisi $63 tutar; doğrudan M365 E5 ($60) almak $3 daha ucuzdur ve Teams Phone + Power BI kazandırır!"
-                        : "WATCHOUT: E3 + Defender + Purview = $63; full M365 E5 ($60) is $3 cheaper AND adds Teams Phone + Power BI Pro!";
+                        ? "BAŞABAŞ KURALI: E3 üzerine hem Defender Suite hem Purview Suite birlikte eklendiğinde toplam lisans yükü doğrudan M365 E5 paketini aşar; ikisi birlikte gerektiğinde E5 tercih edilmelidir (üstelik Teams Phone + Power BI Pro kazandırır)."
+                        : "BREAK-EVEN RULE: Stacking both Defender Suite and Purview Suite onto E3 exceeds full M365 E5; choose E5 when both are needed (also unlocks Teams Phone + Power BI Pro).";
                   } else if (addonId === "intune-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "KRİTİK TUZAK: Intune Suite (Remote Help, EPM, Cloud PKI) M365 E5 ve E7 içinde bile DAHİL DEĞİLDİR; ayrıca +$10 eklenir."
-                        : "WATCHOUT: Intune Suite (Remote Help, EPM) is NOT bundled in M365 E5 or E7; requires +$10 add-on.";
+                        ? "KRİTİK KURAL: Intune Suite (Remote Help, EPM, Cloud PKI) M365 E5 ve E7 paketlerinin bile içinde DAHİL DEĞİLDİR; ihtiyaç duyulan kullanıcılara ayrıca eklenmelidir."
+                        : "WATCHOUT: Intune Suite (Remote Help, EPM, Cloud PKI) is NOT bundled inside M365 E5 or E7; must be assigned as a separate add-on.";
                   } else if (addonId === "entra-suite") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "ZTNA + SWG + IGA paketi E3/E5'te ayrı eklentidir (+$12), ancak M365 E7 ($99) içinde ücretsiz gelir."
-                        : "Separate +$12 add-on on E3/E5, but bundled inside M365 E7 ($99).";
+                        ? "ZTNA + SWG + IGA paketi M365 E3 ve E5 üzerinde ayrı eklentidir; ancak birleşik M365 E7 paketinin içinde yerleşik olarak gelir."
+                        : "Separate add-on on M365 E3/E5, but natively bundled inside M365 E7.";
                   } else if (addonId === "m365-copilot") {
                     breakEvenNote =
                       locale === "tr"
-                        ? "E5 ($60) + Entra Suite ($12) + Copilot ($30) = $102 ettiğinden, bu üçlü birlikte istendiğinde M365 E7 ($99) kişi başı $3 daha ekonomiktir."
-                        : "E5 ($60) + Entra ($12) + Copilot ($30) = $102, so M365 E7 ($99) wins by $3/u when all three are needed.";
+                        ? "BAŞABAŞ KURALI: M365 E5 + Entra Suite + Copilot üçlüsü aynı kullanıcıda istendiğinde, tekil toplam yerine doğrudan birleşik M365 E7 paketi daha avantajlıdır."
+                        : "BREAK-EVEN RULE: When a user needs M365 E5 + Entra Suite + Copilot together, unified M365 E7 beats licensing them separately.";
                   }
 
                   return (
@@ -2542,7 +2679,7 @@ export default function LicensingWorkbench() {
                               className="v3-plan-rec-tag"
                               style={{ marginLeft: "0.45rem" }}
                             >
-                              {locale === "tr" ? "Seçimde Aktif" : "Active"}
+                              {locale === "tr" ? "Reçetede Aktif" : "Active"}
                             </span>
                           )}
                         </span>
@@ -2561,15 +2698,25 @@ export default function LicensingWorkbench() {
                           </a>
                         </span>
                       </td>
-                      <td style={{ textAlign: "center", fontWeight: 700 }}>
-                        +${addon.listPriceUsd}
+                      <td style={{ textAlign: "center", fontWeight: 600, fontSize: "0.75rem" }}>
+                        {showCostMode ? (
+                          <strong>
+                            +{CURRENCY_SYMBOL[currency]}
+                            {effAddon}
+                          </strong>
+                        ) : locale === "tr" ? (
+                          "Kullanıcı Eklentisi"
+                        ) : (
+                          "User Add-on"
+                        )}
                       </td>
                       {BASE_PLAN_IDS.map((baseId) => {
                         const baseSku = M365_SKUS.find((s) => s.id === baseId)!;
+                        const effBase =
+                          privatePriceOverrides[baseId] ?? baseSku.listPriceUsd;
                         const eligible =
                           addon.eligibleBaseSkus?.includes(baseId) ?? false;
 
-                        // Check if already bundled inside E5 or E7!
                         const alreadyBundledInE5 =
                           (baseId === "m365-e5" || baseId === "m365-e7") &&
                           [
@@ -2593,15 +2740,17 @@ export default function LicensingWorkbench() {
                         }
 
                         if (eligible) {
-                          const combined =
-                            baseSku.listPriceUsd + addon.listPriceUsd;
+                          const combined = effBase + effAddon;
                           return (
                             <td key={baseId} className="v3-plan-cell">
                               <span className="v3-badge addon">
-                                = ${combined.toFixed(combined % 1 ? 2 : 0)}
-                              </span>
-                              <span className="v3-cell-micro">
-                                {locale === "tr" ? "Eklenebilir" : "Eligible"}
+                                {showCostMode
+                                  ? `= ${CURRENCY_SYMBOL[currency]}${combined.toFixed(
+                                      combined % 1 ? 2 : 0
+                                    )}`
+                                  : locale === "tr"
+                                  ? "+ Eklenebilir"
+                                  : "+ Eligible"}
                               </span>
                             </td>
                           );
@@ -2648,8 +2797,8 @@ export default function LicensingWorkbench() {
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v5.0 — 16 M365 Ana/Eklenti Paketi, ${totalAtomicCount} Atomik Yetenek (620 Resmi SKU / 796 Service Plan) ve ${totalCompetitorsCount} Kurumsal Yazılım Resmi Kanıt Matrisi.`
-              : `Capagraph v5.0 — 16 M365 Base/Add-on SKUs, ${totalAtomicCount} Atomic Capabilities (620 Official SKUs) & ${totalCompetitorsCount} Enterprise Competitors.`}
+              ? `Capagraph v5.1 — 16 M365 Ana/Eklenti Paketi, ${totalAtomicCount} Atomik Yetenek (620 Resmi SKU / 796 Service Plan) ve ${totalCompetitorsCount} Kurumsal Yazılım Resmi Kanıt Matrisi.`
+              : `Capagraph v5.1 — 16 M365 Base/Add-on SKUs, ${totalAtomicCount} Atomic Capabilities (620 Official SKUs) & ${totalCompetitorsCount} Enterprise Competitors.`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/updates" className="doc-link">

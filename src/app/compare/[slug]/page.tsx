@@ -129,7 +129,9 @@ export default async function ComparisonDetailPage({
                 {competitor.vendor} Resmi Sayfası ↗
               </a>
             </span>
-            <span className="kpi-note">Tahmini gösterge birim: ~${competitor.indicativePriceUsd}/kişi</span>
+            <span className="kpi-note">
+              Lisanslama: Kurumsal teklif usulü · Son doğrulama: {competitor.lastVerified}
+            </span>
           </div>
         </div>
 
@@ -164,9 +166,9 @@ export default async function ComparisonDetailPage({
                   <tr>
                     <th>Alt Özellik & Microsoft Service Plan Kodu</th>
                     <th className="competitor-col">{competitor.vendor}</th>
-                    <th>Business Prem ($22)</th>
-                    <th>M365 E3 ($39)</th>
-                    <th>M365 E5 ($60)</th>
+                    <th>Business Premium</th>
+                    <th>Microsoft 365 E3</th>
+                    <th>Microsoft 365 E5</th>
                     <th>Açan M365 Eklentisi (Add-on)</th>
                     <th>Kanıt</th>
                   </tr>
@@ -245,8 +247,8 @@ export default async function ComparisonDetailPage({
                   <th className="competitor-col">
                     {competitor.vendor} ({competitor.productName})
                   </th>
-                  <th>Microsoft 365 E3 ($39)</th>
-                  <th>Eklenti / Microsoft 365 E5 ($60)</th>
+                  <th>Microsoft 365 E3</th>
+                  <th>Eklenti / Microsoft 365 E5</th>
                   <th>Resmi Kaynaklar</th>
                 </tr>
               </thead>

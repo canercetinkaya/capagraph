@@ -118,11 +118,13 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     relevantCapIds.has(sf.parentCapabilityId)
   ).map((sf) => {
     const compEval = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
-    const addonNames = sf.unlockedByAddons
-      .map((aid) => M365_SKUS.find((s) => s.id === aid))
-      .filter(Boolean)
-      .map((s) => `${s!.shortName} (+$${s!.listPriceUsd})`)
-      .join(" / ");
+    const addonNames = Array.from(
+      new Set(
+        sf.unlockedByAddons
+          .map((aid) => M365_SKUS.find((s) => s.id === aid)?.shortName)
+          .filter(Boolean)
+      )
+    ).join(" / ");
 
     return {
       id: sf.id,
@@ -138,7 +140,7 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       e3Level: sf.basePlanSupport["m365-e3"] ?? "none",
       e5Level: sf.basePlanSupport["m365-e5"] ?? "none",
       addonUnlockText:
-        addonNames || (sf.separateSku ? `Ayrı SKU: ${sf.separateSku.tr}` : "—"),
+        addonNames || (sf.separateSku ? `Ayrı Lisans: ${sf.separateSku.tr}` : "—"),
       microsoftDocUrl: sf.microsoftDocUrl,
     };
   });
@@ -153,7 +155,7 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     {
       question: `Which Microsoft 365 license or add-on overlaps with ${comp.productName}?`,
       answer: counterpartSku
-        ? `The primary Microsoft licensing counterpart is ${counterpartSku.name} [${counterpartSku.officialStringId}] (US commercial list price $${counterpartSku.listPriceUsd}/user/month). Organizations retaining ${comp.productName} should avoid paying twice for overlapping add-on suites.`
+        ? `The primary Microsoft licensing counterpart is ${counterpartSku.name} [${counterpartSku.officialStringId}]. Organizations retaining ${comp.productName} should align per-persona base and add-on assignments to avoid duplicate capability licensing.`
         : `${comp.productName} addresses capabilities not bundled inside standard M365 E3/E5/E7 per-user licenses, acting as a complementary ecosystem integration rather than a duplicate SKU.`,
     },
   ];
@@ -166,9 +168,9 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     relationshipLabelEn: RELATIONSHIP_LABELS[comp.relationship].en,
     relationshipLabelTr: RELATIONSHIP_LABELS[comp.relationship].tr,
     counterpartSkuName: counterpartSku
-      ? `${counterpartSku.name} ($${counterpartSku.listPriceUsd}/kişi)`
+      ? `${counterpartSku.name} [${counterpartSku.officialStringId}]`
       : "Tamamlayıcı Ürün (Doğrudan Çakışan M365 Paketi Yok)",
-    counterpartPriceUsd: counterpartSku ? counterpartSku.listPriceUsd : null,
+    counterpartPriceUsd: null,
     relevantCapabilities: relevantCaps,
     relevantSubFeatures,
     faqItems,
