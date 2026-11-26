@@ -2,17 +2,22 @@ import React from "react";
 
 interface CapagraphLogoProps {
   size?: number;
+  variant?: "light" | "dark";
   className?: string;
 }
 
 /**
  * Capagraph Brand Mark — Concept 1 (Capability Graph "C" Monogram).
- * Deep Navy (#0F172A) structural spine + Electric Cobalt (#2563EB) capability graph nodes & edges.
+ * Supports light surfaces (#0F172A spine + #2563EB nodes) and dark navy pill nav (#FFFFFF spine + #38BDF8/#60A5FA nodes).
  */
 export default function CapagraphLogo({
-  size = 28,
+  size = 26,
+  variant = "light",
   className,
 }: CapagraphLogoProps) {
+  const spineColor = variant === "dark" ? "#FFFFFF" : "#0F172A";
+  const accentColor = variant === "dark" ? "#60A5FA" : "#2563EB";
+
   return (
     <svg
       width={size}
@@ -29,7 +34,7 @@ export default function CapagraphLogo({
         y1="11"
         x2="25"
         y2="53"
-        stroke="#2563EB"
+        stroke={accentColor}
         strokeWidth="3.2"
         strokeLinecap="round"
       />
@@ -38,7 +43,7 @@ export default function CapagraphLogo({
         y1="32"
         x2="51"
         y2="20"
-        stroke="#2563EB"
+        stroke={accentColor}
         strokeWidth="3.2"
         strokeLinecap="round"
       />
@@ -47,28 +52,28 @@ export default function CapagraphLogo({
         y1="32"
         x2="51"
         y2="44"
-        stroke="#2563EB"
+        stroke={accentColor}
         strokeWidth="3.2"
         strokeLinecap="round"
       />
 
-      {/* Outer Deep Navy "C" graph frame */}
+      {/* Outer "C" graph frame */}
       <polyline
         points="51,20 25,11 11,32 25,53 51,44"
-        stroke="#0F172A"
+        stroke={spineColor}
         strokeWidth="3.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
 
-      {/* Structural Spine Nodes (Deep Navy) */}
-      <circle cx="25" cy="11" r="6" fill="#0F172A" />
-      <circle cx="11" cy="32" r="6.2" fill="#0F172A" />
-      <circle cx="25" cy="53" r="6" fill="#0F172A" />
+      {/* Structural Spine Nodes */}
+      <circle cx="25" cy="11" r="6" fill={spineColor} />
+      <circle cx="11" cy="32" r="6.2" fill={spineColor} />
+      <circle cx="25" cy="53" r="6" fill={spineColor} />
 
-      {/* Active Capability Terminal Nodes (Electric Cobalt) */}
-      <circle cx="51" cy="20" r="6.2" fill="#2563EB" />
-      <circle cx="51" cy="44" r="6.2" fill="#2563EB" />
+      {/* Active Capability Terminal Nodes */}
+      <circle cx="51" cy="20" r="6.2" fill={accentColor} />
+      <circle cx="51" cy="44" r="6.2" fill={accentColor} />
     </svg>
   );
 }

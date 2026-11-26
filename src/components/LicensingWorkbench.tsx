@@ -654,6 +654,10 @@ export default function LicensingWorkbench({
 
   const [showTenantAudit, setShowTenantAudit] = useState<boolean>(false);
   const [showDecisionBrief, setShowDecisionBrief] = useState<boolean>(false);
+  const [activeMatrixView, setActiveMatrixView] = useState<"capabilities" | "addons">(
+    "capabilities"
+  );
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [showAssistant, setShowAssistant] = useState<boolean>(false);
   const [magicPrompt, setMagicPrompt] = useState<string>("");
   const [magicLoading, setMagicLoading] = useState<boolean>(false);
@@ -1833,94 +1837,111 @@ export default function LicensingWorkbench({
           </section>
         )}
 
+        {/* v8.0 ULTRA-CLEAN 2-TAB MATRIX SWITCH: CAPABILITIES (196) | ADD-ON MATRIX (54) */}
+        <div className="v8-view-switch-bar">
+          <div className="v8-segmented-tabs" role="tablist" aria-label="Matris Görünümü">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeMatrixView === "capabilities"}
+              className={`v8-seg-tab ${
+                activeMatrixView === "capabilities" ? "active" : ""
+              }`}
+              onClick={() => setActiveMatrixView("capabilities")}
+            >
+              {locale === "tr"
+                ? `Yetenek Matrisi (${totalAtomicCount})`
+                : `Capability Matrix (${totalAtomicCount})`}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeMatrixView === "addons"}
+              className={`v8-seg-tab ${activeMatrixView === "addons" ? "active" : ""}`}
+              onClick={() => setActiveMatrixView("addons")}
+            >
+              {locale === "tr"
+                ? "Eklenti (Add-on) Matrisi (54 SKU)"
+                : "Add-on Eligibility Matrix (54 SKUs)"}
+            </button>
+          </div>
+
+          <div className="v8-regime-seg" role="group" aria-label="Lisans Rejimi">
+            {(["commercial", "eea", "education"] as LicensingRegime[]).map((regKey) => (
+              <button
+                key={regKey}
+                type="button"
+                className={`v8-regime-btn ${regime === regKey ? "active" : ""}`}
+                onClick={() => setRegime(regKey)}
+              >
+                {REGIME_LABELS[regKey][locale]}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* MAIN INTERACTIVE MATRIX WITH FULL 196-CAPABILITY ATOMIC DRILLDOWN */}
+        {activeMatrixView === "capabilities" && (
         <section
-          className="v3-matrix-card"
+          className="v3-matrix-card v8-enter-card"
           aria-label="Microsoft 365 Özellik, Alt-Yetenek ve Rakip Matrisi"
         >
-          {/* v5 Full-Capacity Zero-Clutter Search & Smart Filter Bar */}
+          {/* v8.0 Single-Row Calm Toolbar + Collapsible Filters Drawer */}
           <div className="v5-matrix-toolbar">
-            <div className="v5-search-wrap">
-              <input
-                id="v5-matrix-search"
-                type="search"
-                className="v5-search-input"
-                value={matrixQuery}
-                onChange={(e) => setMatrixQuery(e.target.value)}
-                placeholder={
-                  locale === "tr"
-                    ? `${totalAtomicCount} atomik yetenek, resmi Service Plan kodu veya ${totalCompetitorsCount} rakip ürün ara (örn: BitLocker, LAPS, EDM, USB, Walkie Talkie, ZTNA, Customer Key, Symantec...)`
-                    : `Search ${totalAtomicCount} atomic capabilities, Service Plan IDs, or ${totalCompetitorsCount} tools (e.g., BitLocker, LAPS, EDM, USB, ZTNA, Symantec...)`
-                }
-              />
-              {matrixQuery && (
-                <button
-                  type="button"
-                  className="v5-search-clear"
-                  onClick={() => setMatrixQuery("")}
-                  aria-label="Aramayı temizle"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            <div className="v5-lens-row">
-              <div className="v5-lens-group" role="group" aria-label="Görünüm Filtresi">
-                <button
-                  type="button"
-                  className={`v5-lens-chip ${matrixLens === "all" ? "active" : ""}`}
-                  onClick={() => setMatrixLens("all")}
-                >
-                  {locale === "tr"
-                    ? `Tam Kapasite (${totalAtomicCount})`
-                    : `Full Capacity (${totalAtomicCount})`}
-                </button>
-                <button
-                  type="button"
-                  className={`v5-lens-chip ${matrixLens === "needed" ? "active" : ""}`}
-                  onClick={() => setMatrixLens("needed")}
-                >
-                  {locale === "tr"
-                    ? `Seçili İhtiyaçlarım (${requiredCapabilities.length})`
-                    : `My Selected Needs (${requiredCapabilities.length})`}
-                </button>
-                <button
-                  type="button"
-                  className={`v5-lens-chip ${matrixLens === "e3_e5_diff" ? "active" : ""}`}
-                  onClick={() => setMatrixLens("e3_e5_diff")}
-                >
-                  {locale === "tr"
-                    ? "Sadece E3 vs E5 / Eklenti Farkları"
-                    : "E3 vs E5 / Add-on Deltas Only"}
-                </button>
-                <button
-                  type="button"
-                  className={`v5-lens-chip ${matrixLens === "gaps" ? "active" : ""}`}
-                  onClick={() => setMatrixLens("gaps")}
-                >
-                  {locale === "tr"
-                    ? "M365 Dışı Boşluk & Ayrı SKU'lar"
-                    : "3rd-Party Gaps & Separate SKUs"}
-                </button>
+            <div className="v8-calm-bar">
+              <div className="v5-search-wrap" style={{ flex: "1 1 320px", marginBottom: 0 }}>
+                <input
+                  id="v5-matrix-search"
+                  type="search"
+                  className="v5-search-input"
+                  value={matrixQuery}
+                  onChange={(e) => setMatrixQuery(e.target.value)}
+                  placeholder={
+                    locale === "tr"
+                      ? `${totalAtomicCount} yetenek, Service Plan veya ${totalCompetitorsCount} rakip ara (BitLocker, LAPS, DLP, Symantec...)`
+                      : `Search ${totalAtomicCount} capabilities, Service Plans, or ${totalCompetitorsCount} tools...`
+                  }
+                />
+                {matrixQuery && (
+                  <button
+                    type="button"
+                    className="v5-search-clear"
+                    onClick={() => setMatrixQuery("")}
+                    aria-label="Aramayı temizle"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
 
-              <div className="v5-lens-group" role="group" aria-label="Lisans Rejimi">
-                {(["commercial", "eea", "education"] as LicensingRegime[]).map(
-                  (regKey) => (
-                    <button
-                      key={regKey}
-                      type="button"
-                      className={`v5-lens-chip ${regime === regKey ? "active" : ""}`}
-                      onClick={() => setRegime(regKey)}
-                    >
-                      {REGIME_LABELS[regKey][locale]}
-                    </button>
-                  )
-                )}
+              <div className="v8-calm-actions">
                 <button
                   type="button"
-                  className="v5-lens-chip"
+                  className={`v8-filter-toggle ${
+                    showAdvancedFilters ||
+                    matrixLens !== "all" ||
+                    activeSectionFilter !== "all"
+                      ? "active"
+                      : ""
+                  }`}
+                  onClick={() => setShowAdvancedFilters((v) => !v)}
+                  aria-expanded={showAdvancedFilters}
+                >
+                  {locale === "tr" ? "Filtreler" : "Filters"}
+                  {(matrixLens !== "all" || activeSectionFilter !== "all") && (
+                    <span className="v8-filter-badge">
+                      {(matrixLens !== "all" ? 1 : 0) +
+                        (activeSectionFilter !== "all" ? 1 : 0)}
+                    </span>
+                  )}
+                  <span style={{ fontSize: "0.68rem", opacity: 0.7 }}>
+                    {showAdvancedFilters ? "▴" : "▾"}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="v8-filter-toggle"
                   onClick={() =>
                     setExpandedRowIds(
                       expandedRowIds.length === CAPABILITIES.length
@@ -1940,36 +1961,78 @@ export default function LicensingWorkbench({
               </div>
             </div>
 
-            <div className="v5-section-jump">
-              <button
-                type="button"
-                className={`v5-jump-chip ${activeSectionFilter === "all" ? "active" : ""}`}
-                onClick={() => setActiveSectionFilter("all")}
-              >
-                {locale === "tr" ? "Tüm Bölümler (5)" : "All Sections (5)"}
-              </button>
-              {MATRIX_SECTIONS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`v5-jump-chip ${activeSectionFilter === s.id ? "active" : ""}`}
-                  onClick={() =>
-                    setActiveSectionFilter((prev) => (prev === s.id ? "all" : s.id))
-                  }
-                >
-                  {s.title[locale]}
-                </button>
-              ))}
-              <a
-                href="#addon-matrix"
-                className="v5-jump-chip"
-                style={{ textDecoration: "none", fontWeight: 700 }}
-              >
-                {locale === "tr"
-                  ? "↓ Tam Eklenti Matrisi (52 SKU)"
-                  : "↓ Full Add-on Matrix (52 SKUs)"}
-              </a>
-            </div>
+            {showAdvancedFilters && (
+              <div className="v8-filter-drawer">
+                <div className="v5-lens-group" role="group" aria-label="Görünüm Filtresi">
+                  <button
+                    type="button"
+                    className={`v5-lens-chip ${matrixLens === "all" ? "active" : ""}`}
+                    onClick={() => setMatrixLens("all")}
+                  >
+                    {locale === "tr"
+                      ? `Tam Kapasite (${totalAtomicCount})`
+                      : `Full Capacity (${totalAtomicCount})`}
+                  </button>
+                  <button
+                    type="button"
+                    className={`v5-lens-chip ${matrixLens === "needed" ? "active" : ""}`}
+                    onClick={() => setMatrixLens("needed")}
+                  >
+                    {locale === "tr"
+                      ? `Seçili İhtiyaçlarım (${requiredCapabilities.length})`
+                      : `Selected Needs (${requiredCapabilities.length})`}
+                  </button>
+                  <button
+                    type="button"
+                    className={`v5-lens-chip ${
+                      matrixLens === "e3_e5_diff" ? "active" : ""
+                    }`}
+                    onClick={() => setMatrixLens("e3_e5_diff")}
+                  >
+                    {locale === "tr"
+                      ? "E3 vs E5 / Eklenti Farkları"
+                      : "E3 vs E5 / Add-on Deltas"}
+                  </button>
+                  <button
+                    type="button"
+                    className={`v5-lens-chip ${matrixLens === "gaps" ? "active" : ""}`}
+                    onClick={() => setMatrixLens("gaps")}
+                  >
+                    {locale === "tr"
+                      ? "M365 Dışı Boşluk & Ayrı SKU"
+                      : "3rd-Party Gaps & Separate SKUs"}
+                  </button>
+                </div>
+
+                <div className="v5-section-jump">
+                  <button
+                    type="button"
+                    className={`v5-jump-chip ${
+                      activeSectionFilter === "all" ? "active" : ""
+                    }`}
+                    onClick={() => setActiveSectionFilter("all")}
+                  >
+                    {locale === "tr" ? "Tüm Bölümler (5)" : "All Sections (5)"}
+                  </button>
+                  {MATRIX_SECTIONS.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className={`v5-jump-chip ${
+                        activeSectionFilter === s.id ? "active" : ""
+                      }`}
+                      onClick={() =>
+                        setActiveSectionFilter((prev) =>
+                          prev === s.id ? "all" : s.id
+                        )
+                      }
+                    >
+                      {s.title[locale]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="v3-matrix-legend-bar">
@@ -2678,16 +2741,21 @@ export default function LicensingWorkbench({
             </table>
           </div>
         </section>
+        )}
 
-        {/* FULL 52-SKU OFFICIAL MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
-        <AddonEligibilityMatrix
-          locale={locale}
-          licensingRegime={regime}
-          showCostMode={showCostMode}
-          currencySymbol={CURRENCY_SYMBOL[currency]}
-          privatePriceOverrides={privatePriceOverrides}
-          recommendedAddonIds={recommendedAddonIds}
-        />
+        {/* FULL 54-SKU OFFICIAL MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
+        {activeMatrixView === "addons" && (
+          <div className="v8-enter-card">
+            <AddonEligibilityMatrix
+              locale={locale}
+              licensingRegime={regime}
+              showCostMode={showCostMode}
+              currencySymbol={CURRENCY_SYMBOL[currency]}
+              privatePriceOverrides={privatePriceOverrides}
+              recommendedAddonIds={recommendedAddonIds}
+            />
+          </div>
+        )}
 
         <footer
           style={{
@@ -2704,8 +2772,8 @@ export default function LicensingWorkbench({
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v7.5 · ${totalAtomicCount} Yetenek · 54 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
-              : `Capagraph v7.5 · ${totalAtomicCount} Capabilities · 54 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
+              ? `Capagraph v8.0 · ${totalAtomicCount} Yetenek · 54 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
+              : `Capagraph v8.0 · ${totalAtomicCount} Capabilities · 54 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/planner" className="doc-link">

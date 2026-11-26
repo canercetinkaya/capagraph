@@ -31,9 +31,9 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "7.5.0",
+    version: "8.0.0",
     phase:
-      "Capagraph v7.5 — Microsoft 365 Graph Mail Engine (hello@ / updates@capagraph.com), Automated Newsletter Digests, Executive Brief Email & Contact Portal",
+      "Capagraph v8.0 — Ultra-Clean Edition (Floating Pill Nav + 2-Bar Mobile Burger, 2-Tab Matrix/Add-on Switch, Single-Row Calm Toolbar & Collapsible Filters)",
     storage: dbStatus,
     mailEngine: getMailEngineStatus(),
     autonomousOrchestrator: autoLedger
