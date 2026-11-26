@@ -5,6 +5,7 @@ import { checkPostgresConnectivity } from "@/lib/db";
 import { COMPETITOR_PRODUCTS, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { OFFICIAL_ADDON_MATRIX } from "@/data/addon-matrix";
+import { getMailEngineStatus } from "@/lib/mail";
 
 async function readDbJsonSafe(fileName: string) {
   try {
@@ -30,10 +31,11 @@ export async function GET() {
   return NextResponse.json({
     platform: "Capagraph",
     domain: "capagraph.com",
-    version: "7.4.0",
+    version: "7.5.0",
     phase:
-      "Capagraph v7.4 — Mobile-First Responsive Architecture (2-Row Sticky Header, Sticky Matrix Column, Swipeable Filter Strips) + Concept 1 Identity",
+      "Capagraph v7.5 — Microsoft 365 Graph Mail Engine (hello@ / updates@capagraph.com), Automated Newsletter Digests, Executive Brief Email & Contact Portal",
     storage: dbStatus,
+    mailEngine: getMailEngineStatus(),
     autonomousOrchestrator: autoLedger
       ? {
           mode: autoLedger.mode,

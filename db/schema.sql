@@ -176,3 +176,42 @@ CREATE TABLE IF NOT EXISTS fact_disputes_and_submissions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     resolved_at TIMESTAMPTZ
 );
+
+-- 9. Newsletter Subscribers (GDPR / KVKK compliant with one-click unsubscribe token)
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    email VARCHAR(320) NOT NULL UNIQUE,
+    locale VARCHAR(8) NOT NULL DEFAULT 'en',
+    topics JSONB NOT NULL DEFAULT '["sku_changes","roadmap","vendors"]'::jsonb,
+    unsubscribe_token VARCHAR(96) NOT NULL UNIQUE,
+    status VARCHAR(24) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'unsubscribed')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    unsubscribed_at TIMESTAMPTZ
+);
+
+-- 10. Enterprise Contact & Inquiry Submissions (routed to hello@capagraph.com)
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name VARCHAR(160) NOT NULL,
+    email VARCHAR(320) NOT NULL,
+    company VARCHAR(200),
+    topic VARCHAR(64) NOT NULL DEFAULT 'general',
+    message TEXT NOT NULL,
+    locale VARCHAR(8) NOT NULL DEFAULT 'en',
+    delivery_status VARCHAR(32) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 11. Auditable Outbound Mail Delivery Log (Microsoft Graph sendMail via cnrctnky.onmicrosoft.com)
+CREATE TABLE IF NOT EXISTS email_delivery_log (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    template VARCHAR(64) NOT NULL,
+    recipient VARCHAR(320) NOT NULL,
+    sender VARCHAR(320) NOT NULL,
+    subject VARCHAR(255) NOT NULL,
+    provider VARCHAR(32) NOT NULL DEFAULT 'microsoft_graph',
+    status VARCHAR(32) NOT NULL,
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+

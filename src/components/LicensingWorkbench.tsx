@@ -2704,8 +2704,8 @@ export default function LicensingWorkbench({
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v7.1 · ${totalAtomicCount} Yetenek · 52 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
-              : `Capagraph v7.1 · ${totalAtomicCount} Capabilities · 52 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
+              ? `Capagraph v7.5 · ${totalAtomicCount} Yetenek · 54 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
+              : `Capagraph v7.5 · ${totalAtomicCount} Capabilities · 54 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/planner" className="doc-link">
@@ -2718,6 +2718,9 @@ export default function LicensingWorkbench({
               {locale === "tr"
                 ? `Rakip Rehberi (${totalCompetitorsCount}) →`
                 : `Competitors (${totalCompetitorsCount}) →`}
+            </Link>
+            <Link href="/contact" className="doc-link">
+              {locale === "tr" ? "İletişim & Bülten →" : "Contact & Newsletter →"}
             </Link>
           </div>
         </footer>

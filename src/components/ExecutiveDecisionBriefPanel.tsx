@@ -21,6 +21,10 @@ export default function ExecutiveDecisionBriefPanel({
   onClose,
 }: Props) {
   const [copiedMd, setCopiedMd] = useState<boolean>(false);
+  const [showEmailForm, setShowEmailForm] = useState<boolean>(false);
+  const [recipientEmail, setRecipientEmail] = useState<string>("");
+  const [emailSending, setEmailSending] = useState<boolean>(false);
+  const [emailStatus, setEmailStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
   // Aggregate SKU Bill of Materials with official Microsoft String IDs & Learn URLs
   const bomMap = new Map<
@@ -63,6 +67,59 @@ export default function ExecutiveDecisionBriefPanel({
   const selectedCapObjects = CAPABILITIES.filter((c) =>
     requiredCapabilities.includes(c.id)
   );
+
+  async function sendBriefByEmail(e: React.FormEvent) {
+    e.preventDefault();
+    setEmailSending(true);
+    setEmailStatus(null);
+    try {
+      const res = await fetch("/api/brief-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: recipientEmail,
+          locale,
+          totalSeats: result.totalSeats,
+          regimeLabel: locale === "tr" ? "Kurumsal / Ticari" : "Commercial / Enterprise",
+          bomRows: bomLines.map((b) => ({
+            name: b.name,
+            code: b.code,
+            seats: b.seats,
+            docUrl: b.docUrl,
+          })),
+          capabilityNames: selectedCapObjects.map((c) => c.name[locale]),
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+      if (res.ok && data.ok) {
+        setEmailStatus({
+          ok: true,
+          text:
+            data.message ||
+            (locale === "tr" ? "Karar özeti gönderildi." : "Decision Brief sent."),
+        });
+        setRecipientEmail("");
+      } else {
+        setEmailStatus({
+          ok: false,
+          text:
+            data.error ||
+            (locale === "tr" ? "Gönderim başarısız oldu." : "Failed to send."),
+        });
+      }
+    } catch {
+      setEmailStatus({
+        ok: false,
+        text: locale === "tr" ? "Bağlantı hatası." : "Network error.",
+      });
+    } finally {
+      setEmailSending(false);
+    }
+  }
 
   function copyBriefAsMarkdown() {
     const lines: string[] = [
@@ -148,6 +205,13 @@ export default function ExecutiveDecisionBriefPanel({
           </button>
           <button
             type="button"
+            className={`v3-pill ${showEmailForm ? "active" : ""}`}
+            onClick={() => setShowEmailForm((v) => !v)}
+          >
+            {locale === "tr" ? "E-Posta Gönder" : "Email Brief"}
+          </button>
+          <button
+            type="button"
             className="v3-pill"
             onClick={() => window.print()}
           >
@@ -158,6 +222,58 @@ export default function ExecutiveDecisionBriefPanel({
           </button>
         </div>
       </div>
+
+      {showEmailForm && (
+        <form
+          onSubmit={sendBriefByEmail}
+          style={{
+            display: "flex",
+            gap: "0.5rem",
+            flexWrap: "wrap",
+            alignItems: "center",
+            padding: "0.65rem 0.85rem",
+            marginBottom: "0.85rem",
+            background: "var(--bg-subtle)",
+            border: "1px solid var(--border-subtle)",
+            borderRadius: "8px",
+          }}
+        >
+          <input
+            type="email"
+            required
+            value={recipientEmail}
+            onChange={(e) => setRecipientEmail(e.target.value)}
+            placeholder={
+              locale === "tr"
+                ? "Alıcı e-posta (örn: satin-alma@sirket.com)"
+                : "Recipient email (e.g. procurement@company.com)"
+            }
+            className="v7-addon-search"
+            style={{ flex: "1 1 240px", maxWidth: "none" }}
+          />
+          <button type="submit" disabled={emailSending} className="btn-primary">
+            {emailSending
+              ? locale === "tr"
+                ? "Gönderiliyor..."
+                : "Sending..."
+              : locale === "tr"
+              ? "HTML Raporu Gönder"
+              : "Send HTML Brief"}
+          </button>
+          {emailStatus && (
+            <span
+              style={{
+                width: "100%",
+                fontSize: "0.78rem",
+                fontWeight: 600,
+                color: emailStatus.ok ? "var(--emerald-ink)" : "var(--crimson-ink)",
+              }}
+            >
+              {emailStatus.text}
+            </span>
+          )}
+        </form>
+      )}
 
       {/* 1. Official SKU Bill of Materials */}
       <div className="v3-matrix-scroll" style={{ marginBottom: "0.9rem" }}>

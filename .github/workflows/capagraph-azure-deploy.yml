@@ -116,12 +116,38 @@ jobs:
           ACR_SERVER: ${{ steps.infra.outputs.acr_server }}
           APP_URL: ${{ steps.infra.outputs.app_url }}
           IMAGE_TAG: ${{ github.sha }}
+          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
+          GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
+          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+          ADMIN_DISPATCH_SECRET: ${{ secrets.ADMIN_DISPATCH_SECRET }}
         run: |
-          az containerapp update \
-            --name "$APP_NAME" \
-            --resource-group "$RG_NAME" \
-            --image "${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
-            --output none
+          if [ -n "$GRAPH_TENANT_ID" ] && [ -n "$GRAPH_CLIENT_ID" ] && [ -n "$GRAPH_CLIENT_SECRET" ]; then
+            az containerapp secret set \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --secrets \
+                "graph-client-secret=${GRAPH_CLIENT_SECRET}" \
+                "admin-dispatch-secret=${ADMIN_DISPATCH_SECRET:-capagraph-dispatch-auto}" \
+              --output none
+            az containerapp update \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --image "${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
+              --set-env-vars \
+                "GRAPH_TENANT_ID=${GRAPH_TENANT_ID}" \
+                "GRAPH_CLIENT_ID=${GRAPH_CLIENT_ID}" \
+                "GRAPH_CLIENT_SECRET=secretref:graph-client-secret" \
+                "ADMIN_DISPATCH_SECRET=secretref:admin-dispatch-secret" \
+                "MAIL_SENDER_UPDATES=updates@capagraph.com" \
+                "MAIL_CONTACT_TO=hello@capagraph.com" \
+              --output none
+          else
+            az containerapp update \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --image "${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
+              --output none
+          fi
           echo "Deployed Live URL: $APP_URL"
           for i in 1 2 3 4 5; do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "${APP_URL}/api/health" || echo "000")

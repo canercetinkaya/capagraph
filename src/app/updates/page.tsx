@@ -4,6 +4,7 @@ import OfficialUpdatesExplorerClient, {
   RoadmapClientItem,
   WatchlistClientSource,
 } from "@/components/OfficialUpdatesExplorerClient";
+import NewsletterSubscribeStrip from "@/components/NewsletterSubscribeStrip";
 import { TRUST_STATUS } from "@/lib/trust-status";
 import roadmapSnapshot from "../../../db/microsoft_roadmap_snapshot.json";
 import watchlistSnapshot from "../../../db/official_watchlist_snapshot.json";
@@ -43,6 +44,7 @@ export default async function OfficialUpdatesPage() {
             allGatesPassed: t.allGatesPassed,
           }}
         />
+        <NewsletterSubscribeStrip />
       </main>
     </div>
   );

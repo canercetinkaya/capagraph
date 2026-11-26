@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import SiteNav from "@/components/SiteNav";
+import ContactPageClient from "@/components/ContactPageClient";
+
+export const metadata: Metadata = {
+  title: "Contact & Official Newsletter",
+  description:
+    "Contact Capagraph (hello@capagraph.com) or subscribe to official Microsoft 365 SKU & Roadmap change digests (updates@capagraph.com).",
+};
+
+export default async function ContactPage() {
+  "use cache";
+
+  return (
+    <div>
+      <SiteNav active="updates" />
+      <ContactPageClient />
+    </div>
+  );
+}
