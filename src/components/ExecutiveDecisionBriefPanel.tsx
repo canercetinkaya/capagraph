@@ -1,0 +1,292 @@
+"use client";
+
+import React, { useState } from "react";
+import { CAPABILITIES, Locale, M365_SKUS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import type { OptimizationResult } from "@/lib/optimizer";
+
+interface Props {
+  locale: Locale;
+  result: OptimizationResult;
+  requiredCapabilities: string[];
+  dateStr: string;
+  onClose: () => void;
+}
+
+export default function ExecutiveDecisionBriefPanel({
+  locale,
+  result,
+  requiredCapabilities,
+  dateStr,
+  onClose,
+}: Props) {
+  const [copiedMd, setCopiedMd] = useState<boolean>(false);
+
+  // Aggregate SKU Bill of Materials with official Microsoft String IDs & Learn URLs
+  const bomMap = new Map<
+    string,
+    { seats: number; name: string; code: string; docUrl: string; kind: string }
+  >();
+
+  for (const p of result.prescriptions) {
+    for (const sl of p.slices) {
+      const prevBase = bomMap.get(sl.baseSku.id);
+      if (prevBase) {
+        prevBase.seats += sl.seats;
+      } else {
+        bomMap.set(sl.baseSku.id, {
+          seats: sl.seats,
+          name: sl.baseSku.name,
+          code: sl.baseSku.officialStringId,
+          docUrl: sl.baseSku.officialDocUrl,
+          kind: locale === "tr" ? "Ana Paket" : "Base Suite",
+        });
+      }
+      for (const addon of sl.addons) {
+        const prevAdd = bomMap.get(addon.id);
+        if (prevAdd) {
+          prevAdd.seats += sl.seats;
+        } else {
+          bomMap.set(addon.id, {
+            seats: sl.seats,
+            name: addon.name,
+            code: addon.officialStringId,
+            docUrl: addon.officialDocUrl,
+            kind: locale === "tr" ? "Modüler Eklenti" : "Add-on",
+          });
+        }
+      }
+    }
+  }
+
+  const bomLines = Array.from(bomMap.values());
+  const selectedCapObjects = CAPABILITIES.filter((c) =>
+    requiredCapabilities.includes(c.id)
+  );
+
+  function copyBriefAsMarkdown() {
+    const lines: string[] = [
+      `# Microsoft 365 Kurumsal Lisans Karar & Gerekçe Özeti (Capagraph)`,
+      `- Tarih: ${dateStr || "—"} · Toplam Kapsanan Kullanıcı: ${result.totalSeats}`,
+      ``,
+      `## 1. Optimal Lisans Reçetesi (Teklif Talep Listesi / BoM)`,
+      ...bomLines.map(
+        (b) => `- **${b.seats}× ${b.name}** (\`${b.code}\` · ${b.kind}) — ${b.docUrl}`
+      ),
+      ``,
+      `## 2. Departman Bazlı Atama Gerekçesi`,
+      ...result.prescriptions.flatMap((pr) =>
+        pr.slices.map(
+          (sl) =>
+            `- **${pr.personaName[locale]} (${sl.seats} kişi)**: ${sl.baseSku.shortName}${
+              sl.addons.length ? " + " + sl.addons.map((a) => a.shortName).join(" + ") : ""
+            } — ${sl.rationale[locale]}`
+        )
+      ),
+    ];
+
+    if (result.overlapFindings.length > 0) {
+      lines.push(``, `## 3. Mevcut 3. Parti Ekosistem & Çakışma Kararları`);
+      for (const f of result.overlapFindings) {
+        lines.push(
+          `- **${f.vendorAndProduct}** (${
+            f.action === "keep" ? "Korunuyor" : "M365'e Konsolide"
+          }): ${f.partnerPitchBrief[locale]} (${f.officialUrl})`
+        );
+      }
+    }
+
+    navigator.clipboard?.writeText(lines.join("\n"));
+    setCopiedMd(true);
+    setTimeout(() => setCopiedMd(false), 2400);
+  }
+
+  // Gather sample Service Plan proof codes for selected capabilities
+  const proofRows = selectedCapObjects.map((cap) => {
+    const codes = Array.from(
+      new Set(
+        ALL_SUB_FEATURES.filter(
+          (sf) => sf.parentCapabilityId === cap.id && sf.servicePlanCode
+        )
+          .map((sf) => sf.servicePlanCode!)
+          .slice(0, 4)
+      )
+    );
+    const e5Doc =
+      cap.skuSupport["m365-e5"]?.citationUrl ||
+      M365_SKUS[0].officialDocUrl;
+    return { cap, codes, docUrl: e5Doc };
+  });
+
+  return (
+    <section
+      className="v4-profile-panel v7-decision-brief"
+      aria-label="Satın Alma ve Yönetim Karar Özeti"
+    >
+      <div className="v4-profile-header">
+        <div>
+          <h2 style={{ marginBottom: 0 }}>
+            {locale === "tr"
+              ? `Kurumsal Satın Alma & Yönetim Gerekçe Özeti (${result.totalSeats} Kullanıcı)`
+              : `Executive Procurement & Architecture Decision Brief (${result.totalSeats} Users)`}
+          </h2>
+        </div>
+
+        <div className="v3-preset-pills">
+          <button
+            type="button"
+            className="v3-pill active"
+            onClick={copyBriefAsMarkdown}
+          >
+            {copiedMd
+              ? locale === "tr"
+                ? "Metin Kopyalandı ✓"
+                : "Copied ✓"
+              : locale === "tr"
+              ? "Rapor Metnini Kopyala"
+              : "Copy Brief (Markdown)"}
+          </button>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={() => window.print()}
+          >
+            {locale === "tr" ? "PDF Yazdır" : "Print PDF"}
+          </button>
+          <button type="button" className="v3-pill" onClick={onClose}>
+            ✕
+          </button>
+        </div>
+      </div>
+
+      {/* 1. Official SKU Bill of Materials */}
+      <div className="v3-matrix-scroll" style={{ marginBottom: "0.9rem" }}>
+        <table className="v4-subfeature-table">
+          <thead>
+            <tr>
+              <th>{locale === "tr" ? "Miktar & Resmi Microsoft Lisans Adı" : "Qty & Official SKU Name"}</th>
+              <th>{locale === "tr" ? "Kategori" : "Type"}</th>
+              <th>String ID</th>
+              <th>{locale === "tr" ? "Resmi Kanıt" : "Official Doc"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bomLines.map((line) => (
+              <tr key={line.code}>
+                <td>
+                  <strong>
+                    {line.seats}× {line.name}
+                  </strong>
+                </td>
+                <td>{line.kind}</td>
+                <td>
+                  <span className="v4-guid-pill" style={{ marginLeft: 0 }}>
+                    {line.code}
+                  </span>
+                </td>
+                <td>
+                  <a
+                    href={line.docUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="doc-link"
+                  >
+                    Microsoft Learn ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* 2. Ecosystem Coexistence / Consolidation Decisions */}
+      {result.overlapFindings.length > 0 && (
+        <div style={{ marginBottom: "0.9rem", display: "grid", gap: "0.45rem" }}>
+          {result.overlapFindings.map((f) => (
+            <div
+              key={f.competitorId}
+              className="v3-expand-box"
+              style={{ padding: "0.55rem 0.85rem" }}
+            >
+              <div className="v3-expand-head" style={{ marginBottom: "0.2rem" }}>
+                <strong>{f.vendorAndProduct}</strong>
+                <span
+                  className={`v3-badge ${
+                    f.action === "keep" ? "partial" : "included"
+                  }`}
+                >
+                  {f.action === "keep"
+                    ? locale === "tr"
+                      ? "Korunuyor (Çift Ödeme Önlendi)"
+                      : "Retained (Zero Duplicate Spend)"
+                    : locale === "tr"
+                    ? "M365 İçine Konsolide"
+                    : "Consolidated to M365"}
+                </span>
+              </div>
+              <div style={{ fontSize: "0.78rem", color: "var(--ink-secondary)" }}>
+                {f.partnerPitchBrief[locale]}{" "}
+                <a
+                  href={f.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-link"
+                >
+                  Üretici Kaynağı ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 3. Selected Capability Service Plan Proof */}
+      {proofRows.length > 0 && (
+        <div className="v3-matrix-scroll">
+          <table className="v4-subfeature-table">
+            <thead>
+              <tr>
+                <th>{locale === "tr" ? "Kapsanan Yetenek Grubu" : "Covered Capability"}</th>
+                <th style={{ textAlign: "left" }}>
+                  {locale === "tr"
+                    ? "Doğrulanan Resmi Service Plan Kodları"
+                    : "Verified Service Plan Codes"}
+                </th>
+                <th>{locale === "tr" ? "Hizmet Açıklaması" : "Service Desc."}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {proofRows.map((r) => (
+                <tr key={r.cap.id}>
+                  <td>{r.cap.name[locale]}</td>
+                  <td style={{ textAlign: "left" }}>
+                    {r.codes.map((c) => (
+                      <span
+                        key={c}
+                        className="v4-guid-pill"
+                        style={{ marginLeft: 0, marginRight: "0.35rem" }}
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </td>
+                  <td>
+                    <a
+                      href={r.docUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="doc-link"
+                    >
+                      Learn ↗
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}

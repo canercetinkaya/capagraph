@@ -25,7 +25,18 @@ import {
 } from "@/data/subfeatures";
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
+import {
+  LicensingRegime,
+  REGIME_LABELS,
+  getEeaTeamsAddonBadge,
+  getMatrixColumnsForRegime,
+  isTeamsDependentCapability,
+  isTeamsDependentSubFeature,
+} from "@/lib/licensing-regimes";
 import SiteNav from "@/components/SiteNav";
+import TenantCsvAuditPanel from "@/components/TenantCsvAuditPanel";
+import ExecutiveDecisionBriefPanel from "@/components/ExecutiveDecisionBriefPanel";
 
 const BASE_PLAN_IDS = [
   "m365-f1",
@@ -657,15 +668,23 @@ export default function LicensingWorkbench({
   const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
   const [matrixQuery, setMatrixQuery] = useState<string>("");
   const [matrixLens, setMatrixLens] = useState<MatrixLens>("all");
+  const [regime, setRegime] = useState<LicensingRegime>("commercial");
   const [activeSectionFilter, setActiveSectionFilter] = useState<string>("all");
   const [focusedPlanInRow, setFocusedPlanInRow] = useState<string>("m365-e3");
 
+  const [showTenantAudit, setShowTenantAudit] = useState<boolean>(false);
+  const [showDecisionBrief, setShowDecisionBrief] = useState<boolean>(false);
   const [showAssistant, setShowAssistant] = useState<boolean>(false);
   const [magicPrompt, setMagicPrompt] = useState<string>("");
   const [magicLoading, setMagicLoading] = useState<boolean>(false);
   const [magicStatus, setMagicStatus] = useState<string>("");
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [printDateStr, setPrintDateStr] = useState<string>("");
+
+  const activePlanColumns = useMemo(
+    () => getMatrixColumnsForRegime(regime),
+    [regime]
+  );
 
   function toggleExpandedRow(capId: string) {
     setExpandedRowIds((prev) =>
@@ -1087,10 +1106,6 @@ export default function LicensingWorkbench({
       ? (result.optimalM365MonthlyUsd / result.totalSeats).toFixed(2)
       : "0.00";
 
-  const activeKeptOrMigratedCount = Object.values(competitorSelections).filter(
-    (v) => v === "keep" || v === "migrate"
-  ).length;
-
   const totalCompetitorsCount = COMPETITOR_PRODUCTS.length;
   const totalAtomicCount = ALL_SUB_FEATURES.length;
   const normalizedQuery = matrixQuery.trim().toLocaleLowerCase("tr");
@@ -1208,13 +1223,21 @@ export default function LicensingWorkbench({
             ) : (
               <>
                 <button
+                  id="toggle-csv-audit-btn"
+                  type="button"
+                  className={`v3-pill ${showTenantAudit ? "active" : ""}`}
+                  onClick={() => setShowTenantAudit((prev) => !prev)}
+                >
+                  {locale === "tr" ? "CSV Lisans Yükle" : "Import Tenant CSV"}
+                </button>
+                <button
                   id="toggle-profiler-btn"
                   type="button"
                   className={`v3-pill ${showPersonaProfiler ? "active" : ""}`}
                   onClick={openOrTogglePersonaEditor}
                 >
                   {locale === "tr"
-                    ? `Departman Profilleri (${activePersonas.length})`
+                    ? `Profiller (${activePersonas.length})`
                     : `Personas (${activePersonas.length})`}
                 </button>
                 <button
@@ -1225,11 +1248,19 @@ export default function LicensingWorkbench({
                 >
                   {locale === "tr"
                     ? showCostMode
-                      ? `Maliyet Açık (${CURRENCY_SYMBOL[currency]}) ✓`
+                      ? `Maliyet (${CURRENCY_SYMBOL[currency]}) ✓`
                       : "Maliyet Simülatörü"
                     : showCostMode
-                    ? `Cost On (${CURRENCY_SYMBOL[currency]}) ✓`
+                    ? `Cost (${CURRENCY_SYMBOL[currency]}) ✓`
                     : "Cost Simulator"}
+                </button>
+                <button
+                  id="toggle-brief-btn"
+                  type="button"
+                  className={`v3-pill ${showDecisionBrief ? "active" : ""}`}
+                  onClick={() => setShowDecisionBrief((prev) => !prev)}
+                >
+                  {locale === "tr" ? "Karar Özeti (Brief)" : "Decision Brief"}
                 </button>
                 <button
                   id="toggle-assistant-btn"
@@ -1253,20 +1284,44 @@ export default function LicensingWorkbench({
                     ? "Paylaş"
                     : "Share"}
                 </button>
-                <button
-                  id="print-pdf-btn"
-                  type="button"
-                  className="v3-pill"
-                  onClick={() => window.print()}
-                >
-                  {locale === "tr" ? "PDF İndir" : "PDF"}
-                </button>
               </>
             )}
           </div>
         </div>
 
-        {/* PLANNER-ONLY CONTROLS: Cost Drawer, Seat Inputs, Persona Profiler & Recipe Banner */}
+        {/* PLANNER-ONLY PANELS: CSV Tenant Audit, Decision Brief, Cost Drawer */}
+        {isPlanner && showTenantAudit && (
+          <TenantCsvAuditPanel
+            locale={locale}
+            competitorSelections={competitorSelections}
+            onApplyAudit={(personas, inferredCaps) => {
+              setActivePresetTag("tenant-csv");
+              setCustomPersonasOverride(personas);
+              setShowPersonaProfiler(true);
+              if (inferredCaps.length > 0) {
+                setRequiredCapabilities(
+                  Array.from(new Set([...CORE_DEFAULT_CHECKED, ...inferredCaps]))
+                );
+              }
+            }}
+            onClose={() => setShowTenantAudit(false)}
+          />
+        )}
+
+        {isPlanner && showDecisionBrief && (
+          <ExecutiveDecisionBriefPanel
+            locale={locale}
+            result={result}
+            requiredCapabilities={
+              requiredCapabilities.length > 0
+                ? requiredCapabilities
+                : CORE_DEFAULT_CHECKED
+            }
+            dateStr={printDateStr}
+            onClose={() => setShowDecisionBrief(false)}
+          />
+        )}
+
         {isPlanner && showCostMode && (
           <section
             className="v4-profile-panel"
@@ -1895,7 +1950,19 @@ export default function LicensingWorkbench({
                 </button>
               </div>
 
-              <div className="v5-lens-group">
+              <div className="v5-lens-group" role="group" aria-label="Lisans Rejimi">
+                {(["commercial", "eea", "education"] as LicensingRegime[]).map(
+                  (regKey) => (
+                    <button
+                      key={regKey}
+                      type="button"
+                      className={`v5-lens-chip ${regime === regKey ? "active" : ""}`}
+                      onClick={() => setRegime(regKey)}
+                    >
+                      {REGIME_LABELS[regKey][locale]}
+                    </button>
+                  )
+                )}
                 <button
                   type="button"
                   className="v5-lens-chip"
@@ -1909,11 +1976,11 @@ export default function LicensingWorkbench({
                 >
                   {expandedRowIds.length === CAPABILITIES.length
                     ? locale === "tr"
-                      ? "▲ Tüm Alt Özellikleri Daralt"
-                      : "▲ Collapse All"
+                      ? "▲ Daralt"
+                      : "▲ Collapse"
                     : locale === "tr"
-                    ? `▼ Tüm ${totalAtomicCount} Alt Özelliği Aç`
-                    : `▼ Expand All ${totalAtomicCount} Items`}
+                    ? "▼ Tümünü Aç"
+                    : "▼ Expand All"}
                 </button>
               </div>
             </div>
@@ -1961,13 +2028,11 @@ export default function LicensingWorkbench({
               </span>
             </div>
 
-            {activeKeptOrMigratedCount > 0 && (
-              <div>
-                <strong>
-                  {locale === "tr"
-                    ? `${activeKeptOrMigratedCount} ürün seçili`
-                    : `${activeKeptOrMigratedCount} selected`}
-                </strong>
+            {regime === "eea" && (
+              <div style={{ fontSize: "0.74rem", fontWeight: 600, color: "var(--accent-ink)" }}>
+                {locale === "tr"
+                  ? "Avrupa EEA: Paketler Teams içermez; Microsoft Teams EEA ayrı lisanslanır."
+                  : "Europe EEA: Suites exclude Teams; Microsoft Teams EEA is licensed separately."}
               </div>
             )}
           </div>
@@ -1990,13 +2055,16 @@ export default function LicensingWorkbench({
                       ? `Rakip Kıyasla (${totalCompetitorsCount})`
                       : `Compare Vendor (${totalCompetitorsCount})`}
                   </th>
-                  {BASE_PLAN_IDS.map((planId) => {
-                    const sku = M365_SKUS.find((s) => s.id === planId)!;
-                    const effPrice = privatePriceOverrides[planId] ?? sku.listPriceUsd;
-                    const isRec = recommendedBaseSkuIds.has(planId);
+                  {activePlanColumns.map((col) => {
+                    const sku = M365_SKUS.find((s) => s.id === col.basePlanId)!;
+                    const effPrice =
+                      privatePriceOverrides[col.basePlanId] ?? sku.listPriceUsd;
+                    const isRec =
+                      regime === "commercial" &&
+                      recommendedBaseSkuIds.has(col.basePlanId);
                     return (
                       <th
-                        key={planId}
+                        key={col.officialCode}
                         className={`col-plan ${isRec ? "recommended" : ""}`}
                       >
                         {isRec && (
@@ -2004,22 +2072,16 @@ export default function LicensingWorkbench({
                             {locale === "tr" ? "Reçetede" : "Assigned"}
                           </span>
                         )}
-                        <span className="v3-plan-title">{sku.shortName}</span>
-                        {showCostMode && (
+                        <span className="v3-plan-title">{col.shortName}</span>
+                        {showCostMode && regime === "commercial" && (
                           <span className="v3-plan-price">
                             {CURRENCY_SYMBOL[currency]}
                             {effPrice}
                           </span>
                         )}
-                        {sku.maxOrgSeats ? (
-                          <span className="v3-plan-cap">≤{sku.maxOrgSeats} kişi</span>
-                        ) : sku.includesCopilot ? (
-                          <span className="v3-plan-cap">Copilot dahil</span>
-                        ) : (
-                          <span className="v3-plan-cap">
-                            {sku.officialStringId}
-                          </span>
-                        )}
+                        <span className="v3-plan-cap">
+                          {col.subLabel ? col.subLabel[locale] : col.officialCode}
+                        </span>
                       </th>
                     );
                   })}
@@ -2054,7 +2116,7 @@ export default function LicensingWorkbench({
                   return (
                     <React.Fragment key={section.id}>
                       <tr className="v3-group-row">
-                        <td colSpan={2 + BASE_PLAN_IDS.length}>
+                        <td colSpan={2 + activePlanColumns.length}>
                           {section.title[locale]}
                         </td>
                       </tr>
@@ -2071,6 +2133,7 @@ export default function LicensingWorkbench({
                           rowSubFeatures,
                           locale
                         );
+                        const rowRoadmap = getRoadmapForCapability(cap.id);
 
                         const isChecked = requiredCapabilities.includes(cap.id);
                         const rowCandidates = (ROW_COMPETITOR_MAP[cap.id] || [])
@@ -2107,9 +2170,9 @@ export default function LicensingWorkbench({
                                 isChecked ? "row-needed" : ""
                               }`}
                             >
-                              {/* Column 1: Concise Title + Expandable Count (No redundant description wall!) */}
+                              {/* Column 1: Concise Title + Roadmap Pill + Expandable Count */}
                               <td className="v3-feature-cell">
-                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
+                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.45rem", flexWrap: "wrap" }}>
                                   <label className="v3-feature-label" style={{ marginBottom: 0 }}>
                                     <input
                                       id={`chk-${cap.id}`}
@@ -2122,20 +2185,37 @@ export default function LicensingWorkbench({
                                       {cap.name[locale]}
                                     </span>
                                   </label>
-                                  <button
-                                    type="button"
-                                    className="v4-drill-btn"
-                                    style={{ marginTop: 0 }}
-                                    onClick={() => toggleExpandedRow(cap.id)}
-                                  >
-                                    {isExpanded
-                                      ? locale === "tr"
-                                        ? `▲ Gizle (${rowSubFeatures.length})`
-                                        : `▲ Hide (${rowSubFeatures.length})`
-                                      : locale === "tr"
-                                      ? `▼ ${totalRowSubCount} Alt Özellik`
-                                      : `▼ ${totalRowSubCount} Sub-Features`}
-                                  </button>
+                                  <div style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                                    {rowRoadmap.upcomingCount > 0 && (
+                                      <button
+                                        type="button"
+                                        className="v7-roadmap-pill"
+                                        onClick={() => toggleExpandedRow(cap.id)}
+                                        title={
+                                          locale === "tr"
+                                            ? "Geliştirilen / Dağıtımdaki Resmi M365 Yol Haritası Özellikleri"
+                                            : "Upcoming Official M365 Roadmap Features"
+                                        }
+                                      >
+                                        ● {rowRoadmap.upcomingCount}{" "}
+                                        {locale === "tr" ? "Yakında" : "Roadmap"}
+                                      </button>
+                                    )}
+                                    <button
+                                      type="button"
+                                      className="v4-drill-btn"
+                                      style={{ marginTop: 0 }}
+                                      onClick={() => toggleExpandedRow(cap.id)}
+                                    >
+                                      {isExpanded
+                                        ? locale === "tr"
+                                          ? `▲ Gizle (${rowSubFeatures.length})`
+                                          : `▲ Hide (${rowSubFeatures.length})`
+                                        : locale === "tr"
+                                        ? `▼ ${totalRowSubCount} Alt Özellik`
+                                        : `▼ ${totalRowSubCount} Sub-Features`}
+                                    </button>
+                                  </div>
                                 </div>
                               </td>
 
@@ -2208,13 +2288,35 @@ export default function LicensingWorkbench({
                                 )}
                               </td>
 
-                              {/* Columns 3..9: 7 Base Plans */}
-                              {BASE_PLAN_IDS.map((planId) => {
-                                const cell = getPlanCellDisplay(cap, planId, locale);
-                                const isRecCol = recommendedBaseSkuIds.has(planId);
+                              {/* Dynamic Regime Plan Columns */}
+                              {activePlanColumns.map((col) => {
+                                const rawCell = getPlanCellDisplay(
+                                  cap,
+                                  col.basePlanId,
+                                  locale
+                                );
+                                const eeaOverride =
+                                  regime === "eea" &&
+                                  isTeamsDependentCapability(cap.id) &&
+                                  rawCell.badgeKind === "included"
+                                    ? getEeaTeamsAddonBadge(locale)
+                                    : null;
+                                const badgeKind = eeaOverride
+                                  ? eeaOverride.kind
+                                  : rawCell.badgeKind;
+                                const badgeLabel = eeaOverride
+                                  ? eeaOverride.label
+                                  : rawCell.label;
+                                const microHint = eeaOverride
+                                  ? eeaOverride.microHint
+                                  : rawCell.microHint;
+
+                                const isRecCol =
+                                  regime === "commercial" &&
+                                  recommendedBaseSkuIds.has(col.basePlanId);
                                 return (
                                   <td
-                                    key={planId}
+                                    key={col.officialCode}
                                     className={`v3-plan-cell ${
                                       isRecCol ? "recommended" : ""
                                     }`}
@@ -2223,7 +2325,7 @@ export default function LicensingWorkbench({
                                       type="button"
                                       className="v3-cell-btn"
                                       onClick={() => {
-                                        setFocusedPlanInRow(planId);
+                                        setFocusedPlanInRow(col.basePlanId);
                                         if (!expandedRowIds.includes(cap.id)) {
                                           setExpandedRowIds((prev) => [
                                             ...prev,
@@ -2231,14 +2333,14 @@ export default function LicensingWorkbench({
                                           ]);
                                         }
                                       }}
-                                      title={cell.detailNote}
+                                      title={rawCell.detailNote}
                                     >
-                                      <span className={`v3-badge ${cell.badgeKind}`}>
-                                        {cell.label}
+                                      <span className={`v3-badge ${badgeKind}`}>
+                                        {badgeLabel}
                                       </span>
-                                      {cell.microHint && (
+                                      {microHint && (
                                         <span className="v3-cell-micro">
-                                          {cell.microHint}
+                                          {microHint}
                                         </span>
                                       )}
                                     </button>
@@ -2247,17 +2349,17 @@ export default function LicensingWorkbench({
                               })}
                             </tr>
 
-                            {/* DEEP FULL-CAPACITY SUBCATEGORY-GROUPED SUB-FEATURE & PROVENANCE DRILLDOWN */}
+                            {/* DEEP FULL-CAPACITY SUBCATEGORY-GROUPED SUB-FEATURE & ROADMAP DRILLDOWN */}
                             {isExpanded && (
                               <tr className="v3-expand-row">
-                                <td colSpan={2 + BASE_PLAN_IDS.length}>
+                                <td colSpan={2 + activePlanColumns.length}>
                                   {rowSubFeatures.length > 0 && (
                                     <div className="v4-subfeature-panel">
                                       <div className="v4-subfeature-bar">
                                         <strong>
                                           {locale === "tr"
-                                            ? `Tam Kapasite Atomik Yetenek & Resmi Service Plan Kırılımı — ${cap.name.tr} (${rowSubFeatures.length} Yetenek)`
-                                            : `Full-Capacity Atomic Capability & Service Plan Breakdown — ${cap.name.en} (${rowSubFeatures.length} Items)`}
+                                            ? `${cap.name.tr} — ${rowSubFeatures.length} Atomik Yetenek (${REGIME_LABELS[regime].tr})`
+                                            : `${cap.name.en} — ${rowSubFeatures.length} Atomic Items (${REGIME_LABELS[regime].en})`}
                                         </strong>
                                         {!autoExpandFromFilter && (
                                           <button
@@ -2276,8 +2378,8 @@ export default function LicensingWorkbench({
                                             <tr>
                                               <th>
                                                 {locale === "tr"
-                                                  ? "Atomik Yetenek, Resmi Service Plan Kodu & Lisans Kaynağı"
-                                                  : "Atomic Capability, Official Service Plan ID & Provenance"}
+                                                  ? "Atomik Yetenek & Service Plan Kodu"
+                                                  : "Atomic Capability & Service Plan ID"}
                                               </th>
                                               {selectedComp && (
                                                 <th
@@ -2289,18 +2391,13 @@ export default function LicensingWorkbench({
                                                   {selectedComp.vendor}
                                                 </th>
                                               )}
-                                              {BASE_PLAN_IDS.map((pid) => {
-                                                const s = M365_SKUS.find(
-                                                  (x) => x.id === pid
-                                                )!;
-                                                return (
-                                                  <th key={pid}>{s.shortName}</th>
-                                                );
-                                              })}
+                                              {activePlanColumns.map((col) => (
+                                                <th key={col.officialCode}>
+                                                  {col.shortName}
+                                                </th>
+                                              ))}
                                               <th>
-                                                {locale === "tr"
-                                                  ? "Resmi Kanıt"
-                                                  : "Official Doc"}
+                                                {locale === "tr" ? "Kanıt" : "Doc"}
                                               </th>
                                             </tr>
                                           </thead>
@@ -2311,7 +2408,7 @@ export default function LicensingWorkbench({
                                                   <td
                                                     colSpan={
                                                       2 +
-                                                      BASE_PLAN_IDS.length +
+                                                      activePlanColumns.length +
                                                       (selectedComp ? 1 : 0)
                                                     }
                                                   >
@@ -2326,6 +2423,12 @@ export default function LicensingWorkbench({
                                                         locale
                                                       )
                                                     : null;
+                                                  const isTeamsSf =
+                                                    regime === "eea" &&
+                                                    isTeamsDependentSubFeature(
+                                                      sf.servicePlanCode,
+                                                      sf.ontologyId
+                                                    );
                                                   return (
                                                     <tr key={sf.id}>
                                                       <td>
@@ -2345,8 +2448,8 @@ export default function LicensingWorkbench({
                                                         {sf.separateSku && (
                                                           <div className="v5-sub-micro">
                                                             {locale === "tr"
-                                                              ? `Ayrı Microsoft Lisansı: ${sf.separateSku.tr}`
-                                                              : `Separate Microsoft SKU: ${sf.separateSku.en}`}
+                                                              ? `Ayrı Lisans: ${sf.separateSku.tr}`
+                                                              : `Separate SKU: ${sf.separateSku.en}`}
                                                           </div>
                                                         )}
                                                         {sf.ruleNote && (
@@ -2396,25 +2499,39 @@ export default function LicensingWorkbench({
                                                           </div>
                                                         </td>
                                                       )}
-                                                      {BASE_PLAN_IDS.map((pid) => {
+                                                      {activePlanColumns.map((col) => {
                                                         const b =
                                                           getSubFeaturePlanBadge(
                                                             sf,
-                                                            pid,
+                                                            col.basePlanId,
                                                             locale,
                                                             privatePriceOverrides,
-                                                            showCostMode,
+                                                            showCostMode &&
+                                                              regime === "commercial",
                                                             currency
                                                           );
+                                                        const showEeaTeams =
+                                                          isTeamsSf &&
+                                                          b.kind === "included";
                                                         return (
                                                           <td
-                                                            key={pid}
-                                                            title={b.tooltip}
+                                                            key={col.officialCode}
+                                                            title={
+                                                              showEeaTeams
+                                                                ? "Microsoft Teams EEA (ayrı lisans)"
+                                                                : b.tooltip
+                                                            }
                                                           >
                                                             <span
-                                                              className={`v3-badge ${b.kind}`}
+                                                              className={`v3-badge ${
+                                                                showEeaTeams
+                                                                  ? "addon"
+                                                                  : b.kind
+                                                              }`}
                                                             >
-                                                              {b.text}
+                                                              {showEeaTeams
+                                                                ? "+ Teams EEA"
+                                                                : b.text}
                                                             </span>
                                                           </td>
                                                         );
@@ -2436,6 +2553,42 @@ export default function LicensingWorkbench({
                                             ))}
                                           </tbody>
                                         </table>
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {/* Inline Live Microsoft 365 Roadmap Strip for this Capability */}
+                                  {rowRoadmap.topItems.length > 0 && (
+                                    <div className="v7-roadmap-strip">
+                                      <div className="v7-roadmap-strip-head">
+                                        <strong>
+                                          {locale === "tr"
+                                            ? `Canlı Microsoft 365 Yol Haritası (${rowRoadmap.upcomingCount} Aktif Geliştirme / Dağıtım)`
+                                            : `Live Microsoft 365 Roadmap (${rowRoadmap.upcomingCount} Active Rollout / Dev Items)`}
+                                        </strong>
+                                        <Link href="/updates" className="doc-link">
+                                          {locale === "tr"
+                                            ? "Tüm Yol Haritası →"
+                                            : "All Roadmap →"}
+                                        </Link>
+                                      </div>
+                                      <div className="v7-roadmap-strip-items">
+                                        {rowRoadmap.topItems.map((rm) => (
+                                          <a
+                                            key={rm.id}
+                                            href={rm.officialUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="v7-roadmap-mini"
+                                          >
+                                            <span className="v7-rm-tag">
+                                              {rm.status} · GA: {rm.gaDate || "—"}
+                                            </span>
+                                            <span className="v7-rm-title">
+                                              {rm.title} ↗
+                                            </span>
+                                          </a>
+                                        ))}
                                       </div>
                                     </div>
                                   )}
@@ -2798,8 +2951,8 @@ export default function LicensingWorkbench({
         >
           <span>
             {locale === "tr"
-              ? `Capagraph v6.0 · ${totalAtomicCount} Yetenek · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
-              : `Capagraph v6.0 · ${totalAtomicCount} Capabilities · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
+              ? `Capagraph v7.0 · ${totalAtomicCount} Yetenek · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
+              : `Capagraph v7.0 · ${totalAtomicCount} Capabilities · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
           </span>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/planner" className="doc-link">
