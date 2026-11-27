@@ -1,52 +1,64 @@
 {
-  "updatedAt": "2026-11-27T13:10:51.835267+00:00",
-  "quarantinedCount": 8,
+  "updatedAt": "2026-11-27T14:01:25.013244+00:00",
+  "quarantinedCount": 10,
   "items": [
     {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/key-features-9",
-      "reason": "claim-not-verified",
-      "count": 6
-    },
-    {
-      "productId": "genesys-cloud-cx",
-      "officialSourceUrl": "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
-      "reason": "claim-not-verified",
-      "count": 3
-    },
-    {
-      "productId": "tableau-cloud",
-      "officialSourceUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
+      "productId": "eight-by-eight-voice",
+      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
       "reason": "claim-not-verified",
       "count": 2
     },
     {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-au/services/falcon-complete-next-gen-mdr/",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "anydesk-enterprise",
-      "officialSourceUrl": "https://support.anydesk.com/docs/anydesk-licenses",
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-gb/services/falcon-complete-next-gen-mdr/",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
       "reason": "claim-not-verified",
       "count": 8
     },
     {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
-      "reason": "claim-not-verified",
-      "count": 7
-    },
-    {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/identity-verification.html",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/jit-privileged-access.html",
+      "reason": "claim-not-verified",
+      "count": 3
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/single-sign-on.html",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/verifiable-credentials.html",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/phishing-simulation",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "sailpoint-iga",
+      "officialSourceUrl": "https://www.sailpoint.com/products/identity-security-software/identity-iq",
       "reason": "claim-not-verified",
       "count": 3
     }

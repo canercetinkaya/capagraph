@@ -120,6 +120,25 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertNotIn("AIzaSyDummySecretValue1234567890", scrubbed)
         self.assertNotIn("SuperSecretPass", scrubbed)
 
+    def test_doc_discovery_keeps_only_same_publisher_feature_docs(self):
+        from lib.doc_discovery import extract_candidate_links
+
+        html = """
+        <a href="https://docs.vendor.example/articles/endpoint-dlp-usb-blocking">USB Removable Media Blocking Guide</a>
+        <a href="https://docs.vendor.example/login">Sign in to USB DLP</a>
+        <a href="https://other.example/articles/endpoint-dlp-usb-blocking">Off-host article</a>
+        """
+        found = extract_candidate_links(
+            "https://docs.vendor.example/overview",
+            html,
+            {"docs.vendor.example"},
+            ["Content-Aware USB & Removable Media Blocking"],
+            set(),
+            max_per_source=3,
+        )
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["url"], "https://docs.vendor.example/articles/endpoint-dlp-usb-blocking")
+
 
 if __name__ == "__main__":
     unittest.main()

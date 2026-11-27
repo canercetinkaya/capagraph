@@ -225,7 +225,7 @@ process.stdout.write(JSON.stringify(COMPETITOR_PRODUCTS.map(product => ({
             for product in products_list}
 
 
-def binding_index(products: dict[str, dict]) -> dict[str, set[str]]:
+def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[str, set[str]]:
     sources = defaultdict(set)
     for product in products.values():
         for url in product["sources"]:
@@ -233,6 +233,13 @@ def binding_index(products: dict[str, dict]) -> dict[str, set[str]]:
     for url, (product_id, *_) in PILOTS.items():
         if product_id in products:
             sources[url].add(product_id)
+    if root is not None:
+        from lib.doc_discovery import load_discovered_bindings
+
+        for url, pids in load_discovered_bindings(root).items():
+            for pid in pids:
+                if pid in products:
+                    sources[url].add(pid)
     return dict(sources)
 
 
@@ -426,7 +433,7 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
     if snapshot.get("totalVerifiedFacts") != len(snapshot["facts"]):
         return ["Product evidence count does not match the published facts."]
     products = read_products(root)
-    bindings = binding_index(products)
+    bindings = binding_index(products, root)
     policies = {host: policy for policy in registry["policies"] for host in policy["allowedHosts"]}
     keys = set()
     errors = []

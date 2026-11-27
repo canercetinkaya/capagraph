@@ -24,7 +24,11 @@ import {
 } from "@/data/subfeatures";
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
-import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
+import {
+  getProductEvidenceNodes,
+  getProductFeatureEvidence,
+  getProductSourceStatus,
+} from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
 import {
   LicensingRegime,
@@ -2196,11 +2200,33 @@ export default function LicensingWorkbench({
                         const rowRoadmap = getRoadmapForCapability(cap.id);
 
                         const isChecked = requiredCapabilities.includes(cap.id);
+                        const countVerifiedForCandidate = (productId: string) =>
+                          rowSubFeatures.reduce(
+                            (acc, sf) =>
+                              acc +
+                              (getProductFeatureEvidence(productId, sf.ontologyId)
+                                .level !== "unverified"
+                                ? 1
+                                : 0),
+                            0
+                          );
                         const rowCandidates = getRowCompetitorIds(cap.id)
                           .map((cid) => COMPETITOR_PRODUCTS.find((c) => c.id === cid))
-                          .filter((c): c is CompetitorProduct => Boolean(c));
+                          .filter((c): c is CompetitorProduct => Boolean(c))
+                          .map((cand) => ({
+                            cand,
+                            verifiedCount: countVerifiedForCandidate(cand.id),
+                            sourceStatus: getProductSourceStatus(cand.id),
+                          }))
+                          .sort((a, b) => b.verifiedCount - a.verifiedCount);
 
                         const selectedComp = getSelectedCompetitorForRow(cap.id);
+                        const selectedVerifiedCount = selectedComp
+                          ? countVerifiedForCandidate(selectedComp.id)
+                          : 0;
+                        const selectedSourceStatus = selectedComp
+                          ? getProductSourceStatus(selectedComp.id)
+                          : null;
                         const selectedAction = selectedComp
                           ? competitorSelections[selectedComp.id] || "none"
                           : "none";
@@ -2294,9 +2320,18 @@ export default function LicensingWorkbench({
                                       ? `— Rakip Seç (${rowCandidates.length}) —`
                                       : `— Compare (${rowCandidates.length}) —`}
                                   </option>
-                                  {rowCandidates.map((cand) => (
+                                  {rowCandidates.map(({ cand, verifiedCount, sourceStatus }) => (
                                     <option key={cand.id} value={cand.id}>
                                       {cand.vendor} — {cand.productName.split("(")[0].trim()}
+                                      {verifiedCount > 0
+                                        ? ` (${verifiedCount}/${rowSubFeatures.length} ✓)`
+                                        : sourceStatus?.isPublisherRestricted
+                                        ? locale === "tr"
+                                          ? " (Bot kısıtlı)"
+                                          : " (Bot restricted)"
+                                        : sourceStatus?.documentType === "pdf"
+                                        ? " (PDF)"
+                                        : ""}
                                     </option>
                                   ))}
                                 </select>
@@ -2429,6 +2464,47 @@ export default function LicensingWorkbench({
                                         )}
                                       </div>
 
+                                      {selectedComp && selectedVerifiedCount === 0 && (
+                                        <div
+                                          style={{
+                                            padding: "0.55rem 0.8rem",
+                                            marginBottom: "0.5rem",
+                                            borderRadius: "8px",
+                                            background: "hsl(39, 70%, 96%)",
+                                            border: "1px solid hsl(39, 55%, 82%)",
+                                            fontSize: "0.78rem",
+                                            color: "hsl(30, 35%, 28%)",
+                                            lineHeight: 1.45,
+                                          }}
+                                        >
+                                          {selectedSourceStatus?.isPublisherRestricted ? (
+                                            <>
+                                              <strong>
+                                                {locale === "tr"
+                                                  ? "Üretici bot erişimini kısıtlıyor"
+                                                  : "Publisher restricts bot access"}
+                                              </strong>{" "}
+                                              ({selectedSourceStatus.accessStatus}):{" "}
+                                              {locale === "tr"
+                                                ? `${selectedComp.vendor} resmi sitesi otomatik doğrulama botlarına kapalı olduğu için Capagraph tahmin üretmez. Resmi sayfayı doğrudan inceleyebilirsiniz:`
+                                                : `${selectedComp.vendor} restricts automated crawlers on its official site, so Capagraph never guesses claims. Inspect official page directly:`}{" "}
+                                              <a
+                                                href={selectedComp.officialUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="doc-link"
+                                              >
+                                                {selectedComp.vendor} ↗
+                                              </a>
+                                            </>
+                                          ) : locale === "tr" ? (
+                                            `${selectedComp.vendor} için bu kategoride resmi teknik doküman eşleştirmesi sıradaki otonom taramada işlenecek. Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
+                                          ) : (
+                                            `Official technical documentation matching for ${selectedComp.vendor} in this category is queued for the next autonomous scan. Capagraph never guesses unverified capabilities.`
+                                          )}
+                                        </div>
+                                      )}
+
                                       <div className="v3-matrix-scroll">
                                         <table className="v4-subfeature-table">
                                           <thead>
@@ -2445,7 +2521,18 @@ export default function LicensingWorkbench({
                                                     minWidth: "155px",
                                                   }}
                                                 >
-                                                  {selectedComp.vendor}
+                                                  <div>{selectedComp.vendor}</div>
+                                                  <div
+                                                    style={{
+                                                      fontSize: "0.68rem",
+                                                      fontWeight: 500,
+                                                      opacity: 0.78,
+                                                      marginTop: "0.1rem",
+                                                    }}
+                                                  >
+                                                    {selectedVerifiedCount}/{rowSubFeatures.length}{" "}
+                                                    {locale === "tr" ? "Doğrulandı" : "Verified"}
+                                                  </div>
                                                 </th>
                                               )}
                                               {activePlanColumns.map((col) => (
@@ -2518,7 +2605,16 @@ export default function LicensingWorkbench({
                                                               "hsla(39, 55%, 96%, 0.65)",
                                                           }}
                                                         >
-                                                          <span className={"status-tag " + compEval.level}>
+                                                          <span
+                                                            className={"status-tag " + compEval.level}
+                                                            title={
+                                                              compEval.level === "unverified"
+                                                                ? locale === "tr"
+                                                                  ? "Bu alt özellik için üreticinin resmi teknik dokümantasyonundan henüz doğrudan kanıt eşleştirilemedi. Capagraph tahmin üretmez."
+                                                                  : "No direct official documentation evidence matched for this atomic capability yet. Capagraph does not guess."
+                                                                : undefined
+                                                            }
+                                                          >
                                                             {compEval.level === "unverified" ? t.compare.evidenceUnverified
                                                               : compEval.level === "full" ? t.common.included
                                                               : compEval.level === "partial" ? t.common.partial

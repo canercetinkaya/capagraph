@@ -133,36 +133,64 @@
 
 ---
 
-## 6. Zero-Touch Autonomous Multi-Agent Architecture ("Everything Runs Automatically")
+## 6. Zero-Touch Autonomous Multi-Agent Architecture, Gemini Integration & Evidence Audit
 
-Capagraph is designed as a **Zero-Touch, Self-Validating Autonomous Platform** (`mode: ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS`). Once deployed, **no manual data entry or manual sync is required** — a scheduled 4-agent pipeline + 3 mandatory hard verification gates runs unattended every day at **`03:15 UTC` (`06:15 TRT`)** via `.github/workflows/capagraph-autonomous-agents.yml`.
+Capagraph is designed as a **Zero-Touch, Self-Validating Autonomous Platform** (`mode: ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS`). Its core value proposition is **source-verified, feature-level competitor comparisons** where every published claim is backed by a live, reachable, SHA-256-hashed official vendor document and verified by an independent Critic — **no manual copy-pasting, no boilerplate fallback, zero hallucination**.
 
-### The 4 Autonomous Agents (`scripts/autonomous_orchestrator.py`)
-1. **Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync (`scripts/ingest_microsoft_official_catalog.py`):**
-   - Fetches official Microsoft licensing CSV & Microsoft 365 Roadmap feeds.
-   - Updates `db/microsoft_official_skus_index.json` (`620+` SKUs, `796+` Service Plan GUIDs) and `db/microsoft_roadmap_snapshot.json` (`2,420+` live items).
-2. **Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic (`scripts/capagraph_agent_pipeline.py`):**
-   - Watches official vendor documentation URLs via SHA-256 content diffs (`db/official_watchlist_snapshot.json`).
-   - Dual **Extractor + Literal-Quote Critic** verifies every extracted claim against verbatim source quotes; unverified claims are quarantined in `db/autonomous_quarantine_log.json`, verified facts are promoted to `db/autonomous_verified_facts.json`.
-   - Uses a zero-cost/flexible LLM provider waterfall: **GitHub Models (`gpt-4o-mini` via `GITHUB_TOKEN`)** → **Gemini (`GEMINI_API_KEY`)** → **Azure OpenAI (`AZURE_OPENAI_*`)** → deterministic fallback.
-3. **Agent 4 — Demand-Queue Vendor Auto-Onboarding (`scripts/auto_onboard_vendor_agent.py`):**
-   - Evaluates user demand signals (`/api/demand-signal`) and promotes verified Tier B/C vendor dossiers into `db/autonomous_onboarded_vendors.json`.
+### A. Product-Level Evidence Model (`schemaVersion: 2`, Shipped in PR #2 `bd9a675`)
+- **Engine:** `scripts/lib/product_evidence.py` + `src/lib/product-feature-evidence.ts` + `scripts/tests/test_product_evidence.py` (`7/7` regression tests).
+- **Published Snapshot:** `db/autonomous_verified_facts.json` (`schemaVersion: 2`), consumed identically by both the main matrix (`LicensingWorkbench.tsx`) and `/compare/[slug]` (`CompareDetailView.tsx`).
+- **Strict Honesty Rules:**
+  - Every published claim requires: `productId`, `capabilityNodeId`, `supportLevel` (`full` | `partial` | `none` | `related`), `factSummaryTr`, `factSummaryEn`, `officialSourceUrl`, `sourceSha256`, `verifiedAt`, and `verificationMethod` (`source-rule` | `extractor-critic`).
+  - Rows without verified product-and-feature evidence (or with conflicting claims) render as **`unverified` ("Doğrulanamadı")** rather than inheriting parent capability scores.
+  - Adjacent capabilities (e.g., Slack/Webex/Google Vault Legal Hold vs Purview Records Disposition Review) are tagged `related` and never falsely marked as feature parity.
 
-### The 3 Mandatory Hard Gates (Before Any Auto-Promotion)
-No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved: true`)**:
-- **Gate A — Compliance-as-Code (`scripts/compliance_ci_gate.py`):** Enforces copyright, official-source provenance, and schema integrity.
-- **Gate B — 115-Question Ground-Truth Benchmark (`scripts/run_accuracy_benchmark.py`):** Must pass `115/115` (`100%` accuracy; writes `db/accuracy_benchmark_report.json`).
-- **Gate C — 25-Scenario Piecewise-TUM MILP Proof (`scripts/verify_milp_solver.py`):** Must pass `25/25` mathematical optimality tests including EA cliff protection & non-greedy allocation (writes `db/milp_verification_report.json`).
+### B. Live LLM Provider Architecture (`scripts/lib/llm_router.py`)
+- **Retired Provider Removed:** GitHub Models (`models.github.ai` & `models.inference.ai.azure.com`) was permanently shut down on July 30, 2026 and removed from `llm_router.py`.
+- **Active Production Provider — Dual-Key Google Gemini (`GEMINI_API_KEY` + `GEMINI_API_KEY_2`):**
+  - Both keys are configured in GitHub Repository Secrets and wired into `.github/workflows/capagraph-autonomous-agents.yml`.
+  - Model waterfall: **`gemini-flash-lite-latest`** → `gemini-3.8-flash` → `gemini-flash-latest` (note: Google API rejects `gemini-2.5-flash` with `HTTP 404` for new API keys; `gemini-flash-lite-latest` is fast, stable, and live-verified).
+  - **Rate-Limit Pacing & Failover:** Round-robin across keys with independent per-key `4.3s` interval (`GEMINI_MIN_INTERVAL_SEC`), immediate failover to the second key on `HTTP 429`, and `35s` backoff retry if all keys hit quota.
+  - **Batch & Prompt Budget:** `CAPAGRAPH_MAX_EXTRACTIONS=40` URLs/run, `10,000`-char document window, up to `8` claims per official doc, `45s` timeout, and stderr HTTP status diagnostics.
+- **Optional Additional Providers (Already Supported in Code):** `AZURE_OPENAI_ENDPOINT` + `AZURE_OPENAI_API_KEY` + `AZURE_OPENAI_DEPLOYMENT` (Priority 1 if set) and `OPENAI_API_KEY` (`gpt-4o-mini`, Priority 3).
 
-### Zero-Touch Execution, Telemetry & Deployment Loop
-1. **Daily Trigger:** `.github/workflows/capagraph-autonomous-agents.yml` (`cron: "15 3 * * *"` + `workflow_dispatch`).
-2. **PostgreSQL Sync:** If `DATABASE_URL` is active, runs `npm run seed:postgres` (`scripts/seed_postgresql.py`) to upsert verified graph facts into PostgreSQL 16.
-3. **Pre-Promotion Build Gate:** Runs `npx tsc --noEmit && npm run lint && npm run build`.
-4. **Telemetry Ledger:** Writes `db/autonomous_sync_ledger.json`, surfaced live on `/updates` and `GET /api/autonomous-status` & `GET /api/health`.
-5. **Auto-Commit:** Commits updated `db/` snapshots back to `main` via `capagraph-autonomous-bot[bot]`.
-6. **Zero-Touch Azure Deploy:** Code pushes to `main` automatically trigger `.github/workflows/capagraph-azure-deploy.yml` (OIDC → ACR build → PostgreSQL seed → ACA rollout preserving custom domain TLS → `/api/health` smoke test).
+### C. Hybrid Official Source & Evidence Coverage (Latest Production State)
+- **Live Verified Facts (`db/autonomous_verified_facts.json`):** **`122` verified atomic facts** across **`24 / 67` enterprise products** (`0` rate-limit errors with dual-key Gemini `GEMINI_API_KEY` + `GEMINI_API_KEY_2`).
+  - Top verified products: `delinea-secret-server` (15+), `google-workspace-ent` (11), `cisco-duo-umbrella` (10), `slack-pro` (10), `sophos-intercept-x` (8), `cisco-webex-suite` (6), `abnormal-email-security` (5), `zoom-workplace-phone` (5), `checkpoint-harmony-endpoint` (4), `okta-zscaler-stack` (4), plus 14 additional products.
+- **Autonomous Official Doc Discovery (`scripts/lib/doc_discovery.py`):**
+  - Stage 2B automatically discovers 1-hop same-publisher technical documentation links scored against unverified atomic feature names, percent-encodes paths, skips `/tags/` & login routes, and persists to `db/autonomous_discovered_sources.json` (**`165` discovered feature docs** across `45+` products).
+- **Hybrid Official PDF Datasheet Ingestion + Freshness Gate (`scripts/capagraph_agent_pipeline.py`):**
+  - Pipeline supports both `text/html` and `application/pdf` (via `pypdf`, up to `6 MB`, extracting up to 25 pages + PDF `/ModDate` and HTTP `Last-Modified` freshness metadata).
+  - **20+ Broken/Blocked Catalog URLs Fixed + 4 Previously Blocked Vendors Rescued with Live, Fresh Official Sources:**
+    - `cohesity-dataprotect-m365` → `docs.cohesity.com` Alta SaaS Protection HTML doc (`HTTP 200`, `robots=True`)
+    - `digital-guardian-dlp` → `static.fortra.com` official PDF datasheet (`HTTP 200`, `robots=True`, `/ModDate: 2025-11-04`, `5,399` chars)
+    - `omnissa-ws1` → `developer.omnissa.com` official Workspace ONE PDF guide (`HTTP 200`, `robots=True`, `/ModDate: 2025-03-17`, `44,399` chars)
+    - `eight-by-eight-voice` → `cdn.8x8.com` official 8x8 Voice for Microsoft Teams PDF datasheet (`HTTP 200`, `robots=True`, `/ModDate: 2024-01-24`, `Last-Modified: 2025-08-15`, `5,232` chars)
+  - **Freshness Rejection Example (Zero Stale Data):** `go.sentinelone.com` hosts an open SentinelOne PDF, but its `/ModDate` is `2020-08-26` (stale); it was intentionally rejected rather than citing outdated 2020 product specs.
+- **Transparent Publisher-Restricted UI (`db/autonomous_source_status.json` + `src/lib/product-feature-evidence.ts`):**
+  - Pipeline writes per-product source health (`ok`, `robots_disallowed`, `http_403`, `http_429`, `js_only`, `source_removed`, `documentType`, `pdfModDate`) to `db/autonomous_source_status.json` on every run.
+  - Both `LicensingWorkbench.tsx` and `CompareDetailView.tsx` surface:
+    - Verified evidence counts & sorting in the **"Rakip Seç"** dropdown (`Sophos — Intercept X (8/21 ✓)` at top; `(Bot kısıtlı)` / `(PDF)` badges where applicable).
+    - Explicit **"Üretici bot erişimini kısıtlıyor" / "Publisher restricts bot access"** banners with exact status code (`http_429` for `SentinelOne`, `js_only` for `Symantec DLP / Broadcom`) and a direct link to the official vendor page.
 
-> **Important Design Principle for Future Agents/Codex:** Never introduce features that require manual human maintenance or manual JSON editing when an automated pipeline, official feed, or self-validating gate can handle it. Any new automation must respect the 3 Hard Gates and preserve zero-touch operation.
+### D. Codex Audit & Next-Step Verification Checklist
+When handing off to **Codex**, ask it to audit and verify these exact items:
+1. **Verify Live Dual-Key Sweeps & Remaining Discovered Docs:** Confirm `capagraph-autonomous-agents.yml` runs cleanly with `pypdf` installed, extracts facts from the 3 newly linked PDFs (`omnissa-ws1`, `digital-guardian-dlp`, `eight-by-eight-voice`) and `cohesity-dataprotect-m365`, and continues sweeping the remaining unexamined URLs in `db/autonomous_discovered_sources.json`.
+2. **Audit `cyberark-pam` Primary URL (`source_removed`):** Check why `cyberark-pam`'s primary URL returned `source_removed` during the latest watcher scan and replace with a live `HTTP 200` `docs.cyberark.com` page if moved.
+3. **Inspect Quarantined Claims (`db/autonomous_quarantine_log.json`):** Audit why valid-looking claims on reachable docs occasionally fail Critic verification (`claim-not-verified`) — check whether increasing the Extractor/Critic context window or normalizing dynamic page hashes (CSRF/timestamps) improves promotion rate without relaxing zero-hallucination rules.
+4. **End-to-End Portal & Compliance Check:** Run the mandatory verification suite (`Section 9`) and verify `/`, `/compare/sentinelone-singularity-vs-microsoft-365`, `/compare/symantec-dlp-vs-microsoft-365`, and `/compare/omnissa-ws1-vs-microsoft-365` render the hybrid PDF and bot-restricted banners cleanly in both TR and EN.
+
+### E. The 4 Autonomous Agents & 3 Mandatory Hard Gates (`scripts/autonomous_orchestrator.py`)
+1. **Agent 1:** `scripts/ingest_microsoft_official_catalog.py` (`620` SKUs, `796` Service Plans, `2,420` Roadmap items) + `scripts/generate_ontology_subfeatures.py`.
+2. **Agent 2 & 3:** `scripts/capagraph_agent_pipeline.py` (SHA-256 HTML+PDF Watcher, Stage 2B Official Doc Discovery, `autonomous_source_status.json` emitter, Dual-Key Gemini Extractor & Literal-Quote Critic).
+3. **Agent 4:** `scripts/auto_onboard_vendor_agent.py` (Demand-queue vendor onboarding).
+4. **Hard Gates (`autoDeployApproved: true` required):**
+   - **Gate A:** `scripts/compliance_ci_gate.py` (`67` policies, `191` HTTPS citations, `0` violations)
+   - **Gate B:** `scripts/run_accuracy_benchmark.py` (`115/115` = 100%)
+   - **Gate C:** `scripts/verify_milp_solver.py` (`25/25` = 100%)
+   - **Product Evidence Suite:** `python3 -m unittest scripts/tests/test_product_evidence.py` (`8/8`)
+   - **Build Gate:** `npx tsc --noEmit && npm run lint && npm run build`
+5. **Zero-Touch Loop:** Daily `03:15 UTC` cron → auto-commit `db/` → reusable `capagraph-azure-deploy.yml` job rolls out new revision live to `https://capagraph.com`.
 
 ---
 
@@ -185,17 +213,19 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 ## 8. CI/CD, Secrets & Deployment
 
 ### GitHub Actions Workflows (`.github/workflows/`)
-1. `capagraph-azure-deploy.yml` — Triggered on push to `main`. OIDC login → Bicep/infra resolve (preserving custom domain TLS) → ACR build → PostgreSQL schema/seed → ACA rollout → `/api/health` smoke test.
-2. `capagraph-ci.yml` — TypeScript, ESLint, Next.js build, compliance gate, accuracy & MILP benchmarks.
-3. `capagraph-autonomous-agents.yml` — Daily `03:15 UTC` autonomous orchestrator (`scripts/autonomous_orchestrator.py`).
+1. `capagraph-azure-deploy.yml` — Triggered on push to `main` or called as reusable workflow from `capagraph-autonomous-agents.yml`. OIDC login → Bicep/infra resolve (preserving custom domain TLS) → ACR build → PostgreSQL schema/seed → ACA rollout → `/api/health` smoke test.
+2. `capagraph-ci.yml` — TypeScript, ESLint, Next.js build, compliance gate, product evidence unit tests, accuracy & MILP benchmarks.
+3. `capagraph-autonomous-agents.yml` — Daily `03:15 UTC` autonomous orchestrator (`scripts/autonomous_orchestrator.py`) + auto-commit + automatic Azure deploy.
 4. `official-docs-sync.yml` — Official Microsoft SKU & roadmap sync.
 5. `capagraph-custom-domain.yml` — Custom domain TLS binding helper.
 
-### Required GitHub Repository Secrets (Names Only — Never Commit Values)
-- Azure OIDC: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
-- Database: `DATABASE_URL` (or provisioned via ACA secret)
-- Microsoft Graph Mail: `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`
-- Optional Admin Dispatch: `ADMIN_DISPATCH_SECRET`
+### Configured GitHub Repository Secrets (Names Only — Never Commit Values)
+- **Azure OIDC:** `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
+- **Database:** `POSTGRES_ADMIN_PASSWORD` / `DATABASE_URL`
+- **Autonomous LLM Extraction (Active):** `GEMINI_API_KEY`, `GEMINI_API_KEY_2`
+- **Optional Extra LLM Providers:** `OPENAI_API_KEY`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`
+- **Microsoft Graph Mail (Active):** `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`
+- **Optional Admin Dispatch:** `ADMIN_DISPATCH_SECRET`
 
 ---
 
@@ -205,9 +235,11 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 # TypeScript + Lint + Production Build (Mandatory before push)
 npx tsc --noEmit && npm run lint && npm run build
 
-# Python Quality & Accuracy Gates
+# Python Quality, Product Evidence & Accuracy Gates
+python3 -m unittest scripts/tests/test_product_evidence.py
 npm run check:compliance
 npm run test:accuracy
 npm run test:milp
 ```
+
 

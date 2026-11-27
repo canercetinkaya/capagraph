@@ -14,6 +14,8 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import html
+import http.client
+import io
 import json
 import re
 import sys
@@ -29,6 +31,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from lib.doc_discovery import extract_candidate_links, merge_discovered_sources  # noqa: E402
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
 
@@ -39,6 +42,7 @@ PRIVATE_EVIDENCE_DIR = ROOT / ".internal_evidence_vault"
 WATCHLIST_SNAPSHOT_FILE = ROOT / "db" / "official_watchlist_snapshot.json"
 VERIFIED_FACTS_FILE = ROOT / "db" / "autonomous_verified_facts.json"
 QUARANTINE_FILE = ROOT / "db" / "autonomous_quarantine_log.json"
+SOURCE_STATUS_FILE = ROOT / "db" / "autonomous_source_status.json"
 
 
 class PolicyViolationError(RuntimeError):
@@ -99,15 +103,47 @@ def copyright_similarity_guard(fact_summary: str, raw_source_text: str) -> bool:
     return longest.size <= 95
 
 
+def _extract_pdf_text(raw: bytes, max_pages: int = 25) -> tuple[str, str]:
+    """Extract clean text and modification date from an official vendor PDF datasheet."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return "", ""
+    try:
+        reader = PdfReader(io.BytesIO(raw))
+        chunks = [(page.extract_text() or "") for page in reader.pages[:max_pages]]
+        text = re.sub(r"\s+", " ", " ".join(chunks)).strip()
+        meta = reader.metadata or {}
+        raw_mod = str(meta.get("/ModDate") or meta.get("/CreationDate") or "")
+        # Normalize PDF date D:YYYYMMDD... -> YYYY-MM-DD
+        m = re.search(r"D:(\d{4})(\d{2})(\d{2})", raw_mod)
+        mod_iso = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+        return text, mod_iso
+    except Exception:
+        return "", ""
+
+
+def _classify_http_reason(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        if exc.code == 403:
+            return "http_403"
+        if exc.code == 429:
+            return "http_429"
+        if exc.code in (404, 410):
+            return "source_removed"
+        return f"http_{exc.code}"
+    return "fetch_error"
+
+
 def _fetch_single_official_source(
     url: str, host_map: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
     pol = host_map.get(parsed.netloc)
     if parsed.scheme != "https" or not pol:
-        return {"url": url, "ok": False, "reason": "unregistered_host"}
+        return {"url": url, "ok": False, "access_status": "unregistered_host", "reason": "unregistered_host"}
     if not check_live_robots_txt(url):
-        return {"url": url, "ok": False, "reason": "robots_disallowed"}
+        return {"url": url, "ok": False, "access_status": "robots_disallowed", "reason": "robots_disallowed"}
 
     try:
         req = urllib.request.Request(
@@ -115,20 +151,33 @@ def _fetch_single_official_source(
             headers={"User-Agent": "CapagraphBot/1.0 (+https://capagraph.com/bot-policy)"},
         )
         opener = urllib.request.build_opener(OfficialSourceRedirect(host_map, pol))
-        with opener.open(req, timeout=12) as resp:
-            if resp.headers.get_content_type() not in {"text/html", "application/xhtml+xml", "text/plain"}:
-                return {"url": url, "ok": False, "reason": "unsupported_document_type"}
-            raw = resp.read(3_000_001)
-            if len(raw) > 3_000_000:
-                return {"url": url, "ok": False, "reason": "document_too_large"}
-            raw_html = raw.decode("utf-8", errors="replace")
+        with opener.open(req, timeout=15) as resp:
+            ctype = resp.headers.get_content_type()
+            last_modified = resp.headers.get("Last-Modified", "")
+            is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
+            if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
+                return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
+            max_bytes = 6_000_000 if is_pdf else 3_000_000
+            raw = resp.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
 
-        cleaned = re.sub(
-            r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.DOTALL | re.I
-        )
-        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
-        cleaned = re.sub(r"\s+", " ", html.unescape(cleaned)).strip()
+        raw_html = ""
+        pdf_mod_date = ""
+        if is_pdf:
+            cleaned, pdf_mod_date = _extract_pdf_text(raw)
+            if not cleaned:
+                return {"url": url, "ok": False, "access_status": "pdf_extract_empty", "reason": "pdf_extract_empty"}
+        else:
+            raw_html = raw.decode("utf-8", errors="replace")
+            cleaned = re.sub(
+                r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.DOTALL | re.I
+            )
+            cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+            cleaned = re.sub(r"\s+", " ", html.unescape(cleaned)).strip()
+
         sha256 = hashlib.sha256(cleaned.encode("utf-8")).hexdigest()
+        access_status = "js_only" if (not is_pdf and len(cleaned) < 200) else "ok"
 
         changed = (url in prev_hashes) and (prev_hashes[url] != sha256)
         is_new = url not in prev_hashes
@@ -146,6 +195,10 @@ def _fetch_single_official_source(
         return {
             "url": url,
             "ok": True,
+            "access_status": access_status,
+            "document_type": "pdf" if is_pdf else "html",
+            "last_modified": last_modified,
+            "pdf_mod_date": pdf_mod_date,
             "vendor": pol["vendorSlug"],
             "content_usage": pol["contentUsagePolicy"],
             "topic": f"{pol['legalName']} ({parsed.path[:55] or '/'})",
@@ -153,19 +206,25 @@ def _fetch_single_official_source(
             "changed": changed,
             "is_new": is_new,
             "cleaned_text": cleaned,
+            "raw_html": raw_html,
             "archive_rel": archive_rel,
             "checked_at": datetime.now(timezone.utc).isoformat(),
         }
     except PolicyViolationError as exc:
-        return {"url": url, "ok": False, "reason": str(exc)}
-    except OSError as exc:
-        if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 410):
-            return {"url": url, "ok": False, "reason": "source_removed"}
+        return {"url": url, "ok": False, "access_status": str(exc), "reason": str(exc)}
+    except (OSError, ValueError, http.client.HTTPException) as exc:
+        status_code = _classify_http_reason(exc)
+        if status_code == "source_removed":
+            return {"url": url, "ok": False, "access_status": "source_removed", "reason": "source_removed"}
         # An unavailable response can retain the last hash, never a fresh verification timestamp.
         if url in prev_hashes:
             return {
                 "url": url,
                 "ok": True,
+                "access_status": status_code,
+                "document_type": "pdf" if parsed.path.lower().endswith(".pdf") else "html",
+                "last_modified": "",
+                "pdf_mod_date": "",
                 "vendor": pol["vendorSlug"],
                 "content_usage": pol["contentUsagePolicy"],
                 "topic": f"{pol['legalName']} (Cached Hash — {type(exc).__name__})",
@@ -176,7 +235,7 @@ def _fetch_single_official_source(
                 "archive_rel": "",
                 "checked_at": datetime.now(timezone.utc).isoformat(),
             }
-        return {"url": url, "ok": False, "reason": str(exc)[:120]}
+        return {"url": url, "ok": False, "access_status": status_code, "reason": str(exc)[:120]}
 
 
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
@@ -185,7 +244,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         max_extractions_per_run = max(1, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "40")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     products = read_products(ROOT)
-    bindings = binding_index(products)
+    bindings = binding_index(products, ROOT)
     node_names = {node["id"]: node["name"]["en"] for node in ontology["nodes"]}
     feature_sets = {
         product_id: {
@@ -196,6 +255,10 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         for product_id, product in products.items()
     }
     host_map = build_policy_host_map()
+    vendor_hosts: dict[str, set[str]] = {}
+    for host, pol in host_map.items():
+        if pol.get("contentUsagePolicy") != "metadata_link_only":
+            vendor_hosts.setdefault(pol["vendorSlug"], set()).add(host)
     slas = {pol["vendorSlug"]: pol["freshnessSlaDays"] for pol in host_map.values()}
     all_urls = list(dict.fromkeys([*extract_all_catalog_urls(), *bindings]))
 
@@ -209,7 +272,13 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         except Exception:
             pass
 
-    # Stage 1 & 2: Concurrent Watcher across all catalog URLs
+    previous = json.loads(VERIFIED_FACTS_FILE.read_text(encoding="utf-8")) if VERIFIED_FACTS_FILE.exists() else {}
+    verified_nodes_by_prod: dict[str, set[str]] = {}
+    for f in previous.get("facts", []):
+        if f.get("supportLevel") in {"full", "partial", "none"}:
+            verified_nodes_by_prod.setdefault(f.get("productId", ""), set()).add(f.get("capabilityNodeId", ""))
+
+    # Stage 1 & 2: Concurrent Watcher across all catalog + discovered URLs
     fetched_results: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         futures = [
@@ -218,6 +287,50 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         ]
         for fut in concurrent.futures.as_completed(futures):
             fetched_results.append(fut.result())
+
+    # Stage 2B: Autonomous Official Doc Discovery (1-hop same-publisher feature docs)
+    existing_url_set = set(all_urls)
+    discovered_candidates: list[dict[str, Any]] = []
+    for res in fetched_results:
+        if not res.get("ok") or not res.get("raw_html") or res.get("content_usage") == "metadata_link_only":
+            continue
+        url = res["url"]
+        pids = bindings.get(url, set())
+        if len(pids) != 1:
+            continue
+        pid = next(iter(pids))
+        allowed_hosts = vendor_hosts.get(res["vendor"], set())
+        if not allowed_hosts:
+            continue
+        verified_set = verified_nodes_by_prod.get(pid, set())
+        unverified_names = [
+            fname for nid, fname in feature_sets.get(pid, {}).items() if nid not in verified_set
+        ]
+        if not unverified_names:
+            continue
+        for item in extract_candidate_links(
+            url, res["raw_html"], allowed_hosts, unverified_names, existing_url_set, max_per_source=3
+        ):
+            discovered_candidates.append({
+                "productId": pid,
+                "url": item["url"],
+                "score": item["score"],
+                "anchor": item["anchor"],
+                "discoveredFrom": url,
+            })
+
+    discovered_meta = merge_discovered_sources(ROOT, discovered_candidates, set(products.keys()), max_per_product=4)
+    bindings = binding_index(products, ROOT)
+    newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
+    if newly_discovered_urls:
+        all_urls.extend(newly_discovered_urls)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            extra_futures = [
+                pool.submit(_fetch_single_official_source, u, host_map, prev_hashes)
+                for u in newly_discovered_urls
+            ]
+            for fut in concurrent.futures.as_completed(extra_futures):
+                fetched_results.append(fut.result())
 
     # Sort deterministically by URL order
     url_order = {u: i for i, u in enumerate(all_urls)}
@@ -253,7 +366,43 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         encoding="utf-8",
     )
 
-    previous = json.loads(VERIFIED_FACTS_FILE.read_text(encoding="utf-8")) if VERIFIED_FACTS_FILE.exists() else {}
+    result_by_url = {r["url"]: r for r in fetched_results}
+    product_source_status: dict[str, dict[str, Any]] = {}
+    for pid, prod in sorted(products.items()):
+        sources = list(prod.get("sources") or [])
+        matched = [result_by_url[u] for u in sources if u in result_by_url]
+        ok_res = next((r for r in matched if r.get("access_status") == "ok"), None)
+        res = ok_res or (matched[0] if matched else {})
+        primary_url = res.get("url") or (sources[0] if sources else "")
+        product_source_status[pid] = {
+            "officialUrl": primary_url,
+            "accessStatus": res.get("access_status", "unknown"),
+            "documentType": res.get("document_type", "pdf" if primary_url.lower().endswith(".pdf") else "html"),
+            "lastModified": res.get("last_modified", ""),
+            "pdfModDate": res.get("pdf_mod_date", ""),
+            "extractedChars": len(res.get("cleaned_text", "")),
+            "reason": res.get("reason", ""),
+            "checkedAt": res.get("checked_at", datetime.now(timezone.utc).isoformat()),
+        }
+    SOURCE_STATUS_FILE.write_text(
+        json.dumps(
+            {
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+                "totalProducts": len(product_source_status),
+                "restrictedCount": sum(
+                    1
+                    for s in product_source_status.values()
+                    if s["accessStatus"] in {"robots_disallowed", "http_403", "http_429", "js_only"}
+                ),
+                "products": product_source_status,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
     snapshot, quarantined_items = reconcile_evidence(
         previous, fetched_results, bindings, products, feature_sets, node_names, slas,
         datetime.now(timezone.utc), max_extractions_per_run, call_structured_llm, copyright_similarity_guard,
@@ -275,6 +424,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
 
     summary = {
         "totalCatalogUrlsWatched": len(all_urls),
+        "discoveredFeatureDocs": discovered_meta["totalDiscoveredSources"],
         "reachableUrlsVerified": len(watchlist_sources),
         "changedDocsDetected": sum(1 for r in watchlist_sources if r["changed_since_last_run"]),
         "totalAutoVerifiedFacts": snapshot["totalVerifiedFacts"],

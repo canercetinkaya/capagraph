@@ -4,7 +4,10 @@ import React from "react";
 import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
-import type { ProductFeatureLevel } from "@/lib/product-feature-evidence";
+import {
+  getProductSourceStatus,
+  type ProductFeatureLevel,
+} from "@/lib/product-feature-evidence";
 
 interface Props {
   model: ComparisonPageModel;
@@ -15,6 +18,10 @@ export default function CompareDetailView({ model, totalCount }: Props) {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
   const { competitor } = model;
+  const sourceStatus = getProductSourceStatus(competitor.id);
+  const verifiedSubCount = model.relevantSubFeatures.filter(
+    (sf) => sf.competitorLevel !== "unverified"
+  ).length;
 
   const formatBadge = (level: ProductFeatureLevel) => {
     if (level === "unverified") return t.compare.evidenceUnverified;
@@ -111,6 +118,65 @@ export default function CompareDetailView({ model, totalCount }: Props) {
               <p className="panel-subtitle">{t.compare.evidenceExplanation}</p>
             </div>
           </div>
+
+          {sourceStatus?.isPublisherRestricted && verifiedSubCount === 0 && (
+            <div
+              style={{
+                padding: "0.65rem 0.9rem",
+                marginBottom: "0.85rem",
+                borderRadius: "8px",
+                background: "hsl(39, 70%, 96%)",
+                border: "1px solid hsl(39, 55%, 82%)",
+                fontSize: "0.82rem",
+                color: "hsl(30, 35%, 26%)",
+                lineHeight: 1.5,
+              }}
+            >
+              <strong>
+                {isTr
+                  ? "Üretici bot erişimini kısıtlıyor"
+                  : "Publisher restricts bot access"}
+              </strong>{" "}
+              ({sourceStatus.accessStatus}):{" "}
+              {isTr
+                ? `${competitor.vendor} resmi teknik dokümanlarında otomatik tarama erişimini kısıtladığı için Capagraph tahmin üretmez. Resmi üretici sayfasını doğrudan inceleyebilirsiniz:`
+                : `${competitor.vendor} restricts automated crawler access on its official documentation, so Capagraph never guesses unverified claims. Inspect the official page directly:`}{" "}
+              <a
+                href={competitor.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="doc-link"
+              >
+                {competitor.vendor} ↗
+              </a>
+            </div>
+          )}
+
+          {sourceStatus?.documentType === "pdf" && !sourceStatus.isPublisherRestricted && (
+            <div
+              style={{
+                padding: "0.5rem 0.85rem",
+                marginBottom: "0.85rem",
+                borderRadius: "8px",
+                background: "hsl(214, 65%, 97%)",
+                border: "1px solid hsl(214, 45%, 86%)",
+                fontSize: "0.8rem",
+                color: "hsl(217, 33%, 25%)",
+              }}
+            >
+              {isTr
+                ? `Resmi Üretici PDF Datasheet kaynağı bağlı${sourceStatus.pdfModDate ? ` (Doküman tarihi: ${sourceStatus.pdfModDate})` : ""}: `
+                : `Backed by official vendor PDF datasheet${sourceStatus.pdfModDate ? ` (Document date: ${sourceStatus.pdfModDate})` : ""}: `}
+              <a
+                href={sourceStatus.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="doc-link"
+              >
+                PDF ↗
+              </a>
+            </div>
+          )}
 
           <div className="matrix-scroll">
             <table className="matrix-table">
