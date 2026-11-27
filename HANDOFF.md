@@ -20,7 +20,46 @@
 
 ---
 
-## 2. Tech Stack & Critical Platform Rules
+## 2. Project Story: How We Started · What We Built · What We Will Do Next
+
+### A. How We Started (Origin & Problem Statement)
+- The project started as **M365-Plans** with a concrete pain point: Microsoft 365 licensing matrices (Enterprise, Business, Frontline, Education, EEA, plus 50+ add-ons and overlapping third-party SaaS tools) are fragmented, frequently outdated, and heavily biased toward static PDFs or sales pitches.
+- We evolved it into **Capagraph (`capagraph.com`)** — a **source-verified, mathematically optimized, zero-touch autonomous Enterprise Capability Graph** that answers three core questions with official Microsoft documentation proof:
+  1. *What exact capabilities and Service Plans are included in each Microsoft 365 SKU and add-on?*
+  2. *Which third-party enterprise tools (Slack, Zoom, Okta, CrowdStrike, Proofpoint, etc.) overlap with or beat M365?*
+  3. *What is the mathematically optimal multi-persona license mix (BoM) for a given organization without EA cliff traps or over-licensing?*
+
+### B. Complete Chronology — What We Built (Phase 0 → v8.0)
+| Phase / Release | Key Deliverables Shipped |
+| :--- | :--- |
+| **Phase 0 (`ff3f809`)** | Core Capability Graph ontology, 24 Tier-A vendors, PostgreSQL 16 schema/seed layer, and initial 105-question accuracy benchmark. |
+| **Phase 1 (`v0.5.0`)** | Programmatic SEO `/compare` & `/compare/[slug]` routes, user demand-signal queue, shareable scenarios, and PDF export. |
+| **Phase 2 (`v0.6.0`)** | Exact Piecewise-TUM **MILP License Solver** (`25/25` verification suite), neuro-symbolic Source-Grounded Advisor, MCP v1.2, and evidence audit queue. |
+| **Phase 3 (`v1.0.0` – `v1.1.0`)** | Graph `subscribedSkus` tenant audit, CSP partner portfolio, ISV portal, MCP v1.3, GitHub Actions CI, expansion to 34 Tier-A vendors, 35 policies, and `115/115` (100%) accuracy benchmark. |
+| **Autonomous Core (`v1.2.0`)** | Zero-touch 24/7 4-Agent Autonomous Orchestrator (`autonomous_orchestrator.py`), GitHub Models (`gpt-4o-mini`) + Gemini + Azure OpenAI router, and daily `03:15 UTC` cron sync. |
+| **Azure Cloud & TLS** | Standalone Next.js 16 Dockerfile, scale-to-zero Azure Container Apps Bicep, passwordless OIDC deployment, batched `<3s` PostgreSQL seeding, and automated free Managed TLS binding for `capagraph.com` & `www.capagraph.com`. |
+| **UX Evolution (`v2.0` – `v5.1`)** | Evolved from guided configurator (`v2.0`) → unified single-screen matrix (`v3.0`) → 52 atomic sub-features & 67 competitors (`v4.0`) → full-capacity **196 atomic sub-features** + live `/updates` center (`v5.0`) → pure capability & license BoM default with opt-in multi-currency cost simulation (`v5.1`). |
+| **Neutral Split & Regimes (`v6.0` – `v7.0`)** | Separated neutral Capability Matrix (`/`) from Persona Planner (`/planner`), eliminated Business Premium default bias, added EEA/Education licensing regimes, inline M365 Roadmap badges, Tenant CSV Audit, and Executive Decision Brief. |
+| **Add-ons, i18n, Brand & Mobile (`v7.1` – `v7.4`)** | Expanded Add-on Eligibility & Step-Up Matrix to **54 official SKUs** (`v7.1`); unified **6-language i18n** (`EN · TR · DE · FR · ES · PT`) with browser auto-detection (`v7.2`); Concept 1 vector brand identity, `IBM Plex Sans` + `JetBrains Mono`, Deep Navy + Electric Cobalt palette, OG image & JSON-LD (`v7.3`); mobile-first `375px` responsive architecture (`v7.4`). |
+| **Graph Mail Engine (`v7.5`)** | Provisioned `hello@capagraph.com` & `updates@capagraph.com` on `cnrctnky.onmicrosoft.com` with least-privilege Exchange RBAC, OAuth2 Graph `sendMail`, `/contact`, newsletter subscribe/unsubscribe/dispatch, Executive Brief email, SPF + DKIM + DMARC (`100% pass`), RFC 2369 `List-Unsubscribe` (`String 0x1045`), and deliverability-tuned HTML templates. |
+| **Ultra-Clean Edition (`v8.0`)** | Floating Deep Navy Pill Navigation + animated 2-bar mobile burger, 2-tab Matrix switch (`196` Capabilities | `54` Add-on SKUs), single-row calm toolbar with collapsible filter drawer, and deduplication of repeated fallback text. |
+
+### C. What We Will Do Next (Strategic Roadmap)
+- **Immediate / Short-Term (Quality & Polish):**
+  1. **Deep Editorial Deduplication:** Audit `src/data/subfeatures.generated.ts`, `src/data/catalog.ts`, and `/compare/[slug]` to replace any remaining generic/template sentences with unique, concrete technical differentiators per vendor and sub-feature.
+  2. **UI Modularization & Polish:** Refactor the monolithic `114 KB` `src/components/LicensingWorkbench.tsx` into clean, maintainable sub-components and refine visual whitespace, table density, and `375px` mobile ergonomics.
+  3. **100% 6-Language Coverage Audit:** Sweep all components (`/planner`, `TenantCsvAuditPanel`, `ExecutiveDecisionBriefPanel`, `AddonEligibilityMatrix`) to eliminate any remaining hardcoded English/TR-only strings.
+- **Mid-Term (Full End-to-End Automation):**
+  4. **Autonomous Newsletter Dispatch:** Wire `capagraph-autonomous-agents.yml` to automatically call `POST /api/newsletter/dispatch` (using `ADMIN_DISPATCH_SECRET`) whenever real Microsoft SKU or Roadmap changes are verified.
+  5. **Automated E2E & Visual Regression Suite:** Add Playwright smoke tests for `/`, `/planner`, `/compare/[slug]`, `/updates`, `/contact`, and `375px` mobile viewports in CI.
+  6. **Mail Reputation Warm-Up:** Complete 7-day domain warm-up on `capagraph.com` so Outlook.com consumer `SCL` drops from `6` to `1` (SPF/DKIM/DMARC/List-Unsubscribe already pass 100%).
+- **Long-Term (Platform Growth):**
+  7. **Autonomous Vendor Expansion:** Continuously onboard new enterprise software vendors requested via `/api/demand-signal` through `auto_onboard_vendor_agent.py` under the 3 Hard Gates.
+  8. **Live Tenant Graph Integration (Read-Only):** Optional Microsoft Graph OAuth consent flow for direct read-only `subscribedSkus` & usage waste analysis in `/planner` alongside CSV audit.
+
+---
+
+## 3. Tech Stack & Critical Platform Rules
 
 | Layer | Technology |
 | :--- | :--- |
@@ -41,7 +80,7 @@
 
 ---
 
-## 3. Visual Brand System (`v7.3` + `v8.0 Ultra-Clean`)
+## 4. Visual Brand System (`v7.3` + `v8.0 Ultra-Clean`)
 
 - **Palette:**
   - Deep Navy: `#0F172A` (primary brand surface, floating pill nav, dark badges)
@@ -56,7 +95,7 @@
 
 ---
 
-## 4. Repository Structure & Key Files
+## 5. Repository Structure & Key Files
 
 ### Pages (`src/app/`)
 - `/` (`src/app/page.tsx`) — Main Capagraph Licensing Workbench (`LicensingWorkbench.tsx` + `AddonEligibilityMatrix.tsx`).
@@ -94,7 +133,7 @@
 
 ---
 
-## 5. Zero-Touch Autonomous Multi-Agent Architecture ("Everything Runs Automatically")
+## 6. Zero-Touch Autonomous Multi-Agent Architecture ("Everything Runs Automatically")
 
 Capagraph is designed as a **Zero-Touch, Self-Validating Autonomous Platform** (`mode: ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS`). Once deployed, **no manual data entry or manual sync is required** — a scheduled 4-agent pipeline + 3 mandatory hard verification gates runs unattended every day at **`03:15 UTC` (`06:15 TRT`)** via `.github/workflows/capagraph-autonomous-agents.yml`.
 
@@ -127,7 +166,7 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 
 ---
 
-## 6. Mail Engine & DNS Status (`capagraph.com`)
+## 7. Mail Engine & DNS Status (`capagraph.com`)
 
 - **Tenant:** `cnrctnky.onmicrosoft.com` (Entra ID App: `Capagraph-Mail-Graph-Sender`, scoped via Exchange Online RBAC strictly to `hello@capagraph.com` and `updates@capagraph.com`).
 - **Setup Script:** `scripts/setup_m365_mail_tenant.ps1` (already executed on tenant; isolates Graph & Exchange in separate `pwsh` processes to prevent MSAL DLL conflicts).
@@ -143,7 +182,7 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 
 ---
 
-## 7. CI/CD, Secrets & Deployment
+## 8. CI/CD, Secrets & Deployment
 
 ### GitHub Actions Workflows (`.github/workflows/`)
 1. `capagraph-azure-deploy.yml` — Triggered on push to `main`. OIDC login → Bicep/infra resolve (preserving custom domain TLS) → ACR build → PostgreSQL schema/seed → ACA rollout → `/api/health` smoke test.
@@ -160,7 +199,7 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 
 ---
 
-## 8. Verification Commands
+## 9. Verification Commands
 
 ```bash
 # TypeScript + Lint + Production Build (Mandatory before push)
@@ -172,11 +211,3 @@ npm run test:accuracy
 npm run test:milp
 ```
 
----
-
-## 9. Potential Next Roadmap Items
-
-1. **Automated Newsletter Dispatch Hook:** Trigger `POST /api/newsletter/dispatch` from `capagraph-autonomous-agents.yml` when real SKU/roadmap changes are detected (requires `ADMIN_DISPATCH_SECRET` secret).
-2. **Domain Warm-up & Gmail/M365 Deliverability Check:** Verify inbox placement on Gmail/corporate M365 and monitor DMARC aggregate reports at `hello@capagraph.com`.
-3. **Continuous Content Enrichment:** Expand vendor-specific sub-feature notes in `src/data/subfeatures.ts` and onboard additional enterprise vendors via `scripts/auto_onboard_vendor_agent.py`.
-4. **End-to-End Automated Tests:** Add Playwright smoke tests covering `/`, `/planner`, `/compare/[slug]`, `/updates`, `/contact`, and mobile `375px` layouts.
