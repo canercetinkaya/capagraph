@@ -1,35 +1,105 @@
 {
-  "updatedAt": "2026-11-27T11:43:44.121709+00:00",
-  "quarantinedCount": 6,
+  "updatedAt": "2026-11-27T11:52:30.328933+00:00",
+  "quarantinedCount": 20,
   "items": [
     {
-      "productId": "slack-pro",
-      "officialSourceUrl": "https://slack.com/pricing",
+      "productId": "avepoint-cloud-backup",
+      "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
       "reason": "extractor-or-critic-unavailable"
     },
     {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://support.google.com/a/answer/9646351",
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-protection",
       "reason": "extractor-or-critic-unavailable"
     },
     {
-      "productId": "cisco-duo-umbrella",
-      "officialSourceUrl": "https://umbrella.cisco.com/products/packages",
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup",
       "reason": "extractor-or-critic-unavailable"
     },
     {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://workspace.google.com/pricing",
+      "productId": "beyondtrust-epm-pra",
+      "officialSourceUrl": "https://www.beyondtrust.com/products/endpoint-privilege-management",
       "reason": "extractor-or-critic-unavailable"
     },
     {
-      "productId": "adobe-acrobat-sign",
-      "officialSourceUrl": "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "reason": "extractor-or-critic-unavailable"
     },
     {
-      "productId": "atlassian-confluence-jira",
-      "officialSourceUrl": "https://www.atlassian.com/enterprise/cloud",
+      "productId": "symantec-dlp",
+      "officialSourceUrl": "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "officialSourceUrl": "https://www.checkpoint.com/harmony/email-office/",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "officialSourceUrl": "https://www.checkpoint.com/harmony/endpoint-security/",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "cloudflare-zero-trust",
+      "officialSourceUrl": "https://www.cloudflare.com/zero-trust/",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "docusign-esign",
+      "officialSourceUrl": "https://www.docusign.com/integrations/microsoft",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/business",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "genesys-cloud-cx",
+      "officialSourceUrl": "https://www.genesys.com/genesys-cloud",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/product/overview",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "officialSourceUrl": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "jamf-pro",
+      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "officialSourceUrl": "https://www.kaspersky.com/Next",
+      "reason": "extractor-or-critic-unavailable"
+    },
+    {
+      "productId": "knowbe4-security-awareness",
+      "officialSourceUrl": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
       "reason": "extractor-or-critic-unavailable"
     }
   ]

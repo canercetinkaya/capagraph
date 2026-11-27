@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27T11:43:42.408138+00:00",
+  "generated_at": "2026-11-27T11:52:29.665036+00:00",
   "total_watched_urls": 124,
-  "reachable_verified_urls": 95,
-  "detected_changes_count": 12,
+  "reachable_verified_urls": 96,
+  "detected_changes_count": 11,
   "sources": [
     {
       "vendor": "microsoft",
@@ -10,7 +10,7 @@
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "sha256": "b303bac9caeed31f8bb5bbf05b4f2e6771b68900592d731bb71383a32a5da9a2",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.096713+00:00"
+      "checked_at": "2026-11-27T11:52:13.944984+00:00"
     },
     {
       "vendor": "microsoft",
@@ -18,7 +18,7 @@
       "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/introducing-new-security-and-compliance-add-ons-for-microsoft-365-business-premi/4449297",
       "sha256": "4b879adfc99fc8fc73ba2c7a3f9fbbabba12ccc08bdf03265857da7bd6f7c252",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.800603+00:00"
+      "checked_at": "2026-11-27T11:52:22.481107+00:00"
     },
     {
       "vendor": "microsoft",
@@ -26,7 +26,7 @@
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description",
       "sha256": "574f9115b669f08e6730f0564fea196c81e2656442b10a131ccab35192b1c435",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.298246+00:00"
+      "checked_at": "2026-11-27T11:52:13.814889+00:00"
     },
     {
       "vendor": "microsoft",
@@ -34,7 +34,7 @@
       "url": "https://learn.microsoft.com/en-us/entra/fundamentals/licensing",
       "sha256": "b0fbbe8a578c02b8d2e2b66e3edd3fa1e93f36ad0f89234a716611422b5e9c06",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.318433+00:00"
+      "checked_at": "2026-11-27T11:52:13.937190+00:00"
     },
     {
       "vendor": "microsoft",
@@ -42,7 +42,7 @@
       "url": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/intune-add-ons",
       "sha256": "c3b4d90349dd0012f8338127e7bc75b541f41a61c413be23e153687c37108b6b",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.802387+00:00"
+      "checked_at": "2026-11-27T11:52:14.336181+00:00"
     },
     {
       "vendor": "microsoft",
@@ -50,7 +50,7 @@
       "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
       "sha256": "755825ee5e609ac81673ef406c64f6dec5c7509d5c1bf52b9e2f7dbff4572a65",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.350159+00:00"
+      "checked_at": "2026-11-27T11:52:14.027049+00:00"
     },
     {
       "vendor": "microsoft",
@@ -58,15 +58,15 @@
       "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type",
       "sha256": "a6abb68a065d1446d84d2f89ae26e3160314601c60de1ff1d6dcc774128f7cc8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.473142+00:00"
+      "checked_at": "2026-11-27T11:52:14.050434+00:00"
     },
     {
       "vendor": "microsoft",
       "topic": "Microsoft Corporation (/en-us/copilot/microsoft-365/microsoft-365-copilot-lice)",
       "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-licensing",
       "sha256": "a59784a3f641ff588f7e405c06e170b61f602667b9e5042e8dc680efc7a44ca1",
-      "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:25.861583+00:00"
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-27T11:52:14.539642+00:00"
     },
     {
       "vendor": "microsoft",
@@ -74,7 +74,7 @@
       "url": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
       "sha256": "b2dfd02f1a69ba98bbe95fd4b07019ccb4595b51c49694285180f05ad7022be8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.770178+00:00"
+      "checked_at": "2026-11-27T11:52:14.211654+00:00"
     },
     {
       "vendor": "microsoft",
@@ -82,7 +82,7 @@
       "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
       "sha256": "ba784b1df031eaf5d5ad401134cb752e7100783b28ed810f2ab529b2596ac9b8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.793987+00:00"
+      "checked_at": "2026-11-27T11:52:14.224974+00:00"
     },
     {
       "vendor": "microsoft",
@@ -90,15 +90,15 @@
       "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels",
       "sha256": "a11d8fd146b73b14ddcdba78c96a463a786cf0f6dd5d492d9f52fe207052e5c4",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:25.962765+00:00"
+      "checked_at": "2026-11-27T11:52:14.279663+00:00"
     },
     {
       "vendor": "microsoft",
       "topic": "Microsoft Corporation (/en-us/purview/ai-m365-copilot)",
       "url": "https://learn.microsoft.com/en-us/purview/ai-m365-copilot",
       "sha256": "6999e42a0af26fe67ddfc5c0f040e5a905a7eb916c607b420e46a3759e459b76",
-      "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:26.078769+00:00"
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-27T11:52:14.305506+00:00"
     },
     {
       "vendor": "microsoft",
@@ -106,7 +106,7 @@
       "url": "https://learn.microsoft.com/en-us/mem/intune/fundamentals/licenses",
       "sha256": "2a92d41b25384873d9fda5c49295380bb38a270393882d2995162b39edf13568",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.261645+00:00"
+      "checked_at": "2026-11-27T11:52:14.729504+00:00"
     },
     {
       "vendor": "microsoft",
@@ -114,7 +114,7 @@
       "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
       "sha256": "60998b2647462c93264624efaa3d955641f4a2de3f8814fcba676d8af7f7b8d6",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.342942+00:00"
+      "checked_at": "2026-11-27T11:52:14.638845+00:00"
     },
     {
       "vendor": "microsoft",
@@ -122,7 +122,7 @@
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-applications-service-description/office-applications-service-description",
       "sha256": "fa302b062cd8187a33e7678ef19b052c7077ae2800936105149ccdd195bfdb96",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.209395+00:00"
+      "checked_at": "2026-11-27T11:52:14.583393+00:00"
     },
     {
       "vendor": "microsoft",
@@ -130,23 +130,23 @@
       "url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
       "sha256": "59c7e14bd0e11a6762b3db3de8d16b4dcf03f19636a401241097f1d9a1abde7d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.362929+00:00"
+      "checked_at": "2026-11-27T11:52:14.677430+00:00"
     },
     {
       "vendor": "slack",
       "topic": "Slack Technologies, LLC (Salesforce) (/pricing)",
       "url": "https://slack.com/pricing",
-      "sha256": "8d59f0e0e496040ab3619db3fc57dc17aac48092fe1be5d93cf6cc211297d245",
-      "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.465008+00:00"
+      "sha256": "418af6c8dbf17eeb3bb3de13360d4128b96b35c2776689a163595b6259f6d8db",
+      "changed_since_last_run": true,
+      "checked_at": "2026-11-27T11:52:14.713481+00:00"
     },
     {
       "vendor": "zoom",
       "topic": "Zoom Communications, Inc. (/en/products/voip-phone/)",
       "url": "https://www.zoom.com/en/products/voip-phone/",
       "sha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:26.905270+00:00"
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-27T11:52:15.317098+00:00"
     },
     {
       "vendor": "veeam",
@@ -154,15 +154,15 @@
       "url": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
       "sha256": "9365f5dfe49005a3b7c0a776d7545ad9cb21a8d7ba873c6b80cf4725e6bfe504",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.798916+00:00"
+      "checked_at": "2026-11-27T11:52:14.947823+00:00"
     },
     {
       "vendor": "jamf",
       "topic": "Jamf Software, LLC (/products/jamf-pro/)",
       "url": "https://www.jamf.com/products/jamf-pro/",
-      "sha256": "3a32905aa742a808a2500ccdb64df719ee6e8979dfabdd85850ecc4963e2d3e7",
-      "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:26.673731+00:00"
+      "sha256": "f963cce729747f72b9528679577d48ca53e7250ae5ec0f0e2d30ffc18e08e814",
+      "changed_since_last_run": true,
+      "checked_at": "2026-11-27T11:52:14.924049+00:00"
     },
     {
       "vendor": "teamviewer",
@@ -170,7 +170,7 @@
       "url": "https://www.teamviewer.com/en/integrations/microsoft-intune/",
       "sha256": "99ca87912d5ab737b47c54cc0f49e2400a5ab191ef7f3ca5dde226f2d0a3dba8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:27.627306+00:00"
+      "checked_at": "2026-11-27T11:52:15.876819+00:00"
     },
     {
       "vendor": "docusign",
@@ -178,7 +178,7 @@
       "url": "https://www.docusign.com/integrations/microsoft",
       "sha256": "02908d32afd1189c83e910528c6c622be78abc42e9617c97fe01722686a10dab",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:27.642691+00:00"
+      "checked_at": "2026-11-27T11:52:15.295683+00:00"
     },
     {
       "vendor": "gtb",
@@ -186,7 +186,7 @@
       "url": "https://gttb.com/endpoint-enterprise-dlp/",
       "sha256": "91253dab0325ecfd62a13788647a8ce4635a9527ba63e03af00c0a8ab8183b79",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:27.409126+00:00"
+      "checked_at": "2026-11-27T11:52:16.079399+00:00"
     },
     {
       "vendor": "crowdstrike",
@@ -194,7 +194,7 @@
       "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
       "sha256": "d615708cabddff642f5b16f5f805ddd55461d13d03647b6c441bfee27d3264af",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:27.754019+00:00"
+      "checked_at": "2026-11-27T11:52:15.494236+00:00"
     },
     {
       "vendor": "okta-zscaler",
@@ -202,7 +202,7 @@
       "url": "https://www.okta.com/products/identity-governance/",
       "sha256": "5be31f355b13994092743d0d36909344a7f8cdb6da2830b852564663156678a2",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:27.785354+00:00"
+      "checked_at": "2026-11-27T11:52:15.952417+00:00"
     },
     {
       "vendor": "okta-zscaler",
@@ -210,15 +210,15 @@
       "url": "https://www.zscaler.com/products-and-solutions/zero-trust-exchange",
       "sha256": "5aa60e9a2fbe304155ed0bc38fb58148cae0857df0b4cff066dd98fe71555fd0",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:28.476573+00:00"
+      "checked_at": "2026-11-27T11:52:16.069121+00:00"
     },
     {
       "vendor": "google-workspace",
       "topic": "Google LLC (/pricing)",
       "url": "https://workspace.google.com/pricing",
-      "sha256": "712e375899b680dbabe88296fd96282b80858a9e55851bd5e92e9a9b7da3bb33",
+      "sha256": "448f2de853409704074d478d6448415fe38f43570fc3fed38b12ae8b07cc2914",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:28.221361+00:00"
+      "checked_at": "2026-11-27T11:52:16.133400+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -226,15 +226,15 @@
       "url": "https://support.google.com/a/answer/9646351",
       "sha256": "c2813ae91541758cb327e23deec2c6352b771836184fd1b8bc54a11297de4ad5",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:28.665927+00:00"
+      "checked_at": "2026-11-27T11:52:16.976966+00:00"
     },
     {
       "vendor": "dropbox",
       "topic": "Dropbox, Inc. (/business)",
       "url": "https://www.dropbox.com/business",
       "sha256": "63858ef844d44869e82f68d7090a49e62552fd7a40b63516197c6d78aed147d3",
-      "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:29.587752+00:00"
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-27T11:52:17.203489+00:00"
     },
     {
       "vendor": "ringcentral",
@@ -242,7 +242,7 @@
       "url": "https://www.ringcentral.com/office/plansandpricing.html",
       "sha256": "f27449df61d2fd75cd87350cff1f9d9702b8b7853e879625d1ebe53deed91dff",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:28.431512+00:00"
+      "checked_at": "2026-11-27T11:52:16.280858+00:00"
     },
     {
       "vendor": "avepoint",
@@ -250,7 +250,7 @@
       "url": "https://www.avepoint.com/products/cloud/backup",
       "sha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:29.407185+00:00"
+      "checked_at": "2026-11-27T11:52:16.267792+00:00"
     },
     {
       "vendor": "adobe",
@@ -258,7 +258,7 @@
       "url": "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
       "sha256": "74718a98aadebb3a175900adc8d6dd0dc73c342dff2fe2e4050319a20e000f3a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:28.920440+00:00"
+      "checked_at": "2026-11-27T11:52:16.454118+00:00"
     },
     {
       "vendor": "uipath",
@@ -266,7 +266,7 @@
       "url": "https://www.uipath.com/",
       "sha256": "c4e4c6669afffea1956e8f4de6df571c451d28aa2bc66fe0baad8ccdcd77027e",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:29.289526+00:00"
+      "checked_at": "2026-11-27T11:52:16.605740+00:00"
     },
     {
       "vendor": "forcepoint",
@@ -274,7 +274,7 @@
       "url": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
       "sha256": "2e1635fd91f4314ae1b1e81cb91d28badac3284cb3ead5620cee58f6f01fd023",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.556277+00:00"
+      "checked_at": "2026-11-27T11:52:17.216146+00:00"
     },
     {
       "vendor": "varonis",
@@ -282,7 +282,7 @@
       "url": "https://www.varonis.com/",
       "sha256": "37c0afc27c9d56f790ed2cdb3641e77afb707c196b144f29735a72021e6cd59a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:29.593992+00:00"
+      "checked_at": "2026-11-27T11:52:17.129087+00:00"
     },
     {
       "vendor": "paloalto",
@@ -290,15 +290,15 @@
       "url": "https://www.paloaltonetworks.com/",
       "sha256": "2a66c8624de6521a7aa7f342e7438799f468871fbe45c5d9ba282231bbbf24ec",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.183108+00:00"
+      "checked_at": "2026-11-27T11:52:17.776840+00:00"
     },
     {
       "vendor": "proofpoint",
-      "topic": "Proofpoint, Inc. (/us/products/email-protection)",
+      "topic": "Proofpoint, Inc. (Cached Hash — TimeoutError)",
       "url": "https://www.proofpoint.com/us/products/email-protection",
       "sha256": "38d554b6c6ae1d98c7141caeb54ce818f78b348660be36ab84df80eb605cc7b0",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.227771+00:00"
+      "checked_at": "2026-11-27T11:52:29.663911+00:00"
     },
     {
       "vendor": "netskope",
@@ -306,7 +306,7 @@
       "url": "https://www.netskope.com/products/security-service-edge",
       "sha256": "fedbb78fb158fa4bb5db9fd8edc7c2c38b142cc844660898f339b426d1e898f2",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.658189+00:00"
+      "checked_at": "2026-11-27T11:52:17.726844+00:00"
     },
     {
       "vendor": "netskope",
@@ -314,15 +314,15 @@
       "url": "https://www.netskope.com/products/data-loss-prevention",
       "sha256": "d46980b7e20f4a6de1ae4f9aa2e3ec5877adde8d031a8ce685b07a3ca50f9ee5",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:30.592931+00:00"
+      "checked_at": "2026-11-27T11:52:17.916764+00:00"
     },
     {
       "vendor": "mimecast",
       "topic": "Mimecast Services Limited (/products/email-security-with-targeted-threat-protectio)",
       "url": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "sha256": "7e085e59ad1107c451e10b31164562a389e8cc8756275204b7674dd5b1be1485",
+      "sha256": "b0290ac9eca9f50ee1b2082c5c4c2f6a197d53be581f505b6297876f59d63320",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:31.338072+00:00"
+      "checked_at": "2026-11-27T11:52:18.583552+00:00"
     },
     {
       "vendor": "sailpoint",
@@ -330,7 +330,7 @@
       "url": "https://www.sailpoint.com/products/identity-security-cloud",
       "sha256": "c0244c50f7ce1b39e45f235c5b95c3c5c93cc5e8fc5b84accfbcaeddb9395f16",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.266674+00:00"
+      "checked_at": "2026-11-27T11:52:18.884641+00:00"
     },
     {
       "vendor": "sophos",
@@ -338,7 +338,7 @@
       "url": "https://www.sophos.com/en-us/products/endpoint-antivirus",
       "sha256": "02f23c29969853496e8ebb11cbda926c7351a67b73e47c6af514265b455112b3",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.287776+00:00"
+      "checked_at": "2026-11-27T11:52:19.070593+00:00"
     },
     {
       "vendor": "cloudflare",
@@ -346,7 +346,7 @@
       "url": "https://www.cloudflare.com/zero-trust/",
       "sha256": "1304935d2e99664ceb7a0e79e78df510e7a8d3087f4c0476fed4a802c30e6579",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.565877+00:00"
+      "checked_at": "2026-11-27T11:52:19.163572+00:00"
     },
     {
       "vendor": "ninjaone",
@@ -354,7 +354,7 @@
       "url": "https://www.ninjaone.com/endpoint-management/",
       "sha256": "b5318805831e2ef356a208da680fb941843605dce32f70cc4e0c8885d4044cb8",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.425068+00:00"
+      "checked_at": "2026-11-27T11:52:19.263796+00:00"
     },
     {
       "vendor": "atlassian",
@@ -362,7 +362,7 @@
       "url": "https://www.atlassian.com/enterprise/cloud",
       "sha256": "3be0d3a515ed12dcb3b4cdb4167c29d7b94c37b0eee9683c9ae118ae7aade40c",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.911852+00:00"
+      "checked_at": "2026-11-27T11:52:19.738080+00:00"
     },
     {
       "vendor": "notion",
@@ -370,7 +370,7 @@
       "url": "https://www.notion.com/enterprise",
       "sha256": "f8e78123893ea26bcdd883197c437495dcbfeea79bd4a075edc55fe7c3e6f49d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:31.954334+00:00"
+      "checked_at": "2026-11-27T11:52:19.592984+00:00"
     },
     {
       "vendor": "miro",
@@ -378,7 +378,7 @@
       "url": "https://miro.com/enterprise/",
       "sha256": "d081a9110f93522282812499ef32663122c65c3d2d8277b52c0fdea8d660ee21",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.381338+00:00"
+      "checked_at": "2026-11-27T11:52:19.899748+00:00"
     },
     {
       "vendor": "genesys",
@@ -386,7 +386,7 @@
       "url": "https://www.genesys.com/genesys-cloud",
       "sha256": "f1107ea8ccacf18e0b1b34cadea75e63b057c417a3df7d95ff1c00c1889b8e83",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.037787+00:00"
+      "checked_at": "2026-11-27T11:52:20.078116+00:00"
     },
     {
       "vendor": "commvault",
@@ -394,7 +394,7 @@
       "url": "https://www.commvault.com/microsoft-365-backup",
       "sha256": "0c738c2f2709f1b49f146a382182f38f9bfcabff00c809e4dfa2912ab9092c7d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.386697+00:00"
+      "checked_at": "2026-11-27T11:52:20.273251+00:00"
     },
     {
       "vendor": "manageengine",
@@ -402,7 +402,7 @@
       "url": "https://www.manageengine.com/products/desktop-central/",
       "sha256": "126150a034678adca43bde33dfb23fc22da08aff50613e7d90a0d8bea36828df",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.673032+00:00"
+      "checked_at": "2026-11-27T11:52:21.252149+00:00"
     },
     {
       "vendor": "ivanti",
@@ -410,7 +410,15 @@
       "url": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "sha256": "147457d29f4c53ae1608e27184000573d9cb1e60adc70082980d36729f6200e9",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.775151+00:00"
+      "checked_at": "2026-11-27T11:52:20.566054+00:00"
+    },
+    {
+      "vendor": "beyondtrust",
+      "topic": "BeyondTrust Corporation (/products/endpoint-privilege-management)",
+      "url": "https://www.beyondtrust.com/products/endpoint-privilege-management",
+      "sha256": "4c67cbf968b97f4cb465371597c54943c9e22326330b700ecdf0b4d0c8d54fd7",
+      "changed_since_last_run": false,
+      "checked_at": "2026-11-27T11:52:20.734010+00:00"
     },
     {
       "vendor": "qlik",
@@ -418,7 +426,7 @@
       "url": "https://www.qlik.com/us/products/qlik-sense",
       "sha256": "50e0b94685700da90bd6cf0914451b9f07e86297d3254f2a9f6284dfb1e1f646",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:33.275033+00:00"
+      "checked_at": "2026-11-27T11:52:21.072398+00:00"
     },
     {
       "vendor": "asana",
@@ -426,7 +434,7 @@
       "url": "https://asana.com/enterprise",
       "sha256": "b3de8021bed0e05874409d18fc6d968296e70abb31d46aa520efa2164cebdb5b",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:33.186017+00:00"
+      "checked_at": "2026-11-27T11:52:21.298879+00:00"
     },
     {
       "vendor": "monday",
@@ -434,7 +442,7 @@
       "url": "https://monday.com/enterprise",
       "sha256": "1cd1a943ef1e5a692bcf3cc634e7c4fc6067a5c67ed490ffdf57c90a03057116",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:34.487284+00:00"
+      "checked_at": "2026-11-27T11:52:21.700864+00:00"
     },
     {
       "vendor": "smartsheet",
@@ -442,7 +450,7 @@
       "url": "https://www.smartsheet.com/enterprise",
       "sha256": "27f3311920a355e24063dbd54208b1e520f23c26183e94e04d324472dffc428d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:32.906707+00:00"
+      "checked_at": "2026-11-27T11:52:21.619784+00:00"
     },
     {
       "vendor": "broadcom-symantec",
@@ -450,7 +458,7 @@
       "url": "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
       "sha256": "f406d9f7bdd39aa885d7272cbfaadb1a618a010e731f2f44246d422bdd313b2d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:33.066102+00:00"
+      "checked_at": "2026-11-27T11:52:21.778241+00:00"
     },
     {
       "vendor": "glean",
@@ -458,7 +466,7 @@
       "url": "https://www.glean.com/product/overview",
       "sha256": "faaf890932002900a2d0a6ee8e5a834735a1c0d95c43ac5fdfd80a0798ab7618",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:33.551981+00:00"
+      "checked_at": "2026-11-27T11:52:22.113588+00:00"
     },
     {
       "vendor": "kaspersky",
@@ -466,7 +474,7 @@
       "url": "https://www.kaspersky.com/Next",
       "sha256": "87b15b940d307aafc9ca20a726d789b115ab27a5f6d89d6906e74b9acb8cf75e",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.963111+00:00"
+      "checked_at": "2026-11-27T11:52:25.429760+00:00"
     },
     {
       "vendor": "bitdefender",
@@ -474,7 +482,7 @@
       "url": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "sha256": "98e399d41aeb5e823544f9ed9ef360145dc1b03ab38dd72f06d64254c5dca270",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:33.683617+00:00"
+      "checked_at": "2026-11-27T11:52:22.593833+00:00"
     },
     {
       "vendor": "checkpoint",
@@ -482,7 +490,7 @@
       "url": "https://www.checkpoint.com/harmony/endpoint-security/",
       "sha256": "92caceb6eda97038768063661bbbbf61e79fd4882f4a0692a3bb513b2724083a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:34.361687+00:00"
+      "checked_at": "2026-11-27T11:52:23.027515+00:00"
     },
     {
       "vendor": "checkpoint",
@@ -490,23 +498,23 @@
       "url": "https://www.checkpoint.com/harmony/email-office/",
       "sha256": "f1536356b0b8dba6b47e9052d82439b34efaba0af53c787b56a2889129c81151",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:34.745926+00:00"
+      "checked_at": "2026-11-27T11:52:22.987723+00:00"
     },
     {
       "vendor": "barracuda",
       "topic": "Barracuda Networks, Inc. (/products/email-protection)",
       "url": "https://www.barracuda.com/products/email-protection",
-      "sha256": "e781670b0a689afd8da5e3b4d22065f39869d1c455ad457a1450b9e7ec8f7cf3",
+      "sha256": "90a45996db183f4790200749f35318044687cadf8f0e715cbf5c9b7d019007e3",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:34.805707+00:00"
+      "checked_at": "2026-11-27T11:52:23.288137+00:00"
     },
     {
       "vendor": "barracuda",
       "topic": "Barracuda Networks, Inc. (/products/email-protection/cloud-to-cloud-backup)",
       "url": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup",
-      "sha256": "e4ae6f3fb89f5dbdccf30c76e817e8db41f52c25f003e639221fd3ad40a0295a",
+      "sha256": "d1cbdfc0c07224f802db45c8b28af06cfbe8d85721d8e69e16cee6c31198e46c",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:34.877814+00:00"
+      "checked_at": "2026-11-27T11:52:23.412999+00:00"
     },
     {
       "vendor": "knowbe4",
@@ -514,7 +522,7 @@
       "url": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
       "sha256": "ecfdbf73a6737ffb86dab8b34f42bff6d37227ed5234847fd73bfe1d0aa0d94a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.392691+00:00"
+      "checked_at": "2026-11-27T11:52:23.766684+00:00"
     },
     {
       "vendor": "cisco",
@@ -522,7 +530,7 @@
       "url": "https://duo.com/editions-and-pricing",
       "sha256": "82b8e2dda73883510c91e82af9c44cf7cd4f16dfbbc8dae2f0183e5e5ad6f266",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.116610+00:00"
+      "checked_at": "2026-11-27T11:52:23.885270+00:00"
     },
     {
       "vendor": "cisco",
@@ -530,7 +538,7 @@
       "url": "https://umbrella.cisco.com/products/packages",
       "sha256": "ea7e9e33d33f181a7efb99baab3cedff420f52b4c2ab2fe95818c9a2deee2722",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.853495+00:00"
+      "checked_at": "2026-11-27T11:52:25.416132+00:00"
     },
     {
       "vendor": "pingidentity",
@@ -538,7 +546,7 @@
       "url": "https://www.pingidentity.com/en/platform.html",
       "sha256": "f5a511abf6d6d369789a884755b68114bbc591b5a790b6e138c627d703ae34b7",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.000700+00:00"
+      "checked_at": "2026-11-27T11:52:27.158774+00:00"
     },
     {
       "vendor": "delinea",
@@ -546,7 +554,7 @@
       "url": "https://delinea.com/products/secret-server",
       "sha256": "4f1862033a5c86b9cc91b4330064ceed37cdcf6a03ba2863fc161b0c9c8144e9",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.636246+00:00"
+      "checked_at": "2026-11-27T11:52:24.238911+00:00"
     },
     {
       "vendor": "slack",
@@ -554,7 +562,7 @@
       "url": "https://slack.com/help/articles/4401830811795-Create-and-manage-legal-holds",
       "sha256": "649b4fcad2515083dadc83a9be1d3aa7dd3e51716f05c03f9c3a40b7d876d9aa",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.549412+00:00"
+      "checked_at": "2026-11-27T11:52:24.310342+00:00"
     },
     {
       "vendor": "cisco",
@@ -562,7 +570,7 @@
       "url": "https://ebooks.cisco.com/story/propack/page/4",
       "sha256": "994583f377d02bb2b76267a10c39ced0c5e70ab59781e1659f8e77dc8ee5e846",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.810758+00:00"
+      "checked_at": "2026-11-27T11:52:24.457726+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -570,7 +578,7 @@
       "url": "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types",
       "sha256": "bc9e0420a43feb6dad1731d272b003f900712f5e0601804a098b12dc74f04e7a",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.081324+00:00"
+      "checked_at": "2026-11-27T11:52:25.025207+00:00"
     },
     {
       "vendor": "slack",
@@ -578,7 +586,7 @@
       "url": "https://slack.com/help/articles/115004151203-Slack-Connect-guide--work-with-external-organizations",
       "sha256": "ec0286ff35cd6bc463a4efdca7e17fea89f2933ab2f08620874bb1723ca86c21",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:35.975540+00:00"
+      "checked_at": "2026-11-27T11:52:25.092559+00:00"
     },
     {
       "vendor": "slack",
@@ -586,23 +594,23 @@
       "url": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "sha256": "7b1bdb4084d2beec47f9653736a0f3c69c284a3bd84a058099de8ac7880c0b3b",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.029248+00:00"
+      "checked_at": "2026-11-27T11:52:25.157961+00:00"
     },
     {
       "vendor": "google-workspace",
       "topic": "Google LLC (/drive/answer/9406611)",
       "url": "https://support.google.com/drive/answer/9406611?hl=en",
-      "sha256": "9bb75af31cc45cfc3f4ace5a822f27d8af389fc5d00bd8a1780246ef79c21f6f",
+      "sha256": "45fc57912d0f4600e0b255d57f5cc6d0099e6c7862420fbf531db04ab43f857a",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:36.578126+00:00"
+      "checked_at": "2026-11-27T11:52:25.566452+00:00"
     },
     {
       "vendor": "netskope",
       "topic": "Netskope, Inc. (/en/configure-microsoft-office-365-teams-for-api-data-p)",
       "url": "https://docs.netskope.com/en/configure-microsoft-office-365-teams-for-api-data-protection",
-      "sha256": "40d18a687de202520c7f05857c8473b942943eb3acdd8b28f9010bef29f6908b",
-      "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.902009+00:00"
+      "sha256": "950cfc7542fa75244242f2f16e088762735ed64f3c8309dbbd17e7055ae9c9ff",
+      "changed_since_last_run": true,
+      "checked_at": "2026-11-27T11:52:25.901165+00:00"
     },
     {
       "vendor": "teamviewer",
@@ -610,7 +618,7 @@
       "url": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/provide-unattended-remote-support/",
       "sha256": "bb88a2f99906dd6c5ba28489c532cf03a0aee4bd01f506fe2d92a3ffbdc8adcb",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.449028+00:00"
+      "checked_at": "2026-11-27T11:52:26.426476+00:00"
     },
     {
       "vendor": "slack",
@@ -618,7 +626,7 @@
       "url": "https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions",
       "sha256": "5c59945b061c65fd7a26578881af647d0e1ab58bef49172b29e4084249d3010f",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.742481+00:00"
+      "checked_at": "2026-11-27T11:52:25.650843+00:00"
     },
     {
       "vendor": "slack",
@@ -626,7 +634,7 @@
       "url": "https://slack.com/help/articles/4402059015315-Use-huddles-in-Slack",
       "sha256": "0367ede4bdf2abecb3ad0e0c5956d9cb5fe0a0de4dfa92262eba8d81a28e6177",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:36.914496+00:00"
+      "checked_at": "2026-11-27T11:52:25.642838+00:00"
     },
     {
       "vendor": "slack",
@@ -634,7 +642,7 @@
       "url": "https://slack.com/help/articles/4455747966739-Accessibility-in-Slack",
       "sha256": "5371aac41f32e1a9c9312ad327a18605f89b8da530fad363b736c7db015f4cc9",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.103531+00:00"
+      "checked_at": "2026-11-27T11:52:25.645569+00:00"
     },
     {
       "vendor": "slack",
@@ -642,23 +650,23 @@
       "url": "https://slack.com/help/articles/203950418-Use-a-canvas-in-Slack",
       "sha256": "d4f77f50d9fca088bceac23f4c546145683938708ec3d8d711cf84b0d83313a9",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.102009+00:00"
+      "checked_at": "2026-11-27T11:52:25.639558+00:00"
     },
     {
       "vendor": "google-workspace",
       "topic": "Google LLC (/chat/answer/7659784)",
       "url": "https://support.google.com/chat/answer/7659784?hl=en",
-      "sha256": "7af4ad7efe668128ec88214b2a2bcffb97915c7b36c04a28a99daaebf83f8e59",
+      "sha256": "ccaf4828fe5ad5291f0f6bede1b6c59d3a4cfe7cc588d302e66dfa4cf3d415f7",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:37.859536+00:00"
+      "checked_at": "2026-11-27T11:52:26.000922+00:00"
     },
     {
       "vendor": "google-workspace",
       "topic": "Google LLC (/chat/answer/16997417)",
       "url": "https://support.google.com/chat/answer/16997417?hl=en",
-      "sha256": "6af82e1c005d3dd2e09fd7020674b5ca16daae079193fc71d8637bc3d00c2fdf",
+      "sha256": "bc599d7589adabbf55a95fe99cfaf308deda02359e0416cae9eb20d362d57faa",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:37.565740+00:00"
+      "checked_at": "2026-11-27T11:52:26.054417+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -666,7 +674,7 @@
       "url": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
       "sha256": "1fb528e47592b85d96cbb0d5627a779f28d98ee0e55a41c1dc6e3342925220d9",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.659794+00:00"
+      "checked_at": "2026-11-27T11:52:26.218771+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -674,7 +682,7 @@
       "url": "https://knowledge.workspace.google.com/admin/meet/google-meet-hybrid-meeting-best-practices-for-admins",
       "sha256": "f60317c46ba828c9f1eab2e0ca4579b12e968712c42562047a50a80690af5550",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.580379+00:00"
+      "checked_at": "2026-11-27T11:52:26.155308+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -682,7 +690,7 @@
       "url": "https://knowledge.workspace.google.com/admin/meet/overview-hosting-large-live-streams",
       "sha256": "3d6405ac235057af700cf0bf9964946ad0e3f9bfe10ce95937df00f626ab5c4d",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.506919+00:00"
+      "checked_at": "2026-11-27T11:52:26.390723+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -690,7 +698,7 @@
       "url": "https://knowledge.workspace.google.com/admin/meet/set-up-google-meet-global-dialing",
       "sha256": "42b98a30f9d3730da5bf585be54a77585e7fcc86281c5e0e63614dd64ec309a3",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.962132+00:00"
+      "checked_at": "2026-11-27T11:52:26.744381+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -698,7 +706,7 @@
       "url": "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
       "sha256": "d8e59ab1b24f3a2deb5cb8d0e860b45220ba937baa42fc0c48b063a16730b6bb",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:37.643224+00:00"
+      "checked_at": "2026-11-27T11:52:26.536765+00:00"
     },
     {
       "vendor": "google-workspace",
@@ -706,15 +714,15 @@
       "url": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
       "sha256": "dfd68fd9816a7bf1a274503d6245a374bacb776ba033c274e3429a07dd53e75f",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:38.387819+00:00"
+      "checked_at": "2026-11-27T11:52:26.494948+00:00"
     },
     {
       "vendor": "google-workspace",
       "topic": "Google LLC (/sites/answer/6372878)",
       "url": "https://support.google.com/sites/answer/6372878?hl=en",
-      "sha256": "927487b5b8fa83b68421870ba9d802ab7e44698214872a346d17f60147fa1096",
+      "sha256": "948078f6d323a0fb4c81fda9405f36cecbbdc8897ccd2ba158534dcd63bb70d5",
       "changed_since_last_run": true,
-      "checked_at": "2026-11-27T11:43:38.299435+00:00"
+      "checked_at": "2026-11-27T11:52:26.567642+00:00"
     },
     {
       "vendor": "cisco",
@@ -722,7 +730,7 @@
       "url": "https://help.webex.com/en-us/article/nvrq4ycb/Webex-App-%7C-Follow-Conversations-More-Easily-with-Threads",
       "sha256": "9862f549d1055012f1c344118e3c0bcb109d56b056e4667e66ff9833e93857f6",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:38.330974+00:00"
+      "checked_at": "2026-11-27T11:52:27.073992+00:00"
     },
     {
       "vendor": "cisco",
@@ -730,7 +738,7 @@
       "url": "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
       "sha256": "4381b436a9800ceb83985b1b2d6f61b69171978a0ebf64847dca4728add02f6f",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:39.450350+00:00"
+      "checked_at": "2026-11-27T11:52:27.036585+00:00"
     },
     {
       "vendor": "cisco",
@@ -738,7 +746,7 @@
       "url": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
       "sha256": "df8d191abbe35adddfc1261a8c479c47a11f5a98b531bca8e928a45394c41791",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:38.528902+00:00"
+      "checked_at": "2026-11-27T11:52:27.323561+00:00"
     },
     {
       "vendor": "cisco",
@@ -746,7 +754,7 @@
       "url": "https://help.webex.com/en-us/article/8wf2bb/Compare-Webex-Webinars-and-Webex-Events-(classic)",
       "sha256": "01ab48658271fd665e47bf4761ca4ff2c143065ae698b482149ab1c097ac9ebb",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:42.407398+00:00"
+      "checked_at": "2026-11-27T11:52:27.205460+00:00"
     },
     {
       "vendor": "cisco",
@@ -754,7 +762,7 @@
       "url": "https://help.webex.com/en-us/article/njweqsx/Add-watermarks-to-Webex-meetings",
       "sha256": "705899abd02e78de7fbdc077b262f014a72a395b8a9159c863d5346023ac0bf5",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:41.183864+00:00"
+      "checked_at": "2026-11-27T11:52:27.390169+00:00"
     },
     {
       "vendor": "cisco",
@@ -762,7 +770,7 @@
       "url": "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html",
       "sha256": "97437d0c1da27c11b10202922ba02045f732d9f48b7cc5db3db5b56d64ee0b50",
       "changed_since_last_run": false,
-      "checked_at": "2026-11-27T11:43:38.247692+00:00"
+      "checked_at": "2026-11-27T11:52:27.055973+00:00"
     }
   ]
 }
