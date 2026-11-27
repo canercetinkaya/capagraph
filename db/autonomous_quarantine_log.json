@@ -1,12 +1,152 @@
 {
-  "updatedAt": "2026-11-27T22:18:18.172459+00:00",
-  "quarantinedCount": 1,
+  "updatedAt": "2026-11-27T22:24:46.043075+00:00",
+  "quarantinedCount": 15,
   "items": [
     {
       "productId": "dropbox-enterprise",
       "capabilityNodeId": "collaboration_meetings.content_storage.per_user_1tb_cloud_drive",
       "officialSourceUrl": "https://www.dropbox.com/business",
       "reason": "source-rule-no-longer-matches"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/business",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/products/secret-server/features/discovery",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/overview-9",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 3
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "officialSourceUrl": "https://duo.com/product/identity-access-management-platform",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 3
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/ai-driven-dlp/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/bec-email-dlp/",
+      "reason": "claim-not-verified",
+      "count": 5,
+      "extractedClaims": 5,
+      "preCriticRejected": 5,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/linux-endpoint-dlp-price/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "tableau-cloud",
+      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/formatting_workbook.htm",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "tableau-cloud",
+      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/perf_data.htm",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "tableau-cloud",
+      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/personal_space.htm",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/ar-ae/article/5geecr/Closed-captioning-on-Board,-Desk,-and-Room-Series",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/4pj83q",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/5geecr/Closed-captioning-on-Board,-Desk,-and-Room-Series",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     }
   ]
 }

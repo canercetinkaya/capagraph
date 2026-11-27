@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T22:18:11.279053+00:00",
-  "totalDiscoveredSources": 337,
+  "updatedAt": "2026-11-27T22:21:12.338942+00:00",
+  "totalDiscoveredSources": 349,
   "productsCovered": 52,
   "sources": [
     {
@@ -11,6 +11,14 @@
       "anchor": "Data Sheets Inbound Email Security Stop advanced email attacks with behavioral AI that understands intent, not just indi",
       "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
       "discoveredAt": "2026-11-27T13:27:26.450590+00:00"
+    },
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/resources/guides/cloud-email-security-guide",
+      "score": 16,
+      "anchor": "Guide The Complete Cloud Email Security Guide How behavioral AI protects the full email attack surface.",
+      "discoveredFrom": "https://abnormal.ai/platform/email-security",
+      "discoveredAt": "2026-11-27T22:21:12.338055+00:00"
     },
     {
       "productId": "abnormal-email-security",
@@ -27,6 +35,14 @@
       "anchor": "ProliaCorp VENDOR Eric RECIPIENT Pay invoice FINANCIAL noon TIME Please confirm REQUEST Friday TIME Jonathan SENDER jona",
       "discoveredFrom": "https://abnormal.ai/solutions/displace-your-seg",
       "discoveredAt": "2026-11-27T13:44:49.923555+00:00"
+    },
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/learning/behavioral-ai-email-security",
+      "score": 11,
+      "anchor": "Blog Why Behavioral AI Is the Future of Email Security The architectural shift from signatures to behavior.",
+      "discoveredFrom": "https://abnormal.ai/platform/email-security",
+      "discoveredAt": "2026-11-27T22:21:12.338057+00:00"
     },
     {
       "productId": "abnormal-email-security",
@@ -54,6 +70,14 @@
     },
     {
       "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work",
+      "score": 18,
+      "anchor": "a single agent with skills",
+      "discoveredFrom": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "discoveredAt": "2026-11-27T22:21:12.338060+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
       "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
       "score": 15,
       "anchor": "complex multi-agent pipelines",
@@ -70,6 +94,14 @@
     },
     {
       "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+      "score": 10,
+      "anchor": "fewer context windows and fewer lossy handoffs",
+      "discoveredFrom": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "discoveredAt": "2026-11-27T22:21:12.338062+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
       "url": "https://claude.com/resources/articles/claude-managed-agents-memory",
       "score": 10,
       "anchor": "built-in memory",
@@ -78,11 +110,27 @@
     },
     {
       "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/claude-managed-agents",
-      "score": 9,
-      "anchor": "Learn more",
-      "discoveredFrom": "https://claude.com/solutions/enterprise",
-      "discoveredAt": "2026-11-27T22:15:20.975410+00:00"
+      "url": "https://claude.com/resources/articles/claude-managed-agents-updates",
+      "score": 10,
+      "anchor": "self-hosted sandboxes and MCP tunnels",
+      "discoveredFrom": "https://claude.com/resources/articles/claude-managed-agents",
+      "discoveredAt": "2026-11-27T22:21:12.338070+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+      "score": 10,
+      "anchor": "Article Nov 23, 2026 The enterprise guide to securing coding agents How security and technical leaders can understand an",
+      "discoveredFrom": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "discoveredAt": "2026-11-27T22:21:12.338065+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents",
+      "score": 10,
+      "anchor": "Anthropic&#x27;s own sales team runs its inbound on it",
+      "discoveredFrom": "https://claude.com/resources/articles/claude-managed-agents",
+      "discoveredAt": "2026-11-27T22:21:12.338073+00:00"
     },
     {
       "productId": "anydesk-enterprise",
@@ -198,11 +246,11 @@
     },
     {
       "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/security-awareness-training/plans",
+      "url": "https://www.barracuda.com/products/data-protection/entra-id/plans",
       "score": 9,
-      "anchor": "See Plans",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection/security-awareness-training",
-      "discoveredAt": "2026-11-27T22:18:11.277239+00:00"
+      "anchor": "Plans",
+      "discoveredFrom": "https://www.barracuda.com/products/data-protection/entra-id",
+      "discoveredAt": "2026-11-27T22:21:12.338086+00:00"
     },
     {
       "productId": "beyondtrust-epm-pra",
@@ -814,11 +862,35 @@
     },
     {
       "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/content-collaboration",
+      "score": 11,
+      "anchor": "Collaborate in real-time",
+      "discoveredFrom": "https://www.dropbox.com/features/cloud-storage/document-storage",
+      "discoveredAt": "2026-11-27T22:21:12.338242+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
       "url": "https://www.dropbox.com/features/cloud-storage/document-storage",
       "score": 10,
       "anchor": "Document storage",
       "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
       "discoveredAt": "2026-11-27T22:18:11.277530+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/content-collaboration/edit-video/crop-video",
+      "score": 10,
+      "anchor": "Explore video cropping",
+      "discoveredFrom": "https://www.dropbox.com/features/content-collaboration/edit-video",
+      "discoveredAt": "2026-11-27T22:21:12.338221+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/content-collaboration/edit-video/trim-video",
+      "score": 10,
+      "anchor": "Explore video trimming",
+      "discoveredFrom": "https://www.dropbox.com/features/content-collaboration/edit-video",
+      "discoveredAt": "2026-11-27T22:21:12.338223+00:00"
     },
     {
       "productId": "dropbox-enterprise",
@@ -830,11 +902,19 @@
     },
     {
       "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/productivity/pdf-editor",
-      "score": 9,
-      "anchor": "Edit PDFs",
-      "discoveredFrom": "https://www.dropbox.com/business",
-      "discoveredAt": "2026-11-27T22:15:20.975182+00:00"
+      "url": "https://www.dropbox.com/features/productivity/document-scanner",
+      "score": 10,
+      "anchor": "Document scanner",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
+      "discoveredAt": "2026-11-27T22:21:12.338235+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/productivity/pdf-editor/merge",
+      "score": 10,
+      "anchor": "combine PDFs",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
+      "discoveredAt": "2026-11-27T22:21:12.338237+00:00"
     },
     {
       "productId": "druva-m365-backup",
@@ -1134,6 +1214,14 @@
     },
     {
       "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "score": 11,
+      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
+      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
+      "discoveredAt": "2026-11-27T22:21:12.338281+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
       "url": "https://www.glean.com/ai-agents/agent-builder",
       "score": 11,
       "anchor": "Agent builder Build agents your way",
@@ -1155,14 +1243,6 @@
       "anchor": "Agent orchestration Automate work across systems",
       "discoveredFrom": "https://www.glean.com/product/overview",
       "discoveredAt": "2026-11-27T22:15:20.975559+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/marketing-event-description",
-      "score": 10,
-      "anchor": "",
-      "discoveredFrom": "https://www.glean.com/ai-agents/agent-library",
-      "discoveredAt": "2026-11-27T22:18:11.277606+00:00"
     },
     {
       "productId": "google-workspace-ent",
@@ -1318,6 +1398,14 @@
     },
     {
       "productId": "kaspersky-next-edr",
+      "url": "https://support.kaspersky.com/help/KPM/common/en-US/298829.htm",
+      "score": 11,
+      "anchor": "Kaspersky Password Manager for iOS/macOS",
+      "discoveredFrom": "https://support.kaspersky.com/help/Kaspersky/Android_knownissues/en-US/195522.htm",
+      "discoveredAt": "2026-11-27T22:21:12.338406+00:00"
+    },
+    {
+      "productId": "kaspersky-next-edr",
       "url": "https://www.kaspersky.com/android-antivirus",
       "score": 11,
       "anchor": "Android Antivirus",
@@ -1355,14 +1443,6 @@
       "anchor": "Windows Antivirus",
       "discoveredFrom": "https://www.kaspersky.com/Next",
       "discoveredAt": "2026-11-27T22:15:20.975828+00:00"
-    },
-    {
-      "productId": "kaspersky-next-edr",
-      "url": "https://support.kaspersky.com/help/Kaspersky/Android_knownissues/en-US/195522.htm",
-      "score": 10,
-      "anchor": "https://support.kaspersky.com/help/Kaspersky/Android_knownissues/en-US/195522.htm",
-      "discoveredFrom": "https://www.kaspersky.com/android-antivirus",
-      "discoveredAt": "2026-11-27T22:18:11.277670+00:00"
     },
     {
       "productId": "knowbe4-security-awareness",
@@ -1542,19 +1622,19 @@
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/it/security-defined/next-gen-secure-web-gateway",
+      "url": "https://www.netskope.com/it/secure-web-gateway-use-cases",
       "score": 19,
-      "anchor": "Cos'è un Next Generation Secure Web Gateway (SWG)?",
-      "discoveredFrom": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
-      "discoveredAt": "2026-11-27T22:18:11.277809+00:00"
+      "anchor": "I 6 principali casi d'uso per NG SWG",
+      "discoveredFrom": "https://www.netskope.com/it/security-defined/next-gen-secure-web-gateway",
+      "discoveredAt": "2026-11-27T22:21:12.338355+00:00"
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/secure-web-gateway-use-cases",
+      "url": "https://www.netskope.com/it/secure-web-gateway-use-cases/monitor-and-assess",
       "score": 19,
-      "anchor": "The Top 6 Use Cases for NG SWG",
-      "discoveredFrom": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
-      "discoveredAt": "2026-11-27T22:15:20.976369+00:00"
+      "anchor": "Vedi Monitoraggio e Valutazione SWG di Nuova Generazione in Azione",
+      "discoveredFrom": "https://www.netskope.com/it/security-defined/next-gen-secure-web-gateway",
+      "discoveredAt": "2026-11-27T22:21:12.338357+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -1950,11 +2030,27 @@
     },
     {
       "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
+      "score": 16,
+      "anchor": "Adding Entra ID groups for Microsoft 365 Backup Storage",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
+      "discoveredAt": "2026-11-27T22:21:12.338471+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
       "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
       "score": 16,
       "anchor": "Configuration of Microsoft 365 Backup Storage groups",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_groups.html",
       "discoveredAt": "2026-11-27T22:18:11.278022+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
+      "score": 11,
+      "anchor": "Adding SharePoint groups for Microsoft 365 Backup Storage",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
+      "discoveredAt": "2026-11-27T22:21:12.338473+00:00"
     },
     {
       "productId": "rubrik-m365-backup",
@@ -1987,22 +2083,6 @@
       "anchor": "Microsoft 365 Backup Storage deployment requirements",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
       "discoveredAt": "2026-11-27T22:15:20.976063+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_get_start_protecting_apps.html",
-      "score": 11,
-      "anchor": "Get started with protecting M365 applications",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
-      "discoveredAt": "2026-11-27T22:15:20.976068+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_groups.html",
-      "score": 11,
-      "anchor": "Microsoft 365 Backup Storage groups",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
-      "discoveredAt": "2026-11-27T22:15:20.976073+00:00"
     },
     {
       "productId": "sailpoint-iga",
@@ -2206,6 +2286,14 @@
     },
     {
       "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/content/create-manage-project-budget",
+      "score": 11,
+      "anchor": "Get template",
+      "discoveredFrom": "https://www.smartsheet.com/solutions/project-portfolio-management/deliver-value",
+      "discoveredAt": "2026-11-27T22:21:12.338505+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
       "url": "https://www.smartsheet.com/marketplace/premium-apps/control-center",
       "score": 11,
       "anchor": "Control Center",
@@ -2243,14 +2331,6 @@
       "anchor": "Capture ideas",
       "discoveredFrom": "https://www.smartsheet.com/solutions/project-portfolio-management",
       "discoveredAt": "2026-11-27T22:18:11.278098+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/solutions/project-portfolio-management/deliver-value",
-      "score": 11,
-      "anchor": "Deliver value",
-      "discoveredFrom": "https://www.smartsheet.com/solutions/project-portfolio-management",
-      "discoveredAt": "2026-11-27T22:18:11.278102+00:00"
     },
     {
       "productId": "sophos-intercept-x",
@@ -2446,6 +2526,14 @@
     },
     {
       "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/how-dlp-endpoint-and-device-control-protect-sensitive-content-1",
+      "score": 24,
+      "anchor": "Next",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/how-trellix-dlp-network-monitor-inspects-live-network-traffic-1",
+      "discoveredAt": "2026-11-27T22:21:12.338530+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
       "url": "https://docs.trellix.com/data-and-email/docs/how-trellix-dlp-network-monitor-inspects-live-network-traffic-1",
       "score": 24,
       "anchor": "Next",
@@ -2475,6 +2563,14 @@
       "anchor": "Prev",
       "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/overview-9",
       "discoveredAt": "2026-11-27T22:18:11.278162+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-4-11-10-400-release-notes",
+      "score": 9,
+      "anchor": "Prev",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-3-11-10-300-release-notes",
+      "discoveredAt": "2026-11-27T22:21:12.338534+00:00"
     },
     {
       "productId": "trendmicro-email",
@@ -2582,6 +2678,14 @@
     },
     {
       "productId": "uipath-automation",
+      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-api-workflows",
+      "score": 11,
+      "anchor": "See it in Studio",
+      "discoveredFrom": "https://www.uipath.com/platform/agentic-automation/api-automation/api-workflows",
+      "discoveredAt": "2026-11-27T22:21:12.338551+00:00"
+    },
+    {
+      "productId": "uipath-automation",
       "url": "https://www.uipath.com/platform/agentic-automation/api-automation/api-workflows",
       "score": 11,
       "anchor": "Explore API Workflows",
@@ -2595,14 +2699,6 @@
       "anchor": "Discover UI automation",
       "discoveredFrom": "https://www.uipath.com/platform/agentic-automation/rpa",
       "discoveredAt": "2026-11-27T22:18:11.278204+00:00"
-    },
-    {
-      "productId": "uipath-automation",
-      "url": "https://www.uipath.com/product/ui-api-integration-automation",
-      "score": 11,
-      "anchor": "Discover Integration Service",
-      "discoveredFrom": "https://www.uipath.com/platform/agentic-automation/api-automation",
-      "discoveredAt": "2026-11-27T22:18:11.278200+00:00"
     },
     {
       "productId": "varonis-dspm",
@@ -2678,27 +2774,27 @@
     },
     {
       "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/en/products/virtual-meetings/features/audio-conferencing/",
-      "score": 14,
-      "anchor": "Audio plan",
-      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/virtual-background-library/",
-      "discoveredAt": "2026-11-27T22:18:11.278266+00:00"
+      "url": "https://www.zoom.com/ru/products/virtual-meetings/features/audio-conferencing/",
+      "score": 15,
+      "anchor": "&#x420;&#x443;&#x441;&#x441;&#x43A;&#x438;&#x439;",
+      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/audio-conferencing/",
+      "discoveredAt": "2026-11-27T22:21:12.338575+00:00"
     },
     {
       "productId": "zoom-workplace-phone",
-      "url": "https://zoom.us/pricing/zoom-contact-center",
-      "score": 11,
-      "anchor": "Contact Center",
-      "discoveredFrom": "https://zoom.us/pricing",
-      "discoveredAt": "2026-11-27T22:15:20.975049+00:00"
+      "url": "https://www.zoom.com/ru/products/virtual-meetings/features/free-video-conferencing/",
+      "score": 15,
+      "anchor": "&#x420;&#x443;&#x441;&#x441;&#x43A;&#x438;&#x439;",
+      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/",
+      "discoveredAt": "2026-11-27T22:21:12.338564+00:00"
     },
     {
       "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/en/products/custom-ai/features/custom-avatar/",
-      "score": 10,
-      "anchor": "Learn more Learn more",
-      "discoveredFrom": "https://www.zoom.com/en/products/screen-recorder/features/ai-video-generator/",
-      "discoveredAt": "2026-11-27T22:15:20.976666+00:00"
+      "url": "https://www.zoom.com/tr/products/virtual-meetings/features/audio-conferencing/",
+      "score": 15,
+      "anchor": "T&#252;rk&#231;e",
+      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/audio-conferencing/",
+      "discoveredAt": "2026-11-27T22:21:12.338578+00:00"
     }
   ]
 }
