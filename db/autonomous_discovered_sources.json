@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T13:59:24.786800+00:00",
+  "updatedAt": "2026-11-27T14:35:38.993503+00:00",
   "totalDiscoveredSources": 165,
   "productsCovered": 45,
   "sources": [
@@ -102,6 +102,22 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
+      "score": 29,
+      "anchor": "Datasheet",
+      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
+      "discoveredAt": "2026-11-27T14:35:38.992843+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/endpoint-detection-and-response/Bitdefender_GravityZone_Endpoint_Detection_Response_Cloud_Datasheet_en.pdf",
+      "score": 24,
+      "anchor": "Read More",
+      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
+      "discoveredAt": "2026-11-27T14:35:38.992832+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/en-us/business/products/identity-threat-detection-and-response",
       "score": 21,
       "anchor": "Identity Threat Detection &amp; Response",
@@ -115,22 +131,6 @@
       "anchor": "Contact us",
       "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
       "discoveredAt": "2026-11-27T13:44:49.923550+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
-      "score": 19,
-      "anchor": "endpoint detection and response (EDR).",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
-      "discoveredAt": "2026-11-27T13:27:26.450557+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
-      "score": 19,
-      "anchor": "Bitdefender MDR service",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
-      "discoveredAt": "2026-11-27T13:37:27.949503+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -342,19 +342,19 @@
     },
     {
       "productId": "delinea-secret-server",
+      "url": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
+      "score": 15,
+      "anchor": "Download the datasheet",
+      "discoveredFrom": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
+      "discoveredAt": "2026-11-27T14:35:38.992929+00:00"
+    },
+    {
+      "productId": "delinea-secret-server",
       "url": "https://delinea.com/identity-control",
       "score": 15,
       "anchor": "Control Apply authorization and access policies to every identity, session, and action.",
       "discoveredFrom": "https://delinea.com/products/secret-server",
       "discoveredAt": "2026-11-27T13:27:26.450597+00:00"
-    },
-    {
-      "productId": "delinea-secret-server",
-      "url": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
-      "score": 15,
-      "anchor": "Continuous Identity Discovery Continuously discover and inventory every identity across your enterprise.",
-      "discoveredFrom": "https://delinea.com/products/secret-server",
-      "discoveredAt": "2026-11-27T13:37:27.949353+00:00"
     },
     {
       "productId": "docusign-esign",
@@ -582,6 +582,14 @@
     },
     {
       "productId": "gtb-dlp",
+      "url": "https://gttb.com/wp-content/uploads/2020/03/2020-GTB-DLP-Leader-100-percent-detection-SC-Magazine-Final-Eprint.pdf",
+      "score": 24,
+      "anchor": "100% Catch Rate .... You Bet! We give this product our SC Lab Approved rating, the highest recognition we offer. If you ",
+      "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
+      "discoveredAt": "2026-11-27T14:35:38.992505+00:00"
+    },
+    {
+      "productId": "gtb-dlp",
       "url": "https://gttb.com/cybersecurity-best-practices-global-governance-risk-compliance/",
       "score": 21,
       "anchor": "Best Practices for Global Governance Risk &amp; Compliance (GRC)",
@@ -603,14 +611,6 @@
       "anchor": "Case Studies",
       "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
       "discoveredAt": "2026-11-27T13:27:26.450365+00:00"
-    },
-    {
-      "productId": "gtb-dlp",
-      "url": "https://gttb.com/linux-endpoint-dlp-price/",
-      "score": 16,
-      "anchor": "Linux Endpoint DLP Security Price Request",
-      "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
-      "discoveredAt": "2026-11-27T13:27:26.450367+00:00"
     },
     {
       "productId": "jamf-pro",
@@ -734,6 +734,14 @@
     },
     {
       "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/wp-content/uploads/2025/10/2025-10-Universal-ZTNA-Netskope-One-Private-Access-SB-930-1.pdf",
+      "score": 35,
+      "anchor": "Read the solution brief",
+      "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "discoveredAt": "2026-11-27T14:35:38.993070+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
       "url": "https://www.netskope.com/secure-web-gateway-use-cases/monitor-and-assess",
       "score": 28,
       "anchor": "See Next Gen SWG Monitoring and Assessment in Action",
@@ -755,14 +763,6 @@
       "anchor": "Get the solution brief",
       "discoveredFrom": "https://www.netskope.com/solutions/modernize-access-with-universal-ztna",
       "discoveredAt": "2026-11-27T13:37:27.949730+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/de/resources/solution-briefs/next-generation-secure-web-gateway",
-      "score": 20,
-      "anchor": "Deutsch",
-      "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/next-generation-secure-web-gateway",
-      "discoveredAt": "2026-11-27T13:44:49.923779+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -894,6 +894,14 @@
     },
     {
       "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/au/products/security-awareness-training/phishalarm-email-reporting",
+      "score": 19,
+      "anchor": "phishing reporting tool",
+      "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/phishing-simulation",
+      "discoveredAt": "2026-11-27T14:35:38.993108+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
       "url": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
       "score": 16,
       "anchor": "API-based email security",
@@ -915,14 +923,6 @@
       "anchor": "simulated phishing",
       "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
       "discoveredAt": "2026-11-27T13:59:24.786141+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/uk/threat-reference/api-based-email-security",
-      "score": 16,
-      "anchor": "English: Europe, Middle East, Africa",
-      "discoveredFrom": "https://www.proofpoint.com/us/threat-reference/api-based-email-security",
-      "discoveredAt": "2026-11-27T13:44:49.923812+00:00"
     },
     {
       "productId": "qlik-sense-enterprise",

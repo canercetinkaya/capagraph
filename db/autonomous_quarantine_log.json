@@ -1,66 +1,186 @@
 {
-  "updatedAt": "2026-11-27T14:01:25.013244+00:00",
-  "quarantinedCount": 10,
+  "updatedAt": "2026-11-27T14:37:28.562761+00:00",
+  "quarantinedCount": 18,
   "items": [
     {
-      "productId": "eight-by-eight-voice",
-      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
       "reason": "claim-not-verified",
-      "count": 2
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
     },
     {
-      "productId": "crowdstrike-falcon",
-      "officialSourceUrl": "https://www.crowdstrike.com/en-au/services/falcon-complete-next-gen-mdr/",
+      "productId": "symantec-dlp",
+      "officialSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       "reason": "claim-not-verified",
-      "count": 1
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
     },
     {
-      "productId": "crowdstrike-falcon",
-      "officialSourceUrl": "https://www.crowdstrike.com/en-gb/services/falcon-complete-next-gen-mdr/",
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/content/dam/bitdefender/business/products/endpoint-detection-and-response/Bitdefender_GravityZone_Endpoint_Detection_Response_Cloud_Datasheet_en.pdf",
       "reason": "claim-not-verified",
-      "count": 1
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 3,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
       "reason": "claim-not-verified",
-      "count": 8
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/identity-verification.html",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/jit-privileged-access.html",
-      "reason": "claim-not-verified",
-      "count": 3
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/single-sign-on.html",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/verifiable-credentials.html",
-      "reason": "claim-not-verified",
-      "count": 1
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
     },
     {
       "productId": "proofpoint-core-email",
-      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/phishing-simulation",
+      "officialSourceUrl": "https://www.proofpoint.com/au/products/security-awareness-training/phishalarm-email-reporting",
       "reason": "claim-not-verified",
-      "count": 1
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
     },
     {
-      "productId": "sailpoint-iga",
-      "officialSourceUrl": "https://www.sailpoint.com/products/identity-security-software/identity-iq",
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/customer-stories/how-automation-saves-time-and-keeps-data-secure-at-cintas",
       "reason": "claim-not-verified",
-      "count": 3
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/customer-stories/how-tampa-general-hospital-safely-deployed-m365-copilot",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/screen-recorder/features/ai-video-generator/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/screen-recorder/use-cases/technical-product/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.zscaler.com/mx/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 0,
+      "criticReviewed": 5,
+      "criticRejected": 2
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "extractedClaims": 4,
+      "preCriticRejected": 4,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "docusign-esign",
+      "officialSourceUrl": "https://www.docusign.com/integrations/microsoft",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/products/security-service-edge",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 3,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "monday-work-os",
+      "officialSourceUrl": "https://monday.com/enterprise",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
     }
   ]
 }
