@@ -61,11 +61,15 @@ def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
     return None
 
 
+_LAST_GEMINI_CALL_TS = 0.0
+
+
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
     Returns (parsed_json_dict_or_None, provider_used).
     """
+    global _LAST_GEMINI_CALL_TS
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
     az_key = os.getenv("AZURE_OPENAI_API_KEY", "")
@@ -99,6 +103,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
     # 2. Google Gemini Flash (gemini-flash-lite-latest -> gemini-3.8-flash -> gemini-flash-latest)
     gemini_key = os.getenv("GEMINI_API_KEY", "")
     if gemini_key:
+        min_interval = float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.3"))
         gemini_models = [
             m.strip()
             for m in os.getenv(
@@ -119,6 +124,10 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         for gemini_model in gemini_models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
             for attempt in range(2):
+                elapsed = time.monotonic() - _LAST_GEMINI_CALL_TS
+                if _LAST_GEMINI_CALL_TS > 0 and elapsed < min_interval:
+                    time.sleep(min_interval - elapsed)
+                _LAST_GEMINI_CALL_TS = time.monotonic()
                 try:
                     req = urllib.request.Request(
                         url,
@@ -135,8 +144,11 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                     break
                 except urllib.error.HTTPError as exc:
                     _log_provider_error(f"google_gemini({gemini_model})", exc)
-                    if exc.code in (429, 503) and attempt == 0:
-                        time.sleep(3)
+                    if exc.code == 429 and attempt == 0:
+                        time.sleep(35)
+                        continue
+                    if exc.code == 503 and attempt == 0:
+                        time.sleep(4)
                         continue
                     break
                 except Exception as exc:
