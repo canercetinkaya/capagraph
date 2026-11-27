@@ -97,10 +97,14 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error("azure_openai", exc)
 
-    # 2. Google Gemini 2.5 Flash (AI Pro / Gemini API)
+    # 2. Google Gemini Flash (gemini-3.8-flash -> gemini-flash-latest -> gemini-2.5-flash)
     gemini_key = os.getenv("GEMINI_API_KEY", "")
     if gemini_key:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+        gemini_models = [
+            m.strip()
+            for m in os.getenv("GEMINI_MODEL", "gemini-3.8-flash,gemini-flash-latest,gemini-2.5-flash").split(",")
+            if m.strip()
+        ]
         payload = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -109,21 +113,24 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 "responseMimeType": "application/json",
             },
         }
-        try:
-            req = urllib.request.Request(
-                url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            content = body["candidates"][0]["content"]["parts"][0]["text"]
-            parsed = _extract_json_object(content)
-            if parsed is not None:
-                return parsed, "google_gemini_flash"
-        except Exception as exc:
-            _log_provider_error("google_gemini_flash", exc)
+        for gemini_model in gemini_models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                content = body["candidates"][0]["content"]["parts"][0]["text"]
+                parsed = _extract_json_object(content)
+                if parsed is not None:
+                    return parsed, f"google_{gemini_model.replace('-', '_')}"
+            except Exception as exc:
+                _log_provider_error(f"google_gemini({gemini_model})", exc)
+                continue
 
     # 3. GitHub Models API (openai/gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
     gh_token = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", "")
