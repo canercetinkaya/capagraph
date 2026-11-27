@@ -1,9 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T19:03:51.374414+00:00",
+  "updatedAt": "2026-11-27T19:18:42.874491+00:00",
   "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/resources/data-sheets/inbound-email-security",
+      "score": 9,
+      "anchor": "Data Sheets Inbound Email Security Stop advanced email attacks with behavioral AI that understands intent, not just indi",
+      "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
+      "discoveredAt": "2026-11-27T13:27:26.450590+00:00"
+    },
     {
       "productId": "abnormal-email-security",
       "url": "https://abnormal.ai/platform/email-productivity",
@@ -29,14 +37,6 @@
       "discoveredAt": "2026-11-27T13:27:26.450588+00:00"
     },
     {
-      "productId": "abnormal-email-security",
-      "url": "https://abnormal.ai/resources/data-sheets/inbound-email-security",
-      "score": 9,
-      "anchor": "Data Sheets Inbound Email Security Stop advanced email attacks with behavioral AI that understands intent, not just indi",
-      "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
-      "discoveredAt": "2026-11-27T13:27:26.450590+00:00"
-    },
-    {
       "productId": "anydesk-enterprise",
       "url": "https://support.anydesk.com/knowledge/unattended-access",
       "score": 15,
@@ -46,19 +46,19 @@
     },
     {
       "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
-      "score": 11,
-      "anchor": "Ransomware Warranty",
-      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
-      "discoveredAt": "2026-11-27T13:27:26.450407+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
       "url": "https://www.avepoint.com/products/cloud-backup",
       "score": 9,
       "anchor": "Cloud Backup &amp; Ransomware Defense",
       "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
       "discoveredAt": "2026-11-27T13:27:26.450409+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
+      "score": 11,
+      "anchor": "Ransomware Warranty",
+      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
+      "discoveredAt": "2026-11-27T13:27:26.450407+00:00"
     },
     {
       "productId": "avepoint-cloud-backup",
@@ -182,19 +182,19 @@
     },
     {
       "productId": "cisco-duo-umbrella",
-      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
-      "score": 16,
-      "anchor": "Shadow IT Discovery &#038; App Blocking",
-      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
-      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
       "url": "https://duo.com/editions-and-pricing/duo-advantage",
       "score": 11,
       "anchor": "#svgicon-mb6s986t-1 svg path { fill: #41722f } Duo Advantage Best for dynamic threat detection, identity security, and d",
       "discoveredFrom": "https://duo.com/product/adaptive-access-policies",
       "discoveredAt": "2026-11-27T13:37:27.949521+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
+      "score": 16,
+      "anchor": "Shadow IT Discovery &#038; App Blocking",
+      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
+      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
     },
     {
       "productId": "cisco-webex-suite",
@@ -230,19 +230,19 @@
     },
     {
       "productId": "citrix-daas",
-      "url": "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/install-configure/server-vdi.html",
-      "score": 15,
-      "anchor": "Server VDI",
-      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
-      "discoveredAt": "2026-11-27T13:27:26.450495+00:00"
-    },
-    {
-      "productId": "citrix-daas",
       "url": "https://docs.citrix.com/us/en/citrix-daas/graphics/hdx-3d-pro/gpu-acceleration-server.html",
       "score": 12,
       "anchor": "GPU acceleration for Windows multi-session OS",
       "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       "discoveredAt": "2026-11-27T13:27:26.450497+00:00"
+    },
+    {
+      "productId": "citrix-daas",
+      "url": "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/install-configure/server-vdi.html",
+      "score": 15,
+      "anchor": "Server VDI",
+      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
+      "discoveredAt": "2026-11-27T13:27:26.450495+00:00"
     },
     {
       "productId": "citrix-daas",
@@ -342,19 +342,19 @@
     },
     {
       "productId": "delinea-secret-server",
-      "url": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
-      "score": 15,
-      "anchor": "Download the datasheet",
-      "discoveredFrom": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
-      "discoveredAt": "2026-11-27T14:35:38.992929+00:00"
-    },
-    {
-      "productId": "delinea-secret-server",
       "url": "https://delinea.com/identity-control",
       "score": 15,
       "anchor": "Control Apply authorization and access policies to every identity, session, and action.",
       "discoveredFrom": "https://delinea.com/products/secret-server",
       "discoveredAt": "2026-11-27T13:27:26.450597+00:00"
+    },
+    {
+      "productId": "delinea-secret-server",
+      "url": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
+      "score": 15,
+      "anchor": "Download the datasheet",
+      "discoveredFrom": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
+      "discoveredAt": "2026-11-27T14:35:38.992929+00:00"
     },
     {
       "productId": "docusign-esign",
@@ -422,6 +422,14 @@
     },
     {
       "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
+      "score": 12,
+      "anchor": "Extended Detection and Response&nbsp;",
+      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450609+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
       "url": "https://www.eset.com/uk/business/services/managed-detection-and-response/",
       "score": 19,
       "anchor": "MDR services",
@@ -435,14 +443,6 @@
       "anchor": "Extended Detection &amp; Response",
       "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450607+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
-      "score": 12,
-      "anchor": "Extended Detection and Response&nbsp;",
-      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450609+00:00"
     },
     {
       "productId": "eset-protect-enterprise",
@@ -734,6 +734,14 @@
     },
     {
       "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
+      "score": 22,
+      "anchor": "What is a Next Generation Secure Web Gateway (SWG)?",
+      "discoveredFrom": "https://www.netskope.com/products/data-loss-prevention",
+      "discoveredAt": "2026-11-27T13:27:26.450454+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
       "url": "https://www.netskope.com/wp-content/uploads/2025/10/2025-10-Universal-ZTNA-Netskope-One-Private-Access-SB-930-1.pdf",
       "score": 35,
       "anchor": "Read the solution brief",
@@ -750,19 +758,19 @@
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
-      "score": 22,
-      "anchor": "What is a Next Generation Secure Web Gateway (SWG)?",
-      "discoveredFrom": "https://www.netskope.com/products/data-loss-prevention",
-      "discoveredAt": "2026-11-27T13:27:26.450454+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
       "url": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
       "score": 21,
       "anchor": "Get the solution brief",
       "discoveredFrom": "https://www.netskope.com/solutions/modernize-access-with-universal-ztna",
       "discoveredAt": "2026-11-27T13:37:27.949730+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
+      "score": 16,
+      "anchor": "Red Hat Server Management Elevate your server management experience with NinjaOne Red Hat Server Management – the ultima",
+      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/linux-management/",
+      "discoveredAt": "2026-11-27T13:37:27.949684+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -782,14 +790,6 @@
     },
     {
       "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
-      "score": 16,
-      "anchor": "Red Hat Server Management Elevate your server management experience with NinjaOne Red Hat Server Management – the ultima",
-      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/linux-management/",
-      "discoveredAt": "2026-11-27T13:37:27.949684+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
       "url": "https://www.ninjaone.com/docs/backup/backup-troubleshooting/error-305-unable-to-access-local-storage/",
       "score": 15,
       "anchor": "NinjaOne Backup: Error 305: Unable to access local storage",
@@ -806,6 +806,14 @@
     },
     {
       "productId": "okta-zscaler-stack",
+      "url": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "score": 20,
+      "anchor": "English",
+      "discoveredFrom": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "discoveredAt": "2026-11-27T13:59:24.786030+00:00"
+    },
+    {
+      "productId": "okta-zscaler-stack",
       "url": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "score": 21,
       "anchor": "Castellano - España",
@@ -819,14 +827,6 @@
       "anchor": "Castellano - Mexico",
       "discoveredFrom": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privilege-remote-access-pra",
       "discoveredAt": "2026-11-27T13:44:49.923760+00:00"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "url": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
-      "score": 20,
-      "anchor": "English",
-      "discoveredFrom": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
-      "discoveredAt": "2026-11-27T13:59:24.786030+00:00"
     },
     {
       "productId": "paloalto-cortex-xdr",
@@ -862,19 +862,19 @@
     },
     {
       "productId": "ping-identity-workforce",
-      "url": "https://www.pingidentity.com/en/capability/identity-verification.html",
-      "score": 11,
-      "anchor": "Identity Verification 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-playe",
-      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
-      "discoveredAt": "2026-11-27T13:27:26.450632+00:00"
-    },
-    {
-      "productId": "ping-identity-workforce",
       "url": "https://www.pingidentity.com/en/capability/jit-privileged-access.html",
       "score": 11,
       "anchor": "JIT Privileged Access 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-playe",
       "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
       "discoveredAt": "2026-11-27T13:27:26.450664+00:00"
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "url": "https://www.pingidentity.com/en/capability/identity-verification.html",
+      "score": 11,
+      "anchor": "Identity Verification 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-playe",
+      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
+      "discoveredAt": "2026-11-27T13:27:26.450632+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -1062,14 +1062,6 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "score": 15,
-      "anchor": "United Kingdom (English)",
-      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/en-in/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "score": 15,
       "anchor": "India (English)",
@@ -1091,6 +1083,14 @@
       "anchor": "Latinoamérica (español)",
       "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "discoveredAt": "2026-11-27T13:27:26.450616+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "score": 15,
+      "anchor": "United Kingdom (English)",
+      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
     },
     {
       "productId": "smartsheet-enterprise",
@@ -1126,6 +1126,22 @@
     },
     {
       "productId": "sophos-intercept-x",
+      "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
+      "score": 13,
+      "anchor": "Sophos EDR documentation",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-security/edr",
+      "discoveredAt": "2026-11-27T13:37:27.949849+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "url": "https://www.sophos.com/en-us/services/managed-detection-and-response",
+      "score": 19,
+      "anchor": "Explore managed detection and response with Sophos MDR.",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "discoveredAt": "2026-11-27T19:18:42.873435+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
       "url": "https://www.sophos.com/en-us/products/identity-threat-detection-and-response",
       "score": 16,
       "anchor": "ITDR - Identity threat detection and response",
@@ -1139,22 +1155,6 @@
       "anchor": "Start your free 30-day trial",
       "discoveredFrom": "https://www.sophos.com/en-us/products/identity-threat-detection-and-response",
       "discoveredAt": "2026-11-27T13:37:27.949860+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/products/endpoint-security/edr",
-      "score": 14,
-      "anchor": "EDR - Endpoint detection and response",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
-      "discoveredAt": "2026-11-27T13:27:26.450481+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
-      "score": 13,
-      "anchor": "Sophos EDR documentation",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-security/edr",
-      "discoveredAt": "2026-11-27T13:37:27.949849+00:00"
     },
     {
       "productId": "tableau-cloud",

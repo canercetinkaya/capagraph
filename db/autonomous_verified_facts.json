@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-27T19:03:54.116961+00:00",
+  "updatedAt": "2026-11-27T19:18:48.898275+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 181,
-  "newlyPromotedInLastRun": 31,
+  "totalVerifiedFacts": 187,
+  "newlyPromotedInLastRun": 15,
   "sourceChecks": {
     "https://slack.com/pricing": {
       "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
@@ -91,9 +91,9 @@
       "checkedAt": "2026-11-27T12:31:43.633652+00:00"
     },
     "https://www.trendaisecurity.com/en-us/platform/email-security": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "bd937119c23fb4d16be47e8b87bdb4370e37830bf7ac47627f046c5d3b9e6eb3",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "dd64e614c07e389257f64690117a14a8b843a91aa80d62691a7d9bd7e2b277bc",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
@@ -111,9 +111,9 @@
       "checkedAt": "2026-11-27T12:31:43.633652+00:00"
     },
     "https://workspace.google.com/pricing": {
-      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
-      "checkedHash": "712e375899b680dbabe88296fd96282b80858a9e55851bd5e92e9a9b7da3bb33",
-      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "448f2de853409704074d478d6448415fe38f43570fc3fed38b12ae8b07cc2914",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
@@ -131,9 +131,9 @@
       "criticRejected": 0
     },
     "https://www.dropbox.com/business": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
-      "checkedHash": "63858ef844d44869e82f68d7090a49e62552fd7a40b63516197c6d78aed147d3",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "d9e58ce088809da62fc2fbbf0d16ddfa8e0ba2a2922bfcadcd03f0796384342f",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
@@ -211,14 +211,15 @@
       "criticRejected": 0
     },
     "https://www.paloaltonetworks.com/": {
-      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "2a66c8624de6521a7aa7f342e7438799f468871fbe45c5d9ba282231bbbf24ec",
-      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.netskope.com/products/security-service-edge": {
       "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
@@ -241,7 +242,7 @@
       "criticRejected": 0
     },
     "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "96fb6bfff12c1bdc32f5d62d4edca1e8acbb9e8de9a99bd3d437d2a4831c17ba",
       "checkedAt": "2026-11-27T15:27:44.981407+00:00",
       "extractionVersion": 1,
@@ -251,14 +252,14 @@
       "criticRejected": 0
     },
     "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "1c34b479adac494547642d83ea0569333869d67e35dfbd1cce894b8ca258839c",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "accaa88e9e25e8e55f5ddf72203ee9112a869b9aae5b72e4a70e05280b12f5f0",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html": {
       "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
@@ -307,13 +308,13 @@
       "criticRejected": 0
     },
     "https://docs.citrix.com/us/en/citrix-daas/overview.html": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
-      "checkedHash": "1c600be100f9ee943d1a6b1a044559f20584c9b3162fd3580e99be453ce36a27",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "5deeb71ffedff5fef8a6e0d33019e0add342eb16792411b3dc15b12825b0dd30",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 8,
-      "preCriticRejected": 6,
-      "criticReviewed": 2,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
       "criticRejected": 0
     },
     "https://www.atlassian.com/enterprise/cloud": {
@@ -390,16 +391,6 @@
       "preCriticRejected": 0,
       "criticReviewed": 5,
       "criticRejected": 2
-    },
-    "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
-      "checkedHash": "48799d0f60fcbcb02d1e13c999bb739b8f311e7624033b1d688651d0d8e866eb",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 0,
-      "preCriticRejected": 0,
-      "criticReviewed": 0,
-      "criticRejected": 0
     },
     "https://www.manageengine.com/products/desktop-central/": {
       "attemptedAt": "2026-11-27T12:22:54.796158+00:00",
@@ -544,34 +535,37 @@
       "endpointResponseScope": 2
     },
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr": {
-      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "c7ed5f70c5fca14ec777e9e7f0b50bfec45ef6a65e44e5f8c6502d8d6340e92b",
-      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.eset.com/uk/business/enterprise-protection/": {
-      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "1feaa64277cb527b96a06add5acc7aaa661254eec91bc6bd1474ba9c36822110",
-      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
+      "extractedClaims": 5,
+      "preCriticRejected": 3,
+      "criticReviewed": 2,
+      "criticRejected": 2,
+      "endpointResponseScope": 2
     },
     "https://www.checkpoint.com/harmony/endpoint-security/": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "92caceb6eda97038768063661bbbbf61e79fd4882f4a0692a3bb513b2724083a",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.checkpoint.com/harmony/email-office/": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
@@ -644,6 +638,16 @@
       "checkedHash": "4f1862033a5c86b9cc91b4330064ceed37cdcf6a03ba2863fc161b0c9c8144e9",
       "checkedAt": "2026-11-27T12:31:43.633652+00:00"
     },
+    "https://abnormal.ai/resources/data-sheets/inbound-email-security": {
+      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
+      "checkedHash": "24d70319642e81457f24c2ffa30b77b67d11fd5311ef8b96963de8388fe4656d",
+      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 1
+    },
     "https://abnormal.ai/platform/email-productivity": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
       "checkedHash": "55a554b53c95b116106e0bc41ff4ada712431d0f927a5ee10c9b55e7bf8c010c",
@@ -674,16 +678,6 @@
       "criticReviewed": 0,
       "criticRejected": 0
     },
-    "https://abnormal.ai/resources/data-sheets/inbound-email-security": {
-      "attemptedAt": "2026-11-27T14:43:12.766580+00:00",
-      "checkedHash": "24d70319642e81457f24c2ffa30b77b67d11fd5311ef8b96963de8388fe4656d",
-      "checkedAt": "2026-11-27T14:43:12.766580+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
-      "criticRejected": 1
-    },
     "https://support.anydesk.com/knowledge/unattended-access": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
       "checkedHash": "b0de6897df9347e4f87614766ee0f6d8d0f9155a9c608ea02c6eee4d47788ab1",
@@ -692,6 +686,16 @@
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    "https://www.avepoint.com/products/cloud-backup": {
+      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedHash": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
+      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 0,
+      "criticReviewed": 4,
       "criticRejected": 1
     },
     "https://www.avepoint.com/products/cloud-backup/ransomware-protection": {
@@ -703,16 +707,6 @@
       "preCriticRejected": 0,
       "criticReviewed": 0,
       "criticRejected": 0
-    },
-    "https://www.avepoint.com/products/cloud-backup": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
-      "checkedHash": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 4,
-      "preCriticRejected": 0,
-      "criticReviewed": 4,
-      "criticRejected": 1
     },
     "https://www.avepoint.com/products/elements/baseline-management": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
@@ -765,54 +759,70 @@
       "criticRejected": 0
     },
     "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "1ef58a91f788e5f367a80fb11e3b4a409495af3a483ca0d01fb9da8f8f58001e",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
+    },
+    "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "102552430d6f271fa69be6149814a50fefa50a96d19fa3b087e7be32c1e3c093",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "3cdfed07f4d03ab09982f7e6cb3b4eda97e92233dac74b41b37589bd2c3ce774",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
-      "criticRejected": 1
+      "criticRejected": 1,
+      "endpointResponseScope": 2
     },
     "https://www.bitdefender.com/content/dam/bitdefender/business/products/endpoint-detection-and-response/Bitdefender_GravityZone_Endpoint_Detection_Response_Cloud_Datasheet_en.pdf": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "ec491eaabc69c1418c2352d70a57cdd5d76f94227b6bbe79ffd4e1e4e0335be8",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 3,
-      "criticReviewed": 0,
-      "criticRejected": 0
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "endpointResponseScope": 2
     },
     "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "d680343aec52d221b16c087f72944629e730dc322bdc6263b17afd2634018774",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/supported-browsers/supported-browsers-for-the-browser-extension.html": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "0d1836509bfc7fcb9284e839c6a8f49254fff8d4df038a38bf41b215ae72729c",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://umbrella.cisco.com/products/secure-web-gateway": {
       "attemptedAt": "2026-11-27T13:27:39.940270+00:00",
@@ -829,6 +839,11 @@
       "criticReviewed": 1,
       "criticRejected": 0
     },
+    "https://duo.com/editions-and-pricing/duo-advantage": {
+      "attemptedAt": "2026-11-27T13:37:35.855170+00:00",
+      "checkedHash": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
+      "checkedAt": "2026-11-27T13:37:35.855170+00:00"
+    },
     "https://umbrella.cisco.com/solutions/shadow-it-app-discovery": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
       "checkedHash": "2da7dd2860483e13a9f78b27cc7666b737a00212a790c960b11621ed20568e63",
@@ -838,11 +853,6 @@
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
-    },
-    "https://duo.com/editions-and-pricing/duo-advantage": {
-      "attemptedAt": "2026-11-27T13:37:35.855170+00:00",
-      "checkedHash": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "checkedAt": "2026-11-27T13:37:35.855170+00:00"
     },
     "https://help.webex.com/ar-ae/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
@@ -855,9 +865,9 @@
       "criticRejected": 1
     },
     "https://help.webex.com/bg-bg/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
-      "checkedHash": "d15435237c294cb8882c0e0004f695808a974b2a2027fafb9d2a8e728f965682",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "357e5e6923eb2f38f1b2824d7b0a85f01e6f88e0a21c96a2d0e0a0ae0003b3e2",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 1,
       "preCriticRejected": 1,
@@ -865,14 +875,14 @@
       "criticRejected": 0
     },
     "https://help.webex.com/en-us/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
-      "checkedHash": "b4c34eba393726b2d5da8e57c5a45e55fe523f0ef48eb38f5cbaa99eaac42358",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "38b82b90f99febff2b1cd300a8451bb574213f612f6b666c1efe903209a468e2",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -977,14 +987,15 @@
       "endpointResponseScope": 2
     },
     "https://www.crowdstrike.com/en-au/platform/next-gen-siem/threat-detection/": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "76ddc795f2c6dbb353638d65d20819c0f16d40c14b50cd83dac8680d9f1b81a3",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.crowdstrike.com/en-au/platform/next-gen-siem/threat-hunting/": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
@@ -1006,6 +1017,11 @@
       "checkedHash": "8670c361f7039e57219ba8b3915d5c3112d53ec4cc3ef40186f3029b282908db",
       "checkedAt": "2026-11-27T13:27:39.940270+00:00"
     },
+    "https://delinea.com/identity-control": {
+      "attemptedAt": "2026-11-27T13:27:39.940270+00:00",
+      "checkedHash": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
+      "checkedAt": "2026-11-27T13:27:39.940270+00:00"
+    },
     "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf": {
       "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
       "checkedHash": "cf1cde552e27add0e1c9d6b19b6e27427bfce95430744e6cae6683e67678866c",
@@ -1015,11 +1031,6 @@
       "preCriticRejected": 0,
       "criticReviewed": 1,
       "criticRejected": 1
-    },
-    "https://delinea.com/identity-control": {
-      "attemptedAt": "2026-11-27T13:27:39.940270+00:00",
-      "checkedHash": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
-      "checkedAt": "2026-11-27T13:27:39.940270+00:00"
     },
     "https://www.docusign.com/customer-stories/capabilities/contract-lifecycle-management": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -1101,6 +1112,17 @@
       "criticReviewed": 0,
       "criticRejected": 0
     },
+    "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 6,
+      "preCriticRejected": 2,
+      "criticReviewed": 4,
+      "criticRejected": 0,
+      "endpointResponseScope": 2
+    },
     "https://www.eset.com/uk/business/services/managed-detection-and-response/": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
       "checkedHash": "0be43b8b0402d70bcd1bb45b92e6859157317ae478804aa10caf7a9741cc9673",
@@ -1120,17 +1142,6 @@
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0,
-      "endpointResponseScope": 2
-    },
-    "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 6,
-      "preCriticRejected": 2,
-      "criticReviewed": 4,
       "criticRejected": 0,
       "endpointResponseScope": 2
     },
@@ -1181,44 +1192,48 @@
       "criticRejected": 1
     },
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/000022/exporting-threat-hunting-system-logs": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "30ed43f1529c3e6ad6cc7b51500540f7512607f94ad1a4e6b2705ba227d7ccc4",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "6dcd1a8fc50971edbfb7998402b46fb43aaf01decdc69d99413d8e87a43f00bb",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177977/threat-hunting-data-retention": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "45b91cbf074cbda699bd674be670f1ed4d3536d52741bcf9e0db3e64c3be0059",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/19705/threat-hunting-tab-does-not-show-expected-activity-events": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "9df1e62d16ce212ed552199e342f14273ca4b581eb296ff248ccfad7a1144341",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.glean.com/ai-agents/agent-governance": {
       "attemptedAt": "2026-11-27T13:44:52.413312+00:00",
@@ -1357,14 +1372,15 @@
       "endpointResponseScope": 2
     },
     "https://www.kaspersky.com/android-antivirus": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "158570641f0402a3e05753a4e4279c88160d9a077466e956d9b0eb869f2b4e11",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.kaspersky.com/linux-antivirus": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
@@ -1458,19 +1474,9 @@
       "criticRejected": 0
     },
     "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/": {
-      "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
-      "checkedHash": "a41c2a04f722bc27b664b8c05b851ac5dadf67b040ed5125f5819e024136c6ed",
-      "checkedAt": "2026-11-27T15:16:26.588914+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0
-    },
-    "https://www.netskope.com/secure-web-gateway-use-cases/monitor-and-assess": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "691276d522ed91d044e604ff1313a1644d5785088c164874b4d7fb9950def057",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "1930c5bbc06225e9ac21f6129a40f6a9a0830ba853adc5723c2dbb6da6d59cd8",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
@@ -1487,6 +1493,16 @@
       "criticReviewed": 2,
       "criticRejected": 0
     },
+    "https://www.netskope.com/secure-web-gateway-use-cases/monitor-and-assess": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "691276d522ed91d044e604ff1313a1644d5785088c164874b4d7fb9950def057",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
     "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
       "checkedHash": "66996c77c78436d947750ea017eb03ed103919aca87bbcc03f9b18443175409b",
@@ -1496,6 +1512,11 @@
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
+    },
+    "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/": {
+      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "checkedHash": "046e77f081dfbf9832067dfb50c9f3f5050651a73b1eee80e30205226eeedf78",
+      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
     },
     "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
@@ -1508,14 +1529,14 @@
       "criticRejected": 0
     },
     "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "d75fbbecafb472d1bfdd3e2b662fcd0777962882c889603a895569c18e956b43",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
-    },
-    "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
-      "checkedHash": "046e77f081dfbf9832067dfb50c9f3f5050651a73b1eee80e30205226eeedf78",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://www.ninjaone.com/docs/backup/backup-troubleshooting/error-305-unable-to-access-local-storage/": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
@@ -1535,6 +1556,16 @@
       "extractedClaims": 2,
       "preCriticRejected": 0,
       "criticReviewed": 2,
+      "criticRejected": 0
+    },
+    "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra": {
+      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
+      "checkedHash": "947f628e84f88aa2bfb4c7cb7a52ed6a2909acbb7a78d2e26d8f0332ebc21630",
+      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
       "criticRejected": 0
     },
     "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra": {
@@ -1557,45 +1588,84 @@
       "criticReviewed": 1,
       "criticRejected": 1
     },
-    "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
-      "checkedHash": "947f628e84f88aa2bfb4c7cb7a52ed6a2909acbb7a78d2e26d8f0332ebc21630",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "f6fa94aabc41f3ff629030d0a35dd3eb034b55f5ee006d9343e4dda96057ec00",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 4,
+      "extractedClaims": 1,
       "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr": {
-      "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "0b951f62d0399e8b886b7993cd0de110bb7728288981972bc5b57918781109b7",
-      "checkedAt": "2026-11-27T15:27:44.981407+00:00",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
       "criticReviewed": 0,
-      "criticRejected": 0
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
-    "https://www.pingidentity.com/en/capability/identity-verification.html": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
-      "checkedHash": "1a63aeb15c613b48a97695e1338d178499d7eb9a0010da9c0353becaa855bafa",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/investigate-user-risk": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "f71603e112dd8159fdfc35af43b3628b42254d32c5f808dbd9b62eeb11476227",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "endpointResponseScope": 2
+    },
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr": {
+      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
+      "checkedHash": "177604b2feeff9ffaaa2185879c84e4556cbe47cf29bac80aa2cc2de2ede1636",
+      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "endpointResponseScope": 2
     },
     "https://www.pingidentity.com/en/capability/jit-privileged-access.html": {
       "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
       "checkedHash": "1f214aeea0dda4ba086ce26baf82ab7f2df1af9cc82f70927b3146e211b63dfe",
       "checkedAt": "2026-11-27T13:59:26.368699+00:00"
     },
+    "https://www.pingidentity.com/en/capability/identity-verification.html": {
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "1a63aeb15c613b48a97695e1338d178499d7eb9a0010da9c0353becaa855bafa",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
     "https://www.pingidentity.com/en/capability/single-sign-on.html": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "2ff104798feccfc2ba632d5e6049d59d70100309ef73d94c823a6a0bcca21700",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://www.pingidentity.com/en/capability/verifiable-credentials.html": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "c8cf6e1f78dab5dca6ef1fd2491ed0f1f7c3e82272242b0b5f9603e3af86bce5",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
     },
     "https://www.proofpoint.com/au/products/security-awareness-training/phishalarm-email-reporting": {
       "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
@@ -1628,9 +1698,14 @@
       "criticRejected": 2
     },
     "https://www.proofpoint.com/au/threat-reference/email-gateway": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "61f2c7a84384d1a593ce93626ee4b3d0f2eacdf753fdf268c2c7084019d07439",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 3,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://www.qlik.com/us/di/capabilities/open-lakehouse": {
       "attemptedAt": "2026-11-27T15:27:44.981407+00:00",
@@ -1653,9 +1728,14 @@
       "criticRejected": 0
     },
     "https://www.ringcentral.com/trust-center/compliance.html": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "6ee970d15e52f25ca79ef0b54ec93baf2844be1be1ad5f56a6b3ad3b7a2afb17",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -1703,24 +1783,34 @@
       "checkedAt": "2026-11-27T13:59:26.368699+00:00"
     },
     "https://www.sailpoint.com/identity-library/modernizing-privileged-access-ai-era": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "0330632dc7a28a0735eb659fb46af880d2abffb81e632b0ff45dcb2856710e40",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://www.sailpoint.com/products/identity-security-software/identity-iq": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "15a2d30234308072a6ca548819157e03f167e78acd593aae80de42bca1ba43ba",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 3
     },
     "https://www.sailpoint.com/identity-library/sailpoint-success-acceleration-service-packages": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "a10f0c9250a38a99a3c7f9229e8213d9696dc3076b696a7ecc30462a3ea4fdff",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
-    },
-    "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack": {
-      "attemptedAt": "2026-11-27T13:27:39.940270+00:00",
-      "checkedHash": "428edb8df3fa7f35da1082525e290074b7390a5cdc158766e32479e4b86e335b",
-      "checkedAt": "2026-11-27T13:27:39.940270+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://slack.com/intl/en-in/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -1741,6 +1831,11 @@
       "attemptedAt": "2026-11-27T13:37:35.855170+00:00",
       "checkedHash": "4980f844407a34f60de5faab5c4b638784a646cf5db944578fd75e117db3d1b8",
       "checkedAt": "2026-11-27T13:37:35.855170+00:00"
+    },
+    "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack": {
+      "attemptedAt": "2026-11-27T13:27:39.940270+00:00",
+      "checkedHash": "428edb8df3fa7f35da1082525e290074b7390a5cdc158766e32479e4b86e335b",
+      "checkedAt": "2026-11-27T13:27:39.940270+00:00"
     },
     "https://www.smartsheet.com/content-center/inside-smartsheet/research/IDC-project-portfolio-management-research": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -1773,24 +1868,14 @@
       "criticRejected": 0
     },
     "https://www.smartsheet.com/marketplace/premium-apps/dynamic-view": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "4120c37fb43fa07fa44d0943171e636b67fb617a597f9edb4848cbbae6a2ca37",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
-    },
-    "https://www.sophos.com/en-us/products/identity-threat-detection-and-response": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
-      "checkedHash": "19dd19f29dc3d0c6d3339b7cec962784e9f2c9b8609aea24de3ead87e94446b2",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
-    },
-    "https://www.sophos.com/en-us/products/identity-threat-detection-and-response/free-trial": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
-      "checkedHash": "75cde180606c022b35f9390fd87730075ed658568a79e02b56ac0a8b0ce59b14",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
-    },
-    "https://www.sophos.com/en-us/products/endpoint-security/edr": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
-      "checkedHash": "b54add37cebd9a165905ca027cfce38413e713fe97cb4deac3ed47500bff3330",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html": {
       "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
@@ -1844,9 +1929,14 @@
       "criticRejected": 0
     },
     "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-management/endpoint-protection/managed-detection-and-response/": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "54789d4800f4b5d81cd4ae2a0f04456cbc64ba2b6c99751dc69e90677265f7fc",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-management/endpoint-protection/managed-threat-hunting/": {
       "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
@@ -1869,9 +1959,14 @@
       "criticRejected": 0
     },
     "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/deployment/mass-deployment-user-guide/create-a-package-in-microsoft-endpoint-manager-via-intune-win32/": {
-      "attemptedAt": "2026-11-27T13:59:26.368699+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
       "checkedHash": "570695e99ec403500c17a852a09adf911cacb436d73666c1c859bf4b7dc95514",
-      "checkedAt": "2026-11-27T13:59:26.368699+00:00"
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
+      "extractionVersion": 1,
+      "extractedClaims": 0,
+      "preCriticRejected": 0,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     "https://docs.trellix.com/data-and-email/docs/fips-140-3-compliance-with-trellix-dlp-endpoint-for-windows": {
       "attemptedAt": "2026-11-27T15:16:26.588914+00:00",
@@ -1884,19 +1979,19 @@
       "criticRejected": 0
     },
     "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
-      "checkedHash": "7ee2c22893f9bad30859d07832ecf0661a3e760767dd3fbd8d70d1e0c451bc68",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 0,
-      "preCriticRejected": 0,
-      "criticReviewed": 0,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
       "criticRejected": 0
     },
     "https://www.trendmicro.com/vinfo/us/security/research-and-analysis/threat-reports/roundup/pushing-the-outer-limits-trend-micro-2024-midyear-cybersecurity-threat-report": {
-      "attemptedAt": "2026-11-27T14:35:40.057268+00:00",
-      "checkedHash": "b8070c2d0cc0f37bce04660ac07468706d33fddd1d8e83c1f00b828200ffe88e",
-      "checkedAt": "2026-11-27T14:35:40.057268+00:00",
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "4145a7eb71655d17e5a3cb7785cb6dadcd13727672e2bf40f4a137c2dbaa46f5",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
       "extractedClaims": 0,
       "preCriticRejected": 0,
@@ -2023,49 +2118,15 @@
       "criticReviewed": 0,
       "criticRejected": 0
     },
-    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/investigate-user-risk": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "f71603e112dd8159fdfc35af43b3628b42254d32c5f808dbd9b62eeb11476227",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
+    "https://www.proofpoint.com/us/products/email-protection": {
+      "attemptedAt": "2026-11-27T19:18:48.898275+00:00",
+      "checkedHash": "38d554b6c6ae1d98c7141caeb54ce818f78b348660be36ab84df80eb605cc7b0",
+      "checkedAt": "2026-11-27T19:18:48.898275+00:00",
       "extractionVersion": 1,
-      "extractedClaims": 0,
-      "preCriticRejected": 0,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "endpointResponseScope": 2
-    },
-    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "177604b2feeff9ffaaa2185879c84e4556cbe47cf29bac80aa2cc2de2ede1636",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 0,
-      "preCriticRejected": 0,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "endpointResponseScope": 2
-    },
-    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "f6fa94aabc41f3ff629030d0a35dd3eb034b55f5ee006d9343e4dda96057ec00",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "endpointResponseScope": 2
-    },
-    "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html": {
-      "attemptedAt": "2026-11-27T19:03:54.116961+00:00",
-      "checkedHash": "102552430d6f271fa69be6149814a50fefa50a96d19fa3b087e7be32c1e3c093",
-      "checkedAt": "2026-11-27T19:03:54.116961+00:00",
-      "extractionVersion": 1,
-      "extractedClaims": 0,
-      "preCriticRejected": 0,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "endpointResponseScope": 2
+      "extractedClaims": 4,
+      "preCriticRejected": 2,
+      "criticReviewed": 2,
+      "criticRejected": 0
     }
   },
   "facts": [
@@ -2078,7 +2139,7 @@
       "factSummaryEn": "Supports simultaneous searching across Microsoft 365 and Google Workspace and individual or bulk remediation.",
       "officialSourceUrl": "https://abnormal.ai/platform/inbound-email-security",
       "sourceSha256": "bcb4a20cc9cbabcfe99c7cc6a73aaa82fb88a620cc60c3fdc7606dfb782dd108",
-      "verifiedAt": "2026-11-27T19:03:17.969084+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.640606+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2090,7 +2151,7 @@
       "factSummaryEn": "Automated Investigation & Remediation (AIR) is supported for Abnormal Inbound Email & Account Takeover Protection.",
       "officialSourceUrl": "https://abnormal.ai/resources/data-sheets/inbound-email-security",
       "sourceSha256": "24d70319642e81457f24c2ffa30b77b67d11fd5311ef8b96963de8388fe4656d",
-      "verifiedAt": "2026-11-27T19:03:26.949403+00:00",
+      "verifiedAt": "2026-11-27T19:18:14.292175+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2102,7 +2163,7 @@
       "factSummaryEn": "Provides every message Abnormal has evaluated, flagged, or actioned in one view.",
       "officialSourceUrl": "https://abnormal.ai/platform/inbound-email-security",
       "sourceSha256": "bcb4a20cc9cbabcfe99c7cc6a73aaa82fb88a620cc60c3fdc7606dfb782dd108",
-      "verifiedAt": "2026-11-27T19:03:17.969084+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.640606+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2114,7 +2175,7 @@
       "factSummaryEn": "Abnormal builds behavioral baselines for every employee and vendor to detect deviations.",
       "officialSourceUrl": "https://abnormal.ai/platform/inbound-email-security",
       "sourceSha256": "bcb4a20cc9cbabcfe99c7cc6a73aaa82fb88a620cc60c3fdc7606dfb782dd108",
-      "verifiedAt": "2026-11-27T19:03:17.969084+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.640606+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2126,7 +2187,7 @@
       "factSummaryEn": "Behavioral AI BEC & Executive Spoof Detection is supported for Abnormal Inbound Email & Account Takeover Protection.",
       "officialSourceUrl": "https://abnormal.ai/resources/data-sheets/inbound-email-security",
       "sourceSha256": "24d70319642e81457f24c2ffa30b77b67d11fd5311ef8b96963de8388fe4656d",
-      "verifiedAt": "2026-11-27T19:03:26.949403+00:00",
+      "verifiedAt": "2026-11-27T19:18:14.292175+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2138,7 +2199,7 @@
       "factSummaryEn": "Automatically removes malicious messages from inboxes before users can interact with them.",
       "officialSourceUrl": "https://abnormal.ai/platform/inbound-email-security",
       "sourceSha256": "bcb4a20cc9cbabcfe99c7cc6a73aaa82fb88a620cc60c3fdc7606dfb782dd108",
-      "verifiedAt": "2026-11-27T19:03:17.969084+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.640606+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2150,7 +2211,7 @@
       "factSummaryEn": "Claude Enterprise provides audit logs and a Compliance API for programmatic access to activity logs, chats, files, and projects.",
       "officialSourceUrl": "https://claude.com/solutions/enterprise",
       "sourceSha256": "c80ad7b7ac7a35c923b56af08c40d1ab628870a34ac6c34cc9e4b5a7cd52082b",
-      "verifiedAt": "2026-11-27T19:03:17.423677+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.151410+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2162,7 +2223,7 @@
       "factSummaryEn": "Claude Enterprise brings context from tools like Google Drive, Gmail, Slack, and Microsoft 365 into Claude via pre-built connectors.",
       "officialSourceUrl": "https://claude.com/solutions/enterprise",
       "sourceSha256": "c80ad7b7ac7a35c923b56af08c40d1ab628870a34ac6c34cc9e4b5a7cd52082b",
-      "verifiedAt": "2026-11-27T19:03:17.423677+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.151410+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2174,7 +2235,7 @@
       "factSummaryEn": "Claude Enterprise includes Claude for Microsoft 365, allowing work with Claude in Excel, PowerPoint, Word, and Outlook.",
       "officialSourceUrl": "https://claude.com/solutions/enterprise",
       "sourceSha256": "c80ad7b7ac7a35c923b56af08c40d1ab628870a34ac6c34cc9e4b5a7cd52082b",
-      "verifiedAt": "2026-11-27T19:03:17.423677+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.151410+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2186,7 +2247,7 @@
       "factSummaryEn": "AvePoint Cloud Backup offers support for immutability and logical air-gapping for AvePoint Cloud Backup & Opus Governance.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud-backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:27.106694+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.475671+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2198,7 +2259,7 @@
       "factSummaryEn": "AvePoint Cloud Backup provides encryption, immutability, and logical air-gapping.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:07.113187+00:00",
+      "verifiedAt": "2026-11-27T19:17:59.086502+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2210,7 +2271,7 @@
       "factSummaryEn": "With AvePoint Cloud Backup & Opus Governance, users can use their own storage or cloud destinations.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud-backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:27.106694+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.475671+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2222,7 +2283,7 @@
       "factSummaryEn": "AvePoint Cloud Backup allows customers to use their own storage, cloud, or FTP/SFTP compatible destinations.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:07.113187+00:00",
+      "verifiedAt": "2026-11-27T19:17:59.086502+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2234,7 +2295,7 @@
       "factSummaryEn": "AvePoint Cloud Backup & Opus Governance supports granular recovery along with critical configurations, versions, and permissions.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud-backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:27.106694+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.475671+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2246,7 +2307,7 @@
       "factSummaryEn": "AvePoint Cloud Backup delivers granular recovery of critical configurations, versions, permissions and more.",
       "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
-      "verifiedAt": "2026-11-27T19:03:07.113187+00:00",
+      "verifiedAt": "2026-11-27T19:17:59.086502+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2258,7 +2319,7 @@
       "factSummaryEn": "Bitdefender GravityZone Business Security Enterprise provides a real-time, graphical representation of the attack chain to enable security analysts to rapidly understand origin, propagation, and impact.",
       "officialSourceUrl": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "sourceSha256": "98e399d41aeb5e823544f9ed9ef360145dc1b03ab38dd72f06d64254c5dca270",
-      "verifiedAt": "2026-11-27T19:03:17.145540+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.750243+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2270,7 +2331,7 @@
       "factSummaryEn": "GravityZone incident response can isolate an endpoint while retaining its connection to GravityZone.",
       "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
       "sourceSha256": "adfe7794bc062799987b0f0a13f3363fd2d17a9b25aea0fe9b865b27f85ea3ca",
-      "verifiedAt": "2026-11-27T19:03:27.005071+00:00",
+      "verifiedAt": "2026-11-27T19:18:14.193512+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2282,7 +2343,7 @@
       "factSummaryEn": "GravityZone remote shell requires a product with EDR or XDR and a Remote Shell add-on license.",
       "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
       "sourceSha256": "e098c18107858965bb76a74b6b131718ecd6322e78bec1c60f167105cc2147af",
-      "verifiedAt": "2026-11-27T19:03:27.482783+00:00",
+      "verifiedAt": "2026-11-27T19:18:14.496056+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2294,7 +2355,7 @@
       "factSummaryEn": "Bitdefender GravityZone Business Security Enterprise features ransomware mitigation that creates tamper-proof copies of files when suspicious encryption processes are detected.",
       "officialSourceUrl": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "sourceSha256": "98e399d41aeb5e823544f9ed9ef360145dc1b03ab38dd72f06d64254c5dca270",
-      "verifiedAt": "2026-11-27T19:03:17.145540+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.750243+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2306,7 +2367,7 @@
       "factSummaryEn": "Check Point Harmony Email & Office offers DMARC email authentication to protect your domain from spoofing, strengthen email authentication, and build trust in legitimate communications.",
       "officialSourceUrl": "https://www.checkpoint.com/harmony/email-office/",
       "sourceSha256": "f1536356b0b8dba6b47e9052d82439b34efaba0af53c787b56a2889129c81151",
-      "verifiedAt": "2026-11-27T19:03:17.921508+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.239438+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2318,7 +2379,7 @@
       "factSummaryEn": "Check Point Harmony Email & Office offers SAT (Security Awareness Training) to help employees recognize phishing, business email compromise, and social engineering attacks.",
       "officialSourceUrl": "https://www.checkpoint.com/harmony/email-office/",
       "sourceSha256": "f1536356b0b8dba6b47e9052d82439b34efaba0af53c787b56a2889129c81151",
-      "verifiedAt": "2026-11-27T19:03:17.921508+00:00",
+      "verifiedAt": "2026-11-27T19:18:08.239438+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2330,7 +2391,7 @@
       "factSummaryEn": "Harmony Endpoint Threat Hunting queries events from managed endpoints and requires a Check Point Portal tenant in a supported region.",
       "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
       "sourceSha256": "931c769a7c37763bd3f174b373db06d6b2dc84ede896d56498446286781edad6",
-      "verifiedAt": "2026-11-27T19:03:24.039781+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.439164+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2342,7 +2403,7 @@
       "factSummaryEn": "Harmony Endpoint R81.10 lists device isolation for Windows and macOS and marks it unavailable for Linux.",
       "officialSourceUrl": "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm",
       "sourceSha256": "a0dc1929be6dca5c9338c9b0d99f4c25e9a66780f340c04aa2467d52a036e46d",
-      "verifiedAt": "2026-11-27T19:03:24.412332+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.594267+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2354,7 +2415,7 @@
       "factSummaryEn": "Harmony Endpoint Port Protection supports device-ID-based access rules for peripherals including USB storage.",
       "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Test_Plans_and_Resources.htm",
       "sourceSha256": "112d5da25cb614221894c46713cee1405735c2cfe9fd2cef6ca237974f4e6bd7",
-      "verifiedAt": "2026-11-27T19:03:24.252887+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.689858+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2366,7 +2427,7 @@
       "factSummaryEn": "Cisco Umbrella fully provides cloud-delivered Secure Web Gateway (SWG) functionality with full proxy capabilities.",
       "officialSourceUrl": "https://umbrella.cisco.com/products/secure-web-gateway",
       "sourceSha256": "6640cfc769703d63b1797aaf9057710b553ad018d21be9e6cf8bfc46ea1a96c2",
-      "verifiedAt": "2026-11-27T19:03:29.533805+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.065211+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2378,7 +2439,7 @@
       "factSummaryEn": "Cisco Umbrella offers secure web gateway features as a cloud-delivered service.",
       "officialSourceUrl": "https://umbrella.cisco.com/security-definitions/what-is-a-secure-web-gateway",
       "sourceSha256": "db26d17402258eea0694211a0bcb8a2e22ba3d1d4e6a1426acff5d53cc554338",
-      "verifiedAt": "2026-11-27T19:03:29.401188+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.316736+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2390,7 +2451,7 @@
       "factSummaryEn": "Single Sign-On (SSO) with unlimited applications is supported starting from Duo Essentials and higher editions.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing",
       "sourceSha256": "82b8e2dda73883510c91e82af9c44cf7cd4f16dfbbc8dae2f0183e5e5ad6f266",
-      "verifiedAt": "2026-11-27T19:03:18.340594+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.218923+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2402,7 +2463,7 @@
       "factSummaryEn": "Single Sign-On (SSO) capability is provided as part of Duo Advantage.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing/duo-advantage",
       "sourceSha256": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "verifiedAt": "2026-11-27T19:03:29.398816+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.587877+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2414,7 +2475,7 @@
       "factSummaryEn": "Duo Advantage includes device health checks and compliance controls.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing/duo-advantage",
       "sourceSha256": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "verifiedAt": "2026-11-27T19:03:29.398816+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.587877+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2426,7 +2487,7 @@
       "factSummaryEn": "Active Directory Defense is provided in Duo Advantage and Premier editions for on-premises identity protection.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing",
       "sourceSha256": "82b8e2dda73883510c91e82af9c44cf7cd4f16dfbbc8dae2f0183e5e5ad6f266",
-      "verifiedAt": "2026-11-27T19:03:18.340594+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.218923+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2438,7 +2499,7 @@
       "factSummaryEn": "Duo Advantage includes identity threat detection and response (ITDR).",
       "officialSourceUrl": "https://duo.com/editions-and-pricing/duo-advantage",
       "sourceSha256": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "verifiedAt": "2026-11-27T19:03:29.398816+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.587877+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2450,7 +2511,7 @@
       "factSummaryEn": "Phishing-resistant FIDO2 / Passkey MFA is included starting from Duo Essentials and higher editions.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing",
       "sourceSha256": "82b8e2dda73883510c91e82af9c44cf7cd4f16dfbbc8dae2f0183e5e5ad6f266",
-      "verifiedAt": "2026-11-27T19:03:18.340594+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.218923+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2462,7 +2523,7 @@
       "factSummaryEn": "Duo Advantage includes passwordless and FIDO2 / Passkey authentication support.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing/duo-advantage",
       "sourceSha256": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "verifiedAt": "2026-11-27T19:03:29.398816+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.587877+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2474,7 +2535,7 @@
       "factSummaryEn": "Risk-Based Authentication is included in Duo Advantage and Premier editions to dynamically adjust requirements.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing",
       "sourceSha256": "82b8e2dda73883510c91e82af9c44cf7cd4f16dfbbc8dae2f0183e5e5ad6f266",
-      "verifiedAt": "2026-11-27T19:03:18.340594+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.218923+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2486,7 +2547,7 @@
       "factSummaryEn": "Duo Advantage includes risk-based authentication policies and anomaly detection.",
       "officialSourceUrl": "https://duo.com/editions-and-pricing/duo-advantage",
       "sourceSha256": "bc6929325ce536787182fea1f8b5495715c32b16d0eade0025f4c06ed482beb3",
-      "verifiedAt": "2026-11-27T19:03:29.398816+00:00",
+      "verifiedAt": "2026-11-27T19:18:15.587877+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2498,7 +2559,7 @@
       "factSummaryEn": "Cisco documents a Webex Control Hub Pro Pack hold that protects litigation-related content from retention-policy deletion.",
       "officialSourceUrl": "https://ebooks.cisco.com/story/propack/page/4",
       "sourceSha256": "994583f377d02bb2b76267a10c39ced0c5e70ab59781e1659f8e77dc8ee5e846",
-      "verifiedAt": "2026-11-27T19:03:19.540889+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.740431+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2510,7 +2571,7 @@
       "factSummaryEn": "Webex App supports persistent team spaces with threaded conversations to follow replies in busy spaces.",
       "officialSourceUrl": "https://help.webex.com/en-us/article/nvrq4ycb/Webex-App-%7C-Follow-Conversations-More-Easily-with-Threads",
       "sourceSha256": "5c4e802046d9b4dce83dfd411e5a3a0460540a8a0049e65b406ef495efb62ee2",
-      "verifiedAt": "2026-11-27T19:03:22.117371+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.427778+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2522,7 +2583,7 @@
       "factSummaryEn": "Webex Suite Meetings supports up to 1,000 participants with breakout sessions, content sharing, and integrated audio/video.",
       "officialSourceUrl": "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
       "sourceSha256": "776d5f6de4983b933af6ec951fd038c743aef290dc0e1dcfd021c153df92b9f2",
-      "verifiedAt": "2026-11-27T19:03:13.215211+00:00",
+      "verifiedAt": "2026-11-27T19:18:03.907558+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2534,7 +2595,7 @@
       "factSummaryEn": "Webex Meetings and Webinars include closed captions, while real-time translation into 100+ languages requires a Real-Time Translation add-on license.",
       "officialSourceUrl": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
       "sourceSha256": "51e3ba024ca7bb6beaa7ecfbfd5944a14fde85f1d7cc921af6c34b81a39fd8fb",
-      "verifiedAt": "2026-11-27T19:03:22.767750+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.947281+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2546,7 +2607,7 @@
       "factSummaryEn": "Webex Webinars supports custom registration and scales up to 10,000 interactive participants or 100,000 viewers in webcast view.",
       "officialSourceUrl": "https://help.webex.com/en-us/article/8wf2bb/Compare-Webex-Webinars-and-Webex-Events-(classic)",
       "sourceSha256": "91c6c97ec11794710b9d2de8d97a991c960224e5d8e305d9a6f8b40ec57d8a38",
-      "verifiedAt": "2026-11-27T19:03:23.057033+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.803292+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2558,7 +2619,7 @@
       "factSummaryEn": "The Webex Suite meeting platform supports both visual and audio watermarks managed through Control Hub.",
       "officialSourceUrl": "https://help.webex.com/en-us/article/njweqsx/Add-watermarks-to-Webex-meetings",
       "sourceSha256": "705899abd02e78de7fbdc077b262f014a72a395b8a9159c863d5346023ac0bf5",
-      "verifiedAt": "2026-11-27T19:03:22.642778+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.639497+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2570,7 +2631,7 @@
       "factSummaryEn": "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
       "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html",
       "sourceSha256": "97437d0c1da27c11b10202922ba02045f732d9f48b7cc5db3db5b56d64ee0b50",
-      "verifiedAt": "2026-11-27T19:03:13.745921+00:00",
+      "verifiedAt": "2026-11-27T19:18:03.278286+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2582,7 +2643,7 @@
       "factSummaryEn": "Citrix DaaS and Virtual Apps and Desktops provides HDX 3D Pro support allowing graphics-heavy applications in Windows Multi-session OS sessions to render on the server's GPU.",
       "officialSourceUrl": "https://docs.citrix.com/us/en/citrix-daas/graphics/hdx-3d-pro/gpu-acceleration-server.html",
       "sourceSha256": "836c2a664353241748b74ad24265177c86a6b0b07876908f87378dd1a0149548",
-      "verifiedAt": "2026-11-27T19:03:31.643182+00:00",
+      "verifiedAt": "2026-11-27T19:18:17.477247+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2594,7 +2655,7 @@
       "factSummaryEn": "Cloudflare One implements DNS and HTTP filtering to protect remote users and branch offices as part of web browsing protection.",
       "officialSourceUrl": "https://www.cloudflare.com/zero-trust/",
       "sourceSha256": "1304935d2e99664ceb7a0e79e78df510e7a8d3087f4c0476fed4a802c30e6579",
-      "verifiedAt": "2026-11-27T19:03:11.903866+00:00",
+      "verifiedAt": "2026-11-27T19:18:02.897467+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2606,7 +2667,7 @@
       "factSummaryEn": "Cloudflare One provides identity-first zero trust access for every employee, contractor, and AI agent without requiring a VPN.",
       "officialSourceUrl": "https://www.cloudflare.com/zero-trust/",
       "sourceSha256": "1304935d2e99664ceb7a0e79e78df510e7a8d3087f4c0476fed4a802c30e6579",
-      "verifiedAt": "2026-11-27T19:03:11.903866+00:00",
+      "verifiedAt": "2026-11-27T19:18:02.897467+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2618,7 +2679,7 @@
       "factSummaryEn": "Commvault Cloud Backup & Recovery for M365 backs up Exchange, OneDrive, SharePoint, and Teams to immutable storage with flexible, policy-driven schedules and retention set by the user.",
       "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
       "sourceSha256": "0c738c2f2709f1b49f146a382182f38f9bfcabff00c809e4dfa2912ab9092c7d",
-      "verifiedAt": "2026-11-27T19:03:14.835129+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.407185+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2630,7 +2691,7 @@
       "factSummaryEn": "Commvault Cloud Backup & Recovery for M365 provides high-speed bulk restore capabilities to recover critical Microsoft 365 data at up to 2TB per hour.",
       "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
       "sourceSha256": "0c738c2f2709f1b49f146a382182f38f9bfcabff00c809e4dfa2912ab9092c7d",
-      "verifiedAt": "2026-11-27T19:03:14.835129+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.407185+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2642,7 +2703,7 @@
       "factSummaryEn": "Commvault Cloud Backup & Recovery for M365 supports restoring individual emails, files, folders, mailboxes, or entire sites in place or out of place, including cross-tenant.",
       "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
       "sourceSha256": "0c738c2f2709f1b49f146a382182f38f9bfcabff00c809e4dfa2912ab9092c7d",
-      "verifiedAt": "2026-11-27T19:03:14.835129+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.407185+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2654,7 +2715,7 @@
       "factSummaryEn": "Falcon Insight XDR supports network containment for Falcon-protected hosts.",
       "officialSourceUrl": "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
       "sourceSha256": "d66aff430c6f817cedea802bb08f1c5ac83942b8ba2e8a8aaa17dd0fed075fbb",
-      "verifiedAt": "2026-11-27T19:03:25.812434+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.535473+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2666,7 +2727,7 @@
       "factSummaryEn": "Falcon Insight XDR provides direct endpoint access through Real Time Response.",
       "officialSourceUrl": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
       "sourceSha256": "d615708cabddff642f5b16f5f805ddd55461d13d03647b6c441bfee27d3264af",
-      "verifiedAt": "2026-11-27T19:03:11.994756+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.427426+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2678,7 +2739,7 @@
       "factSummaryEn": "Fastpath Access Governance automates access governance, segregation of duties, and compliance reporting.",
       "officialSourceUrl": "https://delinea.com/identity-control",
       "sourceSha256": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
-      "verifiedAt": "2026-11-27T19:03:32.126724+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.816857+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2690,7 +2751,7 @@
       "factSummaryEn": "Delinea Fastpath Access Control identifies Segregation of Duties conflicts and sensitive access risk within and across business applications.",
       "officialSourceUrl": "https://delinea.com/solutions/privileged-secure-access",
       "sourceSha256": "8670c361f7039e57219ba8b3915d5c3112d53ec4cc3ef40186f3029b282908db",
-      "verifiedAt": "2026-11-27T19:03:31.673923+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.732466+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2702,7 +2763,7 @@
       "factSummaryEn": "Delinea Fastpath Access Provisioning automates compliant access requests, approvals, provisioning and deprovisioning.",
       "officialSourceUrl": "https://delinea.com/solutions/privileged-secure-access",
       "sourceSha256": "8670c361f7039e57219ba8b3915d5c3112d53ec4cc3ef40186f3029b282908db",
-      "verifiedAt": "2026-11-27T19:03:31.673923+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.732466+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2714,7 +2775,7 @@
       "factSummaryEn": "Privileged Remote Access provides secure remote access for employees and third parties without exposing privileged credentials.",
       "officialSourceUrl": "https://delinea.com/identity-control",
       "sourceSha256": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
-      "verifiedAt": "2026-11-27T19:03:32.126724+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.816857+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2726,7 +2787,7 @@
       "factSummaryEn": "Machine Identities capability covers protecting secrets, credentials, certificates, and non-human identities.",
       "officialSourceUrl": "https://delinea.com/products/privileged-remote-access",
       "sourceSha256": "aa152156a050b21f1f2b2fe0bd8a3c2380383d0abbee848837ba42648716331d",
-      "verifiedAt": "2026-11-27T19:03:31.246107+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.460450+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2738,7 +2799,7 @@
       "factSummaryEn": "Fastpath Access Review automates user access reviews and generates audit evidence.",
       "officialSourceUrl": "https://delinea.com/identity-control",
       "sourceSha256": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
-      "verifiedAt": "2026-11-27T19:03:32.126724+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.816857+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2750,7 +2811,7 @@
       "factSummaryEn": "Automated Access Reviews capability is provided under Delinea Fastpath.",
       "officialSourceUrl": "https://delinea.com/products/privileged-remote-access",
       "sourceSha256": "aa152156a050b21f1f2b2fe0bd8a3c2380383d0abbee848837ba42648716331d",
-      "verifiedAt": "2026-11-27T19:03:31.246107+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.460450+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2762,7 +2823,7 @@
       "factSummaryEn": "Delinea Fastpath Access Review automates user access reviews and generates clear audit evidence.",
       "officialSourceUrl": "https://delinea.com/solutions/privileged-secure-access",
       "sourceSha256": "8670c361f7039e57219ba8b3915d5c3112d53ec4cc3ef40186f3029b282908db",
-      "verifiedAt": "2026-11-27T19:03:31.673923+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.732466+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2774,7 +2835,7 @@
       "factSummaryEn": "Secret Server provides enterprise password vaulting and session management for securing privileged credentials.",
       "officialSourceUrl": "https://delinea.com/identity-control",
       "sourceSha256": "622e3aefa6abbd28c595491f8848fe4b871bffae3112acf591b25046a20cdf60",
-      "verifiedAt": "2026-11-27T19:03:32.126724+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.816857+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2786,7 +2847,7 @@
       "factSummaryEn": "Secret Server product provides secure privileged credentials with enterprise password vaulting and session management.",
       "officialSourceUrl": "https://delinea.com/products/privileged-remote-access",
       "sourceSha256": "aa152156a050b21f1f2b2fe0bd8a3c2380383d0abbee848837ba42648716331d",
-      "verifiedAt": "2026-11-27T19:03:31.246107+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.460450+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2798,7 +2859,7 @@
       "factSummaryEn": "Secret Server provides enterprise password vaulting and session management to secure privileged credentials.",
       "officialSourceUrl": "https://delinea.com/products/secret-server",
       "sourceSha256": "4f1862033a5c86b9cc91b4330064ceed37cdcf6a03ba2863fc161b0c9c8144e9",
-      "verifiedAt": "2026-11-27T19:03:18.868596+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.644880+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2810,7 +2871,7 @@
       "factSummaryEn": "Delinea Secret Server secures privileged credentials with enterprise password vaulting and session management through the Secret Server component.",
       "officialSourceUrl": "https://delinea.com/solutions/privileged-secure-access",
       "sourceSha256": "8670c361f7039e57219ba8b3915d5c3112d53ec4cc3ef40186f3029b282908db",
-      "verifiedAt": "2026-11-27T19:03:31.673923+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.732466+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2822,7 +2883,7 @@
       "factSummaryEn": "Privileged Remote Access provides browser-based, VPN-less secure remote access.",
       "officialSourceUrl": "https://delinea.com/products/privileged-remote-access",
       "sourceSha256": "aa152156a050b21f1f2b2fe0bd8a3c2380383d0abbee848837ba42648716331d",
-      "verifiedAt": "2026-11-27T19:03:31.246107+00:00",
+      "verifiedAt": "2026-11-27T19:18:16.460450+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2834,7 +2895,7 @@
       "factSummaryEn": "Enterprise-grade cloud PBX features include unlimited inbound or outbound calls from or to the PSTN or extensions.",
       "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
       "sourceSha256": "961eab5f13a3135ec0254b9a3c51341316c40b520924298495a9573b9205a168",
-      "verifiedAt": "2026-11-27T19:03:14.100699+00:00",
+      "verifiedAt": "2026-11-27T19:18:05.512443+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2846,7 +2907,7 @@
       "factSummaryEn": "Microsoft Teams certified contact center provides omnichannel capabilities supporting call stacking, wallboards, priority queuing, and social media integration.",
       "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
       "sourceSha256": "961eab5f13a3135ec0254b9a3c51341316c40b520924298495a9573b9205a168",
-      "verifiedAt": "2026-11-27T19:03:14.100699+00:00",
+      "verifiedAt": "2026-11-27T19:18:05.512443+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2858,19 +2919,7 @@
       "factSummaryEn": "Query-based IOC search and filtering on raw data can be performed with ESET PROTECT Enterprise (EDR / XDR).",
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "verifiedAt": "2026-11-27T19:03:35.051494+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr",
-      "supportLevel": "full",
-      "factSummaryTr": "ESET PROTECT Enterprise subscription includes security coverage for endpoints, servers, cloud virtual machines, and mobile devices across Windows, macOS, Linux, iOS, and Android.",
-      "factSummaryEn": "ESET PROTECT Enterprise subscription includes security coverage for endpoints, servers, cloud virtual machines, and mobile devices across Windows, macOS, Linux, iOS, and Android.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
-      "sourceSha256": "1feaa64277cb527b96a06add5acc7aaa661254eec91bc6bd1474ba9c36822110",
-      "verifiedAt": "2026-11-27T19:03:18.263016+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.235775+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2882,7 +2931,7 @@
       "factSummaryEn": "ESET PROTECT Enterprise (EDR / XDR) solution supports Windows, macOS, and Linux platforms.",
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "verifiedAt": "2026-11-27T19:03:35.051494+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.235775+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2894,7 +2943,7 @@
       "factSummaryEn": "ESET PROTECT documents network isolation. macOS requires Endpoint Security 8+ and Linux requires Endpoint Antivirus or Server Security 12+. Windows endpoint and server products are supported.",
       "officialSourceUrl": "https://help.eset.com/protect_cloud/en-US/ct_isolate_computer.html",
       "sourceSha256": "50e221e14c0f2325389529d8fbf4f1609adce1e7b2a6c271d72cb15c32151f3e",
-      "verifiedAt": "2026-11-27T19:03:25.003824+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.990983+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2906,7 +2955,7 @@
       "factSummaryEn": "A device can be isolated from the network with one click using ESET PROTECT Enterprise (EDR / XDR).",
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "verifiedAt": "2026-11-27T19:03:35.051494+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.235775+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2918,7 +2967,7 @@
       "factSummaryEn": "ESET PROTECT Terminal supports remote access on Windows, Linux, and macOS. It requires Enterprise or higher and Management Agent 13.3+.",
       "officialSourceUrl": "https://help.eset.com/protect_cloud/en-US/terminal.html",
       "sourceSha256": "4edc04622009a3e1de39ecad8f074f0c0a434a3caa68cee7b054f1b2c425bbff",
-      "verifiedAt": "2026-11-27T19:03:23.424434+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.758844+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2930,31 +2979,7 @@
       "factSummaryEn": "ESET PROTECT Enterprise (EDR / XDR) features a live response option called Terminal using PowerShell.",
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "verifiedAt": "2026-11-27T19:03:35.051494+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.epp_prevention.ngav_malware_prevention",
-      "supportLevel": "full",
-      "factSummaryTr": "ESET PROTECT Enterprise includes Next-Generation Antivirus protection powered by an AI-native, prevention-first approach.",
-      "factSummaryEn": "ESET PROTECT Enterprise includes Next-Generation Antivirus protection powered by an AI-native, prevention-first approach.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
-      "sourceSha256": "1feaa64277cb527b96a06add5acc7aaa661254eec91bc6bd1474ba9c36822110",
-      "verifiedAt": "2026-11-27T19:03:18.263016+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.epp_prevention.usb_device_control_allowlist",
-      "supportLevel": "full",
-      "factSummaryTr": "ESET PROTECT Enterprise includes Device Control to restrict unauthorized devices such as USB flash drives or CDs.",
-      "factSummaryEn": "ESET PROTECT Enterprise includes Device Control to restrict unauthorized devices such as USB flash drives or CDs.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
-      "sourceSha256": "1feaa64277cb527b96a06add5acc7aaa661254eec91bc6bd1474ba9c36822110",
-      "verifiedAt": "2026-11-27T19:03:18.263016+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.235775+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2966,7 +2991,7 @@
       "factSummaryEn": "Forcepoint Enterprise DLP, with Forcepoint AI Data Security, logs every AI interaction event with full identity attribution.",
       "officialSourceUrl": "https://www.forcepoint.com/use-case/ai-prompt-security",
       "sourceSha256": "20d1fb8f4e935fdbc3661e91b681b4502686e0dc8bc62b6fabaea837a1bfa086",
-      "verifiedAt": "2026-11-27T19:03:35.037194+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.419999+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2978,7 +3003,7 @@
       "factSummaryEn": "Forcepoint Enterprise DLP, under Forcepoint AI Data Security, provides real-time inline inspection of prompts, responses, and file uploads.",
       "officialSourceUrl": "https://www.forcepoint.com/use-case/ai-prompt-security",
       "sourceSha256": "20d1fb8f4e935fdbc3661e91b681b4502686e0dc8bc62b6fabaea837a1bfa086",
-      "verifiedAt": "2026-11-27T19:03:35.037194+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.419999+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -2990,7 +3015,7 @@
       "factSummaryEn": "Fully supported via the dedicated Forcepoint DLP for Email offering to prevent data loss in outbound emails.",
       "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
       "sourceSha256": "2e1635fd91f4314ae1b1e81cb91d28badac3284cb3ead5620cee58f6f01fd023",
-      "verifiedAt": "2026-11-27T19:03:08.148836+00:00",
+      "verifiedAt": "2026-11-27T19:18:00.330271+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3002,7 +3027,7 @@
       "factSummaryEn": "Offers 2,000+ predefined classifiers and templates for faster time to protection.",
       "officialSourceUrl": "https://www.forcepoint.com/use-case/data-access-governance",
       "sourceSha256": "78c347a7ed6301ae08b2db64c9e171ed8202ac2d579a5832c40001e58b418db6",
-      "verifiedAt": "2026-11-27T19:03:34.875881+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.265069+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3014,7 +3039,7 @@
       "factSummaryEn": "Supported through endpoint controls that monitor and manage actions such as copy/paste, printing, and screen capture.",
       "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
       "sourceSha256": "2e1635fd91f4314ae1b1e81cb91d28badac3284cb3ead5620cee58f6f01fd023",
-      "verifiedAt": "2026-11-27T19:03:08.148836+00:00",
+      "verifiedAt": "2026-11-27T19:18:00.330271+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3026,7 +3051,7 @@
       "factSummaryEn": "Supported via endpoint DLP monitoring and control capabilities over activities like writing to USB or other removable media.",
       "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
       "sourceSha256": "2e1635fd91f4314ae1b1e81cb91d28badac3284cb3ead5620cee58f6f01fd023",
-      "verifiedAt": "2026-11-27T19:03:08.148836+00:00",
+      "verifiedAt": "2026-11-27T19:18:00.330271+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3038,7 +3063,7 @@
       "factSummaryEn": "With Forcepoint Enterprise DLP, Risk-Adaptive Protection automatically adapts DLP policies based on user behavior risk scores.",
       "officialSourceUrl": "https://www.forcepoint.com/product/risk-adaptive-protection",
       "sourceSha256": "5718bb0e4214d9922b2bd123871b050e02bd11eac87b9c331db2380dfb9ca8e8",
-      "verifiedAt": "2026-11-27T19:03:34.926587+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.086708+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3050,7 +3075,7 @@
       "factSummaryEn": "Forcepoint DSPM automatically scans and classifies data across cloud and on-prem environments.",
       "officialSourceUrl": "https://www.forcepoint.com/use-case/data-access-governance",
       "sourceSha256": "78c347a7ed6301ae08b2db64c9e171ed8202ac2d579a5832c40001e58b418db6",
-      "verifiedAt": "2026-11-27T19:03:34.875881+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.265069+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3062,7 +3087,7 @@
       "factSummaryEn": "FortiEDR 7.2.5 Playbooks can isolate devices and delete files based on cloud-service event classification. This documents the response part of the feature.",
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/575440/playbook-policy-actions",
       "sourceSha256": "04963ff6e6e34b05d9367222caec44b2d1efa94c567a1af9188fe8fbb6cfc268",
-      "verifiedAt": "2026-11-27T19:03:25.868654+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.290139+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3074,7 +3099,7 @@
       "factSummaryEn": "FortiEDR 7.2.5 provides a dedicated device isolation action for FortiEDR Collectors.",
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation",
       "sourceSha256": "4ecd9d2781f5cdda1d4ed98a78604207fae933ac791220c81626b9db20e47b77",
-      "verifiedAt": "2026-11-27T19:03:24.905830+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.294472+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3086,7 +3111,7 @@
       "factSummaryEn": "FortiEDR 7.2.5 documents remote shell access to protected Windows endpoints through FortiEDR Connect.",
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/423495/fortiedr-connect",
       "sourceSha256": "cf2719e592b32927349dbe6f021833f57d19788c242e4bacf84e50380c3b7c19",
-      "verifiedAt": "2026-11-27T19:03:25.842120+00:00",
+      "verifiedAt": "2026-11-27T19:18:13.305551+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3098,7 +3123,7 @@
       "factSummaryEn": "Agent identity and entitlement governance is provided via built-in sharing controls and verification.",
       "officialSourceUrl": "https://www.glean.com/fr/ai-agents/agent-governance",
       "sourceSha256": "965e516ed7823a2cd10f33d72c562f15d469f127f04e6d49915ba0e10477f084",
-      "verifiedAt": "2026-11-27T19:03:35.225702+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.494013+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3110,7 +3135,7 @@
       "factSummaryEn": "Glean Work AI uses agent alignment models to evaluate each action against the agent's intended purpose and approved behaviors.",
       "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
       "sourceSha256": "8e9e3d8385ad0df4f0b434b7e26812d93623341587045d4f6300d5671e6ff987",
-      "verifiedAt": "2026-11-27T19:03:35.152607+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.404298+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3122,7 +3147,7 @@
       "factSummaryEn": "Glean Work AI does not include browser-based shadow GenAI app discovery and blocking.",
       "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
       "sourceSha256": "8e9e3d8385ad0df4f0b434b7e26812d93623341587045d4f6300d5671e6ff987",
-      "verifiedAt": "2026-11-27T19:03:35.152607+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.404298+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3134,7 +3159,7 @@
       "factSummaryEn": "Glean Work AI (Enterprise Search & Agents) integrates with Google Meet, Zoom, Teams, and other external platforms.",
       "officialSourceUrl": "https://www.glean.com/agent-library/meeting-recap",
       "sourceSha256": "c98f74d43ca5320259a9d4f7b436712d8d385bd25a41a84c3707b1a982ffc321",
-      "verifiedAt": "2026-11-27T19:03:35.267503+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.542825+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3146,7 +3171,7 @@
       "factSummaryEn": "Glean Work AI offers more than 275 app connectors for personalized and permissions-enforced enterprise search.",
       "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
       "sourceSha256": "8e9e3d8385ad0df4f0b434b7e26812d93623341587045d4f6300d5671e6ff987",
-      "verifiedAt": "2026-11-27T19:03:35.152607+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.404298+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3158,7 +3183,7 @@
       "factSummaryEn": "Glean offers over 275 API and application connectors for search and context.",
       "officialSourceUrl": "https://www.glean.com/fr/ai-agents/agent-governance",
       "sourceSha256": "965e516ed7823a2cd10f33d72c562f15d469f127f04e6d49915ba0e10477f084",
-      "verifiedAt": "2026-11-27T19:03:35.225702+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.494013+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3170,7 +3195,7 @@
       "factSummaryEn": "Glean Work AI states that it offers more than 275+ connectors.",
       "officialSourceUrl": "https://www.glean.com/product/overview",
       "sourceSha256": "faaf890932002900a2d0a6ee8e5a834735a1c0d95c43ac5fdfd80a0798ab7618",
-      "verifiedAt": "2026-11-27T19:03:17.084512+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.164237+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3182,7 +3207,7 @@
       "factSummaryEn": "Glean Work AI provides enterprise search and assistant capabilities.",
       "officialSourceUrl": "https://www.glean.com/product/overview",
       "sourceSha256": "faaf890932002900a2d0a6ee8e5a834735a1c0d95c43ac5fdfd80a0798ab7618",
-      "verifiedAt": "2026-11-27T19:03:17.084512+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.164237+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3194,7 +3219,7 @@
       "factSummaryEn": "Glean Work AI (Enterprise Search & Agents) allows users to build agents their way via an agent builder.",
       "officialSourceUrl": "https://www.glean.com/agent-library/meeting-recap",
       "sourceSha256": "c98f74d43ca5320259a9d4f7b436712d8d385bd25a41a84c3707b1a982ffc321",
-      "verifiedAt": "2026-11-27T19:03:35.267503+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.542825+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3206,7 +3231,7 @@
       "factSummaryEn": "Glean Work AI provides a custom agent builder capability to create and manage agents through its agent builder feature.",
       "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
       "sourceSha256": "8e9e3d8385ad0df4f0b434b7e26812d93623341587045d4f6300d5671e6ff987",
-      "verifiedAt": "2026-11-27T19:03:35.152607+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.404298+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3218,7 +3243,7 @@
       "factSummaryEn": "The platform includes agent creation and a builder for customizing workflows.",
       "officialSourceUrl": "https://www.glean.com/fr/ai-agents/agent-governance",
       "sourceSha256": "965e516ed7823a2cd10f33d72c562f15d469f127f04e6d49915ba0e10477f084",
-      "verifiedAt": "2026-11-27T19:03:35.225702+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.494013+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3230,7 +3255,7 @@
       "factSummaryEn": "Glean Work AI provides an agent builder and agent management capabilities.",
       "officialSourceUrl": "https://www.glean.com/product/overview",
       "sourceSha256": "faaf890932002900a2d0a6ee8e5a834735a1c0d95c43ac5fdfd80a0798ab7618",
-      "verifiedAt": "2026-11-27T19:03:17.084512+00:00",
+      "verifiedAt": "2026-11-27T19:18:07.164237+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3242,7 +3267,7 @@
       "factSummaryEn": "The daily meeting action summary agent automatically extracts and summarizes action items from meetings.",
       "officialSourceUrl": "https://www.glean.com/agent-library/daily-meeting-action-summary",
       "sourceSha256": "6abc8bf043b6305c26b933df517aa420788c11e5831c8f3d8934c039ceca7751",
-      "verifiedAt": "2026-11-27T19:03:35.230085+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.522775+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3254,7 +3279,7 @@
       "factSummaryEn": "Glean Work AI (Enterprise Search & Agents) provides meeting summaries and action item extraction.",
       "officialSourceUrl": "https://www.glean.com/agent-library/meeting-recap",
       "sourceSha256": "c98f74d43ca5320259a9d4f7b436712d8d385bd25a41a84c3707b1a982ffc321",
-      "verifiedAt": "2026-11-27T19:03:35.267503+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.542825+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3266,7 +3291,7 @@
       "factSummaryEn": "Glean Work AI documentation does not provide an HR resignation signal connector.",
       "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
       "sourceSha256": "8e9e3d8385ad0df4f0b434b7e26812d93623341587045d4f6300d5671e6ff987",
-      "verifiedAt": "2026-11-27T19:03:35.152607+00:00",
+      "verifiedAt": "2026-11-27T19:18:18.404298+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3278,7 +3303,7 @@
       "factSummaryEn": "Google Vault documents retention, holds, search and export for Gmail and Google Drive.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types",
       "sourceSha256": "bc9e0420a43feb6dad1731d272b003f900712f5e0601804a098b12dc74f04e7a",
-      "verifiedAt": "2026-11-27T19:03:19.257320+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.429381+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3289,8 +3314,8 @@
       "factSummaryTr": "Google Sites, kurum içi proje sayfaları ve intranet portalları oluşturup yayınlamayı destekler.",
       "factSummaryEn": "Google Sites supports creating and publishing internal team sites and enterprise intranet portals.",
       "officialSourceUrl": "https://support.google.com/sites/answer/6372878?hl=en",
-      "sourceSha256": "dae9430428a4dda90096a6fb27691defbcd54ff4631a1215e26a894302c805c2",
-      "verifiedAt": "2026-11-27T19:03:21.700702+00:00",
+      "sourceSha256": "655e1ba3906cd8cfe8945b7b4564716c77eec5bca9aea978737159b40f11b556",
+      "verifiedAt": "2026-11-27T19:18:11.268363+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3301,8 +3326,8 @@
       "factSummaryTr": "Google Drive Office dosyalarında web üzerinden düzenleme ve ortak çalışmayı destekler. Masaüstünde Office için düzenleme durumu gösterilir.",
       "factSummaryEn": "Google Drive supports web editing and collaboration on Office files. Drive for desktop provides presence indicators for Office editing.",
       "officialSourceUrl": "https://support.google.com/drive/answer/9406611?hl=en",
-      "sourceSha256": "4392883f2860879f59984090c92e9a387646644f3ba94456e8e1e310006c6c7c",
-      "verifiedAt": "2026-11-27T19:03:19.881422+00:00",
+      "sourceSha256": "66e3e1d21aa45e326f573de9566f7bfb90fc052a8fd1a8b45ccbbd2d3d81a2b7",
+      "verifiedAt": "2026-11-27T19:18:10.389821+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3313,8 +3338,8 @@
       "factSummaryTr": "Google Chat alanlarına kurum dışı konuk kullanıcılar davet edilebilir; konuklar ortak alanda mesajlaşıp paylaşılan Drive ve Meet oturumlarına katılabilir.",
       "factSummaryEn": "Google Chat allows inviting external guests into spaces to message and collaborate on shared Drive files and Meet sessions.",
       "officialSourceUrl": "https://support.google.com/chat/answer/16997417?hl=en",
-      "sourceSha256": "98ca11850a425fd6540e450d545301f3e18bfb89dfb6739e6d10cc97d05a6787",
-      "verifiedAt": "2026-11-27T19:03:20.791568+00:00",
+      "sourceSha256": "ce0f5d8651298dfd7f28564538837629a8ae2ac411bfee256c078db99ea863cd",
+      "verifiedAt": "2026-11-27T19:18:10.865033+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3325,8 +3350,8 @@
       "factSummaryTr": "Google Chat alanları (Spaces), ekip mesajlaşması, alt tartışma dizileri (threads), dosya paylaşımı ve görev atama işlevlerini destekler.",
       "factSummaryEn": "Google Chat spaces support persistent team messaging, threaded discussions, file sharing, and task assignments.",
       "officialSourceUrl": "https://support.google.com/chat/answer/7659784?hl=en",
-      "sourceSha256": "0c22b44cd141fe0a6f001e9aa22320026ec0103d9a1c574fe9257a31503c9324",
-      "verifiedAt": "2026-11-27T19:03:20.559769+00:00",
+      "sourceSha256": "b11b381e00e9cc15ee4bb87db5ea4bba891c1d7a897a14161b02a9528958b8e6",
+      "verifiedAt": "2026-11-27T19:18:10.816731+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3338,7 +3363,7 @@
       "factSummaryEn": "Google Workspace Enterprise Standard supports up to 500 Google Meet participants; 1,000-participant meetings require Enterprise Plus.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
       "sourceSha256": "1fb528e47592b85d96cbb0d5627a779f28d98ee0e55a41c1dc6e3342925220d9",
-      "verifiedAt": "2026-11-27T19:03:20.959670+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.851366+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3350,7 +3375,7 @@
       "factSummaryEn": "Google Meet documents real-time automated captions and translated captions across multiple languages for hybrid meetings.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/google-meet-hybrid-meeting-best-practices-for-admins",
       "sourceSha256": "f60317c46ba828c9f1eab2e0ca4579b12e968712c42562047a50a80690af5550",
-      "verifiedAt": "2026-11-27T19:03:21.016712+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.300639+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3362,7 +3387,7 @@
       "factSummaryEn": "Google Meet supports phone dial-in, while paid global dial-in and dial-out across additional countries requires a Meet Global Dialing add-on or Google Voice.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/set-up-google-meet-global-dialing",
       "sourceSha256": "42b98a30f9d3730da5bf585be54a77585e7fcc86281c5e0e63614dd64ec309a3",
-      "verifiedAt": "2026-11-27T19:03:21.630168+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.140741+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3374,7 +3399,7 @@
       "factSummaryEn": "Google Meet supports large live-stream broadcasts for up to 100,000 viewers using Meet eCDN.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/overview-hosting-large-live-streams",
       "sourceSha256": "3d6405ac235057af700cf0bf9964946ad0e3f9bfe10ce95937df00f626ab5c4d",
-      "verifiedAt": "2026-11-27T19:03:21.142245+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.149634+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3386,7 +3411,7 @@
       "factSummaryEn": "Google Workspace DLP for Gmail scans email messages and attachments to warn, quarantine, or block sensitive data.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
       "sourceSha256": "d8e59ab1b24f3a2deb5cb8d0e860b45220ba937baa42fc0c48b063a16730b6bb",
-      "verifiedAt": "2026-11-27T19:03:21.724395+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.200292+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3398,7 +3423,7 @@
       "factSummaryEn": "Google Workspace Drive DLP protects files in Google Drive rather than directly enforcing DLP on Microsoft SharePoint or OneDrive.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
       "sourceSha256": "dfd68fd9816a7bf1a274503d6245a374bacb776ba033c274e3429a07dd53e75f",
-      "verifiedAt": "2026-11-27T19:03:21.861693+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.227468+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3410,7 +3435,7 @@
       "factSummaryEn": "GTB's Endpoint Protect solution scans data for sensitive content before it is saved on removable media devices and can block unauthorized transfers.",
       "officialSourceUrl": "https://gttb.com/endpoint-enterprise-dlp/",
       "sourceSha256": "91253dab0325ecfd62a13788647a8ce4635a9527ba63e03af00c0a8ab8183b79",
-      "verifiedAt": "2026-11-27T19:03:05.247859+00:00",
+      "verifiedAt": "2026-11-27T19:17:59.540747+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3422,7 +3447,7 @@
       "factSummaryEn": "Ivanti Neurons for UEM & Patch Management delivers digital employee experiences by continuously monitoring performance and capturing user sentiment.",
       "officialSourceUrl": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "sourceSha256": "147457d29f4c53ae1608e27184000573d9cb1e60adc70082980d36729f6200e9",
-      "verifiedAt": "2026-11-27T19:03:15.402091+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.897028+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3434,7 +3459,7 @@
       "factSummaryEn": "Ivanti Neurons for UEM & Patch Management provides Linux device management in Ivanti UEM solutions.",
       "officialSourceUrl": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "sourceSha256": "147457d29f4c53ae1608e27184000573d9cb1e60adc70082980d36729f6200e9",
-      "verifiedAt": "2026-11-27T19:03:15.402091+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.897028+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3446,7 +3471,7 @@
       "factSummaryEn": "Ivanti Neurons for UEM & Patch Management provides automated patching for operating systems and third-party applications at scale.",
       "officialSourceUrl": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "sourceSha256": "147457d29f4c53ae1608e27184000573d9cb1e60adc70082980d36729f6200e9",
-      "verifiedAt": "2026-11-27T19:03:15.402091+00:00",
+      "verifiedAt": "2026-11-27T19:18:04.897028+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3458,7 +3483,7 @@
       "factSummaryEn": "Sender analysis is included in KnowBe4 Inbound Threat Detection & Response, providing sender policy verification lookup and validation for SPF, DKIM and DMARC.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response/pricing",
       "sourceSha256": "21322251c79c57b5690309394526074c1d7ae2c37b01f2295ff192d83ba32bf8",
-      "verifiedAt": "2026-11-27T19:03:37.412868+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.752715+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3470,7 +3495,7 @@
       "factSummaryEn": "KnowBe4 Security Awareness Training provides AI-generated and personalized phishing and vishing simulations.",
       "officialSourceUrl": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
       "sourceSha256": "ecfdbf73a6737ffb86dab8b34f42bff6d37227ed5234847fd73bfe1d0aa0d94a",
-      "verifiedAt": "2026-11-27T19:03:18.764325+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.003047+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3482,7 +3507,7 @@
       "factSummaryEn": "Groups related phishing and graymail waves into one investigative view instead of message-by-message triage.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response",
       "sourceSha256": "ec9ebecc268c7ae3e832722ef58443613d86fc3e39f54d907a684e3d3b3bd2bd",
-      "verifiedAt": "2026-11-27T19:03:37.319855+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.605696+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3494,7 +3519,7 @@
       "factSummaryEn": "KnowBe4 Phish Alert Button reporting rate is listed within analytics and metrics.",
       "officialSourceUrl": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
       "sourceSha256": "ecfdbf73a6737ffb86dab8b34f42bff6d37227ed5234847fd73bfe1d0aa0d94a",
-      "verifiedAt": "2026-11-27T19:03:18.764325+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.003047+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3506,7 +3531,7 @@
       "factSummaryEn": "Supports running as pre-delivery inline or a post-delivery API layer.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response",
       "sourceSha256": "ec9ebecc268c7ae3e832722ef58443613d86fc3e39f54d907a684e3d3b3bd2bd",
-      "verifiedAt": "2026-11-27T19:03:37.319855+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.605696+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3518,7 +3543,7 @@
       "factSummaryEn": "API-based connectivity is supported for KnowBe4 Inbound Threat Detection & Response integration with Microsoft Defender for Office 365.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response/pricing",
       "sourceSha256": "21322251c79c57b5690309394526074c1d7ae2c37b01f2295ff192d83ba32bf8",
-      "verifiedAt": "2026-11-27T19:03:37.412868+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.752715+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3530,7 +3555,7 @@
       "factSummaryEn": "Behavioral AI and natural language processing map historical communication patterns to catch BEC and account compromise.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response",
       "sourceSha256": "ec9ebecc268c7ae3e832722ef58443613d86fc3e39f54d907a684e3d3b3bd2bd",
-      "verifiedAt": "2026-11-27T19:03:37.319855+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.605696+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3542,7 +3567,7 @@
       "factSummaryEn": "QR code detection is included in KnowBe4 Inbound Threat Detection & Response to detect QR codes within email and warn users of quishing attempts.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response/pricing",
       "sourceSha256": "21322251c79c57b5690309394526074c1d7ae2c37b01f2295ff192d83ba32bf8",
-      "verifiedAt": "2026-11-27T19:03:37.412868+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.752715+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3554,7 +3579,7 @@
       "factSummaryEn": "Link rewriting is included to stop time-based attacks by rewriting links and checking at time-of-click in KnowBe4 Inbound Threat Detection & Response.",
       "officialSourceUrl": "https://www.knowbe4.com/products/inbound-threat-detection-response/pricing",
       "sourceSha256": "21322251c79c57b5690309394526074c1d7ae2c37b01f2295ff192d83ba32bf8",
-      "verifiedAt": "2026-11-27T19:03:37.412868+00:00",
+      "verifiedAt": "2026-11-27T19:18:19.752715+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3566,7 +3591,7 @@
       "factSummaryEn": "Endpoint privilege management is specifically included in the Security Edition.",
       "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/",
       "sourceSha256": "126150a034678adca43bde33dfb23fc22da08aff50613e7d90a0d8bea36828df",
-      "verifiedAt": "2026-11-27T19:03:15.433696+00:00",
+      "verifiedAt": "2026-11-27T19:18:05.192791+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3578,7 +3603,7 @@
       "factSummaryEn": "Remote troubleshooting capabilities are included starting from the Professional Edition.",
       "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/",
       "sourceSha256": "126150a034678adca43bde33dfb23fc22da08aff50613e7d90a0d8bea36828df",
-      "verifiedAt": "2026-11-27T19:03:15.433696+00:00",
+      "verifiedAt": "2026-11-27T19:18:05.192791+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3590,19 +3615,7 @@
       "factSummaryEn": "Third-party application patching is available starting from the Professional Edition.",
       "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/",
       "sourceSha256": "126150a034678adca43bde33dfb23fc22da08aff50613e7d90a0d8bea36828df",
-      "verifiedAt": "2026-11-27T19:03:15.433696+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "mimecast-email-sec",
-      "vendorSlug": "mimecast",
-      "capabilityNodeId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
-      "supportLevel": "full",
-      "factSummaryTr": "Mimecast Apex Email & Collaboration Security follows every link and QR code to its true destination to stop malicious URLs.",
-      "factSummaryEn": "Mimecast Apex Email & Collaboration Security follows every link and QR code to its true destination to stop malicious URLs.",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "sourceSha256": "96fb6bfff12c1bdc32f5d62d4edca1e8acbb9e8de9a99bd3d437d2a4831c17ba",
-      "verifiedAt": "2026-11-27T19:03:10.364744+00:00",
+      "verifiedAt": "2026-11-27T19:18:05.192791+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3614,7 +3627,7 @@
       "factSummaryEn": "The Netskope One SSE can invoke adaptive policies based on app risk, user risk, activity, and data sensitivity.",
       "officialSourceUrl": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
       "sourceSha256": "6040c19e622ce535e90626c2f6790a24bbf8c37a4f5f373690f60c6caf63377a",
-      "verifiedAt": "2026-11-27T19:03:38.803693+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.501195+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3625,8 +3638,8 @@
       "factSummaryTr": "Netskope, Teams için uygulama örneği üzerinden API tabanlı veri taraması belgeliyor. Bu belge gönderim öncesi engellemeyi doğrulamıyor.",
       "factSummaryEn": "Netskope documents API-based data scanning through a Teams app instance. This source does not establish blocking before send.",
       "officialSourceUrl": "https://docs.netskope.com/en/configure-microsoft-office-365-teams-for-api-data-protection",
-      "sourceSha256": "40d18a687de202520c7f05857c8473b942943eb3acdd8b28f9010bef29f6908b",
-      "verifiedAt": "2026-11-27T19:03:19.921172+00:00",
+      "sourceSha256": "950cfc7542fa75244242f2f16e088762735ed64f3c8309dbbd17e7055ae9c9ff",
+      "verifiedAt": "2026-11-27T19:18:10.352381+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3638,7 +3651,7 @@
       "factSummaryEn": "The Netskope One SSE provides inline visibility for thousands of managed and unmanaged apps and cloud services, plus web traffic.",
       "officialSourceUrl": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
       "sourceSha256": "6040c19e622ce535e90626c2f6790a24bbf8c37a4f5f373690f60c6caf63377a",
-      "verifiedAt": "2026-11-27T19:03:38.803693+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.501195+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3650,7 +3663,7 @@
       "factSummaryEn": "NinjaOne Endpoint Management Red Hat Enterprise Linux Server Management provides unattended remote administration capabilities for RHEL servers, including terminal access, file browsing, service management, and script execution.",
       "officialSourceUrl": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
       "sourceSha256": "046e77f081dfbf9832067dfb50c9f3f5050651a73b1eee80e30205226eeedf78",
-      "verifiedAt": "2026-11-27T19:03:39.165038+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.592331+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3662,7 +3675,7 @@
       "factSummaryEn": "Okta Identity Governance supports self-service access requests via catalog or tools alongside separation of duties policies.",
       "officialSourceUrl": "https://www.okta.com/products/identity-governance/",
       "sourceSha256": "5be31f355b13994092743d0d36909344a7f8cdb6da2830b852564663156678a2",
-      "verifiedAt": "2026-11-27T19:03:05.504758+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.522070+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3674,7 +3687,7 @@
       "factSummaryEn": "Okta Identity Governance supports self-service and just-in-time access requests helping enforce time-bound permissions.",
       "officialSourceUrl": "https://www.okta.com/products/identity-governance/",
       "sourceSha256": "5be31f355b13994092743d0d36909344a7f8cdb6da2830b852564663156678a2",
-      "verifiedAt": "2026-11-27T19:03:05.504758+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.522070+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3686,7 +3699,7 @@
       "factSummaryEn": "Zscaler Privileged Remote Access (PRA) provides end-to-end session recording and tamper-proof evidence for privileged access sessions.",
       "officialSourceUrl": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "sourceSha256": "947f628e84f88aa2bfb4c7cb7a52ed6a2909acbb7a78d2e26d8f0332ebc21630",
-      "verifiedAt": "2026-11-27T19:03:39.793738+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.925982+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3698,7 +3711,7 @@
       "factSummaryEn": "Zscaler Privileged Remote Access (PRA) captures every privileged action with tamper-proof, cloud-native session recording.",
       "officialSourceUrl": "https://www.zscaler.com/br/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "sourceSha256": "c068d4780697bd9e86f560113aaadd24465fd9bbbbec233caa59752081808814",
-      "verifiedAt": "2026-11-27T19:03:39.586581+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.792917+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3710,7 +3723,7 @@
       "factSummaryEn": "Zscaler Secure Internet Access (ZIA) protects users when they browse the internet or use SaaS apps.",
       "officialSourceUrl": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "sourceSha256": "947f628e84f88aa2bfb4c7cb7a52ed6a2909acbb7a78d2e26d8f0332ebc21630",
-      "verifiedAt": "2026-11-27T19:03:39.793738+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.925982+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3722,7 +3735,7 @@
       "factSummaryEn": "Zscaler Zero Trust Exchange platform provides secure internet access to protect users when browsing the internet or using SaaS applications.",
       "officialSourceUrl": "https://www.zscaler.com/products-and-solutions/zero-trust-exchange",
       "sourceSha256": "5aa60e9a2fbe304155ed0bc38fb58148cae0857df0b4cff066dd98fe71555fd0",
-      "verifiedAt": "2026-11-27T19:03:06.333143+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.690420+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3734,7 +3747,7 @@
       "factSummaryEn": "Zscaler Private Access (ZPA) connects users to private apps without a VPN.",
       "officialSourceUrl": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "sourceSha256": "947f628e84f88aa2bfb4c7cb7a52ed6a2909acbb7a78d2e26d8f0332ebc21630",
-      "verifiedAt": "2026-11-27T19:03:39.793738+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.925982+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3746,7 +3759,7 @@
       "factSummaryEn": "Zscaler Private Access connects users to private applications without using a VPN.",
       "officialSourceUrl": "https://www.zscaler.com/br/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "sourceSha256": "c068d4780697bd9e86f560113aaadd24465fd9bbbbec233caa59752081808814",
-      "verifiedAt": "2026-11-27T19:03:39.586581+00:00",
+      "verifiedAt": "2026-11-27T19:18:21.792917+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3758,7 +3771,7 @@
       "factSummaryEn": "Zscaler Zero Trust Exchange platform provides secure private access to connect users to private applications without requiring a VPN.",
       "officialSourceUrl": "https://www.zscaler.com/products-and-solutions/zero-trust-exchange",
       "sourceSha256": "5aa60e9a2fbe304155ed0bc38fb58148cae0857df0b4cff066dd98fe71555fd0",
-      "verifiedAt": "2026-11-27T19:03:06.333143+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.690420+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3770,7 +3783,7 @@
       "factSummaryEn": "The Cortex XDR vulnerability remediation workflow supports Windows device isolation, allowing the agent to communicate only with Cortex XDR.",
       "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
       "sourceSha256": "4d1c4c413a3c7bd684c13005516ff1d1e2a4ada25f4e04936070d992bec5eab9",
-      "verifiedAt": "2026-11-27T19:03:22.577468+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.902815+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3782,7 +3795,19 @@
       "factSummaryEn": "The Cortex XDR licensing guide lists next-generation antivirus under Enterprise Runtime Security.",
       "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan",
       "sourceSha256": "b4ce7b9c0f1a3793b5b9a9bb6ac247227dba3be97c6a22a2897968cfc5e66911",
-      "verifiedAt": "2026-11-27T19:03:22.676927+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.982196+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "vendorSlug": "paloalto",
+      "capabilityNodeId": "endpoint_security.epp_prevention.tamper_protection_anti_uninstall",
+      "supportLevel": "full",
+      "factSummaryTr": "Cortex XDR ajan ilkesi kurcalama korumasını ve kaldırma parolası ayarlamayı destekler.",
+      "factSummaryEn": "Cortex XDR agent policies support tampering protection and an uninstall password.",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "sourceSha256": "76cec3607bb55db5f0706b5d248cf224ca1d5f3c30cc7e9d9518e56d4a9ee386",
+      "verifiedAt": "2026-11-27T19:18:11.746751+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3794,7 +3819,31 @@
       "factSummaryEn": "PingOne for Workforce, via PingOne Privilege, provides time-bound, task-scoped just-in-time privileged role elevation (PIM) that eliminates persistent administrator accounts and automatically revokes access when work is complete.",
       "officialSourceUrl": "https://www.pingidentity.com/en/capability/jit-privileged-access.html",
       "sourceSha256": "1f214aeea0dda4ba086ce26baf82ab7f2df1af9cc82f70927b3146e211b63dfe",
-      "verifiedAt": "2026-11-27T19:03:42.336658+00:00",
+      "verifiedAt": "2026-11-27T19:18:22.545438+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "vendorSlug": "proofpoint",
+      "capabilityNodeId": "email_collab_security.email_secops_training.user_report_phish_triage",
+      "supportLevel": "full",
+      "factSummaryTr": "Core Email Protection, Satori Abuse Mailbox Agent kullanarak binlerce kullanıcı tarafından bildirilen e-postalar için tekrar eden güvenlik işlerini otomatikleştirir.",
+      "factSummaryEn": "Core Email Protection automates repeatable security work for thousands of user-reported emails using the Satori Abuse Mailbox Agent.",
+      "officialSourceUrl": "https://www.proofpoint.com/us/products/email-protection",
+      "sourceSha256": "38d554b6c6ae1d98c7141caeb54ce818f78b348660be36ab84df80eb605cc7b0",
+      "verifiedAt": "2026-11-27T19:18:06.447840+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "vendorSlug": "proofpoint",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "supportLevel": "full",
+      "factSummaryTr": "Core Email Protection, multi-model davranışsal yapay zeka (multi-model behavioral AI) kullanarak BEC, yönetici taklidi ve bilinmeyen saldırıları tespit eder.",
+      "factSummaryEn": "Core Email Protection uses multi-model behavioral AI to detect BEC, executive spoofing, and novel attacks.",
+      "officialSourceUrl": "https://www.proofpoint.com/us/products/email-protection",
+      "sourceSha256": "38d554b6c6ae1d98c7141caeb54ce818f78b348660be36ab84df80eb605cc7b0",
+      "verifiedAt": "2026-11-27T19:18:06.447840+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3806,7 +3855,7 @@
       "factSummaryEn": "RingEX supports the use of desk phones during the trial.",
       "officialSourceUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "sourceSha256": "f27449df61d2fd75cd87350cff1f9d9702b8b7853e879625d1ebe53deed91dff",
-      "verifiedAt": "2026-11-27T19:03:07.029432+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.959219+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3818,7 +3867,7 @@
       "factSummaryEn": "RingEX plans include Cloud PBX call control features such as voice, auto attendant, and call queues.",
       "officialSourceUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "sourceSha256": "f27449df61d2fd75cd87350cff1f9d9702b8b7853e879625d1ebe53deed91dff",
-      "verifiedAt": "2026-11-27T19:03:07.029432+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.959219+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3830,7 +3879,7 @@
       "factSummaryEn": "CRM integrations are included in Advanced and higher RingEX plans, but not in the Core plan.",
       "officialSourceUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "sourceSha256": "f27449df61d2fd75cd87350cff1f9d9702b8b7853e879625d1ebe53deed91dff",
-      "verifiedAt": "2026-11-27T19:03:07.029432+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.959219+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3842,7 +3891,7 @@
       "factSummaryEn": "RingEX plans offer on-demand call recording capability.",
       "officialSourceUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "sourceSha256": "f27449df61d2fd75cd87350cff1f9d9702b8b7853e879625d1ebe53deed91dff",
-      "verifiedAt": "2026-11-27T19:03:07.029432+00:00",
+      "verifiedAt": "2026-11-27T19:17:58.959219+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3854,7 +3903,7 @@
       "factSummaryEn": "SailPoint Identity Security Cloud provides dynamic, on-demand, and automatically expiring JIT access via its Just-in-Time Access capability.",
       "officialSourceUrl": "https://www.sailpoint.com/products/use-case/just-in-time-access",
       "sourceSha256": "b862bb831abb1c89673261149532526b5034182b4fce14a129017d63c930bb8d",
-      "verifiedAt": "2026-11-27T19:03:42.446256+00:00",
+      "verifiedAt": "2026-11-27T19:18:23.860751+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3866,7 +3915,7 @@
       "factSummaryEn": "In Slack Enterprise, an authorized role can place specific members' messages and files on legal hold.",
       "officialSourceUrl": "https://slack.com/help/articles/4401830811795-Create-and-manage-legal-holds",
       "sourceSha256": "649b4fcad2515083dadc83a9be1d3aa7dd3e51716f05c03f9c3a40b7d876d9aa",
-      "verifiedAt": "2026-11-27T19:03:18.818804+00:00",
+      "verifiedAt": "2026-11-27T19:18:09.536149+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3878,7 +3927,7 @@
       "factSummaryEn": "Slack Canvas provides collaborative, modular workspaces that can be embedded directly as tabs inside channels and direct messages.",
       "officialSourceUrl": "https://slack.com/help/articles/203950418-Use-a-canvas-in-Slack",
       "sourceSha256": "d4f77f50d9fca088bceac23f4c546145683938708ec3d8d711cf84b0d83313a9",
-      "verifiedAt": "2026-11-27T19:03:20.427740+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.643498+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3890,7 +3939,7 @@
       "factSummaryEn": "Slack supports sharing audio or video clips of up to five minutes in channels and direct messages.",
       "officialSourceUrl": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "sourceSha256": "7b1bdb4084d2beec47f9653736a0f3c69c284a3bd84a058099de8ac7880c0b3b",
-      "verifiedAt": "2026-11-27T19:03:19.364586+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.141346+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3914,7 +3963,7 @@
       "factSummaryEn": "Slack Business+ / Enterprise supports recording and sharing audio and video clips within channels or DMs.",
       "officialSourceUrl": "https://slack.com/intl/en-in/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "sourceSha256": "428edb8df3fa7f35da1082525e290074b7390a5cdc158766e32479e4b86e335b",
-      "verifiedAt": "2026-11-27T19:03:43.138079+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.175088+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3926,7 +3975,7 @@
       "factSummaryEn": "Slack Business+ / Enterprise supports recording and sharing audio and video clips up to five minutes in duration.",
       "officialSourceUrl": "https://slack.com/intl/es-la/help/articles/4406235165587-Grabar-clips-de-audio-y-video-en-Slack",
       "sourceSha256": "4980f844407a34f60de5faab5c4b638784a646cf5db944578fd75e117db3d1b8",
-      "verifiedAt": "2026-11-27T19:03:43.220365+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.322228+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3938,7 +3987,7 @@
       "factSummaryEn": "Slack Business+ / Enterprise Edition supports sharing audio and video clips of up to five minutes in channels or direct messages.",
       "officialSourceUrl": "https://slack.com/intl/es-la/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "sourceSha256": "4980f844407a34f60de5faab5c4b638784a646cf5db944578fd75e117db3d1b8",
-      "verifiedAt": "2026-11-27T19:03:43.642797+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.509794+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -3950,7 +3999,7 @@
       "factSummaryEn": "Slack Connect supports shared channels with external organizations. Participating organizations need a paid plan for channel collaboration.",
       "officialSourceUrl": "https://slack.com/help/articles/115004151203-Slack-Connect-guide--work-with-external-organizations",
       "sourceSha256": "ec0286ff35cd6bc463a4efdca7e17fea89f2933ab2f08620874bb1723ca86c21",
-      "verifiedAt": "2026-11-27T19:03:19.309844+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.579222+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3962,7 +4011,7 @@
       "factSummaryEn": "Slack supports persistent channels and threaded discussions to organize replies without cluttering main conversations.",
       "officialSourceUrl": "https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions",
       "sourceSha256": "5c59945b061c65fd7a26578881af647d0e1ab58bef49172b29e4084249d3010f",
-      "verifiedAt": "2026-11-27T19:03:19.944479+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.444461+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3974,7 +4023,7 @@
       "factSummaryEn": "On paid plans, Slack huddles support up to 50 participants (25 with video, two screen shares simultaneously), below 1,000-attendee enterprise meetings.",
       "officialSourceUrl": "https://slack.com/help/articles/4402059015315-Use-huddles-in-Slack",
       "sourceSha256": "0367ede4bdf2abecb3ad0e0c5956d9cb5fe0a0de4dfa92262eba8d81a28e6177",
-      "verifiedAt": "2026-11-27T19:03:20.051874+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.456159+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3986,7 +4035,7 @@
       "factSummaryEn": "Slack provides live captions in huddles and closed captions for video clips, without documented real-time multi-language caption translation.",
       "officialSourceUrl": "https://slack.com/help/articles/4455747966739-Accessibility-in-Slack",
       "sourceSha256": "5371aac41f32e1a9c9312ad327a18605f89b8da530fad363b736c7db015f4cc9",
-      "verifiedAt": "2026-11-27T19:03:20.376156+00:00",
+      "verifiedAt": "2026-11-27T19:18:10.688455+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3998,7 +4047,7 @@
       "factSummaryEn": "Sophos Intercept X Advanced with XDR / MDR provides Live Discover, which lets you check activity on devices by running queries about the software installed, processes running, registry changes, and more.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
       "sourceSha256": "7eaa54a46a57f4d9c24be5eb7a493544f8efc52ba3ff1e24119c3249afdb5131",
-      "verifiedAt": "2026-11-27T19:03:43.762755+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.400946+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4010,7 +4059,7 @@
       "factSummaryEn": "Sophos Intercept X Advanced with XDR / MDR provides Threat graphs which let you investigate and clean up malware attacks by finding out where an attack started, how it spread, and which processes or files it has affected.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
       "sourceSha256": "7eaa54a46a57f4d9c24be5eb7a493544f8efc52ba3ff1e24119c3249afdb5131",
-      "verifiedAt": "2026-11-27T19:03:43.762755+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.400946+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4022,7 +4071,7 @@
       "factSummaryEn": "Authorized Sophos XDR administrators can isolate devices and remove their isolation.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/GlobalSettings/AccessControl/Roles/AdministrationRoles/AdminRolesInterceptXEDR/index.html",
       "sourceSha256": "ccaa48ed7a959d8e66ec1ac4c744850eaf00fbd1f1cec58f569b8096af3b335a",
-      "verifiedAt": "2026-11-27T19:03:24.058828+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.163849+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -4034,7 +4083,7 @@
       "factSummaryEn": "Live Response in Sophos Intercept X Advanced with XDR / MDR lets you connect directly to an individual device to investigate and fix possible security issues.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
       "sourceSha256": "7eaa54a46a57f4d9c24be5eb7a493544f8efc52ba3ff1e24119c3249afdb5131",
-      "verifiedAt": "2026-11-27T19:03:43.762755+00:00",
+      "verifiedAt": "2026-11-27T19:18:24.400946+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4046,7 +4095,31 @@
       "factSummaryEn": "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/ThreatAnalysisCenter/LiveResponse/index.html",
       "sourceSha256": "911c223bc44b1ee6a946675b2781e7df1322cc39944bc6a447d28ca0fc8a9c92",
-      "verifiedAt": "2026-11-27T19:03:24.819200+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.203130+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "vendorSlug": "sophos",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "supportLevel": "full",
+      "factSummaryTr": "Sophos MDR, MDR aboneliği kapsamında 7/24 tehdit avcılığı, algılama ve müdahale sunan yönetilen hizmettir.",
+      "factSummaryEn": "The Sophos MDR subscription provides managed threat hunting, detection, and remediation around the clock.",
+      "officialSourceUrl": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/MDR/index.html",
+      "sourceSha256": "938d4bec078c8fe1241676811e37622dd219b0144363620d7c84fc950460ab92",
+      "verifiedAt": "2026-11-27T19:18:11.654782+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "vendorSlug": "sophos",
+      "capabilityNodeId": "endpoint_security.epp_prevention.fileless_memory_exploit_guard",
+      "supportLevel": "partial",
+      "factSummaryTr": "Sophos Endpoint ilkesi savunmasız uygulamalar için istismar azaltma ve bellekten kimlik bilgisi hırsızlığına karşı koruma sunar.",
+      "factSummaryEn": "Sophos Endpoint policy offers exploit mitigation for vulnerable applications and protection against credential theft from memory.",
+      "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ThreatProtectionPolicy/index.html",
+      "sourceSha256": "0ada023880c017859d4e16cf4dd503f792c08ff3094d2d9966104417f9921c67",
+      "verifiedAt": "2026-11-27T19:18:11.750571+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -4058,7 +4131,7 @@
       "factSummaryEn": "Sophos Peripheral Control can apply removable-storage exemptions by Model ID or Instance ID.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ConfigureDeviceControl/index.html",
       "sourceSha256": "f75af63b4bcdeeef0369bd8fb5a62a9f1a25e97176ded68a2ac237b7ba35df52",
-      "verifiedAt": "2026-11-27T19:03:24.999515+00:00",
+      "verifiedAt": "2026-11-27T19:18:12.676020+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -4070,8 +4143,68 @@
       "factSummaryEn": "TeamViewer Remote documents unattended access on devices with Host installed. This source does not establish Tensor server and OT coverage separately.",
       "officialSourceUrl": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/provide-unattended-remote-support/",
       "sourceSha256": "bb88a2f99906dd6c5ba28489c532cf03a0aee4bd01f506fe2d92a3ffbdc8adcb",
-      "verifiedAt": "2026-11-27T19:03:20.682579+00:00",
+      "verifiedAt": "2026-11-27T19:18:11.037290+00:00",
       "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "trendmicro-email",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "email_collab_security.email_secops_training.automated_email_remediation",
+      "supportLevel": "full",
+      "factSummaryTr": "Automated actions like historical URL rescanning and threat prioritization simplify remediation efforts.",
+      "factSummaryEn": "Automated actions like historical URL rescanning and threat prioritization simplify remediation efforts.",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "sourceSha256": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "verifiedAt": "2026-11-27T19:18:26.485743+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trendmicro-email",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes",
+      "supportLevel": "full",
+      "factSummaryTr": "Email and Collaboration Security integrates seamlessly with cloud collaboration applications via vendor APIs.",
+      "factSummaryEn": "Email and Collaboration Security integrates seamlessly with cloud collaboration applications via vendor APIs.",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "sourceSha256": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "verifiedAt": "2026-11-27T19:18:26.485743+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trendmicro-email",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "supportLevel": "full",
+      "factSummaryTr": "Sandbox analysis for dynamic threat identification is supported in Trend Vision One Email and Collaboration Security.",
+      "factSummaryEn": "Sandbox analysis for dynamic threat identification is supported in Trend Vision One Email and Collaboration Security.",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "sourceSha256": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "verifiedAt": "2026-11-27T19:18:26.485743+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trendmicro-email",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "supportLevel": "full",
+      "factSummaryTr": "Trend Vision One Email and Collaboration Security detects QR-based phishing or quishing.",
+      "factSummaryEn": "Trend Vision One Email and Collaboration Security detects QR-based phishing or quishing.",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "sourceSha256": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "verifiedAt": "2026-11-27T19:18:26.485743+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trendmicro-email",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "supportLevel": "full",
+      "factSummaryTr": "URL time-of-click inspection is included in the solution.",
+      "factSummaryEn": "URL time-of-click inspection is included in the solution.",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "sourceSha256": "00a3ac7ab40c3ab2313d18bbc6aaf2bc3e1b72af31bf88282c851db812c4e09e",
+      "verifiedAt": "2026-11-27T19:18:26.485743+00:00",
+      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "uipath-automation",
@@ -4082,7 +4215,7 @@
       "factSummaryEn": "The product supports unattended execution capabilities via robots acting on systems of record.",
       "officialSourceUrl": "https://www.uipath.com/",
       "sourceSha256": "c4e4c6669afffea1956e8f4de6df571c451d28aa2bc66fe0baad8ccdcd77027e",
-      "verifiedAt": "2026-11-27T19:03:07.625186+00:00",
+      "verifiedAt": "2026-11-27T19:17:59.753293+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4094,7 +4227,7 @@
       "factSummaryEn": "Veeam Data Cloud for Microsoft 365 provides service-level immutability and 256-bit encryption.",
       "officialSourceUrl": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
       "sourceSha256": "9365f5dfe49005a3b7c0a776d7545ad9cb21a8d7ba873c6b80cf4725e6bfe504",
-      "verifiedAt": "2026-11-27T19:03:04.468131+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.280527+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4106,7 +4239,7 @@
       "factSummaryEn": "Veeam Data Cloud for Microsoft 365 provides backup and restore for Microsoft Entra ID users, groups, application registrations, and other objects.",
       "officialSourceUrl": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
       "sourceSha256": "9365f5dfe49005a3b7c0a776d7545ad9cb21a8d7ba873c6b80cf4725e6bfe504",
-      "verifiedAt": "2026-11-27T19:03:04.468131+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.280527+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4118,7 +4251,7 @@
       "factSummaryEn": "Veeam Data Cloud for Microsoft 365 provides scalable bulk restores for resilience against ransomware or malware attacks.",
       "officialSourceUrl": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
       "sourceSha256": "9365f5dfe49005a3b7c0a776d7545ad9cb21a8d7ba873c6b80cf4725e6bfe504",
-      "verifiedAt": "2026-11-27T19:03:04.468131+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.280527+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4130,7 +4263,7 @@
       "factSummaryEn": "The Zoom Workplace Business + Zoom Phone product supports a Push to Talk feature that requires no dialing.",
       "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
       "sourceSha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "verifiedAt": "2026-11-27T19:03:04.199454+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.674533+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4142,7 +4275,7 @@
       "factSummaryEn": "Persistent team channels are fully supported on the Zoom Workplace Business plan.",
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "3d1747dd4a19aa113ed00e18f172ae67e80c8ee7172ba697ecb19f6fe9f5f0ee",
-      "verifiedAt": "2026-11-27T19:03:04.100918+00:00",
+      "verifiedAt": "2026-11-27T19:17:56.915819+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4154,7 +4287,7 @@
       "factSummaryEn": "Toll-based PSTN audio conferencing dial-in is supported on the Zoom Workplace Business plan.",
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "3d1747dd4a19aa113ed00e18f172ae67e80c8ee7172ba697ecb19f6fe9f5f0ee",
-      "verifiedAt": "2026-11-27T19:03:04.100918+00:00",
+      "verifiedAt": "2026-11-27T19:17:56.915819+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4166,7 +4299,7 @@
       "factSummaryEn": "The Zoom Workplace Business + Zoom Phone package includes E911 support.",
       "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
       "sourceSha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "verifiedAt": "2026-11-27T19:03:04.199454+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.674533+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4178,7 +4311,7 @@
       "factSummaryEn": "Dynamic emergency location routing is not available on the Zoom Workplace Business plan.",
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "3d1747dd4a19aa113ed00e18f172ae67e80c8ee7172ba697ecb19f6fe9f5f0ee",
-      "verifiedAt": "2026-11-27T19:03:04.100918+00:00",
+      "verifiedAt": "2026-11-27T19:17:56.915819+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4190,7 +4323,7 @@
       "factSummaryEn": "The Zoom Workplace Business + Zoom Phone product includes shared lines, call queues, and Team SMS features.",
       "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
       "sourceSha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "verifiedAt": "2026-11-27T19:03:04.199454+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.674533+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4202,7 +4335,7 @@
       "factSummaryEn": "The Zoom Workplace Business + Zoom Phone product allows you to bring your own carrier (BYOC).",
       "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
       "sourceSha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "verifiedAt": "2026-11-27T19:03:04.199454+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.674533+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4214,7 +4347,7 @@
       "factSummaryEn": "The Zoom Workplace Business + Zoom Phone product can integrate with business apps such as Salesforce and HubSpot.",
       "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
       "sourceSha256": "426ec074df3a6becf9734e499d9970c211faaa05b922d111531180077c829b11",
-      "verifiedAt": "2026-11-27T19:03:04.199454+00:00",
+      "verifiedAt": "2026-11-27T19:17:57.674533+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4226,7 +4359,7 @@
       "factSummaryEn": "Policy-based compliance call recording is not available on the Zoom Workplace Business plan.",
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "3d1747dd4a19aa113ed00e18f172ae67e80c8ee7172ba697ecb19f6fe9f5f0ee",
-      "verifiedAt": "2026-11-27T19:03:04.100918+00:00",
+      "verifiedAt": "2026-11-27T19:17:56.915819+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -4238,7 +4371,7 @@
       "factSummaryEn": "Supervisor monitor, whisper, and barge-in are not included in the Zoom Workplace Business plan.",
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "3d1747dd4a19aa113ed00e18f172ae67e80c8ee7172ba697ecb19f6fe9f5f0ee",
-      "verifiedAt": "2026-11-27T19:03:04.100918+00:00",
+      "verifiedAt": "2026-11-27T19:17:56.915819+00:00",
       "verificationMethod": "extractor-critic"
     }
   ]
