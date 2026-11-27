@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-11-27T15:27:44.981407+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 175,
+  "totalVerifiedFacts": 167,
   "newlyPromotedInLastRun": 16,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -2107,18 +2107,6 @@
     {
       "productId": "bitdefender-gravityzone",
       "vendorSlug": "bitdefender",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "partial",
-      "factSummaryTr": "GravityZone uzaktan kabuk için EDR veya XDR içeren bir lisansla birlikte Remote Shell eklenti lisansını şart koşar.",
-      "factSummaryEn": "GravityZone remote shell requires a product with EDR or XDR and a Remote Shell add-on license.",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
-      "sourceSha256": "e098c18107858965bb76a74b6b131718ecd6322e78bec1c60f167105cc2147af",
-      "verifiedAt": "2026-11-27T15:27:30.491041+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "vendorSlug": "bitdefender",
       "capabilityNodeId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
       "supportLevel": "full",
       "factSummaryTr": "Bitdefender GravityZone Business Security Enterprise, Ransomware Mitigation katmanı ile şüpheli şifreleme süreçleri algılandığında dosyaların kurcalamaya dayanıklı kopyalarını oluşturur.",
@@ -2186,18 +2174,6 @@
       "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
       "sourceSha256": "931c769a7c37763bd3f174b373db06d6b2dc84ede896d56498446286781edad6",
       "verifiedAt": "2026-11-27T15:27:28.900856+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "partial",
-      "factSummaryTr": "Harmony Endpoint R81.10 yönetim kılavuzu, işletim sistemi kapsamı farklı olan cihaz izolasyonu ve uzaktan komut işlemlerini listeler.",
-      "factSummaryEn": "Harmony Endpoint R81.10 documents device isolation and remote command actions with differing operating system coverage.",
-      "officialSourceUrl": "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm",
-      "sourceSha256": "a0dc1929be6dca5c9338c9b0d99f4c25e9a66780f340c04aa2467d52a036e46d",
-      "verifiedAt": "2026-11-27T15:27:28.597693+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -2501,18 +2477,6 @@
       "verificationMethod": "extractor-critic"
     },
     {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "full",
-      "factSummaryTr": "Falcon Insight XDR, korunan cihazlar için ağ izolasyonunu ve Falcon Real Time Response ile uzaktan müdahaleyi belgeler.",
-      "factSummaryEn": "Falcon Insight XDR documents network containment and remote response through Falcon Real Time Response on protected hosts.",
-      "officialSourceUrl": "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
-      "sourceSha256": "d66aff430c6f817cedea802bb08f1c5ac83942b8ba2e8a8aaa17dd0fed075fbb",
-      "verifiedAt": "2026-11-27T15:27:28.760437+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
       "productId": "delinea-secret-server",
       "vendorSlug": "delinea",
       "capabilityNodeId": "identity_zero_trust.iga_pam.entitlement_access_packages",
@@ -2707,18 +2671,6 @@
     {
       "productId": "eset-protect-enterprise",
       "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "partial",
-      "factSummaryTr": "ESET PROTECT ağ izolasyonu sağlar. macOS için Endpoint Security 8+, Linux için Endpoint Antivirus veya Server Security 12+ gerekir. Bu belge izolasyonu kapsar.",
-      "factSummaryEn": "ESET PROTECT documents network isolation. macOS requires Endpoint Security 8+ and Linux requires Endpoint Antivirus or Server Security 12+. The source documents isolation.",
-      "officialSourceUrl": "https://help.eset.com/protect_cloud/en-US/ct_isolate_computer.html",
-      "sourceSha256": "50e221e14c0f2325389529d8fbf4f1609adce1e7b2a6c271d72cb15c32151f3e",
-      "verifiedAt": "2026-11-27T15:27:29.218288+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
       "capabilityNodeId": "endpoint_security.epp_prevention.ngav_malware_prevention",
       "supportLevel": "full",
       "factSummaryTr": "ESET PROTECT Enterprise includes Next-Generation Antivirus protection powered by an AI-native, prevention-first approach.",
@@ -2810,18 +2762,6 @@
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/575440/playbook-policy-actions",
       "sourceSha256": "04963ff6e6e34b05d9367222caec44b2d1efa94c567a1af9188fe8fbb6cfc268",
       "verifiedAt": "2026-11-27T15:27:30.112734+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "vendorSlug": "fortinet",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "partial",
-      "factSummaryTr": "FortiEDR 7.2.5, FortiEDR Connect ile korunan Windows uç noktalarına uzaktan kabuk erişimi sağlar. Bu belge uzaktan kabuk bileşenini kapsar.",
-      "factSummaryEn": "FortiEDR 7.2.5 documents remote shell access to protected Windows endpoints through FortiEDR Connect.",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/423495/fortiedr-connect",
-      "sourceSha256": "cf2719e592b32927349dbe6f021833f57d19788c242e4bacf84e50380c3b7c19",
-      "verifiedAt": "2026-11-27T15:27:30.106962+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -3463,30 +3403,6 @@
     {
       "productId": "paloalto-cortex-xdr",
       "vendorSlug": "paloalto",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "partial",
-      "factSummaryTr": "Cortex XDR güvenlik açığı iyileştirme akışında Windows cihazını izole edebilir. Bu akışta ajan yalnızca Cortex XDR ile iletişim kurar.",
-      "factSummaryEn": "The Cortex XDR vulnerability remediation workflow supports Windows device isolation, allowing the agent to communicate only with Cortex XDR.",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
-      "sourceSha256": "4d1c4c413a3c7bd684c13005516ff1d1e2a4ada25f4e04936070d992bec5eab9",
-      "verifiedAt": "2026-11-27T15:27:27.545523+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "vendorSlug": "paloalto",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "full",
-      "factSummaryTr": "Cortex XDR Pro supports Live Terminal user notifications and active session indication options.",
-      "factSummaryEn": "Cortex XDR Pro supports Live Terminal user notifications and active session indication options.",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
-      "sourceSha256": "76cec3607bb55db5f0706b5d248cf224ca1d5f3c30cc7e9d9518e56d4a9ee386",
-      "verifiedAt": "2026-11-27T15:27:44.755542+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "vendorSlug": "paloalto",
       "capabilityNodeId": "endpoint_security.epp_prevention.ngav_malware_prevention",
       "supportLevel": "partial",
       "factSummaryTr": "Cortex XDR lisans belgesi, Enterprise Runtime Security kapsamında yeni nesil antivirüsü listeler.",
@@ -3743,18 +3659,6 @@
       "supportLevel": "full",
       "factSummaryTr": "Sophos Intercept X Advanced with XDR / MDR ile tehditleri incelemek ve temizlemek için tehdit grafikleri (Threat graphs) sunulur.",
       "factSummaryEn": "Threat graphs are provided with Sophos Intercept X Advanced with XDR / MDR to investigate and clean up malware attacks by showing origins and affected processes.",
-      "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
-      "sourceSha256": "7eaa54a46a57f4d9c24be5eb7a493544f8efc52ba3ff1e24119c3249afdb5131",
-      "verifiedAt": "2026-11-27T15:27:38.389069+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "vendorSlug": "sophos",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
-      "supportLevel": "full",
-      "factSummaryTr": "Sophos Intercept X Advanced with XDR / MDR ile olası güvenlik sorunlarını incelemek ve çözmek için bireysel cihazlara doğrudan bağlanılabilir.",
-      "factSummaryEn": "Live Response is included with Sophos Intercept X Advanced with XDR / MDR to connect directly to an individual device to investigate and fix security issues.",
       "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
       "sourceSha256": "7eaa54a46a57f4d9c24be5eb7a493544f8efc52ba3ff1e24119c3249afdb5131",
       "verifiedAt": "2026-11-27T15:27:38.389069+00:00",

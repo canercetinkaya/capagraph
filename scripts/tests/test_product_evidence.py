@@ -8,7 +8,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
-from lib.product_evidence import PILOTS, evidence_record, extract_verified_facts, reconcile_evidence, verify_pilot  # noqa: E402
+from lib.product_evidence import (  # noqa: E402
+    DEVICE_ISOLATION, INTERACTIVE_SHELL, PILOTS, RETIRED_RESPONSE_NODE, evidence_record,
+    extract_verified_facts, reconcile_evidence, verify_pilot,
+)
 
 
 class ProductEvidenceTests(unittest.TestCase):
@@ -168,6 +171,23 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertIn("add-on license", fact["factSummaryEn"])
         target["cleaned_text"] = target["cleaned_text"].replace("Remote Shell add-on license", "")
         self.assertIsNone(verify_pilot(target, lambda *_: True))
+
+    def test_split_response_requires_new_feature_specific_evidence(self):
+        url = "https://help.eset.com/protect_cloud/en-US/ct_isolate_computer.html"
+        product, node, _, anchors, *_ = PILOTS[url]
+        target = {**self.target(cleaned_text=" ".join(anchors)), "url": url}
+        legacy = evidence_record(target, product, RETIRED_RESPONSE_NODE, "full", *self.notes, "source-rule")
+        snapshot, quarantine = reconcile_evidence(
+            {"schemaVersion": 2, "facts": [legacy]},
+            [target], {url: {product}}, {product: {"id": product}},
+            {product: {DEVICE_ISOLATION: "Device isolation", INTERACTIVE_SHELL: "Interactive shell"}},
+            {DEVICE_ISOLATION: "Device isolation", INTERACTIVE_SHELL: "Interactive shell"},
+            {"vendor": 7}, self.now, 0, lambda *_: self.fail("Matching source rule should bypass extraction"),
+            lambda *_: True,
+        )
+        self.assertEqual(quarantine, [])
+        self.assertEqual(node, DEVICE_ISOLATION)
+        self.assertEqual([fact["capabilityNodeId"] for fact in snapshot["facts"]], [DEVICE_ISOLATION])
 
     def test_empty_reextraction_preserves_still_current_unchanged_evidence(self):
         result, quarantine, calls = self.reconcile(

@@ -160,6 +160,12 @@ OVERRIDES: dict[str, dict] = {
         "note": sep("SharePoint Advanced Management, Microsoft 365 Copilot lisansıyla birlikte etkinleşir; Restricted SharePoint Search tüm planlarda yapılandırılabilir.",
                     "SharePoint Advanced Management is unlocked with Microsoft 365 Copilot; Restricted SharePoint Search is configurable on all plans.")},
     # --- Endpoint ---
+    "device_network_isolation": {"provenance": "rule",
+        "note": sep("Manuel ağ izolasyonu Defender for Business ve Defender for Endpoint Plan 1/2’de kullanılabilir. İşletim sistemi ve sürüm koşulları eyleme göre değişir.",
+                    "Manual network isolation is available in Defender for Business and Defender for Endpoint Plans 1 and 2. Operating system and version requirements vary by action.")},
+    "interactive_remote_shell": {"provenance": "rule",
+        "note": sep("Defender for Business, Live Response sunar. Sunucu Live Response ve imzasız betik çalıştırma ayarları bu pakette bulunmaz. Tam kapsam için Defender for Endpoint Plan 2 gerekir.",
+                    "Defender for Business provides Live Response. Server Live Response and unsigned script execution settings are unavailable in this plan. Defender for Endpoint Plan 2 provides the full scope.")},
     "automated_ransomware_rollback": {"support": dict(NONE7), "provenance": "third_party"},
     "managed_mdr_overwatch": {"support": dict(NONE7), "provenance": "separate_sku",
         "separate": sep("Microsoft Defender Experts for XDR (ayrı hizmet)", "Microsoft Defender Experts for XDR (separate service)")},
@@ -310,7 +316,7 @@ CURATED_REF = {
     "insider_exfiltration_scoring": "sf-insider-risk-adaptive", "adaptive_protection_dlp": "sf-insider-risk-adaptive",
     "inline_prompt_dlp_block": "sf-copilot-inline-prompt-dlp", "oversharing_dspm_ai": "sf-dspm-for-ai-oversharing",
     "ngav_malware_prevention": "sf-mde-p1-ngav-asr", "attack_surface_reduction": "sf-mde-p1-ngav-asr",
-    "behavioral_edr_timeline": "sf-mde-p2-edr-hunting-live", "live_remote_response_shell": "sf-mde-p2-edr-hunting-live",
+    "behavioral_edr_timeline": "sf-mde-p2-edr-hunting-live",
     "advanced_threat_hunting_query": "sf-mde-p2-edr-hunting-live",
     "native_xdr_incident_correlation": "sf-xdr-mdi-mcas-disruption", "automatic_attack_disruption": "sf-xdr-mdi-mcas-disruption",
     "attachment_sandbox_detonation": "sf-mdo-p1-safelinks-sandbox", "time_of_click_url_protection": "sf-mdo-p1-safelinks-sandbox",
@@ -372,7 +378,11 @@ PARENT_BY_LEAF = {
 }
 
 L = "https://learn.microsoft.com/en-us/"
-DOC_BY_LEAF = {"records_disposition_review": L + "purview/disposition"}
+DOC_BY_LEAF = {
+    "records_disposition_review": L + "purview/disposition",
+    "device_network_isolation": L + "defender-endpoint/respond-machine-alerts#isolate-devices-from-the-network",
+    "interactive_remote_shell": L + "defender-endpoint/live-response",
+}
 DOC_BY_GROUP = {
     "cloud_dlp": L + "purview/dlp-learn-about-dlp",
     "endpoint_dlp": L + "purview/endpoint-dlp-learn-about",
