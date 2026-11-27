@@ -377,13 +377,19 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     )
 
     result_by_url = {r["url"]: r for r in fetched_results}
+    evidence_urls_by_product: dict[str, list[str]] = {}
+    for url, product_ids in bindings.items():
+        if len(product_ids) == 1:
+            pid = next(iter(product_ids))
+            evidence_urls_by_product.setdefault(pid, []).append(url)
+
     product_source_status: dict[str, dict[str, Any]] = {}
     for pid, prod in sorted(products.items()):
-        sources = list(prod.get("sources") or [])
+        sources = dict.fromkeys([*prod["sources"], *evidence_urls_by_product.get(pid, [])])
         matched = [result_by_url[u] for u in sources if u in result_by_url]
         ok_res = next((r for r in matched if r.get("access_status") == "ok"), None)
         res = ok_res or (matched[0] if matched else {})
-        primary_url = res.get("url") or (sources[0] if sources else "")
+        primary_url = res.get("url") or next(iter(sources), "")
         product_source_status[pid] = {
             "officialUrl": primary_url,
             "accessStatus": res.get("access_status", "unknown"),

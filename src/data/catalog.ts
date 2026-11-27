@@ -2715,10 +2715,10 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       "dlp-teams-endpoint": {
         level: "full",
         architectureNote: {
-          tr: "Kapsamlı ajan tabanlı Endpoint DLP sunar; Windows çekirdeğinde yerleşik Purview Endpoint DLP ile çakışır.",
-          en: "Comprehensive agent-based Endpoint DLP overlapping OS-native Purview Endpoint DLP.",
+          tr: "Symantec DLP 26.1, yönetilen uç noktalarda indeksleme gerektirmeden yapılandırılmış veri tanımlayıcılarını destekler.",
+          en: "Symantec DLP 26.1 supports structured data identifiers on managed endpoints without indexing.",
         },
-        citationUrl: "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
+        citationUrl: "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       },
       "dlp-copilot-mip-dspm": {
         level: "none",

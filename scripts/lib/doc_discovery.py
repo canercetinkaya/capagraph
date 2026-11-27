@@ -31,7 +31,7 @@ SKIP_PATH_FRAGMENTS = (
     "/newsroom", "/investors", "/legal", "/privacy", "/terms", "/cookie",
     "/status", "/community", "/forum", "/thread/", "/events", "/webinars/",
     "/blog/", "/podcast", "/video", "/demo", "/trial", "/download", "/tags/", "/tag/",
-    ".pdf", ".zip", ".png", ".jpg", ".jpeg", ".svg", ".gif", ".mp4", ".exe", ".dmg",
+    ".zip", ".png", ".jpg", ".jpeg", ".svg", ".gif", ".mp4", ".exe", ".dmg",
 )
 
 DOC_BONUS_FRAGMENTS = (
@@ -81,7 +81,7 @@ def extract_candidate_links(
         clean_query = ""
         if parsed.query:
             qs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
-            kept = [(k, v) for k, v in qs if k.lower() in {"hl", "id", "article", "doc"}]
+            kept = [(k, v) for k, v in qs if k.lower() in {"hl", "id", "article", "articleid", "doc"}]
             clean_query = urllib.parse.urlencode(kept)
         clean_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, safe_path, "", clean_query, ""))
         if clean_url in existing_urls or clean_url == base_url:
@@ -101,7 +101,7 @@ def extract_candidate_links(
             continue
 
         score = len(overlap) * 3 + len(url_tokens & feature_tokens) * 2
-        if any(good in path_lower for good in DOC_BONUS_FRAGMENTS):
+        if path_lower.endswith(".pdf") or any(good in path_lower for good in DOC_BONUS_FRAGMENTS):
             score += 4
         if len(anchor_text) >= 12:
             score += 1

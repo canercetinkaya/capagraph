@@ -1,4 +1,5 @@
 """Product evidence acceptance and publication regressions."""
+import json
 import sys
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -6,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
-from lib.product_evidence import PILOTS, evidence_record, reconcile_evidence  # noqa: E402
+from lib.product_evidence import PILOTS, evidence_record, extract_verified_facts, reconcile_evidence  # noqa: E402
 
 
 class ProductEvidenceTests(unittest.TestCase):
@@ -71,6 +72,8 @@ class ProductEvidenceTests(unittest.TestCase):
             self.assertEqual(calls, 1)
             self.assertEqual(result["facts"], [])
             self.assertEqual(quarantine[0]["reason"], "claim-not-verified")
+            self.assertEqual(quarantine[0]["preCriticRejected"], 1)
+            self.assertEqual(quarantine[0]["criticRejected"], 0)
         result, quarantine, _ = self.reconcile(previous={"facts": self.certified()["facts"]})
         self.assertEqual(result["facts"], [])
         self.assertEqual(quarantine[0]["reason"], "extractor-or-critic-unavailable")
@@ -82,6 +85,8 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(calls, 2)
         self.assertEqual(result["facts"], [])
         self.assertEqual(quarantine[0]["reason"], "claim-not-verified")
+        self.assertEqual(quarantine[0]["preCriticRejected"], 0)
+        self.assertEqual(quarantine[0]["criticRejected"], 1)
 
     def test_changed_or_expired_source_removes_previous_certificate(self):
         for target, previous in [
@@ -107,6 +112,39 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(result["facts"][0]["capabilityNodeId"], node_id)
         self.assertEqual(result["facts"][0]["supportLevel"], "related")
 
+    def test_long_document_reaches_relevant_evidence_beyond_first_ten_thousand_characters(self):
+        official = "Product Enterprise requires external federation configuration. " + self.quote
+        source = ("Unrelated administrative material. " * 400) + official
+        prompts = []
+
+        def call(_, payload):
+            prompts.append(json.loads(payload))
+            answer = {"facts": [self.claim()]} if len(prompts) == 1 else {"approved": [0]}
+            return answer, "model"
+
+        records, provider, counts = extract_verified_facts(
+            self.target(cleaned_text=source), {"id": self.product_id, "name": "Product Enterprise"},
+            {self.node_id: "External shared channels"}, call, lambda *_: True,
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(provider, "model")
+        self.assertEqual(counts["criticReviewed"], 1)
+        self.assertLessEqual(sum(map(len, prompts[0]["documentPassages"])), 10000)
+        self.assertIn(official, prompts[1]["candidates"][0]["context"])
+
+    def test_unchanged_sources_without_facts_are_retried_with_new_extraction_strategy(self):
+        timestamp = self.now.isoformat()
+        previous = {"schemaVersion": 2, "facts": [], "sourceChecks": {
+            self.url: {"checkedHash": self.target()["sha256"], "checkedAt": timestamp, "attemptedAt": timestamp},
+        }}
+        result, _, calls = self.reconcile(previous=previous, answers=[({"facts": []}, "model")])
+        self.assertEqual(calls, 1)
+        check = result["sourceChecks"][self.url]
+        self.assertEqual(check["extractedClaims"], 0)
+        self.assertEqual(check["criticReviewed"], 0)
+        _, _, calls = self.reconcile(previous=result)
+        self.assertEqual(calls, 0)
+
     def test_doc_discovery_keeps_only_same_publisher_feature_docs(self):
         from lib.doc_discovery import extract_candidate_links
 
@@ -114,17 +152,22 @@ class ProductEvidenceTests(unittest.TestCase):
         <a href="https://docs.vendor.example/articles/endpoint-dlp-usb-blocking">USB Removable Media Blocking Guide</a>
         <a href="https://docs.vendor.example/login">Sign in to USB DLP</a>
         <a href="https://other.example/articles/endpoint-dlp-usb-blocking">Off-host article</a>
+        <a href="https://files.vendor.example/endpoint-dlp-usb-blocking.pdf">USB Removable Media Blocking Datasheet</a>
+        <a href="https://other.example/endpoint-dlp-usb-blocking.pdf">Off-host USB Removable Media Blocking PDF</a>
         """
         found = extract_candidate_links(
             "https://docs.vendor.example/overview",
             html,
-            {"docs.vendor.example"},
+            {"docs.vendor.example", "files.vendor.example"},
             ["Content-Aware USB & Removable Media Blocking"],
             set(),
             max_per_source=3,
         )
-        self.assertEqual(len(found), 1)
-        self.assertEqual(found[0]["url"], "https://docs.vendor.example/articles/endpoint-dlp-usb-blocking")
+        self.assertEqual(
+            {item["url"] for item in found},
+            {"https://docs.vendor.example/articles/endpoint-dlp-usb-blocking",
+             "https://files.vendor.example/endpoint-dlp-usb-blocking.pdf"},
+        )
 
 
 if __name__ == "__main__":
