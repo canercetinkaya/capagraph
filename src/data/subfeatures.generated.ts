@@ -4,8 +4,8 @@
 import type { SubFeatureItem } from "./subfeatures";
 
 export const ONTOLOGY_SUBFEATURE_META = {
-  "generatedAt": "2026-11-27T16:00:25+00:00",
-  "skuIndexGeneratedAt": "2026-11-27T15:27:12.361457+00:00",
+  "generatedAt": "2026-11-27T19:03:00+00:00",
+  "skuIndexGeneratedAt": "2026-11-27T19:02:59.869414+00:00",
   "officialCsvUrl": "https://download.microsoft.com/download/e/3/e/e3e9faf2-f28b-490a-9ada-c6089a1fc5b0/Product%20names%20and%20service%20plan%20identifiers%20for%20licensing.csv",
   "atomicNodes": 196,
   "provenance": {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T15:27:44.220187+00:00",
+  "updatedAt": "2026-11-27T19:03:51.374414+00:00",
   "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
@@ -110,6 +110,14 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
+      "discoveredAt": "2026-11-27T19:03:51.373655+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
       "score": 29,
       "anchor": "Datasheet",
@@ -123,14 +131,6 @@
       "anchor": "Read More",
       "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
       "discoveredAt": "2026-11-27T14:35:38.992832+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/en-us/business/products/identity-threat-detection-and-response",
-      "score": 21,
-      "anchor": "Identity Threat Detection &amp; Response",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
-      "discoveredAt": "2026-11-27T13:27:26.450555+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -830,6 +830,14 @@
     },
     {
       "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles",
+      "score": 26,
+      "anchor": "Set up exploit prevention profiles",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "discoveredAt": "2026-11-27T19:03:51.374031+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
       "score": 22,
       "anchor": "Identity Threat Detection and Response (ITDR)",
@@ -838,27 +846,19 @@
     },
     {
       "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-inventory",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/investigate-user-risk",
       "score": 21,
-      "anchor": "Host Inventory",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
-      "discoveredAt": "2026-11-27T15:27:44.219439+00:00"
+      "anchor": "Investigate user risk",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
+      "discoveredAt": "2026-11-27T19:03:51.374019+00:00"
     },
     {
       "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr",
       "score": 21,
-      "anchor": "Set up agent settings profiles",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan",
-      "discoveredAt": "2026-11-27T15:27:44.219453+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/set-a-cortex-dr-agent-critical-environment-version",
-      "score": 19,
-      "anchor": "Next Set a Cortex XDR agent Critical Environment version",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
-      "discoveredAt": "2026-11-27T15:27:44.219442+00:00"
+      "anchor": "Manage role based access control (RBAC) in ITDR",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
+      "discoveredAt": "2026-11-27T19:03:51.374021+00:00"
     },
     {
       "productId": "ping-identity-workforce",
