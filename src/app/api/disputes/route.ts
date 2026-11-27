@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
-import { getPostgresPool } from "@/lib/db";
+import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedOrigin,
+  parseSafeHttpsUrl,
+  sanitizeHeaderLine,
+} from "@/lib/security";
 
 export interface DisputeSubmissionRecord {
   id: string;
@@ -47,7 +54,10 @@ const SEED_AUDIT_QUEUE: DisputeSubmissionRecord[] = [
   },
 ];
 
-async function readLocalQueue(): Promise<DisputeSubmissionRecord[]> {
+const MAX_STAGED_SUBMISSIONS = 30;
+const stagedMemoryQueue: DisputeSubmissionRecord[] = [];
+
+async function readVerifiedSeedQueue(): Promise<DisputeSubmissionRecord[]> {
   try {
     const raw = await fs.readFile(
       path.join(process.cwd(), "db", "disputes_submissions_queue.json"),
@@ -55,43 +65,60 @@ async function readLocalQueue(): Promise<DisputeSubmissionRecord[]> {
     );
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-  } catch {}
+  } catch {
+    // Fall back to static verified seed records
+  }
   return SEED_AUDIT_QUEUE;
 }
 
-async function writeLocalQueue(items: DisputeSubmissionRecord[]) {
-  await fs.writeFile(
-    path.join(process.cwd(), "db", "disputes_submissions_queue.json"),
-    JSON.stringify(items, null, 2),
-    "utf-8"
-  );
-}
-
 export async function GET() {
-  const items = await readLocalQueue();
+  const verifiedItems = await readVerifiedSeedQueue();
+  const combined = [...stagedMemoryQueue, ...verifiedItems].slice(0, 50);
   return NextResponse.json({
     governancePolicy: "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING",
-    totalAuditRecords: items.length,
-    submissions: items,
+    totalAuditRecords: combined.length,
+    submissions: combined,
   });
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403 }
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const ipLimit = checkRateLimit(`disputes:ip:${clientIp}`, 5, 10 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await request.json();
     const submitterRole =
       body?.submitterRole === "isv_vendor" || body?.submitterRole === "mct_mvp_reviewer"
         ? body.submitterRole
         : "enterprise_architect";
-    const targetCapabilityTitle = String(body?.targetCapabilityTitle || "").trim().slice(0, 140);
-    const targetProductOrSku = String(body?.targetProductOrSku || "").trim().slice(0, 140);
+    const targetCapabilityTitle = sanitizeHeaderLine(
+      String(body?.targetCapabilityTitle || ""),
+      140
+    );
+    const targetProductOrSku = sanitizeHeaderLine(
+      String(body?.targetProductOrSku || ""),
+      140
+    );
     const proposedSupportStatus =
       body?.proposedSupportStatus === "full" ||
       body?.proposedSupportStatus === "partial" ||
       body?.proposedSupportStatus === "none"
         ? body.proposedSupportStatus
         : "full";
-    const evidenceUrl = String(body?.evidenceUrl || "").trim();
+    const safeEvidenceUrl = parseSafeHttpsUrl(String(body?.evidenceUrl || ""), 500);
     const claimSummary = String(body?.claimSummary || "").trim().slice(0, 500);
 
     if (!targetCapabilityTitle || !targetProductOrSku || !claimSummary) {
@@ -101,19 +128,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    let parsedUrl: URL;
-    try {
-      parsedUrl = new URL(evidenceUrl);
-    } catch {
+    if (!safeEvidenceUrl) {
       return NextResponse.json(
         { error: "Evidence URL must be a valid public HTTPS documentation link." },
-        { status: 400 }
-      );
-    }
-
-    if (parsedUrl.protocol !== "https:") {
-      return NextResponse.json(
-        { error: "Only official HTTPS documentation URLs are accepted as evidence." },
         { status: 400 }
       );
     }
@@ -124,17 +141,16 @@ export async function POST(request: NextRequest) {
       targetCapabilityTitle,
       targetProductOrSku,
       proposedSupportStatus,
-      evidenceUrl: parsedUrl.toString(),
+      evidenceUrl: safeEvidenceUrl,
       claimSummary,
       status: "pending_editorial_review",
       editorialGuarantee: "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING",
       submittedAt: new Date().toISOString(),
     };
 
-    const pool = getPostgresPool();
-    if (pool) {
+    if (isPostgresConfigured()) {
       try {
-        await pool.query(
+        await queryGraphDb(
           `INSERT INTO fact_disputes_and_submissions
             (submitter_type, proposed_claim_summary, official_evidence_url, review_status)
            VALUES ($1, $2, $3, 'pending_review')`,
@@ -145,22 +161,24 @@ export async function POST(request: NextRequest) {
           ]
         );
       } catch {
-        // Fallback gracefully to local JSON queue when table is not yet migrated
+        // Fallback gracefully to bounded staging memory when table is not yet migrated
       }
     }
 
-    const current = await readLocalQueue();
-    const updated = [record, ...current].slice(0, 50);
-    await writeLocalQueue(updated);
+    stagedMemoryQueue.unshift(record);
+    if (stagedMemoryQueue.length > MAX_STAGED_SUBMISSIONS) {
+      stagedMemoryQueue.length = MAX_STAGED_SUBMISSIONS;
+    }
 
+    const verifiedItems = await readVerifiedSeedQueue();
     return NextResponse.json({
       accepted: true,
       submission: record,
-      totalAuditRecords: updated.length,
+      totalAuditRecords: stagedMemoryQueue.length + verifiedItems.length,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Invalid evidence submission payload." },
+      { error: "Invalid evidence submission payload." },
       { status: 400 }
     );
   }

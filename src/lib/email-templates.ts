@@ -1,3 +1,5 @@
+import { sanitizeHeaderLine } from "@/lib/security";
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, "&amp;")
@@ -5,6 +7,26 @@ function escapeHtml(raw: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function safeEmailHref(rawUrl: string, fallback = "https://capagraph.com"): string {
+  const trimmed = (rawUrl || "").trim();
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    if (
+      process.env.NODE_ENV !== "production" &&
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    // Fall back to safe static URL
+  }
+  return fallback;
 }
 
 function wrapCapagraphEmailLayout(opts: {
@@ -60,7 +82,7 @@ function wrapCapagraphEmailLayout(opts: {
                 Capagraph · capagraph.com${
                   unsubscribeUrl
                     ? ` &nbsp;|&nbsp; <a href="${escapeHtml(
-                        unsubscribeUrl
+                        safeEmailHref(unsubscribeUrl)
                       )}" style="color:#475569;text-decoration:underline;">${
                         isTr ? "Abonelikten Çık" : "Unsubscribe"
                       }</a>`
@@ -166,16 +188,22 @@ export function buildContactEmails(opts: {
   replyHtml: string;
 } {
   const isTr = opts.locale === "tr";
+  const cleanTopic = sanitizeHeaderLine(opts.topic, 64);
+  const cleanName = sanitizeHeaderLine(opts.name, 120);
+  const cleanCompany = opts.company ? sanitizeHeaderLine(opts.company, 120) : "";
 
-  const adminSubject = `[Capagraph Contact · ${opts.topic}] ${opts.name}${
-    opts.company ? ` (${opts.company})` : ""
-  }`;
+  const adminSubject = sanitizeHeaderLine(
+    `[Capagraph Contact · ${cleanTopic}] ${cleanName}${
+      cleanCompany ? ` (${cleanCompany})` : ""
+    }`,
+    220
+  );
 
   const adminBody = `
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-bottom:16px;font-size:13px;">
-      <tr><td style="padding:6px 0;color:#64748B;width:120px;"><strong>Sender</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(opts.name)} (&lt;${escapeHtml(opts.email)}&gt;)</td></tr>
-      <tr><td style="padding:6px 0;color:#64748B;"><strong>Company</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(opts.company || "—")}</td></tr>
-      <tr><td style="padding:6px 0;color:#64748B;"><strong>Topic</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(opts.topic)}</td></tr>
+      <tr><td style="padding:6px 0;color:#64748B;width:120px;"><strong>Sender</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(cleanName)} (&lt;${escapeHtml(opts.email)}&gt;)</td></tr>
+      <tr><td style="padding:6px 0;color:#64748B;"><strong>Company</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(cleanCompany || "—")}</td></tr>
+      <tr><td style="padding:6px 0;color:#64748B;"><strong>Topic</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(cleanTopic)}</td></tr>
       <tr><td style="padding:6px 0;color:#64748B;"><strong>Locale</strong></td><td style="padding:6px 0;color:#0F172A;">${escapeHtml(opts.locale.toUpperCase())}</td></tr>
     </table>
     <div style="padding:14px 16px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;font-size:14px;line-height:1.6;color:#0F172A;white-space:pre-wrap;">${escapeHtml(opts.message)}</div>
@@ -185,15 +213,21 @@ export function buildContactEmails(opts: {
     ? "Mesajınız Alındı — Capagraph (hello@capagraph.com)"
     : "We Received Your Message — Capagraph (hello@capagraph.com)";
 
+  // Never echo unverified free-text message bodies back to an external email address
+  // to prevent content-controlled auto-responder relay abuse.
   const replyBody = isTr
     ? `<p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#334155;">
-         Merhaba ${escapeHtml(opts.name)}, mesajınız <strong>hello@capagraph.com</strong> ekibimize ulaştı. En kısa sürede dönüş yapacağız.
+         Merhaba, <strong>${escapeHtml(cleanTopic)}</strong> başlıklı iletişim talebiniz <strong>hello@capagraph.com</strong> ekibimize ulaştı. En kısa sürede dönüş yapacağız.
        </p>
-       <div style="padding:12px 14px;background-color:#F8FAFC;border-left:3px solid #2563EB;font-size:13px;color:#475569;white-space:pre-wrap;">${escapeHtml(opts.message.slice(0, 800))}</div>`
+       <p style="margin:0;font-size:12px;color:#64748B;">
+         Bu isteği siz göndermediyseniz bu mesajı dikkate almayabilirsiniz.
+       </p>`
     : `<p style="margin:0 0 14px 0;font-size:14px;line-height:1.6;color:#334155;">
-         Hi ${escapeHtml(opts.name)}, thank you for reaching out to <strong>Capagraph</strong>. Your inquiry has been routed to <strong>hello@capagraph.com</strong> and our team will respond shortly.
+         Thank you for reaching out to <strong>Capagraph</strong>. Your inquiry regarding <strong>${escapeHtml(cleanTopic)}</strong> has been routed to <strong>hello@capagraph.com</strong> and our team will respond shortly.
        </p>
-       <div style="padding:12px 14px;background-color:#F8FAFC;border-left:3px solid #2563EB;font-size:13px;color:#475569;white-space:pre-wrap;">${escapeHtml(opts.message.slice(0, 800))}</div>`;
+       <p style="margin:0;font-size:12px;color:#64748B;">
+         If you did not submit this inquiry, you can safely ignore this email.
+       </p>`;
 
   return {
     adminSubject,
@@ -316,7 +350,7 @@ export function buildDigestNewsletterEmail(opts: {
       (s) =>
         `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
           <strong style="text-transform:capitalize;color:#0F172A;">${escapeHtml(s.vendor)}</strong> — ${escapeHtml(s.topic)}
-          (<a href="${escapeHtml(s.url)}" style="color:#2563EB;text-decoration:none;">Docs ↗</a>)
+          (<a href="${escapeHtml(safeEmailHref(s.url, "https://capagraph.com/updates"))}" style="color:#2563EB;text-decoration:none;">Docs ↗</a>)
         </li>`
     )
     .join("");
@@ -327,7 +361,7 @@ export function buildDigestNewsletterEmail(opts: {
       (r) =>
         `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
           <span style="display:inline-block;padding:2px 6px;border-radius:4px;background-color:#EFF6FF;color:#1E40AF;font-size:11px;font-weight:700;margin-right:6px;">${escapeHtml(r.status)}</span>
-          <a href="${escapeHtml(r.url)}" style="color:#0F172A;font-weight:600;text-decoration:none;">#${r.id} · ${escapeHtml(r.title)}</a>
+          <a href="${escapeHtml(safeEmailHref(r.url, "https://capagraph.com/updates"))}" style="color:#0F172A;font-weight:600;text-decoration:none;">#${Number(r.id) || 0} · ${escapeHtml(r.title)}</a>
         </li>`
     )
     .join("");

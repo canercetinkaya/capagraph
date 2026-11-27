@@ -30,7 +30,7 @@ async function loadSnapshot(): Promise<RoadmapSnapshot> {
 }
 
 export async function GET(request: NextRequest) {
-  const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
+  const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase().slice(0, 120);
 
   try {
     const snapshot = await loadSnapshot();
@@ -51,12 +51,9 @@ export async function GET(request: NextRequest) {
       matchedCount: filtered.length,
       items: filtered.slice(0, 18),
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      {
-        error: err instanceof Error ? err.message : "Failed to load official M365 Roadmap index",
-        items: [],
-      },
+      { error: "Failed to load official M365 Roadmap index", items: [] },
       { status: 500 }
     );
   }

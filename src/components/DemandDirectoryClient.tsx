@@ -11,6 +11,7 @@ interface DirectoryVendor {
   tier: "B" | "C";
   officialUrl: string;
   demandVotes: number;
+  userSubmitted?: boolean;
 }
 
 export default function DemandDirectoryClient() {
@@ -145,14 +146,20 @@ export default function DemandDirectoryClient() {
               {v.productName}
             </p>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <a
-                href={v.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="doc-link"
-              >
-                {dataLocale === "tr" ? "Resmi Site ↗" : "Official Site ↗"}
-              </a>
+              {v.userSubmitted ? (
+                <span className="rationale-text" style={{ margin: 0, fontSize: "0.78rem" }}>
+                  {dataLocale === "tr" ? "URL Doğrulama Bekliyor" : "Pending URL Review"}
+                </span>
+              ) : (
+                <a
+                  href={v.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-link"
+                >
+                  {dataLocale === "tr" ? "Resmi Site ↗" : "Official Site ↗"}
+                </a>
+              )}
               <button
                 id={`vote-${v.id}`}
                 type="button"

@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
+import { sanitizeHeaderLine } from "@/lib/security";
 
 export interface SendMailInput {
   to: string | string[];
@@ -62,7 +63,7 @@ export function getMailEngineStatus(): MailEngineStatus {
   return {
     configured: cfg.configured,
     provider: "microsoft_graph_oauth2",
-    tenant: cfg.tenantId ? "configured" : "cnrctnky.onmicrosoft.com (pending secrets)",
+    tenant: cfg.tenantId ? "configured" : "pending_configuration",
     updatesSender: cfg.updatesSender,
     contactInbox: cfg.contactInbox,
   };
@@ -210,11 +211,12 @@ export function generateUnsubscribeToken(): string {
 
 /**
  * Sends a branded HTML email via Microsoft Graph API (/users/{sender}/sendMail)
- * using OAuth2 Client Credentials scoped to capagraph.com mailboxes on cnrctnky.onmicrosoft.com.
+ * using OAuth2 Client Credentials scoped to authorized Capagraph mailboxes.
  */
 export async function sendGraphMail(input: SendMailInput): Promise<SendMailResult> {
   const cfg = getMailConfig();
   const sender = (input.fromAddress || cfg.updatesSender).trim();
+  const safeSubject = sanitizeHeaderLine(input.subject, 240);
   const recipients = (Array.isArray(input.to) ? input.to : [input.to])
     .map((x) => x.trim())
     .filter(isValidEmailAddress);
@@ -234,7 +236,7 @@ export async function sendGraphMail(input: SendMailInput): Promise<SendMailResul
       input.template,
       recipients.join(", "),
       sender,
-      input.subject,
+      safeSubject,
       "queued_pending_graph_config",
       "GRAPH_TENANT_ID / GRAPH_CLIENT_ID / GRAPH_CLIENT_SECRET not configured yet"
     );
@@ -253,7 +255,7 @@ export async function sendGraphMail(input: SendMailInput): Promise<SendMailResul
     )}/sendMail`;
 
     const messagePayload: Record<string, unknown> = {
-      subject: input.subject,
+      subject: safeSubject,
       body: {
         contentType: "HTML",
         content: input.html,

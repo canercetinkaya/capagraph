@@ -1,4 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedOrigin,
+  parseSafeHttpsUrl,
+  sanitizeHeaderLine,
+} from "@/lib/security";
 
 export interface TierCDirectoryVendor {
   id: string;
@@ -8,7 +15,11 @@ export interface TierCDirectoryVendor {
   tier: "B" | "C";
   officialUrl: string;
   demandVotes: number;
+  userSubmitted?: boolean;
 }
+
+const MAX_CUSTOM_VENDORS = 30;
+let customVendorCount = 0;
 
 const directoryQueue: TierCDirectoryVendor[] = [
   {
@@ -131,37 +142,79 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden cross-origin request" }, { status: 403 });
+  }
+
+  const clientIp = getClientIp(request);
+  const ipLimit = checkRateLimit(`demand-signal:ip:${clientIp}`, 12, 10 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many queue requests. Please slow down." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = await request.json();
-    const vendorId = String(body.vendorId || "").trim();
-    const customVendorName = String(body.customVendorName || "").trim();
-    const customVendorUrl = String(body.customVendorUrl || "").trim();
+    const vendorId = sanitizeHeaderLine(String(body.vendorId || ""), 64);
+    const customVendorName = sanitizeHeaderLine(String(body.customVendorName || ""), 80);
+    const safeCustomUrl = parseSafeHttpsUrl(String(body.customVendorUrl || ""), 300);
 
     if (vendorId) {
       const target = directoryQueue.find((v) => v.id === vendorId);
       if (!target) {
         return NextResponse.json({ error: "Unknown vendorId" }, { status: 404 });
       }
-      target.demandVotes += 1;
-    } else if (customVendorName && customVendorUrl.startsWith("https://")) {
-      const slug = customVendorName.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
+      const perVendorVote = checkRateLimit(
+        `demand-vote:${clientIp}:${vendorId}`,
+        1,
+        24 * 60 * 60 * 1000
+      );
+      if (perVendorVote.allowed) {
+        target.demandVotes += 1;
+      }
+    } else if (customVendorName.length >= 2 && safeCustomUrl) {
+      const slug = customVendorName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40);
+      if (!slug) {
+        return NextResponse.json({ error: "Invalid vendor name" }, { status: 400 });
+      }
       const existing = directoryQueue.find((v) => v.id === slug);
       if (existing) {
-        existing.demandVotes += 1;
+        const perVendorVote = checkRateLimit(
+          `demand-vote:${clientIp}:${slug}`,
+          1,
+          24 * 60 * 60 * 1000
+        );
+        if (perVendorVote.allowed) {
+          existing.demandVotes += 1;
+        }
       } else {
+        if (customVendorCount >= MAX_CUSTOM_VENDORS) {
+          return NextResponse.json(
+            { error: "Community suggestion queue is currently full pending editorial review." },
+            { status: 429 }
+          );
+        }
+        customVendorCount += 1;
         directoryQueue.push({
           id: slug,
           vendor: customVendorName,
-          productName: `${customVendorName} (User Requested)`,
+          productName: `${customVendorName} (Community Requested)`,
           domain: "Community Requested Queue",
           tier: "C",
-          officialUrl: customVendorUrl,
+          officialUrl: safeCustomUrl,
           demandVotes: 1,
+          userSubmitted: true,
         });
       }
     } else {
       return NextResponse.json(
-        { error: "Provide vendorId or customVendorName + HTTPS officialUrl" },
+        { error: "Provide vendorId or customVendorName + valid HTTPS officialUrl" },
         { status: 400 }
       );
     }

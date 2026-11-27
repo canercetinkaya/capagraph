@@ -43,8 +43,14 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+    if (typeof rawPayload === "string" && rawPayload.length > 262_144) {
+      return NextResponse.json(
+        { error: "SubscribedSkus payload exceeds maximum size (256 KB)." },
+        { status: 413 }
+      );
+    }
 
-    const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload);
+    const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload).slice(0, 500);
     if (normalizedSkus.length === 0) {
       return NextResponse.json(
         {
@@ -70,14 +76,9 @@ export async function POST(request: NextRequest) {
       officialSkusCatalogSize: officialCatalog.length,
       report,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      {
-        error:
-          err instanceof Error
-            ? err.message
-            : "Failed to parse or audit subscribedSkus payload.",
-      },
+      { error: "Failed to parse or audit subscribedSkus payload." },
       { status: 400 }
     );
   }
