@@ -16,7 +16,7 @@ function wrapCapagraphEmailLayout(opts: {
   unsubscribeUrl?: string;
   isTr: boolean;
 }): string {
-  const { preheader, title, badge, bodyHtml, footerNote, unsubscribeUrl, isTr } = opts;
+  const { title, badge, bodyHtml, footerNote, unsubscribeUrl, isTr } = opts;
   return `<!DOCTYPE html>
 <html lang="${isTr ? "tr" : "en"}">
 <head>
@@ -24,56 +24,44 @@ function wrapCapagraphEmailLayout(opts: {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#F8FAFC;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F8FAFC;padding:28px 12px;">
+<body style="margin:0;padding:0;background-color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F8FAFC;padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
-          <!-- Header -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;">
           <tr>
-            <td style="padding:22px 28px;background-color:#0F172A;color:#FFFFFF;">
+            <td style="padding:18px 26px;background-color:#0F172A;color:#FFFFFF;border-radius:10px 10px 0 0;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td style="font-size:19px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;">
-                    <span style="display:inline-block;width:10px;height:10px;border-radius:999px;background-color:#2563EB;margin-right:8px;vertical-align:middle;"></span>
+                  <td style="font-size:18px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;">
                     Capagraph
                   </td>
-                  <td align="right">
-                    <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#1E293B;border:1px solid #334155;color:#93C5FD;font-size:11px;font-weight:600;">
-                      ${escapeHtml(badge)}
-                    </span>
+                  <td align="right" style="font-size:12px;font-weight:600;color:#93C5FD;">
+                    ${escapeHtml(badge)}
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Main Content -->
           <tr>
-            <td style="padding:28px;">
-              <h1 style="margin:0 0 14px 0;font-size:21px;line-height:1.3;color:#0F172A;letter-spacing:-0.02em;">
+            <td style="padding:26px;">
+              <h1 style="margin:0 0 14px 0;font-size:20px;line-height:1.35;color:#0F172A;">
                 ${escapeHtml(title)}
               </h1>
               ${bodyHtml}
             </td>
           </tr>
 
-          <!-- Footer -->
           <tr>
-            <td style="padding:18px 28px;background-color:#F1F5F9;border-top:1px solid #E2E8F0;font-size:12px;line-height:1.5;color:#475569;">
-              <p style="margin:0 0 8px 0;">${escapeHtml(footerNote)}</p>
-              <p style="margin:0;">
-                <a href="https://capagraph.com" style="color:#2563EB;text-decoration:none;font-weight:600;">capagraph.com</a>
-                &nbsp;·&nbsp;
-                <a href="https://capagraph.com/planner" style="color:#2563EB;text-decoration:none;">${isTr ? "Planlayıcı" : "Planner"}</a>
-                &nbsp;·&nbsp;
-                <a href="https://capagraph.com/updates" style="color:#2563EB;text-decoration:none;">${isTr ? "Resmi Kaynak & Roadmap" : "Sources & Roadmap"}</a>
-                ${
+            <td style="padding:16px 26px;background-color:#F8FAFC;border-top:1px solid #E2E8F0;font-size:12px;line-height:1.55;color:#475569;border-radius:0 0 10px 10px;">
+              <p style="margin:0 0 6px 0;">${escapeHtml(footerNote)}</p>
+              <p style="margin:0;color:#64748B;">
+                Capagraph · capagraph.com${
                   unsubscribeUrl
-                    ? `&nbsp;·&nbsp;<a href="${escapeHtml(
+                    ? ` &nbsp;|&nbsp; <a href="${escapeHtml(
                         unsubscribeUrl
-                      )}" style="color:#64748B;text-decoration:underline;">${
+                      )}" style="color:#475569;text-decoration:underline;">${
                         isTr ? "Abonelikten Çık" : "Unsubscribe"
                       }</a>`
                     : ""
