@@ -94,7 +94,40 @@
 
 ---
 
-## 5. Mail Engine & DNS Status (`capagraph.com`)
+## 5. Zero-Touch Autonomous Multi-Agent Architecture ("Everything Runs Automatically")
+
+Capagraph is designed as a **Zero-Touch, Self-Validating Autonomous Platform** (`mode: ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS`). Once deployed, **no manual data entry or manual sync is required** — a scheduled 4-agent pipeline + 3 mandatory hard verification gates runs unattended every day at **`03:15 UTC` (`06:15 TRT`)** via `.github/workflows/capagraph-autonomous-agents.yml`.
+
+### The 4 Autonomous Agents (`scripts/autonomous_orchestrator.py`)
+1. **Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync (`scripts/ingest_microsoft_official_catalog.py`):**
+   - Fetches official Microsoft licensing CSV & Microsoft 365 Roadmap feeds.
+   - Updates `db/microsoft_official_skus_index.json` (`620+` SKUs, `796+` Service Plan GUIDs) and `db/microsoft_roadmap_snapshot.json` (`2,420+` live items).
+2. **Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic (`scripts/capagraph_agent_pipeline.py`):**
+   - Watches official vendor documentation URLs via SHA-256 content diffs (`db/official_watchlist_snapshot.json`).
+   - Dual **Extractor + Literal-Quote Critic** verifies every extracted claim against verbatim source quotes; unverified claims are quarantined in `db/autonomous_quarantine_log.json`, verified facts are promoted to `db/autonomous_verified_facts.json`.
+   - Uses a zero-cost/flexible LLM provider waterfall: **GitHub Models (`gpt-4o-mini` via `GITHUB_TOKEN`)** → **Gemini (`GEMINI_API_KEY`)** → **Azure OpenAI (`AZURE_OPENAI_*`)** → deterministic fallback.
+3. **Agent 4 — Demand-Queue Vendor Auto-Onboarding (`scripts/auto_onboard_vendor_agent.py`):**
+   - Evaluates user demand signals (`/api/demand-signal`) and promotes verified Tier B/C vendor dossiers into `db/autonomous_onboarded_vendors.json`.
+
+### The 3 Mandatory Hard Gates (Before Any Auto-Promotion)
+No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved: true`)**:
+- **Gate A — Compliance-as-Code (`scripts/compliance_ci_gate.py`):** Enforces copyright, official-source provenance, and schema integrity.
+- **Gate B — 115-Question Ground-Truth Benchmark (`scripts/run_accuracy_benchmark.py`):** Must pass `115/115` (`100%` accuracy; writes `db/accuracy_benchmark_report.json`).
+- **Gate C — 25-Scenario Piecewise-TUM MILP Proof (`scripts/verify_milp_solver.py`):** Must pass `25/25` mathematical optimality tests including EA cliff protection & non-greedy allocation (writes `db/milp_verification_report.json`).
+
+### Zero-Touch Execution, Telemetry & Deployment Loop
+1. **Daily Trigger:** `.github/workflows/capagraph-autonomous-agents.yml` (`cron: "15 3 * * *"` + `workflow_dispatch`).
+2. **PostgreSQL Sync:** If `DATABASE_URL` is active, runs `npm run seed:postgres` (`scripts/seed_postgresql.py`) to upsert verified graph facts into PostgreSQL 16.
+3. **Pre-Promotion Build Gate:** Runs `npx tsc --noEmit && npm run lint && npm run build`.
+4. **Telemetry Ledger:** Writes `db/autonomous_sync_ledger.json`, surfaced live on `/updates` and `GET /api/autonomous-status` & `GET /api/health`.
+5. **Auto-Commit:** Commits updated `db/` snapshots back to `main` via `capagraph-autonomous-bot[bot]`.
+6. **Zero-Touch Azure Deploy:** Code pushes to `main` automatically trigger `.github/workflows/capagraph-azure-deploy.yml` (OIDC → ACR build → PostgreSQL seed → ACA rollout preserving custom domain TLS → `/api/health` smoke test).
+
+> **Important Design Principle for Future Agents/Codex:** Never introduce features that require manual human maintenance or manual JSON editing when an automated pipeline, official feed, or self-validating gate can handle it. Any new automation must respect the 3 Hard Gates and preserve zero-touch operation.
+
+---
+
+## 6. Mail Engine & DNS Status (`capagraph.com`)
 
 - **Tenant:** `cnrctnky.onmicrosoft.com` (Entra ID App: `Capagraph-Mail-Graph-Sender`, scoped via Exchange Online RBAC strictly to `hello@capagraph.com` and `updates@capagraph.com`).
 - **Setup Script:** `scripts/setup_m365_mail_tenant.ps1` (already executed on tenant; isolates Graph & Exchange in separate `pwsh` processes to prevent MSAL DLL conflicts).
@@ -110,7 +143,7 @@
 
 ---
 
-## 6. CI/CD, Secrets & Deployment
+## 7. CI/CD, Secrets & Deployment
 
 ### GitHub Actions Workflows (`.github/workflows/`)
 1. `capagraph-azure-deploy.yml` — Triggered on push to `main`. OIDC login → Bicep/infra resolve (preserving custom domain TLS) → ACR build → PostgreSQL schema/seed → ACA rollout → `/api/health` smoke test.
@@ -127,7 +160,7 @@
 
 ---
 
-## 7. Verification Commands
+## 8. Verification Commands
 
 ```bash
 # TypeScript + Lint + Production Build (Mandatory before push)
@@ -141,7 +174,7 @@ npm run test:milp
 
 ---
 
-## 8. Potential Next Roadmap Items
+## 9. Potential Next Roadmap Items
 
 1. **Automated Newsletter Dispatch Hook:** Trigger `POST /api/newsletter/dispatch` from `capagraph-autonomous-agents.yml` when real SKU/roadmap changes are detected (requires `ADMIN_DISPATCH_SECRET` secret).
 2. **Domain Warm-up & Gmail/M365 Deliverability Check:** Verify inbox placement on Gmail/corporate M365 and monitor DMARC aggregate reports at `hello@capagraph.com`.
