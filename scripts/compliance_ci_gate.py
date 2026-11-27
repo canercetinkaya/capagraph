@@ -17,6 +17,8 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+from lib.product_evidence import validate_public_snapshot
+
 ROOT = Path(__file__).resolve().parent.parent
 POLICY_PATH = ROOT / "config" / "vendor_registry.json"
 CATALOG_PATH = ROOT / "src" / "data" / "catalog.ts"
@@ -83,6 +85,8 @@ def main() -> int:
     for term in BANNED_ENDORSEMENT_TERMS:
         if term in lowered:
             errors.append(f"Neutrality Guard triggered: banned phrase '{term}' found in catalog.")
+
+    errors.extend(validate_public_snapshot(ROOT, registry))
 
     if errors:
         print("❌ COMPLIANCE-AS-CODE GATE FAILED:")

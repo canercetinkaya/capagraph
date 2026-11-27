@@ -56,6 +56,10 @@ def main() -> int:
         [sys.executable, "scripts/ingest_microsoft_official_catalog.py"],
     )
     steps_log.append(s1)
+    steps_log.append(_run_step(
+        "Project Microsoft Service Plan evidence onto atomic features",
+        [sys.executable, "scripts/generate_ontology_subfeatures.py"],
+    ))
 
     # 2. Multi-Vendor Watcher + Dual Extractor/Critic Agent
     s2 = _run_step(
@@ -80,7 +84,7 @@ def main() -> int:
 
     g2 = _run_step(
         "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
-        [sys.executable, "scripts/run_accuracy_benchmark.py"],
+        [sys.executable, "scripts/run_accuracy_benchmark.py", "--require-perfect"],
     )
     steps_log.append(g2)
 

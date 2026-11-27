@@ -19,12 +19,12 @@ import {
 import {
   ALL_SUB_FEATURES,
   SubFeatureItem,
-  evaluateCompetitorOnSubFeature,
   groupSubFeaturesBySubcategory,
   subFeatureSearchText,
 } from "@/data/subfeatures";
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
 import {
   LicensingRegime,
@@ -240,6 +240,20 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "delinea-secret-server",
   ],
 };
+
+const EVIDENCE_COMPETITORS_BY_ROW = new Map<string, Set<string>>();
+const CAPABILITY_BY_ONTOLOGY_ID = new Map(
+  ALL_SUB_FEATURES.map((feature) => [feature.ontologyId, feature.parentCapabilityId]),
+);
+for (const product of COMPETITOR_PRODUCTS) {
+  for (const nodeId of getProductEvidenceNodes(product.id)) {
+    const row = CAPABILITY_BY_ONTOLOGY_ID.get(nodeId);
+    if (!row) continue;
+    const products = EVIDENCE_COMPETITORS_BY_ROW.get(row) ?? new Set<string>();
+    products.add(product.id);
+    EVIDENCE_COMPETITORS_BY_ROW.set(row, products);
+  }
+}
 
 const CORE_DEFAULT_CHECKED = [
   "core-office-desktop-apps",
@@ -646,6 +660,7 @@ export default function LicensingWorkbench({
   >({});
 
   // Start clean & collapsed on Reference Matrix so all 15 groups fit calmly on one screen
+  const [referenceCompetitors, setReferenceCompetitors] = useState<Record<string, string>>({});
   const [expandedRowIds, setExpandedRowIds] = useState<string[]>([]);
   const [matrixQuery, setMatrixQuery] = useState<string>("");
   const [matrixLens, setMatrixLens] = useState<MatrixLens>("all");
@@ -977,8 +992,17 @@ export default function LicensingWorkbench({
     );
   }
 
+  function getRowCompetitorIds(capId: string): string[] {
+    const modeled = ROW_COMPETITOR_MAP[capId] ?? [];
+    if (isPlanner) return modeled;
+    return [...new Set([...modeled, ...(EVIDENCE_COMPETITORS_BY_ROW.get(capId) ?? [])])];
+  }
+
   function getSelectedCompetitorForRow(capId: string): CompetitorProduct | null {
-    const candidateIds = ROW_COMPETITOR_MAP[capId] || [];
+    if (!isPlanner && referenceCompetitors[capId]) {
+      return COMPETITOR_PRODUCTS.find((product) => product.id === referenceCompetitors[capId]) ?? null;
+    }
+    const candidateIds = getRowCompetitorIds(capId);
     for (const cid of candidateIds) {
       const act = competitorSelections[cid];
       if (act === "keep" || act === "migrate") {
@@ -989,6 +1013,11 @@ export default function LicensingWorkbench({
   }
 
   function handleRowCompetitorSelect(capId: string, newCompId: string) {
+    if (!isPlanner) {
+      setReferenceCompetitors((previous) => ({ ...previous, [capId]: newCompId }));
+      if (newCompId !== "none" && !expandedRowIds.includes(capId)) toggleExpandedRow(capId);
+      return;
+    }
     setActivePresetTag("custom");
     const candidateIds = ROW_COMPETITOR_MAP[capId] || [];
 
@@ -1114,7 +1143,7 @@ export default function LicensingWorkbench({
       if (!normalizedQuery) return true;
       const hay = subFeatureSearchText(sf);
       if (hay.includes(normalizedQuery)) return true;
-      const rowComps = ROW_COMPETITOR_MAP[capId] || [];
+      const rowComps = getRowCompetitorIds(capId);
       return rowComps.some((cid) => {
         const c = COMPETITOR_PRODUCTS.find((x) => x.id === cid);
         return (
@@ -2167,7 +2196,7 @@ export default function LicensingWorkbench({
                         const rowRoadmap = getRoadmapForCapability(cap.id);
 
                         const isChecked = requiredCapabilities.includes(cap.id);
-                        const rowCandidates = (ROW_COMPETITOR_MAP[cap.id] || [])
+                        const rowCandidates = getRowCompetitorIds(cap.id)
                           .map((cid) => COMPETITOR_PRODUCTS.find((c) => c.id === cid))
                           .filter((c): c is CompetitorProduct => Boolean(c));
 
@@ -2190,9 +2219,6 @@ export default function LicensingWorkbench({
                           focusedSku.id,
                           locale
                         );
-                        const compCapDetail = selectedComp
-                          ? selectedComp.capabilities[cap.id]
-                          : undefined;
 
                         return (
                           <React.Fragment key={cap.id}>
@@ -2448,11 +2474,7 @@ export default function LicensingWorkbench({
                                                 </tr>
                                                 {grp.items.map((sf) => {
                                                   const compEval = selectedComp
-                                                    ? evaluateCompetitorOnSubFeature(
-                                                        sf,
-                                                        selectedComp.id,
-                                                        locale
-                                                      )
+                                                    ? getProductFeatureEvidence(selectedComp.id, sf.ontologyId)
                                                     : null;
                                                   const isTeamsSf =
                                                     regime === "eea" &&
@@ -2495,41 +2517,29 @@ export default function LicensingWorkbench({
                                                             background:
                                                               "hsla(39, 55%, 96%, 0.65)",
                                                           }}
-                                                          title={compEval.note}
                                                         >
-                                                          <span
-                                                            className={`v3-badge ${
-                                                              compEval.level === "full"
-                                                                ? "included"
-                                                                : compEval.level ===
-                                                                  "partial"
-                                                                ? "partial"
-                                                                : "missing"
-                                                            }`}
-                                                          >
-                                                            {compEval.level === "full"
-                                                              ? locale === "tr"
-                                                                ? "✓ Tam"
-                                                                : "✓ Full"
-                                                              : compEval.level ===
-                                                                "partial"
-                                                              ? locale === "tr"
-                                                                ? "◐ Kısmi"
-                                                                : "◐ Partial"
-                                                              : locale === "tr"
-                                                              ? "— Yok"
-                                                              : "— None"}
+                                                          <span className={"status-tag " + compEval.level}>
+                                                            {compEval.level === "unverified" ? t.compare.evidenceUnverified
+                                                              : compEval.level === "full" ? t.common.included
+                                                              : compEval.level === "partial" ? t.common.partial
+                                                              : t.common.missing}
                                                           </span>
-                                                          {compEval.note && (
-                                                            <div
-                                                              style={{
-                                                                fontSize: "0.69rem",
-                                                                color:
-                                                                  "var(--ink-secondary)",
-                                                                marginTop: "0.18rem",
-                                                              }}
-                                                            >
-                                                              {compEval.note}
+                                                          {compEval.fact && (
+                                                            <div className="cell-note-preview">
+                                                              {locale === "tr" ? compEval.fact.factSummaryTr : compEval.fact.factSummaryEn}
+                                                              {" "}
+                                                              <a
+                                                                href={compEval.fact.officialSourceUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="doc-link"
+                                                              >
+                                                                {t.compare.evidenceSource} ↗
+                                                              </a>
+                                                              {" "}
+                                                              <time dateTime={compEval.fact.verifiedAt}>
+                                                                {compEval.fact.verifiedAt.slice(0, 10)}
+                                                              </time>
                                                             </div>
                                                           )}
                                                         </td>
@@ -2645,39 +2655,8 @@ export default function LicensingWorkbench({
                                           }
                                         </span>
                                       </div>
-                                      <p className="v3-expand-note">
-                                        {compCapDetail
-                                          ? compCapDetail.architectureNote[locale]
-                                          : selectedComp.partnerPitchBrief[locale]}
-                                      </p>
-                                      {compCapDetail &&
-                                        compCapDetail.architectureNote[locale] !==
-                                          selectedComp.partnerPitchBrief[locale] && (
-                                          <p
-                                            className="v3-expand-note"
-                                            style={{
-                                              fontWeight: 600,
-                                              color: "var(--ink-primary)",
-                                            }}
-                                          >
-                                            {selectedComp.partnerPitchBrief[locale]}
-                                          </p>
-                                        )}
+                                      <p className="v3-expand-note">{t.compare.evidenceExplanation}</p>
                                       <div className="v3-expand-links">
-                                        <a
-                                          href={
-                                            compCapDetail?.citationUrl ||
-                                            selectedComp.officialUrl
-                                          }
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="doc-link"
-                                        >
-                                          {selectedComp.vendor}{" "}
-                                          {locale === "tr"
-                                            ? "Resmi Üretici Dokümanı ↗"
-                                            : "Official Vendor Docs ↗"}
-                                        </a>
                                         <Link
                                           href={`/compare/${getComparisonSlug(
                                             selectedComp

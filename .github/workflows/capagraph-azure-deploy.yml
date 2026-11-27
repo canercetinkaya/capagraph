@@ -12,6 +12,12 @@ on:
       - "package.json"
       - "next.config.ts"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        description: Verified commit to deploy
+        required: true
+        type: string
 
 permissions:
   id-token: write
@@ -31,6 +37,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
 
       - name: Passwordless Azure Login (Entra Workload Identity Federation OIDC)
         uses: azure/login@v2
@@ -79,7 +87,7 @@ jobs:
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
           ACR_NAME: ${{ steps.infra.outputs.acr_name }}
-          IMAGE_TAG: ${{ github.sha }}
+          IMAGE_TAG: ${{ inputs.revision || github.sha }}
         run: |
           az acr build \
             --registry "$ACR_NAME" \
@@ -115,7 +123,7 @@ jobs:
           APP_NAME: ${{ steps.infra.outputs.app_name }}
           ACR_SERVER: ${{ steps.infra.outputs.acr_server }}
           APP_URL: ${{ steps.infra.outputs.app_url }}
-          IMAGE_TAG: ${{ github.sha }}
+          IMAGE_TAG: ${{ inputs.revision || github.sha }}
           GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
           GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
           GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
