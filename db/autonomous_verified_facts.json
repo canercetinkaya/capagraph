@@ -1,10 +1,29 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-27T10:57:33.299996+00:00",
+  "updatedAt": "2026-11-27T11:36:52.451270+00:00",
   "activeProvider": "source-rules",
-  "totalVerifiedFacts": 8,
-  "newlyPromotedInLastRun": 8,
-  "sourceChecks": {},
+  "totalVerifiedFacts": 27,
+  "newlyPromotedInLastRun": 23,
+  "sourceChecks": {
+    "https://asana.com/enterprise": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    },
+    "https://delinea.com/products/secret-server": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    },
+    "https://duo.com/editions-and-pricing": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    },
+    "https://gttb.com/endpoint-enterprise-dlp/": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    },
+    "https://miro.com/enterprise/": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    },
+    "https://monday.com/enterprise": {
+      "attemptedAt": "2026-11-27T11:36:52.451270+00:00"
+    }
+  },
   "facts": [
     {
       "productId": "cisco-webex-suite",
@@ -15,7 +34,79 @@
       "factSummaryEn": "Cisco documents a Webex Control Hub Pro Pack hold that protects litigation-related content from retention-policy deletion.",
       "officialSourceUrl": "https://ebooks.cisco.com/story/propack/page/4",
       "sourceSha256": "994583f377d02bb2b76267a10c39ced0c5e70ab59781e1659f8e77dc8ee5e846",
-      "verifiedAt": "2026-11-27T10:57:32.112334+00:00",
+      "verifiedAt": "2026-11-27T11:36:48.566227+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "collaboration_meetings.messaging_channels.persistent_team_channels",
+      "supportLevel": "full",
+      "factSummaryTr": "Webex App, ekip alanlarında (Spaces) kalıcı mesajlaşma ve konu bazlı alt tartışma dizilerini (threads) destekler.",
+      "factSummaryEn": "Webex App supports persistent team spaces with threaded conversations to follow replies in busy spaces.",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/nvrq4ycb/Webex-App-%7C-Follow-Conversations-More-Easily-with-Threads",
+      "sourceSha256": "9862f549d1055012f1c344118e3c0bcb109d56b056e4667e66ff9833e93857f6",
+      "verifiedAt": "2026-11-27T11:36:50.310086+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "collaboration_meetings.video_events.hd_video_screen_collab",
+      "supportLevel": "full",
+      "factSummaryTr": "Webex Suite Meetings, 1.000 katılımcıya kadar HD video toplantıları, ara odalar (breakout sessions) ve içerik paylaşımını destekler.",
+      "factSummaryEn": "Webex Suite Meetings supports up to 1,000 participants with breakout sessions, content sharing, and integrated audio/video.",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
+      "sourceSha256": "4381b436a9800ceb83985b1b2d6f61b69171978a0ebf64847dca4728add02f6f",
+      "verifiedAt": "2026-11-27T11:36:50.298243+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "collaboration_meetings.video_events.live_captions_translation",
+      "supportLevel": "partial",
+      "factSummaryTr": "Webex toplantı ve webinarlarında kapalı altyazı sunulur; 100+ dile gerçek zamanlı çeviri için ek Real-Time Translation lisansı gerekir.",
+      "factSummaryEn": "Webex Meetings and Webinars include closed captions, while real-time translation into 100+ languages requires a Real-Time Translation add-on license.",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "sourceSha256": "df8d191abbe35adddfc1261a8c479c47a11f5a98b531bca8e928a45394c41791",
+      "verifiedAt": "2026-11-27T11:36:50.205887+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "collaboration_meetings.video_events.registration_webinars_townhalls",
+      "supportLevel": "full",
+      "factSummaryTr": "Webex Webinars, kayıt sayfası özelleştirmesiyle etkileşimli modda 10.000'e, webcast görünümünde 100.000 katılımcıya kadar ölçeklenir.",
+      "factSummaryEn": "Webex Webinars supports custom registration and scales up to 10,000 interactive participants or 100,000 viewers in webcast view.",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/8wf2bb/Compare-Webex-Webinars-and-Webex-Events-(classic)",
+      "sourceSha256": "01ab48658271fd665e47bf4761ca4ff2c143065ae698b482149ab1c097ac9ebb",
+      "verifiedAt": "2026-11-27T11:36:50.364781+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "collaboration_meetings.video_events.watermarked_encrypted_meetings",
+      "supportLevel": "full",
+      "factSummaryTr": "Webex Suite toplantı platformu, Control Hub üzerinden hem görsel hem de sesli filigran (watermark) korumasını destekler.",
+      "factSummaryEn": "The Webex Suite meeting platform supports both visual and audio watermarks managed through Control Hub.",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/njweqsx/Add-watermarks-to-Webex-meetings",
+      "sourceSha256": "705899abd02e78de7fbdc077b262f014a72a395b8a9159c863d5346023ac0bf5",
+      "verifiedAt": "2026-11-27T11:36:50.350243+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "vendorSlug": "cisco",
+      "capabilityNodeId": "voice_contact_center.cloud_pbx.pbx_call_control_ivr",
+      "supportLevel": "full",
+      "factSummaryTr": "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
+      "factSummaryEn": "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html",
+      "sourceSha256": "97437d0c1da27c11b10202922ba02045f732d9f48b7cc5db3db5b56d64ee0b50",
+      "verifiedAt": "2026-11-27T11:36:50.350243+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -27,7 +118,19 @@
       "factSummaryEn": "Google Vault documents retention, holds, search and export for Gmail and Google Drive.",
       "officialSourceUrl": "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types",
       "sourceSha256": "bc9e0420a43feb6dad1731d272b003f900712f5e0601804a098b12dc74f04e7a",
-      "verifiedAt": "2026-11-27T10:57:32.673692+00:00",
+      "verifiedAt": "2026-11-27T11:36:48.385805+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.content_storage.enterprise_intranet_portals",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Sites, kurum içi proje sayfaları ve intranet portalları oluşturup yayınlamayı destekler.",
+      "factSummaryEn": "Google Sites supports creating and publishing internal team sites and enterprise intranet portals.",
+      "officialSourceUrl": "https://support.google.com/sites/answer/6372878?hl=en",
+      "sourceSha256": "5a13534f4fe59bb0e810ca4726352692c43f309e6621cc89a4d499a8b2ee7eea",
+      "verifiedAt": "2026-11-27T11:36:49.904258+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -38,8 +141,104 @@
       "factSummaryTr": "Google Drive Office dosyalarında web üzerinden düzenleme ve ortak çalışmayı destekler. Masaüstünde Office için düzenleme durumu gösterilir.",
       "factSummaryEn": "Google Drive supports web editing and collaboration on Office files. Drive for desktop provides presence indicators for Office editing.",
       "officialSourceUrl": "https://support.google.com/drive/answer/9406611?hl=en",
-      "sourceSha256": "3cc8831d757bee15ddddcedf9eed9fa712e7323693dab4f2a0b1e2e2de987547",
-      "verifiedAt": "2026-11-27T10:57:32.813433+00:00",
+      "sourceSha256": "804a76271be4be525c88e1e95a8f0ba059f4cb525a9bc4e3f05fd9041141f60f",
+      "verifiedAt": "2026-11-27T11:36:48.719356+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.messaging_channels.external_b2b_shared_channels",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Chat alanlarına kurum dışı konuk kullanıcılar davet edilebilir; konuklar ortak alanda mesajlaşıp paylaşılan Drive ve Meet oturumlarına katılabilir.",
+      "factSummaryEn": "Google Chat allows inviting external guests into spaces to message and collaborate on shared Drive files and Meet sessions.",
+      "officialSourceUrl": "https://support.google.com/chat/answer/16997417?hl=en",
+      "sourceSha256": "1dcaa47ba81dce7cefb5255b538daf4ecbc037b00deaa17acf3ddd4bf5e9eff1",
+      "verifiedAt": "2026-11-27T11:36:49.282234+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.messaging_channels.persistent_team_channels",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Chat alanları (Spaces), ekip mesajlaşması, alt tartışma dizileri (threads), dosya paylaşımı ve görev atama işlevlerini destekler.",
+      "factSummaryEn": "Google Chat spaces support persistent team messaging, threaded discussions, file sharing, and task assignments.",
+      "officialSourceUrl": "https://support.google.com/chat/answer/7659784?hl=en",
+      "sourceSha256": "c873c00727b5030954c7278a99101ca94aee19bd0789b1f22d6ce893595f5c6e",
+      "verifiedAt": "2026-11-27T11:36:49.178233+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.video_events.hd_video_screen_collab",
+      "supportLevel": "partial",
+      "factSummaryTr": "Google Workspace Enterprise Standard sürümünde Google Meet en fazla 500 katılımcıyı destekler; 1.000 katılımcı için Enterprise Plus gerekir.",
+      "factSummaryEn": "Google Workspace Enterprise Standard supports up to 500 Google Meet participants; 1,000-participant meetings require Enterprise Plus.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
+      "sourceSha256": "1fb528e47592b85d96cbb0d5627a779f28d98ee0e55a41c1dc6e3342925220d9",
+      "verifiedAt": "2026-11-27T11:36:49.470235+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.video_events.live_captions_translation",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Meet, birden fazla dilde gerçek zamanlı otomatik altyazı ve çevrilmiş altyazı desteğini resmi olarak belgeler.",
+      "factSummaryEn": "Google Meet documents real-time automated captions and translated captions across multiple languages for hybrid meetings.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/google-meet-hybrid-meeting-best-practices-for-admins",
+      "sourceSha256": "f60317c46ba828c9f1eab2e0ca4579b12e968712c42562047a50a80690af5550",
+      "verifiedAt": "2026-11-27T11:36:49.547224+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.video_events.pstn_dialin_audio_conf",
+      "supportLevel": "partial",
+      "factSummaryTr": "Google Meet telefonla katılım (dial-in) sunar; ek ülkeler için ücretli küresel arama erişimi Meet Global Dialing eklentisi veya Google Voice gerektirir.",
+      "factSummaryEn": "Google Meet supports phone dial-in, while paid global dial-in and dial-out across additional countries requires a Meet Global Dialing add-on or Google Voice.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/set-up-google-meet-global-dialing",
+      "sourceSha256": "42b98a30f9d3730da5bf585be54a77585e7fcc86281c5e0e63614dd64ec309a3",
+      "verifiedAt": "2026-11-27T11:36:49.510236+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "collaboration_meetings.video_events.registration_webinars_townhalls",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Meet, Meet eCDN altyapısıyla 100.000 izleyiciye kadar düşük gecikmeli büyük canlı yayın (town hall) etkinliklerini destekler.",
+      "factSummaryEn": "Google Meet supports large live-stream broadcasts for up to 100,000 viewers using Meet eCDN.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/meet/overview-hosting-large-live-streams",
+      "sourceSha256": "3d6405ac235057af700cf0bf9964946ad0e3f9bfe10ce95937df00f626ab5c4d",
+      "verifiedAt": "2026-11-27T11:36:49.609399+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
+      "supportLevel": "full",
+      "factSummaryTr": "Google Workspace Gmail DLP kuralları, hassas veri içeren e-posta ve ekleri satır içi olarak uyarabilir, karantinaya alabilir veya engelleyebilir.",
+      "factSummaryEn": "Google Workspace DLP for Gmail scans email messages and attachments to warn, quarantine, or block sensitive data.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
+      "sourceSha256": "d8e59ab1b24f3a2deb5cb8d0e860b45220ba937baa42fc0c48b063a16730b6bb",
+      "verifiedAt": "2026-11-27T11:36:49.639862+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "vendorSlug": "google-workspace",
+      "capabilityNodeId": "data_security.cloud_dlp.sharepoint_onedrive_dlp",
+      "supportLevel": "related",
+      "factSummaryTr": "Google Workspace Drive DLP, Google Drive dosyalarını korur; Microsoft SharePoint ve OneDrive dosya paylaşımını doğrudan denetlemez.",
+      "factSummaryEn": "Google Workspace Drive DLP protects files in Google Drive rather than directly enforcing DLP on Microsoft SharePoint or OneDrive.",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
+      "sourceSha256": "dfd68fd9816a7bf1a274503d6245a374bacb776ba033c274e3429a07dd53e75f",
+      "verifiedAt": "2026-11-27T11:36:49.830239+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -51,7 +250,7 @@
       "factSummaryEn": "Netskope documents API-based data scanning through a Teams app instance. This source does not establish blocking before send.",
       "officialSourceUrl": "https://docs.netskope.com/en/configure-microsoft-office-365-teams-for-api-data-protection",
       "sourceSha256": "40d18a687de202520c7f05857c8473b942943eb3acdd8b28f9010bef29f6908b",
-      "verifiedAt": "2026-11-27T10:57:33.299315+00:00",
+      "verifiedAt": "2026-11-27T11:36:48.734228+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -62,8 +261,20 @@
       "factSummaryTr": "Slack Enterprise’da yetkili rol, belirli üyelerin mesaj ve dosyalarını hukuki bekletmeye alabilir.",
       "factSummaryEn": "In Slack Enterprise, an authorized role can place specific members' messages and files on legal hold.",
       "officialSourceUrl": "https://slack.com/help/articles/4401830811795-Create-and-manage-legal-holds",
-      "sourceSha256": "1cc069fabcf247fc4a600eec60cfb71c7421f96693dc2c38cceaec57ac350f71",
-      "verifiedAt": "2026-11-27T10:57:32.338448+00:00",
+      "sourceSha256": "649b4fcad2515083dadc83a9be1d3aa7dd3e51716f05c03f9c3a40b7d876d9aa",
+      "verifiedAt": "2026-11-27T11:36:48.011984+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "slack-pro",
+      "vendorSlug": "slack",
+      "capabilityNodeId": "collaboration_meetings.content_storage.modular_collaborative_workspaces",
+      "supportLevel": "full",
+      "factSummaryTr": "Slack Canvas, kanallar ve doğrudan mesajlar içinde sekme olarak eklenebilen ortak düzenlenebilir modüler çalışma alanları sunar.",
+      "factSummaryEn": "Slack Canvas provides collaborative, modular workspaces that can be embedded directly as tabs inside channels and direct messages.",
+      "officialSourceUrl": "https://slack.com/help/articles/203950418-Use-a-canvas-in-Slack",
+      "sourceSha256": "d4f77f50d9fca088bceac23f4c546145683938708ec3d8d711cf84b0d83313a9",
+      "verifiedAt": "2026-11-27T11:36:49.090232+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -74,8 +285,8 @@
       "factSummaryTr": "Slack kanallarda ve doğrudan mesajlarda beş dakikaya kadar sesli ve görüntülü klip paylaşımını destekler.",
       "factSummaryEn": "Slack supports sharing audio or video clips of up to five minutes in channels and direct messages.",
       "officialSourceUrl": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "sourceSha256": "88ef65fcf33319c4f86cfefb0c81151af6a3ccab415f16673d012bf79cbb85b8",
-      "verifiedAt": "2026-11-27T10:57:32.364099+00:00",
+      "sourceSha256": "7b1bdb4084d2beec47f9653736a0f3c69c284a3bd84a058099de8ac7880c0b3b",
+      "verifiedAt": "2026-11-27T11:36:48.747078+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -86,8 +297,44 @@
       "factSummaryTr": "Slack Connect, harici kuruluşları aynı kanalda buluşturur. Kanal iş birliğinde kuruluşların ücretli plana ihtiyacı vardır.",
       "factSummaryEn": "Slack Connect supports shared channels with external organizations. Participating organizations need a paid plan for channel collaboration.",
       "officialSourceUrl": "https://slack.com/help/articles/115004151203-Slack-Connect-guide--work-with-external-organizations",
-      "sourceSha256": "6a6e2fa5612e7b96d84d30516dc3fc539f07d3d527a6c9510cb9126e00858d57",
-      "verifiedAt": "2026-11-27T10:57:32.361047+00:00",
+      "sourceSha256": "ec0286ff35cd6bc463a4efdca7e17fea89f2933ab2f08620874bb1723ca86c21",
+      "verifiedAt": "2026-11-27T11:36:48.408341+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "slack-pro",
+      "vendorSlug": "slack",
+      "capabilityNodeId": "collaboration_meetings.messaging_channels.persistent_team_channels",
+      "supportLevel": "full",
+      "factSummaryTr": "Slack, kanallarda ve doğrudan mesajlarda konu bazlı alt tartışmalar (threads) ile kalıcı ekip mesajlaşmasını destekler.",
+      "factSummaryEn": "Slack supports persistent channels and threaded discussions to organize replies without cluttering main conversations.",
+      "officialSourceUrl": "https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions",
+      "sourceSha256": "5c59945b061c65fd7a26578881af647d0e1ab58bef49172b29e4084249d3010f",
+      "verifiedAt": "2026-11-27T11:36:48.909156+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "slack-pro",
+      "vendorSlug": "slack",
+      "capabilityNodeId": "collaboration_meetings.video_events.hd_video_screen_collab",
+      "supportLevel": "partial",
+      "factSummaryTr": "Slack ücretli planlarda Huddles en fazla 50 katılımcıyı (aynı anda 25 video, 2 ekran paylaşımı) destekler; 1.000 kişilik büyük toplantıların yerini tutmaz.",
+      "factSummaryEn": "On paid plans, Slack huddles support up to 50 participants (25 with video, two screen shares simultaneously), below 1,000-attendee enterprise meetings.",
+      "officialSourceUrl": "https://slack.com/help/articles/4402059015315-Use-huddles-in-Slack",
+      "sourceSha256": "0367ede4bdf2abecb3ad0e0c5956d9cb5fe0a0de4dfa92262eba8d81a28e6177",
+      "verifiedAt": "2026-11-27T11:36:49.822219+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "slack-pro",
+      "vendorSlug": "slack",
+      "capabilityNodeId": "collaboration_meetings.video_events.live_captions_translation",
+      "supportLevel": "partial",
+      "factSummaryTr": "Slack, Huddles içinde canlı altyazı ve video kliplerde kapalı altyazı sunar; gerçek zamanlı çok dilli altyazı çevirisi belgelenmemiştir.",
+      "factSummaryEn": "Slack provides live captions in huddles and closed captions for video clips, without documented real-time multi-language caption translation.",
+      "officialSourceUrl": "https://slack.com/help/articles/4455747966739-Accessibility-in-Slack",
+      "sourceSha256": "5371aac41f32e1a9c9312ad327a18605f89b8da530fad363b736c7db015f4cc9",
+      "verifiedAt": "2026-11-27T11:36:49.109886+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -99,7 +346,7 @@
       "factSummaryEn": "TeamViewer Remote documents unattended access on devices with Host installed. This source does not establish Tensor server and OT coverage separately.",
       "officialSourceUrl": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/provide-unattended-remote-support/",
       "sourceSha256": "bb88a2f99906dd6c5ba28489c532cf03a0aee4bd01f506fe2d92a3ffbdc8adcb",
-      "verifiedAt": "2026-11-27T10:57:33.034886+00:00",
+      "verifiedAt": "2026-11-27T11:36:49.589917+00:00",
       "verificationMethod": "source-rule"
     }
   ]

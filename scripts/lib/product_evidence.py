@@ -65,6 +65,123 @@ PILOTS = {
         "TeamViewer Remote, Host kurulmuş cihazlarda gözetimsiz erişimi belgeliyor. Bu kaynak Tensor sunucu ve OT kapsamını ayrı ayrı doğrulamıyor.",
         "TeamViewer Remote documents unattended access on devices with Host installed. This source does not establish Tensor server and OT coverage separately.",
     ),
+    # --- Slack Business+ / Enterprise ---
+    "https://slack.com/help/articles/115000769927-Use-threads-to-organize-discussions": (
+        "slack-pro", "collaboration_meetings.messaging_channels.persistent_team_channels", "full",
+        ("Use threads to organize discussions", "channel"),
+        "Slack, kanallarda ve doğrudan mesajlarda konu bazlı alt tartışmalar (threads) ile kalıcı ekip mesajlaşmasını destekler.",
+        "Slack supports persistent channels and threaded discussions to organize replies without cluttering main conversations.",
+    ),
+    "https://slack.com/help/articles/4402059015315-Use-huddles-in-Slack": (
+        "slack-pro", "collaboration_meetings.video_events.hd_video_screen_collab", "partial",
+        ("huddles can have up to 50 participants", "only 25 can enable video at a time", "share their screen at a time"),
+        "Slack ücretli planlarda Huddles en fazla 50 katılımcıyı (aynı anda 25 video, 2 ekran paylaşımı) destekler; 1.000 kişilik büyük toplantıların yerini tutmaz.",
+        "On paid plans, Slack huddles support up to 50 participants (25 with video, two screen shares simultaneously), below 1,000-attendee enterprise meetings.",
+    ),
+    "https://slack.com/help/articles/4455747966739-Accessibility-in-Slack": (
+        "slack-pro", "collaboration_meetings.video_events.live_captions_translation", "partial",
+        ("Use huddles for hands-free", "turn on live captions", "Closed captions are also available for video clips"),
+        "Slack, Huddles içinde canlı altyazı ve video kliplerde kapalı altyazı sunar; gerçek zamanlı çok dilli altyazı çevirisi belgelenmemiştir.",
+        "Slack provides live captions in huddles and closed captions for video clips, without documented real-time multi-language caption translation.",
+    ),
+    "https://slack.com/help/articles/203950418-Use-a-canvas-in-Slack": (
+        "slack-pro", "collaboration_meetings.content_storage.modular_collaborative_workspaces", "full",
+        ("Use a canvas in Slack", "channel"),
+        "Slack Canvas, kanallar ve doğrudan mesajlar içinde sekme olarak eklenebilen ortak düzenlenebilir modüler çalışma alanları sunar.",
+        "Slack Canvas provides collaborative, modular workspaces that can be embedded directly as tabs inside channels and direct messages.",
+    ),
+    # --- Google Workspace Enterprise Standard ---
+    "https://support.google.com/chat/answer/7659784?hl=en": (
+        "google-workspace-ent", "collaboration_meetings.messaging_channels.persistent_team_channels", "full",
+        ("Learn about spaces", "Create threads", "Share files and assign tasks"),
+        "Google Chat alanları (Spaces), ekip mesajlaşması, alt tartışma dizileri (threads), dosya paylaşımı ve görev atama işlevlerini destekler.",
+        "Google Chat spaces support persistent team messaging, threaded discussions, file sharing, and task assignments.",
+    ),
+    "https://support.google.com/chat/answer/16997417?hl=en": (
+        "google-workspace-ent", "collaboration_meetings.messaging_channels.external_b2b_shared_channels", "full",
+        ("Invite external guests in Google Chat", "Collaborate with external users"),
+        "Google Chat alanlarına kurum dışı konuk kullanıcılar davet edilebilir; konuklar ortak alanda mesajlaşıp paylaşılan Drive ve Meet oturumlarına katılabilir.",
+        "Google Chat allows inviting external guests into spaces to message and collaborate on shared Drive files and Meet sessions.",
+    ),
+    "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions": (
+        "google-workspace-ent", "collaboration_meetings.video_events.hd_video_screen_collab", "partial",
+        ("Enterprise Standard", "Enterprise Plus", "500", "1,000"),
+        "Google Workspace Enterprise Standard sürümünde Google Meet en fazla 500 katılımcıyı destekler; 1.000 katılımcı için Enterprise Plus gerekir.",
+        "Google Workspace Enterprise Standard supports up to 500 Google Meet participants; 1,000-participant meetings require Enterprise Plus.",
+    ),
+    "https://knowledge.workspace.google.com/admin/meet/google-meet-hybrid-meeting-best-practices-for-admins": (
+        "google-workspace-ent", "collaboration_meetings.video_events.live_captions_translation", "full",
+        ("Use captions & translated captions", "automated captions in multiple languages", "real time"),
+        "Google Meet, birden fazla dilde gerçek zamanlı otomatik altyazı ve çevrilmiş altyazı desteğini resmi olarak belgeler.",
+        "Google Meet documents real-time automated captions and translated captions across multiple languages for hybrid meetings.",
+    ),
+    "https://knowledge.workspace.google.com/admin/meet/overview-hosting-large-live-streams": (
+        "google-workspace-ent", "collaboration_meetings.video_events.registration_webinars_townhalls", "full",
+        ("host live streams for up to 100,000 people", "Meet eCDN"),
+        "Google Meet, Meet eCDN altyapısıyla 100.000 izleyiciye kadar düşük gecikmeli büyük canlı yayın (town hall) etkinliklerini destekler.",
+        "Google Meet supports large live-stream broadcasts for up to 100,000 viewers using Meet eCDN.",
+    ),
+    "https://knowledge.workspace.google.com/admin/meet/set-up-google-meet-global-dialing": (
+        "google-workspace-ent", "collaboration_meetings.video_events.pstn_dialin_audio_conf", "partial",
+        ("Set up Google Meet global dialing", "dial-in and dial-out calls in video meetings"),
+        "Google Meet telefonla katılım (dial-in) sunar; ek ülkeler için ücretli küresel arama erişimi Meet Global Dialing eklentisi veya Google Voice gerektirir.",
+        "Google Meet supports phone dial-in, while paid global dial-in and dial-out across additional countries requires a Meet Global Dialing add-on or Google Voice.",
+    ),
+    "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp": (
+        "google-workspace-ent", "data_security.cloud_dlp.email_dlp", "full",
+        ("About DLP for Gmail", "Gmail blocks instead of quarantines"),
+        "Google Workspace Gmail DLP kuralları, hassas veri içeren e-posta ve ekleri satır içi olarak uyarabilir, karantinaya alabilir veya engelleyebilir.",
+        "Google Workspace DLP for Gmail scans email messages and attachments to warn, quarantine, or block sensitive data.",
+    ),
+    "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive": (
+        "google-workspace-ent", "data_security.cloud_dlp.sharepoint_onedrive_dlp", "related",
+        ("Google Drive", "Data loss prevention"),
+        "Google Workspace Drive DLP, Google Drive dosyalarını korur; Microsoft SharePoint ve OneDrive dosya paylaşımını doğrudan denetlemez.",
+        "Google Workspace Drive DLP protects files in Google Drive rather than directly enforcing DLP on Microsoft SharePoint or OneDrive.",
+    ),
+    "https://support.google.com/sites/answer/6372878?hl=en": (
+        "google-workspace-ent", "collaboration_meetings.content_storage.enterprise_intranet_portals", "full",
+        ("How to use Google Sites", "Publish"),
+        "Google Sites, kurum içi proje sayfaları ve intranet portalları oluşturup yayınlamayı destekler.",
+        "Google Sites supports creating and publishing internal team sites and enterprise intranet portals.",
+    ),
+    # --- Cisco Webex Suite (Meetings, Messaging & Calling) ---
+    "https://help.webex.com/en-us/article/nvrq4ycb/Webex-App-%7C-Follow-Conversations-More-Easily-with-Threads": (
+        "cisco-webex-suite", "collaboration_meetings.messaging_channels.persistent_team_channels", "full",
+        ("Follow Conversations More Easily with Threads", "working in a busy space"),
+        "Webex App, ekip alanlarında (Spaces) kalıcı mesajlaşma ve konu bazlı alt tartışma dizilerini (threads) destekler.",
+        "Webex App supports persistent team spaces with threaded conversations to follow replies in busy spaces.",
+    ),
+    "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper": (
+        "cisco-webex-suite", "collaboration_meetings.video_events.hd_video_screen_collab", "full",
+        ("supporting meetings with up to 1000 participants", "breakout sessions", "content sharing"),
+        "Webex Suite Meetings, 1.000 katılımcıya kadar HD video toplantıları, ara odalar (breakout sessions) ve içerik paylaşımını destekler.",
+        "Webex Suite Meetings supports up to 1,000 participants with breakout sessions, content sharing, and integrated audio/video.",
+    ),
+    "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars": (
+        "cisco-webex-suite", "collaboration_meetings.video_events.live_captions_translation", "partial",
+        ("closed captions with the real-time translation license", "maximum of 15 unique caption languages"),
+        "Webex toplantı ve webinarlarında kapalı altyazı sunulur; 100+ dile gerçek zamanlı çeviri için ek Real-Time Translation lisansı gerekir.",
+        "Webex Meetings and Webinars include closed captions, while real-time translation into 100+ languages requires a Real-Time Translation add-on license.",
+    ),
+    "https://help.webex.com/en-us/article/8wf2bb/Compare-Webex-Webinars-and-Webex-Events-(classic)": (
+        "cisco-webex-suite", "collaboration_meetings.video_events.registration_webinars_townhalls", "full",
+        ("10,000", "100,000 participants", "registration page"),
+        "Webex Webinars, kayıt sayfası özelleştirmesiyle etkileşimli modda 10.000'e, webcast görünümünde 100.000 katılımcıya kadar ölçeklenir.",
+        "Webex Webinars supports custom registration and scales up to 10,000 interactive participants or 100,000 viewers in webcast view.",
+    ),
+    "https://help.webex.com/en-us/article/njweqsx/Add-watermarks-to-Webex-meetings": (
+        "cisco-webex-suite", "collaboration_meetings.video_events.watermarked_encrypted_meetings", "full",
+        ("Enable visual watermarks", "Enable audio watermarks", "Webex Suite meeting platform"),
+        "Webex Suite toplantı platformu, Control Hub üzerinden hem görsel hem de sesli filigran (watermark) korumasını destekler.",
+        "The Webex Suite meeting platform supports both visual and audio watermarks managed through Control Hub.",
+    ),
+    "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html": (
+        "cisco-webex-suite", "voice_contact_center.cloud_pbx.pbx_call_control_ivr", "full",
+        ("Auto Attendant", "Call Queue"),
+        "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
+        "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
+    ),
 }
 
 
