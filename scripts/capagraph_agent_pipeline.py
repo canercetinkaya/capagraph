@@ -29,6 +29,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from lib.doc_discovery import extract_candidate_links, merge_discovered_sources  # noqa: E402
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
 
@@ -163,6 +164,7 @@ def _fetch_single_official_source(
             "changed": changed,
             "is_new": is_new,
             "cleaned_text": cleaned,
+            "raw_html": raw_html,
             "archive_rel": archive_rel,
             "checked_at": datetime.now(timezone.utc).isoformat(),
         }
@@ -195,7 +197,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         max_extractions_per_run = max(1, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "40")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     products = read_products(ROOT)
-    bindings = binding_index(products)
+    bindings = binding_index(products, ROOT)
     node_names = {node["id"]: node["name"]["en"] for node in ontology["nodes"]}
     feature_sets = {
         product_id: {
@@ -206,6 +208,10 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         for product_id, product in products.items()
     }
     host_map = build_policy_host_map()
+    vendor_hosts: dict[str, set[str]] = {}
+    for host, pol in host_map.items():
+        if pol.get("contentUsagePolicy") != "metadata_link_only":
+            vendor_hosts.setdefault(pol["vendorSlug"], set()).add(host)
     slas = {pol["vendorSlug"]: pol["freshnessSlaDays"] for pol in host_map.values()}
     all_urls = list(dict.fromkeys([*extract_all_catalog_urls(), *bindings]))
 
@@ -219,7 +225,13 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         except Exception:
             pass
 
-    # Stage 1 & 2: Concurrent Watcher across all catalog URLs
+    previous = json.loads(VERIFIED_FACTS_FILE.read_text(encoding="utf-8")) if VERIFIED_FACTS_FILE.exists() else {}
+    verified_nodes_by_prod: dict[str, set[str]] = {}
+    for f in previous.get("facts", []):
+        if f.get("supportLevel") in {"full", "partial", "none"}:
+            verified_nodes_by_prod.setdefault(f.get("productId", ""), set()).add(f.get("capabilityNodeId", ""))
+
+    # Stage 1 & 2: Concurrent Watcher across all catalog + discovered URLs
     fetched_results: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         futures = [
@@ -228,6 +240,50 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         ]
         for fut in concurrent.futures.as_completed(futures):
             fetched_results.append(fut.result())
+
+    # Stage 2B: Autonomous Official Doc Discovery (1-hop same-publisher feature docs)
+    existing_url_set = set(all_urls)
+    discovered_candidates: list[dict[str, Any]] = []
+    for res in fetched_results:
+        if not res.get("ok") or not res.get("raw_html") or res.get("content_usage") == "metadata_link_only":
+            continue
+        url = res["url"]
+        pids = bindings.get(url, set())
+        if len(pids) != 1:
+            continue
+        pid = next(iter(pids))
+        allowed_hosts = vendor_hosts.get(res["vendor"], set())
+        if not allowed_hosts:
+            continue
+        verified_set = verified_nodes_by_prod.get(pid, set())
+        unverified_names = [
+            fname for nid, fname in feature_sets.get(pid, {}).items() if nid not in verified_set
+        ]
+        if not unverified_names:
+            continue
+        for item in extract_candidate_links(
+            url, res["raw_html"], allowed_hosts, unverified_names, existing_url_set, max_per_source=3
+        ):
+            discovered_candidates.append({
+                "productId": pid,
+                "url": item["url"],
+                "score": item["score"],
+                "anchor": item["anchor"],
+                "discoveredFrom": url,
+            })
+
+    discovered_meta = merge_discovered_sources(ROOT, discovered_candidates, set(products.keys()), max_per_product=4)
+    bindings = binding_index(products, ROOT)
+    newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
+    if newly_discovered_urls:
+        all_urls.extend(newly_discovered_urls)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            extra_futures = [
+                pool.submit(_fetch_single_official_source, u, host_map, prev_hashes)
+                for u in newly_discovered_urls
+            ]
+            for fut in concurrent.futures.as_completed(extra_futures):
+                fetched_results.append(fut.result())
 
     # Sort deterministically by URL order
     url_order = {u: i for i, u in enumerate(all_urls)}
@@ -263,7 +319,6 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         encoding="utf-8",
     )
 
-    previous = json.loads(VERIFIED_FACTS_FILE.read_text(encoding="utf-8")) if VERIFIED_FACTS_FILE.exists() else {}
     snapshot, quarantined_items = reconcile_evidence(
         previous, fetched_results, bindings, products, feature_sets, node_names, slas,
         datetime.now(timezone.utc), max_extractions_per_run, call_structured_llm, copyright_similarity_guard,
@@ -285,6 +340,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
 
     summary = {
         "totalCatalogUrlsWatched": len(all_urls),
+        "discoveredFeatureDocs": discovered_meta["totalDiscoveredSources"],
         "reachableUrlsVerified": len(watchlist_sources),
         "changedDocsDetected": sum(1 for r in watchlist_sources if r["changed_since_last_run"]),
         "totalAutoVerifiedFacts": snapshot["totalVerifiedFacts"],
