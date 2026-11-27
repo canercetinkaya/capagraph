@@ -1,96 +1,66 @@
 {
-  "updatedAt": "2026-11-27T13:46:55.795949+00:00",
-  "quarantinedCount": 15,
+  "updatedAt": "2026-11-27T14:01:25.013244+00:00",
+  "quarantinedCount": 10,
   "items": [
     {
-      "productId": "tableau-cloud",
-      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm",
+      "productId": "eight-by-eight-voice",
+      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-au/services/falcon-complete-next-gen-mdr/",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/en-us/business/products/inquire/managed-detection-response-mdr-inquire",
+      "productId": "crowdstrike-falcon",
+      "officialSourceUrl": "https://www.crowdstrike.com/en-gb/services/falcon-complete-next-gen-mdr/",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "docusign-esign",
-      "officialSourceUrl": "https://www.docusign.com/customer-stories/vestwell-ramps-up-automation-and-boosts-revenue-by-investing-in-docusign-clm",
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
+      "reason": "claim-not-verified",
+      "count": 8
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/identity-verification.html",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/jit-privileged-access.html",
       "reason": "claim-not-verified",
       "count": 3
     },
     {
-      "productId": "docusign-esign",
-      "officialSourceUrl": "https://www.docusign.com/products/clm",
-      "reason": "claim-not-verified",
-      "count": 2
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/services/managed-detection-and-response/",
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/single-sign-on.html",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/xdr-extended-detection-and-response/",
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/verifiable-credentials.html",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/product/risk-adaptive-protection",
+      "productId": "proofpoint-core-email",
+      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/phishing-simulation",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/use-case/ai-prompt-security",
+      "productId": "sailpoint-iga",
+      "officialSourceUrl": "https://www.sailpoint.com/products/identity-security-software/identity-iq",
       "reason": "claim-not-verified",
-      "count": 2
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/use-case/ai-usage-monitoring",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/use-case/data-access-governance",
-      "reason": "claim-not-verified",
-      "count": 2
-    },
-    {
-      "productId": "glean-work-ai",
-      "officialSourceUrl": "https://www.glean.com/agent-library/daily-meeting-action-summary",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "glean-work-ai",
-      "officialSourceUrl": "https://www.glean.com/ai-agents/agent-governance",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "kaspersky-next-edr",
-      "officialSourceUrl": "https://www.kaspersky.com/enterprise-security/managed-detection-and-response",
-      "reason": "claim-not-verified",
-      "count": 1
-    },
-    {
-      "productId": "knowbe4-security-awareness",
-      "officialSourceUrl": "https://www.knowbe4.com/products/real-time-coaching",
-      "reason": "claim-not-verified",
-      "count": 2
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/de/resources/solution-briefs/next-generation-secure-web-gateway",
-      "reason": "claim-not-verified",
-      "count": 2
+      "count": 3
     }
   ]
 }
