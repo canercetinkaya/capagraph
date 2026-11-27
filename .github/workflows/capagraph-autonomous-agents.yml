@@ -42,10 +42,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Execute Autonomous Multi-Agent Orchestrator (GitHub Models gpt-4o-mini / Gemini / Azure OpenAI)
+      - name: Execute Autonomous Multi-Agent Orchestrator (Gemini Multi-Key / Azure OpenAI / OpenAI)
         env:
-          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}

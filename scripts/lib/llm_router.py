@@ -61,15 +61,32 @@ def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
     return None
 
 
-_LAST_GEMINI_CALL_TS = 0.0
+_GEMINI_KEY_LAST_TS: dict[int, float] = {}
+_GEMINI_KEY_CURSOR = 0
+
+
+def _collect_gemini_keys() -> list[str]:
+    keys: list[str] = []
+    for env_name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        val = os.getenv(env_name, "").strip()
+        if val and val not in keys:
+            keys.append(val)
+    extra = os.getenv("GEMINI_API_KEYS", "")
+    for item in extra.split(","):
+        val = item.strip()
+        if val and val not in keys:
+            keys.append(val)
+    return keys
 
 
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
+    Supports multi-key Gemini round-robin + failover, Azure OpenAI, and OpenAI API.
     Returns (parsed_json_dict_or_None, provider_used).
     """
-    global _LAST_GEMINI_CALL_TS
+    global _GEMINI_KEY_CURSOR
+
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
     az_key = os.getenv("AZURE_OPENAI_API_KEY", "")
@@ -100,9 +117,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error("azure_openai", exc)
 
-    # 2. Google Gemini Flash (gemini-flash-lite-latest -> gemini-3.8-flash -> gemini-flash-latest)
-    gemini_key = os.getenv("GEMINI_API_KEY", "")
-    if gemini_key:
+    # 2. Google Gemini Flash with multi-key round-robin & automatic 429 failover
+    gemini_keys = _collect_gemini_keys()
+    if gemini_keys:
         min_interval = float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.3"))
         gemini_models = [
             m.strip()
@@ -121,38 +138,83 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             },
         }
         encoded = json.dumps(payload).encode("utf-8")
+        key_order = [
+            (_GEMINI_KEY_CURSOR + offset) % len(gemini_keys)
+            for offset in range(len(gemini_keys))
+        ]
+        _GEMINI_KEY_CURSOR = (_GEMINI_KEY_CURSOR + 1) % len(gemini_keys)
+
         for gemini_model in gemini_models:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
-            for attempt in range(2):
-                elapsed = time.monotonic() - _LAST_GEMINI_CALL_TS
-                if _LAST_GEMINI_CALL_TS > 0 and elapsed < min_interval:
-                    time.sleep(min_interval - elapsed)
-                _LAST_GEMINI_CALL_TS = time.monotonic()
-                try:
-                    req = urllib.request.Request(
-                        url,
-                        data=encoded,
-                        headers={"Content-Type": "application/json"},
-                        method="POST",
-                    )
-                    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                        body = json.loads(resp.read().decode("utf-8"))
-                    content = body["candidates"][0]["content"]["parts"][0]["text"]
-                    parsed = _extract_json_object(content)
-                    if parsed is not None:
-                        return parsed, f"google_{gemini_model.replace('-', '_')}"
-                    break
-                except urllib.error.HTTPError as exc:
-                    _log_provider_error(f"google_gemini({gemini_model})", exc)
-                    if exc.code == 429 and attempt == 0:
-                        time.sleep(35)
-                        continue
-                    if exc.code == 503 and attempt == 0:
-                        time.sleep(4)
-                        continue
-                    break
-                except Exception as exc:
-                    _log_provider_error(f"google_gemini({gemini_model})", exc)
-                    break
+            for key_idx in key_order:
+                gemini_key = gemini_keys[key_idx]
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
+                for attempt in range(2):
+                    last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
+                    elapsed = time.monotonic() - last_ts
+                    if last_ts > 0 and elapsed < min_interval:
+                        time.sleep(min_interval - elapsed)
+                    _GEMINI_KEY_LAST_TS[key_idx] = time.monotonic()
+                    try:
+                        req = urllib.request.Request(
+                            url,
+                            data=encoded,
+                            headers={"Content-Type": "application/json"},
+                            method="POST",
+                        )
+                        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                            body = json.loads(resp.read().decode("utf-8"))
+                        content = body["candidates"][0]["content"]["parts"][0]["text"]
+                        parsed = _extract_json_object(content)
+                        if parsed is not None:
+                            return parsed, f"google_{gemini_model.replace('-', '_')}"
+                        break
+                    except urllib.error.HTTPError as exc:
+                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc)
+                        if exc.code == 429:
+                            # If another key is available, fail over immediately before sleeping
+                            if len(gemini_keys) > 1 and key_idx != key_order[-1]:
+                                break
+                            if attempt == 0:
+                                time.sleep(35)
+                                continue
+                        if exc.code == 503 and attempt == 0:
+                            time.sleep(4)
+                            continue
+                        break
+                    except Exception as exc:
+                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc)
+                        break
+
+    # 3. Direct OpenAI API (optional fallback or dual-provider Critic)
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if openai_key:
+        openai_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        payload = {
+            "model": openai_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            req = urllib.request.Request(
+                "https://api.openai.com/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {openai_key}",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, f"openai_{openai_model.replace('-', '_')}"
+        except Exception as exc:
+            _log_provider_error(f"openai({openai_model})", exc)
 
     return None, "deterministic_extractive_fallback"
