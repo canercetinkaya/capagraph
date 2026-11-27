@@ -15,6 +15,7 @@ import concurrent.futures
 import hashlib
 import html
 import http.client
+import io
 import json
 import re
 import sys
@@ -41,6 +42,7 @@ PRIVATE_EVIDENCE_DIR = ROOT / ".internal_evidence_vault"
 WATCHLIST_SNAPSHOT_FILE = ROOT / "db" / "official_watchlist_snapshot.json"
 VERIFIED_FACTS_FILE = ROOT / "db" / "autonomous_verified_facts.json"
 QUARANTINE_FILE = ROOT / "db" / "autonomous_quarantine_log.json"
+SOURCE_STATUS_FILE = ROOT / "db" / "autonomous_source_status.json"
 
 
 class PolicyViolationError(RuntimeError):
@@ -111,15 +113,47 @@ def copyright_similarity_guard(fact_summary: str, raw_source_text: str) -> bool:
     return longest.size <= 95
 
 
+def _extract_pdf_text(raw: bytes, max_pages: int = 25) -> tuple[str, str]:
+    """Extract clean text and modification date from an official vendor PDF datasheet."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return "", ""
+    try:
+        reader = PdfReader(io.BytesIO(raw))
+        chunks = [(page.extract_text() or "") for page in reader.pages[:max_pages]]
+        text = re.sub(r"\s+", " ", " ".join(chunks)).strip()
+        meta = reader.metadata or {}
+        raw_mod = str(meta.get("/ModDate") or meta.get("/CreationDate") or "")
+        # Normalize PDF date D:YYYYMMDD... -> YYYY-MM-DD
+        m = re.search(r"D:(\d{4})(\d{2})(\d{2})", raw_mod)
+        mod_iso = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+        return text, mod_iso
+    except Exception:
+        return "", ""
+
+
+def _classify_http_reason(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        if exc.code == 403:
+            return "http_403"
+        if exc.code == 429:
+            return "http_429"
+        if exc.code in (404, 410):
+            return "source_removed"
+        return f"http_{exc.code}"
+    return "fetch_error"
+
+
 def _fetch_single_official_source(
     url: str, host_map: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
     pol = host_map.get(parsed.netloc)
     if parsed.scheme != "https" or not pol:
-        return {"url": url, "ok": False, "reason": "unregistered_host"}
+        return {"url": url, "ok": False, "access_status": "unregistered_host", "reason": "unregistered_host"}
     if not check_live_robots_txt(url):
-        return {"url": url, "ok": False, "reason": "robots_disallowed"}
+        return {"url": url, "ok": False, "access_status": "robots_disallowed", "reason": "robots_disallowed"}
 
     try:
         req = urllib.request.Request(
@@ -127,20 +161,33 @@ def _fetch_single_official_source(
             headers={"User-Agent": "CapagraphBot/1.0 (+https://capagraph.com/bot-policy)"},
         )
         opener = urllib.request.build_opener(OfficialSourceRedirect(host_map, pol))
-        with opener.open(req, timeout=12) as resp:
-            if resp.headers.get_content_type() not in {"text/html", "application/xhtml+xml", "text/plain"}:
-                return {"url": url, "ok": False, "reason": "unsupported_document_type"}
-            raw = resp.read(3_000_001)
-            if len(raw) > 3_000_000:
-                return {"url": url, "ok": False, "reason": "document_too_large"}
-            raw_html = raw.decode("utf-8", errors="replace")
+        with opener.open(req, timeout=15) as resp:
+            ctype = resp.headers.get_content_type()
+            last_modified = resp.headers.get("Last-Modified", "")
+            is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
+            if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
+                return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
+            max_bytes = 6_000_000 if is_pdf else 3_000_000
+            raw = resp.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
 
-        cleaned = re.sub(
-            r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.DOTALL | re.I
-        )
-        cleaned = re.sub(r"<[^>]+>", " ", cleaned)
-        cleaned = re.sub(r"\s+", " ", html.unescape(cleaned)).strip()
+        raw_html = ""
+        pdf_mod_date = ""
+        if is_pdf:
+            cleaned, pdf_mod_date = _extract_pdf_text(raw)
+            if not cleaned:
+                return {"url": url, "ok": False, "access_status": "pdf_extract_empty", "reason": "pdf_extract_empty"}
+        else:
+            raw_html = raw.decode("utf-8", errors="replace")
+            cleaned = re.sub(
+                r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.DOTALL | re.I
+            )
+            cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+            cleaned = re.sub(r"\s+", " ", html.unescape(cleaned)).strip()
+
         sha256 = hashlib.sha256(cleaned.encode("utf-8")).hexdigest()
+        access_status = "js_only" if (not is_pdf and len(cleaned) < 200) else "ok"
 
         changed = (url in prev_hashes) and (prev_hashes[url] != sha256)
         is_new = url not in prev_hashes
@@ -158,6 +205,10 @@ def _fetch_single_official_source(
         return {
             "url": url,
             "ok": True,
+            "access_status": access_status,
+            "document_type": "pdf" if is_pdf else "html",
+            "last_modified": last_modified,
+            "pdf_mod_date": pdf_mod_date,
             "vendor": pol["vendorSlug"],
             "content_usage": pol["contentUsagePolicy"],
             "topic": f"{pol['legalName']} ({parsed.path[:55] or '/'})",
@@ -170,15 +221,20 @@ def _fetch_single_official_source(
             "checked_at": datetime.now(timezone.utc).isoformat(),
         }
     except PolicyViolationError as exc:
-        return {"url": url, "ok": False, "reason": str(exc)}
+        return {"url": url, "ok": False, "access_status": str(exc), "reason": str(exc)}
     except (OSError, ValueError, http.client.HTTPException) as exc:
-        if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 410):
-            return {"url": url, "ok": False, "reason": "source_removed"}
+        status_code = _classify_http_reason(exc)
+        if status_code == "source_removed":
+            return {"url": url, "ok": False, "access_status": "source_removed", "reason": "source_removed"}
         # An unavailable response can retain the last hash, never a fresh verification timestamp.
         if url in prev_hashes:
             return {
                 "url": url,
                 "ok": True,
+                "access_status": status_code,
+                "document_type": "pdf" if parsed.path.lower().endswith(".pdf") else "html",
+                "last_modified": "",
+                "pdf_mod_date": "",
                 "vendor": pol["vendorSlug"],
                 "content_usage": pol["contentUsagePolicy"],
                 "topic": f"{pol['legalName']} (Cached Hash — {type(exc).__name__})",
@@ -189,7 +245,7 @@ def _fetch_single_official_source(
                 "archive_rel": "",
                 "checked_at": datetime.now(timezone.utc).isoformat(),
             }
-        return {"url": url, "ok": False, "reason": str(exc)[:120]}
+        return {"url": url, "ok": False, "access_status": status_code, "reason": str(exc)[:120]}
 
 
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
@@ -317,6 +373,43 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             ensure_ascii=False,
             indent=2,
         ),
+        encoding="utf-8",
+    )
+
+    result_by_url = {r["url"]: r for r in fetched_results}
+    product_source_status: dict[str, dict[str, Any]] = {}
+    for pid, prod in sorted(products.items()):
+        sources = list(prod.get("sources") or [])
+        matched = [result_by_url[u] for u in sources if u in result_by_url]
+        ok_res = next((r for r in matched if r.get("access_status") == "ok"), None)
+        res = ok_res or (matched[0] if matched else {})
+        primary_url = res.get("url") or (sources[0] if sources else "")
+        product_source_status[pid] = {
+            "officialUrl": primary_url,
+            "accessStatus": res.get("access_status", "unknown"),
+            "documentType": res.get("document_type", "pdf" if primary_url.lower().endswith(".pdf") else "html"),
+            "lastModified": res.get("last_modified", ""),
+            "pdfModDate": res.get("pdf_mod_date", ""),
+            "extractedChars": len(res.get("cleaned_text", "")),
+            "reason": res.get("reason", ""),
+            "checkedAt": res.get("checked_at", datetime.now(timezone.utc).isoformat()),
+        }
+    SOURCE_STATUS_FILE.write_text(
+        json.dumps(
+            {
+                "updatedAt": datetime.now(timezone.utc).isoformat(),
+                "totalProducts": len(product_source_status),
+                "restrictedCount": sum(
+                    1
+                    for s in product_source_status.values()
+                    if s["accessStatus"] in {"robots_disallowed", "http_403", "http_429", "js_only"}
+                ),
+                "products": product_source_status,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
 

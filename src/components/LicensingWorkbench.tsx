@@ -24,7 +24,11 @@ import {
 } from "@/data/subfeatures";
 import { AgreementMode, runDeterministicOptimizer } from "@/lib/optimizer";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
-import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
+import {
+  getProductEvidenceNodes,
+  getProductFeatureEvidence,
+  getProductSourceStatus,
+} from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
 import {
   LicensingRegime,
@@ -2212,6 +2216,7 @@ export default function LicensingWorkbench({
                           .map((cand) => ({
                             cand,
                             verifiedCount: countVerifiedForCandidate(cand.id),
+                            sourceStatus: getProductSourceStatus(cand.id),
                           }))
                           .sort((a, b) => b.verifiedCount - a.verifiedCount);
 
@@ -2219,6 +2224,9 @@ export default function LicensingWorkbench({
                         const selectedVerifiedCount = selectedComp
                           ? countVerifiedForCandidate(selectedComp.id)
                           : 0;
+                        const selectedSourceStatus = selectedComp
+                          ? getProductSourceStatus(selectedComp.id)
+                          : null;
                         const selectedAction = selectedComp
                           ? competitorSelections[selectedComp.id] || "none"
                           : "none";
@@ -2312,11 +2320,17 @@ export default function LicensingWorkbench({
                                       ? `— Rakip Seç (${rowCandidates.length}) —`
                                       : `— Compare (${rowCandidates.length}) —`}
                                   </option>
-                                  {rowCandidates.map(({ cand, verifiedCount }) => (
+                                  {rowCandidates.map(({ cand, verifiedCount, sourceStatus }) => (
                                     <option key={cand.id} value={cand.id}>
                                       {cand.vendor} — {cand.productName.split("(")[0].trim()}
                                       {verifiedCount > 0
                                         ? ` (${verifiedCount}/${rowSubFeatures.length} ✓)`
+                                        : sourceStatus?.isPublisherRestricted
+                                        ? locale === "tr"
+                                          ? " (Bot kısıtlı)"
+                                          : " (Bot restricted)"
+                                        : sourceStatus?.documentType === "pdf"
+                                        ? " (PDF)"
                                         : ""}
                                     </option>
                                   ))}
@@ -2453,7 +2467,7 @@ export default function LicensingWorkbench({
                                       {selectedComp && selectedVerifiedCount === 0 && (
                                         <div
                                           style={{
-                                            padding: "0.5rem 0.75rem",
+                                            padding: "0.55rem 0.8rem",
                                             marginBottom: "0.5rem",
                                             borderRadius: "8px",
                                             background: "hsl(39, 70%, 96%)",
@@ -2463,9 +2477,31 @@ export default function LicensingWorkbench({
                                             lineHeight: 1.45,
                                           }}
                                         >
-                                          {locale === "tr"
-                                            ? `${selectedComp.vendor} için bu kategoride henüz resmi teknik doküman eşleştirmesi tamamlanmadı (otonom kaynak taraması sürüyor veya üretici bot erişimini kısıtlıyor). Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
-                                            : `Official technical documentation matching for ${selectedComp.vendor} in this category is not yet complete (autonomous indexing in progress or publisher restricts automated crawlers). Capagraph never guesses unverified capabilities.`}
+                                          {selectedSourceStatus?.isPublisherRestricted ? (
+                                            <>
+                                              <strong>
+                                                {locale === "tr"
+                                                  ? "Üretici bot erişimini kısıtlıyor"
+                                                  : "Publisher restricts bot access"}
+                                              </strong>{" "}
+                                              ({selectedSourceStatus.accessStatus}):{" "}
+                                              {locale === "tr"
+                                                ? `${selectedComp.vendor} resmi sitesi otomatik doğrulama botlarına kapalı olduğu için Capagraph tahmin üretmez. Resmi sayfayı doğrudan inceleyebilirsiniz:`
+                                                : `${selectedComp.vendor} restricts automated crawlers on its official site, so Capagraph never guesses claims. Inspect official page directly:`}{" "}
+                                              <a
+                                                href={selectedComp.officialUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="doc-link"
+                                              >
+                                                {selectedComp.vendor} ↗
+                                              </a>
+                                            </>
+                                          ) : locale === "tr" ? (
+                                            `${selectedComp.vendor} için bu kategoride resmi teknik doküman eşleştirmesi sıradaki otonom taramada işlenecek. Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
+                                          ) : (
+                                            `Official technical documentation matching for ${selectedComp.vendor} in this category is queued for the next autonomous scan. Capagraph never guesses unverified capabilities.`
+                                          )}
                                         </div>
                                       )}
 

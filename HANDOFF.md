@@ -154,32 +154,41 @@ Capagraph is designed as a **Zero-Touch, Self-Validating Autonomous Platform** (
   - **Batch & Prompt Budget:** `CAPAGRAPH_MAX_EXTRACTIONS=40` URLs/run, `10,000`-char document window, up to `8` claims per official doc, `45s` timeout, and stderr HTTP status diagnostics.
 - **Optional Additional Providers (Already Supported in Code):** `AZURE_OPENAI_ENDPOINT` + `AZURE_OPENAI_API_KEY` + `AZURE_OPENAI_DEPLOYMENT` (Priority 1 if set) and `OPENAI_API_KEY` (`gpt-4o-mini`, Priority 3).
 
-### C. Current Evidence Coverage & URL Health Audit (As of Commit `9f2bd25`)
-- **Live Verified Facts on `https://capagraph.com`:** **`79` total facts** (`52` autonomous LLM `extractor-critic` + `27` deterministic `source-rule`) across **`23 / 67` enterprise products** (`0` rate-limit errors in latest dual-key run `46004656492`).
-- **20 Broken / Redirected / Blocked Catalog URLs Fixed (Commit `1b52bfa`, 41 refs in `src/data/catalog.ts` + `config/vendor_registry.json`):**
-  - Replaced `404`/`403` links (`jamf-pro` MS Learn, `citrix-daas`, `druva-m365-backup`, `eset-protect-enterprise`, `beyondtrust-epm-pra`, `box-enterprise`), rebranded domains (`abnormal.ai`, `chatgpt.com`, `claude.com`, `docs.cyberark.com`, `trendaisecurity.com`, `zoom.us`), and `robots_disallowed` marketing pages (`help.webex.com`, `docs.fortinet.com`, `help.genesys.cloud`, `docs.rubrik.com`, `help.tableau.com`, `docs.trellix.com`, `support.anydesk.com`).
-- **Remaining Open Gaps for Codex to Solve (Why 44 / 67 Products Still Have 0 Verified Atomic Facts):**
-  1. **6 Still-Blocked / Inaccessible Vendor Sources:**
-     - `cohesity-dataprotect-m365` (`docs.cohesity.com` & `www.cohesity.com` → `robots_disallowed`)
-     - `digital-guardian-dlp` (`www.digitalguardian.com` → `robots_disallowed`; `www.fortra.com` → `HTTP 403`)
-     - `omnissa-ws1` (`www.omnissa.com` → `robots_disallowed`; `docs.omnissa.com` → `HTTP 403`)
-     - `symantec-dlp` (`www.broadcom.com` → JS-only 54 chars; `techdocs.broadcom.com` → `HTTP 403`)
-     - `eight-by-eight-voice` (`www.8x8.com` → `robots_disallowed`)
-     - `sentinelone-singularity` (`www.sentinelone.com` → `HTTP 429`)
-  2. **Single-URL-Per-Product Bottleneck & Critic Strictness:**
-     - Most products in `src/data/catalog.ts` only list **1–2 general overview/pricing URLs**, whereas atomic features (`196` sub-features) are documented on **feature-specific official help/docs pages** (as proven by Slack/Google Workspace/Webex).
-     - In `db/autonomous_quarantine_log.json`, `8` reachable docs (`trellix-dlp`, `genesys-cloud-cx`, `tableau-cloud`, `jamf-pro`, `anydesk-enterprise`, `eset-protect-enterprise`, `mimecast-email-sec`) had `31` extracted claims rejected by the Critic (`claim-not-verified`) — needs inspection of Extractor/Critic prompts, quote-matching window (`10,000` chars may truncate key feature tables), and multi-URL feature-doc discovery per vendor.
-  3. **Dynamic Page Hash Churn:** Some marketing/pricing pages change SHA-256 on every fetch (CSRF/timestamps), causing unnecessary re-extraction on every run unless normalized before hashing.
+### C. Hybrid Official Source & Evidence Coverage (Latest Production State)
+- **Live Verified Facts (`db/autonomous_verified_facts.json`):** **`122` verified atomic facts** across **`24 / 67` enterprise products** (`0` rate-limit errors with dual-key Gemini `GEMINI_API_KEY` + `GEMINI_API_KEY_2`).
+  - Top verified products: `delinea-secret-server` (15+), `google-workspace-ent` (11), `cisco-duo-umbrella` (10), `slack-pro` (10), `sophos-intercept-x` (8), `cisco-webex-suite` (6), `abnormal-email-security` (5), `zoom-workplace-phone` (5), `checkpoint-harmony-endpoint` (4), `okta-zscaler-stack` (4), plus 14 additional products.
+- **Autonomous Official Doc Discovery (`scripts/lib/doc_discovery.py`):**
+  - Stage 2B automatically discovers 1-hop same-publisher technical documentation links scored against unverified atomic feature names, percent-encodes paths, skips `/tags/` & login routes, and persists to `db/autonomous_discovered_sources.json` (**`165` discovered feature docs** across `45+` products).
+- **Hybrid Official PDF Datasheet Ingestion + Freshness Gate (`scripts/capagraph_agent_pipeline.py`):**
+  - Pipeline supports both `text/html` and `application/pdf` (via `pypdf`, up to `6 MB`, extracting up to 25 pages + PDF `/ModDate` and HTTP `Last-Modified` freshness metadata).
+  - **20+ Broken/Blocked Catalog URLs Fixed + 4 Previously Blocked Vendors Rescued with Live, Fresh Official Sources:**
+    - `cohesity-dataprotect-m365` → `docs.cohesity.com` Alta SaaS Protection HTML doc (`HTTP 200`, `robots=True`)
+    - `digital-guardian-dlp` → `static.fortra.com` official PDF datasheet (`HTTP 200`, `robots=True`, `/ModDate: 2025-11-04`, `5,399` chars)
+    - `omnissa-ws1` → `developer.omnissa.com` official Workspace ONE PDF guide (`HTTP 200`, `robots=True`, `/ModDate: 2025-03-17`, `44,399` chars)
+    - `eight-by-eight-voice` → `cdn.8x8.com` official 8x8 Voice for Microsoft Teams PDF datasheet (`HTTP 200`, `robots=True`, `/ModDate: 2024-01-24`, `Last-Modified: 2025-08-15`, `5,232` chars)
+  - **Freshness Rejection Example (Zero Stale Data):** `go.sentinelone.com` hosts an open SentinelOne PDF, but its `/ModDate` is `2020-08-26` (stale); it was intentionally rejected rather than citing outdated 2020 product specs.
+- **Transparent Publisher-Restricted UI (`db/autonomous_source_status.json` + `src/lib/product-feature-evidence.ts`):**
+  - Pipeline writes per-product source health (`ok`, `robots_disallowed`, `http_403`, `http_429`, `js_only`, `source_removed`, `documentType`, `pdfModDate`) to `db/autonomous_source_status.json` on every run.
+  - Both `LicensingWorkbench.tsx` and `CompareDetailView.tsx` surface:
+    - Verified evidence counts & sorting in the **"Rakip Seç"** dropdown (`Sophos — Intercept X (8/21 ✓)` at top; `(Bot kısıtlı)` / `(PDF)` badges where applicable).
+    - Explicit **"Üretici bot erişimini kısıtlıyor" / "Publisher restricts bot access"** banners with exact status code (`http_429` for `SentinelOne`, `js_only` for `Symantec DLP / Broadcom`) and a direct link to the official vendor page.
 
-### D. The 4 Autonomous Agents & 3 Mandatory Hard Gates (`scripts/autonomous_orchestrator.py`)
+### D. Codex Audit & Next-Step Verification Checklist
+When handing off to **Codex**, ask it to audit and verify these exact items:
+1. **Verify Live Dual-Key Sweeps & Remaining Discovered Docs:** Confirm `capagraph-autonomous-agents.yml` runs cleanly with `pypdf` installed, extracts facts from the 3 newly linked PDFs (`omnissa-ws1`, `digital-guardian-dlp`, `eight-by-eight-voice`) and `cohesity-dataprotect-m365`, and continues sweeping the remaining unexamined URLs in `db/autonomous_discovered_sources.json`.
+2. **Audit `cyberark-pam` Primary URL (`source_removed`):** Check why `cyberark-pam`'s primary URL returned `source_removed` during the latest watcher scan and replace with a live `HTTP 200` `docs.cyberark.com` page if moved.
+3. **Inspect Quarantined Claims (`db/autonomous_quarantine_log.json`):** Audit why valid-looking claims on reachable docs occasionally fail Critic verification (`claim-not-verified`) — check whether increasing the Extractor/Critic context window or normalizing dynamic page hashes (CSRF/timestamps) improves promotion rate without relaxing zero-hallucination rules.
+4. **End-to-End Portal & Compliance Check:** Run the mandatory verification suite (`Section 9`) and verify `/`, `/compare/sentinelone-singularity-vs-microsoft-365`, `/compare/symantec-dlp-vs-microsoft-365`, and `/compare/omnissa-ws1-vs-microsoft-365` render the hybrid PDF and bot-restricted banners cleanly in both TR and EN.
+
+### E. The 4 Autonomous Agents & 3 Mandatory Hard Gates (`scripts/autonomous_orchestrator.py`)
 1. **Agent 1:** `scripts/ingest_microsoft_official_catalog.py` (`620` SKUs, `796` Service Plans, `2,420` Roadmap items) + `scripts/generate_ontology_subfeatures.py`.
-2. **Agent 2 & 3:** `scripts/capagraph_agent_pipeline.py` (SHA-256 Watcher + Dual-Key Gemini Extractor & Literal-Quote Critic).
+2. **Agent 2 & 3:** `scripts/capagraph_agent_pipeline.py` (SHA-256 HTML+PDF Watcher, Stage 2B Official Doc Discovery, `autonomous_source_status.json` emitter, Dual-Key Gemini Extractor & Literal-Quote Critic).
 3. **Agent 4:** `scripts/auto_onboard_vendor_agent.py` (Demand-queue vendor onboarding).
 4. **Hard Gates (`autoDeployApproved: true` required):**
    - **Gate A:** `scripts/compliance_ci_gate.py` (`67` policies, `191` HTTPS citations, `0` violations)
    - **Gate B:** `scripts/run_accuracy_benchmark.py` (`115/115` = 100%)
    - **Gate C:** `scripts/verify_milp_solver.py` (`25/25` = 100%)
-   - **Product Evidence Suite:** `python3 -m unittest scripts/tests/test_product_evidence.py` (`7/7`)
+   - **Product Evidence Suite:** `python3 -m unittest scripts/tests/test_product_evidence.py` (`8/8`)
    - **Build Gate:** `npx tsc --noEmit && npm run lint && npm run build`
 5. **Zero-Touch Loop:** Daily `03:15 UTC` cron → auto-commit `db/` → reusable `capagraph-azure-deploy.yml` job rolls out new revision live to `https://capagraph.com`.
 

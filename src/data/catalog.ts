@@ -1548,8 +1548,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Standart Windows ve iOS/Android ofis cihazlarında M365 E3/BP/F3 içindeki Intune P1 ile doğrudan örtüşür; ancak özel depo el terminalleri (rugged Android) varsa geçiş öncesi test edilmelidir.",
       en: "Overlaps bundled Intune P1 for corporate Windows/mobile fleets; verify rugged warehouse handheld requirements before migrating.",
     },
-    officialUrl: "https://www.omnissa.com/",
-    lastVerified: "2026-11-24",
+    officialUrl: "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
+    lastVerified: "2026-11-27",
     capabilities: {
       "uem-mdm-remote-apple": {
         level: "full",
@@ -1557,7 +1557,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Kapsamlı UEM ve uzak destek sunar; M365 abonelerinde Intune P1 ile çift lisans maliyeti oluşturur.",
           en: "Full UEM and remote assist capabilities; overlaps Intune P1 included in M365 E3/E5/BP/F3.",
         },
-        citationUrl: "https://www.omnissa.com/",
+        citationUrl: "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
       },
     },
   },
@@ -2300,8 +2300,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5 alan kurumlarda Teams Phone PBX lisansı zaten ücretsiz gelir; ayrı bir 8x8 uygulama arayüzü yerine sadece PSTN operatör dakika paketi (Operator Connect) bırakılarak konsolide edilir.",
       en: "M365 E5 already bundles Teams Phone Standard; consolidate standalone 8x8 UC apps onto native Teams Phone.",
     },
-    officialUrl: "https://www.8x8.com/products/voice",
-    lastVerified: "2026-11-25",
+    officialUrl: "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
+    lastVerified: "2026-11-27",
     capabilities: {
       "voice-cloud-pbx": {
         level: "full",
@@ -2309,7 +2309,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Bulut PBX, IVR ve çağrı kuyrukları sağlar; M365 Teams Phone Standard ile doğrudan çakışır.",
           en: "Cloud PBX, IVR, and call queues overlapping Microsoft Teams Phone Standard.",
         },
-        citationUrl: "https://www.8x8.com/products/voice",
+        citationUrl: "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
       },
     },
   },
@@ -2754,8 +2754,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Standart ofis çalışanlarında Purview Endpoint DLP yeterlidir; ancak ağır Linux Ar-Ge iş istasyonlarında içerik bazlı DLP zorunluysa Digital Guardian o alt grupta korunabilir.",
       en: "Standard Windows/macOS knowledge workers consolidate onto Purview Suite, while specialized Linux CAD workstations may retain Digital Guardian.",
     },
-    officialUrl: "https://www.digitalguardian.com/products/endpoint-dlp",
-    lastVerified: "2026-11-25",
+    officialUrl: "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
+    lastVerified: "2026-11-27",
     capabilities: {
       "dlp-teams-endpoint": {
         level: "full",
@@ -2763,7 +2763,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Windows, macOS ve Linux uç nokta DLP sunar.",
           en: "Delivers deep Endpoint DLP across Windows, macOS, and Linux desktops.",
         },
-        citationUrl: "https://www.digitalguardian.com/products/endpoint-dlp",
+        citationUrl: "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
       },
       "dlp-copilot-mip-dspm": {
         level: "none",
@@ -2771,7 +2771,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Microsoft Graph ve M365 Copilot içi yerleşik DLP denetimi sağlamaz.",
           en: "Does not govern internal M365 Copilot Graph grounding or inline prompt policies.",
         },
-        citationUrl: "https://www.digitalguardian.com/products/endpoint-dlp",
+        citationUrl: "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
       },
     },
   },

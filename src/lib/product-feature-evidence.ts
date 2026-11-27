@@ -1,7 +1,27 @@
 import snapshot from "../../db/autonomous_verified_facts.json";
+import sourceStatusSnapshot from "../../db/autonomous_source_status.json";
 import type { SupportLevel } from "@/data/catalog";
 
 export type ProductFeatureLevel = SupportLevel | "unverified";
+
+export interface ProductSourceStatus {
+  officialUrl: string;
+  accessStatus: string;
+  documentType: "html" | "pdf";
+  lastModified: string;
+  pdfModDate: string;
+  extractedChars: number;
+  reason: string;
+  checkedAt: string;
+  isPublisherRestricted: boolean;
+}
+
+const RESTRICTED_STATUSES = new Set([
+  "robots_disallowed",
+  "http_403",
+  "http_429",
+  "js_only",
+]);
 
 interface Evidence {
   productId: string;
@@ -70,4 +90,18 @@ export function getProductFeatureEvidence(
 export function getProductEvidenceNodes(productId: string): ReadonlySet<string> {
   const entries = evidenceByProduct.get(productId);
   return new Set(entries?.keys());
+}
+
+const rawSourceStatus = (sourceStatusSnapshot as {
+  products?: Record<string, Omit<ProductSourceStatus, "isPublisherRestricted">>;
+}).products ?? {};
+
+export function getProductSourceStatus(productId: string): ProductSourceStatus | null {
+  const entry = rawSourceStatus[productId];
+  if (!entry) return null;
+  return {
+    ...entry,
+    documentType: entry.documentType === "pdf" ? "pdf" : "html",
+    isPublisherRestricted: RESTRICTED_STATUSES.has(entry.accessStatus),
+  };
 }
