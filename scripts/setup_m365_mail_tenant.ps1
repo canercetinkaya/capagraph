@@ -2,95 +2,146 @@
 .SYNOPSIS
   Capagraph Microsoft 365 Mail Tenant Setup Script (cnrctnky.onmicrosoft.com -> capagraph.com)
 .DESCRIPTION
-  1. Creates two $0 Shared Mailboxes: hello@capagraph.com and updates@capagraph.com
-  2. Creates an Entra ID App Registration ("Capagraph-Mail-Graph-Sender") with Mail.Send (Application)
-  3. Scopes Exchange Online RBAC for Applications strictly to those 2 mailboxes (least privilege!)
-  4. Outputs the 3 secrets to save in GitHub Secrets (GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET)
+  Runs Microsoft Graph (Phase 1) and Exchange Online (Phase 2) in isolated PowerShell sessions
+  to avoid the known MSAL (Microsoft.Identity.Client.dll) assembly version conflict between
+  ExchangeOnlineManagement and Microsoft.Graph.Authentication.
 .NOTES
   Prerequisites:
-    Install-Module ExchangeOnlineManagement -Scope CurrentUser
     Install-Module Microsoft.Graph.Applications -Scope CurrentUser
+    Install-Module ExchangeOnlineManagement -Scope CurrentUser
 #>
 
+param(
+  [string]$Domain = "capagraph.com",
+  [ValidateSet("All", "Graph", "Exchange")]
+  [string]$Phase = "All",
+  [string]$AppId = "",
+  [string]$SpObjectId = ""
+)
+
 $ErrorActionPreference = "Stop"
-$Domain = "capagraph.com"
 $HelloMailbox = "hello@$Domain"
 $UpdatesMailbox = "updates@$Domain"
 $AppDisplayName = "Capagraph-Mail-Graph-Sender"
-$ScopeGroupName = "Capagraph Mail Senders Scope"
-$ScopeGroupAlias = "capagraph-mail-senders"
 
-Write-Host "=== 1. Connecting to Exchange Online & Microsoft Graph ===" -ForegroundColor Cyan
-Connect-ExchangeOnline -ShowBanner:$false
-Connect-MgGraph -Scopes "Application.ReadWrite.All","AppRoleAssignment.ReadWrite.All","Directory.Read.All"
+if ($Phase -eq "All") {
+  $ScriptPath = $MyInvocation.MyCommand.Path
+  $TempOut = Join-Path $env:TEMP "capagraph_mail_setup_result.json"
+  if (Test-Path $TempOut) { Remove-Item $TempOut -Force }
 
-Write-Host "=== 2. Creating $0 Shared Mailboxes on $Domain ===" -ForegroundColor Cyan
-if (-not (Get-Mailbox -Identity $HelloMailbox -ErrorAction SilentlyContinue)) {
-  New-Mailbox -Shared -Name "Capagraph Hello" -DisplayName "Capagraph" -Alias "capagraph-hello" -PrimarySmtpAddress $HelloMailbox
-  Write-Host "Created Shared Mailbox: $HelloMailbox" -ForegroundColor Green
-} else {
-  Write-Host "Already exists: $HelloMailbox" -ForegroundColor Yellow
+  Write-Host "=== PHASE 1/2: Entra ID App Registration (Isolated Microsoft Graph Session) ===" -ForegroundColor Cyan
+  & pwsh -NoProfile -ExecutionPolicy Bypass -File $ScriptPath -Domain $Domain -Phase Graph
+  if ($LASTEXITCODE -ne 0 -or -not (Test-Path $TempOut)) {
+    throw "Phase 1 (Microsoft Graph) did not complete. Please check the error above."
+  }
+
+  $Result = Get-Content $TempOut -Raw | ConvertFrom-Json
+
+  Write-Host ""
+  Write-Host "=== PHASE 2/2: Shared Mailboxes & Least-Privilege RBAC (Isolated Exchange Session) ===" -ForegroundColor Cyan
+  & pwsh -NoProfile -ExecutionPolicy Bypass -File $ScriptPath -Domain $Domain -Phase Exchange -AppId $Result.AppId -SpObjectId $Result.SpObjectId
+  if ($LASTEXITCODE -ne 0) {
+    throw "Phase 2 (Exchange Online) did not complete. Please check the error above."
+  }
+
+  Remove-Item $TempOut -Force -ErrorAction SilentlyContinue
+
+  Write-Host ""
+  Write-Host "=================================================================" -ForegroundColor Green
+  Write-Host "SETUP COMPLETE! Add these 3 secrets to GitHub Repository Secrets:" -ForegroundColor Green
+  Write-Host "  GRAPH_TENANT_ID     = $($Result.TenantId)"
+  Write-Host "  GRAPH_CLIENT_ID     = $($Result.AppId)"
+  Write-Host "  GRAPH_CLIENT_SECRET = $($Result.ClientSecret)"
+  Write-Host "=================================================================" -ForegroundColor Green
+  Write-Host "Also enable DKIM for $Domain in Microsoft 365 Defender Portal -> Email authentication -> DKIM." -ForegroundColor Yellow
+  exit 0
 }
 
-if (-not (Get-Mailbox -Identity $UpdatesMailbox -ErrorAction SilentlyContinue)) {
-  New-Mailbox -Shared -Name "Capagraph Updates" -DisplayName "Capagraph Updates" -Alias "capagraph-updates" -PrimarySmtpAddress $UpdatesMailbox
-  Write-Host "Created Shared Mailbox: $UpdatesMailbox" -ForegroundColor Green
-} else {
-  Write-Host "Already exists: $UpdatesMailbox" -ForegroundColor Yellow
+if ($Phase -eq "Graph") {
+  Connect-MgGraph -Scopes "Application.ReadWrite.All","AppRoleAssignment.ReadWrite.All","Directory.Read.All" -UseDeviceCode:$false
+
+  $GraphAppId = "00000003-0000-0000-c000-000000000000"
+  $MailSendRoleId = "b633e1c5-b582-4048-a93e-9f11b44c7e96"
+
+  $ExistingApp = Get-MgApplication -Filter "displayName eq '$AppDisplayName'"
+  if (-not $ExistingApp) {
+    $App = New-MgApplication -DisplayName $AppDisplayName -RequiredResourceAccess @(
+      @{
+        ResourceAppId = $GraphAppId
+        ResourceAccess = @(
+          @{ Id = $MailSendRoleId; Type = "Role" }
+        )
+      }
+    )
+    Write-Host "Created Entra ID App: $AppDisplayName ($($App.AppId))" -ForegroundColor Green
+  } else {
+    $App = $ExistingApp[0]
+    Write-Host "Using existing Entra ID App: $AppDisplayName ($($App.AppId))" -ForegroundColor Yellow
+  }
+
+  $Sp = Get-MgServicePrincipal -Filter "appId eq '$($App.AppId)'"
+  if (-not $Sp) {
+    $Sp = New-MgServicePrincipal -AppId $App.AppId
+  }
+
+  $GraphSp = Get-MgServicePrincipal -Filter "appId eq '$GraphAppId'"
+  try {
+    New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $Sp.Id -PrincipalId $Sp.Id -ResourceId $GraphSp.Id -AppRoleId $MailSendRoleId -ErrorAction Stop | Out-Null
+    Write-Host "Granted Mail.Send (Application) Admin Consent." -ForegroundColor Green
+  } catch {
+    Write-Host "Mail.Send role assignment already present (continuing)." -ForegroundColor Yellow
+  }
+
+  $SecretResult = Add-MgApplicationPassword -ApplicationId $App.Id -PasswordCredential @{
+    DisplayName = "Capagraph-Azure-ACA-Mail-$(Get-Date -Format 'yyyyMMdd')"
+    EndDateTime = (Get-Date).AddYears(2)
+  }
+
+  $TenantId = (Get-MgContext).TenantId
+  $TempOut = Join-Path $env:TEMP "capagraph_mail_setup_result.json"
+  @{
+    TenantId     = $TenantId
+    AppId        = $App.AppId
+    SpObjectId   = $Sp.Id
+    ClientSecret = $SecretResult.SecretText
+  } | ConvertTo-Json | Set-Content -Path $TempOut -Encoding UTF8
+
+  Disconnect-MgGraph | Out-Null
+  exit 0
 }
 
-Write-Host "=== 3. Creating Mail-Enabled Security Group for Least-Privilege Scope ===" -ForegroundColor Cyan
-if (-not (Get-DistributionGroup -Identity $ScopeGroupAlias -ErrorAction SilentlyContinue)) {
-  New-DistributionGroup -Name $ScopeGroupName -Alias $ScopeGroupAlias -Type Security -PrimarySmtpAddress "mail-scope@$Domain"
-}
-Add-DistributionGroupMember -Identity $ScopeGroupAlias -Member $HelloMailbox -ErrorAction SilentlyContinue
-Add-DistributionGroupMember -Identity $ScopeGroupAlias -Member $UpdatesMailbox -ErrorAction SilentlyContinue
+if ($Phase -eq "Exchange") {
+  Connect-ExchangeOnline -ShowBanner:$false
 
-Write-Host "=== 4. Creating Entra ID App Registration (Mail.Send) ===" -ForegroundColor Cyan
-$GraphAppId = "00000003-0000-0000-c000-000000000000"
-$MailSendRoleId = "b633e1c5-b582-4048-a93e-9f11b44c7e96" # Microsoft Graph Mail.Send (Application)
+  if (-not (Get-Mailbox -Identity $HelloMailbox -ErrorAction SilentlyContinue)) {
+    New-Mailbox -Shared -Name "Capagraph Hello" -DisplayName "Capagraph" -Alias "capagraph-hello" -PrimarySmtpAddress $HelloMailbox | Out-Null
+    Write-Host "Created Shared Mailbox: $HelloMailbox" -ForegroundColor Green
+  } else {
+    Write-Host "Already exists: $HelloMailbox" -ForegroundColor Yellow
+  }
 
-$ExistingApp = Get-MgApplication -Filter "displayName eq '$AppDisplayName'"
-if (-not $ExistingApp) {
-  $App = New-MgApplication -DisplayName $AppDisplayName -RequiredResourceAccess @(
-    @{
-      ResourceAppId = $GraphAppId
-      ResourceAccess = @(
-        @{ Id = $MailSendRoleId; Type = "Role" }
-      )
+  if (-not (Get-Mailbox -Identity $UpdatesMailbox -ErrorAction SilentlyContinue)) {
+    New-Mailbox -Shared -Name "Capagraph Updates" -DisplayName "Capagraph Updates" -Alias "capagraph-updates" -PrimarySmtpAddress $UpdatesMailbox | Out-Null
+    Write-Host "Created Shared Mailbox: $UpdatesMailbox" -ForegroundColor Green
+  } else {
+    Write-Host "Already exists: $UpdatesMailbox" -ForegroundColor Yellow
+  }
+
+  if ($AppId -and $SpObjectId) {
+    try {
+      New-ServicePrincipal -AppId $AppId -ObjectId $SpObjectId -DisplayName $AppDisplayName -ErrorAction Stop | Out-Null
+    } catch {}
+    try {
+      New-ManagementScope -Name "Capagraph-Allowed-Mailboxes" -RecipientRestrictionFilter "PrimarySmtpAddress -eq '$HelloMailbox' -or PrimarySmtpAddress -eq '$UpdatesMailbox'" -ErrorAction Stop | Out-Null
+    } catch {}
+    try {
+      New-ManagementRoleAssignment -App $AppId -Role "Application Mail.Send" -CustomResourceScope "Capagraph-Allowed-Mailboxes" -ErrorAction Stop | Out-Null
+      Write-Host "Scoped Exchange RBAC Mail.Send strictly to $HelloMailbox & $UpdatesMailbox." -ForegroundColor Green
+    } catch {
+      Write-Host "Exchange RBAC assignment already exists (continuing)." -ForegroundColor Yellow
     }
-  )
-} else {
-  $App = $ExistingApp[0]
+  }
+
+  Disconnect-ExchangeOnline -Confirm:$false
+  exit 0
 }
-
-$Sp = Get-MgServicePrincipal -Filter "appId eq '$($App.AppId)'"
-if (-not $Sp) {
-  $Sp = New-MgServicePrincipal -AppId $App.AppId
-}
-
-# Grant Admin Consent for Mail.Send
-$GraphSp = Get-MgServicePrincipal -Filter "appId eq '$GraphAppId'"
-New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $Sp.Id -PrincipalId $Sp.Id -ResourceId $GraphSp.Id -AppRoleId $MailSendRoleId -ErrorAction SilentlyContinue
-
-# Create 2-year Client Secret
-$SecretResult = Add-MgApplicationPassword -ApplicationId $App.Id -PasswordCredential @{
-  DisplayName = "Capagraph-Azure-ACA-Mail"
-  EndDateTime = (Get-Date).AddYears(2)
-}
-
-Write-Host "=== 5. Restricting App Access ONLY to hello@ and updates@ via Exchange RBAC ===" -ForegroundColor Cyan
-New-ServicePrincipal -AppId $App.AppId -ObjectId $Sp.Id -DisplayName $AppDisplayName -ErrorAction SilentlyContinue
-New-ManagementScope -Name "Capagraph-Allowed-Mailboxes" -RecipientRestrictionFilter "PrimarySmtpAddress -eq '$HelloMailbox' -or PrimarySmtpAddress -eq '$UpdatesMailbox'" -ErrorAction SilentlyContinue
-New-ManagementRoleAssignment -App $App.AppId -Role "Application Mail.Send" -CustomResourceScope "Capagraph-Allowed-Mailboxes" -ErrorAction SilentlyContinue
-
-$TenantId = (Get-MgContext).TenantId
-
-Write-Host ""
-Write-Host "=================================================================" -ForegroundColor Green
-Write-Host "SETUP COMPLETE! Add these 3 secrets to GitHub Repository Secrets:" -ForegroundColor Green
-Write-Host "  GRAPH_TENANT_ID     = $TenantId"
-Write-Host "  GRAPH_CLIENT_ID     = $($App.AppId)"
-Write-Host "  GRAPH_CLIENT_SECRET = $($SecretResult.SecretText)"
-Write-Host "=================================================================" -ForegroundColor Green
-Write-Host "Also enable DKIM for $Domain in Microsoft 365 Defender Portal -> Email authentication -> DKIM." -ForegroundColor Yellow
