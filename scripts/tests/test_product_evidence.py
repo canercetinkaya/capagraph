@@ -159,6 +159,36 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertNotIn("AIzaSyDummySecretValue1234567890", scrubbed)
         self.assertNotIn("SuperSecretPass", scrubbed)
 
+    def test_empty_reextraction_preserves_still_current_unchanged_evidence(self):
+        result, quarantine, calls = self.reconcile(
+            previous=self.certified(), answers=[({"facts": []}, "model")],
+        )
+        self.assertEqual(calls, 1)
+        self.assertEqual(quarantine, [])
+        self.assertEqual(result["facts"][0]["capabilityNodeId"], self.node_id)
+
+    def test_batch_prioritizes_catalog_source_for_distinct_uncovered_products(self):
+        targets = [self.target() for _ in range(4)]
+        for item, name in zip(targets, ("a-discovered", "b-discovered", "y-official", "z-official")):
+            item["url"] = f"https://official.example/{name}"
+        products = {
+            "first": {"id": "first", "name": "First", "sources": [targets[2]["url"]]},
+            "second": {"id": "second", "name": "Second", "sources": [targets[3]["url"]]},
+        }
+        bindings = {item["url"]: {pid} for item, pid in zip(targets, ("first", "first", "first", "second"))}
+        selected = []
+
+        def call(_, payload):
+            selected.append(json.loads(payload)["url"])
+            return {"facts": []}, "model"
+
+        reconcile_evidence(
+            {}, targets, bindings, products,
+            {pid: {self.node_id: "External shared channels"} for pid in products},
+            {self.node_id: "External shared channels"}, {"vendor": 7}, self.now, 3, call, lambda *_: True,
+        )
+        self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
+
     def test_sitemap_discovery_requires_publisher_and_robots_permission(self):
         from lib.doc_discovery import rank_sitemap_documents, read_publisher_sitemaps
 
