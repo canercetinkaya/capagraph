@@ -1,54 +1,66 @@
 {
-  "updatedAt": "2026-11-27T13:10:51.835267+00:00",
-  "quarantinedCount": 8,
+  "updatedAt": "2026-11-27T13:29:24.241602+00:00",
+  "quarantinedCount": 10,
   "items": [
     {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/key-features-9",
+      "productId": "abnormal-email-security",
+      "officialSourceUrl": "https://abnormal.ai/platform/misdirected-email",
       "reason": "claim-not-verified",
-      "count": 6
+      "count": 1
     },
     {
-      "productId": "genesys-cloud-cx",
-      "officialSourceUrl": "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/products/privileged-remote-access",
       "reason": "claim-not-verified",
-      "count": 3
+      "count": 4
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/linux-endpoint-dlp-price/",
+      "reason": "claim-not-verified",
+      "count": 1
     },
     {
       "productId": "tableau-cloud",
-      "officialSourceUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
+      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
       "reason": "claim-not-verified",
       "count": 2
     },
     {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/bg-bg/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
       "productId": "jamf-pro",
-      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/assign-jamf-policies",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
       "productId": "anydesk-enterprise",
-      "officialSourceUrl": "https://support.anydesk.com/docs/anydesk-licenses",
-      "reason": "claim-not-verified",
-      "count": 8
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
-      "reason": "claim-not-verified",
-      "count": 7
-    },
-    {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "officialSourceUrl": "https://support.anydesk.com/knowledge/unattended-access",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "productId": "cisco-duo-umbrella",
+      "officialSourceUrl": "https://umbrella.cisco.com/security-definitions/what-is-a-secure-web-gateway",
       "reason": "claim-not-verified",
-      "count": 3
+      "count": 1
     }
   ]
 }
