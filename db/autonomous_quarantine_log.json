@@ -1,12 +1,54 @@
 {
-  "updatedAt": "2026-11-27T12:51:11.548661+00:00",
-  "quarantinedCount": 1,
+  "updatedAt": "2026-11-27T13:10:51.835267+00:00",
+  "quarantinedCount": 8,
   "items": [
     {
-      "productId": "sophos-intercept-x",
-      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/key-features-9",
+      "reason": "claim-not-verified",
+      "count": 6
+    },
+    {
+      "productId": "genesys-cloud-cx",
+      "officialSourceUrl": "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
+      "reason": "claim-not-verified",
+      "count": 3
+    },
+    {
+      "productId": "tableau-cloud",
+      "officialSourceUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "jamf-pro",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
       "reason": "claim-not-verified",
       "count": 1
+    },
+    {
+      "productId": "anydesk-enterprise",
+      "officialSourceUrl": "https://support.anydesk.com/docs/anydesk-licenses",
+      "reason": "claim-not-verified",
+      "count": 8
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
+      "reason": "claim-not-verified",
+      "count": 7
+    },
+    {
+      "productId": "jamf-pro",
+      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "reason": "claim-not-verified",
+      "count": 3
     }
   ]
 }
