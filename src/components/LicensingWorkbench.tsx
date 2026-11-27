@@ -116,13 +116,10 @@ const MATRIX_SECTIONS: MatrixSectionGroup[] = [
 const ROW_COMPETITOR_MAP: Record<string, string[]> = {
   "core-office-desktop-apps": [
     "google-workspace-ent",
-    "adobe-acrobat-sign",
-    "notion-enterprise",
   ],
   "core-exchange-mailbox": [
     "google-workspace-ent",
     "box-enterprise",
-    "dropbox-enterprise",
   ],
   "collab-chat-meetings-webinars": [
     "slack-pro",
@@ -162,12 +159,12 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "barracuda-email-protection",
   ],
   "core-intune-mdm": [
+    "google-workspace-ent",
     "manageengine-endpoint-central",
     "ivanti-neurons-uem",
     "omnissa-ws1",
     "jamf-pro",
     "ninjaone-rmm",
-    "citrix-daas",
   ],
   "uem-mdm-remote-apple": [
     "teamviewer-tensor",
@@ -181,6 +178,19 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "citrix-daas",
   ],
   "dlp-teams-endpoint": [
+    "google-workspace-ent",
+    "gtb-dlp",
+    "forcepoint-dlp",
+    "symantec-dlp",
+    "trellix-dlp",
+    "digital-guardian-dlp",
+    "netskope-one-sse",
+  ],
+  "dlp-copilot-mip-dspm": [
+    "google-workspace-ent",
+    "openai-chatgpt-ent",
+    "anthropic-claude-ent",
+    "glean-work-ai",
     "gtb-dlp",
     "forcepoint-dlp",
     "symantec-dlp",
@@ -189,30 +199,18 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "netskope-one-sse",
     "varonis-dspm",
   ],
-  "dlp-copilot-mip-dspm": [
-    "openai-chatgpt-ent",
-    "anthropic-claude-ent",
-    "glean-work-ai",
-    "gtb-dlp",
-    "forcepoint-dlp",
-    "symantec-dlp",
-    "trellix-dlp",
-    "varonis-dspm",
-  ],
   "dlp-onprem-network-ocr": [
     "gtb-dlp",
     "forcepoint-dlp",
     "symantec-dlp",
     "trellix-dlp",
-    "digital-guardian-dlp",
     "varonis-dspm",
   ],
   "core-entra-sso-mfa": [
+    "google-workspace-ent",
     "okta-zscaler-stack",
     "cisco-duo-umbrella",
     "ping-identity-workforce",
-    "cyberark-pam",
-    "delinea-secret-server",
   ],
   "sec-edr-xdr": [
     "crowdstrike-falcon",

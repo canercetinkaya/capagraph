@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T22:35:59.528898+00:00",
-  "totalDiscoveredSources": 350,
+  "updatedAt": "2026-11-27T23:21:33.676539+00:00",
+  "totalDiscoveredSources": 351,
   "productsCovered": 52,
   "sources": [
     {
@@ -126,11 +126,11 @@
     },
     {
       "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
-      "score": 10,
-      "anchor": "prompt engineering best practices",
-      "discoveredFrom": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
-      "discoveredAt": "2026-11-27T22:35:59.528068+00:00"
+      "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+      "score": 11,
+      "anchor": "prompt injection attacks",
+      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "discoveredAt": "2026-11-27T23:18:21.970649+00:00"
     },
     {
       "productId": "anydesk-enterprise",
@@ -190,19 +190,27 @@
     },
     {
       "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/spam-malware",
-      "score": 19,
-      "anchor": "Spam, Malware, and Advanced Threat Protection",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T22:15:20.975621+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
       "url": "https://www.barracuda.com/products/email-protection/security-awareness-training",
       "score": 11,
       "anchor": "Security Awareness Training",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection",
       "discoveredAt": "2026-11-27T22:15:20.975626+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/plans",
+      "score": 10,
+      "anchor": "Plans and Pricing",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
+      "discoveredAt": "2026-11-27T22:18:11.276832+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/spam-malware",
+      "score": 19,
+      "anchor": "Spam, Malware, and Advanced Threat Protection",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
+      "discoveredAt": "2026-11-27T22:15:20.975621+00:00"
     },
     {
       "productId": "barracuda-email-protection",
@@ -227,14 +235,6 @@
       "anchor": "Get a Demo",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup",
       "discoveredAt": "2026-11-27T22:18:11.276846+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/plans",
-      "score": 10,
-      "anchor": "Plans and Pricing",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T22:18:11.276832+00:00"
     },
     {
       "productId": "barracuda-email-protection",
@@ -478,22 +478,6 @@
     },
     {
       "productId": "cisco-duo-umbrella",
-      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
-      "score": 16,
-      "anchor": "Shadow IT Discovery &#038; App Blocking",
-      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
-      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "url": "https://duo.com/product/identity-security-posture-management-ispm",
-      "score": 11,
-      "anchor": "Identity Security Posture Management (ISPM)",
-      "discoveredFrom": "https://duo.com/editions-and-pricing",
-      "discoveredAt": "2026-11-27T22:15:20.975650+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
       "url": "https://umbrella.cisco.com/products/cloud-access-security-broker-casb",
       "score": 11,
       "anchor": "Cisco Secure Access",
@@ -507,6 +491,22 @@
       "anchor": "What is a Cloud Access Security Broker (CASB)",
       "discoveredFrom": "https://umbrella.cisco.com/products/packages",
       "discoveredAt": "2026-11-27T22:15:20.975673+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
+      "score": 16,
+      "anchor": "Shadow IT Discovery &#038; App Blocking",
+      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
+      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "url": "https://duo.com/product/identity-security-posture-management-ispm",
+      "score": 11,
+      "anchor": "Identity Security Posture Management (ISPM)",
+      "discoveredFrom": "https://duo.com/editions-and-pricing",
+      "discoveredAt": "2026-11-27T22:15:20.975650+00:00"
     },
     {
       "productId": "cisco-webex-suite",
@@ -910,11 +910,11 @@
     },
     {
       "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
+      "url": "https://www.dropbox.com/features/productivity/document-scanner/",
       "score": 10,
-      "anchor": "optical character recognition (OCR)",
-      "discoveredFrom": "https://www.dropbox.com/features/productivity/document-scanner",
-      "discoveredAt": "2026-11-27T22:35:59.528242+00:00"
+      "anchor": "scanned documents",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
+      "discoveredAt": "2026-11-27T23:21:33.674642+00:00"
     },
     {
       "productId": "druva-m365-backup",
@@ -1070,19 +1070,19 @@
     },
     {
       "productId": "forcepoint-dlp",
-      "url": "https://www.forcepoint.com/use-case/ai-usage-monitoring",
-      "score": 17,
-      "anchor": "Monitor AI Usage See every AI tool, user and agent.",
-      "discoveredFrom": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
-      "discoveredAt": "2026-11-27T13:37:27.949167+00:00"
-    },
-    {
-      "productId": "forcepoint-dlp",
       "url": "https://www.forcepoint.com/use-case/shadow-ai-security",
       "score": 17,
       "anchor": "Block Shadow AI Stop unauthorized AI before it becomes a data risk.",
       "discoveredFrom": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
       "discoveredAt": "2026-11-27T22:15:20.975200+00:00"
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "url": "https://www.forcepoint.com/use-case/ai-usage-monitoring",
+      "score": 17,
+      "anchor": "Monitor AI Usage See every AI tool, user and agent.",
+      "discoveredFrom": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+      "discoveredAt": "2026-11-27T13:37:27.949167+00:00"
     },
     {
       "productId": "forcepoint-dlp",
@@ -1214,22 +1214,6 @@
     },
     {
       "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/marketing-event-description",
-      "score": 11,
-      "anchor": "Marketing event description Turn your internal event brief and sales resources into an on-brand event description.",
-      "discoveredFrom": "https://www.glean.com/agent-library/persona-based-event-messaging",
-      "discoveredAt": "2026-11-27T22:35:59.528280+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
-      "score": 11,
-      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
-      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
-      "discoveredAt": "2026-11-27T22:21:12.338281+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
       "url": "https://www.glean.com/ai-agents/agent-builder",
       "score": 11,
       "anchor": "Agent builder Build agents your way",
@@ -1245,68 +1229,84 @@
       "discoveredAt": "2026-11-27T22:15:20.975554+00:00"
     },
     {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/marketing-event-description",
+      "score": 11,
+      "anchor": "Marketing event description Turn your internal event brief and sales resources into an on-brand event description.",
+      "discoveredFrom": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "discoveredAt": "2026-11-27T22:35:59.528280+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "score": 11,
+      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
+      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
+      "discoveredAt": "2026-11-27T22:21:12.338281+00:00"
+    },
+    {
       "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/chat/control-file-sharing-in-chat",
-      "score": 20,
-      "anchor": "Control file sharing in Chat",
+      "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/manage-email-storage-with-auto-delete-settings",
+      "score": 26,
+      "anchor": "Email and chat retention policies",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
+      "discoveredAt": "2026-11-27T23:18:21.969651+00:00"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "url": "https://knowledge.workspace.google.com/admin/users/advanced/about-automated-user-provisioning",
+      "score": 26,
+      "anchor": "Autoprovisioning of SAML apps (maximum number)",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
+      "discoveredAt": "2026-11-27T23:18:21.969656+00:00"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "url": "https://knowledge.workspace.google.com/admin/apps/set-up-your-own-custom-saml-app",
+      "score": 25,
+      "anchor": "Set up your own custom SAML app",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/apps/setting-up-sso",
+      "discoveredAt": "2026-11-27T23:18:21.970546+00:00"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "url": "https://knowledge.workspace.google.com/admin/gmail/advanced/email-log-search-export-fields",
+      "score": 25,
+      "anchor": "Email log search export fields",
       "discoveredFrom": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
-      "discoveredAt": "2026-11-27T13:27:26.450688+00:00"
+      "discoveredAt": "2026-11-27T23:18:21.970258+00:00"
     },
     {
       "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/meet-hardware/display-custom-screen-saver-images-or-digital-signage-content-for-google-meet-hardware",
-      "score": 20,
-      "anchor": "Display custom screen saver images or digital signage content for Google Meet hardware",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
-      "discoveredAt": "2026-11-27T13:27:26.450690+00:00"
+      "url": "https://knowledge.workspace.google.com/admin/security/provide-external-access-to-client-side-encrypted-content",
+      "score": 25,
+      "anchor": "Provide external access to client-side encrypted content",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
+      "discoveredAt": "2026-11-27T23:18:21.969704+00:00"
     },
     {
       "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/meet/display-a-policy-or-notice-before-video-meetings",
-      "score": 20,
-      "anchor": "Display a policy or notice before video meetings",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
-      "discoveredAt": "2026-11-27T13:27:26.450692+00:00"
+      "url": "https://support.google.com/admin/security/provide-external-access-to-client-side-encrypted-content",
+      "score": 25,
+      "anchor": "Provide external access to client-side encrypted content",
+      "discoveredFrom": "https://support.google.com/a/answer/13127870?hl=en",
+      "discoveredAt": "2026-11-27T23:18:21.970610+00:00"
     },
     {
       "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/access-transparency-view-logs-on-google-access-to-user-content",
-      "score": 20,
-      "anchor": "Access Transparency: View logs on Google access to user content",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
-      "discoveredAt": "2026-11-27T13:27:26.450704+00:00"
+      "url": "https://knowledge.workspace.google.com/admin/devices/create-custom-zero-touch-configurations-for-android-devices",
+      "score": 23,
+      "anchor": "Zero-touch enrollment for Android devices",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
+      "discoveredAt": "2026-11-27T23:18:21.969661+00:00"
     },
     {
       "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/combine-dlp-rules-with-context-aware-access-conditions",
+      "url": "https://knowledge.workspace.google.com/admin/apps/control-which-third-party-and-internal-apps-access-google-workspace-data",
       "score": 20,
-      "anchor": "Combine data protection rules with Context-Aware Access conditions",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
-      "discoveredAt": "2026-11-27T22:15:20.975836+00:00"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/create-a-context-aware-access-policy-for-the-admin-console",
-      "score": 20,
-      "anchor": "Create a Context-Aware Access policy for the Admin console",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
-      "discoveredAt": "2026-11-27T22:15:20.975841+00:00"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/dlp-disable-download-print-copy",
-      "score": 20,
-      "anchor": "Prevent users from downloading, printing, or copying files",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-drive",
-      "discoveredAt": "2026-11-27T22:15:20.975845+00:00"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
-      "score": 20,
-      "anchor": "Protect your business with Context-Aware Access",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
-      "discoveredAt": "2026-11-27T22:18:11.277053+00:00"
+      "anchor": "Control which third-party &amp; internal apps access Google Workspace data",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/apps/setting-up-sso",
+      "discoveredAt": "2026-11-27T23:18:21.970551+00:00"
     },
     {
       "productId": "gtb-dlp",
@@ -1371,6 +1371,14 @@
       "anchor": "Email DLP &amp; Data Security",
       "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
       "discoveredAt": "2026-11-27T22:18:11.276581+00:00"
+    },
+    {
+      "productId": "jamf-pro",
+      "url": "https://www.jamf.com/solutions/zero-touch-deployment/",
+      "score": 11,
+      "anchor": "Zero-touch deployment",
+      "discoveredFrom": "https://www.jamf.com/products/jamf-pro/",
+      "discoveredAt": "2026-11-27T23:18:21.969553+00:00"
     },
     {
       "productId": "jamf-pro",
@@ -1542,19 +1550,19 @@
     },
     {
       "productId": "mimecast-email-sec",
-      "url": "https://www.mimecast.com/solutions/zero-day-malware-detection/",
-      "score": 10,
-      "anchor": "Learn more",
-      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450464+00:00"
-    },
-    {
-      "productId": "mimecast-email-sec",
       "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
       "score": 9,
       "anchor": "Get the Report",
       "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "url": "https://www.mimecast.com/solutions/zero-day-malware-detection/",
+      "score": 10,
+      "anchor": "Learn more",
+      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450464+00:00"
     },
     {
       "productId": "monday-work-os",
@@ -1579,6 +1587,14 @@
       "anchor": "What is a Next Generation Secure Web Gateway (SWG)?",
       "discoveredFrom": "https://www.netskope.com/products/data-loss-prevention",
       "discoveredAt": "2026-11-27T13:27:26.450454+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/it/secure-web-gateway-use-cases",
+      "score": 19,
+      "anchor": "I 6 principali casi d'uso per NG SWG",
+      "discoveredFrom": "https://www.netskope.com/it/security-defined/next-gen-secure-web-gateway",
+      "discoveredAt": "2026-11-27T22:21:12.338355+00:00"
     },
     {
       "productId": "netskope-one-sse",
@@ -1622,14 +1638,6 @@
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/it/secure-web-gateway-use-cases",
-      "score": 19,
-      "anchor": "I 6 principali casi d'uso per NG SWG",
-      "discoveredFrom": "https://www.netskope.com/it/security-defined/next-gen-secure-web-gateway",
-      "discoveredAt": "2026-11-27T22:21:12.338355+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
       "url": "https://www.netskope.com/it/secure-web-gateway-use-cases/control-cloud-apps",
       "score": 19,
       "anchor": "02 CONTROLLO DELLE APP CLOUD",
@@ -1651,6 +1659,30 @@
       "anchor": "Remote Tools: Setting Timeouts for Multi-Factor Authentication (MFA)",
       "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
       "discoveredAt": "2026-11-27T13:44:49.923743+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/supported-third-party-software-catalog-apple-macos/",
+      "score": 20,
+      "anchor": "Supported Third-Party Software Catalog (Apple macOS)",
+      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "discoveredAt": "2026-11-27T23:18:21.971151+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/supported-third-party-software-catalog-microsoft-windows/",
+      "score": 20,
+      "anchor": "Supported Third-Party Software Catalog (Microsoft Windows)",
+      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "discoveredAt": "2026-11-27T23:18:21.971155+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/third-party-patching-3pp-catalog-apple-macos/",
+      "score": 20,
+      "anchor": "Third-Party Patching (3PP) Catalog: Apple macOS",
+      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "discoveredAt": "2026-11-27T23:18:21.971160+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -1677,30 +1709,6 @@
       "discoveredAt": "2026-11-27T22:15:20.976393+00:00"
     },
     {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/endpoint-management/app-management-control/",
-      "score": 15,
-      "anchor": "App Management & Control",
-      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
-      "discoveredAt": "2026-11-27T22:15:20.976397+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/endpoint-management/app-management-control/application-management/",
-      "score": 15,
-      "anchor": "Application Management",
-      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
-      "discoveredAt": "2026-11-27T22:15:20.976402+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/endpoint-management/app-management-control/av-deployment/",
-      "score": 15,
-      "anchor": "Automated AV Deployment with NinjaOne",
-      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
-      "discoveredAt": "2026-11-27T22:18:11.277751+00:00"
-    },
-    {
       "productId": "okta-zscaler-stack",
       "url": "https://www.zscaler.com/br/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "score": 21,
@@ -1715,6 +1723,14 @@
       "anchor": "English",
       "discoveredFrom": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
       "discoveredAt": "2026-11-27T13:59:24.786030+00:00"
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "url": "https://www.okta.com/products/identity-security-posture-management/",
+      "score": 11,
+      "anchor": "Identity Security Posture Management",
+      "discoveredFrom": "https://www.okta.com/products/identity-governance/",
+      "discoveredAt": "2026-11-27T22:15:20.975077+00:00"
     },
     {
       "productId": "okta-zscaler-stack",
@@ -1734,35 +1750,27 @@
     },
     {
       "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/products/identity-security-posture-management/",
-      "score": 11,
-      "anchor": "Identity Security Posture Management",
+      "url": "https://www.okta.com/products/single-sign-on-workforce-identity/",
+      "score": 16,
+      "anchor": "Single Sign-On",
       "discoveredFrom": "https://www.okta.com/products/identity-governance/",
-      "discoveredAt": "2026-11-27T22:15:20.975077+00:00"
+      "discoveredAt": "2026-11-27T23:18:21.969611+00:00"
     },
     {
       "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/resources/datasheets/identity-security-posture-management/",
-      "score": 11,
-      "anchor": "DATASHEET Solution Brief See, understand, prioritize, and remediate identity threats using Okta’s extensive Identity Sec",
-      "discoveredFrom": "https://www.okta.com/products/identity-security-posture-management/",
-      "discoveredAt": "2026-11-27T22:18:11.277797+00:00"
+      "url": "https://www.okta.com/resources/datasheets/identity-threat-protection-with-okta-ai/",
+      "score": 14,
+      "anchor": "Comprehensive Identity Threat Protection Learn how continuous risk assessment and configuring automated response safegua",
+      "discoveredFrom": "https://www.okta.com/products/identity-threat-protection/",
+      "discoveredAt": "2026-11-27T23:21:33.674912+00:00"
     },
     {
       "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/solutions/cross-app-access/",
+      "url": "https://www.okta.com/products/device-access/",
       "score": 11,
-      "anchor": "Cross App Access Protocol",
+      "anchor": "Device Access",
       "discoveredFrom": "https://www.okta.com/products/identity-governance/",
-      "discoveredAt": "2026-11-27T22:15:20.975082+00:00"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "url": "https://www.zscaler.com/mx/products-and-solutions/zscaler-internet-access",
-      "score": 9,
-      "anchor": "Acceso seguro a Internet (ZIA) Proteja a los usuarios al navegar por Internet o al usar aplicaciones SaaS.",
-      "discoveredFrom": "https://www.zscaler.com/mx/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
-      "discoveredAt": "2026-11-27T22:15:20.976432+00:00"
+      "discoveredAt": "2026-11-27T23:18:21.969617+00:00"
     },
     {
       "productId": "openai-chatgpt-ent",
@@ -2238,19 +2246,19 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "score": 15,
-      "anchor": "Italia (italiano)",
-      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
       "score": 15,
       "anchor": "Latinoamérica (español)",
       "discoveredFrom": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
       "discoveredAt": "2026-11-27T22:18:11.278055+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "score": 15,
+      "anchor": "Italia (italiano)",
+      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
     },
     {
       "productId": "slack-pro",
@@ -2267,6 +2275,38 @@
       "anchor": "File Sharing",
       "discoveredFrom": "https://slack.com/pricing",
       "discoveredAt": "2026-11-27T22:15:20.975041+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/sites/default/files/2022-03/IC-Multiple-Project-Budget-Tracking-11292.xlsx",
+      "score": 16,
+      "anchor": "Download the Multiple Project Budget Gantt Chart Template for Excel",
+      "discoveredFrom": "https://www.smartsheet.com/content/project-budget-templates",
+      "discoveredAt": "2026-11-27T23:18:21.971472+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/sites/default/files/2022-03/IC-Project-Budget-Breakdown-11292_PDF.pdf",
+      "score": 14,
+      "anchor": "Adobe PDF",
+      "discoveredFrom": "https://www.smartsheet.com/content/project-budget-templates",
+      "discoveredAt": "2026-11-27T23:18:21.971477+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/sites/default/files/2022-03/IC-Project-Management-Budget-11292_PDF.pdf",
+      "score": 14,
+      "anchor": "Adobe PDF",
+      "discoveredFrom": "https://www.smartsheet.com/content/project-budget-templates",
+      "discoveredAt": "2026-11-27T23:18:21.971482+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/content-center/best-practices/project-management/how-to-budget-for-construction-projects",
+      "score": 11,
+      "anchor": "guide on construction budgeting",
+      "discoveredFrom": "https://www.smartsheet.com/content/project-budget-templates",
+      "discoveredAt": "2026-11-27T23:21:33.675115+00:00"
     },
     {
       "productId": "smartsheet-enterprise",
@@ -2299,38 +2339,6 @@
       "anchor": "project budget templates",
       "discoveredFrom": "https://www.smartsheet.com/content/create-manage-project-budget",
       "discoveredAt": "2026-11-27T22:35:59.528483+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/marketplace/premium-apps/control-center",
-      "score": 11,
-      "anchor": "Control Center",
-      "discoveredFrom": "https://www.smartsheet.com/enterprise",
-      "discoveredAt": "2026-11-27T13:27:26.450530+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/marketplace/premium-apps/dynamic-view",
-      "score": 11,
-      "anchor": "Secure request management",
-      "discoveredFrom": "https://www.smartsheet.com/enterprise",
-      "discoveredAt": "2026-11-27T13:27:26.450532+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/media/files/ic-project-budget-template.xlsx",
-      "score": 11,
-      "anchor": "project budget template for Excel",
-      "discoveredFrom": "https://www.smartsheet.com/content/create-manage-project-budget",
-      "discoveredAt": "2026-11-27T22:35:59.528485+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/solutions/project-portfolio-management",
-      "score": 11,
-      "anchor": "Projects and Portfolios Explore",
-      "discoveredFrom": "https://www.smartsheet.com/enterprise",
-      "discoveredAt": "2026-11-27T22:15:20.975392+00:00"
     },
     {
       "productId": "sophos-intercept-x",
@@ -2542,11 +2550,27 @@
     },
     {
       "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/how-network-discovery-works-1",
+      "score": 19,
+      "anchor": "Next",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-mac-endpoints-1",
+      "discoveredAt": "2026-11-27T23:21:33.675172+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
       "url": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-windows-endpoints-1",
       "score": 14,
       "anchor": "Next",
       "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/how-dlp-endpoint-and-device-control-protect-sensitive-content-1",
       "discoveredAt": "2026-11-27T22:35:59.528506+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-mac-endpoints-1",
+      "score": 9,
+      "anchor": "Next",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-windows-endpoints-1",
+      "discoveredAt": "2026-11-27T23:18:21.971542+00:00"
     },
     {
       "productId": "trellix-dlp",
@@ -2563,22 +2587,6 @@
       "anchor": "Prev",
       "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/fips-140-3-compliance-with-trellix-dlp-endpoint-for-windows",
       "discoveredAt": "2026-11-27T22:15:20.976610+00:00"
-    },
-    {
-      "productId": "trellix-dlp",
-      "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-3-11-10-300-release-notes",
-      "score": 9,
-      "anchor": "Prev",
-      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/overview-9",
-      "discoveredAt": "2026-11-27T22:18:11.278162+00:00"
-    },
-    {
-      "productId": "trellix-dlp",
-      "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-4-11-10-400-release-notes",
-      "score": 9,
-      "anchor": "Prev",
-      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-3-11-10-300-release-notes",
-      "discoveredAt": "2026-11-27T22:21:12.338534+00:00"
     },
     {
       "productId": "trendmicro-email",
@@ -2646,19 +2654,19 @@
     },
     {
       "productId": "uipath-automation",
-      "url": "https://www.uipath.com/resources/automation-analyst-reports/forrester-wave-document-mining-and-analytics-platforms",
-      "score": 21,
-      "anchor": "Analyst Report The Forrester Wave™: Document Mining And Analytics Platforms, Q2 2026 Access the Forrester Wave™: Documen",
-      "discoveredFrom": "https://www.uipath.com/resources/automation-analyst-reports",
-      "discoveredAt": "2026-11-27T13:37:27.949880+00:00"
-    },
-    {
-      "productId": "uipath-automation",
       "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/rpa-vs-api-workflows",
       "score": 16,
       "anchor": "RPA worfklows vs. API workflows",
       "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-api-workflows",
       "discoveredAt": "2026-11-27T22:35:59.528530+00:00"
+    },
+    {
+      "productId": "uipath-automation",
+      "url": "https://www.uipath.com/resources/automation-analyst-reports/forrester-wave-document-mining-and-analytics-platforms",
+      "score": 21,
+      "anchor": "Analyst Report The Forrester Wave™: Document Mining And Analytics Platforms, Q2 2026 Access the Forrester Wave™: Documen",
+      "discoveredFrom": "https://www.uipath.com/resources/automation-analyst-reports",
+      "discoveredAt": "2026-11-27T13:37:27.949880+00:00"
     },
     {
       "productId": "uipath-automation",

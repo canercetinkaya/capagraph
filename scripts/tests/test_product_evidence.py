@@ -368,6 +368,38 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(counts["preCriticRejected"], 0)
 
+    def test_google_workspace_suite_parity_and_pilot_multi_pilot_coexistence(self):
+        from lib.product_evidence import MULTI_PILOTS, read_products
+
+        vault_url = "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types"
+        pilot_anchors = PILOTS[vault_url][3]
+        multi_anchors = [a for rule in MULTI_PILOTS[vault_url] for a in rule[3]]
+        target = self.target(url=vault_url, vendor="google", cleaned_text=" ".join((*pilot_anchors, *multi_anchors)))
+        result, quarantine = reconcile_evidence(
+            {}, [target], {vault_url: {"google-workspace-ent"}},
+            {"google-workspace-ent": {"id": "google-workspace-ent", "name": "Google Workspace Enterprise Standard"}},
+            {"google-workspace-ent": {
+                PILOTS[vault_url][1]: "Disposition",
+                MULTI_PILOTS[vault_url][0][1]: "eDiscovery Hold & Export",
+            }},
+            {}, {"google": 7}, self.now, 0, lambda *_: self.fail("Source rules should bypass LLM"), lambda *_: True,
+        )
+        self.assertEqual(quarantine, [])
+        self.assertEqual(len(result["facts"]), 2)
+        prods = read_products(Path(__file__).resolve().parents[2])
+        self.assertEqual(
+            set(prods["google-workspace-ent"]["capabilities"]),
+            {
+                "core-office-desktop-apps",
+                "core-exchange-mailbox",
+                "collab-chat-meetings-webinars",
+                "dlp-teams-endpoint",
+                "core-entra-sso-mfa",
+                "core-intune-mdm",
+                "dlp-copilot-mip-dspm",
+            },
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

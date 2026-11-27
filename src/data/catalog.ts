@@ -1179,6 +1179,14 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     officialUrl: "https://www.jamf.com/products/jamf-pro/",
     lastVerified: "2026-11-24",
     capabilities: {
+      "core-intune-mdm": {
+        level: "partial",
+        architectureNote: {
+          tr: "macOS, iOS ve iPadOS için sıfır dokunuşlu (ADE) kurulum ve BYOD yönetimi sunar; Windows ve Android cihazları kapsamaz.",
+          en: "Provides zero-touch Apple ADE provisioning and BYOD management for Mac, iPhone, and iPad; Apple-only.",
+        },
+        citationUrl: "https://www.jamf.com/products/jamf-pro/",
+      },
       "uem-mdm-remote-apple": {
         level: "full",
         architectureNote: {
@@ -1398,6 +1406,14 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     officialUrl: "https://www.okta.com/products/identity-governance/",
     lastVerified: "2026-11-24",
     capabilities: {
+      "core-entra-sso-mfa": {
+        level: "full",
+        architectureNote: {
+          tr: "Okta Workforce Identity; 8.000+ uygulama için SAML/OIDC SSO, FastPass/FIDO2 kimlik avına dirençli MFA ve cihaz uyumluluk denetimi sunar.",
+          en: "Okta Workforce Identity provides SAML/OIDC SSO across 8,000+ integrations, FastPass/FIDO2 MFA, and device posture policies.",
+        },
+        citationUrl: "https://www.okta.com/products/adaptive-multi-factor-authentication/",
+      },
       "iam-ztna-sse-governance": {
         level: "full",
         architectureNote: {
@@ -1417,31 +1433,71 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     indicativePriceUsd: 27.0,
     overlapsM365Suite: "m365-e3",
     summary: {
-      tr: "Gmail, Google Meet, Drive ve Docs tabanlı bulut-yerel üretkenlik ve ortak çalışma paketi.",
-      en: "Cloud-native productivity suite spanning Gmail, Meet, Drive, Docs, and Sheets.",
+      tr: "Gmail, Google Meet, Drive, Docs, Vault, Endpoint Management ve yerleşik Gemini AI içeren bulut-yerel kurumsal üretkenlik ve güvenlik platformu.",
+      en: "Cloud-native enterprise productivity and security suite spanning Gmail, Meet, Drive, Docs, Vault, Endpoint Management, and built-in Gemini AI.",
     },
     partnerPitchBrief: {
       tr: "Şirket birleşmelerinde (M&A) hem Google Workspace hem M365 E3 taşımak kullanıcı başına ~$27/ay çift lisans yükü oluşturur; tek üretkenlik omurgasında birleştirme önerilir.",
       en: "Post-merger dual licensing of Google Workspace alongside M365 E3 adds ~$27/u/mo overlap; consolidating unifies identity, DLP, and AI context.",
     },
-    officialUrl: "https://workspace.google.com/pricing",
-    lastVerified: "2026-11-24",
+    officialUrl: "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
+    lastVerified: "2026-11-27",
     capabilities: {
+      "core-office-desktop-apps": {
+        level: "partial",
+        architectureNote: {
+          tr: "Web ve Chrome çevrimdışı modda Google Docs, Sheets ve Slides sunar (Enterprise Standard'da 300 kullanıcı sınırı yoktur); kurulabilir masaüstü Word/Excel VBA ikililerini içermez.",
+          en: "Delivers browser and Chrome-offline Docs, Sheets, and Slides with no 300-seat cap in Enterprise Standard, without installable desktop Office binaries.",
+        },
+        citationUrl: "https://support.google.com/docs/answer/6388102?hl=en",
+      },
+      "core-exchange-mailbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Kullanıcı başına 5 TiB havuzlanmış Gmail + Drive depolaması ve yerleşik Google Vault (saklama, yasal tutma, eDiscovery) içerir; ayrılan çalışan arşivi için Archived User lisansı gerekir.",
+          en: "Includes 5 TiB/user pooled Gmail & Drive storage plus built-in Google Vault retention, legal holds, and eDiscovery; former-employee archiving requires Archived User licenses.",
+        },
+        citationUrl: "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types",
+      },
       "collab-chat-meetings-webinars": {
         level: "full",
         architectureNote: {
-          tr: "Tarayıcı içi ortak çalışmada çok güçlüdür; ancak yerel masaüstü Excel/Word makro uyumluluğu içermez.",
-          en: "Strong browser-native collaboration, without installable desktop Office macro parity.",
+          tr: "Google Chat, Meet (Enterprise Standard'da 500 katılımcı, 100.000 canlı yayın), Docs Smart Canvas, Sites ve Google Vids içerir; 1.000 katılımcı ve CSE için Enterprise Plus gerekir.",
+          en: "Includes Google Chat, Meet (500 attendees & 100k live stream in Enterprise Standard), Docs Smart Canvas, Sites, and Vids; 1,000 attendees and CSE require Enterprise Plus.",
         },
-        citationUrl: "https://workspace.google.com/pricing",
+        citationUrl: "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
       },
       "dlp-teams-endpoint": {
         level: "partial",
         architectureNote: {
-          tr: "Drive ve Gmail DLP içerir; ancak Windows/macOS işletim sistemi düzeyinde ajansız USB/Yazıcı Endpoint DLP sunmaz.",
-          en: "Covers Drive/Gmail DLP and Chrome browser rules, not full OS-level Windows/macOS USB/print DLP.",
+          tr: "Gmail, Drive ve Chat için OCR/Regex tabanlı bulut DLP ve Chrome tarayıcı kısıtlamaları sunar; işletim sistemi çekirdeği düzeyinde Windows/macOS USB DLP ajanı içermez.",
+          en: "Provides native Gmail, Drive, and Chat DLP with OCR/regex detectors plus Chrome browser controls, without OS-kernel Windows/macOS USB endpoint DLP.",
         },
-        citationUrl: "https://support.google.com/a/answer/9646351",
+        citationUrl: "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp",
+      },
+      "core-entra-sso-mfa": {
+        level: "full",
+        architectureNote: {
+          tr: "SAML/OIDC SSO, FIDO2 Passkey/güvenlik anahtarı zorunluluğu ve Enterprise Standard içinde yerleşik Context-Aware Access (cihaz/IP koşullu erişim) sunar.",
+          en: "Provides SAML/OIDC SSO, FIDO2 passkey/security-key enforcement, and built-in Context-Aware Access device posture policies in Enterprise Standard.",
+        },
+        citationUrl: "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
+      },
+      "core-intune-mdm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Gelişmiş Android/iOS mobil yönetimi (Work Profile, kurumsal silme) ve GCPW ile temel Windows 10/11 BitLocker/güncelleme yönetimi sunar; tam Autopatch/Linux UEM içermez.",
+          en: "Includes Advanced Mobile Management for Android/iOS plus GCPW Windows 10/11 BitLocker and update policies, without full Intune Autopatch or Linux UEM.",
+        },
+        citationUrl: "https://knowledge.workspace.google.com/admin/devices/compare-mobile-management-features",
+      },
+      "dlp-copilot-mip-dspm": {
+        level: "full",
+        architectureNote: {
+          tr: "Enterprise Standard paketi; kurumsal veri korumalı Gemini uygulamasını, Docs/Gmail/Meet içi yerleşik Gemini asistanını, Workspace Studio'yu, Drive sınıflandırma etiketlerini ve Gemini DLP'yi ek ücret olmadan içerir.",
+          en: "Enterprise Standard bundles the Gemini app, in-app Gemini across Docs/Gmail/Meet, Workspace Studio, Drive classification labels, and DLP for Gemini at no extra add-on fee.",
+        },
+        citationUrl: "https://knowledge.workspace.google.com/admin/security/about-dlp-for-gemini",
       },
     },
   },
@@ -2063,6 +2119,14 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     officialUrl: "https://www.ninjaone.com/endpoint-management/",
     lastVerified: "2026-11-24",
     capabilities: {
+      "core-intune-mdm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Windows, macOS, Linux ve 8.800+ üçüncü parti uygulama için otonom yama yönetimi sunar; mobil BYOD MAM uygulama koruma politikalarında Intune P1 ile birlikte çalışır.",
+          en: "Delivers autonomous OS and 8,800+ third-party application patching across Windows, macOS, and Linux alongside Intune P1 MDM.",
+        },
+        citationUrl: "https://www.ninjaone.com/patch-management/",
+      },
       "uem-mdm-remote-apple": {
         level: "full",
         architectureNote: {

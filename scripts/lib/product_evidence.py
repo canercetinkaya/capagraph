@@ -514,11 +514,11 @@ MULTI_PILOTS: dict[str, list[tuple[str, str, str, tuple[str, ...], str, str]]] =
          "Docusign, küresel ölçekte belge gönderme, elektronik imzalama, izleme ve uzaktan elektronik noterlik (Electronic Notarization) sunar.",
          "Docusign supports sending, signing, tracking agreements, and remote Electronic Notarization."),
     ],
-    "https://www.dropbox.com/business": [
+    "https://help.dropbox.com/storage-space/storage-space": [
         ("dropbox-enterprise", "collaboration_meetings.content_storage.per_user_1tb_cloud_drive", "full",
-         ("Dropbox", "Store, share, and access files across devices", "Cloud storage"),
-         "Dropbox Business/Enterprise, cihazlar arası bulut dosya depolama, büyük dosya gönderimi ve ekip dosya paylaşımı sunar.",
-         "Dropbox Business/Enterprise provides cross-device cloud file storage, large file delivery, and team file sharing."),
+         ("In Dropbox team accounts, storage is managed collectively", "Team storage", "team folders"),
+         "Dropbox ekip hesaplarında depolama havuzlanır; ekip klasörleri bireysel üye kotalarından düşmeden merkezi bulut depolama sunar.",
+         "Dropbox team accounts pool cloud storage collectively across team folders without counting against individual member limits."),
     ],
     "https://help.druva.com/en/articles/10110557-microsoft-365-backup-express-overview": [
         ("druva-m365-backup", "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore", "full",
@@ -546,11 +546,273 @@ MULTI_PILOTS: dict[str, list[tuple[str, str, str, tuple[str, ...], str, str]]] =
          "Genesys Cloud CX kalite yönetimi kapsamında müşteri etkileşimlerinin kaydedilmesi ve puanlanmasını destekler.",
          "Genesys Cloud CX quality management includes recording and scoring customer interactions."),
     ],
+    "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions": [
+        ("google-workspace-ent", "client_apps_licensing_rules.commercial_constraints.smb_300_cumulative_cap", "full",
+         ("Business Standard", "300"),
+         "Google Workspace Business sürümleri 300 kullanıcıyla sınırlıdır; Google Workspace Enterprise Standard sürümünde kullanıcı üst sınırı yoktur.",
+         "Google Workspace Business editions cap at 300 users, whereas Google Workspace Enterprise Standard removes the 300-user limit."),
+    ],
+    "https://support.google.com/docs/answer/6388102?hl=en": [
+        ("google-workspace-ent", "client_apps_licensing_rules.client_runtime_rights.desktop_install_5_devices", "partial",
+         ("Work on Google Docs, Sheets, & Slides offline", "Google Chrome"),
+         "Google Docs, Sheets ve Slides tarayıcıda ve Google Chrome çevrimdışı modda çalışır; yerel kurulan masaüstü Office ikilileri sunmaz.",
+         "Google Docs, Sheets, and Slides run in the browser with Google Chrome offline access rather than installable desktop Office binaries."),
+    ],
+    "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions": [
+        ("google-workspace-ent", "collaboration_meetings.content_storage.enterprise_video_portal_clips", "full",
+         ("Enterprise Standard", "Google Vids"),
+         "Google Workspace Enterprise Standard, kurumsal video oluşturma ve paylaşım için yapay zekâ destekli Google Vids uygulamasını içerir.",
+         "Google Workspace Enterprise Standard includes Google Vids for AI-assisted enterprise video creation and sharing."),
+        ("google-workspace-ent", "ai_agents_governance.enterprise_ai_assistants.web_grounded_enterprise_chat", "full",
+         ("Enterprise Standard", "Gemini app"),
+         "Google Workspace Enterprise Standard, kurumsal düzeyde veri korumasına sahip Gemini sohbet uygulamasını paket içinde içerir.",
+         "Google Workspace Enterprise Standard bundles the Gemini app with enterprise-grade data protections."),
+        ("google-workspace-ent", "ai_agents_governance.enterprise_ai_assistants.lowcode_agent_builder", "full",
+         ("Enterprise Standard", "Workspace Studio", "AppSheet Core"),
+         "Google Workspace Enterprise Standard; kodsuz uygulama ve yapay zekâ iş akışı geliştirmek için Workspace Studio ve AppSheet Core içerir.",
+         "Google Workspace Enterprise Standard includes Workspace Studio and AppSheet Core for building low-code apps and AI workflows."),
+    ],
+    "https://knowledge.workspace.google.com/admin/storage/google-workspace-storage-faq-for-admins": [
+        ("google-workspace-ent", "collaboration_meetings.messaging_channels.enterprise_mailbox_50_100gb", "full",
+         ("Enterprise Standard", "5 TiB to your pooled storage"),
+         "Google Workspace Enterprise Standard, Gmail ve Drive genelinde kullanıcı başına 5 TiB (~5,5 TB) havuzlanmış e-posta ve bulut depolaması sunar.",
+         "Google Workspace Enterprise Standard provides 5 TiB (~5.5 TB) per user of pooled storage shared across Gmail and Drive."),
+        ("google-workspace-ent", "collaboration_meetings.content_storage.per_user_1tb_cloud_drive", "full",
+         ("Enterprise Standard", "5 TiB to your pooled storage"),
+         "Google Workspace Enterprise Standard her kullanıcı lisansıyla kurumsal havuza 5 TiB Google Drive ve Gmail depolama alanı ekler.",
+         "Each Google Workspace Enterprise Standard license adds 5 TiB of pooled Google Drive and Gmail cloud storage."),
+        ("google-workspace-ent", "backup_archiving_ediscovery.archiving_ediscovery_audit.unlimited_autoexpanding_archive", "full",
+         ("Enterprise Standard", "5 TB times the number of End Users", "more storage may be available at Google's discretion upon reasonable request"),
+         "Enterprise Standard kullanıcı başına 5 TiB havuzlanmış depolama sağlar; 5+ kullanıcılı kurumlar makul taleple ek depolama isteyebilir.",
+         "Enterprise Standard pools 5 TiB per user, and customers with 5+ users may request additional storage from Google."),
+    ],
+    "https://knowledge.workspace.google.com/vault/getting-started/supported-services-and-data-types": [
+        ("google-workspace-ent", "backup_archiving_ediscovery.archiving_ediscovery_audit.ediscovery_standard_hold_export", "full",
+         ("Vault supports the following Google Workspace services", "Gmail", "Google Drive", "Search & export"),
+         "Enterprise Standard ile gelen Google Vault; Gmail, Drive, Chat ve Meet verilerinde saklama, yasal tutma (hold), arama ve dışa aktarma sağlar.",
+         "Google Vault in Enterprise Standard supports retention rules, legal holds, search, and export across Gmail, Drive, Chat, and Meet."),
+    ],
+    "https://knowledge.workspace.google.com/admin/users/archive-former-employee-accounts": [
+        ("google-workspace-ent", "backup_archiving_ediscovery.archiving_ediscovery_audit.inactive_mailbox_legal_hold", "partial",
+         ("Archive former employee accounts", "Archived User"),
+         "Ayrılan çalışanların Gmail ve Drive verilerini Google Vault'ta korumak için ücretsiz inaktif kutu yerine ücretli Archived User lisansı gerekir.",
+         "Preserving former employees' Gmail and Drive data in Vault requires paid Archived User subscriptions rather than free inactive mailboxes."),
+    ],
+    "https://support.google.com/a/answer/7061566?hl=en": [
+        ("google-workspace-ent", "backup_archiving_ediscovery.archiving_ediscovery_audit.longterm_audit_log_retention", "partial",
+         ("Admin log events data 6 months", "Vault log events Indefinite"),
+         "Google Yönetici konsolu denetim günlükleri varsayılan olarak 6 ay saklanır (Vault günlükleri süresizdir); daha uzun saklama BigQuery aktarımı gerektirir.",
+         "Google Admin audit log events retain natively for 6 months (Vault logs indefinitely); longer retention requires paid BigQuery export."),
+        ("google-workspace-ent", "ai_agents_governance.ai_security_compliance.ai_prompt_audit_ediscovery", "partial",
+         ("Gemini App log events 6 months", "Gemini for Workspace log events 6 months"),
+         "Google Yönetici konsolu, Gemini App ve Gemini for Workspace denetim olaylarını 6 ay boyunca kaydeder; tam istem içerik eDiscovery kapsamı farklıdır.",
+         "Google Admin audit logs retain Gemini App and Gemini for Workspace activity events for 6 months."),
+    ],
+    "https://support.google.com/chat/answer/14763931?hl=en": [
+        ("google-workspace-ent", "collaboration_meetings.messaging_channels.async_voice_video_clips", "full",
+         ("voice message", "Google Chat"),
+         "Google Chat, doğrudan mesajlarda ve grup alanlarında asenkron sesli ve görüntülü mesaj kaydı gönderimini destekler.",
+         "Google Chat supports recording and sending asynchronous voice and video messages in direct messages and spaces."),
+    ],
+    "https://support.google.com/docs/answer/13584759?hl=en": [
+        ("google-workspace-ent", "collaboration_meetings.content_storage.modular_collaborative_workspaces", "full",
+         ("custom building blocks", "Google Docs"),
+         "Google Docs Smart Canvas, ekip içi yeniden kullanılabilir özel yapı taşları (custom building blocks) ile modüler ortak çalışma belgeleri sunar.",
+         "Google Docs Smart Canvas provides reusable custom building blocks and interactive chips for modular collaborative workspaces."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/about-client-side-encryption": [
+        ("google-workspace-ent", "collaboration_meetings.video_events.watermarked_encrypted_meetings", "partial",
+         ("Client-side encryption", "Enterprise Plus"),
+         "Google Workspace müşteri taraflı şifreleme (CSE) toplantı ve dosya şifrelemesi Enterprise Standard'da yer almaz; Enterprise Plus gerektirir.",
+         "Google Workspace Client-Side Encryption (CSE) for meetings and files requires upgrading from Enterprise Standard to Enterprise Plus."),
+        ("google-workspace-ent", "data_security.information_protection_mpip.double_key_byok", "partial",
+         ("Client-side encryption", "external key service", "Enterprise Plus"),
+         "Müşteri kontrollü harici şifreleme anahtarı servisiyle (CSE/BYOK) şifreleme Enterprise Standard'da yoktur; Enterprise Plus sürümü gerekir.",
+         "Customer-controlled external key service encryption via Google Workspace Client-Side Encryption requires Enterprise Plus."),
+    ],
+    "https://knowledge.workspace.google.com/admin/meet-hardware/enroll-and-license-meet-hardware-devices": [
+        ("google-workspace-ent", "collaboration_meetings.video_events.conference_room_pro_mgmt", "partial",
+         ("Google Meet hardware", "license"),
+         "Google Yönetici konsolu üzerinden konferans odası cihazları yönetilebilir; ancak her oda için ayrı Google Meet Hardware lisansı satın alınmalıdır.",
+         "Google Admin console manages conference room devices, requiring a separate per-room Google Meet hardware license."),
+    ],
+    "https://knowledge.workspace.google.com/admin/meet/display-a-policy-or-notice-before-video-meetings": [
+        ("google-workspace-ent", "collaboration_meetings.video_events.custom_branded_lobby_meetings", "partial",
+         ("Display a policy or notice before video meetings", "Enterprise Standard"),
+         "Enterprise Standard, Google Meet toplantılarına katılmadan önce özelleştirilebilir kurum politikası/bildirim ekranı göstermeyi destekler.",
+         "Enterprise Standard allows admins to display a customizable pre-meeting policy or notice banner before users join Google Meet."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-from-chat-messages-and-attachments": [
+        ("google-workspace-ent", "data_security.cloud_dlp.teams_chat_channel_dlp", "partial",
+         ("Google Chat", "DLP"),
+         "Google Workspace DLP, Google Chat mesajlarını ve dosya eklerini gerçek zamanlı denetleyip engeller; Microsoft Teams kanallarını kapsamaz.",
+         "Google Workspace DLP inspects and blocks sensitive Google Chat messages and attachments natively rather than Microsoft Teams."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/custom-content-detectors": [
+        ("google-workspace-ent", "data_security.cloud_dlp.custom_sit_regex", "full",
+         ("custom content detectors", "regular expressions"),
+         "Google Workspace DLP, kelime listeleri ve RE2 düzenli ifadeleri (regex) kullanarak özel hassas veri algılayıcıları tanımlamayı destekler.",
+         "Google Workspace DLP supports custom content detectors built from word lists and RE2 regular expressions."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/how-to-use-predefined-content-detectors": [
+        ("google-workspace-ent", "data_security.cloud_dlp.named_entities_builtin", "full",
+         ("predefined content detectors", "DLP"),
+         "Google Workspace DLP; kredi kartı, pasaport, ulusal kimlik ve sağlık/finans verileri için yerleşik hazır içerik algılayıcıları içerir.",
+         "Google Workspace DLP includes built-in predefined content detectors for PII, financial numbers, and government identifiers."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/prevent-data-leaks-in-email-and-attachments-gmail-dlp": [
+        ("google-workspace-ent", "data_security.cloud_dlp.cloud_ocr_inspection", "full",
+         ("Optical Character Recognition", "JPEG, PNG"),
+         "Google Workspace DLP, optik karakter tanıma (OCR) ile JPEG, PNG, GIF ve BMP görüntü eklerindeki metinleri tarayarak veri sızıntısını önler.",
+         "Google Workspace DLP uses Optical Character Recognition (OCR) to inspect text inside JPEG, PNG, GIF, and BMP image attachments."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/combine-dlp-rules-with-context-aware-access-conditions": [
+        ("google-workspace-ent", "data_security.cloud_dlp.adaptive_policy_scopes", "full",
+         ("Context-Aware Access", "data protection rules"),
+         "Google Workspace, veri koruma (DLP) kurallarını örgütsel birimler, gruplar ve Context-Aware Access cihaz/konum koşullarıyla birleştirir.",
+         "Google Workspace combines DLP data protection rules with organizational units, groups, and Context-Aware Access conditions."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome": [
+        ("google-workspace-ent", "data_security.endpoint_dlp.browser_upload_restriction", "partial",
+         ("Chrome Enterprise Premium", "DLP"),
+         "Google Workspace DLP kuralları Chrome tarayıcıda dosya yükleme/indirmeyi denetler; tam kapsamlı tarayıcı DLP için Chrome Enterprise Premium gerekir.",
+         "Workspace DLP governs file uploads and downloads in Chrome; full real-time browser DLP requires Chrome Enterprise Premium."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/dlp-disable-download-print-copy": [
+        ("google-workspace-ent", "data_security.endpoint_dlp.printer_clipboard_block", "partial",
+         ("downloading, printing, or copying", "Google Drive"),
+         "Google Drive ve Chrome DLP kuralları hassas dosyaların indirilmesini, yazdırılmasını ve kopyalanmasını kısıtlar; yerel OS uygulamalarını kapsamaz.",
+         "Google Drive and Chrome DLP rules restrict downloading, printing, and copying sensitive files in Drive/Chrome rather than OS-wide native apps."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/investigate-and-take-action-on-suspicious-files": [
+        ("google-workspace-ent", "data_security.endpoint_dlp.endpoint_evidence_collection", "partial",
+         ("Evidence Locker", "Chrome Enterprise Premium"),
+         "Chrome Enterprise Premium eklentisindeki Evidence Locker, Chrome'da DLP kuralını tetikleyen şüpheli dosyaları Cloud Storage kanıt kasasında saklar.",
+         "Evidence Locker in the Chrome Enterprise Premium add-on archives suspicious uploaded, downloaded, or printed Chrome files in Cloud Storage."),
+    ],
+    "https://knowledge.workspace.google.com/admin/apps/setting-up-sso": [
+        ("google-workspace-ent", "identity_zero_trust.workforce_iam_ca.cloud_sso_oidc_saml", "full",
+         ("Google Workspace supports both SAML-based and OIDC-based SSO", "SSO profiles"),
+         "Google Workspace, hem kimlik sağlayıcı (IdP) hem hizmet sağlayıcı (SP) olarak kurumsal SAML 2.0 ve OIDC tek oturum açmayı (SSO) destekler.",
+         "Google Workspace supports enterprise SAML 2.0 and OIDC Single Sign-On with configurable SSO profiles per OU or group."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access": [
+        ("google-workspace-ent", "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access", "full",
+         ("Context-Aware Access", "Enterprise Standard"),
+         "Enterprise Standard'da yerleşik Context-Aware Access; cihaz güvenlik durumu, işletim sistemi sürümü ve IP adresine göre koşullu erişim uygular.",
+         "Context-Aware Access in Enterprise Standard enforces conditional access based on device compliance posture, OS version, and IP subnet."),
+    ],
+    "https://support.google.com/accounts/answer/13548313?hl=en": [
+        ("google-workspace-ent", "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys", "full",
+         ("passkey", "Sign in with a passkey"),
+         "Google hesapları ve Google Workspace kullanıcıları, parola yerine kimlik avına dirençli FIDO2 geçiş anahtarları (passkeys) ile oturum açabilir.",
+         "Google Workspace accounts support passwordless, phishing-resistant sign-in using FIDO2 passkeys and hardware security keys."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification": [
+        ("google-workspace-ent", "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup", "full",
+         ("2-Step Verification", "security keys"),
+         "Google Yönetici konsolu, örgütsel birim veya grup bazında yalnızca donanım güvenlik anahtarına (Security Key) izin veren güçlü 2SV zorunluluğu tanımlar.",
+         "Google Admin console enforces granular 2-Step Verification policies per OU or group, including security-key-only authentication strength."),
+    ],
+    "https://knowledge.workspace.google.com/admin/devices/compare-mobile-management-features": [
+        ("google-workspace-ent", "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod", "full",
+         ("Advanced mobile management", "Enterprise Standard"),
+         "Enterprise Standard içindeki gelişmiş mobil yönetim; Android iş profili, iOS uygulama yönetimi, parola politikası ve kurumsal veri silme sağlar.",
+         "Advanced mobile management in Enterprise Standard provides Android Work Profile, iOS app management, passcode policies, and selective corporate wipe."),
+    ],
+    "https://support.google.com/a/answer/9541083?hl=en": [
+        ("google-workspace-ent", "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch", "partial",
+         ("With Windows device management, you can configure and manage enrolled devices", "Manage automatic updates for Windows", "Enable BitLocker encryption"),
+         "Google Windows cihaz yönetimi tek kullanıcılı Windows 10/11 cihazlarda BitLocker ve Windows otomatik güncellemelerini yönetir; halka bazlı Autopatch geri alma sunmaz.",
+         "Google Windows device management configures BitLocker and Windows automatic updates on single-user Windows 10/11 PCs, without Autopatch ring rollback."),
+        ("google-workspace-ent", "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning", "partial",
+         ("When you enable Windows device management and install GCPW on a device, the device is automatically enrolled in Windows device management", "Windows 10 and 11"),
+         "Google Credential Provider for Windows (GCPW) kurulu Windows 10/11 cihazlar Google oturumuyla otomatik kaydedilir; ancak fabrika çıkışı OEM Autopilot değildir.",
+         "Windows 10/11 PCs with Google Credential Provider for Windows (GCPW) auto-enroll on sign-in, though pre-installing GCPW is required unlike OEM Autopilot."),
+    ],
+    "https://support.google.com/docs/answer/14206696?hl=en": [
+        ("google-workspace-ent", "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting", "partial",
+         ("Collaborate with Gemini in Google Docs", "Summarize your files from Google Drive and emails from Gmail"),
+         "Yerleşik Gemini yan paneli Google Docs, Sheets, Slides ve Gmail içinde metin/tablo üretir; yerel masaüstü Microsoft Word/Excel uygulamalarında çalışmaz.",
+         "Embedded Gemini side panels draft and analyze content inside Google Docs, Sheets, Slides, and Gmail rather than desktop Microsoft Office apps."),
+        ("google-workspace-ent", "ai_agents_governance.enterprise_ai_assistants.graph_grounded_work_assistant", "full",
+         ("Collaborate with Gemini in Google Docs", "Summarize your files from Google Drive and emails from Gmail"),
+         "Google Workspace içi Gemini, kullanıcının yetkili olduğu Google Drive belgelerini ve Gmail e-postalarını kaynak alarak özet ve içerik üretir.",
+         "Gemini in Google Workspace grounds responses and summaries in the user's authorized Google Drive files and Gmail messages."),
+    ],
+    "https://support.google.com/meet/answer/14754931?hl=en": [
+        ("google-workspace-ent", "ai_agents_governance.enterprise_ai_assistants.meeting_recap_action_items", "full",
+         ("Take notes for me", "Google Docs"),
+         "Google Meet içindeki 'Take notes for me' özelliği, toplantı özetlerini ve aksiyon maddelerini otomatik çıkarıp Google Docs belgesine kaydeder.",
+         "Google Meet 'Take notes for me' automatically captures meeting recaps and action items into a shared Google Docs notes document."),
+    ],
+    "https://knowledge.workspace.google.com/admin/security/about-dlp-for-gemini": [
+        ("google-workspace-ent", "ai_agents_governance.ai_security_compliance.inline_prompt_dlp_block", "full",
+         ("DLP", "Gemini"),
+         "Google Workspace Gemini DLP koruması, DLP kurallarıyla engellenen hassas Google Drive içeriklerinin Gemini yan panelinde işlenmesini önler.",
+         "Google Workspace DLP for Gemini blocks Workspace Gemini side panels from summarizing or accessing Drive files restricted by DLP policies."),
+    ],
+    "https://support.google.com/a/answer/13127870?hl=en": [
+        ("google-workspace-ent", "data_security.information_protection_mpip.manual_sensitivity_labels", "full",
+         ("Teach your users how to apply Drive classification labels", "Teach your users how to apply Gmail classification labels"),
+         "Google Workspace yöneticileri sınıflandırma etiketleri oluşturabilir; kullanıcılar Drive dosyalarına ve Gmail iletilerine hassasiyet etiketi uygulayabilir.",
+         "Google Workspace admins define classification labels that users can manually apply to Google Drive files and Gmail messages."),
+        ("google-workspace-ent", "data_security.information_protection_mpip.default_mandatory_labeling", "full",
+         ("Apply Default classification labels to new files automatically", "Set up automatic labeling for Drive"),
+         "Google Drive'da yeni oluşturulan dosyalara varsayılan sınıflandırma etiketlerinin (Default classification labels) otomatik atanması desteklenir.",
+         "Google Workspace supports applying Default classification labels automatically to newly created Google Drive files."),
+        ("google-workspace-ent", "data_security.information_protection_mpip.service_at_rest_auto_labeling", "full",
+         ("Apply classification labels to Drive files automatically with DLP rules", "Automatically apply labels to messages in Gmail"),
+         "Veri koruma (DLP) kuralları, içerik taramasına göre Google Drive dosyalarına ve Gmail iletilerine otomatik sınıflandırma etiketi atayabilir.",
+         "Workspace DLP rules automatically apply classification labels to Google Drive files and Gmail messages when sensitive content is detected."),
+    ],
     "https://www.jamf.com/products/jamf-pro/": [
         ("jamf-pro", "uem_vdi_remote.unified_endpoint_mgmt.deep_apple_macos_declarative", "full",
          ("Jamf Pro", "Zero-touch deployment", "Provision Mac, iPhone, iPad or Apple TV"),
          "Jamf Pro; Mac, iPhone, iPad ve Apple TV için el değmeden kurulum (zero-touch), Blueprints, profil ve betik tabanlı derin Apple yönetimi sunar.",
          "Jamf Pro delivers zero-touch deployment, Blueprints, configuration profiles, and scripts for Mac, iPhone, iPad, and Apple TV."),
+        ("jamf-pro", "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning", "partial",
+         ("Jamf Pro", "Zero-touch deployment", "Provision Mac, iPhone, iPad or Apple TV"),
+         "Jamf Pro; Mac, iPhone, iPad ve Apple TV cihazlarını Apple Automated Device Enrollment ile el değmeden kurar; Windows Autopilot'u kapsamaz.",
+         "Jamf Pro provides hands-free zero-touch provisioning for Mac, iPhone, iPad, and Apple TV; Windows Autopilot is out of scope."),
+        ("jamf-pro", "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod", "partial",
+         ("Jamf Pro", "including BYOD", "app installations, and restrictions across all your Apple devices"),
+         "Jamf Pro, kurumsal ve kişisel (BYOD) Apple cihazlarında uygulama dağıtımı ve kısıtlama politikaları uygular; Android/Windows MAM içermez.",
+         "Jamf Pro manages BYOD enrollment, app installations, and restrictions across Apple devices, excluding Android and Windows MAM."),
+    ],
+    "https://www.ninjaone.com/patch-management/": [
+        ("ninjaone-rmm", "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog", "full",
+         ("NinjaOne Autonomous Patch Management", "8,800+ applications", "Windows , macOS , Linux"),
+         "NinjaOne Autonomous Patch Management; Windows, macOS, Linux ve 8.800'den fazla üçüncü parti uygulamayı otomatik olarak yamalar.",
+         "NinjaOne Autonomous Patch Management automatically prioritizes and deploys patches across Windows, macOS, Linux, and 8,800+ applications."),
+        ("ninjaone-rmm", "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch", "partial",
+         ("NinjaOne Autonomous Patch Management", "Windows , macOS , Linux", "Intelligent automation and policies deliver timely updates"),
+         "NinjaOne politika tabanlı otomasyonla Windows, macOS ve Linux işletim sistemi güncellemelerini dağıtır; RMM ajanıyla çalışır.",
+         "NinjaOne automates OS update policies and deployment across Windows, macOS, and Linux endpoints via its RMM agent."),
+    ],
+    "https://www.okta.com/products/single-sign-on/": [
+        ("okta-zscaler-stack", "identity_zero_trust.workforce_iam_ca.cloud_sso_oidc_saml", "full",
+         ("Okta Integration Network", "8,000+ pre-built integrations", "Unify all existing directories (AD, LDAP, HR)"),
+         "Okta Single Sign-On; AD, LDAP ve İK dizinlerini birleştirerek 8.000'den fazla hazır entegrasyonla bulut ve kurum içi uygulamalara SSO sağlar.",
+         "Okta Single Sign-On unifies AD, LDAP, and HR directories with 8,000+ pre-built integrations across cloud and on-premises apps."),
+    ],
+    "https://www.okta.com/products/adaptive-multi-factor-authentication/": [
+        ("okta-zscaler-stack", "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys", "full",
+         ("Okta FastPass", "FIDO2 WebAuthn authenticators", "Smart cards"),
+         "Okta Adaptive MFA; Okta FastPass, FIDO2 WebAuthn geçiş anahtarları ve PIV/CAC akıllı kartlarıyla kimlik avına dirençli doğrulama sunar.",
+         "Okta Adaptive MFA supports phishing-resistant authentication with Okta FastPass, FIDO2 WebAuthn authenticators, and PIV/CAC smart cards."),
+        ("okta-zscaler-stack", "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access", "full",
+         ("enforce device compliance with extensible, real-time posture checks", "Deny access to Okta-protected resources based on failing device conditions"),
+         "Okta Adaptive MFA, kimlik doğrulama sırasında gerçek zamanlı cihaz güvenlik durumu denetimi yaparak uyumsuz cihazların erişimini engeller.",
+         "Okta Adaptive MFA evaluates real-time device security posture during sign-in and blocks access from non-compliant devices."),
+        ("okta-zscaler-stack", "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup", "full",
+         ("requiring step-up authentication only for sensitive apps and scenarios", "contextual access policies"),
+         "Okta bağlamsal erişim politikaları; ağ, konum ve uygulama hassasiyetine göre kademeli (step-up) kimlik doğrulama uygular.",
+         "Okta contextual access policies enforce step-up authentication specifically for sensitive applications and high-risk scenarios."),
+        ("okta-zscaler-stack", "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection", "full",
+         ("Okta ThreatInsight to block suspicious IP addresses automatically", "user behavior"),
+         "Okta Adaptive MFA ve ThreatInsight, kullanıcı davranışını analiz eder ve şüpheli IP adreslerinden gelen oturum girişimlerini otomatik engeller.",
+         "Okta Adaptive MFA and ThreatInsight evaluate user behavior and automatically block sign-in attempts from suspicious IP addresses."),
     ],
     "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/": [
         ("mimecast-email-sec", "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation", "full",
@@ -1011,6 +1273,14 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         target = sources.get(url, {})
         if not target.get("ok"):
             continue
+        if url in MULTI_PILOTS and target.get("cleaned_text") and target.get("content_usage") != "metadata_link_only":
+            for key, fact in verify_multi_pilots(target, copyright_guard):
+                if fact:
+                    facts[key] = fact
+                else:
+                    if key in facts and facts[key]["verificationMethod"] == "source-rule":
+                        del facts[key]
+                    quarantined.append({"productId": key[0], "capabilityNodeId": key[1], "officialSourceUrl": url, "reason": "source-rule-no-longer-matches"})
         if url in PILOTS:
             if not target.get("cleaned_text") or target.get("content_usage") == "metadata_link_only":
                 continue
@@ -1023,14 +1293,6 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             if key in facts and facts[key]["verificationMethod"] == "source-rule":
                 del facts[key]
             quarantined.append({"productId": product_id, "capabilityNodeId": node_id, "officialSourceUrl": url, "reason": "source-rule-no-longer-matches"})
-        if url in MULTI_PILOTS and target.get("cleaned_text") and target.get("content_usage") != "metadata_link_only":
-            for key, fact in verify_multi_pilots(target, copyright_guard):
-                if fact:
-                    facts[key] = fact
-                else:
-                    if key in facts and facts[key]["verificationMethod"] == "source-rule":
-                        del facts[key]
-                    quarantined.append({"productId": key[0], "capabilityNodeId": key[1], "officialSourceUrl": url, "reason": "source-rule-no-longer-matches"})
         # Shared sources cannot establish a specific product without an explicit binding.
         if len(product_ids) != 1 or target.get("content_usage") == "metadata_link_only":
             continue
