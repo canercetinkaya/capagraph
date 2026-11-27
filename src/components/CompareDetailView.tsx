@@ -265,6 +265,9 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           >
                             Learn ↗
                           </a>
+                          {sf.microsoftRuleNote && (
+                            <span className="cell-note-preview">{sf.microsoftRuleNote[dataLocale]}</span>
+                          )}
                         </td>
                       </tr>
                     </React.Fragment>

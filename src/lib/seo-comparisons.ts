@@ -78,6 +78,7 @@ export function buildComparisonModelBySlug(slug: string) {
         addonNames: [...new Set(addons)].join(" / "),
         separateSku: row.separateSku,
         microsoftDocUrl: row.microsoftDocUrl,
+        microsoftRuleNote: row.ruleNote,
       };
     });
 

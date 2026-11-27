@@ -145,7 +145,8 @@ ONTOLOGY_SPEC = [
                 "name": {"tr": "Algılama, Yanıt & Tehdit Avcılığı (EDR/XDR)", "en": "Detection, Response & Hunting"},
                 "nodes": [
                     ("behavioral_edr_timeline", "Süreç Ağacı & 6 Aylık Davranışsal EDR Zaman Çizelgesi", "Process Tree & Historical EDR Timeline", ["WINDEFATP"]),
-                    ("live_remote_response_shell", "Ağdan İzole Etme & Canlı Uzak Komut Kabuğu (RTR)", "Host Isolation & Live Remote Response Shell", ["WINDEFATP"]),
+                    ("device_network_isolation", "Cihazı Ağdan İzole Etme", "Device Network Isolation", ["MDE_LITE"]),
+                    ("interactive_remote_shell", "Etkileşimli Uzaktan Kabuk", "Interactive Remote Shell", ["WINDEFATP"]),
                     ("automated_investigation_air", "Uyarıları Otomatik İnceleme ve Zararlı Artefakt Temizliği", "Automated Endpoint Investigation & Remediation", ["WINDEFATP"]),
                     ("advanced_threat_hunting_query", "Sorgu Tabanlı Proaktif Tehdit Avcılığı (KQL / SPL)", "Query-Based Proactive Threat Hunting", ["WINDEFATP"]),
                     ("cross_os_linux_mobile_edr", "Linux Sunucu, macOS, iOS ve Android Tam EDR Kapsamı", "Linux Server, macOS, iOS & Android EDR", ["WINDEFATP"]),

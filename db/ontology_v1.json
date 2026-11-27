@@ -1,12 +1,12 @@
 {
   "platform": "Capagraph",
   "ontologyVersion": "1.0.0",
-  "generatedAt": "2026-11-24T18:36:33.651367+00:00",
+  "generatedAt": "2026-11-27T16:00:25.431438+00:00",
   "stats": {
     "domains": 12,
     "subcategories": 30,
-    "atomicCapabilityNodes": 195,
-    "totalOntologyGraphNodes": 237
+    "atomicCapabilityNodes": 196,
+    "totalOntologyGraphNodes": 238
   },
   "domains": [
     {
@@ -37,7 +37,7 @@
         "en": "Endpoint Security (EPP, EDR, XDR)"
       },
       "groupCount": 3,
-      "capabilityNodeCount": 21
+      "capabilityNodeCount": 22
     },
     {
       "order": 4,
@@ -1414,7 +1414,7 @@
       ]
     },
     {
-      "id": "endpoint_security.edr_xdr_hunting.live_remote_response_shell",
+      "id": "endpoint_security.edr_xdr_hunting.device_network_isolation",
       "domain": "endpoint_security",
       "domainName": {
         "tr": "Uç Nokta Güvenliği (EPP, EDR, XDR)",
@@ -1426,8 +1426,28 @@
         "en": "Detection, Response & Hunting"
       },
       "name": {
-        "tr": "Ağdan İzole Etme & Canlı Uzak Komut Kabuğu (RTR)",
-        "en": "Host Isolation & Live Remote Response Shell"
+        "tr": "Cihazı Ağdan İzole Etme",
+        "en": "Device Network Isolation"
+      },
+      "microsoftServicePlanHints": [
+        "MDE_LITE"
+      ]
+    },
+    {
+      "id": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "domain": "endpoint_security",
+      "domainName": {
+        "tr": "Uç Nokta Güvenliği (EPP, EDR, XDR)",
+        "en": "Endpoint Security (EPP, EDR, XDR)"
+      },
+      "group": "edr_xdr_hunting",
+      "groupName": {
+        "tr": "Algılama, Yanıt & Tehdit Avcılığı (EDR/XDR)",
+        "en": "Detection, Response & Hunting"
+      },
+      "name": {
+        "tr": "Etkileşimli Uzaktan Kabuk",
+        "en": "Interactive Remote Shell"
       },
       "microsoftServicePlanHints": [
         "WINDEFATP"

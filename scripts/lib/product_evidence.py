@@ -14,6 +14,10 @@ DISPOSITION = "backup_archiving_ediscovery.archiving_ediscovery_audit.records_di
 SHARED_CHANNELS = "collaboration_meetings.messaging_channels.external_b2b_shared_channels"
 REMOTE = "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote"
 LEVELS = {"full", "partial", "none"}
+DEVICE_ISOLATION = "endpoint_security.edr_xdr_hunting.device_network_isolation"
+INTERACTIVE_SHELL = "endpoint_security.edr_xdr_hunting.interactive_remote_shell"
+RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
+ENDPOINT_RESPONSE_SCOPE = 2
 EXTRACTION_VERSION = 1
 DOCUMENT_BUDGET = 10000
 
@@ -185,7 +189,7 @@ PILOTS = {
         "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
     ),
     "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment": (
-        "paloalto-cortex-xdr", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        "paloalto-cortex-xdr", DEVICE_ISOLATION, "partial",
         ("Isolate an endpoint from your network", "Windows only", "communicate only with Cortex XDR"),
         "Cortex XDR güvenlik açığı iyileştirme akışında Windows cihazını izole edebilir. Bu akışta ajan yalnızca Cortex XDR ile iletişim kurar.",
         "The Cortex XDR vulnerability remediation workflow supports Windows device isolation, allowing the agent to communicate only with Cortex XDR.",
@@ -197,10 +201,10 @@ PILOTS = {
         "The Cortex XDR licensing guide lists next-generation antivirus under Enterprise Runtime Security.",
     ),
     "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm": (
-        "checkpoint-harmony-endpoint", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
-        ("Harmony Endpoint Administrator Portal", "Isolate Computer Yes Yes No", "Remote Command Yes Yes Yes"),
-        "Harmony Endpoint R81.10 yönetim kılavuzu, işletim sistemi kapsamı farklı olan cihaz izolasyonu ve uzaktan komut işlemlerini listeler.",
-        "Harmony Endpoint R81.10 documents device isolation and remote command actions with differing operating system coverage.",
+        "checkpoint-harmony-endpoint", DEVICE_ISOLATION, "partial",
+        ("Harmony Endpoint Administrator Portal", "Windows macOS Linux", "Isolate Computer Yes Yes No"),
+        "Harmony Endpoint R81.10, Windows ve macOS için cihaz izolasyonunu listeler. Bu eylem Linux için listelenmez.",
+        "Harmony Endpoint R81.10 lists device isolation for Windows and macOS and marks it unavailable for Linux.",
     ),
     "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Test_Plans_and_Resources.htm": (
         "checkpoint-harmony-endpoint", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
@@ -215,10 +219,47 @@ PILOTS = {
         "Harmony Endpoint Threat Hunting queries events from managed endpoints and requires a Check Point Portal tenant in a supported region.",
     ),
     "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf": (
-        "crowdstrike-falcon", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "full",
-        ("Falcon Insight XDR", "Real Time Response (RTR)", "containing a host under attack"),
-        "Falcon Insight XDR, korunan cihazlar için ağ izolasyonunu ve Falcon Real Time Response ile uzaktan müdahaleyi belgeler.",
-        "Falcon Insight XDR documents network containment and remote response through Falcon Real Time Response on protected hosts.",
+        "crowdstrike-falcon", DEVICE_ISOLATION, "full",
+        ("Falcon Insight XDR", "containing a host under attack"),
+        "Falcon Insight XDR, Falcon tarafından korunan cihazlar için ağ izolasyonu sağlar.",
+        "Falcon Insight XDR supports network containment for Falcon-protected hosts.",
+    ),
+    "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/": (
+        "crowdstrike-falcon", INTERACTIVE_SHELL, "full",
+        ("Falcon Insight XDR", "Real Time Response (RTR)", "direct system access"),
+        "Falcon Insight XDR, Real Time Response ile korunan uç noktaya doğrudan erişim sunar.",
+        "Falcon Insight XDR provides direct endpoint access through Real Time Response.",
+    ),
+    "https://help.eset.com/protect_cloud/en-US/terminal.html": (
+        "eset-protect-enterprise", INTERACTIVE_SHELL, "full",
+        ("Terminal supports remote access to", "ESET PROTECT Enterprise subscription or higher",
+         "ESET Management Agent version 13.3 and later"),
+        "ESET PROTECT Terminal, Windows, Linux ve macOS için uzaktan erişim sunar. Enterprise veya üstü abonelik ve Management Agent 13.3+ gerekir.",
+        "ESET PROTECT Terminal supports remote access on Windows, Linux, and macOS. It requires Enterprise or higher and Management Agent 13.3+.",
+    ),
+    "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/GlobalSettings/AccessControl/Roles/AdministrationRoles/AdminRolesInterceptXEDR/index.html": (
+        "sophos-intercept-x", DEVICE_ISOLATION, "full",
+        ("Administration roles for Sophos XDR", "Isolate and un-isolate devices"),
+        "Sophos XDR’da yetkili yönetici cihazları izole edebilir ve izolasyonu kaldırabilir.",
+        "Authorized Sophos XDR administrators can isolate devices and remove their isolation.",
+    ),
+    "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/ThreatAnalysisCenter/LiveResponse/index.html": (
+        "sophos-intercept-x", INTERACTIVE_SHELL, "full",
+        ("You must have Sophos EDR, XDR, or MDR", "Live Response"),
+        "Sophos Live Response bilgisayarlara uzaktan oturum açabilir. Sophos EDR, XDR veya MDR gerekir.",
+        "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation": (
+        "fortinet-fortiedr", DEVICE_ISOLATION, "full",
+        ("FortiEDR Collector", "Isolate device"),
+        "FortiEDR 7.2.5, FortiEDR Collector yönetiminde ayrı bir cihaz izolasyonu eylemi sunar.",
+        "FortiEDR 7.2.5 provides a dedicated device isolation action for FortiEDR Collectors.",
+    ),
+    "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html": (
+        "bitdefender-gravityzone", DEVICE_ISOLATION, "full",
+        ("Disconnects the selected endpoint from the network", "allowing communication only with GravityZone"),
+        "GravityZone olay müdahalesinde uç noktayı ağdan izole ederek yalnızca GravityZone iletişimine izin verebilir.",
+        "GravityZone incident response can isolate an endpoint while retaining its connection to GravityZone.",
     ),
     "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ConfigureDeviceControl/index.html": (
         "sophos-intercept-x", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
@@ -227,16 +268,16 @@ PILOTS = {
         "Sophos Peripheral Control can apply removable-storage exemptions by Model ID or Instance ID.",
     ),
     "https://help.eset.com/protect_cloud/en-US/ct_isolate_computer.html": (
-        "eset-protect-enterprise", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        "eset-protect-enterprise", DEVICE_ISOLATION, "full",
         ("The Isolate Computer From Network task", "ESET Endpoint Security for macOS version 8 and later",
          "ESET Endpoint Antivirus for Linux version 12 and later"),
-        "ESET PROTECT ağ izolasyonu sağlar. macOS için Endpoint Security 8+, Linux için Endpoint Antivirus veya Server Security 12+ gerekir. Bu belge izolasyonu kapsar.",
-        "ESET PROTECT documents network isolation. macOS requires Endpoint Security 8+ and Linux requires Endpoint Antivirus or Server Security 12+. The source documents isolation.",
+        "ESET PROTECT ağ izolasyonu sağlar. macOS için Endpoint Security 8+, Linux için Endpoint Antivirus veya Server Security 12+ gerekir. Windows istemci ve sunucu ürünleri de desteklenir.",
+        "ESET PROTECT documents network isolation. macOS requires Endpoint Security 8+ and Linux requires Endpoint Antivirus or Server Security 12+. Windows endpoint and server products are supported.",
     ),
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/423495/fortiedr-connect": (
-        "fortinet-fortiedr", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        "fortinet-fortiedr", INTERACTIVE_SHELL, "partial",
         ("FortiEDR Connect", "Windows operating system through a remote Shell connection"),
-        "FortiEDR 7.2.5, FortiEDR Connect ile korunan Windows uç noktalarına uzaktan kabuk erişimi sağlar. Bu belge uzaktan kabuk bileşenini kapsar.",
+        "FortiEDR 7.2.5, FortiEDR Connect ile korunan Windows uç noktalarına uzaktan kabuk erişimi sağlar.",
         "FortiEDR 7.2.5 documents remote shell access to protected Windows endpoints through FortiEDR Connect.",
     ),
     "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/575440/playbook-policy-actions": (
@@ -246,7 +287,7 @@ PILOTS = {
         "FortiEDR 7.2.5 Playbooks can isolate devices and delete files based on cloud-service event classification. This documents the response part of the feature.",
     ),
     "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html": (
-        "bitdefender-gravityzone", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        "bitdefender-gravityzone", INTERACTIVE_SHELL, "partial",
         ("A Bitdefender product that includes EDR or XDR", "Remote Shell add-on license", "interactive shell"),
         "GravityZone uzaktan kabuk için EDR veya XDR içeren bir lisansla birlikte Remote Shell eklenti lisansını şart koşar.",
         "GravityZone remote shell requires a product with EDR or XDR and a Remote Shell add-on license.",
@@ -448,6 +489,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     quarantined = []
     for f in prior.get("facts", []):
         product_id, url, node_id = (f.get(k) for k in ("productId", "officialSourceUrl", "capabilityNodeId"))
+        if node_id == RETIRED_RESPONSE_NODE:
+            continue
         target = sources.get(url, {})
         product_ids = bindings.get(url, set())
         if product_id not in product_ids or not target.get("ok") or f.get("sourceSha256") != target.get("sha256"):
@@ -495,6 +538,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         needs_review = (
             old.get("checkedHash") != target["sha256"]
             or old.get("checkedAt", "") <= expires_before
+            or (DEVICE_ISOLATION in feature_sets.get(product_id, {})
+                and old.get("endpointResponseScope") != ENDPOINT_RESPONSE_SCOPE)
             or (old.get("extractionVersion") != EXTRACTION_VERSION
                 and url not in covered_source_urls)
         )
@@ -531,6 +576,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         provider_used = provider
         checks[url].update(checkedHash=target["sha256"], checkedAt=now.isoformat(),
                            extractionVersion=EXTRACTION_VERSION, **counts)
+        if DEVICE_ISOLATION in feature_sets[product_id]:
+            checks[url]["endpointResponseScope"] = ENDPOINT_RESPONSE_SCOPE
         rejected = counts.get("preCriticRejected", 0) + counts.get("criticRejected", 0)
         if rejected:
             quarantined.append({"productId": product_id, "officialSourceUrl": url,
