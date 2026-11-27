@@ -128,6 +128,9 @@ export interface UiDictionary {
     detailFeatureTable: string;
     detailFaq: string;
     evidenceUnverified: string;
+    coverageLabel: string;
+    coverageEmpty: string;
+    coveragePartial: string;
     evidenceExplanation: string;
     evidenceSource: string;
     noCounterpart: string;
@@ -235,6 +238,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Atomic Sub-Feature & Service Plan Parity",
       detailFaq: "Architecture & Licensing FAQ",
       evidenceUnverified: "Unverified",
+      coverageLabel: "Verified features",
+      coverageEmpty: "No feature in this view has enough evidence for a decision.",
+      coveragePartial: "Use verified rows for decisions. Evidence is missing for the remaining rows.",
       evidenceExplanation: "Unverified means available sources do not establish support for this exact product and feature.",
       evidenceSource: "Evidence",
       noCounterpart: "No directly mapped Microsoft 365 SKU",
@@ -340,6 +346,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Alt-Özellik & Service Plan Karşılaştırması",
       detailFaq: "Mimari & Lisanslama SSS",
       evidenceUnverified: "Doğrulanamadı",
+      coverageLabel: "Doğrulanan özellikler",
+      coverageEmpty: "Bu görünümde karar vermek için yeterli kanıtı olan özellik bulunmuyor.",
+      coveragePartial: "Karar için doğrulanan satırları kullanın. Diğer satırlarda kanıt eksik.",
       evidenceExplanation: "Doğrulanamadı etiketi, mevcut kaynakların bu ürün ve özelliğe özel desteği doğrulamadığını gösterir.",
       evidenceSource: "Kanıt",
       noCounterpart: "Doğrudan eşlenen Microsoft 365 SKU’su yok",
@@ -445,6 +454,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Unterfunktionen & Service-Plan-Abgleich",
       detailFaq: "Architektur- & Lizenz-FAQ",
       evidenceUnverified: "Nicht verifiziert",
+      coverageLabel: "Verifizierte Funktionen",
+      coverageEmpty: "Für keine Funktion in dieser Ansicht liegen ausreichende Nachweise vor.",
+      coveragePartial: "Stützen Sie Entscheidungen auf verifizierte Zeilen. Für die übrigen Zeilen fehlen Nachweise.",
       evidenceExplanation: "Die verfügbaren Quellen belegen die Unterstützung für dieses Produkt und diese Funktion nicht eindeutig.",
       evidenceSource: "Nachweis",
       noCounterpart: "Keine direkt zugeordnete Microsoft-365-SKU",
@@ -550,6 +562,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Comparaison des Sous-Fonctions & Service Plans",
       detailFaq: "FAQ Architecture & Licences",
       evidenceUnverified: "Non vérifié",
+      coverageLabel: "Fonctionnalités vérifiées",
+      coverageEmpty: "Aucune fonctionnalité de cette vue ne dispose de preuves suffisantes pour prendre une décision.",
+      coveragePartial: "Appuyez vos décisions sur les lignes vérifiées. Les autres lignes manquent de preuves.",
       evidenceExplanation: "Les sources disponibles ne permettent pas de confirmer la prise en charge de cette fonctionnalité pour ce produit précis.",
       evidenceSource: "Source probante",
       noCounterpart: "Aucune référence Microsoft 365 directement associée",
@@ -655,6 +670,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Paridad de Subfunciones y Service Plans",
       detailFaq: "Preguntas Frecuentes de Arquitectura",
       evidenceUnverified: "Sin verificar",
+      coverageLabel: "Funciones verificadas",
+      coverageEmpty: "Ninguna función de esta vista tiene evidencia suficiente para tomar una decisión.",
+      coveragePartial: "Use las filas verificadas para decidir. Faltan pruebas en las demás filas.",
       evidenceExplanation: "Las fuentes disponibles no confirman la compatibilidad de este producto con esta función concreta.",
       evidenceSource: "Evidencia",
       noCounterpart: "Sin SKU de Microsoft 365 directamente asociado",
@@ -760,6 +778,9 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailFeatureTable: "Paridade de Subrecursos e Service Plans",
       detailFaq: "Perguntas Frequentes de Arquitetura",
       evidenceUnverified: "Não verificado",
+      coverageLabel: "Recursos verificados",
+      coverageEmpty: "Nenhum recurso nesta visualização tem evidências suficientes para uma decisão.",
+      coveragePartial: "Use as linhas verificadas para decidir. Faltam evidências nas demais linhas.",
       evidenceExplanation: "As fontes disponíveis não confirmam o suporte deste produto a esse recurso específico.",
       evidenceSource: "Fonte de comprovação",
       noCounterpart: "Sem SKU do Microsoft 365 diretamente associado",

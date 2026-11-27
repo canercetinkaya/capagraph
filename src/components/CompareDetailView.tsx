@@ -68,13 +68,14 @@ export default function CompareDetailView({ model, totalCount }: Props) {
       </div>
 
       <div className="kpi-strip">
-        <div className="kpi-box optimal">
-          <span className="kpi-label">{t.compare.detailRelationship}</span>
+        <div className="kpi-box">
+          <span className="kpi-label">{t.compare.coverageLabel}</span>
           <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
-            {isTr ? model.relationshipLabelTr : model.relationshipLabelEn}
+            {verifiedSubCount}/{model.relevantSubFeatures.length}
           </span>
           <span className="kpi-note">
-            {isTr ? model.categoryLabelTr : model.categoryLabelEn}
+            {verifiedSubCount === 0 ? t.compare.coverageEmpty
+              : verifiedSubCount < model.relevantSubFeatures.length ? t.compare.coveragePartial : null}
           </span>
         </div>
 
@@ -82,9 +83,6 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           <span className="kpi-label">{t.compare.detailCounterpart}</span>
           <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
             {model.counterpartSkuName ?? t.compare.noCounterpart}
-          </span>
-          <span className="kpi-note">
-            {t.compare.detailVerified}: {competitor.lastVerified}
           </span>
         </div>
 
@@ -101,9 +99,6 @@ export default function CompareDetailView({ model, totalCount }: Props) {
             >
               {competitor.vendor} ↗
             </a>
-          </span>
-          <span className="kpi-note">
-            {isTr ? "Son doğrulama" : "Verified"}: {competitor.lastVerified}
           </span>
         </div>
       </div>
@@ -305,11 +300,10 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                     <strong>{row.name[dataLocale]}</strong>
                   </td>
                   <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
-                    <span className={`status-tag ${row.competitorLevel}`}>
-                      {formatBadge(row.competitorLevel)}
-                    </span>
                     <span className="cell-note-preview">
-                      {row.competitorNote?.[dataLocale]}
+                      {row.coverage.total > 0
+                        ? `${t.compare.coverageLabel} · ${row.coverage.verified}/${row.coverage.total}`
+                        : t.compare.evidenceUnverified}
                     </span>
                   </td>
                   <td>

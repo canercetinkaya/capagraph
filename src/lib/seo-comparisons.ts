@@ -5,7 +5,6 @@ import {
   type CompetitorProduct,
   type LocalizedText,
   M365_SKUS,
-  RELATIONSHIP_LABELS,
 } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
@@ -44,8 +43,7 @@ export function buildComparisonModelBySlug(slug: string) {
     return {
       id: cap.id,
       name: cap.name,
-      competitorLevel: entry?.level ?? ("unverified" as const),
-      competitorNote: entry?.architectureNote ?? null,
+      coverage: { verified: 0, total: 0 },
       competitorCitationUrl: entry?.citationUrl ?? null,
       e3Level: e3?.level ?? ("unverified" as const),
       e3Note: e3?.note ?? null,
@@ -57,10 +55,13 @@ export function buildComparisonModelBySlug(slug: string) {
     };
   });
 
-  const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
-  const relevantSubFeatures = ALL_SUB_FEATURES.filter((row) => relevantCapIds.has(row.parentCapabilityId))
+  const capabilityCoverage = new Map(relevantCapabilities.map((row) => [row.id, row.coverage]));
+  const relevantSubFeatures = ALL_SUB_FEATURES.filter((row) => capabilityCoverage.has(row.parentCapabilityId))
     .map((row) => {
       const evidence = getProductFeatureEvidence(comp.id, row.ontologyId);
+      const coverage = capabilityCoverage.get(row.parentCapabilityId)!;
+      coverage.total += 1;
+      if (evidence.level !== "unverified") coverage.verified += 1;
       const addons = row.unlockedByAddons.map((id) => M365_SKUS.find((sku) => sku.id === id)?.shortName)
         .filter(Boolean);
       return {
@@ -117,10 +118,6 @@ export function buildComparisonModelBySlug(slug: string) {
   return {
     slug,
     competitor: comp,
-    categoryLabelEn: CATEGORY_LABELS[comp.category].en,
-    categoryLabelTr: CATEGORY_LABELS[comp.category].tr,
-    relationshipLabelEn: RELATIONSHIP_LABELS[comp.relationship].en,
-    relationshipLabelTr: RELATIONSHIP_LABELS[comp.relationship].tr,
     counterpartSkuName,
     relevantCapabilities,
     relevantSubFeatures,
