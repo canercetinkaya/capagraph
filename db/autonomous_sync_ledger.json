@@ -2,8 +2,8 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-11-27T11:52:11.973986+00:00",
-  "completedAt": "2026-11-27T11:52:32.537520+00:00",
+  "startedAt": "2026-11-27T12:02:45.511990+00:00",
+  "completedAt": "2026-11-27T12:03:13.084644+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
@@ -14,7 +14,7 @@
   "extractorCritic": {
     "activeProvider": "source-rules",
     "totalVerifiedFacts": 27,
-    "newlyPromotedInLastRun": 5
+    "newlyPromotedInLastRun": 4
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,7 +24,7 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 0.45,
+      "durationSec": 1.04,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
@@ -34,7 +34,7 @@
     {
       "step": "Project Microsoft Service Plan evidence onto atomic features",
       "status": "passed",
-      "durationSec": 0.05,
+      "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
         "Wrote src/data/subfeatures.generated.ts · 195 atomic capabilities · provenance {'csv': 119, 'rule': 22, 'third_party': 22, 'separate_sku': 32}"
@@ -43,11 +43,11 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 17.9,
+      "durationSec": 24.83,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] github_models(openai/gpt-4o-mini) JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
         "[llm_router] github_models(gpt-4o-mini) URLError: <urlopen error [Errno -2] Name or service not known>",
+        "[llm_router] google_gemini_flash HTTP 404: {   \"error\": {     \"code\": 404,     \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use",
         "[llm_router] github_models(openai/gpt-4o-mini) JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
         "[llm_router] github_models(gpt-4o-mini) URLError: <urlopen error [Errno -2] Name or service not known>"
       ]
@@ -55,7 +55,7 @@
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
       "status": "passed",
-      "durationSec": 1.13,
+      "durationSec": 0.84,
       "exitCode": 0,
       "logTail": [
         "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
@@ -64,7 +64,7 @@
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.79,
+      "durationSec": 0.62,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 67 vendor policies verified, 191 official HTTPS citations validated, 0 copyright/neutrality violations."
@@ -73,7 +73,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.06,
+      "durationSec": 0.05,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -82,7 +82,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.16,
+      "durationSec": 0.12,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."
