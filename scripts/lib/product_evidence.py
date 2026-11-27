@@ -184,6 +184,12 @@ PILOTS = {
         "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
         "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
     ),
+    "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf": (
+        "crowdstrike-falcon", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "full",
+        ("Falcon Insight XDR", "Real Time Response (RTR)", "containing a host under attack"),
+        "Falcon Insight XDR, korunan cihazlar için ağ izolasyonunu ve Falcon Real Time Response ile uzaktan müdahaleyi belgeler.",
+        "Falcon Insight XDR documents network containment and remote response through Falcon Real Time Response on protected hosts.",
+    ),
     "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ConfigureDeviceControl/index.html": (
         "sophos-intercept-x", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
         ("Peripheral Control policy", "share the same Model ID or Instance ID", "Removable Storage"),
