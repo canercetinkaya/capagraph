@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T19:18:42.874491+00:00",
+  "updatedAt": "2026-11-27T20:13:53.860364+00:00",
   "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
@@ -126,11 +126,11 @@
     },
     {
       "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/endpoint-detection-and-response/Bitdefender_GravityZone_Endpoint_Detection_Response_Cloud_Datasheet_en.pdf",
-      "score": 24,
-      "anchor": "Read More",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
-      "discoveredAt": "2026-11-27T14:35:38.992832+00:00"
+      "url": "https://www.bitdefender.com/business/support/en/77209-1125602-network-attack-defense-and-risk-management.html",
+      "score": 25,
+      "anchor": "Network Attack Defense and Risk Management",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
+      "discoveredAt": "2026-11-27T20:13:53.859823+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -150,19 +150,19 @@
     },
     {
       "productId": "checkpoint-harmony-endpoint",
-      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html",
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/appendixb-uninstalling-the-hep-client/appendix-b-uninstalling-the-endpoint-security-client-for-macos-and-windows.html",
       "score": 16,
-      "anchor": "Endpoint Security for Terminal Server/ Remote Desktop Services",
+      "anchor": "Appendix B - Uninstalling the Client (For macOS and Windows)",
       "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
-      "discoveredAt": "2026-11-27T15:27:44.219467+00:00"
+      "discoveredAt": "2026-11-27T20:13:53.859782+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
-      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/supported-browsers/supported-browsers-for-the-browser-extension.html",
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-chrome-windows.html",
       "score": 16,
-      "anchor": "Supported Browsers for the Browser Extension",
+      "anchor": "Browser Settings",
       "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
-      "discoveredAt": "2026-11-27T15:27:44.219470+00:00"
+      "discoveredAt": "2026-11-27T20:13:53.859784+00:00"
     },
     {
       "productId": "cisco-duo-umbrella",
@@ -438,19 +438,19 @@
     },
     {
       "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/business/solutions/xdr-extended-detection-and-response/",
+      "url": "https://www.eset.com/uk/business/solutions/learn-more-mobile-threat-defense/",
       "score": 16,
-      "anchor": "Extended Detection &amp; Response",
+      "anchor": "Mobile Threat Defence",
       "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450607+00:00"
+      "discoveredAt": "2026-11-27T20:13:53.859551+00:00"
     },
     {
       "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/what-is-antivirus/",
-      "score": 9,
-      "anchor": "What is antivirus software?",
+      "url": "https://www.eset.com/uk/business/solutions/mobile-threat-defense/",
+      "score": 16,
+      "anchor": "Mobile Threat Defense",
       "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T13:37:27.949311+00:00"
+      "discoveredAt": "2026-11-27T20:13:53.859553+00:00"
     },
     {
       "productId": "forcepoint-dlp",
@@ -1062,6 +1062,14 @@
     },
     {
       "productId": "slack-pro",
+      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "score": 15,
+      "anchor": "United Kingdom (English)",
+      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
+    },
+    {
+      "productId": "slack-pro",
       "url": "https://slack.com/intl/en-in/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "score": 15,
       "anchor": "India (English)",
@@ -1083,14 +1091,6 @@
       "anchor": "Latinoamérica (español)",
       "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "discoveredAt": "2026-11-27T13:27:26.450616+00:00"
-    },
-    {
-      "productId": "slack-pro",
-      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "score": 15,
-      "anchor": "United Kingdom (English)",
-      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
     },
     {
       "productId": "smartsheet-enterprise",
