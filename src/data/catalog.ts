@@ -2387,8 +2387,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5 bile izole yedek kopyası tutmaz; Cohesity kurumsal iş sürekliliği ve NIS2/DORA regülasyon uyumu için tamamlayıcıdır.",
       en: "Complements M365 E3/E5 by providing isolated WORM backup copies required for DORA/NIS2 cyber resilience.",
     },
-    officialUrl: "https://www.cohesity.com/products/data-protect/microsoft-365/",
-    lastVerified: "2026-11-25",
+    officialUrl: "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348",
+    lastVerified: "2026-11-27",
     capabilities: {
       "backup-immutable-pitr": {
         level: "full",
@@ -2396,7 +2396,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Exchange, SharePoint, OneDrive ve Teams için hızlı noktasal geri dönüş (PITR) sağlar.",
           en: "Provides rapid point-in-time recovery across Exchange, SharePoint, OneDrive, and Teams.",
         },
-        citationUrl: "https://www.cohesity.com/products/data-protect/microsoft-365/",
+        citationUrl: "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348",
       },
     },
   },
