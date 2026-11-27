@@ -283,6 +283,30 @@ PILOTS = {
         "GravityZone olay müdahalesinde uç noktayı ağdan izole ederek yalnızca GravityZone iletişimine izin verebilir.",
         "GravityZone incident response can isolate an endpoint while retaining its connection to GravityZone.",
     ),
+    "https://www.kaspersky.com/next-edr-optimum": (
+        "kaspersky-next-edr", DEVICE_ISOLATION, "partial",
+        ("Kaspersky Next EDR Optimum", "identify the root cause, isolate the host", "guided response"),
+        "Kaspersky, Next EDR Optimum için yönlendirmeli müdahalede cihaz izolasyonu örneği yayımlar. Bu kanıt Optimum paketini kapsar.",
+        "Kaspersky documents guided host isolation in a response scenario for its Next EDR Optimum tier.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters": (
+        "fortinet-fortiedr", "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query", "full",
+        ("Threat Hunting", "Saving a query", "scheduled query"),
+        "FortiEDR 7.2.0 tehdit avcılığı sorgularını kaydedebilir ve sorguları zamanlanmış algılama için kullanabilir.",
+        "FortiEDR 7.2.0 can save threat hunting queries and schedule them for recurring detection.",
+    ),
+    "https://www.bitdefender.com/business/support/en/77212-1442419-getting-started.html": (
+        "bitdefender-gravityzone", "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query", "full",
+        ("Live Search uses Osquery", "SQL-based queries", "online endpoints"),
+        "GravityZone Live Search, çevrimiçi uç noktalardan osquery ile olay ve sistem istatistiklerini sorgular.",
+        "GravityZone Live Search queries events and system statistics from online endpoints through osquery.",
+    ),
+    "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint-Solution_Brief-2025.pdf": (
+        "checkpoint-harmony-endpoint", WORKSTATION_EDR, "partial",
+        ("Harmony Endpoint Advanced", "Forensics collection", "Threat Hunting", "MacOS", "Windows"),
+        "Harmony Endpoint Advanced, adli veri toplama ve tehdit avcılığı içerir. Windows ve macOS ajanları belgelenir. EDR işlevlerini işletim sistemine göre doğrulayın.",
+        "Harmony Endpoint Advanced includes forensics and threat hunting. Windows and macOS agents are documented. Confirm individual EDR functions for each operating system.",
+    ),
     "https://help.eset.com/ei_cloud/en-US/release_notes.html": (
         "eset-protect-enterprise", WORKSTATION_EDR, "full",
         ("Native ARM ESET Inspect Connector on macOS", "Windows 11 24H2", "Inspect Connector for Windows, macOS and Linux"),
