@@ -2323,9 +2323,8 @@ export default function LicensingWorkbench({
                                   {rowCandidates.map(({ cand, verifiedCount, sourceStatus }) => (
                                     <option key={cand.id} value={cand.id}>
                                       {cand.vendor} — {cand.productName.split("(")[0].trim()}
-                                      {verifiedCount > 0
-                                        ? ` (${verifiedCount}/${rowSubFeatures.length} ✓)`
-                                        : sourceStatus?.isPublisherRestricted
+                                      {` (${verifiedCount}/${rowSubFeatures.length})`}
+                                      {sourceStatus?.isPublisherRestricted
                                         ? locale === "tr"
                                           ? " (Bot kısıtlı)"
                                           : " (Bot restricted)"
@@ -2464,7 +2463,7 @@ export default function LicensingWorkbench({
                                         )}
                                       </div>
 
-                                      {selectedComp && selectedVerifiedCount === 0 && (
+                                      {selectedComp && selectedVerifiedCount < rowSubFeatures.length && (
                                         <div
                                           style={{
                                             padding: "0.55rem 0.8rem",
@@ -2477,9 +2476,11 @@ export default function LicensingWorkbench({
                                             lineHeight: 1.45,
                                           }}
                                         >
-                                          {selectedSourceStatus?.isPublisherRestricted ? (
+                                          <strong>{t.compare.coverageLabel} · {selectedVerifiedCount}/{rowSubFeatures.length}</strong>{" "}
+                                          {selectedVerifiedCount === 0 ? t.compare.coverageEmpty : t.compare.coveragePartial}
+                                          {selectedSourceStatus?.isPublisherRestricted && selectedVerifiedCount === 0 && (
                                             <>
-                                              <strong>
+                                              {" "}<strong>
                                                 {locale === "tr"
                                                   ? "Üretici bot erişimini kısıtlıyor"
                                                   : "Publisher restricts bot access"}
@@ -2497,10 +2498,6 @@ export default function LicensingWorkbench({
                                                 {selectedComp.vendor} ↗
                                               </a>
                                             </>
-                                          ) : locale === "tr" ? (
-                                            `${selectedComp.vendor} için bu kategoride resmi teknik doküman eşleştirmesi sıradaki otonom taramada işlenecek. Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
-                                          ) : (
-                                            `Official technical documentation matching for ${selectedComp.vendor} in this category is queued for the next autonomous scan. Capagraph never guesses unverified capabilities.`
                                           )}
                                         </div>
                                       )}
