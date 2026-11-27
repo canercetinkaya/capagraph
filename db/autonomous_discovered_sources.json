@@ -1,9 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T13:37:27.950104+00:00",
+  "updatedAt": "2026-11-27T13:44:49.924106+00:00",
   "totalDiscoveredSources": 165,
   "productsCovered": 45,
   "sources": [
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/platform/email-productivity",
+      "score": 12,
+      "anchor": "ProliaCorp VENDOR Eric RECIPIENT Pay invoice FINANCIAL noon TIME Please confirm REQUEST Friday TIME Jonathan SENDER jona",
+      "discoveredFrom": "https://abnormal.ai/solutions/displace-your-seg",
+      "discoveredAt": "2026-11-27T13:44:49.923555+00:00"
+    },
     {
       "productId": "abnormal-email-security",
       "url": "https://abnormal.ai/platform/misdirected-email",
@@ -27,14 +35,6 @@
       "anchor": "Data Sheets Inbound Email Security Stop advanced email attacks with behavioral AI that understands intent, not just indi",
       "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
       "discoveredAt": "2026-11-27T13:27:26.450590+00:00"
-    },
-    {
-      "productId": "abnormal-email-security",
-      "url": "https://abnormal.ai/solutions/displace-your-seg",
-      "score": 9,
-      "anchor": "Displace Your SEG Modern email security",
-      "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
-      "discoveredAt": "2026-11-27T13:37:27.949313+00:00"
     },
     {
       "productId": "anydesk-enterprise",
@@ -110,6 +110,14 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/en-us/business/products/inquire/managed-detection-response-mdr-inquire",
+      "score": 20,
+      "anchor": "Contact us",
+      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
+      "discoveredAt": "2026-11-27T13:44:49.923550+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
       "score": 19,
       "anchor": "endpoint detection and response (EDR).",
@@ -123,14 +131,6 @@
       "anchor": "Bitdefender MDR service",
       "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
       "discoveredAt": "2026-11-27T13:37:27.949503+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/en-us/business/products/inquire/endpoint-detection-response-inquire/",
-      "score": 16,
-      "anchor": "Schedule a Demo",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/endpoint-detection-response",
-      "discoveredAt": "2026-11-27T13:37:27.949506+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -286,43 +286,43 @@
     },
     {
       "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/resources/datasheet/commvault-cloud-with-premium-microsoft-365-backup-storage",
+      "url": "https://www.commvault.com/en-ca/supported-technologies/microsoft/microsoft-365-backup-storage",
       "score": 11,
-      "anchor": "Learn more about Commvault with Premium Microsoft 365 Backup Storage Datasheet",
-      "discoveredFrom": "https://www.commvault.com/microsoft-365-backup",
-      "discoveredAt": "2026-11-27T13:27:26.450502+00:00"
+      "anchor": "Canada English",
+      "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "discoveredAt": "2026-11-27T13:44:49.923590+00:00"
     },
     {
       "productId": "crowdstrike-falcon",
-      "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-detection/",
+      "url": "https://www.crowdstrike.com/en-au/platform/next-gen-siem/threat-detection/",
       "score": 26,
-      "anchor": "Threat Detection Uncover the stealthiest threats with unmatched speed and precision.",
-      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-onum/",
-      "discoveredAt": "2026-11-27T13:37:27.949557+00:00"
+      "anchor": "English (AU)",
+      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-detection/",
+      "discoveredAt": "2026-11-27T13:44:49.923602+00:00"
     },
     {
       "productId": "crowdstrike-falcon",
-      "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-hunting/",
+      "url": "https://www.crowdstrike.com/en-au/platform/next-gen-siem/threat-hunting/",
       "score": 26,
-      "anchor": "Threat Hunting Hunt and neutralize adversaries before they can strike.",
-      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-onum/",
-      "discoveredAt": "2026-11-27T13:37:27.949560+00:00"
+      "anchor": "English (AU)",
+      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-hunting/",
+      "discoveredAt": "2026-11-27T13:44:49.923616+00:00"
     },
     {
       "productId": "crowdstrike-falcon",
-      "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/next-gen-siem-for-third-party-edr/",
-      "score": 24,
-      "anchor": "Falcon Next-Gen SIEM for Third-Party EDR Extend AI-native operations to third-party EDR, starting with Microsoft Defende",
-      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-onum/",
-      "discoveredAt": "2026-11-27T13:37:27.949563+00:00"
+      "url": "https://www.crowdstrike.com/en-gb/platform/next-gen-siem/threat-detection/",
+      "score": 26,
+      "anchor": "English (UK)",
+      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-detection/",
+      "discoveredAt": "2026-11-27T13:44:49.923605+00:00"
     },
     {
       "productId": "crowdstrike-falcon",
-      "url": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/falcon-onum/",
-      "score": 22,
-      "anchor": "Data Pipeline Management Accelerate your agentic SOC transformation with clean, high-quality, real-time data.",
-      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
-      "discoveredAt": "2026-11-27T13:27:26.450390+00:00"
+      "url": "https://www.crowdstrike.com/en-gb/platform/next-gen-siem/threat-hunting/",
+      "score": 26,
+      "anchor": "English (UK)",
+      "discoveredFrom": "https://www.crowdstrike.com/en-us/platform/next-gen-siem/threat-hunting/",
+      "discoveredAt": "2026-11-27T13:44:49.923619+00:00"
     },
     {
       "productId": "delinea-secret-server",
@@ -542,11 +542,11 @@
     },
     {
       "productId": "glean-work-ai",
-      "url": "https://www.glean.com/fr/ai-agents/agent-governance",
+      "url": "https://www.glean.com/fr/agent-library/daily-meeting-action-summary",
       "score": 15,
       "anchor": "French",
-      "discoveredFrom": "https://www.glean.com/ai-agents/agent-governance",
-      "discoveredAt": "2026-11-27T13:37:27.949619+00:00"
+      "discoveredFrom": "https://www.glean.com/agent-library/daily-meeting-action-summary",
+      "discoveredAt": "2026-11-27T13:44:49.923663+00:00"
     },
     {
       "productId": "google-workspace-ent",
@@ -710,11 +710,11 @@
     },
     {
       "productId": "manageengine-endpoint-central",
-      "url": "https://www.manageengine.com/products/desktop-central/automate-linux-patch-management.html",
+      "url": "https://www.manageengine.com/desktop-management-msp/free-trial.html",
       "score": 11,
-      "anchor": "Linux Patch Management",
-      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
-      "discoveredAt": "2026-11-27T13:27:26.450518+00:00"
+      "anchor": "MSP solution",
+      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/free-trial.html",
+      "discoveredAt": "2026-11-27T13:44:49.923705+00:00"
     },
     {
       "productId": "mimecast-email-sec",
@@ -758,11 +758,27 @@
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/resources/solution-briefs/next-generation-secure-web-gateway",
+      "url": "https://www.netskope.com/de/resources/solution-briefs/next-generation-secure-web-gateway",
       "score": 20,
-      "anchor": "Learn more",
-      "discoveredFrom": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
-      "discoveredAt": "2026-11-27T13:37:27.949748+00:00"
+      "anchor": "Deutsch",
+      "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/next-generation-secure-web-gateway",
+      "discoveredAt": "2026-11-27T13:44:49.923779+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "score": 20,
+      "anchor": "Remote Tools: Setting Timeouts for Multi-Factor Authentication (MFA)",
+      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
+      "discoveredAt": "2026-11-27T13:44:49.923743+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
+      "score": 20,
+      "anchor": "NinjaOne Remote Troubleshooting: Cannot Connect to macOS Devices",
+      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
+      "discoveredAt": "2026-11-27T13:44:49.923745+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -774,27 +790,35 @@
     },
     {
       "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/endpoint-management/mobile-app/ninjaone-assist/",
-      "score": 14,
-      "anchor": "Manage devices and start remote support from your phone. The NinjaOne Assist app now includes a dedicated technician exp",
-      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/",
-      "discoveredAt": "2026-11-27T13:27:26.450485+00:00"
+      "url": "https://www.ninjaone.com/docs/backup/backup-troubleshooting/error-305-unable-to-access-local-storage/",
+      "score": 15,
+      "anchor": "NinjaOne Backup: Error 305: Unable to access local storage",
+      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
+      "discoveredAt": "2026-11-27T13:44:49.923747+00:00"
     },
     {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/endpoint-management/remote-monitoring-alerting/",
-      "score": 14,
-      "anchor": "End users view the status and basic information for their managed devices, run scripts approved for end users, and insta",
-      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/mobile-app/ninjaone-assist/",
-      "discoveredAt": "2026-11-27T13:37:27.949698+00:00"
+      "productId": "okta-zscaler-stack",
+      "url": "https://www.zscaler.com/br/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "score": 21,
+      "anchor": "Portugues - Brasil",
+      "discoveredFrom": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privilege-remote-access-pra",
+      "discoveredAt": "2026-11-27T13:44:49.923756+00:00"
     },
     {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
-      "score": 13,
-      "anchor": "NinjaOne Patching: Linux Policy Setup This article describes the patch management features available for Linux endpoints",
-      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/cloud-based-linux-management/",
-      "discoveredAt": "2026-11-27T13:37:27.949693+00:00"
+      "productId": "okta-zscaler-stack",
+      "url": "https://www.zscaler.com/es/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "score": 21,
+      "anchor": "Castellano - España",
+      "discoveredFrom": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privilege-remote-access-pra",
+      "discoveredAt": "2026-11-27T13:44:49.923758+00:00"
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "url": "https://www.zscaler.com/mx/blogs/product-insights/session-recording-ushered-access-zscaler-privileged-remote-access-pra",
+      "score": 21,
+      "anchor": "Castellano - Mexico",
+      "discoveredFrom": "https://www.zscaler.com/blogs/product-insights/session-recording-ushered-access-zscaler-privilege-remote-access-pra",
+      "discoveredAt": "2026-11-27T13:44:49.923760+00:00"
     },
     {
       "productId": "okta-zscaler-stack",
@@ -803,30 +827,6 @@
       "anchor": "Read the blog",
       "discoveredFrom": "https://www.zscaler.com/products-and-solutions/privileged-remote-access",
       "discoveredAt": "2026-11-27T13:37:27.949712+00:00"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/resources/briefs/okta-privileged-access-solution-brief/",
-      "score": 14,
-      "anchor": "SOLUTION BRIEF Okta Privileged Access Executive Brief Achieve stronger security, faster compliance, and enhanced product",
-      "discoveredFrom": "https://www.okta.com/products/privileged-access/",
-      "discoveredAt": "2026-11-27T13:37:27.949704+00:00"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/products/identity-security-posture-management/",
-      "score": 11,
-      "anchor": "Identity Security Posture Management",
-      "discoveredFrom": "https://www.okta.com/products/identity-governance/",
-      "discoveredAt": "2026-11-27T13:27:26.450370+00:00"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "url": "https://www.okta.com/products/privileged-access/",
-      "score": 11,
-      "anchor": "Privileged Access",
-      "discoveredFrom": "https://www.okta.com/products/identity-governance/",
-      "discoveredAt": "2026-11-27T13:27:26.450373+00:00"
     },
     {
       "productId": "paloalto-cortex-xdr",
@@ -894,35 +894,35 @@
     },
     {
       "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
+      "score": 16,
+      "anchor": "API-based email security",
+      "discoveredFrom": "https://www.proofpoint.com/au/resources/e-books/proofpoint-top-choice-augmenting-microsoft-365-email-security-via-api",
+      "discoveredAt": "2026-11-27T13:44:49.923799+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/uk/threat-reference/api-based-email-security",
+      "score": 16,
+      "anchor": "English: Europe, Middle East, Africa",
+      "discoveredFrom": "https://www.proofpoint.com/us/threat-reference/api-based-email-security",
+      "discoveredAt": "2026-11-27T13:44:49.923812+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/us/threat-reference/anti-phishing-software",
+      "score": 16,
+      "anchor": "Previous Glossary",
+      "discoveredFrom": "https://www.proofpoint.com/us/threat-reference/api-based-email-security",
+      "discoveredAt": "2026-11-27T13:44:49.923814+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
       "url": "https://www.proofpoint.com/us/threat-reference/api-based-email-security",
       "score": 16,
       "anchor": "API-based email security",
       "discoveredFrom": "https://www.proofpoint.com/us/resources/e-books/proofpoint-top-choice-augmenting-microsoft-365-email-security-via-api",
       "discoveredAt": "2026-11-27T13:37:27.949765+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/us/resources/threat-reports/email-without-humans",
-      "score": 14,
-      "anchor": "Email Without Humans: The New Risks of AI in the Inbox Read the report",
-      "discoveredFrom": "https://www.proofpoint.com/us/products/email-protection",
-      "discoveredAt": "2026-11-27T13:27:26.450433+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/au/resources/analyst-reports/forrester-wave-report-email-messaging-collaboration-security-solutions",
-      "score": 11,
-      "anchor": "English: Asia Pacific",
-      "discoveredFrom": "https://www.proofpoint.com/us/resources/analyst-reports/forrester-wave-report-email-messaging-collaboration-security-solutions",
-      "discoveredAt": "2026-11-27T13:37:27.949772+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/au/resources/e-books/proofpoint-top-choice-augmenting-microsoft-365-email-security-via-api",
-      "score": 11,
-      "anchor": "English: Asia Pacific",
-      "discoveredFrom": "https://www.proofpoint.com/us/resources/e-books/proofpoint-top-choice-augmenting-microsoft-365-email-security-via-api",
-      "discoveredAt": "2026-11-27T13:37:27.949767+00:00"
     },
     {
       "productId": "qlik-sense-enterprise",
@@ -982,19 +982,19 @@
     },
     {
       "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_dashboard_details.html",
+      "score": 11,
+      "anchor": "Microsoft 365 Backup Storage dashboard details",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_dashboard.html",
+      "discoveredAt": "2026-11-27T13:44:49.923826+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
       "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_data_recovery.html",
       "score": 11,
       "anchor": "Data Recovery using Microsoft 365 Backup Storage",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage.html",
       "discoveredAt": "2026-11-27T13:37:27.949842+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage.html",
-      "score": 11,
-      "anchor": "Microsoft 365 Backup Storage",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
-      "discoveredAt": "2026-11-27T13:27:26.450476+00:00"
     },
     {
       "productId": "sailpoint-iga",
@@ -1062,6 +1062,14 @@
     },
     {
       "productId": "smartsheet-enterprise",
+      "url": "https://www.smartsheet.com/content-center/inside-smartsheet/research/IDC-project-portfolio-management-research",
+      "score": 11,
+      "anchor": "IDC Research Infobrief: Reimagining Work with Project and Portfolio Management",
+      "discoveredFrom": "https://www.smartsheet.com/solutions/project-portfolio-management",
+      "discoveredAt": "2026-11-27T13:44:49.923854+00:00"
+    },
+    {
+      "productId": "smartsheet-enterprise",
       "url": "https://www.smartsheet.com/content-center/product-news/reports-dashboards/smartsheet-dashboard-gallery",
       "score": 11,
       "anchor": "Smartsheet dashboard gallery",
@@ -1083,14 +1091,6 @@
       "anchor": "Secure request management",
       "discoveredFrom": "https://www.smartsheet.com/enterprise",
       "discoveredAt": "2026-11-27T13:27:26.450532+00:00"
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "url": "https://www.smartsheet.com/solutions/project-portfolio-management",
-      "score": 11,
-      "anchor": "Projects and Portfolios Explore",
-      "discoveredFrom": "https://www.smartsheet.com/enterprise",
-      "discoveredAt": "2026-11-27T13:37:27.949276+00:00"
     },
     {
       "productId": "sophos-intercept-x",
@@ -1126,6 +1126,14 @@
     },
     {
       "productId": "tableau-cloud",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm",
+      "score": 16,
+      "anchor": "Create Custom Color Palettes",
+      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
+      "discoveredAt": "2026-11-27T13:44:49.923858+00:00"
+    },
+    {
+      "productId": "tableau-cloud",
       "url": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
       "score": 16,
       "anchor": "Get started with web authoring",
@@ -1147,14 +1155,6 @@
       "anchor": "Workbook performance checklist",
       "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
       "discoveredAt": "2026-11-27T13:37:27.949834+00:00"
-    },
-    {
-      "productId": "tableau-cloud",
-      "url": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
-      "score": 14,
-      "anchor": "Tableau Authoring (Link opens in a new window)",
-      "discoveredFrom": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
-      "discoveredAt": "2026-11-27T13:27:26.450355+00:00"
     },
     {
       "productId": "teamviewer-tensor",
@@ -1318,11 +1318,11 @@
     },
     {
       "productId": "zoom-workplace-phone",
-      "url": "https://zoom.us/pricing/zoom-contact-center",
-      "score": 11,
-      "anchor": "Contact Center",
-      "discoveredFrom": "https://zoom.us/pricing",
-      "discoveredAt": "2026-11-27T13:27:26.450345+00:00"
+      "url": "https://www.zoom.com/en/products/screen-recorder/features/custom-avatar/",
+      "score": 15,
+      "anchor": "Custom avatars",
+      "discoveredFrom": "https://www.zoom.com/en/products/screen-recorder/use-cases/technical-product/",
+      "discoveredAt": "2026-11-27T13:44:49.923907+00:00"
     }
   ]
 }
