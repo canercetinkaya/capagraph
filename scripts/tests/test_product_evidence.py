@@ -4,6 +4,7 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
@@ -157,6 +158,47 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertNotIn("AIzaSyDummySecretValue1234567890", scrubbed)
         self.assertNotIn("SuperSecretPass", scrubbed)
+
+    def test_sitemap_discovery_requires_publisher_and_robots_permission(self):
+        from lib.doc_discovery import rank_sitemap_documents, read_publisher_sitemaps
+
+        prefix = "https://official.example"
+        entry = "/docs/example-shield-endpoint-rollback.pdf"
+        documents = {
+            f"{prefix}/robots.txt": (
+                f"User-agent: *\nDisallow: /private\nSitemap: {prefix}/index.xml\n"
+                "Sitemap: https://other.example/index.xml"
+            ),
+            f"{prefix}/index.xml": (
+                f"<sitemapindex xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"
+                f"<sitemap><loc>{prefix}/sitemap-docs.xml</loc></sitemap></sitemapindex>"
+            ),
+            f"{prefix}/sitemap-docs.xml": (
+                f"<urlset><url><loc>{prefix}{entry}</loc></url>"
+                f"<url><loc>{prefix}/private{entry}</loc></url>"
+                "<url><loc>https://other.example/docs/example-shield-endpoint-rollback.pdf</loc></url></urlset>"
+            ),
+        }
+        fetched = []
+
+        def fetch(url, **kwargs):
+            self.assertEqual(kwargs["allowed_hosts"], {"official.example"})
+            fetched.append(url)
+            return documents[url].encode()
+
+        with patch("lib.doc_discovery.safe_urlopen_bytes", side_effect=fetch):
+            locations = read_publisher_sitemaps("official.example")
+        self.assertEqual(fetched, list(documents))
+        self.assertEqual(locations, [(prefix + entry, f"{prefix}/sitemap-docs.xml")])
+        ranked = rank_sitemap_documents(locations, "Example Shield", ["Endpoint rollback"], set())
+        self.assertEqual([item["url"] for item in ranked], [prefix + entry])
+        self.assertEqual(rank_sitemap_documents(locations, "Other Product", ["Endpoint rollback"], set()), [])
+
+    def test_sitemap_discovery_rejects_document_type_declarations(self):
+        from lib.doc_discovery import _sitemap_locations
+
+        sitemap = b"<!DOCTYPE urlset [<!ENTITY url 'https://official.example/'>]><urlset/>"
+        self.assertEqual(_sitemap_locations(sitemap), ("", []))
 
     def test_doc_discovery_keeps_only_same_publisher_feature_docs(self):
         from lib.doc_discovery import extract_candidate_links

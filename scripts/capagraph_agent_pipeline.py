@@ -31,7 +31,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib.doc_discovery import extract_candidate_links, merge_discovered_sources  # noqa: E402
+from lib.doc_discovery import (  # noqa: E402
+    extract_candidate_links, merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
+)
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
 
@@ -318,6 +320,35 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
                 "anchor": item["anchor"],
                 "discoveredFrom": url,
             })
+
+    readable_products = {
+        pid for result in fetched_results if result.get("access_status") == "ok"
+        and result.get("content_usage") != "metadata_link_only"
+        for pid in bindings.get(result["url"], set())
+    }
+    sitemap_hosts = {}
+    for pid, product in products.items():
+        if pid in readable_products or not feature_sets[pid]:
+            continue
+        blocked_hosts = {
+            urllib.parse.urlparse(url).netloc for url in product["sources"]
+        }
+        publisher_hosts = {
+            host for blocked_host in blocked_hosts if blocked_host in host_map
+            for host in vendor_hosts.get(host_map[blocked_host]["vendorSlug"], set())
+        }
+        if publisher_hosts:
+            sitemap_hosts[pid] = publisher_hosts
+    if sitemap_hosts:
+        hosts = sorted(set().union(*sitemap_hosts.values()))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            sitemap_documents = dict(zip(hosts, pool.map(read_publisher_sitemaps, hosts)))
+        for pid, hosts in sorted(sitemap_hosts.items()):
+            for item in rank_sitemap_documents(
+                [doc for host in sorted(hosts) for doc in sitemap_documents[host]],
+                products[pid]["name"], list(feature_sets[pid].values()), existing_url_set,
+            ):
+                discovered_candidates.append({"productId": pid, **item})
 
     discovered_meta = merge_discovered_sources(ROOT, discovered_candidates, set(products.keys()), max_per_product=4)
     bindings = binding_index(products, ROOT)

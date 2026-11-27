@@ -9,11 +9,18 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
+import urllib.robotparser
+import urllib.error
+import xml.etree.ElementTree as ET
+
+from lib.safe_http import SafeHttpViolationError, safe_urlopen_bytes
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 DISCOVERED_FILE_REL = Path("db") / "autonomous_discovered_sources.json"
+WATCHER_AGENT = "CapagraphBot/1.0"
+SITEMAP_CHILD_HINTS = ("sitemap-pages", "sitemap-doc", "sitemap-resources", "sitemap-help", "sitemap-product")
 
 STOPWORDS = {
     "the", "and", "for", "with", "from", "into", "over", "under", "that", "this",
@@ -115,6 +122,90 @@ def extract_candidate_links(
         {"url": url, "score": score, "anchor": anchor}
         for url, (score, anchor) in ranked
     ]
+
+
+def _sitemap_locations(raw: bytes) -> tuple[str, list[str]]:
+    # Publisher inputs are untrusted. DTDs and external entities are unnecessary for sitemaps.
+    if re.search(rb"<!\s*(?:DOCTYPE|ENTITY)", raw, flags=re.I):
+        return "", []
+    try:
+        root = ET.fromstring(raw.decode("utf-8-sig"))
+    except (ET.ParseError, UnicodeError):
+        return "", []
+    kind = root.tag.rsplit("}", 1)[-1]
+    child = {"sitemapindex": "sitemap", "urlset": "url"}.get(kind)
+    if not child:
+        return "", []
+    return kind, [entry.text.strip() for entry in root.findall(f"./{{*}}{child}/{{*}}loc") if entry.text]
+
+
+def read_publisher_sitemaps(host: str) -> list[tuple[str, str]]:
+    """Read a bounded set of publisher-declared public sitemaps from a single registered host."""
+    robots_url = f"https://{host}/robots.txt"
+    headers = {"User-Agent": f"{WATCHER_AGENT} (+https://capagraph.com/bot-policy)"}
+
+    def read(url: str, limit: int) -> bytes:
+        try:
+            return safe_urlopen_bytes(url, allowed_hosts={host}, headers=headers, timeout=5, max_bytes=limit)
+        except (SafeHttpViolationError, urllib.error.URLError, OSError, ValueError):
+            return b""
+
+    raw_robots = read(robots_url, 512_000)
+    if not raw_robots:
+        return []
+    lines = raw_robots.decode("utf-8", errors="replace").splitlines()
+    robots = urllib.robotparser.RobotFileParser()
+    robots.parse(lines)
+
+    def permitted(url: str) -> bool:
+        try:
+            parsed = urllib.parse.urlparse(url)
+            return parsed.scheme == "https" and parsed.netloc == host and robots.can_fetch(WATCHER_AGENT, url)
+        except ValueError:
+            return False
+
+    roots = re.findall(r"(?im)^sitemap:\s*(\S+)", "\n".join(lines))
+    queue = list(dict.fromkeys(url for url in roots if permitted(url)))[:1]
+    visited = set()
+    documents = []
+    while queue and len(visited) < 4:
+        url = queue.pop(0)
+        if url in visited:
+            continue
+        visited.add(url)
+        kind, locations = _sitemap_locations(read(url, 1_000_000))
+        if kind == "sitemapindex":
+            queue.extend(child for child in locations if permitted(child)
+                         and any(hint in urllib.parse.urlparse(child).path.lower() for hint in SITEMAP_CHILD_HINTS))
+        elif kind == "urlset":
+            documents.extend((loc, url) for loc in locations if permitted(loc))
+    return documents
+
+
+def rank_sitemap_documents(
+    locations: list[tuple[str, str]], product_name: str, feature_names: list[str],
+    existing_urls: set[str], limit: int = 3,
+) -> list[dict[str, Any]]:
+    product_terms = _tokenize(product_name)
+    feature_terms = [_tokenize(name) for name in feature_names]
+    candidates = {}
+    for url, sitemap_url in locations:
+        if url in existing_urls:
+            continue
+        path = urllib.parse.unquote(urllib.parse.urlparse(url).path).lower()
+        if any(fragment in path for fragment in SKIP_PATH_FRAGMENTS):
+            continue
+        kind = path.endswith(".pdf") or any(word in path for word in (*DOC_BONUS_FRAGMENTS, "/datasheets/"))
+        if not kind:
+            continue
+        url_terms = _tokenize(path)
+        product_matches = len(url_terms & product_terms)
+        feature_matches = max((len(url_terms & terms) for terms in feature_terms), default=0)
+        if product_matches < 2 or feature_matches < 1:
+            continue
+        candidates[url] = {"url": url, "score": 2 * product_matches + feature_matches, "anchor": "",
+                           "discoveredFrom": sitemap_url}
+    return sorted(candidates.values(), key=lambda item: (-item["score"], item["url"]))[:limit]
 
 
 def load_discovered_bindings(root: Path) -> dict[str, set[str]]:

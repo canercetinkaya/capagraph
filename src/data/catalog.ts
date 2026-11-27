@@ -1913,10 +1913,10 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       "iam-ztna-sse-governance": {
         level: "full",
         architectureNote: {
-          tr: "Entra SSO ve Koşullu Erişim ile entegre çalışarak hibrit sunucu/OT ayrıcalıklı hesap kasası boşluğunu doldurur.",
-          en: "Integrates with Entra SSO & Conditional Access while filling server/OT credential vaulting and session isolation gaps.",
+          tr: "Idira PAM Self-Hosted 15.2, Windows Server 2025 üzerinde Vault, Central Policy Manager ve Privileged Session Manager bileşenlerini destekler.",
+          en: "Idira PAM Self-Hosted 15.2 supports the Vault, Central Policy Manager, and Privileged Session Manager on Windows Server 2025.",
         },
-        citationUrl: "https://docs.cyberark.com/pam-self-hosted/latest/en/content/pasimp/privileged-account-security-solution-architecture.htm",
+        citationUrl: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
       },
     },
   },
