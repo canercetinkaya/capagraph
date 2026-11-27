@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from typing import Any
@@ -27,8 +28,6 @@ def detect_active_provider() -> str:
         return "azure_openai"
     if os.getenv("GEMINI_API_KEY"):
         return "google_gemini_flash"
-    if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN"):
-        return "github_models_gpt4o_mini"
     return "deterministic_extractive_fallback"
 
 
@@ -67,7 +66,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
     Returns (parsed_json_dict_or_None, provider_used).
     """
-    # 1. Azure OpenAI (when explicitly configured on MCT / Production)
+    # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
     az_key = os.getenv("AZURE_OPENAI_API_KEY", "")
     az_deploy = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini")
@@ -97,12 +96,15 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error("azure_openai", exc)
 
-    # 2. Google Gemini Flash (gemini-3.8-flash -> gemini-flash-latest -> gemini-2.5-flash)
+    # 2. Google Gemini Flash (gemini-flash-lite-latest -> gemini-3.8-flash -> gemini-flash-latest)
     gemini_key = os.getenv("GEMINI_API_KEY", "")
     if gemini_key:
         gemini_models = [
             m.strip()
-            for m in os.getenv("GEMINI_MODEL", "gemini-3.8-flash,gemini-flash-latest,gemini-2.5-flash").split(",")
+            for m in os.getenv(
+                "GEMINI_MODEL",
+                "gemini-flash-lite-latest,gemini-3.8-flash,gemini-flash-latest",
+            ).split(",")
             if m.strip()
         ]
         payload = {
@@ -113,59 +115,32 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 "responseMimeType": "application/json",
             },
         }
+        encoded = json.dumps(payload).encode("utf-8")
         for gemini_model in gemini_models:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
-            try:
-                req = urllib.request.Request(
-                    url,
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                    body = json.loads(resp.read().decode("utf-8"))
-                content = body["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = _extract_json_object(content)
-                if parsed is not None:
-                    return parsed, f"google_{gemini_model.replace('-', '_')}"
-            except Exception as exc:
-                _log_provider_error(f"google_gemini({gemini_model})", exc)
-                continue
-
-    # 3. GitHub Models API (openai/gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
-    gh_token = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    if gh_token:
-        for gh_url, gh_model in [
-            ("https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini"),
-            ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
-        ]:
-            payload = {
-                "model": gh_model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                "temperature": 0.0,
-                "response_format": {"type": "json_object"},
-            }
-            try:
-                req = urllib.request.Request(
-                    gh_url,
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={
-                        "Content-Type": "application/json",
-                        "Authorization": f"Bearer {gh_token}",
-                    },
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                    body = json.loads(resp.read().decode("utf-8"))
-                content = body["choices"][0]["message"]["content"]
-                parsed = _extract_json_object(content)
-                if parsed is not None:
-                    return parsed, "github_models_gpt4o_mini"
-            except Exception as exc:
-                _log_provider_error(f"github_models({gh_model})", exc)
-                continue
+            for attempt in range(2):
+                try:
+                    req = urllib.request.Request(
+                        url,
+                        data=encoded,
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                        body = json.loads(resp.read().decode("utf-8"))
+                    content = body["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = _extract_json_object(content)
+                    if parsed is not None:
+                        return parsed, f"google_{gemini_model.replace('-', '_')}"
+                    break
+                except urllib.error.HTTPError as exc:
+                    _log_provider_error(f"google_gemini({gemini_model})", exc)
+                    if exc.code in (429, 503) and attempt == 0:
+                        time.sleep(3)
+                        continue
+                    break
+                except Exception as exc:
+                    _log_provider_error(f"google_gemini({gemini_model})", exc)
+                    break
 
     return None, "deterministic_extractive_fallback"
