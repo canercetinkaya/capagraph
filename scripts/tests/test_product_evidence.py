@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
-from lib.product_evidence import PILOTS, evidence_record, extract_verified_facts, reconcile_evidence  # noqa: E402
+from lib.product_evidence import PILOTS, evidence_record, extract_verified_facts, reconcile_evidence, verify_pilot  # noqa: E402
 
 
 class ProductEvidenceTests(unittest.TestCase):
@@ -158,6 +158,16 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertNotIn("AIzaSyDummySecretValue1234567890", scrubbed)
         self.assertNotIn("SuperSecretPass", scrubbed)
+
+    def test_endpoint_pilot_requires_remote_shell_licensing_language(self):
+        url = "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html"
+        _, _, _, anchors, *_ = PILOTS[url]
+        target = {**self.target(cleaned_text=" ".join(anchors)), "url": url}
+        fact = verify_pilot(target, lambda *_: True)
+        self.assertEqual(fact["supportLevel"], "partial")
+        self.assertIn("add-on license", fact["factSummaryEn"])
+        target["cleaned_text"] = target["cleaned_text"].replace("Remote Shell add-on license", "")
+        self.assertIsNone(verify_pilot(target, lambda *_: True))
 
     def test_empty_reextraction_preserves_still_current_unchanged_evidence(self):
         result, quarantine, calls = self.reconcile(
