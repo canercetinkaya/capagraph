@@ -23,6 +23,12 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.pfx
+*.dump
+*.sql.gz
+*setup_result*.json
+*mail_meta_*.json
 
 # debug
 npm-debug.log*

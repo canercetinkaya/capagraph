@@ -19,14 +19,29 @@ export async function GET() {
     readDbJson("autonomous_quarantine_log.json"),
   ]);
 
+  const sanitizedLedger =
+    ledger && typeof ledger === "object"
+      ? {
+          ...ledger,
+          steps: Array.isArray(ledger.steps)
+            ? ledger.steps.map((st: Record<string, unknown>) => ({
+                step: st.step,
+                status: st.status,
+                durationSec: st.durationSec,
+              }))
+            : [],
+        }
+      : null;
+
   return NextResponse.json({
     architecture: "Capagraph Zero-Touch Self-Validating Multi-Agent Pipeline v1.2",
-    costProfile:
-      "Best ROI: Native GitHub Models (gpt-4o-mini via built-in GITHUB_TOKEN = $0/mo) with seamless Gemini 2.5 Flash & Azure OpenAI auto-failover.",
-    schedule: "Daily 03:15 UTC (06:15 TRT) via GitHub Actions Cron + On-Demand Dispatch",
-    ledger,
+    ledger: sanitizedLedger,
     verifiedFacts,
     onboardedVendors,
-    quarantineLog,
+    quarantineCount: Array.isArray(quarantineLog?.items)
+      ? quarantineLog.items.length
+      : Array.isArray(quarantineLog)
+      ? quarantineLog.length
+      : 0,
   });
 }

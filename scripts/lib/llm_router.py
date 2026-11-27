@@ -3,11 +3,10 @@
 Capagraph Best Price-Performance Multi-Provider LLM Router (scripts/lib/llm_router.py)
 
 Provider Priority (Zero-Cost / Highest ROI First):
-  1. GitHub Models API (models.inference.ai.azure.com -> gpt-4o-mini) using built-in
-     GITHUB_TOKEN in GitHub Actions ($0 extra cost, zero manual key management).
+  1. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY (MCT credit).
   2. Google Gemini API (generativelanguage.googleapis.com -> gemini-2.5-flash) via
-     GEMINI_API_KEY (ultra-fast, massive context, AI Pro friendly).
-  3. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY (MCT credit).
+     GEMINI_API_KEY sent via x-goog-api-key header (never in URL query string).
+  3. Direct OpenAI API via OPENAI_API_KEY.
   4. Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI).
 """
 
@@ -19,8 +18,14 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
+
+from lib.safe_http import redact_secrets
+
+_SAFE_MODEL_SLUG_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
+_MAX_LLM_RESPONSE_BYTES = 2_000_000
 
 
 def detect_active_provider() -> str:
@@ -38,9 +43,11 @@ def _log_provider_error(provider: str, exc: Exception) -> None:
             body_preview = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ").strip()
         except Exception:
             pass
-        print(f"[llm_router] {provider} HTTP {exc.code}: {body_preview}", file=sys.stderr)
+        safe_preview = redact_secrets(body_preview)
+        print(f"[llm_router] {provider} HTTP {exc.code}: {safe_preview}", file=sys.stderr)
     else:
-        print(f"[llm_router] {provider} {type(exc).__name__}: {str(exc)[:180]}", file=sys.stderr)
+        safe_msg = redact_secrets(str(exc))[:180]
+        print(f"[llm_router] {provider} {type(exc).__name__}: {safe_msg}", file=sys.stderr)
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
@@ -79,6 +86,11 @@ def _collect_gemini_keys() -> list[str]:
     return keys
 
 
+def _is_valid_https_endpoint(raw_url: str) -> bool:
+    parsed = urllib.parse.urlparse(raw_url)
+    return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password
+
+
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
@@ -88,10 +100,15 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
     global _GEMINI_KEY_CURSOR
 
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
-    az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
-    az_key = os.getenv("AZURE_OPENAI_API_KEY", "")
-    az_deploy = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini")
-    if az_endpoint and az_key:
+    az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
+    az_key = os.getenv("AZURE_OPENAI_API_KEY", "").strip()
+    az_deploy = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini").strip()
+    if (
+        az_endpoint
+        and az_key
+        and _is_valid_https_endpoint(az_endpoint)
+        and _SAFE_MODEL_SLUG_RE.match(az_deploy)
+    ):
         url = f"{az_endpoint}/openai/deployments/{az_deploy}/chat/completions?api-version=2024-08-01-preview"
         payload = {
             "messages": [
@@ -109,7 +126,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
+                body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
             if parsed is not None:
@@ -127,7 +144,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 "GEMINI_MODEL",
                 "gemini-flash-lite-latest,gemini-3.8-flash,gemini-flash-latest",
             ).split(",")
-            if m.strip()
+            if m.strip() and _SAFE_MODEL_SLUG_RE.match(m.strip())
         ]
         payload = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -145,9 +162,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         _GEMINI_KEY_CURSOR = (_GEMINI_KEY_CURSOR + 1) % len(gemini_keys)
 
         for gemini_model in gemini_models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent"
             for key_idx in key_order:
                 gemini_key = gemini_keys[key_idx]
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={gemini_key}"
                 for attempt in range(2):
                     last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
                     elapsed = time.monotonic() - last_ts
@@ -158,11 +175,14 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                         req = urllib.request.Request(
                             url,
                             data=encoded,
-                            headers={"Content-Type": "application/json"},
+                            headers={
+                                "Content-Type": "application/json",
+                                "x-goog-api-key": gemini_key,
+                            },
                             method="POST",
                         )
                         with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                            body = json.loads(resp.read().decode("utf-8"))
+                            body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
                         content = body["candidates"][0]["content"]["parts"][0]["text"]
                         parsed = _extract_json_object(content)
                         if parsed is not None:
@@ -171,7 +191,6 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                     except urllib.error.HTTPError as exc:
                         _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc)
                         if exc.code == 429:
-                            # If another key is available, fail over immediately before sleeping
                             if len(gemini_keys) > 1 and key_idx != key_order[-1]:
                                 break
                             if attempt == 0:
@@ -188,7 +207,8 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
     # 3. Direct OpenAI API (optional fallback or dual-provider Critic)
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
-        openai_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        openai_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "gpt-4o-mini"
         payload = {
             "model": openai_model,
             "messages": [
@@ -209,7 +229,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
+                body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
             if parsed is not None:

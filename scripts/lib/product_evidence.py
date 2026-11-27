@@ -189,31 +189,42 @@ PILOTS = {
 
 def read_products(root: Path) -> dict[str, dict[str, Any]]:
     """Derive exact product-to-source bindings from the same catalog used by the UI."""
+    gen_text = (root / "src" / "data" / "subfeatures.generated.ts").read_text(encoding="utf-8")
+    marker = "export const ONTOLOGY_SUB_FEATURES: SubFeatureItem[] = "
+    start_idx = gen_text.find(marker)
+    if start_idx == -1:
+        raise ValueError("Could not locate ONTOLOGY_SUB_FEATURES in subfeatures.generated.ts")
+    arr_start = gen_text.find("[", start_idx + len(marker))
+    arr_end = gen_text.rfind("];")
+    subfeatures_list = json.loads(gen_text[arr_start : arr_end + 1])
+    atomic_parents = {
+        feat["ontologyId"]: feat["parentCapabilityId"]
+        for feat in subfeatures_list
+        if "ontologyId" in feat and "parentCapabilityId" in feat
+    }
+
     loader = """
 const ts = require('typescript');
 const fs = require('node:fs');
-function read(file) {
-  const source = fs.readFileSync(file, 'utf8');
-  const output = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS}}).outputText;
-  const target = {exports: {}};
-  new Function('exports', 'module', output)(target.exports, target);
-  return target.exports;
-}
-const {COMPETITOR_PRODUCTS} = read('src/data/catalog.ts');
-const {ONTOLOGY_SUB_FEATURES} = read('src/data/subfeatures.generated.ts');
-const atomicParents = Object.fromEntries(ONTOLOGY_SUB_FEATURES.map(feature => [feature.ontologyId, feature.parentCapabilityId]));
-process.stdout.write(JSON.stringify({atomicParents, products: COMPETITOR_PRODUCTS.map(product => ({
+const vm = require('node:vm');
+const source = fs.readFileSync('src/data/catalog.ts', 'utf8');
+const output = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS}}).outputText;
+const sandbox = { exports: {}, module: { exports: {} } };
+sandbox.exports = sandbox.module.exports;
+vm.runInNewContext(output, sandbox, { timeout: 5000 });
+const { COMPETITOR_PRODUCTS } = sandbox.module.exports;
+process.stdout.write(JSON.stringify(COMPETITOR_PRODUCTS.map(product => ({
   id: product.id,
   vendor: product.vendor,
   name: product.productName,
   capabilities: Object.keys(product.capabilities),
   sources: [product.officialUrl, ...Object.values(product.capabilities).map(value => value.citationUrl)]
-}))}));
+}))));
 """
     result = subprocess.run(["node", "-e", loader], cwd=root, capture_output=True, check=True, encoding="utf-8")
-    catalog = json.loads(result.stdout)
-    return {product["id"]: {**product, "atomicParents": catalog["atomicParents"]}
-            for product in catalog["products"]}
+    products_list = json.loads(result.stdout)
+    return {product["id"]: {**product, "atomicParents": atomic_parents}
+            for product in products_list}
 
 
 def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[str, set[str]]:

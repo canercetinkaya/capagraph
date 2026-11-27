@@ -88,6 +88,23 @@ def main() -> int:
 
     errors.extend(validate_public_snapshot(ROOT, registry))
 
+    onboarded_path = ROOT / "db" / "autonomous_onboarded_vendors.json"
+    if onboarded_path.exists():
+        onboarded_data = json.loads(onboarded_path.read_text(encoding="utf-8"))
+        for item in onboarded_data.get("verifiedDossiers", []):
+            ou = item.get("officialUrl", "")
+            parsed_ou = urllib.parse.urlparse(ou)
+            if parsed_ou.scheme != "https" or parsed_ou.netloc not in allowed_domains:
+                errors.append(
+                    f"autonomous_onboarded_vendors.json contains non-HTTPS or unregistered URL: {ou}"
+                )
+            for lang in ("tr", "en"):
+                txt = (item.get("factSummary") or {}).get(lang, "")
+                if len(txt) > 550:
+                    errors.append(
+                        f"autonomous_onboarded_vendors.json summary ({item.get('id')}:{lang}) exceeds 550 chars."
+                    )
+
     if errors:
         print("❌ COMPLIANCE-AS-CODE GATE FAILED:")
         for err in errors:

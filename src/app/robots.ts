@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: ["/", "/compare", "/compare/"],
-      disallow: ["/.internal_evidence_vault/"],
+      disallow: ["/api/"],
     },
     sitemap: "https://capagraph.com/sitemap.xml",
   };

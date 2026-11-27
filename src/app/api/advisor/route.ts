@@ -128,11 +128,9 @@ export async function POST(request: NextRequest) {
       officialCatalogRecords,
       generatedAt: new Date().toISOString(),
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      {
-        error: err instanceof Error ? err.message : "Failed to evaluate advisory prompt.",
-      },
+      { error: "Failed to evaluate advisory prompt." },
       { status: 500 }
     );
   }

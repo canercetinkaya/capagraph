@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS microsoft_official_skus (
     price_currency CHAR(3) DEFAULT 'USD',
     price_region VARCHAR(32) DEFAULT 'US-Commercial',
     price_effective_date DATE,
-    official_doc_url TEXT NOT NULL,
+    official_doc_url TEXT NOT NULL CHECK (official_doc_url LIKE 'https://%'),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (sku_guid, string_id)
 );
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS ecosystem_products (
     )),
     m365_counterpart_sku VARCHAR(80) NOT NULL,
     public_list_price_usd NUMERIC(8, 2),                        -- NULL when pricing_visibility_class = 'quote_only_private'
-    official_product_url TEXT NOT NULL,
+    official_product_url TEXT NOT NULL CHECK (official_product_url LIKE 'https://%'),
     last_verified_date DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
@@ -166,12 +166,12 @@ CREATE TABLE IF NOT EXISTS product_integration_edges (
 CREATE TABLE IF NOT EXISTS fact_disputes_and_submissions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     fact_id UUID REFERENCES capability_facts(id) ON DELETE SET NULL,
-    product_id VARCHAR(80) NOT NULL,
-    submitter_role VARCHAR(32) NOT NULL CHECK (submitter_role IN ('vendor_rep', 'mct_mvp_reviewer', 'enterprise_user')),
+    product_id VARCHAR(140) NOT NULL,
+    submitter_role VARCHAR(32) NOT NULL CHECK (submitter_role IN ('vendor_rep', 'isv_vendor', 'mct_mvp_reviewer', 'enterprise_architect', 'enterprise_user')),
     submitter_org VARCHAR(255),
-    claim_note TEXT NOT NULL,
+    claim_note TEXT NOT NULL CHECK (char_length(claim_note) <= 5000),
     supporting_official_url TEXT NOT NULL CHECK (supporting_official_url LIKE 'https://%'),
-    status VARCHAR(24) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'triaging', 'resolved_updated', 'rejected_upheld')),
+    status VARCHAR(32) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'pending_review', 'triaging', 'resolved_updated', 'rejected_upheld')),
     resolution_audit_note TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     resolved_at TIMESTAMPTZ
@@ -189,6 +189,9 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
     unsubscribed_at TIMESTAMPTZ
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_subscribers_email_lower
+    ON newsletter_subscribers (LOWER(email));
+
 -- 10. Enterprise Contact & Inquiry Submissions (routed to hello@capagraph.com)
 CREATE TABLE IF NOT EXISTS contact_messages (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -196,13 +199,13 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     email VARCHAR(320) NOT NULL,
     company VARCHAR(200),
     topic VARCHAR(64) NOT NULL DEFAULT 'general',
-    message TEXT NOT NULL,
+    message TEXT NOT NULL CHECK (char_length(message) <= 10000),
     locale VARCHAR(8) NOT NULL DEFAULT 'en',
     delivery_status VARCHAR(32) NOT NULL DEFAULT 'pending',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- 11. Auditable Outbound Mail Delivery Log (Microsoft Graph sendMail via cnrctnky.onmicrosoft.com)
+-- 11. Auditable Outbound Mail Delivery Log (Microsoft Graph OAuth2 sendMail)
 CREATE TABLE IF NOT EXISTS email_delivery_log (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     template VARCHAR(64) NOT NULL,
@@ -211,7 +214,7 @@ CREATE TABLE IF NOT EXISTS email_delivery_log (
     subject VARCHAR(255) NOT NULL,
     provider VARCHAR(32) NOT NULL DEFAULT 'microsoft_graph',
     status VARCHAR(32) NOT NULL,
-    error_message TEXT,
+    error_message TEXT CHECK (error_message IS NULL OR char_length(error_message) <= 2000),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
