@@ -128,13 +128,14 @@ class ProductEvidenceTests(unittest.TestCase):
             answer = {"facts": [self.claim()]} if len(prompts) == 1 else {"approved": [0]}
             return answer, "model"
 
-        records, provider, counts = extract_verified_facts(
+        records, provider, counts, reviewed = extract_verified_facts(
             self.target(cleaned_text=source), {"id": self.product_id, "name": "Product Enterprise"},
             {self.node_id: "External shared channels"}, call, lambda *_: True,
         )
         self.assertEqual(len(records), 1)
         self.assertEqual(provider, "model")
         self.assertEqual(counts["criticReviewed"], 1)
+        self.assertEqual(reviewed, {self.node_id})
         self.assertLessEqual(sum(map(len, prompts[0]["documentPassages"])), 10000)
         self.assertIn(official, prompts[1]["candidates"][0]["context"])
 
@@ -213,6 +214,23 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(calls, 1)
         self.assertEqual(quarantine, [])
         self.assertEqual(result["facts"][0]["capabilityNodeId"], self.node_id)
+
+    def test_review_updates_only_features_presented_to_critic(self):
+        other = "domain.feature.other"
+        target = self.target()
+        prior = self.certified()
+        prior["facts"].append(evidence_record(target, self.product_id, other, "full",
+                                              *self.notes, "extractor-critic"))
+        answers = iter([({"facts": [self.claim(level="partial")]}, "model"), ({"approved": []}, "model")])
+        nodes = {self.node_id: "External shared channels", other: "Other feature"}
+        result, quarantine = reconcile_evidence(
+            prior, [target], {self.url: {self.product_id}},
+            {self.product_id: {"id": self.product_id, "name": "Product Enterprise"}},
+            {self.product_id: nodes}, nodes, {"vendor": 7},
+            self.now, 6, lambda *_: next(answers), lambda *_: True,
+        )
+        self.assertEqual([fact["capabilityNodeId"] for fact in result["facts"]], [other])
+        self.assertEqual(quarantine[0]["criticRejected"], 1)
 
     def test_batch_prioritizes_catalog_source_for_distinct_uncovered_products(self):
         targets = [self.target() for _ in range(4)]
