@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T14:35:38.993503+00:00",
-  "totalDiscoveredSources": 165,
-  "productsCovered": 45,
+  "updatedAt": "2026-11-27T14:43:11.723488+00:00",
+  "totalDiscoveredSources": 168,
+  "productsCovered": 46,
   "sources": [
     {
       "productId": "abnormal-email-security",
@@ -902,6 +902,14 @@
     },
     {
       "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
+      "score": 16,
+      "anchor": "Threat Response Auto-Pull (TRAP)",
+      "discoveredFrom": "https://www.proofpoint.com/au/products/security-awareness-training/phishalarm-email-reporting",
+      "discoveredAt": "2026-11-27T14:43:11.723231+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
       "url": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
       "score": 16,
       "anchor": "API-based email security",
@@ -915,14 +923,6 @@
       "anchor": "secure email gateways (SEGs)",
       "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
       "discoveredAt": "2026-11-27T13:59:24.786135+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/au/threat-reference/phishing-simulation",
-      "score": 16,
-      "anchor": "simulated phishing",
-      "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
-      "discoveredAt": "2026-11-27T13:59:24.786141+00:00"
     },
     {
       "productId": "qlik-sense-enterprise",
@@ -1027,6 +1027,30 @@
       "anchor": "Play podcast",
       "discoveredFrom": "https://www.sailpoint.com/products/identity-security-cloud",
       "discoveredAt": "2026-11-27T13:27:26.450474+00:00"
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "url": "https://www.sentinelone.com/resources/datasheets/sentinelone-singularity-xdr-use-cases/",
+      "score": 7,
+      "anchor": "",
+      "discoveredFrom": "https://www.sentinelone.com/sitemap-resources.xml",
+      "discoveredAt": "2026-11-27T14:43:11.723350+00:00"
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "url": "https://www.sentinelone.com/resources/datasheets/elevate-your-endpoint-security-with-singularity-complete-purple-ai/",
+      "score": 5,
+      "anchor": "",
+      "discoveredFrom": "https://www.sentinelone.com/sitemap-resources.xml",
+      "discoveredAt": "2026-11-27T14:43:11.723351+00:00"
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "url": "https://www.sentinelone.com/resources/datasheets/sentinelone-endpoint-security-singularity-platform-product-bundles/",
+      "score": 5,
+      "anchor": "",
+      "discoveredFrom": "https://www.sentinelone.com/sitemap-resources.xml",
+      "discoveredAt": "2026-11-27T14:43:11.723353+00:00"
     },
     {
       "productId": "slack-pro",
