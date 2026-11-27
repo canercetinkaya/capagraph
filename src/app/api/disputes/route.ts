@@ -152,11 +152,12 @@ export async function POST(request: NextRequest) {
       try {
         await queryGraphDb(
           `INSERT INTO fact_disputes_and_submissions
-            (submitter_type, proposed_claim_summary, official_evidence_url, review_status)
-           VALUES ($1, $2, $3, 'pending_review')`,
+            (product_id, submitter_role, claim_note, supporting_official_url, status)
+           VALUES ($1, $2, $3, $4, 'pending_review')`,
           [
+            targetProductOrSku,
             submitterRole,
-            `[${targetProductOrSku} :: ${targetCapabilityTitle} -> ${proposedSupportStatus}] ${claimSummary}`,
+            `[${targetCapabilityTitle} -> ${proposedSupportStatus}] ${claimSummary}`,
             record.evidenceUrl,
           ]
         );

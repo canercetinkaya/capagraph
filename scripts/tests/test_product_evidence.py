@@ -107,6 +107,19 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(result["facts"][0]["capabilityNodeId"], node_id)
         self.assertEqual(result["facts"][0]["supportLevel"], "related")
 
+    def test_safe_http_blocks_non_https_private_ips_and_redacts_secrets(self):
+        from lib.safe_http import SafeHttpViolationError, assert_public_https_url, redact_secrets
+
+        for blocked in ("http://learn.microsoft.com/en-us", "https://127.0.0.1/admin", "https://169.254.169.254/latest"):
+            with self.assertRaises(SafeHttpViolationError):
+                assert_public_https_url(blocked)
+
+        scrubbed = redact_secrets(
+            "Error calling https://api.example/v1?key=AIzaSyDummySecretValue1234567890 on postgresql://graphadmin:SuperSecretPass@host:5432/db"
+        )
+        self.assertNotIn("AIzaSyDummySecretValue1234567890", scrubbed)
+        self.assertNotIn("SuperSecretPass", scrubbed)
+
 
 if __name__ == "__main__":
     unittest.main()

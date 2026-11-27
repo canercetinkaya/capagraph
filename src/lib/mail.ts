@@ -167,7 +167,8 @@ export async function ensureMailTables(): Promise<void> {
     `);
     mailTablesBootstrapped = true;
   } catch {
-    // Non-fatal; schema.sql may already have created tables or DB is temporarily unreachable
+    // Non-fatal; schema.sql already created tables or runtime role has DML-only privileges
+    mailTablesBootstrapped = true;
   }
 }
 

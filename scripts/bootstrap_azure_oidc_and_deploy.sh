@@ -71,11 +71,13 @@ az role assignment create \
 
 echo "==> [6/6] Wiring GitHub Secrets/Variables into '${REPO}' & Triggering Cloud Deployment..."
 PG_RAND_PASS="CapagraphPg!$(openssl rand -hex 16)9aA"
+PG_APP_RAND_PASS="CapagraphApp!$(openssl rand -hex 16)7bB"
 
 printf '%s' "${APP_ID}" | gh secret set AZURE_CLIENT_ID -R "${REPO}"
 printf '%s' "${TENANT_ID}" | gh secret set AZURE_TENANT_ID -R "${REPO}"
 printf '%s' "${SUB_ID}" | gh secret set AZURE_SUBSCRIPTION_ID -R "${REPO}"
 printf '%s' "${PG_RAND_PASS}" | gh secret set POSTGRES_ADMIN_PASSWORD -R "${REPO}"
+printf '%s' "${PG_APP_RAND_PASS}" | gh secret set POSTGRES_APP_PASSWORD -R "${REPO}"
 
 gh variable set AZURE_DEPLOY_ENABLED -R "${REPO}" --body "true"
 gh variable set AZURE_RESOURCE_GROUP -R "${REPO}" --body "${RG_NAME}"

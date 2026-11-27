@@ -27,6 +27,8 @@ on:
         required: false
       POSTGRES_ADMIN_PASSWORD:
         required: false
+      POSTGRES_APP_PASSWORD:
+        required: false
       GRAPH_TENANT_ID:
         required: false
       GRAPH_CLIENT_ID:
@@ -69,13 +71,14 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Resolve or Provision Infrastructure (Preserving Bound Custom Domains & TLS)
+      - name: Resolve or Provision Infrastructure & Sync Explicit ACA Egress Firewall Rules
         id: infra
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
           LOCATION: ${{ vars.AZURE_LOCATION || 'swedencentral' }}
           ENV_TYPE: ${{ vars.CAPAGRAPH_ENV || 'dev' }}
           PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+          PG_APP_PASS: ${{ secrets.POSTGRES_APP_PASSWORD }}
         run: |
           APP_NAME="capagraph-app-${ENV_TYPE}"
           if az containerapp show -n "$APP_NAME" -g "$RG_NAME" >/dev/null 2>&1; then
@@ -87,17 +90,55 @@ jobs:
             APP_URL="https://${FQDN}"
           else
             az group create --name "$RG_NAME" --location "$LOCATION" --output none
+            TMP_PARAMS=$(mktemp)
+            chmod 600 "$TMP_PARAMS"
+            jq -n \
+              --arg env "$ENV_TYPE" \
+              --arg pgAdmin "$PG_PASS" \
+              --arg pgApp "$PG_APP_PASS" \
+              '{
+                "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+                "contentVersion": "1.0.0.0",
+                "parameters": {
+                  "environmentType": { "value": $env },
+                  "postgresAdminPassword": { "value": $pgAdmin },
+                  "postgresAppPassword": { "value": $pgApp }
+                }
+              }' > "$TMP_PARAMS"
             OUT=$(az deployment group create \
               --resource-group "$RG_NAME" \
               --template-file infra/main.bicep \
-              --parameters environmentType="$ENV_TYPE" postgresAdminPassword="$PG_PASS" \
+              --parameters @"$TMP_PARAMS" \
               --query "properties.outputs" -o json)
+            rm -f "$TMP_PARAMS"
             ACR_NAME=$(echo "$OUT" | jq -r '.acrName.value')
             ACR_SERVER=$(echo "$OUT" | jq -r '.acrLoginServer.value')
             PG_SERVER=$(echo "$OUT" | jq -r '.postgresServerName.value')
             PG_FQDN=$(echo "$OUT" | jq -r '.postgresFqdn.value')
             APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
           fi
+
+          # Remove legacy global 0.0.0.0 firewall rule if present and allow only exact ACA outbound IPs
+          az postgres flexible-server firewall-rule delete \
+            --resource-group "$RG_NAME" \
+            --server-name "$PG_SERVER" \
+            --name "AllowAllAzureServicesAndResourcesWithinAzureIps" \
+            --yes --output none 2>/dev/null || true
+
+          IDX=0
+          for IP in $(az containerapp show -n "$APP_NAME" -g "$RG_NAME" --query "properties.outboundIpAddresses[]" -o tsv 2>/dev/null || true); do
+            if [[ "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+              az postgres flexible-server firewall-rule create \
+                --resource-group "$RG_NAME" \
+                --server-name "$PG_SERVER" \
+                --name "aca-outbound-${IDX}" \
+                --start-ip-address "$IP" \
+                --end-ip-address "$IP" \
+                --output none
+              IDX=$((IDX + 1))
+            fi
+          done
+
           echo "acr_name=$ACR_NAME" >> "$GITHUB_OUTPUT"
           echo "acr_server=$ACR_SERVER" >> "$GITHUB_OUTPUT"
           echo "pg_server=$PG_SERVER" >> "$GITHUB_OUTPUT"
@@ -125,6 +166,7 @@ jobs:
           PG_SERVER: ${{ steps.infra.outputs.pg_server }}
           PG_FQDN: ${{ steps.infra.outputs.pg_fqdn }}
           PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+          POSTGRES_APP_PASSWORD: ${{ secrets.POSTGRES_APP_PASSWORD }}
         run: |
           npm ci --omit=dev --ignore-scripts
           RUNNER_IP=$(curl --fail --silent --show-error --proto '=https' --tlsv1.2 --max-time 10 https://api.ipify.org | tr -d '[:space:]')

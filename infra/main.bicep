@@ -1,10 +1,10 @@
 // ============================================================================
-// Capagraph (capagraph.com) — Azure Production & MCT Dev/Test IaC (Bicep v2.1)
+// Capagraph (capagraph.com) — Hardened Azure Production & MCT Dev/Test IaC (Bicep v2.2)
 // Includes:
-//   1. Azure Container Registry (ACR Basic) + Managed Identity Pull
-//   2. Azure Container Apps (Consumption Plan: Scales to 0 in dev = ~$0 idle!)
-//   3. Azure Database for PostgreSQL 16 Flexible Server (Apache AGE + pgvector)
-//   4. Private Internal Evidence Vault (Blob Storage, publicAccess = None)
+//   1. Azure Container Registry (ACR, adminUserEnabled = false) + Managed Identity Pull
+//   2. Azure Container Apps (Consumption Plan: Scales to 0 in dev, allowInsecure = false)
+//   3. Azure Database for PostgreSQL 16 Flexible Server (GA API, TLS 1.2+, explicit egress IPs)
+//   4. Private Internal Evidence Vault (Blob Storage, SharedKey disabled, defaultAction = Deny)
 // ============================================================================
 
 @description('Deployment environment: dev (MCT Dev/Test credit ~$15-$25/mo) or prod (Commercial / Startups Founders Hub)')
@@ -21,8 +21,18 @@ param location string = resourceGroup().location
 param projectPrefix string = 'capagraph'
 
 @secure()
-@description('PostgreSQL administrator password')
+@description('PostgreSQL administrator password (used for schema migration & seeding)')
 param postgresAdminPassword string
+
+@secure()
+@description('Optional least-privilege PostgreSQL runtime password for role capagraph_app')
+param postgresAppPassword string = ''
+
+@description('Explicit outbound IPv4 addresses permitted to reach PostgreSQL 5432 (replaces global 0.0.0.0 rule)')
+param allowedPostgresIps array = []
+
+@description('Emergency fallback only: allow Azure global 0.0.0.0 rule when outbound IPs are not yet synced (default false)')
+param allowAzureServicesFirewallFallback bool = false
 
 @description('Container image to deploy (defaults to bootstrap image on first provision; CI/CD updates to ACR image)')
 param containerImage string = 'mcr.microsoft.com/k8se/quickstart:latest'
@@ -38,6 +48,9 @@ var evidenceStorageName = take('${projectPrefix}evid${environmentType}${uniqueSu
 
 var pgSkuName = environmentType == 'dev' ? 'Standard_B1ms' : 'Standard_D2ds_v5'
 var pgSkuTier = environmentType == 'dev' ? 'Burstable' : 'GeneralPurpose'
+var useDedicatedAppRole = !empty(postgresAppPassword)
+var runtimeDbUser = useDedicatedAppRole ? 'capagraph_app' : 'graphadmin'
+var runtimeDbPass = useDedicatedAppRole ? postgresAppPassword : postgresAdminPassword
 
 // 1. User-Assigned Managed Identity + Azure Container Registry (Zero Admin Passwords!)
 resource appIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
@@ -80,8 +93,8 @@ resource logAnalytics 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {
   }
 }
 
-// 3. Azure Database for PostgreSQL Flexible Server (Relational + Apache AGE Graph + pgvector)
-resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2023-12-01-preview' = {
+// 3. Azure Database for PostgreSQL Flexible Server (GA API + Enforced TLS 1.2+)
+resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: pgServerName
   location: location
   sku: {
@@ -92,6 +105,10 @@ resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2023-12-01-pr
     version: '16'
     administratorLogin: 'graphadmin'
     administratorLoginPassword: postgresAdminPassword
+    authConfig: {
+      activeDirectoryAuth: 'Enabled'
+      passwordAuth: 'Enabled'
+    }
     storage: {
       storageSizeGB: 32
       autoGrow: 'Enabled'
@@ -106,8 +123,16 @@ resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2023-12-01-pr
   }
 }
 
-// Allow Azure Services (Container Apps & GitHub Actions Runner when migrating) over TLS
-resource pgAllowAzureIps 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2023-12-01-preview' = {
+resource pgAllowExplicitOutboundIps 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2024-08-01' = [for (ip, idx) in allowedPostgresIps: {
+  parent: postgresServer
+  name: 'aca-outbound-${idx}'
+  properties: {
+    startIpAddress: ip
+    endIpAddress: ip
+  }
+}]
+
+resource pgAllowAzureIpsFallback 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2024-08-01' = if (allowAzureServicesFirewallFallback) {
   parent: postgresServer
   name: 'AllowAllAzureServicesAndResourcesWithinAzureIps'
   properties: {
@@ -116,16 +141,40 @@ resource pgAllowAzureIps 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRule
   }
 }
 
-resource pgExtensionsConfig 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2023-12-01-preview' = {
+resource pgRequireSecureTransport 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08-01' = {
+  parent: postgresServer
+  name: 'require_secure_transport'
+  properties: {
+    value: 'ON'
+    source: 'user-override'
+  }
+}
+
+resource pgTlsMinVersion 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08-01' = {
+  parent: postgresServer
+  name: 'ssl_min_protocol_version'
+  dependsOn: [
+    pgRequireSecureTransport
+  ]
+  properties: {
+    value: 'TLSv1.2'
+    source: 'user-override'
+  }
+}
+
+resource pgExtensionsConfig 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08-01' = {
   parent: postgresServer
   name: 'azure.extensions'
+  dependsOn: [
+    pgTlsMinVersion
+  ]
   properties: {
     value: 'AGE,VECTOR,UUID-OSSP'
     source: 'user-override'
   }
 }
 
-resource pgPreloadLibraries 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2023-12-01-preview' = {
+resource pgPreloadLibraries 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08-01' = {
   parent: postgresServer
   name: 'shared_preload_libraries'
   dependsOn: [
@@ -137,7 +186,7 @@ resource pgPreloadLibraries 'Microsoft.DBforPostgreSQL/flexibleServers/configura
   }
 }
 
-resource appDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2023-12-01-preview' = {
+resource appDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-01' = {
   parent: postgresServer
   name: 'capability_graph_db'
   properties: {
@@ -146,7 +195,7 @@ resource appDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2023-1
   }
 }
 
-// 4. Private Internal Evidence Archive (Blob Storage — Never publicly exposed)
+// 4. Private Internal Evidence Archive (Blob Storage — SharedKey disabled, Network default Deny)
 resource evidenceStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: evidenceStorageName
   location: location
@@ -156,8 +205,14 @@ resource evidenceStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   kind: 'StorageV2'
   properties: {
     allowBlobPublicAccess: false
+    allowSharedKeyAccess: false
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
+    publicNetworkAccess: environmentType == 'prod' ? 'Disabled' : 'Enabled'
+    networkAcls: {
+      bypass: 'AzureServices'
+      defaultAction: 'Deny'
+    }
   }
 }
 
@@ -208,6 +263,7 @@ resource capagraphApp 'Microsoft.App/containerApps@2024-03-01' = {
     configuration: {
       ingress: {
         external: true
+        allowInsecure: false
         targetPort: 3000
         transport: 'auto'
       }
@@ -220,7 +276,7 @@ resource capagraphApp 'Microsoft.App/containerApps@2024-03-01' = {
       secrets: [
         {
           name: 'database-url'
-          value: 'postgresql://graphadmin:${uriComponent(postgresAdminPassword)}@${postgresServer.properties.fullyQualifiedDomainName}:5432/capability_graph_db?sslmode=require'
+          value: 'postgresql://${runtimeDbUser}:${uriComponent(runtimeDbPass)}@${postgresServer.properties.fullyQualifiedDomainName}:5432/capability_graph_db?sslmode=require'
         }
       ]
     }
@@ -259,4 +315,5 @@ output postgresServerName string = postgresServer.name
 output postgresFqdn string = postgresServer.properties.fullyQualifiedDomainName
 output evidenceStorageAccount string = evidenceStorage.name
 output containerAppName string = capagraphApp.name
+output containerAppOutboundIps array = capagraphApp.properties.outboundIpAddresses
 output capagraphAppUrl string = 'https://${capagraphApp.properties.configuration.ingress.fqdn}'

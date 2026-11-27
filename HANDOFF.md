@@ -41,7 +41,7 @@
 | **UX Evolution (`v2.0` – `v5.1`)** | Evolved from guided configurator (`v2.0`) → unified single-screen matrix (`v3.0`) → 52 atomic sub-features & 67 competitors (`v4.0`) → full-capacity **196 atomic sub-features** + live `/updates` center (`v5.0`) → pure capability & license BoM default with opt-in multi-currency cost simulation (`v5.1`). |
 | **Neutral Split & Regimes (`v6.0` – `v7.0`)** | Separated neutral Capability Matrix (`/`) from Persona Planner (`/planner`), eliminated Business Premium default bias, added EEA/Education licensing regimes, inline M365 Roadmap badges, Tenant CSV Audit, and Executive Decision Brief. |
 | **Add-ons, i18n, Brand & Mobile (`v7.1` – `v7.4`)** | Expanded Add-on Eligibility & Step-Up Matrix to **54 official SKUs** (`v7.1`); unified **6-language i18n** (`EN · TR · DE · FR · ES · PT`) with browser auto-detection (`v7.2`); Concept 1 vector brand identity, `IBM Plex Sans` + `JetBrains Mono`, Deep Navy + Electric Cobalt palette, OG image & JSON-LD (`v7.3`); mobile-first `375px` responsive architecture (`v7.4`). |
-| **Graph Mail Engine (`v7.5`)** | Provisioned `hello@capagraph.com` & `updates@capagraph.com` on `cnrctnky.onmicrosoft.com` with least-privilege Exchange RBAC, OAuth2 Graph `sendMail`, `/contact`, newsletter subscribe/unsubscribe/dispatch, Executive Brief email, SPF + DKIM + DMARC (`100% pass`), RFC 2369 `List-Unsubscribe` (`String 0x1045`), and deliverability-tuned HTML templates. |
+| **Graph Mail Engine (`v7.5`)** | Provisioned `hello@capagraph.com` & `updates@capagraph.com` on Microsoft 365 with least-privilege Exchange RBAC, OAuth2 Graph `sendMail`, `/contact`, newsletter subscribe/unsubscribe/dispatch, Executive Brief email, SPF + DKIM + DMARC (`100% pass`), RFC 2369 `List-Unsubscribe` (`String 0x1045`), and deliverability-tuned HTML templates. |
 | **Ultra-Clean Edition (`v8.0`)** | Floating Deep Navy Pill Navigation + animated 2-bar mobile burger, 2-tab Matrix switch (`196` Capabilities | `54` Add-on SKUs), single-row calm toolbar with collapsible filter drawer, and deduplication of repeated fallback text. |
 
 ### C. What We Will Do Next (Strategic Roadmap)
@@ -168,7 +168,7 @@ No autonomous update can promote unless **all 3 gates pass (`autoDeployApproved:
 
 ## 7. Mail Engine & DNS Status (`capagraph.com`)
 
-- **Tenant:** `cnrctnky.onmicrosoft.com` (Entra ID App: `Capagraph-Mail-Graph-Sender`, scoped via Exchange Online RBAC strictly to `hello@capagraph.com` and `updates@capagraph.com`).
+- **Tenant:** Dedicated Microsoft 365 Tenant (Entra ID App: `Capagraph-Mail-Graph-Sender`, scoped via Exchange Online RBAC strictly to `hello@capagraph.com` and `updates@capagraph.com`).
 - **Setup Script:** `scripts/setup_m365_mail_tenant.ps1` (already executed on tenant; isolates Graph & Exchange in separate `pwsh` processes to prevent MSAL DLL conflicts).
 - **DNS Verified Live (`capagraph.com`):**
   - `MX`: `0 capagraph-com.mail.protection.outlook.com.` ✅

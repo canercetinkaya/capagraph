@@ -221,6 +221,28 @@ async function main() {
       500
     );
 
+    const appPass = (process.env.POSTGRES_APP_PASSWORD || "").trim();
+    if (appPass.length >= 16) {
+      await client.query(`
+        DO $$
+        BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'capagraph_app') THEN
+            CREATE ROLE capagraph_app LOGIN;
+          END IF;
+        END
+        $$;
+      `);
+      const escapedPass = client.escapeLiteral(appPass);
+      await client.query(`ALTER ROLE capagraph_app WITH LOGIN PASSWORD ${escapedPass}`);
+      await client.query(`GRANT USAGE ON SCHEMA public TO capagraph_app`);
+      await client.query(
+        `GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO capagraph_app`
+      );
+      await client.query(
+        `ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE ON TABLES TO capagraph_app`
+      );
+    }
+
     await client.query("COMMIT");
   } catch (err) {
     await client.query("ROLLBACK").catch(() => {});
