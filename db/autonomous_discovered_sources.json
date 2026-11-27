@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T20:13:53.860364+00:00",
+  "updatedAt": "2026-11-27T20:28:47.295366+00:00",
   "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
@@ -118,19 +118,19 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77212-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77212-533523-ransomware-prevention-and-mitigation.html",
+      "discoveredAt": "2026-11-27T20:28:47.294786+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
       "score": 29,
       "anchor": "Datasheet",
       "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
       "discoveredAt": "2026-11-27T14:35:38.992843+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/business/support/en/77209-1125602-network-attack-defense-and-risk-management.html",
-      "score": 25,
-      "anchor": "Network Attack Defense and Risk Management",
-      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
-      "discoveredAt": "2026-11-27T20:13:53.859823+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -158,11 +158,11 @@
     },
     {
       "productId": "checkpoint-harmony-endpoint",
-      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-chrome-windows.html",
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-brave-windows.html",
       "score": 16,
-      "anchor": "Browser Settings",
-      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
-      "discoveredAt": "2026-11-27T20:13:53.859784+00:00"
+      "anchor": "Brave on Windows",
+      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-chrome-windows.html",
+      "discoveredAt": "2026-11-27T20:28:47.294815+00:00"
     },
     {
       "productId": "cisco-duo-umbrella",
@@ -486,14 +486,6 @@
     },
     {
       "productId": "fortinet-fortiedr",
-      "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/000022/exporting-threat-hunting-system-logs",
-      "score": 11,
-      "anchor": "Exporting threat hunting system logs",
-      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting",
-      "discoveredAt": "2026-11-27T13:37:27.949632+00:00"
-    },
-    {
-      "productId": "fortinet-fortiedr",
       "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting",
       "score": 11,
       "anchor": "Threat Hunting",
@@ -502,19 +494,27 @@
     },
     {
       "productId": "fortinet-fortiedr",
-      "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177977/threat-hunting-data-retention",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/288187/remediating-a-device-upon-malware-detection",
       "score": 11,
-      "anchor": "Threat Hunting data retention",
-      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
-      "discoveredAt": "2026-11-27T13:27:26.450564+00:00"
+      "anchor": "Remediating a device upon malware detection",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
+      "discoveredAt": "2026-11-27T20:28:47.294687+00:00"
     },
     {
       "productId": "fortinet-fortiedr",
-      "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/19705/threat-hunting-tab-does-not-show-expected-activity-events",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/559754/iot-device-discovery",
       "score": 11,
-      "anchor": "Threat Hunting tab does not show expected activity events",
-      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
-      "discoveredAt": "2026-11-27T13:27:26.450566+00:00"
+      "anchor": "IoT Device Discovery",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
+      "discoveredAt": "2026-11-27T20:28:47.294762+00:00"
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/000022/exporting-threat-hunting-system-logs",
+      "score": 11,
+      "anchor": "Exporting threat hunting system logs",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting",
+      "discoveredAt": "2026-11-27T13:37:27.949632+00:00"
     },
     {
       "productId": "glean-work-ai",
@@ -1126,19 +1126,19 @@
     },
     {
       "productId": "sophos-intercept-x",
-      "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
-      "score": 13,
-      "anchor": "Sophos EDR documentation",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-security/edr",
-      "discoveredAt": "2026-11-27T13:37:27.949849+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
       "url": "https://www.sophos.com/en-us/services/managed-detection-and-response",
       "score": 19,
       "anchor": "Explore managed detection and response with Sophos MDR.",
       "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
       "discoveredAt": "2026-11-27T19:18:42.873435+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/XDR/index.html",
+      "score": 13,
+      "anchor": "Sophos EDR documentation",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-security/edr",
+      "discoveredAt": "2026-11-27T13:37:27.949849+00:00"
     },
     {
       "productId": "sophos-intercept-x",
