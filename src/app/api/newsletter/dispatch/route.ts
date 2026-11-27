@@ -109,6 +109,7 @@ export async function POST(req: NextRequest) {
         fromAddress: cfg.updatesSender,
         subject: digest.subject,
         html: digest.html,
+        unsubscribeUrl,
         template: "newsletter_digest",
       });
 

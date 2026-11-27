@@ -2,24 +2,34 @@ import { NextRequest, NextResponse } from "next/server";
 import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
 import { ensureMailTables } from "@/lib/mail";
 
+async function markUnsubscribed(token: string): Promise<boolean> {
+  if (!token || !isPostgresConfigured()) return false;
+  try {
+    await ensureMailTables();
+    const res = await queryGraphDb(
+      `UPDATE newsletter_subscribers
+       SET status = 'unsubscribed', unsubscribed_at = NOW()
+       WHERE unsubscribe_token = $1`,
+      [token]
+    );
+    return (res.rowCount || 0) > 0;
+  } catch {
+    return false;
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const token = (req.nextUrl.searchParams.get("token") || "").trim();
+  const updated = await markUnsubscribed(token);
+  return NextResponse.json(
+    { ok: true, unsubscribed: updated },
+    { status: 200 }
+  );
+}
+
 export async function GET(req: NextRequest) {
   const token = (req.nextUrl.searchParams.get("token") || "").trim();
-  let updated = false;
-
-  if (token && isPostgresConfigured()) {
-    try {
-      await ensureMailTables();
-      const res = await queryGraphDb(
-        `UPDATE newsletter_subscribers
-         SET status = 'unsubscribed', unsubscribed_at = NOW()
-         WHERE unsubscribe_token = $1`,
-        [token]
-      );
-      updated = (res.rowCount || 0) > 0;
-    } catch {
-      updated = false;
-    }
-  }
+  const updated = await markUnsubscribed(token);
 
   const html = `<!DOCTYPE html>
 <html lang="en">

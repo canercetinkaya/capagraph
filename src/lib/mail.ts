@@ -8,6 +8,7 @@ export interface SendMailInput {
   text?: string;
   fromAddress?: string;
   replyTo?: string;
+  unsubscribeUrl?: string;
   template: string;
 }
 
@@ -264,6 +265,20 @@ export async function sendGraphMail(input: SendMailInput): Promise<SendMailResul
 
     if (input.replyTo && isValidEmailAddress(input.replyTo)) {
       messagePayload.replyTo = [{ emailAddress: { address: input.replyTo.trim() } }];
+    }
+
+    // Microsoft Graph's internetMessageHeaders rejects non-"X-" header names with HTTP 400.
+    // The supported Graph mechanism for RFC 2369 List-Unsubscribe is MAPI PR_LIST_UNSUBSCRIBE (String 0x1045).
+    const cleanUnsubscribeUrl = (input.unsubscribeUrl || "")
+      .replace(/[\r\n<>]/g, "")
+      .trim();
+    if (cleanUnsubscribeUrl && /^https?:\/\//i.test(cleanUnsubscribeUrl)) {
+      messagePayload.singleValueExtendedProperties = [
+        {
+          id: "String 0x1045",
+          value: `<mailto:${sender}?subject=unsubscribe>, <${cleanUnsubscribeUrl}>`,
+        },
+      ];
     }
 
     const res = await fetch(graphUrl, {
