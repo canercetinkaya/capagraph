@@ -1,53 +1,96 @@
 {
-  "updatedAt": "2026-11-27T12:24:17.540790+00:00",
-  "quarantinedCount": 8,
+  "updatedAt": "2026-11-27T12:35:32.121212+00:00",
+  "quarantinedCount": 15,
   "items": [
     {
-      "productId": "cloudflare-zero-trust",
-      "officialSourceUrl": "https://www.cloudflare.com/zero-trust/",
+      "productId": "ringcentral-ex",
+      "officialSourceUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "reason": "claim-not-verified",
-      "count": 6
+      "count": 8
     },
     {
-      "productId": "commvault-cloud-m365",
-      "officialSourceUrl": "https://www.commvault.com/microsoft-365-backup",
-      "reason": "claim-not-verified",
-      "count": 5
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
-      "reason": "claim-not-verified",
-      "count": 4
-    },
-    {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "productId": "smartsheet-enterprise",
+      "officialSourceUrl": "https://www.smartsheet.com/enterprise",
       "reason": "claim-not-verified",
       "count": 1
     },
     {
-      "productId": "knowbe4-security-awareness",
-      "officialSourceUrl": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "sophos-intercept-x",
+      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "reason": "claim-not-verified",
+      "count": 5
     },
     {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "productId": "teamviewer-tensor",
+      "officialSourceUrl": "https://www.teamviewer.com/en/integrations/microsoft-intune/",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "uipath-automation",
+      "officialSourceUrl": "https://www.uipath.com/",
+      "reason": "claim-not-verified",
+      "count": 7
+    },
+    {
+      "productId": "veeam-m365",
+      "officialSourceUrl": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/products/secret-server",
+      "reason": "claim-not-verified",
+      "count": 1
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "officialSourceUrl": "https://duo.com/editions-and-pricing",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/endpoint-enterprise-dlp/",
+      "reason": "claim-not-verified",
+      "count": 5
+    },
+    {
+      "productId": "monday-work-os",
+      "officialSourceUrl": "https://monday.com/enterprise",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "adobe-acrobat-sign",
+      "officialSourceUrl": "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
+      "reason": "claim-not-verified",
+      "count": 3
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
+      "reason": "claim-not-verified",
+      "count": 2
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "reason": "claim-not-verified",
       "count": 3
     },
     {
       "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/products/security-service-edge",
+      "officialSourceUrl": "https://www.netskope.com/products/data-loss-prevention",
       "reason": "claim-not-verified",
-      "count": 4
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "officialSourceUrl": "https://www.okta.com/products/identity-governance/",
-      "reason": "claim-not-verified",
-      "count": 2
+      "count": 3
     }
   ]
 }
