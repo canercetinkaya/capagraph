@@ -184,6 +184,36 @@ PILOTS = {
         "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
         "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
     ),
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment": (
+        "paloalto-cortex-xdr", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        ("Isolate an endpoint from your network", "Windows only", "communicate only with Cortex XDR"),
+        "Cortex XDR güvenlik açığı iyileştirme akışında Windows cihazını izole edebilir. Bu akışta ajan yalnızca Cortex XDR ile iletişim kurar.",
+        "The Cortex XDR vulnerability remediation workflow supports Windows device isolation, allowing the agent to communicate only with Cortex XDR.",
+    ),
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan": (
+        "paloalto-cortex-xdr", "endpoint_security.epp_prevention.ngav_malware_prevention", "partial",
+        ("Cortex XDR Pro EP", "Enterprise Runtime Security", "next-generation antivirus"),
+        "Cortex XDR lisans belgesi, Enterprise Runtime Security kapsamında yeni nesil antivirüsü listeler.",
+        "The Cortex XDR licensing guide lists next-generation antivirus under Enterprise Runtime Security.",
+    ),
+    "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm": (
+        "checkpoint-harmony-endpoint", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        ("Harmony Endpoint Administrator Portal", "Isolate Computer Yes Yes No", "Remote Command Yes Yes Yes"),
+        "Harmony Endpoint R81.10 yönetim kılavuzu, işletim sistemi kapsamı farklı olan cihaz izolasyonu ve uzaktan komut işlemlerini listeler.",
+        "Harmony Endpoint R81.10 documents device isolation and remote command actions with differing operating system coverage.",
+    ),
+    "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Test_Plans_and_Resources.htm": (
+        "checkpoint-harmony-endpoint", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
+        ("Port Protection offers the ability to control", "USB storage devices", "device_ID"),
+        "Harmony Endpoint Port Protection, USB depolama dahil çevre birimleri için cihaz kimliğine göre erişim kuralları tanımlar.",
+        "Harmony Endpoint Port Protection supports device-ID-based access rules for peripherals including USB storage.",
+    ),
+    "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html": (
+        "checkpoint-harmony-endpoint", "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query", "full",
+        ("allows for advanced querying", "Check Point Endpoint Security installed", "supported only", "Australia EU India"),
+        "Harmony Endpoint Threat Hunting, ajanlı cihazlardan toplanan olayları sorgular. Check Point Portal hesabı desteklenen bölgelerden birinde olmalıdır.",
+        "Harmony Endpoint Threat Hunting queries events from managed endpoints and requires a Check Point Portal tenant in a supported region.",
+    ),
     "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf": (
         "crowdstrike-falcon", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "full",
         ("Falcon Insight XDR", "Real Time Response (RTR)", "containing a host under attack"),
