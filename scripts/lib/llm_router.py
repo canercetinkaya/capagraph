@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 from typing import Any
@@ -29,6 +30,18 @@ def detect_active_provider() -> str:
     if os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN"):
         return "github_models_gpt4o_mini"
     return "deterministic_extractive_fallback"
+
+
+def _log_provider_error(provider: str, exc: Exception) -> None:
+    if isinstance(exc, urllib.error.HTTPError):
+        body_preview = ""
+        try:
+            body_preview = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ").strip()
+        except Exception:
+            pass
+        print(f"[llm_router] {provider} HTTP {exc.code}: {body_preview}", file=sys.stderr)
+    else:
+        print(f"[llm_router] {provider} {type(exc).__name__}: {str(exc)[:180]}", file=sys.stderr)
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
@@ -49,7 +62,7 @@ def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
     return None
 
 
-def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 25) -> tuple[dict[str, Any] | None, str]:
+def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
     Returns (parsed_json_dict_or_None, provider_used).
@@ -81,8 +94,8 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             parsed = _extract_json_object(content)
             if parsed is not None:
                 return parsed, "azure_openai"
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_provider_error("azure_openai", exc)
 
     # 2. Google Gemini 2.5 Flash (AI Pro / Gemini API)
     gemini_key = os.getenv("GEMINI_API_KEY", "")
@@ -109,8 +122,8 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             parsed = _extract_json_object(content)
             if parsed is not None:
                 return parsed, "google_gemini_flash"
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_provider_error("google_gemini_flash", exc)
 
     # 3. GitHub Models API (openai/gpt-4o-mini — $0 native inside GitHub Actions via GITHUB_TOKEN!)
     gh_token = os.getenv("GITHUB_MODELS_TOKEN") or os.getenv("GITHUB_TOKEN", "")
@@ -144,7 +157,8 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 parsed = _extract_json_object(content)
                 if parsed is not None:
                     return parsed, "github_models_gpt4o_mini"
-            except Exception:
+            except Exception as exc:
+                _log_provider_error(f"github_models({gh_model})", exc)
                 continue
 
     return None, "deterministic_extractive_fallback"

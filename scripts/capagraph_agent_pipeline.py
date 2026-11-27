@@ -189,7 +189,10 @@ def _fetch_single_official_source(
         return {"url": url, "ok": False, "reason": str(exc)[:120]}
 
 
-def run_autonomous_pipeline(max_extractions_per_run: int = 6) -> dict[str, Any]:
+def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
+    import os
+    if max_extractions_per_run is None:
+        max_extractions_per_run = max(1, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "20")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     products = read_products(ROOT)
     bindings = binding_index(products)
