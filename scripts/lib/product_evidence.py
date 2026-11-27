@@ -184,6 +184,43 @@ PILOTS = {
         "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
         "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
     ),
+    "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf": (
+        "crowdstrike-falcon", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "full",
+        ("Falcon Insight XDR", "Real Time Response (RTR)", "containing a host under attack"),
+        "Falcon Insight XDR, korunan cihazlar için ağ izolasyonunu ve Falcon Real Time Response ile uzaktan müdahaleyi belgeler.",
+        "Falcon Insight XDR documents network containment and remote response through Falcon Real Time Response on protected hosts.",
+    ),
+    "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ConfigureDeviceControl/index.html": (
+        "sophos-intercept-x", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
+        ("Peripheral Control policy", "share the same Model ID or Instance ID", "Removable Storage"),
+        "Sophos Peripheral Control, çıkarılabilir depolama için Model ID veya Instance ID bazında cihaz istisnaları tanımlamaya izin verir.",
+        "Sophos Peripheral Control can apply removable-storage exemptions by Model ID or Instance ID.",
+    ),
+    "https://help.eset.com/protect_cloud/en-US/ct_isolate_computer.html": (
+        "eset-protect-enterprise", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        ("The Isolate Computer From Network task", "ESET Endpoint Security for macOS version 8 and later",
+         "ESET Endpoint Antivirus for Linux version 12 and later"),
+        "ESET PROTECT ağ izolasyonu sağlar. macOS için Endpoint Security 8+, Linux için Endpoint Antivirus veya Server Security 12+ gerekir. Bu belge izolasyonu kapsar.",
+        "ESET PROTECT documents network isolation. macOS requires Endpoint Security 8+ and Linux requires Endpoint Antivirus or Server Security 12+. The source documents isolation.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/423495/fortiedr-connect": (
+        "fortinet-fortiedr", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        ("FortiEDR Connect", "Windows operating system through a remote Shell connection"),
+        "FortiEDR 7.2.5, FortiEDR Connect ile korunan Windows uç noktalarına uzaktan kabuk erişimi sağlar. Bu belge uzaktan kabuk bileşenini kapsar.",
+        "FortiEDR 7.2.5 documents remote shell access to protected Windows endpoints through FortiEDR Connect.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/575440/playbook-policy-actions": (
+        "fortinet-fortiedr", "endpoint_security.edr_xdr_hunting.automated_investigation_air", "partial",
+        ("Playbook policy", "isolate the device for a malicious event", "FortiEDR Cloud Service (FCS)", "Delete file"),
+        "FortiEDR 7.2.5, bulut hizmetinin olay sınıflandırmasına göre Playbook ile cihaz izolasyonu ve dosya silme uygulayabilir. Belge müdahale bölümünü kapsar.",
+        "FortiEDR 7.2.5 Playbooks can isolate devices and delete files based on cloud-service event classification. This documents the response part of the feature.",
+    ),
+    "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html": (
+        "bitdefender-gravityzone", "endpoint_security.edr_xdr_hunting.live_remote_response_shell", "partial",
+        ("A Bitdefender product that includes EDR or XDR", "Remote Shell add-on license", "interactive shell"),
+        "GravityZone uzaktan kabuk için EDR veya XDR içeren bir lisansla birlikte Remote Shell eklenti lisansını şart koşar.",
+        "GravityZone remote shell requires a product with EDR or XDR and a Remote Shell add-on license.",
+    ),
 }
 
 
