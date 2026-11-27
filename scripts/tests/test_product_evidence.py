@@ -400,6 +400,43 @@ class ProductEvidenceTests(unittest.TestCase):
             },
         )
 
+    def test_vendor_terminology_aliases_drive_discovery_passage_ranking_and_critic(self):
+        from lib.doc_discovery import enrich_feature_queries, extract_candidate_links, load_capability_synonyms
+
+        root = Path(__file__).resolve().parents[2]
+        synonyms = load_capability_synonyms(root)
+        zap_id = "email_collab_security.inbound_phish_malware.zero_hour_auto_purge"
+        nodes = {zap_id: "Post-Delivery Zero-Hour Auto Purge (ZAP)"}
+        queries = enrich_feature_queries(nodes, synonyms)
+        html = '<a href="https://docs.vendor.example/help/threat-response-auto-pull-clawback">TRAP Clawback Guide</a>'
+        found = extract_candidate_links(
+            "https://docs.vendor.example/overview", html, {"docs.vendor.example"}, queries, set(), max_per_source=2,
+        )
+        self.assertEqual([item["url"] for item in found], ["https://docs.vendor.example/help/threat-response-auto-pull-clawback"])
+
+        trap_quote = "Threat Response Auto-Pull (TRAP) retroactively quarantines malicious messages from user mailboxes."
+        long_source = ("General corporate navigation header. " * 450) + trap_quote
+        payloads = []
+
+        def call(_, raw):
+            payloads.append(json.loads(raw))
+            if len(payloads) == 1:
+                return {"facts": [{
+                    "nodeId": zap_id, "level": "full", "quote": trap_quote,
+                    "noteTr": "Üretici, TRAP ile teslim edilmiş zararlı e-postaları posta kutusundan otomatik geri çeker.",
+                    "noteEn": "Vendor uses TRAP to retroactively claw back delivered malicious messages from user mailboxes.",
+                }]}, "model"
+            return {"approved": [0]}, "model"
+
+        records, _, counts, _ = extract_verified_facts(
+            self.target(cleaned_text=long_source), {"id": self.product_id, "name": "Vendor Email Shield"},
+            nodes, call, lambda *_: True,
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(counts["preCriticRejected"], 0)
+        self.assertIn("Threat Response Auto-Pull", payloads[0]["atomicFeatures"][zap_id])
+        self.assertIn("Threat Response Auto-Pull", payloads[1]["candidates"][0]["feature"])
+
 
 if __name__ == "__main__":
     unittest.main()

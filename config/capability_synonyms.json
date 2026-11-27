@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "description": "Vendor-neutral functional concepts and cross-publisher terminology aliases for atomic ontology capabilities, preventing Microsoft-proprietary naming bias across discovery, passage ranking, extraction, and critic review.",
+  "capabilities": {
+    "data_security.cloud_dlp.email_dlp": {
+      "concept": "Inline or policy-based inspection, warning, quarantine, or blocking of sensitive data in outbound and inbound enterprise email and attachments",
+      "aliases": ["email DLP", "outbound mail protection", "email data loss prevention", "mail content inspection", "attachment DLP", "Gmail DLP", "Cloud Prevent for Email"]
+    },
+    "data_security.cloud_dlp.sharepoint_onedrive_dlp": {
+      "concept": "Data loss prevention and external file-sharing controls on cloud document repositories and cloud drives (Microsoft SharePoint/OneDrive via CASB/API, or native suite cloud drive)",
+      "aliases": ["cloud storage DLP", "CASB API data protection", "Drive DLP", "file sharing DLP", "cloud repository inspection", "EFSS data protection", "external sharing block"]
+    },
+    "data_security.cloud_dlp.teams_chat_channel_dlp": {
+      "concept": "Real-time or API-based data loss prevention inspecting enterprise chat messages, channels, and shared files",
+      "aliases": ["chat DLP", "messaging DLP", "collaboration DLP", "channel message inspection", "Slack DLP", "Google Chat DLP", "instant messaging DLP"]
+    },
+    "data_security.cloud_dlp.custom_sit_regex": {
+      "concept": "Custom sensitive data detection rules using regular expressions, keyword dictionaries, or custom pattern identifiers",
+      "aliases": ["custom regex", "regular expressions", "Data Identifiers", "custom content detectors", "keyword dictionary", "custom classifiers", "pattern matching"]
+    },
+    "data_security.cloud_dlp.exact_data_match_edm": {
+      "concept": "Cryptographic hash-indexed Exact Data Match (EDM) against structured customer/employee database records to prevent false positives",
+      "aliases": ["Exact Data Match", "EDM", "indexed database matching", "structured data fingerprinting", "SDI", "Structured Data Identifier", "record matching"]
+    },
+    "data_security.cloud_dlp.trainable_classifiers": {
+      "concept": "Machine-learning or AI document classifiers trained on sample enterprise files (source code, contracts, M&A, financial docs)",
+      "aliases": ["ML classifiers", "AI classification", "machine learning content classification", "vector machine learning", "VML", "autonomous classification"]
+    },
+    "data_security.cloud_dlp.cloud_ocr_inspection": {
+      "concept": "Optical Character Recognition (OCR) scanning text embedded inside images, screenshots, and scanned PDFs",
+      "aliases": ["OCR", "Optical Character Recognition", "image text inspection", "scanned document DLP", "image DLP"]
+    },
+    "data_security.cloud_dlp.named_entities_builtin": {
+      "concept": "Prebuilt out-of-the-box detectors for global PII, PCI credit cards, PHI healthcare records, tax IDs, and passports",
+      "aliases": ["predefined content detectors", "built-in data identifiers", "PII PCI PHI templates", "compliance policy templates", "GDPR HIPAA detectors"]
+    },
+    "data_security.cloud_dlp.document_fingerprinting": {
+      "concept": "Document fingerprinting or form recognition matching derivatives and filled templates of standard sensitive forms",
+      "aliases": ["document fingerprinting", "Form Recognition", "IDM", "Indexed Document Matching", "template fingerprinting", "intellectual property fingerprinting"]
+    },
+    "data_security.cloud_dlp.adaptive_policy_scopes": {
+      "concept": "Dynamic scoping of DLP policies by organizational unit, user/group attributes, device posture, or conditional context",
+      "aliases": ["contextual DLP", "organizational unit scoping", "attribute-based policy", "Context-Aware DLP", "dynamic group policy"]
+    },
+    "data_security.endpoint_dlp.windows_agentless_dlp": {
+      "concept": "Windows workstation endpoint data loss prevention (native OS agentless sensor or lightweight endpoint DLP agent)",
+      "aliases": ["Windows Endpoint DLP", "Endpoint Prevent", "endpoint agent DLP", "workstation data protection", "endpoint I/O control"]
+    },
+    "data_security.endpoint_dlp.macos_endpoint_dlp": {
+      "concept": "macOS workstation endpoint data loss prevention enforcing exfiltration controls on Mac devices",
+      "aliases": ["macOS DLP", "Mac endpoint agent", "macOS data protection", "Endpoint Prevent for macOS"]
+    },
+    "data_security.endpoint_dlp.linux_endpoint_dlp": {
+      "concept": "Linux desktop or server endpoint data loss prevention monitoring and blocking sensitive file transfers",
+      "aliases": ["Linux Endpoint DLP", "Linux DLP agent", "Linux workstation data protection"]
+    },
+    "data_security.endpoint_dlp.usb_removable_block": {
+      "concept": "Content-aware or policy-based blocking, encryption, or read-only enforcement on USB drives and removable storage media",
+      "aliases": ["USB blocking", "removable media control", "Device Control", "removable storage DLP", "USB read-only", "portable storage protection"]
+    },
+    "data_security.endpoint_dlp.printer_clipboard_block": {
+      "concept": "Blocking or auditing sensitive content printing, copy-paste clipboard actions, and screen capture",
+      "aliases": ["print DLP", "clipboard restriction", "copy-paste block", "screen capture block", "MFP printer DLP", "prevent downloading printing copying"]
+    },
+    "data_security.endpoint_dlp.browser_upload_restriction": {
+      "concept": "Blocking sensitive file uploads, posts, or transfers to unsanctioned web domains, personal cloud drives, or webmail in browsers",
+      "aliases": ["browser upload block", "web upload DLP", "Chrome DLP", "unsanctioned cloud upload", "CASB inline upload block", "HTTP HTTPS post inspection"]
+    },
+    "data_security.endpoint_dlp.network_share_copy_block": {
+      "concept": "Preventing copying sensitive files to unauthorized SMB/CIFS network file shares",
+      "aliases": ["network share block", "SMB copy restriction", "UNC path DLP", "shared folder exfiltration block"]
+    },
+    "data_security.endpoint_dlp.unallowed_app_file_access": {
+      "concept": "Application file-access control blocking unapproved desktop apps from reading or exfiltrating sensitive files",
+      "aliases": ["application control DLP", "restricted app access", "egress application control", "process file access block"]
+    },
+    "data_security.endpoint_dlp.offline_partial_fingerprint": {
+      "concept": "Offline endpoint detection of partial text excerpts or unstructured file derivatives when disconnected from cloud",
+      "aliases": ["offline fingerprinting", "partial document matching", "derivative content detection", "disconnected endpoint DLP"]
+    },
+    "data_security.endpoint_dlp.jit_user_justification": {
+      "concept": "Interactive end-user pop-up coaching allowing business-justification override with audit logging on soft-blocked actions",
+      "aliases": ["user justification", "coach and override", "endpoint pop-up prompt", "self-remediation justification", "soft block override"]
+    },
+    "data_security.endpoint_dlp.endpoint_evidence_collection": {
+      "concept": "Forensic capture and encrypted archiving of the matched offending file when an endpoint or browser DLP alert fires",
+      "aliases": ["evidence collection", "Evidence Locker", "forensic file capture", "incident file copy", "matched file retention"]
+    },
+    "data_security.network_onprem_dlp.onprem_smb_nfs_scanner": {
+      "concept": "Scanning on-premises SMB, NFS, Windows File Server, or NAS repositories to discover and classify sensitive files at rest",
+      "aliases": ["file server scanner", "NAS data discovery", "SMB NFS scanning", "Network Discover", "on-premises data at rest scan"]
+    },
+    "data_security.network_onprem_dlp.onprem_sql_db_scanner": {
+      "concept": "Scanning structured SQL, Oracle, PostgreSQL, or NoSQL databases to discover sensitive columns and records",
+      "aliases": ["database discovery", "SQL sensitive data scan", "structured data discovery", "database classification"]
+    },
+    "data_security.network_onprem_dlp.icap_web_proxy_dlp": {
+      "concept": "ICAP integration with secure web gateways and SSL proxies to inspect web traffic for data exfiltration",
+      "aliases": ["ICAP DLP", "Network Prevent for Web", "web proxy integration", "SSL traffic DLP inspection"]
+    },
+    "data_security.network_onprem_dlp.smtp_mta_gateway_dlp": {
+      "concept": "Network-level SMTP mail transfer agent (MTA) gateway inspection for outbound email encryption, quarantine, or block",
+      "aliases": ["SMTP gateway DLP", "Network Prevent for Email", "MTA DLP relay", "email gateway content control"]
+    },
+    "data_security.information_protection_mpip.manual_sensitivity_labels": {
+      "concept": "Admin-defined data classification taxonomy allowing users to apply sensitivity or classification labels to files and emails",
+      "aliases": ["classification labels", "data tagging", "sensitivity tags", "metadata classification", "Drive labels", "Data Classification"]
+    },
+    "data_security.information_protection_mpip.default_mandatory_labeling": {
+      "concept": "Default classification label assignment or mandatory labeling policy requiring users to classify documents/emails on save or send",
+      "aliases": ["default labels", "mandatory classification", "required data tagging", "default file classification"]
+    },
+    "data_security.information_protection_mpip.service_at_rest_auto_labeling": {
+      "concept": "Automated server-side or cloud API classification applying sensitivity labels to files at rest in cloud repositories",
+      "aliases": ["automatic classification", "auto-labeling", "automated data tagging", "policy-driven labeling", "at-rest classification"]
+    },
+    "data_security.information_protection_mpip.rms_encryption_watermark": {
+      "concept": "Persistent file encryption, digital rights management (IRM/DRM), and dynamic visual watermarks restricting view/print/forward",
+      "aliases": ["IRM", "Information Rights Management", "DRM", "persistent file encryption", "dynamic watermarking", "Box Shield watermark"]
+    },
+    "data_security.information_protection_mpip.double_key_byok": {
+      "concept": "Customer-controlled encryption keys (BYOK, HYOK, EKM, or Client-Side Encryption) keeping decryption keys outside the SaaS provider",
+      "aliases": ["BYOK", "Bring Your Own Key", "HYOK", "Hold Your Own Key", "EKM", "External Key Management", "Client-Side Encryption", "CSE", "Customer-Managed Keys"]
+    },
+    "data_security.insider_risk_dspm.insider_exfiltration_scoring": {
+      "concept": "Behavioral user risk scoring detecting anomalous mass downloads, file staging, or departing-employee data exfiltration",
+      "aliases": ["insider threat detection", "UEBA", "user risk scoring", "anomalous file download", "insider risk analytics", "User Confidence Index"]
+    },
+    "data_security.insider_risk_dspm.adaptive_protection_dlp": {
+      "concept": "Risk-adaptive DLP that automatically tightens blocking rules when a user's behavioral insider risk score rises",
+      "aliases": ["Risk-Adaptive Protection", "behavior-driven DLP", "dynamic risk enforcement", "adaptive data protection"]
+    },
+    "data_security.insider_risk_dspm.multicloud_dspm_discovery": {
+      "concept": "Agentless Data Security Posture Management (DSPM) discovering shadow data stores, classifying sensitivity, and remediating excessive permissions across AWS, Azure, GCP, or SaaS",
+      "aliases": ["DSPM", "Data Security Posture Management", "right-size permissions", "cloud data discovery", "shadow data discovery", "entitlement remediation"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.web_grounded_enterprise_chat": {
+      "concept": "Enterprise-grade conversational AI chat with commercial data protection (zero training on customer prompts/data, encryption, admin controls)",
+      "aliases": ["enterprise AI chat", "zero data retention", "no training on business data", "ChatGPT Enterprise", "Claude for Enterprise", "Gemini app"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.graph_grounded_work_assistant": {
+      "concept": "Permission-aware enterprise AI assistant grounded in internal company documents, emails, chats, and knowledge bases",
+      "aliases": ["enterprise search AI", "RAG assistant", "permission-aware AI", "knowledge graph assistant", "company knowledge grounding", "Projects knowledge"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting": {
+      "concept": "Embedded in-application AI drafting, spreadsheet analysis, and presentation/artifact creation inside productivity editors",
+      "aliases": ["in-app AI drafting", "Artifacts", "Canvas", "AI document co-authoring", "Gemini in Docs", "spreadsheet AI"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.meeting_recap_action_items": {
+      "concept": "AI-generated meeting summaries, transcripts, chapters, and extracted action items after video/voice calls",
+      "aliases": ["AI Companion", "meeting summary", "Take notes for me", "automated meeting notes", "conversation intelligence", "call recap"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.external_saas_graph_connectors": {
+      "concept": "Prebuilt connectors indexing third-party SaaS applications (Jira, Confluence, Salesforce, ServiceNow, Google Drive, Slack, GitHub) into enterprise AI",
+      "aliases": ["enterprise connectors", "SaaS integrations", "MCP connectors", "data source connectors", "synced knowledge sources"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.lowcode_agent_builder": {
+      "concept": "No-code or low-code studio allowing teams to build custom AI assistants, Custom GPTs, Gems, or workflow agents grounded in company knowledge",
+      "aliases": ["Custom GPTs", "agent builder", "Workspace Studio", "AI studio", "custom assistants", "no-code AI workflows"]
+    },
+    "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents": {
+      "concept": "Multi-step autonomous or agentic AI workflows capable of planning and executing actions across connected enterprise systems",
+      "aliases": ["agentic workflows", "autonomous agents", "AI agents", "multi-step task execution", "agent orchestration"]
+    },
+    "ai_agents_governance.ai_security_compliance.inline_prompt_dlp_block": {
+      "concept": "Real-time inspection and blocking or masking of sensitive PII, source code, or secrets entered into generative AI prompts",
+      "aliases": ["GenAI DLP", "AI prompt protection", "prompt data masking", "DLP for AI", "AI guardrail"]
+    },
+    "ai_agents_governance.ai_security_compliance.oversharing_dspm_ai": {
+      "concept": "AI data posture governance detecting and remediating over-permissioned files before enterprise AI assistants can surface them",
+      "aliases": ["AI-SPM", "AI oversharing", "permission right-sizing for AI", "GenAI data posture"]
+    },
+    "ai_agents_governance.ai_security_compliance.shadow_ai_browser_discovery": {
+      "concept": "Discovering, auditing, and blocking unsanctioned Shadow GenAI apps and browser AI tools across the workforce",
+      "aliases": ["Shadow AI discovery", "GenAI app visibility", "CASB GenAI control", "unsanctioned AI blocking"]
+    },
+    "ai_agents_governance.ai_security_compliance.ai_prompt_audit_ediscovery": {
+      "concept": "Audit logging, compliance retention, and eDiscovery/API export of enterprise AI prompts, responses, and workspace activity",
+      "aliases": ["Compliance API", "AI audit logs", "prompt retention", "AI activity logging", "eDiscovery for AI"]
+    },
+    "ai_agents_governance.ai_security_compliance.agent_identity_governance": {
+      "concept": "Centralized identity, RBAC permissions, tool-access governance, and lifecycle controls for AI agents",
+      "aliases": ["AI agent governance", "Agentic Fabric", "Okta for AI Agents", "agent access control", "RBAC for agents"]
+    },
+    "endpoint_security.epp_prevention.ngav_malware_prevention": {
+      "concept": "Next-generation antivirus (NGAV) using machine learning and behavioral prevention to block known and zero-day malware",
+      "aliases": ["NGAV", "next-generation antivirus", "malware prevention", "behavioral AI prevention", "Endpoint Protection"]
+    },
+    "endpoint_security.epp_prevention.fileless_memory_exploit_guard": {
+      "concept": " blocking fileless attacks, in-memory shellcode injection, credential dumping (LSASS), and application vulnerability exploits",
+      "aliases": ["exploit mitigation", "memory protection", "fileless attack defense", "anti-exploitation", "credential theft prevention"]
+    },
+    "endpoint_security.epp_prevention.attack_surface_reduction": {
+      "concept": "Endpoint attack surface hardening restricting risky script execution, Office macros, child processes, or unauthorized applications",
+      "aliases": ["attack surface hardening", "Application Control", "Host Firewall", "script control", "endpoint hardening", "Application Lockdown"]
+    },
+    "endpoint_security.epp_prevention.network_web_content_filtering": {
+      "concept": "Endpoint-enforced web category filtering, malicious URL/IP blocking, and C2 network connection prevention",
+      "aliases": ["Web Control", "endpoint web filtering", "malicious URL blocking", "network threat protection", "DNS/IP filtering"]
+    },
+    "endpoint_security.epp_prevention.usb_device_control_allowlist": {
+      "concept": "Hardware/Vendor/Serial-ID peripheral and USB storage allowlisting and blocking on endpoints",
+      "aliases": ["Device Control", "Peripheral Control", "Port Protection", "USB allowlist", "removable device control"]
+    },
+    "endpoint_security.epp_prevention.tamper_protection_anti_uninstall": {
+      "concept": "Self-defense and tamper protection preventing local admins or malware from disabling or uninstalling the security sensor",
+      "aliases": ["Tamper Protection", "uninstall password", "sensor self-defense", "anti-tampering"]
+    },
+    "endpoint_security.epp_prevention.automated_ransomware_rollback": {
+      "concept": "Automated ransomware file recovery or OS shadow-copy rollback restoring encrypted files to a pre-attack state",
+      "aliases": ["ransomware rollback", "automated file recovery", "Ransomware Mitigation", "one-click rollback", "shadow copy restore"]
+    },
+    "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline": {
+      "concept": "Endpoint Detection & Response (EDR) process tree visualization, root-cause attack storyline, and MITRE ATT&CK timeline",
+      "aliases": ["process tree", "Storyline", "incident graph", "attack timeline", "root cause analysis", "MITRE ATT&CK mapping"]
+    },
+    "endpoint_security.edr_xdr_hunting.device_network_isolation": {
+      "concept": "One-click network containment isolating a compromised host while preserving communication with the security console",
+      "aliases": ["network containment", "isolate host", "isolate device", "computer isolation", "host quarantine"]
+    },
+    "endpoint_security.edr_xdr_hunting.interactive_remote_shell": {
+      "concept": "Live remote terminal/shell access to endpoints for forensic collection, process termination, and remediation scripts",
+      "aliases": ["Real Time Response", "RTR", "Live Response", "Remote Shell", "Remote Terminal", "live forensic shell"]
+    },
+    "endpoint_security.edr_xdr_hunting.automated_investigation_air": {
+      "concept": "Automated alert triage, SOAR response playbooks, and autonomous remediation of malicious files, processes, and persistence",
+      "aliases": ["automated remediation", "response playbooks", "guided response", "SOAR automation", "autonomous response"]
+    },
+    "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query": {
+      "concept": "Proactive query-based threat hunting across endpoint telemetry using SQL/osquery, KQL, Splunk/Lucene, or custom hunting queries",
+      "aliases": ["threat hunting", "osquery", "Live Search", "Live Discover", "XQL", "event search", "scheduled hunting queries"]
+    },
+    "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation": {
+      "concept": "Cross-domain Extended Detection & Response (XDR) correlating telemetry across endpoint, identity, email, cloud, and network",
+      "aliases": ["XDR", "Extended Detection and Response", "cross-domain correlation", "unified incident queue", "multi-sensor XDR"]
+    },
+    "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch": {
+      "concept": "24/7 human-led Managed Detection & Response (MDR) and proactive threat hunting service",
+      "aliases": ["MDR", "Managed Detection and Response", "Falcon Complete", "OverWatch", " Vigilance", "24/7 SOC hunting"]
+    },
+    "endpoint_security.vulnerability_exposure.realtime_cve_inventory": {
+      "concept": "Continuous endpoint software inventory and CVE vulnerability assessment/prioritization",
+      "aliases": ["vulnerability management", "CVE assessment", "Spotlight", "exposure management", "risk-based vulnerability"]
+    },
+    "endpoint_security.vulnerability_exposure.security_baseline_cis_benchmark": {
+      "concept": "Auditing endpoint OS security configurations against CIS Benchmarks, NIST, and hardening baselines",
+      "aliases": ["CIS benchmarks", "security posture", "configuration assessment", "OS hardening compliance"]
+    },
+    "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation": {
+      "concept": "Dynamic cloud sandbox detonation executing suspicious email attachments to block evasive zero-day malware",
+      "aliases": ["sandbox detonation", "Targeted Threat Protection", "Virtual Analyzer", "attachment sandboxing", "dynamic malware analysis"]
+    },
+    "email_collab_security.inbound_phish_malware.time_of_click_url_protection": {
+      "concept": "Time-of-click URL rewriting and real-time link destination inspection blocking delayed phishing links",
+      "aliases": ["URL Defense", "time-of-click", "link rewriting", "URL sandboxing", "click-time protection"]
+    },
+    "email_collab_security.inbound_phish_malware.teams_spo_onedrive_safe_files": {
+      "concept": "Malicious link and file scanning extended to collaboration chat and cloud file-sharing platforms (Teams, Slack, SharePoint, OneDrive)",
+      "aliases": ["collaboration security", "Teams protection", "SharePoint OneDrive malware scan", "chat link protection"]
+    },
+    "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation": {
+      "concept": "Behavioral AI, social-graph, and writing-style analysis stopping Business Email Compromise (BEC), VIP impersonation, and payroll fraud",
+      "aliases": ["BEC protection", "Business Email Compromise", "impersonation defense", "writing style DNA", "social graph analysis", "vendor email compromise"]
+    },
+    "email_collab_security.inbound_phish_malware.qr_code_quishing_detection": {
+      "concept": "Computer-vision extraction and URL inspection of malicious QR codes (quishing) embedded in emails or PDF/image attachments",
+      "aliases": ["QR code phishing", "quishing", "QR link inspection", "embedded QR scanning"]
+    },
+    "email_collab_security.inbound_phish_malware.zero_hour_auto_purge": {
+      "concept": "Automated post-delivery message clawback, pull, or quarantine removing malicious or phishing emails already delivered to inboxes",
+      "aliases": ["TRAP", "Threat Response Auto-Pull", "clawback", "post-delivery remediation", "automated message pull", "retroactive quarantine", "auto-remediate"]
+    },
+    "email_collab_security.inbound_phish_malware.api_inline_deployment_modes": {
+      "concept": "Flexible email security deployment via MX Secure Email Gateway (SEG) and/or agentless native Microsoft 365 Graph API",
+      "aliases": ["API deployment", "MX gateway", "SEG", "inline and API", "cloud-native API integration", "dual deployment"]
+    },
+    "email_collab_security.email_secops_training.automated_email_remediation": {
+      "concept": "Automated SecOps email investigation, cluster correlation, and remediation playbooks across affected mailboxes",
+      "aliases": ["automated remediation", "incident response", "SOAR email playbooks", "autonomous triage", "abuse mailbox automation"]
+    },
+    "email_collab_security.email_secops_training.threat_explorer_campaign_view": {
+      "concept": " Forensics search console and attack campaign visualization tracing phishing/malware campaigns across recipients",
+      "aliases": ["threat forensics", "campaign visibility", "message trace", "attack graph", "threat search"]
+    },
+    "email_collab_security.email_secops_training.phishing_simulation_training": {
+      "concept": "Automated phishing attack simulations and interactive security awareness training modules for employees",
+      "aliases": ["Security Awareness Training", "phishing simulation", "human risk management", "security coaching"]
+    },
+    "email_collab_security.email_secops_training.user_report_phish_triage": {
+      "concept": "End-user report-phish mailbox button with automated AI/SOAR triage of user-reported suspicious emails",
+      "aliases": ["PhishAlarm", "report phish button", "user-reported email triage", "abuse inbox automation"]
+    },
+    "identity_zero_trust.workforce_iam_ca.cloud_sso_oidc_saml": {
+      "concept": "Workforce Single Sign-On (SSO) supporting SAML 2.0, OIDC, OAuth, and WS-Fed across cloud and enterprise apps",
+      "aliases": ["Single Sign-On", "SSO", "SAML", "OIDC", "federated authentication", "application catalog"]
+    },
+    "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys": {
+      "concept": "Passwordless and phishing-resistant multi-factor authentication using FIDO2/WebAuthn passkeys, hardware security keys, or smart cards",
+      "aliases": ["FIDO2", "WebAuthn", "passkeys", "passwordless MFA", "FastPass", "security keys", "PIV CAC"]
+    },
+    "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access": {
+      "concept": "Contextual access policies evaluating device compliance posture, OS health, IP/geolocation, and MDM trust before granting access",
+      "aliases": ["Context-Aware Access", "Device Posture", "Device Assurance", "Trusted Endpoints", "contextual access", "device trust"]
+    },
+    "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup": {
+      "concept": "Adaptive step-up authentication requiring stronger MFA factors for sensitive applications, admin actions, or risky contexts",
+      "aliases": ["step-up authentication", "Adaptive MFA", "adaptive authentication", "per-app authentication policy"]
+    },
+    "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection": {
+      "concept": "AI/behavioral identity threat detection flagging impossible travel, anomalous logins, compromised credentials, and suspicious IPs",
+      "aliases": ["Identity Threat Protection", "ThreatInsight", "risk-based authentication", "fraud detection", "compromised credential check", "impossible travel"]
+    },
+    "identity_zero_trust.iga_pam.jit_privileged_role_pim": {
+      "concept": "Just-in-Time (JIT) time-bound privileged access and Zero Standing Privileges (ZSP) eliminating permanent admin rights",
+      "aliases": ["Zero Standing Privileges", "ZSP", "JIT Privileged Access", "time-bound elevation", "ephemeral access"]
+    },
+    "identity_zero_trust.iga_pam.hr_driven_lifecycle_workflows": {
+      "concept": "Automated Joiner-Mover-Leaver (JML) identity lifecycle provisioning and deprovisioning driven by HR systems (Workday, SuccessFactors)",
+      "aliases": ["Lifecycle Management", "Joiner Mover Leaver", "automated provisioning", "SCIM provisioning", "HR-driven onboarding"]
+    },
+    "identity_zero_trust.iga_pam.entitlement_access_packages": {
+      "concept": "Self-service access request catalog with approval workflows and bundled role/entitlement assignments",
+      "aliases": ["Access Requests", "entitlement catalog", "self-service access", "role-based access bundles"]
+    },
+    "identity_zero_trust.iga_pam.periodic_access_reviews": {
+      "concept": "Automated user access certifications, periodic entitlement reviews, and Segregation of Duties (SoD) compliance audits",
+      "aliases": ["Access Reviews", "access certification", "Segregation of Duties", "SoD", "entitlement recertification"]
+    },
+    "identity_zero_trust.iga_pam.vaulted_server_session_pam": {
+      "concept": "Privileged Access Management (PAM) credential vaulting, automated password/SSH key rotation, and recorded RDP/SSH session brokering",
+      "aliases": ["credential vault", "password rotation", "session recording", "SSH RDP proxy", "Privileged Remote Access", "Secret Server"]
+    },
+    "identity_zero_trust.iga_pam.nonhuman_workload_identity_iam": {
+      "concept": "Discovery, secret rotation, and lifecycle governance for non-human identities, service accounts, API keys, and machine workloads",
+      "aliases": ["non-human identities", "machine identity", "workload identity", "service account governance", "NHI"]
+    },
+    "identity_zero_trust.sse_ztna.vpnless_private_app_ztna": {
+      "concept": "VPN-less Zero Trust Network Access (ZTNA) brokering least-privilege access to private internal TCP/UDP/SSH/RDP/web applications",
+      "aliases": ["ZTNA", "Zero Trust Network Access", "VPN replacement", "Private Access", "Cloudflare Access", "ZPA"]
+    },
+    "identity_zero_trust.sse_ztna.secure_web_gateway_swg": {
+      "concept": "Cloud Secure Web Gateway (SWG) inspecting outbound internet DNS/HTTP/HTTPS traffic for malware, phishing, and acceptable-use filtering",
+      "aliases": ["SWG", "Secure Web Gateway", "DNS filtering", "TLS inspection", "Internet Access", "ZIA", "Cloudflare Gateway"]
+    },
+    "identity_zero_trust.sse_ztna.casb_shadow_it_session": {
+      "concept": "Cloud Access Security Broker (CASB) discovering Shadow IT SaaS apps, scoring SaaS risk, and enforcing real-time session controls",
+      "aliases": ["CASB", "Cloud Access Security Broker", "Shadow IT discovery", "SaaS session control", "inline CASB"]
+    },
+    "identity_zero_trust.sse_ztna.saas_security_posture_sspm": {
+      "concept": "SaaS Security Posture Management (SSPM) continuously auditing misconfigurations and risky settings across SaaS tenants",
+      "aliases": ["SSPM", "SaaS Security Posture Management", "SaaS configuration audit", "posture management"]
+    },
+    "collaboration_meetings.messaging_channels.persistent_team_channels": {
+      "concept": "Persistent organized team channels/spaces with threaded discussions, reactions, mentions, and searchable message history",
+      "aliases": ["channels", "Spaces", "threaded messaging", "team chat", "persistent chat"]
+    },
+    "collaboration_meetings.messaging_channels.external_b2b_shared_channels": {
+      "concept": "Cross-organization B2B shared channels allowing external partners/clients to collaborate without switching tenants",
+      "aliases": ["Slack Connect", "external shared channels", "cross-company spaces", "external guest collaboration", "federated channels"]
+    },
+    "collaboration_meetings.video_events.hd_video_screen_collab": {
+      "concept": "Enterprise HD video conferencing with screen sharing, breakout rooms, whiteboarding, and noise suppression",
+      "aliases": ["video meetings", "breakout rooms", "screen sharing", "Huddles", "noise cancellation", "HD conferencing"]
+    },
+    "collaboration_meetings.video_events.registration_webinars_townhalls": {
+      "concept": "Managed webinars and large-scale town hall live broadcasts with attendee registration, Q&A, moderation, and eCDN scaling",
+      "aliases": ["Webinars", "Zoom Events", "Town Halls", "large live streams", "webcast", "attendee registration"]
+    },
+    "collaboration_meetings.content_storage.modular_collaborative_workspaces": {
+      "concept": "Modular collaborative workspaces, canvases, wikis, and synced interactive blocks for real-time team documentation",
+      "aliases": ["Canvas", "Smart Canvas", "Synced Blocks", "collaborative workspace", "Intelligent Canvas", "Box Notes", "Confluence pages"]
+    },
+    "voice_contact_center.cloud_pbx.pbx_call_control_ivr": {
+      "concept": "Enterprise Cloud PBX telephony with multi-level IVR auto-attendant, call queues, call transfer/park, and voicemail transcription",
+      "aliases": ["Cloud PBX", "Auto Receptionist", "AI Receptionist", "IVR", "Call Queues", "hunt groups", "business phone"]
+    },
+    "voice_contact_center.cloud_pbx.sbc_direct_routing_operator": {
+      "concept": "Bring-Your-Own-Carrier (BYOC) SIP trunking, SBC Direct Routing, or native PSTN integration into Microsoft Teams",
+      "aliases": ["BYOC", "Bring Your Own Carrier", "SIP trunking", "Direct Routing", "Operator Connect", "Voice for Microsoft Teams"]
+    },
+    "voice_contact_center.contact_center_cc.omnichannel_acd_routing": {
+      "concept": "Omnichannel Contact Center (CCaaS) skill-based Automatic Call Distribution (ACD) across voice, chat, SMS, and digital channels",
+      "aliases": ["CCaaS", "Contact Center", "omnichannel ACD", "skill-based routing", "agent queue"]
+    },
+    "voice_contact_center.contact_center_cc.policy_compliance_call_recording": {
+      "concept": "Automatic policy-based or compliance call recording, archival, and quality management scoring",
+      "aliases": ["call recording", "automatic call recording", "quality management", "conversation recording", "archival recording"]
+    },
+    "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning": {
+      "concept": "Zero-touch out-of-the-box endpoint onboarding and automated enrollment across Windows, Apple ADE/DEP, or Android Zero-Touch",
+      "aliases": ["zero-touch deployment", "Automated Device Enrollment", "ADE", "DEP", "Drop Ship Provisioning", "automated onboarding"]
+    },
+    "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch": {
+      "concept": "Automated operating system update policies, patch deployment rings, and driver/firmware patching",
+      "aliases": ["OS patch management", "automated patching", "Windows Mac Linux patching", "patch deployment rings", "Autonomous Patch Management"]
+    },
+    "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod": {
+      "concept": "Mobile Application Management (MAM) and BYOD work-profile containerization protecting corporate app data without wiping personal data",
+      "aliases": ["MAM", "Mobile Application Management", "BYOD containerization", "Android Work Profile", "Apple User Enrollment", "selective corporate wipe"]
+    },
+    "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog": {
+      "concept": "Automated vulnerability remediation and silent patching catalog for third-party desktop applications (browsers, Zoom, Adobe, Java)",
+      "aliases": ["third-party patching", "application patch catalog", "3rd-party app updates", "software patching"]
+    },
+    "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics": {
+      "concept": "Digital Employee Experience (DEX) monitoring endpoint health, boot/app crash telemetry, and automated self-healing remediation",
+      "aliases": ["Digital Employee Experience", "DEX", "Experience Management", "DEEM", "proactive self-healing", "endpoint telemetry"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy": {
+      "concept": "Tenant-isolated, immutable (WORM / Object Lock), air-gapped cloud backup protecting SaaS data from ransomware and admin compromise",
+      "aliases": ["immutable backup", "air-gapped backup", "WORM", "Object Lock", "ransomware-proof backup", "cloud-isolated backup"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore": {
+      "concept": "High-speed bulk point-in-time recovery (PITR) restoring Exchange, SharePoint, OneDrive, and Teams after ransomware or mass deletion",
+      "aliases": ["point-in-time restore", "bulk recovery", "express restore", "lightning-fast recovery", "ransomware recovery", "Microsoft 365 Backup"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore": {
+      "concept": "Granular item-level search and restore of individual emails, files, SharePoint sites, Teams chats, and sharing permissions",
+      "aliases": ["granular restore", "item-level recovery", "high-fidelity restore", "restore emails files sites Teams"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup": {
+      "concept": "Backup and recovery of Microsoft Entra ID (Azure AD) users, groups, roles, Conditional Access policies, and Intune configurations",
+      "aliases": ["Entra ID backup", "Azure AD backup", "identity configuration recovery", "tenant configuration restore"]
+    },
+    "bi_lowcode_automation.lowcode_rpa.attended_desktop_rpa": {
+      "concept": "Human-in-the-loop attended desktop Robotic Process Automation (RPA) automating repetitive UI tasks alongside employees",
+      "aliases": ["attended RPA", "attended robots", "desktop automation", "human-in-the-loop automation", "task automation"]
+    },
+    "bi_lowcode_automation.lowcode_rpa.unattended_rpa_bots": {
+      "concept": "Headless, scheduled, or event-triggered unattended RPA bots running end-to-end back-office processes on virtual machines",
+      "aliases": ["unattended RPA", "unattended robots", "autonomous process automation", "headless bots", "cloud robots"]
+    },
+    "bi_lowcode_automation.lowcode_rpa.process_task_mining": {
+      "concept": "Process Mining and Task Mining analyzing system event logs and user workflows to discover bottlenecks and automation opportunities",
+      "aliases": ["Process Mining", "Task Mining", "process intelligence", "workflow discovery", "bottleneck analysis"]
+    }
+  }
+}

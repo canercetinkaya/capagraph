@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 DISCOVERED_FILE_REL = Path("db") / "autonomous_discovered_sources.json"
+SYNONYMS_FILE_REL = Path("config") / "capability_synonyms.json"
 WATCHER_AGENT = "CapagraphBot/1.0"
 SITEMAP_CHILD_HINTS = ("sitemap-pages", "sitemap-doc", "sitemap-resources", "sitemap-help", "sitemap-product")
 
@@ -51,6 +52,39 @@ DOC_BONUS_FRAGMENTS = (
 
 HREF_RE = re.compile(r'<a\b[^>]*\bhref=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', re.I | re.S)
 TAG_RE = re.compile(r"<[^>]+>")
+
+
+def load_capability_synonyms(root: Path) -> dict[str, dict[str, Any]]:
+    """Load vendor-neutral functional definitions and cross-vendor terminology aliases."""
+    path = root / SYNONYMS_FILE_REL
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8")).get("capabilities", {})
+    except Exception:
+        return {}
+    return {
+        nid: {
+            "concept": str(spec.get("concept", "")).strip(),
+            "aliases": [str(a).strip() for a in spec.get("aliases", []) if str(a).strip()],
+        }
+        for nid, spec in raw.items()
+        if isinstance(spec, dict)
+    }
+
+
+def enrich_feature_queries(nodes: dict[str, str], synonyms: dict[str, dict[str, Any]] | None = None) -> list[str]:
+    """Combine ontology labels with vendor-native aliases for lexical discovery and passage ranking."""
+    synonyms = synonyms or {}
+    queries: list[str] = []
+    for nid, name in nodes.items():
+        spec = synonyms.get(nid)
+        if spec:
+            alias_str = " ".join(spec.get("aliases", ()))
+            queries.append(f"{name} {alias_str} {spec.get('concept', '')}".strip())
+        else:
+            queries.append(name)
+    return queries
 
 
 def _tokenize(text: str) -> set[str]:

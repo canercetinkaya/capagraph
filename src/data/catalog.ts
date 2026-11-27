@@ -1520,6 +1520,14 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     officialUrl: "https://www.dropbox.com/business",
     lastVerified: "2026-11-24",
     capabilities: {
+      "core-exchange-mailbox": {
+        level: "partial",
+        architectureNote: {
+          tr: "E-posta kutusu içermez; yalnızca OneDrive/SharePoint bulut dosya depolama katmanıyla çakışır.",
+          en: "No email mailbox; overlaps strictly with OneDrive and SharePoint cloud file storage.",
+        },
+        citationUrl: "https://help.dropbox.com/storage-space/storage-space",
+      },
       "collab-chat-meetings-webinars": {
         level: "partial",
         architectureNote: {

@@ -120,6 +120,7 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
   "core-exchange-mailbox": [
     "google-workspace-ent",
     "box-enterprise",
+    "dropbox-enterprise",
   ],
   "collab-chat-meetings-webinars": [
     "slack-pro",

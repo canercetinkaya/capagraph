@@ -32,7 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from lib.doc_discovery import (  # noqa: E402
-    extract_candidate_links, merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
+    enrich_feature_queries, extract_candidate_links, load_capability_synonyms,
+    merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
@@ -246,8 +247,9 @@ def _fetch_single_official_source(
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
     import os
     if max_extractions_per_run is None:
-        max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "75")))
+        max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "85")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
+    synonyms = load_capability_synonyms(ROOT)
     products = read_products(ROOT)
     bindings = binding_index(products, ROOT)
     node_names = {node["id"]: node["name"]["en"] for node in ontology["nodes"]}
@@ -308,13 +310,14 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         if not allowed_hosts:
             continue
         verified_set = verified_nodes_by_prod.get(pid, set())
-        unverified_names = [
-            fname for nid, fname in feature_sets.get(pid, {}).items() if nid not in verified_set
-        ]
-        if not unverified_names:
+        unverified_nodes = {
+            nid: fname for nid, fname in feature_sets.get(pid, {}).items() if nid not in verified_set
+        }
+        if not unverified_nodes:
             continue
+        unverified_queries = enrich_feature_queries(unverified_nodes, synonyms)
         for item in extract_candidate_links(
-            url, res["raw_html"], allowed_hosts, unverified_names, existing_url_set, max_per_source=3
+            url, res["raw_html"], allowed_hosts, unverified_queries, existing_url_set, max_per_source=4
         ):
             discovered_candidates.append({
                 "productId": pid,
@@ -331,7 +334,11 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     }
     sitemap_hosts = {}
     for pid, product in products.items():
-        if (pid in readable_products and len(verified_nodes_by_prod.get(pid, ())) >= 3) or not feature_sets[pid]:
+        fset = feature_sets[pid]
+        if not fset:
+            continue
+        target_min = max(3, int(len(fset) * 0.65))
+        if pid in readable_products and len(verified_nodes_by_prod.get(pid, set()) & set(fset)) >= target_min:
             continue
         source_hosts = {
             urllib.parse.urlparse(url).netloc for url in product["sources"]
@@ -347,9 +354,14 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             sitemap_documents = dict(zip(hosts, pool.map(read_publisher_sitemaps, hosts)))
         for pid, hosts in sorted(sitemap_hosts.items()):
+            verified_set = verified_nodes_by_prod.get(pid, set())
+            unverified_nodes = {
+                nid: fname for nid, fname in feature_sets[pid].items() if nid not in verified_set
+            } or feature_sets[pid]
             for item in rank_sitemap_documents(
                 [doc for host in sorted(hosts) for doc in sitemap_documents[host]],
-                products[pid]["name"], list(feature_sets[pid].values()), existing_url_set,
+                products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), existing_url_set,
+                limit=5,
             ):
                 discovered_candidates.append({"productId": pid, **item})
 
@@ -365,7 +377,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
     discovered_meta = merge_discovered_sources(
-        ROOT, discovered_candidates, set(products), max_per_product=8,
+        ROOT, discovered_candidates, set(products), max_per_product=10,
         current_evidence_sources=current_evidence_sources,
     )
     bindings = binding_index(products, ROOT)
