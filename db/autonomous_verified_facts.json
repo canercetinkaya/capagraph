@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-11-27T19:18:48.898275+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 187,
+  "totalVerifiedFacts": 186,
   "newlyPromotedInLastRun": 15,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -2917,18 +2917,6 @@
       "supportLevel": "full",
       "factSummaryTr": "ESET PROTECT Enterprise (EDR / XDR) ile sorgu tabanlı IOC araması ve ham veriler üzerinde filtreleme yapılabilir.",
       "factSummaryEn": "Query-based IOC search and filtering on raw data can be performed with ESET PROTECT Enterprise (EDR / XDR).",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
-      "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
-      "verifiedAt": "2026-11-27T19:18:18.235775+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr",
-      "supportLevel": "partial",
-      "factSummaryTr": "ESET PROTECT Enterprise (EDR / XDR) çözümü Windows, macOS ve Linux platformlarını desteklemektedir.",
-      "factSummaryEn": "ESET PROTECT Enterprise (EDR / XDR) solution supports Windows, macOS, and Linux platforms.",
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "sourceSha256": "d7796ce5f6fa237b484c1017e14a6929b3fc9ecd4de9f043582b6e0d2a26f522",
       "verifiedAt": "2026-11-27T19:18:18.235775+00:00",

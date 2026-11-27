@@ -16,8 +16,12 @@ REMOTE = "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote"
 LEVELS = {"full", "partial", "none"}
 DEVICE_ISOLATION = "endpoint_security.edr_xdr_hunting.device_network_isolation"
 INTERACTIVE_SHELL = "endpoint_security.edr_xdr_hunting.interactive_remote_shell"
+WORKSTATION_EDR = "endpoint_security.edr_xdr_hunting.workstation_edr"
+SERVER_EDR = "endpoint_security.edr_xdr_hunting.server_edr"
+MOBILE_THREAT_DEFENSE = "endpoint_security.edr_xdr_hunting.mobile_threat_defense"
 RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
-ENDPOINT_RESPONSE_SCOPE = 2
+RETIRED_DEVICE_NODE = "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr"
+ENDPOINT_RESPONSE_SCOPE = 3
 EXTRACTION_VERSION = 1
 DOCUMENT_BUDGET = 10000
 
@@ -279,6 +283,54 @@ PILOTS = {
         "GravityZone olay müdahalesinde uç noktayı ağdan izole ederek yalnızca GravityZone iletişimine izin verebilir.",
         "GravityZone incident response can isolate an endpoint while retaining its connection to GravityZone.",
     ),
+    "https://help.eset.com/ei_cloud/en-US/release_notes.html": (
+        "eset-protect-enterprise", WORKSTATION_EDR, "full",
+        ("Native ARM ESET Inspect Connector on macOS", "Windows 11 24H2", "Inspect Connector for Windows, macOS and Linux"),
+        "ESET Inspect Connector, desteklenen Windows ve macOS iş istasyonlarında çalışır. Sürüm notları Windows 11 24H2 ve macOS için ARM Connector desteğini belgeler.",
+        "ESET Inspect Connector supports Windows and macOS workstations. Release notes document Windows 11 24H2 and a native ARM connector for macOS.",
+    ),
+    "https://help.eset.com/ei_cloud/en-US/operating_systems.html": (
+        "eset-protect-enterprise", SERVER_EDR, "full",
+        ("ESET Inspect Connector", "Windows Server 2025", "Windows ARM and Linux ARM are not supported"),
+        "ESET Inspect Connector, destek listesinde belirtilen Windows Server ve Linux sürümlerini kapsar. Windows ARM ve Linux ARM kapsam dışıdır.",
+        "ESET Inspect Connector supports the listed Windows Server and Linux versions. Windows and Linux on ARM are excluded.",
+    ),
+    "https://help.eset.com/protect_cloud/en-US/cloud_mobile_device_management.html": (
+        "eset-protect-enterprise", MOBILE_THREAT_DEFENSE, "full",
+        ("ESET PROTECT Advanced and higher tiers", "ESET Mobile Threat Defense", "Android or iOS devices"),
+        "ESET PROTECT Advanced ve üstü paketler, satın alınan uç nokta koltuğu sayısına kadar Android ve iOS mobil tehdit koruması sağlar.",
+        "ESET PROTECT Advanced and higher tiers include Android and iOS mobile threat defense for up to the purchased number of endpoint seats.",
+    ),
+    "https://docs.sophos.com/central/mobile/help/en-us/AdminHelp/MTDWithIXM/index.html": (
+        "sophos-intercept-x", MOBILE_THREAT_DEFENSE, "partial",
+        ("Sophos Mobile Threat Defense", "or Sophos Mobile Threat Defense", "iOS", "Android"),
+        "Sophos Android ve iOS mobil tehdit koruması için Sophos Mobile ya da Sophos Mobile Threat Defense lisansı gerekir.",
+        "Sophos mobile threat defense for Android and iOS requires a Sophos Mobile or Sophos Mobile Threat Defense license.",
+    ),
+    "https://docs.sophos.com/central/customer/help/en-us/PeopleAndDevices/ProtectDevices/ServerProtection/index.html": (
+        "sophos-intercept-x", SERVER_EDR, "partial",
+        ("Server Protection", "Sophos Protection for Linux", "XDR Sensor"),
+        "Sophos, sunucu koruması kapsamında Linux sunucuları için XDR Sensor kurulumu belgeler. Satın alınan Server Protection kapsamını doğrulayın.",
+        "Sophos documents an XDR Sensor for Linux servers through Server Protection. Coverage depends on the purchased server subscription.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.2.5/collector-system-requirements/633631/supported-operating-systems": (
+        "fortinet-fortiedr", WORKSTATION_EDR, "full",
+        ("FortiEDR Collector", "Windows desktop", "macOS"),
+        "FortiEDR 7.2.5 Collector, destek listesinde belirtilen Windows masaüstü ve macOS sürümlerinde çalışır. Bazı Collector işlevleri Windows’a özgüdür.",
+        "The FortiEDR 7.2.5 Collector supports the listed Windows desktop and macOS versions. Some Collector capabilities are Windows-specific.",
+    ),
+    "https://docs.fortinet.com/document/fortiedr/7.0.0/collector-system-requirements/633631/supported-operating-systems": (
+        "fortinet-fortiedr", SERVER_EDR, "full",
+        ("FortiEDR Collector", "Windows server", "Linux (64-bit only)"),
+        "FortiEDR 7.0.0 Collector, destek listesinde belirtilen Windows Server ve 64 bit Linux sürümlerinde çalışır.",
+        "The FortiEDR 7.0.0 Collector supports the listed Windows Server and 64-bit Linux versions.",
+    ),
+    "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-for-mobile/": (
+        "crowdstrike-falcon", MOBILE_THREAT_DEFENSE, "partial",
+        ("Falcon for Mobile", "Android", "iOS"),
+        "CrowdStrike, Android ve iOS mobil tehdit korumasını Falcon for Mobile ürünüyle sunar. Mobil lisans kapsamı pakete göre doğrulanmalıdır.",
+        "CrowdStrike provides Android and iOS mobile threat defense through Falcon for Mobile. Confirm Mobile entitlement for the purchased package.",
+    ),
     "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ConfigureDeviceControl/index.html": (
         "sophos-intercept-x", "endpoint_security.epp_prevention.usb_device_control_allowlist", "full",
         ("Peripheral Control policy", "share the same Model ID or Instance ID", "Removable Storage"),
@@ -507,7 +559,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     quarantined = []
     for f in prior.get("facts", []):
         product_id, url, node_id = (f.get(k) for k in ("productId", "officialSourceUrl", "capabilityNodeId"))
-        if node_id == RETIRED_RESPONSE_NODE:
+        if node_id in {RETIRED_RESPONSE_NODE, RETIRED_DEVICE_NODE}:
             continue
         target = sources.get(url, {})
         product_ids = bindings.get(url, set())

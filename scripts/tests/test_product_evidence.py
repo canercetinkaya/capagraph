@@ -10,7 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
-    DEVICE_ISOLATION, INTERACTIVE_SHELL, PILOTS, RETIRED_RESPONSE_NODE, evidence_record,
+    DEVICE_ISOLATION, INTERACTIVE_SHELL, MOBILE_THREAT_DEFENSE, PILOTS, RETIRED_DEVICE_NODE,
+    RETIRED_RESPONSE_NODE, WORKSTATION_EDR, evidence_record,
     extract_verified_facts, reconcile_evidence, verify_pilot,
 )
 
@@ -189,6 +190,21 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(quarantine, [])
         self.assertEqual(node, DEVICE_ISOLATION)
         self.assertEqual([fact["capabilityNodeId"] for fact in snapshot["facts"]], [DEVICE_ISOLATION])
+
+    def test_retired_cross_device_evidence_cannot_inherit_mobile_threat_defense(self):
+        url = "https://help.eset.com/protect_cloud/en-US/cloud_mobile_device_management.html"
+        product, _, _, anchors, *_ = PILOTS[url]
+        target = {**self.target(cleaned_text=" ".join(anchors)), "url": url}
+        legacy = evidence_record(target, product, RETIRED_DEVICE_NODE, "full", *self.notes, "source-rule")
+        nodes = {WORKSTATION_EDR: "Workstation EDR", MOBILE_THREAT_DEFENSE: "Mobile threat defense"}
+        snapshot, quarantine = reconcile_evidence(
+            {"schemaVersion": 2, "facts": [legacy]},
+            [target], {url: {product}}, {product: {"id": product}},
+            {product: nodes}, nodes, {"vendor": 7}, self.now, 0,
+            lambda *_: self.fail("Matching source rule should bypass extraction"), lambda *_: True,
+        )
+        self.assertEqual(quarantine, [])
+        self.assertEqual([fact["capabilityNodeId"] for fact in snapshot["facts"]], [MOBILE_THREAT_DEFENSE])
 
     def test_empty_reextraction_preserves_still_current_unchanged_evidence(self):
         result, quarantine, calls = self.reconcile(
