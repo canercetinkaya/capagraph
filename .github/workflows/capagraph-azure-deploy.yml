@@ -73,6 +73,7 @@ jobs:
 
       - name: Resolve or Provision Infrastructure & Sync Explicit ACA Egress Firewall Rules
         id: infra
+        timeout-minutes: 10
         env:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
           LOCATION: ${{ vars.AZURE_LOCATION || 'swedencentral' }}
@@ -118,27 +119,59 @@ jobs:
             APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
           fi
 
-          # Allow exact ACA outbound IPs first, then remove legacy global 0.0.0.0 firewall rule (zero-downtime cutover)
-          IDX=0
-          for IP in $(az containerapp show -n "$APP_NAME" -g "$RG_NAME" --query "properties.outboundIpAddresses[]" -o tsv 2>/dev/null || true); do
-            if [[ "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
-              az postgres flexible-server firewall-rule create \
-                --resource-group "$RG_NAME" \
-                --server-name "$PG_SERVER" \
-                --name "aca-outbound-${IDX}" \
-                --start-ip-address "$IP" \
-                --end-ip-address "$IP" \
-                --output none
-              IDX=$((IDX + 1))
+          # Keep existing exact rules. Limit migration writes so data rollouts can proceed during cutover.
+          EGRESS_JSON=$(az containerapp show -n "$APP_NAME" -g "$RG_NAME" \
+            --query "properties.outboundIpAddresses" -o json)
+          mapfile -t EGRESS < <(jq -r '.[]' <<< "$EGRESS_JSON" | sort -u)
+          if [[ ${#EGRESS[@]} -eq 0 ]]; then
+            echo "::error::Container Apps returned no egress IP addresses."
+            exit 1
+          fi
+          LEGACY_RULE="AllowAllAzureServicesAndResourcesWithinAzureIps"
+          current_rules() {
+            az postgres flexible-server firewall-rule list \
+              --resource-group "$RG_NAME" --server-name "$PG_SERVER" -o json
+          }
+          exact_rule_exists() {
+            jq -e --arg ip "$1" 'any(.[]; .startIpAddress == $ip and .endIpAddress == $ip)' \
+              <<< "$RULES" >/dev/null
+          }
+          RULES=$(current_rules)
+          ATTEMPTS=0
+          for IP in "${EGRESS[@]}"; do
+            if [[ ! "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+              echo "::error::Container Apps supplied an unsupported firewall address."
+              exit 1
+            fi
+            if exact_rule_exists "$IP" || [[ "$ATTEMPTS" -ge 3 ]]; then
+              continue
+            fi
+            ATTEMPTS=$((ATTEMPTS + 1))
+            if ! timeout 75s az postgres flexible-server firewall-rule create \
+              --resource-group "$RG_NAME" --server-name "$PG_SERVER" \
+              --name "aca-ip-${IP//./-}" --start-ip-address "$IP" --end-ip-address "$IP" --output none; then
+              echo "::warning::An exact egress rule did not finish within the migration batch."
+              break
             fi
           done
-
-          if [[ "$IDX" -gt 0 ]]; then
-            az postgres flexible-server firewall-rule delete \
-              --resource-group "$RG_NAME" \
-              --server-name "$PG_SERVER" \
-              --name "AllowAllAzureServicesAndResourcesWithinAzureIps" \
-              --yes --output none 2>/dev/null || true
+          RULES=$(current_rules)
+          MISSING=0
+          for IP in "${EGRESS[@]}"; do
+            if ! exact_rule_exists "$IP"; then
+              MISSING=$((MISSING + 1))
+            fi
+          done
+          if jq -e --arg name "$LEGACY_RULE" 'any(.[]; .name == $name and .startIpAddress == "0.0.0.0" and .endIpAddress == "0.0.0.0")' \
+            <<< "$RULES" >/dev/null; then
+            if [[ "$MISSING" -eq 0 ]]; then
+              az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" \
+                --server-name "$PG_SERVER" --name "$LEGACY_RULE" --yes --output none
+            else
+              echo "::notice::Egress cutover is in progress. $MISSING exact IPs remain; the existing connection rule is still in place."
+            fi
+          elif [[ "$MISSING" -gt 0 ]]; then
+            echo "::error::$MISSING Container Apps egress IPs lack an exact rule and no existing migration rule is available."
+            exit 1
           fi
 
           echo "acr_name=$ACR_NAME" >> "$GITHUB_OUTPUT"
