@@ -1110,7 +1110,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5 kullanan (veya E3 + Teams Phone $10 ekleyen) kurumlar Zoom Workplace + Zoom Phone (~$22/ay) faturasını tek istemcide konsolide edebilir.",
       en: "Organizations on M365 E5 (which bundles Teams Phone) or E3 + Teams Phone ($10) can retire duplicate ~$22/u/mo video + PBX subscriptions.",
     },
-    officialUrl: "https://www.zoom.com/en/pricing/",
+    officialUrl: "https://zoom.us/pricing",
     lastVerified: "2026-11-24",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -1119,7 +1119,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Harici katılımcı video deneyimi çok güçlüdür; M365 Teams ile işlevsel olarak doğrudan örtüşür.",
           en: "Strong external video UX; directly overlaps bundled Microsoft Teams meetings.",
         },
-        citationUrl: "https://www.zoom.com/en/pricing/",
+        citationUrl: "https://zoom.us/pricing",
       },
       "voice-cloud-pbx": {
         level: "full",
@@ -1185,7 +1185,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Apple ekosistemi için altın standarttır ve Microsoft Entra/Intune Cihaz Uyumluluğu API'si ile resmi olarak entegre olur.",
           en: "Deep Apple specialization with official Microsoft Intune / Entra Device Compliance integration.",
         },
-        citationUrl: "https://learn.microsoft.com/en-us/mem/intune/protect/jamf-intune-integration",
+        citationUrl: "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
       },
     },
   },
@@ -1263,7 +1263,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5'e geçen kurumlarda Power BI Pro lisansı ücretsiz geldiği için standart rapor okuyucularını Tableau'dan Power BI'a taşımak koltuk başına ~$15/ay tasarruf yaratır.",
       en: "Because Power BI Pro ($10 value) is bundled in M365 E5, migrating standard report viewers off Tableau unlocks significant renewal savings.",
     },
-    officialUrl: "https://www.tableau.com/pricing/teams-orgs",
+    officialUrl: "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
     lastVerified: "2026-11-24",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -1272,7 +1272,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "İleri görsel analitikte çok güçlüdür; ancak M365 E5 içindeki ücretsiz Power BI Pro ile doğrudan bütçe çakışması yaratır.",
           en: "Rich visual analytics, but creates direct license duplication when M365 E5 already includes Power BI Pro.",
         },
-        citationUrl: "https://www.tableau.com/pricing/teams-orgs",
+        citationUrl: "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
       },
     },
   },
@@ -1366,7 +1366,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Trend Micro Email Security aktifse M365 E5 içindeki Defender for Office 365 P2 ile işlevsel çakışma oluşturur.",
       en: "Creates direct functional overlap with Defender for Office 365 P2 inside M365 E5/E7.",
     },
-    officialUrl: "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
+    officialUrl: "https://www.trendaisecurity.com/en-us/platform/email-security",
     lastVerified: "2026-11-24",
     capabilities: {
       "sec-email-phish-sandbox": {
@@ -1375,7 +1375,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Defender for Office 365 P2 ile doğrudan örtüşür.",
           en: "Directly overlaps Defender for Office 365 P2.",
         },
-        citationUrl: "https://www.trendmicro.com/en_us/business/products/email-and-collaboration.html",
+        citationUrl: "https://www.trendaisecurity.com/en-us/platform/email-security",
       },
     },
   },
@@ -1635,7 +1635,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Açık uçlu araştırma ve Ar-Ge kodlamada güçlüdür; ancak Outlook, Teams toplantıları ve Word/Excel içinde Purview MPIP etiket izinlerine uyarak çalışan iş akışları için M365 Copilot gerekir.",
       en: "Strong for open-ended R&D reasoning, whereas in-app Teams/Outlook/Excel grounding honoring Purview MPIP labels requires M365 Copilot.",
     },
-    officialUrl: "https://openai.com/chatgpt/enterprise/",
+    officialUrl: "https://chatgpt.com/business/enterprise/",
     lastVerified: "2026-11-24",
     capabilities: {
       "dlp-copilot-mip-dspm": {
@@ -1644,7 +1644,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Kurumsal SSO ve uyumluluk API'si sunar; ancak SharePoint/Exchange içi yerel Microsoft Purview MPIP şifreli etiket kalıtımını otomatik uygulamaz.",
           en: "Provides enterprise SSO and compliance API, without native Purview MPIP encrypted sensitivity label inheritance inside Office apps.",
         },
-        citationUrl: "https://openai.com/chatgpt/enterprise/",
+        citationUrl: "https://chatgpt.com/business/enterprise/",
       },
     },
   },
@@ -1907,7 +1907,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Entra ID P2 PIM yalnızca bulut/Entra rollerinde tam zamanında (JIT) yetki verir; sunucu/SSH/veritabanı parola kasası ve oturum kaydı için CyberArk yerel boşluğu doldurur.",
       en: "Entra PIM covers Entra/Azure RBAC JIT roles, NOT SSH/RDP server password vaulting or session recording—CyberArk fills this native gap.",
     },
-    officialUrl: "https://www.cyberark.com/products/privileged-access-manager/",
+    officialUrl: "https://docs.cyberark.com/pam-self-hosted/latest/en/content/pasimp/privileged-account-security-solution-architecture.htm",
     lastVerified: "2026-11-24",
     capabilities: {
       "iam-ztna-sse-governance": {
@@ -1916,7 +1916,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Entra SSO ve Koşullu Erişim ile entegre çalışarak hibrit sunucu/OT ayrıcalıklı hesap kasası boşluğunu doldurur.",
           en: "Integrates with Entra SSO & Conditional Access while filling server/OT credential vaulting and session isolation gaps.",
         },
-        citationUrl: "https://www.cyberark.com/products/privileged-access-manager/",
+        citationUrl: "https://docs.cyberark.com/pam-self-hosted/latest/en/content/pasimp/privileged-account-security-solution-architecture.htm",
       },
     },
   },
@@ -1936,7 +1936,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E3/E5/E7 lisansları izole yedekleme içermez; Rubrik hem kendi hava boşluklu kasası hem de Microsoft 365 Backup API entegrasyonuyla kritik iş sürekliliği sağlar.",
       en: "M365 user suites exclude air-gapped SaaS backup; Rubrik fills the ransomware point-in-time recovery gap alongside Purview retention.",
     },
-    officialUrl: "https://www.rubrik.com/products/microsoft-365-backup",
+    officialUrl: "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
     lastVerified: "2026-11-24",
     capabilities: {
       "backup-immutable-pitr": {
@@ -1945,7 +1945,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Exchange, SharePoint, OneDrive, Teams ve Entra ID nesneleri için değiştirilemez noktasal geri yükleme sağlar.",
           en: "Delivers immutable point-in-time restore across Exchange, SharePoint, OneDrive, Teams, and Entra ID.",
         },
-        citationUrl: "https://www.rubrik.com/products/microsoft-365-backup",
+        citationUrl: "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
       },
     },
   },
@@ -2081,7 +2081,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E3/E5/F3/BP lisansları Azure Virtual Desktop (AVD) işletim sistemi erişim hakkını ücretsiz içerir! Basit VDI senaryolarında Citrix katmanı doğrudan AVD/Windows 365'e sadeleştirilebilir.",
       en: "M365 E3/E5/BP already include Azure Virtual Desktop (AVD) OS rights; standard VDI workloads can consolidate onto native AVD unless specialized HDX/on-prem hypervisors are required.",
     },
-    officialUrl: "https://www.citrix.com/platform/citrix-daas.html",
+    officialUrl: "https://docs.citrix.com/us/en/citrix-daas/overview.html",
     lastVerified: "2026-11-24",
     capabilities: {
       "uem-mdm-remote-apple": {
@@ -2090,7 +2090,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Sanal masaüstü/uygulama teslimi sağlar; fiziksel uç nokta MDM için yine Intune P1 kullanılır.",
           en: "Delivers virtualized apps/desktops while relying on Intune P1 for physical endpoint MDM.",
         },
-        citationUrl: "https://www.citrix.com/platform/citrix-daas.html",
+        citationUrl: "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       },
     },
   },
@@ -2139,7 +2139,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E3/E5/BP içinde Microsoft Teams toplantı ve sohbet halihazırda dahildir; yalnızca Cisco toplantı odası donanımı varsa Teams Rooms CVI/MTR uyumluluğu ile çift lisans sadeleştirilebilir.",
       en: "Microsoft Teams is already included in M365 base plans; Cisco room hardware can interoperate via MTR/CVI while consolidating per-user Webex software licenses.",
     },
-    officialUrl: "https://www.webex.com/suite/collaboration-suite.html",
+    officialUrl: "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
     lastVerified: "2026-11-25",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2148,7 +2148,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "1.000 katılımcılı toplantı, gürültü engelleme ve ekip mesajlaşması sunar; M365 Teams ile doğrudan çakışır.",
           en: "Provides 1,000-attendee meetings, AI noise removal, and messaging overlapping directly with Microsoft Teams.",
         },
-        citationUrl: "https://www.webex.com/suite/collaboration-suite.html",
+        citationUrl: "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
       },
       "voice-cloud-pbx": {
         level: "full",
@@ -2156,7 +2156,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Webex Calling bulut santral yeteneği sunar; M365 E5 içindeki Teams Phone Standard ile ikame edilebilir.",
           en: "Includes Webex Calling Cloud PBX, overlapping Teams Phone Standard in M365 E5.",
         },
-        citationUrl: "https://www.webex.com/products/calling.html",
+        citationUrl: "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html",
       },
     },
   },
@@ -2176,7 +2176,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Her M365 E3/E5/BP kullanıcısına zaten 1–5 TB OneDrive ve SharePoint depolama verilir; özel regülasyon iş akışı yoksa Box dosyalarını SharePoint/OneDrive'a taşımak ciddi tasarruf sağlar.",
       en: "M365 plans bundle 1–5 TB OneDrive and SharePoint per user; migrating standard file shares from Box eliminates duplicate cloud storage spend.",
     },
-    officialUrl: "https://www.box.com/pricing",
+    officialUrl: "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
     lastVerified: "2026-11-25",
     capabilities: {
       "core-exchange-mailbox": {
@@ -2185,7 +2185,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "E-posta kutusu içermez; yalnızca OneDrive/SharePoint bulut depolama katmanıyla çakışır.",
           en: "No email mailbox; overlaps strictly with OneDrive and SharePoint cloud file storage.",
         },
-        citationUrl: "https://www.box.com/pricing",
+        citationUrl: "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
       },
       "collab-chat-meetings-webinars": {
         level: "partial",
@@ -2193,7 +2193,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Office Online ve Teams eklentisiyle belge ortak çalışması sağlar; görüntülü toplantı içermez.",
           en: "Supports co-authoring via Office Online integration; excludes native video meetings.",
         },
-        citationUrl: "https://www.box.com/pricing",
+        citationUrl: "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
       },
     },
   },
@@ -2271,7 +2271,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "DİKKAT: M365 Teams Phone bir kurumsal santraldir (UCaaS), tam teşekküllü çağrı merkezi (CCaaS) değildir! Müşteri temsilcilerinde Genesys korunmalı, arka ofis dahili hatları Teams Phone ile birleştirilmelidir.",
       en: "Teams Phone is UCaaS PBX, not full omnichannel CCaaS; retain Genesys for contact center agents while integrating back-office extensions via Teams Phone.",
     },
-    officialUrl: "https://www.genesys.com/genesys-cloud",
+    officialUrl: "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
     lastVerified: "2026-11-25",
     capabilities: {
       "voice-cloud-pbx": {
@@ -2280,7 +2280,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Tam omnichannel ACD, süpervizör dinleme (whisper/barge) ve yasal ses kaydı ile Teams Phone'un ötesine geçer.",
           en: "Extends beyond Teams Phone with omnichannel ACD routing, supervisor barge-in, and WFM.",
         },
-        citationUrl: "https://www.genesys.com/genesys-cloud",
+        citationUrl: "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
       },
     },
   },
@@ -2329,7 +2329,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E3/E5/E7 kullanıcı lisanslarına izole SaaS yedekleme dahil değildir. Druva altyapı kurulumu gerektirmeden M365 fidye yazılımı geri dönüş boşluğunu doldurur.",
       en: "M365 per-user SKUs exclude isolated SaaS backup; Druva fills this native resilience gap with zero infrastructure.",
     },
-    officialUrl: "https://www.druva.com/use-cases/microsoft-365-backup",
+    officialUrl: "https://help.druva.com/en/articles/10110557-microsoft-365-backup-express-overview",
     lastVerified: "2026-11-25",
     capabilities: {
       "backup-immutable-pitr": {
@@ -2338,7 +2338,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Tenant dışı izole WORM yedekleme ve Entra ID/Intune politika yedeği sağlar.",
           en: "Delivers off-tenant immutable WORM backups plus Entra ID & Intune configuration recovery.",
         },
-        citationUrl: "https://www.druva.com/use-cases/microsoft-365-backup",
+        citationUrl: "https://help.druva.com/en/articles/10110557-microsoft-365-backup-express-overview",
       },
     },
   },
@@ -2490,7 +2490,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Yalnızca Windows istemcilerde yerel admin yetkisi kaldırılacaksa Intune Suite EPM kullanılabilir; ancak Linux/Unix sunucular ve dış tedarikçi erişimi (PRA) varsa BeyondTrust korunmalıdır.",
       en: "Intune Suite covers basic Windows EPM, whereas BeyondTrust spans Windows, macOS, Linux/Unix servers, and vendor privileged remote access.",
     },
-    officialUrl: "https://www.beyondtrust.com/products/endpoint-privilege-management",
+    officialUrl: "https://docs.beyondtrust.com/epm-wm/docs/welcome-to-endpoint-privilege-management-for-windows-and-mac",
     lastVerified: "2026-11-25",
     capabilities: {
       "uem-mdm-remote-apple": {
@@ -2499,7 +2499,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Windows, macOS ve Linux üzerinde tam EPM ve denetimli uzak destek oturum kaydı sağlar.",
           en: "Delivers granular EPM across Windows, macOS, and Linux plus audited remote support sessions.",
         },
-        citationUrl: "https://www.beyondtrust.com/products/endpoint-privilege-management",
+        citationUrl: "https://docs.beyondtrust.com/epm-wm/docs/welcome-to-endpoint-privilege-management-for-windows-and-mac",
       },
     },
   },
@@ -2519,7 +2519,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Yalnızca kurum içi çalışanlara yardım masası desteği veriliyorsa Teams ekran paylaşımı veya Intune Remote Help değerlendirilebilir; dış müşterilere ve sunuculara bağlanılıyorsa AnyDesk daha esnektir.",
       en: "Internal helpdesk sessions overlap Teams/Intune Remote Help, while external customer or unmanaged server access favors retaining AnyDesk.",
     },
-    officialUrl: "https://anydesk.com/en/enterprise",
+    officialUrl: "https://support.anydesk.com/docs/anydesk-licenses",
     lastVerified: "2026-11-25",
     capabilities: {
       "uem-mdm-remote-apple": {
@@ -2528,7 +2528,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Hızlı uzak masaüstü kontrolü sağlar ancak MDM cihaz politikası yönetimi içermez.",
           en: "Fast cross-OS remote desktop control; does not provide MDM compliance management.",
         },
-        citationUrl: "https://anydesk.com/en/enterprise",
+        citationUrl: "https://support.anydesk.com/docs/anydesk-licenses",
       },
     },
   },
@@ -2664,7 +2664,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Windows/macOS uç nokta ve M365 bulut (Teams/Exchange/OneDrive) DLP ihtiyacında ek ajan gerektirmeyen Purview Suite'e geçmek istemci yükünü azaltır ve Copilot DLP uyumu sağlar.",
       en: "Consolidating onto OS-native Microsoft Purview Suite removes heavy legacy DLP agents and unlocks native M365 Copilot prompt DLP.",
     },
-    officialUrl: "https://www.trellix.com/products/data-loss-prevention/",
+    officialUrl: "https://docs.trellix.com/data-and-email/docs/key-features-9",
     lastVerified: "2026-11-25",
     capabilities: {
       "dlp-teams-endpoint": {
@@ -2673,7 +2673,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Güçlü USB/çevre birimi kontrolü sağlar ancak M365 Teams sohbet içi yerleşik DLP için Purview gerekir.",
           en: "Strong USB/peripheral endpoint control, but lacks native agentless M365 Teams chat DLP.",
         },
-        citationUrl: "https://www.trellix.com/products/data-loss-prevention/",
+        citationUrl: "https://docs.trellix.com/data-and-email/docs/key-features-9",
       },
       "dlp-copilot-mip-dspm": {
         level: "none",
@@ -2681,7 +2681,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "M365 Copilot içsel duyarlılık etiketi ve prompt politikalarını doğrudan yönetemez.",
           en: "Cannot natively enforce inline M365 Copilot sensitivity label grounding rules.",
         },
-        citationUrl: "https://www.trellix.com/products/data-loss-prevention/",
+        citationUrl: "https://docs.trellix.com/data-and-email/docs/key-features-9",
       },
       "dlp-onprem-network-ocr": {
         level: "full",
@@ -2689,7 +2689,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Fiziksel/sanal ağ DLP (ICAP/SMTP) cihazlarıyla on-prem ağ trafiği incelemesinde güçlüdür.",
           en: "Provides dedicated Network DLP appliances for ICAP/SMTP gateway inspection.",
         },
-        citationUrl: "https://www.trellix.com/products/data-loss-prevention/",
+        citationUrl: "https://docs.trellix.com/data-and-email/docs/key-features-9",
       },
     },
   },
@@ -2791,7 +2791,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Yazılım/analiz ekipleri kod ve uzun PDF incelemesi için Claude Enterprise kullanırken; Word/Excel/PowerPoint/Teams toplantı içi otomasyonda M365 Copilot tamamlayıcı veya alternatif olarak konumlanır.",
       en: "Excels at deep coding and 500K-token synthesis; M365 Copilot remains unique for native in-app Word, Excel, PowerPoint, Outlook, and Teams meeting automation.",
     },
-    officialUrl: "https://www.anthropic.com/enterprise",
+    officialUrl: "https://claude.com/solutions/enterprise",
     lastVerified: "2026-11-25",
     capabilities: {
       "dlp-copilot-mip-dspm": {
@@ -2800,7 +2800,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "SSO ve eğitim dışı veri gizliliği sağlar; Purview duyarlılık etiketli Office dosyalarını yerel çözemez.",
           en: "Enterprise SSO and zero-training privacy, but cannot natively decrypt Purview RMS-encrypted Office labels.",
         },
-        citationUrl: "https://www.anthropic.com/enterprise",
+        citationUrl: "https://claude.com/solutions/enterprise",
       },
     },
   },
@@ -2907,7 +2907,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "FortiGate ağ altyapısıyla sıkı telemetri paylaşımı nedeniyle FortiEDR korunuyorsa M365 tarafında E5 yerine E3 + Purview modüler kurgusu seçilerek çift EDR ödemesi önlenir.",
       en: "If FortiEDR is retained for Fortinet Security Fabric integration, pair with modular M365 E3 instead of paying twice for Defender Suite.",
     },
-    officialUrl: "https://www.fortinet.com/products/endpoint-security/fortiedr",
+    officialUrl: "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
     lastVerified: "2026-11-25",
     capabilities: {
       "sec-edr-xdr": {
@@ -2916,7 +2916,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Çekirdek düzeyinde otomatik süreç durdurma ve EDR müdahalesi sağlar.",
           en: "Kernel-level automated threat containment and EDR response.",
         },
-        citationUrl: "https://www.fortinet.com/products/endpoint-security/fortiedr",
+        citationUrl: "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
       },
     },
   },
@@ -2936,7 +2936,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "300 koltuk altı şirketlerde M365 Business Premium zaten Defender for Business (EDR dahil) içerdiğinden ESET lisans maliyeti doğrudan konsolide edilebilir.",
       en: "M365 Business Premium (up to 300 seats) and E5 already bundle Microsoft Defender EDR, making ESET a prime consolidation candidate.",
     },
-    officialUrl: "https://www.eset.com/int/business/solutions/protect-enterprise/",
+    officialUrl: "https://www.eset.com/uk/business/enterprise-protection/",
     lastVerified: "2026-11-25",
     capabilities: {
       "sec-edr-xdr": {
@@ -2945,7 +2945,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "EPP, bulut dosya patlatma ve Inspect XDR görünürlüğü sağlar; Defender P2 ile çakışır.",
           en: "Includes EPP, cloud sandbox, and Inspect XDR overlapping Defender for Endpoint.",
         },
-        citationUrl: "https://www.eset.com/int/business/solutions/protect-enterprise/",
+        citationUrl: "https://www.eset.com/uk/business/enterprise-protection/",
       },
     },
   },
@@ -3002,7 +3002,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Temel spam/zararlı ek taramasını M365 EOP/Defender yaparken, Abnormal API üzerinden sıfır-gün metin tabanlı fatura/CEO dolandırıcılığını yakalar; yüksek finansal riskli kurumlarda M365'i güçlendirir.",
       en: "Integrates via Microsoft Graph API in 60 seconds without MX changes, augmenting native EOP/Defender against payloadless BEC attacks.",
     },
-    officialUrl: "https://abnormalsecurity.com/products/inbound-email-security",
+    officialUrl: "https://abnormal.ai/platform/inbound-email-security",
     lastVerified: "2026-11-25",
     capabilities: {
       "sec-email-phish-sandbox": {
@@ -3011,7 +3011,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Davranışsal kimlik grafiğiyle metin tabanlı BEC ve ele geçirilmiş tedarikçi hesaplarını tespit eder.",
           en: "Behavioral identity graph stops payloadless BEC and compromised vendor supply-chain emails.",
         },
-        citationUrl: "https://abnormalsecurity.com/products/inbound-email-security",
+        citationUrl: "https://abnormal.ai/platform/inbound-email-security",
       },
     },
   },

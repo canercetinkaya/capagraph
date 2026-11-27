@@ -8,7 +8,11 @@
       "legalName": "Microsoft Corporation",
       "coverageTier": "A",
       "sourceType": "official_mcp_and_csv",
-      "allowedHosts": ["learn.microsoft.com", "www.microsoft.com", "download.microsoft.com"],
+      "allowedHosts": [
+        "learn.microsoft.com",
+        "www.microsoft.com",
+        "download.microsoft.com"
+      ],
       "mcpEndpoints": [
         "https://learn.microsoft.com/api/mcp",
         "https://www.microsoft.com/releasecommunications/mcp"
@@ -27,7 +31,9 @@
       "legalName": "Slack Technologies, LLC (Salesforce)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["slack.com"],
+      "allowedHosts": [
+        "slack.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -42,7 +48,11 @@
       "legalName": "Zoom Communications, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.zoom.com", "support.zoom.com"],
+      "allowedHosts": [
+        "www.zoom.com",
+        "support.zoom.com",
+        "zoom.us"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -57,7 +67,11 @@
       "legalName": "Google LLC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["workspace.google.com", "support.google.com", "knowledge.workspace.google.com"],
+      "allowedHosts": [
+        "workspace.google.com",
+        "support.google.com",
+        "knowledge.workspace.google.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -72,7 +86,10 @@
       "legalName": "Dropbox, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.dropbox.com", "help.dropbox.com"],
+      "allowedHosts": [
+        "www.dropbox.com",
+        "help.dropbox.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -87,7 +104,10 @@
       "legalName": "RingCentral, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.ringcentral.com", "support.ringcentral.com"],
+      "allowedHosts": [
+        "www.ringcentral.com",
+        "support.ringcentral.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -102,7 +122,10 @@
       "legalName": "Veeam Software Group GmbH",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.veeam.com", "helpcenter.veeam.com"],
+      "allowedHosts": [
+        "www.veeam.com",
+        "helpcenter.veeam.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -117,7 +140,9 @@
       "legalName": "AvePoint, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.avepoint.com"],
+      "allowedHosts": [
+        "www.avepoint.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -132,7 +157,10 @@
       "legalName": "Jamf Software, LLC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.jamf.com", "learn.jamf.com"],
+      "allowedHosts": [
+        "www.jamf.com",
+        "learn.jamf.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -147,7 +175,10 @@
       "legalName": "Omnissa, LLC (Workspace ONE)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.omnissa.com", "docs.omnissa.com"],
+      "allowedHosts": [
+        "www.omnissa.com",
+        "docs.omnissa.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -162,7 +193,9 @@
       "legalName": "TeamViewer Germany GmbH",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.teamviewer.com"],
+      "allowedHosts": [
+        "www.teamviewer.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -177,7 +210,10 @@
       "legalName": "DocuSign, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.docusign.com", "support.docusign.com"],
+      "allowedHosts": [
+        "www.docusign.com",
+        "support.docusign.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -192,7 +228,10 @@
       "legalName": "Adobe Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.adobe.com", "helpx.adobe.com"],
+      "allowedHosts": [
+        "www.adobe.com",
+        "helpx.adobe.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -207,7 +246,10 @@
       "legalName": "Tableau Software, LLC (Salesforce)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.tableau.com", "help.tableau.com"],
+      "allowedHosts": [
+        "www.tableau.com",
+        "help.tableau.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -222,7 +264,10 @@
       "legalName": "UiPath, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.uipath.com", "docs.uipath.com"],
+      "allowedHosts": [
+        "www.uipath.com",
+        "docs.uipath.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -237,7 +282,11 @@
       "legalName": "OpenAI OpCo, LLC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["openai.com", "help.openai.com"],
+      "allowedHosts": [
+        "openai.com",
+        "help.openai.com",
+        "chatgpt.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -252,7 +301,9 @@
       "legalName": "GTB Technologies, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["gttb.com"],
+      "allowedHosts": [
+        "gttb.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -267,7 +318,10 @@
       "legalName": "Forcepoint LLC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.forcepoint.com", "support.forcepoint.com"],
+      "allowedHosts": [
+        "www.forcepoint.com",
+        "support.forcepoint.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -282,7 +336,10 @@
       "legalName": "Varonis Systems, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.varonis.com", "help.varonis.com"],
+      "allowedHosts": [
+        "www.varonis.com",
+        "help.varonis.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -297,7 +354,9 @@
       "legalName": "CrowdStrike, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.crowdstrike.com"],
+      "allowedHosts": [
+        "www.crowdstrike.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -312,7 +371,9 @@
       "legalName": "SentinelOne, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.sentinelone.com"],
+      "allowedHosts": [
+        "www.sentinelone.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -327,7 +388,10 @@
       "legalName": "Palo Alto Networks, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.paloaltonetworks.com", "docs.paloaltonetworks.com"],
+      "allowedHosts": [
+        "www.paloaltonetworks.com",
+        "docs.paloaltonetworks.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -342,7 +406,11 @@
       "legalName": "Trend Micro Incorporated",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.trendmicro.com", "docs.trendmicro.com"],
+      "allowedHosts": [
+        "www.trendmicro.com",
+        "docs.trendmicro.com",
+        "www.trendaisecurity.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -357,7 +425,9 @@
       "legalName": "Proofpoint, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.proofpoint.com"],
+      "allowedHosts": [
+        "www.proofpoint.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -372,7 +442,10 @@
       "legalName": "Okta, Inc. & Zscaler, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.okta.com", "www.zscaler.com"],
+      "allowedHosts": [
+        "www.okta.com",
+        "www.zscaler.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -387,7 +460,10 @@
       "legalName": "Netskope, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.netskope.com", "docs.netskope.com"],
+      "allowedHosts": [
+        "www.netskope.com",
+        "docs.netskope.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -402,7 +478,9 @@
       "legalName": "Mimecast Services Limited",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.mimecast.com"],
+      "allowedHosts": [
+        "www.mimecast.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -417,7 +495,10 @@
       "legalName": "CyberArk Software Ltd.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.cyberark.com", "docs.cyberark.com"],
+      "allowedHosts": [
+        "www.cyberark.com",
+        "docs.cyberark.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -432,7 +513,10 @@
       "legalName": "Rubrik, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.rubrik.com"],
+      "allowedHosts": [
+        "www.rubrik.com",
+        "docs.rubrik.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -447,7 +531,10 @@
       "legalName": "SailPoint Technologies, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.sailpoint.com", "documentation.sailpoint.com"],
+      "allowedHosts": [
+        "www.sailpoint.com",
+        "documentation.sailpoint.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -462,7 +549,10 @@
       "legalName": "Sophos Ltd.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.sophos.com", "docs.sophos.com"],
+      "allowedHosts": [
+        "www.sophos.com",
+        "docs.sophos.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -477,7 +567,10 @@
       "legalName": "Cloudflare, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.cloudflare.com", "developers.cloudflare.com"],
+      "allowedHosts": [
+        "www.cloudflare.com",
+        "developers.cloudflare.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -492,7 +585,9 @@
       "legalName": "NinjaOne, LLC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.ninjaone.com"],
+      "allowedHosts": [
+        "www.ninjaone.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -507,7 +602,10 @@
       "legalName": "Cloud Software Group, Inc. (Citrix)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.citrix.com", "docs.citrix.com"],
+      "allowedHosts": [
+        "www.citrix.com",
+        "docs.citrix.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -522,7 +620,10 @@
       "legalName": "Atlassian Corporation",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.atlassian.com", "support.atlassian.com"],
+      "allowedHosts": [
+        "www.atlassian.com",
+        "support.atlassian.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -537,7 +638,14 @@
       "legalName": "Cisco Systems, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.cisco.com", "www.webex.com", "help.webex.com", "ebooks.cisco.com", "duo.com", "umbrella.cisco.com"],
+      "allowedHosts": [
+        "www.cisco.com",
+        "www.webex.com",
+        "help.webex.com",
+        "ebooks.cisco.com",
+        "duo.com",
+        "umbrella.cisco.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -552,7 +660,10 @@
       "legalName": "Box, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.box.com", "support.box.com"],
+      "allowedHosts": [
+        "www.box.com",
+        "support.box.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -567,7 +678,9 @@
       "legalName": "Notion Labs, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.notion.com"],
+      "allowedHosts": [
+        "www.notion.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -582,7 +695,10 @@
       "legalName": "RealtimeBoard, Inc. (Miro)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["miro.com", "help.miro.com"],
+      "allowedHosts": [
+        "miro.com",
+        "help.miro.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -597,7 +713,11 @@
       "legalName": "Genesys Cloud Services, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.genesys.com", "help.mypurecloud.com"],
+      "allowedHosts": [
+        "www.genesys.com",
+        "help.mypurecloud.com",
+        "help.genesys.cloud"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -612,7 +732,9 @@
       "legalName": "8x8, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.8x8.com"],
+      "allowedHosts": [
+        "www.8x8.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -627,7 +749,11 @@
       "legalName": "Druva Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.druva.com", "docs.druva.com"],
+      "allowedHosts": [
+        "www.druva.com",
+        "docs.druva.com",
+        "help.druva.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -642,7 +768,10 @@
       "legalName": "Commvault Systems, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.commvault.com", "documentation.commvault.com"],
+      "allowedHosts": [
+        "www.commvault.com",
+        "documentation.commvault.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -657,7 +786,9 @@
       "legalName": "Cohesity, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.cohesity.com"],
+      "allowedHosts": [
+        "www.cohesity.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -672,7 +803,9 @@
       "legalName": "Zoho Corporation (ManageEngine)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.manageengine.com"],
+      "allowedHosts": [
+        "www.manageengine.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -687,7 +820,9 @@
       "legalName": "Ivanti, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.ivanti.com"],
+      "allowedHosts": [
+        "www.ivanti.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -702,7 +837,10 @@
       "legalName": "BeyondTrust Corporation",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.beyondtrust.com"],
+      "allowedHosts": [
+        "www.beyondtrust.com",
+        "docs.beyondtrust.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -717,7 +855,10 @@
       "legalName": "AnyDesk Software GmbH",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["anydesk.com"],
+      "allowedHosts": [
+        "anydesk.com",
+        "support.anydesk.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -732,7 +873,10 @@
       "legalName": "QlikTech International AB",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.qlik.com", "help.qlik.com"],
+      "allowedHosts": [
+        "www.qlik.com",
+        "help.qlik.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -747,7 +891,9 @@
       "legalName": "Asana, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["asana.com"],
+      "allowedHosts": [
+        "asana.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -762,7 +908,9 @@
       "legalName": "monday.com Ltd.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["monday.com"],
+      "allowedHosts": [
+        "monday.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -777,7 +925,9 @@
       "legalName": "Smartsheet Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.smartsheet.com"],
+      "allowedHosts": [
+        "www.smartsheet.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -792,7 +942,10 @@
       "legalName": "Musarubra US LLC (Trellix)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.trellix.com"],
+      "allowedHosts": [
+        "www.trellix.com",
+        "docs.trellix.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -807,7 +960,10 @@
       "legalName": "Broadcom Inc. (Symantec Enterprise Security)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.broadcom.com", "techdocs.broadcom.com"],
+      "allowedHosts": [
+        "www.broadcom.com",
+        "techdocs.broadcom.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -822,7 +978,9 @@
       "legalName": "Fortra, LLC (Digital Guardian)",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.digitalguardian.com"],
+      "allowedHosts": [
+        "www.digitalguardian.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -837,7 +995,11 @@
       "legalName": "Anthropic PBC",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.anthropic.com", "docs.anthropic.com"],
+      "allowedHosts": [
+        "www.anthropic.com",
+        "docs.anthropic.com",
+        "claude.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -852,7 +1014,9 @@
       "legalName": "Glean Technologies, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.glean.com"],
+      "allowedHosts": [
+        "www.glean.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -867,7 +1031,10 @@
       "legalName": "Kaspersky Lab",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.kaspersky.com", "support.kaspersky.com"],
+      "allowedHosts": [
+        "www.kaspersky.com",
+        "support.kaspersky.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -882,7 +1049,9 @@
       "legalName": "Bitdefender SRL",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.bitdefender.com"],
+      "allowedHosts": [
+        "www.bitdefender.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -897,7 +1066,10 @@
       "legalName": "Fortinet, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.fortinet.com", "docs.fortinet.com"],
+      "allowedHosts": [
+        "www.fortinet.com",
+        "docs.fortinet.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -912,7 +1084,10 @@
       "legalName": "ESET, spol. s r.o.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.eset.com", "help.eset.com"],
+      "allowedHosts": [
+        "www.eset.com",
+        "help.eset.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -927,7 +1102,10 @@
       "legalName": "Check Point Software Technologies Ltd.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.checkpoint.com", "sc1.checkpoint.com"],
+      "allowedHosts": [
+        "www.checkpoint.com",
+        "sc1.checkpoint.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -942,7 +1120,10 @@
       "legalName": "Abnormal Security Corporation",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["abnormalsecurity.com"],
+      "allowedHosts": [
+        "abnormalsecurity.com",
+        "abnormal.ai"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -957,7 +1138,10 @@
       "legalName": "Barracuda Networks, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.barracuda.com", "campus.barracuda.com"],
+      "allowedHosts": [
+        "www.barracuda.com",
+        "campus.barracuda.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -972,7 +1156,9 @@
       "legalName": "KnowBe4, Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.knowbe4.com"],
+      "allowedHosts": [
+        "www.knowbe4.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -987,7 +1173,10 @@
       "legalName": "Ping Identity Corporation",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["www.pingidentity.com", "docs.pingidentity.com"],
+      "allowedHosts": [
+        "www.pingidentity.com",
+        "docs.pingidentity.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -1002,7 +1191,10 @@
       "legalName": "Delinea Inc.",
       "coverageTier": "A",
       "sourceType": "docs_html",
-      "allowedHosts": ["delinea.com", "docs.delinea.com"],
+      "allowedHosts": [
+        "delinea.com",
+        "docs.delinea.com"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",

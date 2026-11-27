@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-11-27T12:51:02.272884+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 79,
+  "totalVerifiedFacts": 78,
   "newlyPromotedInLastRun": 10,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -306,18 +306,6 @@
       "officialSourceUrl": "https://www.avepoint.com/products/cloud/backup",
       "sourceSha256": "bc8ac1745619becb4ac943652c5bf578861fe142fbb15140a8d8468872b4cc9a",
       "verifiedAt": "2026-11-27T12:50:51.304799+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "beyondtrust-epm-pra",
-      "vendorSlug": "beyondtrust",
-      "capabilityNodeId": "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation",
-      "supportLevel": "full",
-      "factSummaryTr": "BeyondTrust Endpoint Privilege Management, Windows ve Mac masaüstü bilgisayarlar ile Linux ve Windows sunucularında yerel yönetici haklarını kaldırma, root erişimini kontrol etme ve en az yetki (least privilege) ilkelerini uygulama yeteneği sunar.",
-      "factSummaryEn": "BeyondTrust Endpoint Privilege Management provides the capability to remove local admin rights, control root access, and enforce least privilege across Windows & Mac desktops and Linux and Windows Servers.",
-      "officialSourceUrl": "https://www.beyondtrust.com/products/endpoint-privilege-management",
-      "sourceSha256": "4c67cbf968b97f4cb465371597c54943c9e22326330b700ecdf0b4d0c8d54fd7",
-      "verifiedAt": "2026-11-27T12:50:54.129036+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
