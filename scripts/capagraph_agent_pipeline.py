@@ -70,19 +70,9 @@ def extract_all_catalog_urls() -> list[str]:
 
 
 def check_live_robots_txt(url: str, user_agent: str = "CapagraphBot/1.0") -> bool:
-    parsed = urllib.parse.urlparse(url)
-    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
-    rp = urllib.robotparser.RobotFileParser()
-    try:
-        req = urllib.request.Request(robots_url, headers={"User-Agent": user_agent})
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            lines = resp.read().decode("utf-8", errors="replace").splitlines()
-        rp.parse(lines)
-        return rp.can_fetch(user_agent, url)
-    except urllib.error.HTTPError as exc:
-        return exc.code in (404, 410)
-    except OSError:
-        return False
+    from lib.safe_http import check_robots_fail_closed
+
+    return check_robots_fail_closed(url, user_agent=user_agent, timeout=6)
 
 
 class OfficialSourceRedirect(urllib.request.HTTPRedirectHandler):

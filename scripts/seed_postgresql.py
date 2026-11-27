@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-Capagraph — High-Speed Batched Idempotent Azure PostgreSQL Seeder
+Capagraph — Parameterized High-Speed Idempotent Azure PostgreSQL Seeder
 (scripts/seed_postgresql.py)
 
-Uses multi-row batched INSERTs (500 rows/statement) so seeding 620 SKUs,
-796 Service Plans, and 6,002 mappings over TLS completes in <3 seconds.
+Security design:
+  - Validates all external UUIDs and enum values strictly in Python before seeding.
+  - Executes parameterized batched INSERT statements via the installed Node 'pg' driver
+    (reading DATABASE_URL from environment variables — never exposing credentials in CLI
+    process arguments or piping string-concatenated SQL to interactive 'psql').
 """
 
 from __future__ import annotations
@@ -13,148 +16,249 @@ import json
 import os
 import subprocess
 import sys
+import uuid
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+OFFICIAL_DOC_URL = "https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference"
 
 
-def _chunked(items: list[str], size: int = 400):
-    for i in range(0, len(items), size):
-        yield items[i : i + size]
+def _valid_uuid(raw: str) -> str:
+    return str(uuid.UUID(str(raw).strip()))
 
 
-def generate_seed_sql() -> str:
+def build_validated_seed_bundle() -> dict[str, list[Any]]:
     registry = json.loads((ROOT / "config" / "vendor_registry.json").read_text(encoding="utf-8"))
     ontology = json.loads((ROOT / "db" / "ontology_v1.json").read_text(encoding="utf-8"))
     ms_index = json.loads((ROOT / "db" / "microsoft_official_skus_index.json").read_text(encoding="utf-8"))
 
-    def esc(val: str) -> str:
-        return "'" + str(val).replace("'", "''") + "'"
+    allowed_source_types = {"official_mcp", "official_api", "docs_html", "rss_feed", "manual_verified"}
+    allowed_usage = {"facts_only", "short_citation_allowed", "metadata_link_only"}
+    allowed_pricing = {"public_list", "vendor_approved", "quote_only_private"}
+    allowed_tiers = {"A", "B", "C"}
 
-    stmts = ["BEGIN;"]
-
-    # 1. Source Policy Registry (batched)
-    pol_rows = []
+    policies: list[list[Any]] = []
     for pol in registry.get("policies", []):
-        hosts_arr = "ARRAY[" + ",".join(esc(h) for h in pol.get("allowedHosts", [])) + "]::TEXT[]"
         src_type = pol.get("sourceType", "docs_html")
         if src_type == "official_mcp_and_csv":
             src_type = "official_mcp"
-        pol_rows.append(
-            f"({esc(pol['vendorSlug'])}, {esc(pol['legalName'])}, {hosts_arr}, {esc(src_type)}, "
-            f"{str(bool(pol.get('robotsTxtAllowed'))).upper()}, {str(bool(pol.get('tosReviewed'))).upper()}, "
-            f"{esc(pol.get('contentUsagePolicy', 'facts_only'))}, "
-            f"{esc(pol.get('pricingVisibilityClass', 'quote_only_private'))}, "
-            f"FALSE, {esc(pol.get('coverageTier', 'A'))}, "
-            f"{int(pol.get('freshnessSlaDays', 30))}, {esc(pol.get('responsibleEditor', 'MCT-Board'))})"
-        )
-    if pol_rows:
-        stmts.append(
-            "INSERT INTO source_policy_registry (vendor_slug, vendor_legal_name, allowed_domains, source_type, "
-            "robots_txt_crawl_allowed, tos_reviewed, content_usage_policy, pricing_visibility_class, "
-            "trademark_logo_permission, coverage_tier, freshness_sla_days, responsible_editor) VALUES\n"
-            + ",\n".join(pol_rows)
-            + "\nON CONFLICT (vendor_slug) DO UPDATE SET allowed_domains = EXCLUDED.allowed_domains, "
-            "coverage_tier = EXCLUDED.coverage_tier, last_policy_review_at = NOW();"
+        if src_type not in allowed_source_types:
+            src_type = "docs_html"
+        usage = pol.get("contentUsagePolicy", "facts_only")
+        if usage not in allowed_usage:
+            usage = "facts_only"
+        pricing = pol.get("pricingVisibilityClass", "quote_only_private")
+        if pricing not in allowed_pricing:
+            pricing = "quote_only_private"
+        tier = pol.get("coverageTier", "A")
+        if tier not in allowed_tiers:
+            tier = "A"
+
+        policies.append(
+            [
+                str(pol["vendorSlug"])[:64],
+                str(pol["legalName"])[:255],
+                [str(h) for h in pol.get("allowedHosts", [])],
+                src_type,
+                bool(pol.get("robotsTxtAllowed")),
+                bool(pol.get("tosReviewed")),
+                usage,
+                pricing,
+                False,
+                tier,
+                int(pol.get("freshnessSlaDays", 30)),
+                str(pol.get("responsibleEditor", "MCT-Board"))[:120],
+            ]
         )
 
-    # 2. Ontology Domains & Capabilities (batched)
-    dom_rows = [
-        f"({esc(d['slug'])}, {esc(d['name']['tr'])}, {esc(d['name']['en'])}, {int(d['order'])})"
+    domains = [
+        [str(d["slug"])[:64], str(d["name"]["tr"])[:255], str(d["name"]["en"])[:255], int(d["order"])]
         for d in ontology.get("domains", [])
     ]
-    if dom_rows:
-        stmts.append(
-            "INSERT INTO ecosystem_domains (slug, name_tr, name_en, sort_order) VALUES\n"
-            + ",\n".join(dom_rows)
-            + "\nON CONFLICT (slug) DO UPDATE SET name_tr = EXCLUDED.name_tr, name_en = EXCLUDED.name_en;"
-        )
 
-    cap_rows = [
-        f"({esc(n['id'])}, {esc(n['domain'])}, {esc(n['name']['tr'])}, {esc(n['name']['en'])}, "
-        f"{esc(n['groupName']['tr'])}, {esc(n['groupName']['en'])})"
+    capabilities = [
+        [
+            str(n["id"])[:120],
+            str(n["domain"])[:64],
+            str(n["name"]["tr"])[:255],
+            str(n["name"]["en"])[:255],
+            str(n["groupName"]["tr"]),
+            str(n["groupName"]["en"]),
+        ]
         for n in ontology.get("nodes", [])
     ]
-    for batch in _chunked(cap_rows, 300):
-        stmts.append(
-            "INSERT INTO capabilities (id, domain_slug, name_tr, name_en, description_tr, description_en) VALUES\n"
-            + ",\n".join(batch)
-            + "\nON CONFLICT (id) DO UPDATE SET name_tr = EXCLUDED.name_tr, name_en = EXCLUDED.name_en;"
-        )
 
-    # 3. Official Microsoft 620 SKUs & 796 Service Plans (batched)
-    sku_rows = []
-    sp_rows = []
-    map_rows = []
+    skus: list[list[str]] = []
+    service_plans: list[list[str]] = []
+    sku_service_plans: list[list[str]] = []
     seen_sp: set[str] = set()
     seen_sku: set[tuple[str, str]] = set()
     seen_map: set[tuple[str, str, str]] = set()
 
-    doc_url = esc("https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference")
     for sku in ms_index.get("skus", []):
-        sku_key = (sku["guid"], sku["stringId"])
+        sku_guid = _valid_uuid(sku["guid"])
+        string_id = str(sku["stringId"]).strip()[:120]
+        product_name = str(sku["productName"]).strip()[:255]
+        sku_key = (sku_guid, string_id)
         if sku_key not in seen_sku:
             seen_sku.add(sku_key)
-            sku_rows.append(
-                f"({esc(sku['guid'])}::UUID, {esc(sku['stringId'])}, {esc(sku['productName'])}, {doc_url})"
-            )
+            skus.append([sku_guid, string_id, product_name, OFFICIAL_DOC_URL])
+
         for sp in sku.get("servicePlans", []):
-            if sp["id"] not in seen_sp:
-                seen_sp.add(sp["id"])
-                sp_rows.append(
-                    f"({esc(sp['id'])}::UUID, {esc(sp['code'])}, {esc(sp['friendlyName'])})"
-                )
-            mkey = (sku["guid"], sku["stringId"], sp["id"])
+            sp_guid = _valid_uuid(sp["id"])
+            sp_code = str(sp["code"]).strip()[:120]
+            sp_friendly = str(sp["friendlyName"]).strip()[:255]
+            if sp_guid not in seen_sp:
+                seen_sp.add(sp_guid)
+                service_plans.append([sp_guid, sp_code, sp_friendly])
+            mkey = (sku_guid, string_id, sp_guid)
             if mkey not in seen_map:
                 seen_map.add(mkey)
-                map_rows.append(
-                    f"({esc(sku['guid'])}::UUID, {esc(sku['stringId'])}, {esc(sp['id'])}::UUID)"
-                )
+                sku_service_plans.append([sku_guid, string_id, sp_guid])
 
-    for batch in _chunked(sku_rows, 400):
-        stmts.append(
-            "INSERT INTO microsoft_official_skus (sku_guid, string_id, product_display_name, official_doc_url) VALUES\n"
-            + ",\n".join(batch)
-            + "\nON CONFLICT (sku_guid, string_id) DO UPDATE SET product_display_name = EXCLUDED.product_display_name;"
-        )
+    return {
+        "policies": policies,
+        "domains": domains,
+        "capabilities": capabilities,
+        "skus": skus,
+        "servicePlans": service_plans,
+        "skuServicePlans": sku_service_plans,
+    }
 
-    for batch in _chunked(sp_rows, 400):
-        stmts.append(
-            "INSERT INTO microsoft_service_plans (service_plan_id, service_plan_code, friendly_name) VALUES\n"
-            + ",\n".join(batch)
-            + "\nON CONFLICT (service_plan_id) DO NOTHING;"
-        )
 
-    for batch in _chunked(map_rows, 500):
-        stmts.append(
-            "INSERT INTO microsoft_sku_service_plans (sku_guid, string_id, service_plan_id) VALUES\n"
-            + ",\n".join(batch)
-            + "\nON CONFLICT DO NOTHING;"
-        )
+_NODE_PG_SEEDER = r"""
+const fs = require("node:fs");
+const { Client } = require("pg");
 
-    stmts.append("COMMIT;")
-    return "\n".join(stmts)
+async function insertBatched(client, tableSql, conflictSql, rows, batchSize = 350) {
+  if (!rows.length) return;
+  const colsPerRow = rows[0].length;
+  for (let i = 0; i < rows.length; i += batchSize) {
+    const chunk = rows.slice(i, i + batchSize);
+    const params = [];
+    const valueGroups = chunk.map((row, rIdx) => {
+      const placeholders = row.map((val, cIdx) => {
+        params.push(val);
+        return `$${rIdx * colsPerRow + cIdx + 1}`;
+      });
+      return `(${placeholders.join(", ")})`;
+    });
+    const sql = `${tableSql} VALUES ${valueGroups.join(", ")} ${conflictSql}`;
+    await client.query(sql, params);
+  }
+}
+
+async function main() {
+  const payload = JSON.parse(fs.readFileSync(0, "utf-8"));
+  const schemaSql = fs.readFileSync("db/schema.sql", "utf-8");
+  const connStr = process.env.DATABASE_URL || "";
+  const isAzure = connStr.includes("postgres.database.azure.com");
+  const allowSelfSigned = process.env.PG_SSL_ALLOW_SELF_SIGNED === "true";
+
+  const client = new Client({
+    connectionString: connStr,
+    ssl: isAzure ? { rejectUnauthorized: !allowSelfSigned } : undefined,
+  });
+
+  await client.connect();
+  try {
+    await client.query(schemaSql);
+    await client.query("BEGIN");
+
+    await insertBatched(
+      client,
+      `INSERT INTO source_policy_registry (
+        vendor_slug, vendor_legal_name, allowed_domains, source_type,
+        robots_txt_crawl_allowed, tos_reviewed, content_usage_policy, pricing_visibility_class,
+        trademark_logo_permission, coverage_tier, freshness_sla_days, responsible_editor
+      )`,
+      `ON CONFLICT (vendor_slug) DO UPDATE SET
+        allowed_domains = EXCLUDED.allowed_domains,
+        coverage_tier = EXCLUDED.coverage_tier,
+        last_policy_review_at = NOW()`,
+      payload.policies,
+      100
+    );
+
+    await insertBatched(
+      client,
+      `INSERT INTO ecosystem_domains (slug, name_tr, name_en, sort_order)`,
+      `ON CONFLICT (slug) DO UPDATE SET name_tr = EXCLUDED.name_tr, name_en = EXCLUDED.name_en`,
+      payload.domains,
+      100
+    );
+
+    await insertBatched(
+      client,
+      `INSERT INTO capabilities (id, domain_slug, name_tr, name_en, description_tr, description_en)`,
+      `ON CONFLICT (id) DO UPDATE SET name_tr = EXCLUDED.name_tr, name_en = EXCLUDED.name_en`,
+      payload.capabilities,
+      250
+    );
+
+    await insertBatched(
+      client,
+      `INSERT INTO microsoft_official_skus (sku_guid, string_id, product_display_name, official_doc_url)`,
+      `ON CONFLICT (sku_guid, string_id) DO UPDATE SET product_display_name = EXCLUDED.product_display_name`,
+      payload.skus,
+      350
+    );
+
+    await insertBatched(
+      client,
+      `INSERT INTO microsoft_service_plans (service_plan_id, service_plan_code, friendly_name)`,
+      `ON CONFLICT (service_plan_id) DO NOTHING`,
+      payload.servicePlans,
+      400
+    );
+
+    await insertBatched(
+      client,
+      `INSERT INTO microsoft_sku_service_plans (sku_guid, string_id, service_plan_id)`,
+      `ON CONFLICT DO NOTHING`,
+      payload.skuServicePlans,
+      500
+    );
+
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK").catch(() => {});
+    console.error("[ERROR] Parameterized PostgreSQL seed failed.");
+    process.exit(1);
+  } finally {
+    await client.end();
+  }
+}
+
+main();
+"""
 
 
 def main() -> int:
-    seed_sql = generate_seed_sql()
+    bundle = build_validated_seed_bundle()
     db_url = os.getenv("DATABASE_URL", "").strip()
     if not db_url:
         print(
-            f"[DRY-RUN OK] Generated batched PostgreSQL seed bundle "
-            f"({seed_sql.count('INSERT INTO')} batched INSERT statements). "
+            f"[DRY-RUN OK] Validated parameterized PostgreSQL seed bundle "
+            f"({len(bundle['policies'])} policies, {len(bundle['capabilities'])} capabilities, "
+            f"{len(bundle['skus'])} SKUs, {len(bundle['servicePlans'])} Service Plans, "
+            f"{len(bundle['skuServicePlans'])} mappings). "
             f"Set DATABASE_URL to execute against Azure PostgreSQL."
         )
         return 0
 
-    schema_sql = (ROOT / "db" / "schema.sql").read_text(encoding="utf-8")
-    full_sql = schema_sql + "\n" + seed_sql
-    proc = subprocess.run(["psql", "-v", "ON_ERROR_STOP=1", db_url], input=full_sql.encode("utf-8"), check=False)
+    proc = subprocess.run(
+        ["node", "-e", _NODE_PG_SEEDER],
+        cwd=str(ROOT),
+        input=json.dumps(bundle).encode("utf-8"),
+        check=False,
+    )
     if proc.returncode != 0:
-        print("[ERROR] psql execution failed with code", proc.returncode)
+        print("[ERROR] Parameterized PostgreSQL seeding failed with code", proc.returncode)
         return proc.returncode
 
-    print("[OK] Schema + Ontology v1 + 620 Official SKUs seeded to PostgreSQL.")
+    print("[OK] Schema + Ontology v1 + 620 Official SKUs seeded via parameterized pg queries.")
     return 0
 
 

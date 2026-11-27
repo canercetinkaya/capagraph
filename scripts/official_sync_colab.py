@@ -13,11 +13,14 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 import urllib.parse
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lib.safe_http import assert_public_https_url, safe_urlopen_bytes  # noqa: E402
 
 WHITELISTED_DOMAINS = {
     "learn.microsoft.com",
@@ -71,19 +74,18 @@ OFFICIAL_WATCHLIST = [
 
 
 def assert_whitelisted(url: str) -> None:
-    parsed = urllib.parse.urlparse(url)
-    if parsed.scheme != "https" or parsed.netloc not in WHITELISTED_DOMAINS:
-        raise ValueError(f"Blocked non-official or non-HTTPS URL: {url}")
+    assert_public_https_url(url, WHITELISTED_DOMAINS)
 
 
 def fetch_clean_text(url: str) -> tuple[str, str]:
-    assert_whitelisted(url)
-    req = urllib.request.Request(
+    raw_bytes = safe_urlopen_bytes(
         url,
-        headers={"User-Agent": "M365Plans-OfficialVerifier/1.0 (+https://github.com/canercetinkaya/M365-Plans)"},
+        allowed_hosts=WHITELISTED_DOMAINS,
+        headers={"User-Agent": "Capagraph-OfficialVerifier/2.0 (+https://capagraph.com)"},
+        timeout=20,
+        max_bytes=4_000_000,
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        raw_html = resp.read().decode("utf-8", errors="replace")
+    raw_html = raw_bytes.decode("utf-8", errors="replace")
     # Strip scripts/styles and normalize whitespace so cosmetic asset changes don't trigger false diffs
     cleaned = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.DOTALL | re.IGNORECASE)
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
@@ -95,10 +97,14 @@ def fetch_clean_text(url: str) -> tuple[str, str]:
 def query_microsoft_learn_official_api(search_query: str) -> list[dict[str, Any]]:
     encoded = urllib.parse.quote(search_query)
     api_url = f"https://learn.microsoft.com/api/search?search={encoded}&locale=en-us&$top=5"
-    assert_whitelisted(api_url)
-    req = urllib.request.Request(api_url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    raw_bytes = safe_urlopen_bytes(
+        api_url,
+        allowed_hosts={"learn.microsoft.com"},
+        headers={"Accept": "application/json"},
+        timeout=15,
+        max_bytes=2_000_000,
+    )
+    payload = json.loads(raw_bytes.decode("utf-8"))
     results = []
     for item in payload.get("results", []):
         results.append(

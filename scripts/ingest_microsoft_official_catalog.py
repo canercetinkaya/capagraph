@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-M365-Plans — Official Microsoft SKU, Service Plan & Live M365 Roadmap Ingestion Engine
+Capagraph — Official Microsoft SKU, Service Plan & Live M365 Roadmap Ingestion Engine
 1. Downloads Microsoft's official machine-readable SKU & Service Plan CSV (6,000+ rows)
 2. Pulls Microsoft's official Release Communications M365 Roadmap API
-3. Writes pre-computed, fast JSON indexes under db/ for sub-10ms web & MCP queries.
+3. Validates UUIDs/feature IDs and writes pre-computed JSON indexes under db/.
 """
 
 from __future__ import annotations
@@ -12,9 +12,13 @@ import csv
 import io
 import json
 import re
-import urllib.request
+import sys
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lib.safe_http import safe_urlopen_bytes  # noqa: E402
 
 OFFICIAL_MS_CSV_URL = (
     "https://download.microsoft.com/download/e/3/e/"
@@ -25,19 +29,28 @@ OFFICIAL_DOC_REFERENCE = (
     "https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference"
 )
 OFFICIAL_ROADMAP_API_URL = "https://www.microsoft.com/releasecommunications/api/v1/m365"
+ALLOWED_MS_HOSTS = {"download.microsoft.com", "www.microsoft.com", "learn.microsoft.com"}
 
 
 def strip_html(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
 
 
+def _normalize_uuid(raw: str) -> str | None:
+    try:
+        return str(uuid.UUID(raw.strip()))
+    except Exception:
+        return None
+
+
 def ingest_official_csv(output_path: Path) -> None:
-    req = urllib.request.Request(
+    raw_bytes = safe_urlopen_bytes(
         OFFICIAL_MS_CSV_URL,
-        headers={"User-Agent": "M365Plans-OfficialCatalogIngestor/2.0"},
+        allowed_hosts=ALLOWED_MS_HOSTS,
+        headers={"User-Agent": "Capagraph-OfficialCatalogIngestor/2.1"},
+        timeout=25,
+        max_bytes=15_000_000,
     )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        raw_bytes = resp.read()
 
     text = raw_bytes.decode("utf-8-sig", errors="replace")
     reader = csv.DictReader(io.StringIO(text))
@@ -48,12 +61,13 @@ def ingest_official_csv(output_path: Path) -> None:
 
     for row in reader:
         total_rows += 1
-        guid = (row.get("GUID") or "").strip()
-        string_id = (row.get("String_Id") or "").strip()
-        display_name = (row.get("Product_Display_Name") or "").strip()
-        sp_id = (row.get("Service_Plan_Id") or "").strip()
-        sp_name = (row.get("Service_Plan_Name") or "").strip()
-        sp_friendly = (row.get("Service_Plans_Included_Friendly_Names") or "").strip()
+        guid = _normalize_uuid(row.get("GUID") or "")
+        string_id = (row.get("String_Id") or "").strip()[:120]
+        display_name = (row.get("Product_Display_Name") or "").strip()[:255]
+        raw_sp_id = (row.get("Service_Plan_Id") or "").strip()
+        sp_id = _normalize_uuid(raw_sp_id) if raw_sp_id else None
+        sp_name = (row.get("Service_Plan_Name") or "").strip()[:120]
+        sp_friendly = (row.get("Service_Plans_Included_Friendly_Names") or "").strip()[:255]
 
         if not guid or not display_name:
             continue
@@ -102,40 +116,48 @@ def ingest_official_csv(output_path: Path) -> None:
 
 
 def ingest_official_roadmap(output_path: Path, max_items: int = 350) -> None:
-    req = urllib.request.Request(
+    raw_bytes = safe_urlopen_bytes(
         OFFICIAL_ROADMAP_API_URL,
+        allowed_hosts=ALLOWED_MS_HOSTS,
         headers={
-            "User-Agent": "M365Plans-OfficialCatalogIngestor/2.0",
+            "User-Agent": "Capagraph-OfficialCatalogIngestor/2.1",
             "Accept": "application/json",
         },
+        timeout=25,
+        max_bytes=25_000_000,
     )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        raw_items = json.loads(resp.read().decode("utf-8", errors="replace"))
+    raw_items = json.loads(raw_bytes.decode("utf-8", errors="replace"))
 
     total_count = len(raw_items)
-    # Sort by most recently modified first and keep top N compact entries
     raw_items.sort(key=lambda x: x.get("modified") or "", reverse=True)
 
     compact_items = []
     for item in raw_items[:max_items]:
-        fid = item.get("id")
-        if not fid:
+        raw_fid = item.get("id")
+        try:
+            fid = int(raw_fid)
+        except (TypeError, ValueError):
             continue
+        if fid <= 0:
+            continue
+
         products = [
-            p.get("tagName", "")
+            str(p.get("tagName", ""))[:120]
             for p in (item.get("tagsContainer", {}).get("products") or [])
             if p.get("tagName")
         ]
         compact_items.append(
             {
                 "id": fid,
-                "title": item.get("title") or "",
+                "title": str(item.get("title") or "")[:280],
                 "description": strip_html(item.get("description") or "")[:340],
-                "status": item.get("status") or "In development",
-                "gaDate": item.get("generalAvailabilityDate")
-                or item.get("publicDisclosureAvailabilityDate")
-                or "",
-                "modified": (item.get("modified") or "")[:10],
+                "status": str(item.get("status") or "In development")[:64],
+                "gaDate": str(
+                    item.get("generalAvailabilityDate")
+                    or item.get("publicDisclosureAvailabilityDate")
+                    or ""
+                )[:40],
+                "modified": str(item.get("modified") or "")[:10],
                 "products": products,
                 "officialUrl": f"https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid={fid}",
             }
