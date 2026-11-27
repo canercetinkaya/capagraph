@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 import { M365_SKUS, type Locale } from "@/data/catalog";
 import {
   ADDON_CATEGORY_LABELS,
@@ -60,6 +61,7 @@ export default function AddonEligibilityMatrix({
   privatePriceOverrides,
   recommendedAddonIds,
 }: AddonEligibilityMatrixProps) {
+  const { t } = useLocale();
   const [selectedCategory, setSelectedCategory] = useState<
     AddonCategory | "all"
   >("all");
@@ -152,7 +154,6 @@ export default function AddonEligibilityMatrix({
     <section
       id="addon-matrix"
       className="v4-addon-matrix-wrap"
-      aria-label="Microsoft 365 Tam Eklenti (Add-on) Uygunluk ve Geçiş Matrisi"
     >
       <div className="v4-addon-matrix-head">
         <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
@@ -180,7 +181,7 @@ export default function AddonEligibilityMatrix({
                 : "Search add-on, String ID or Service Plan..."
             }
             className="v7-addon-search"
-            aria-label="Eklenti Ara"
+            aria-label={t.accessibility.addonSearch}
           />
           {(selectedCategory !== "all" || quickLens !== "all" || searchQuery) && (
             <button
@@ -200,10 +201,11 @@ export default function AddonEligibilityMatrix({
 
       {/* Category Pills + Architectural Quick Lenses */}
       <div className="v7-addon-filter-bar">
-        <div className="v7-addon-cat-pills" role="tablist" aria-label="Eklenti Kategorileri">
+        <div className="v7-addon-cat-pills" role="group" aria-label={t.accessibility.addonCategories}>
           <button
             type="button"
             className={`v4-need-chip ${selectedCategory === "all" ? "on" : ""}`}
+            aria-pressed={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
           >
             {locale === "tr"
@@ -215,6 +217,7 @@ export default function AddonEligibilityMatrix({
               key={cat}
               type="button"
               className={`v4-need-chip ${selectedCategory === cat ? "on" : ""}`}
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
             >
               {ADDON_CATEGORY_LABELS[cat][locale]} ({categoryCounts[cat]})
@@ -223,7 +226,11 @@ export default function AddonEligibilityMatrix({
         </div>
 
         <div className="v7-addon-lens-row">
-          <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", flexWrap: "wrap" }}>
+          <div
+            role="group"
+            aria-label={t.accessibility.addonFilters}
+            style={{ display: "flex", alignItems: "center", gap: "0.35rem", flexWrap: "wrap" }}
+          >
             <span className="v7-addon-lens-label">
               {locale === "tr" ? "Mimari Filtre:" : "Lens:"}
             </span>
@@ -260,6 +267,7 @@ export default function AddonEligibilityMatrix({
                 key={lens.id}
                 type="button"
                 className={`v7-lens-pill ${quickLens === lens.id ? "active" : ""}`}
+                aria-pressed={quickLens === lens.id}
                 onClick={() => setQuickLens(lens.id)}
               >
                 {lens[locale]}
@@ -284,7 +292,12 @@ export default function AddonEligibilityMatrix({
         </div>
       </div>
 
-      <div className="v3-matrix-scroll">
+      <div
+        className="v3-matrix-scroll"
+        role="region"
+        aria-label={t.accessibility.addonEligibility}
+        tabIndex={0}
+      >
         <table className="v3-unified-table">
           <thead>
             <tr>
@@ -390,17 +403,27 @@ export default function AddonEligibilityMatrix({
                         >
                           <td className="v3-feature-cell">
                             <span className="v3-feature-name">
-                              <span
-                                style={{
-                                  display: "inline-block",
-                                  width: "0.95rem",
-                                  fontSize: "0.68rem",
-                                  color: "var(--ink-muted)",
+                              <button
+                                type="button"
+                                className="v7-addon-toggle"
+                                aria-expanded={isExpanded}
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  toggleExpanded(item.id);
                                 }}
                               >
-                                {isExpanded ? "▾" : "▸"}
-                              </span>
-                              {item.shortName}
+                                <span aria-hidden="true"
+                                  style={{
+                                    display: "inline-block",
+                                    width: "0.95rem",
+                                    fontSize: "0.68rem",
+                                    color: "var(--ink-muted)",
+                                  }}
+                                >
+                                  {isExpanded ? "▾" : "▸"}
+                                </span>
+                                {item.shortName}
+                              </button>
                               {isUsedInCurrentMix && (
                                 <span
                                   className="v3-plan-rec-tag"

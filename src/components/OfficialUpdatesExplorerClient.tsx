@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
+import { useTabs } from "@/lib/use-tabs";
 import type { UiDictionary } from "@/lib/i18n";
 
 export interface RoadmapClientItem {
@@ -90,6 +91,7 @@ export default function OfficialUpdatesExplorerClient({
 }: Props) {
   const { uiLocale, dataLocale, t } = useLocale();
   const [activeTab, setActiveTab] = useState<"roadmap" | "skus" | "sources">("roadmap");
+  const updateTabs = useTabs(activeTab, setActiveTab);
 
   // Roadmap filter state
   const [rmQuery, setRmQuery] = useState<string>("");
@@ -220,13 +222,16 @@ export default function OfficialUpdatesExplorerClient({
       )}
 
       {/* Clean 3-Segment Sub-Navigation */}
-      <div className="v5-updates-tabs" role="tablist" aria-label={t.updates.pageTitle}>
+      <div
+        className="v5-updates-tabs"
+        role="tablist"
+        aria-label={t.updates.pageTitle}
+        {...updateTabs.tabListProps}
+      >
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "roadmap"}
+          {...updateTabs.tabProps("roadmap")}
           className={`v5-updates-tab ${activeTab === "roadmap" ? "active" : ""}`}
-          onClick={() => setActiveTab("roadmap")}
         >
           <strong>
             {t.updates.tabRoadmap} ({totalRoadmapTracked.toLocaleString(uiLocale)})
@@ -236,10 +241,8 @@ export default function OfficialUpdatesExplorerClient({
 
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "skus"}
+          {...updateTabs.tabProps("skus")}
           className={`v5-updates-tab ${activeTab === "skus" ? "active" : ""}`}
-          onClick={() => setActiveTab("skus")}
         >
           <strong>{t.updates.tabSkus}</strong>
           <span>{t.updates.tabSkusSub}</span>
@@ -247,10 +250,8 @@ export default function OfficialUpdatesExplorerClient({
 
         <button
           type="button"
-          role="tab"
-          aria-selected={activeTab === "sources"}
+          {...updateTabs.tabProps("sources")}
           className={`v5-updates-tab ${activeTab === "sources" ? "active" : ""}`}
-          onClick={() => setActiveTab("sources")}
         >
           <strong>
             {t.updates.tabSources} ({changedWatchCount})
@@ -260,8 +261,8 @@ export default function OfficialUpdatesExplorerClient({
       </div>
 
       {/* TAB 1: LIVE M365 ROADMAP */}
-      {activeTab === "roadmap" && (
-        <section className="panel">
+      {activeTab === "roadmap" ? (
+        <section className="panel" {...updateTabs.panelProps("roadmap")}>
           <div
             className="v5-matrix-toolbar"
             style={{
@@ -393,11 +394,13 @@ export default function OfficialUpdatesExplorerClient({
             </div>
           )}
         </section>
+      ) : (
+        <div {...updateTabs.panelProps("roadmap")} />
       )}
 
       {/* TAB 2: OFFICIAL 620 SKU & 796 SERVICE PLAN DICTIONARY + DIFF */}
-      {activeTab === "skus" && (
-        <div style={{ display: "grid", gap: "1.25rem" }}>
+      {activeTab === "skus" ? (
+        <div className="v5-sku-panel-grid" {...updateTabs.panelProps("skus")}>
           <section className="panel">
             <div className="panel-header">
               <div>
@@ -514,7 +517,7 @@ export default function OfficialUpdatesExplorerClient({
               />
             </div>
 
-            <div className="matrix-scroll">
+            <div className="matrix-scroll" role="region" aria-label={t.updates.officialCatalog} tabIndex={0}>
               <table className="matrix-table">
                 <thead>
                   <tr>
@@ -540,6 +543,7 @@ export default function OfficialUpdatesExplorerClient({
                             <button
                               type="button"
                               className="v4-drill-btn"
+                              aria-expanded={open}
                               onClick={() => setExpandedSkuGuid(open ? null : key)}
                             >
                               {open ? "▲ Gizle" : "▼ Servisleri Gör"}
@@ -567,11 +571,13 @@ export default function OfficialUpdatesExplorerClient({
             </div>
           </section>
         </div>
+      ) : (
+        <div {...updateTabs.panelProps("skus")} />
       )}
 
       {/* TAB 3: WATCHED OFFICIAL VENDOR DOCS */}
-      {activeTab === "sources" && (
-        <section className="panel">
+      {activeTab === "sources" ? (
+        <section className="panel" {...updateTabs.panelProps("sources")}>
           <div className="panel-header">
             <div>
               <h2 className="panel-title">{t.updates.tabSources}</h2>
@@ -645,6 +651,8 @@ export default function OfficialUpdatesExplorerClient({
             </table>
           </div>
         </section>
+      ) : (
+        <div {...updateTabs.panelProps("sources")} />
       )}
     </div>
   );

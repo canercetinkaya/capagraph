@@ -75,6 +75,17 @@ export interface UiDictionary {
     mainMenuAria: string;
     languageAria: string;
     autoBadge: string;
+    openMenu: string;
+    closeMenu: string;
+    contactNewsletter: string;
+  };
+  accessibility: {
+    matrixView: string;
+    licensingRegime: string;
+    addonCategories: string;
+    addonFilters: string;
+    addonEligibility: string;
+    addonSearch: string;
   };
   common: {
     backToMatrix: string;
@@ -164,6 +175,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Main menu",
       languageAria: "Select interface language",
       autoBadge: "Auto (Browser)",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      contactNewsletter: "Contact & Newsletter",
+    },
+    accessibility: {
+      matrixView: "Matrix view",
+      licensingRegime: "Licensing regime",
+      addonCategories: "Add-on categories",
+      addonFilters: "Add-on filters",
+      addonEligibility: "Add-on eligibility matrix",
+      addonSearch: "Search add-ons",
     },
     common: {
       backToMatrix: "← Back to Capability Matrix",
@@ -253,6 +275,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Ana Menü",
       languageAria: "Arayüz dilini seçin",
       autoBadge: "Otomatik (Tarayıcı)",
+      openMenu: "Menüyü aç",
+      closeMenu: "Menüyü kapat",
+      contactNewsletter: "İletişim ve Bülten",
+    },
+    accessibility: {
+      matrixView: "Matris görünümü",
+      licensingRegime: "Lisans rejimi",
+      addonCategories: "Eklenti kategorileri",
+      addonFilters: "Eklenti filtreleri",
+      addonEligibility: "Eklenti uygunluk matrisi",
+      addonSearch: "Eklenti ara",
     },
     common: {
       backToMatrix: "← Yetenek Matrisine Dön",
@@ -342,6 +375,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Hauptmenü",
       languageAria: "Sprache wählen",
       autoBadge: "Auto (Browser)",
+      openMenu: "Menü öffnen",
+      closeMenu: "Menü schließen",
+      contactNewsletter: "Kontakt und Newsletter",
+    },
+    accessibility: {
+      matrixView: "Matrixansicht",
+      licensingRegime: "Lizenzmodell",
+      addonCategories: "Add-on-Kategorien",
+      addonFilters: "Add-on-Filter",
+      addonEligibility: "Matrix zur Add-on-Berechtigung",
+      addonSearch: "Add-ons suchen",
     },
     common: {
       backToMatrix: "← Zurück zur Funktionsmatrix",
@@ -431,6 +475,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Menu principal",
       languageAria: "Choisir la langue",
       autoBadge: "Auto (Navigateur)",
+      openMenu: "Ouvrir le menu",
+      closeMenu: "Fermer le menu",
+      contactNewsletter: "Contact et newsletter",
+    },
+    accessibility: {
+      matrixView: "Vue de la matrice",
+      licensingRegime: "Régime de licences",
+      addonCategories: "Catégories de modules complémentaires",
+      addonFilters: "Filtres des modules complémentaires",
+      addonEligibility: "Matrice d’éligibilité des modules complémentaires",
+      addonSearch: "Rechercher des modules complémentaires",
     },
     common: {
       backToMatrix: "← Retour à la Matrice",
@@ -520,6 +575,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Menú principal",
       languageAria: "Seleccionar idioma",
       autoBadge: "Auto (Navegador)",
+      openMenu: "Abrir el menú",
+      closeMenu: "Cerrar el menú",
+      contactNewsletter: "Contacto y boletín",
+    },
+    accessibility: {
+      matrixView: "Vista de la matriz",
+      licensingRegime: "Régimen de licencias",
+      addonCategories: "Categorías de complementos",
+      addonFilters: "Filtros de complementos",
+      addonEligibility: "Matriz de elegibilidad de complementos",
+      addonSearch: "Buscar complementos",
     },
     common: {
       backToMatrix: "← Volver a la Matriz",
@@ -609,6 +675,17 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       mainMenuAria: "Menu principal",
       languageAria: "Selecionar idioma",
       autoBadge: "Auto (Navegador)",
+      openMenu: "Abrir menu",
+      closeMenu: "Fechar menu",
+      contactNewsletter: "Contato e boletim",
+    },
+    accessibility: {
+      matrixView: "Visualização da matriz",
+      licensingRegime: "Regime de licenciamento",
+      addonCategories: "Categorias de complementos",
+      addonFilters: "Filtros de complementos",
+      addonEligibility: "Matriz de elegibilidade de complementos",
+      addonSearch: "Buscar complementos",
     },
     common: {
       backToMatrix: "← Voltar à Matriz",

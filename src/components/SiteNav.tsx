@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { TRUST_STATUS } from "@/lib/trust-status";
 import { useLocale } from "@/components/LocaleProvider";
@@ -20,15 +20,16 @@ interface SiteNavProps {
  * Mobile (<= 900px): Single compact pill with animated 2-bar burger dropdown (Escape & outside-click accessible).
  */
 export default function SiteNav({ active, rightSlot }: SiteNavProps) {
-  const { uiLocale, dataLocale, setUiLocale, t } = useLocale();
+  const { uiLocale, setUiLocale, t } = useLocale();
   const trust = TRUST_STATUS;
+  const mobileMenuId = useId();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const pillRef = useRef<HTMLDivElement | null>(null);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
-    function onDocClick(e: MouseEvent) {
+    function onPointerDown(e: PointerEvent) {
       if (pillRef.current && !pillRef.current.contains(e.target as Node)) {
         setMenuOpen(false);
       }
@@ -39,10 +40,10 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         burgerRef.current?.focus();
       }
     }
-    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -62,6 +63,11 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
     <header className="v8-header-shell">
       <div
         ref={pillRef}
+        onBlur={(event) => {
+          if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) {
+            setMenuOpen(false);
+          }
+        }}
         className={`v8-pill-nav ${menuOpen ? "is-open" : ""}`}
       >
         <div className="v8-pill-left">
@@ -136,13 +142,10 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
             ref={burgerRef}
             type="button"
             className="v8-burger"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={menuOpen}
-            aria-controls="v8-mobile-menu"
-            onClick={(e) => {
-              e.stopPropagation();
-              setMenuOpen((v) => !v);
-            }}
+            aria-controls={mobileMenuId}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <span className="v8-burger-bar" />
             <span className="v8-burger-bar" />
@@ -150,9 +153,10 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         </div>
 
         {/* Mobile Floating Dropdown Menu */}
-        <div
-          id="v8-mobile-menu"
+        <nav
+          id={mobileMenuId}
           className="v8-mobile-dropdown"
+          aria-label={t.nav.mainMenuAria}
           hidden={!menuOpen}
         >
           {tabs.map((tab) => (
@@ -160,6 +164,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
               key={tab.id}
               href={tab.href}
               className={`v8-mobile-link ${tab.id === active ? "active" : ""}`}
+              aria-current={tab.id === active ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {tab.label}
@@ -171,9 +176,9 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
             className="v8-mobile-cta"
             onClick={() => setMenuOpen(false)}
           >
-            {dataLocale === "tr" ? "İletişim & Bülten" : "Contact & Newsletter"}
+            {t.nav.contactNewsletter}
           </Link>
-        </div>
+        </nav>
       </div>
     </header>
   );
