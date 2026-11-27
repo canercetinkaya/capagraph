@@ -118,13 +118,7 @@ jobs:
             APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
           fi
 
-          # Remove legacy global 0.0.0.0 firewall rule if present and allow only exact ACA outbound IPs
-          az postgres flexible-server firewall-rule delete \
-            --resource-group "$RG_NAME" \
-            --server-name "$PG_SERVER" \
-            --name "AllowAllAzureServicesAndResourcesWithinAzureIps" \
-            --yes --output none 2>/dev/null || true
-
+          # Allow exact ACA outbound IPs first, then remove legacy global 0.0.0.0 firewall rule (zero-downtime cutover)
           IDX=0
           for IP in $(az containerapp show -n "$APP_NAME" -g "$RG_NAME" --query "properties.outboundIpAddresses[]" -o tsv 2>/dev/null || true); do
             if [[ "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
@@ -138,6 +132,14 @@ jobs:
               IDX=$((IDX + 1))
             fi
           done
+
+          if [[ "$IDX" -gt 0 ]]; then
+            az postgres flexible-server firewall-rule delete \
+              --resource-group "$RG_NAME" \
+              --server-name "$PG_SERVER" \
+              --name "AllowAllAzureServicesAndResourcesWithinAzureIps" \
+              --yes --output none 2>/dev/null || true
+          fi
 
           echo "acr_name=$ACR_NAME" >> "$GITHUB_OUTPUT"
           echo "acr_server=$ACR_SERVER" >> "$GITHUB_OUTPUT"
@@ -206,13 +208,23 @@ jobs:
           RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
           APP_NAME: ${{ steps.infra.outputs.app_name }}
           ACR_SERVER: ${{ steps.infra.outputs.acr_server }}
+          PG_FQDN: ${{ steps.infra.outputs.pg_fqdn }}
           APP_URL: ${{ steps.infra.outputs.app_url }}
           IMAGE_TAG: ${{ inputs.revision || github.sha }}
+          POSTGRES_APP_PASSWORD: ${{ secrets.POSTGRES_APP_PASSWORD }}
           GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
           GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
           GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
           ADMIN_DISPATCH_SECRET: ${{ secrets.ADMIN_DISPATCH_SECRET }}
         run: |
+          if [ -n "$POSTGRES_APP_PASSWORD" ]; then
+            ENCODED_APP_PASS=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["POSTGRES_APP_PASSWORD"], safe=""))')
+            az containerapp secret set \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --secrets "database-url=postgresql://capagraph_app:${ENCODED_APP_PASS}@${PG_FQDN}:5432/capability_graph_db?sslmode=require" \
+              --output none
+          fi
           if [ -n "$GRAPH_TENANT_ID" ] && [ -n "$GRAPH_CLIENT_ID" ] && [ -n "$GRAPH_CLIENT_SECRET" ]; then
             if [ -n "$ADMIN_DISPATCH_SECRET" ]; then
               az containerapp secret set \
