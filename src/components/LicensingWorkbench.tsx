@@ -28,6 +28,7 @@ import {
   getProductEvidenceNodes,
   getProductFeatureEvidence,
   getProductSourceStatus,
+  isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
 import {
@@ -2200,30 +2201,47 @@ export default function LicensingWorkbench({
                         const rowRoadmap = getRoadmapForCapability(cap.id);
 
                         const isChecked = requiredCapabilities.includes(cap.id);
-                        const countVerifiedForCandidate = (productId: string) =>
-                          rowSubFeatures.reduce(
-                            (acc, sf) =>
-                              acc +
-                              (getProductFeatureEvidence(productId, sf.ontologyId)
-                                .level !== "unverified"
-                                ? 1
-                                : 0),
-                            0
-                          );
+                        const getCandidateCoverage = (productId: string) => {
+                          let inScopeCount = 0;
+                          let verifiedCount = 0;
+                          for (const sf of rowSubFeatures) {
+                            const ev = getProductFeatureEvidence(productId, sf.ontologyId);
+                            const inScope =
+                              isProductFeatureInScope(productId, sf.ontologyId) ||
+                              ev.level !== "unverified";
+                            if (inScope) {
+                              inScopeCount += 1;
+                              if (ev.level !== "unverified") {
+                                verifiedCount += 1;
+                              }
+                            }
+                          }
+                          return {
+                            verifiedCount,
+                            inScopeCount: inScopeCount || rowSubFeatures.length,
+                          };
+                        };
                         const rowCandidates = getRowCompetitorIds(cap.id)
                           .map((cid) => COMPETITOR_PRODUCTS.find((c) => c.id === cid))
                           .filter((c): c is CompetitorProduct => Boolean(c))
                           .map((cand) => ({
                             cand,
-                            verifiedCount: countVerifiedForCandidate(cand.id),
+                            ...getCandidateCoverage(cand.id),
                             sourceStatus: getProductSourceStatus(cand.id),
                           }))
-                          .sort((a, b) => b.verifiedCount - a.verifiedCount);
+                          .sort(
+                            (a, b) =>
+                              b.verifiedCount / Math.max(1, b.inScopeCount) -
+                                a.verifiedCount / Math.max(1, a.inScopeCount) ||
+                              b.verifiedCount - a.verifiedCount
+                          );
 
                         const selectedComp = getSelectedCompetitorForRow(cap.id);
-                        const selectedVerifiedCount = selectedComp
-                          ? countVerifiedForCandidate(selectedComp.id)
-                          : 0;
+                        const selectedCov = selectedComp
+                          ? getCandidateCoverage(selectedComp.id)
+                          : { verifiedCount: 0, inScopeCount: rowSubFeatures.length };
+                        const selectedVerifiedCount = selectedCov.verifiedCount;
+                        const selectedInScopeCount = selectedCov.inScopeCount;
                         const selectedSourceStatus = selectedComp
                           ? getProductSourceStatus(selectedComp.id)
                           : null;
@@ -2320,18 +2338,16 @@ export default function LicensingWorkbench({
                                       ? `— Rakip Seç (${rowCandidates.length}) —`
                                       : `— Compare (${rowCandidates.length}) —`}
                                   </option>
-                                  {rowCandidates.map(({ cand, verifiedCount, sourceStatus }) => (
+                                  {rowCandidates.map(({ cand, verifiedCount, inScopeCount, sourceStatus }) => (
                                     <option key={cand.id} value={cand.id}>
                                       {cand.vendor} — {cand.productName.split("(")[0].trim()}
                                       {verifiedCount > 0
-                                        ? ` (${verifiedCount}/${rowSubFeatures.length} ✓)`
+                                        ? ` (${verifiedCount}/${inScopeCount} ✓)`
                                         : sourceStatus?.isPublisherRestricted
                                         ? locale === "tr"
                                           ? " (Bot kısıtlı)"
                                           : " (Bot restricted)"
-                                        : sourceStatus?.documentType === "pdf"
-                                        ? " (PDF)"
-                                        : ""}
+                                        : ` (0/${inScopeCount})`}
                                     </option>
                                   ))}
                                 </select>
@@ -2498,9 +2514,9 @@ export default function LicensingWorkbench({
                                               </a>
                                             </>
                                           ) : locale === "tr" ? (
-                                            `${selectedComp.vendor} için bu kategoride resmi teknik doküman eşleştirmesi sıradaki otonom taramada işlenecek. Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
+                                            `${selectedComp.vendor} için bu görünümde karar vermeye yetecek doğrulanmış özellik kanıtı henüz bulunmuyor. Capagraph doğrulanmamış hiçbir yeteneği tahminle "Dahil/Yok" olarak işaretlemez.`
                                           ) : (
-                                            `Official technical documentation matching for ${selectedComp.vendor} in this category is queued for the next autonomous scan. Capagraph never guesses unverified capabilities.`
+                                            `No feature in this view has verified official evidence for ${selectedComp.vendor} yet. Capagraph never guesses unverified capabilities.`
                                           )}
                                         </div>
                                       )}
@@ -2530,7 +2546,7 @@ export default function LicensingWorkbench({
                                                       marginTop: "0.1rem",
                                                     }}
                                                   >
-                                                    {selectedVerifiedCount}/{rowSubFeatures.length}{" "}
+                                                    {selectedVerifiedCount}/{selectedInScopeCount}{" "}
                                                     {locale === "tr" ? "Doğrulandı" : "Verified"}
                                                   </div>
                                                 </th>
@@ -2563,6 +2579,10 @@ export default function LicensingWorkbench({
                                                   const compEval = selectedComp
                                                     ? getProductFeatureEvidence(selectedComp.id, sf.ontologyId)
                                                     : null;
+                                                  const compInScope = selectedComp
+                                                    ? isProductFeatureInScope(selectedComp.id, sf.ontologyId) ||
+                                                      (compEval ? compEval.level !== "unverified" : false)
+                                                    : true;
                                                   const isTeamsSf =
                                                     regime === "eea" &&
                                                     isTeamsDependentSubFeature(
@@ -2605,21 +2625,35 @@ export default function LicensingWorkbench({
                                                               "hsla(39, 55%, 96%, 0.65)",
                                                           }}
                                                         >
-                                                          <span
-                                                            className={"status-tag " + compEval.level}
-                                                            title={
-                                                              compEval.level === "unverified"
-                                                                ? locale === "tr"
-                                                                  ? "Bu alt özellik için üreticinin resmi teknik dokümantasyonundan henüz doğrudan kanıt eşleştirilemedi. Capagraph tahmin üretmez."
-                                                                  : "No direct official documentation evidence matched for this atomic capability yet. Capagraph does not guess."
-                                                                : undefined
-                                                            }
-                                                          >
-                                                            {compEval.level === "unverified" ? t.compare.evidenceUnverified
-                                                              : compEval.level === "full" ? t.common.included
-                                                              : compEval.level === "partial" ? t.common.partial
-                                                              : t.common.missing}
-                                                          </span>
+                                                          {!compInScope ? (
+                                                            <span
+                                                              className="status-tag none"
+                                                              style={{ opacity: 0.62 }}
+                                                              title={
+                                                                locale === "tr"
+                                                                  ? `Bu alt özellik ${selectedComp.productName} ürününün kendi yazılım kategorisi kapsamı dışındadır.`
+                                                                  : `This atomic capability belongs to an adjacent M365 subcategory outside ${selectedComp.productName}'s product scope.`
+                                                              }
+                                                            >
+                                                              {locale === "tr" ? "Kapsam Dışı" : "Out of Scope"}
+                                                            </span>
+                                                          ) : (
+                                                            <span
+                                                              className={"status-tag " + compEval.level}
+                                                              title={
+                                                                compEval.level === "unverified"
+                                                                  ? locale === "tr"
+                                                                    ? "Bu alt özellik için üreticinin resmi teknik dokümantasyonundan henüz doğrudan kanıt eşleştirilemedi. Capagraph tahmin üretmez."
+                                                                    : "No direct official documentation evidence matched for this atomic capability yet. Capagraph does not guess."
+                                                                  : undefined
+                                                              }
+                                                            >
+                                                              {compEval.level === "unverified" ? t.compare.evidenceUnverified
+                                                                : compEval.level === "full" ? t.common.included
+                                                                : compEval.level === "partial" ? t.common.partial
+                                                                : t.common.missing}
+                                                            </span>
+                                                          )}
                                                           {compEval.fact && (
                                                             <div className="cell-note-preview">
                                                               {locale === "tr" ? compEval.fact.factSummaryTr : compEval.fact.factSummaryEn}

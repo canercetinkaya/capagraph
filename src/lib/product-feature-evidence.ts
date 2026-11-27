@@ -1,8 +1,38 @@
 import snapshot from "../../db/autonomous_verified_facts.json";
 import sourceStatusSnapshot from "../../db/autonomous_source_status.json";
+import productScopeConfig from "../../config/product_scope.json";
 import type { SupportLevel } from "@/data/catalog";
 
 export type ProductFeatureLevel = SupportLevel | "unverified";
+
+interface ScopeSpec {
+  groups?: string[];
+  leaves?: string[];
+}
+
+const scopeByProduct = new Map<string, { groups: Set<string>; leaves: Set<string> }>();
+const rawScopes = (productScopeConfig as { products?: Record<string, ScopeSpec> }).products ?? {};
+for (const [pid, spec] of Object.entries(rawScopes)) {
+  scopeByProduct.set(pid, {
+    groups: new Set(spec.groups ?? []),
+    leaves: new Set(spec.leaves ?? []),
+  });
+}
+
+export function isProductFeatureInScope(
+  productId: string,
+  ontologyId: string | undefined,
+): boolean {
+  if (!ontologyId) return true;
+  const spec = scopeByProduct.get(productId);
+  if (!spec || (spec.groups.size === 0 && spec.leaves.size === 0)) {
+    return true;
+  }
+  const parts = ontologyId.split(".");
+  const group = parts.length >= 3 ? parts[1] : "";
+  const leaf = parts[parts.length - 1] ?? "";
+  return spec.groups.has(group) || spec.leaves.has(leaf);
+}
 
 export interface ProductSourceStatus {
   officialUrl: string;

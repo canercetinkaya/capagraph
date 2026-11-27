@@ -163,6 +163,9 @@ def _fetch_single_official_source(
             raw = resp.read(max_bytes + 1)
             if len(raw) > max_bytes:
                 return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
+            if raw[:2] == b"\x1f\x8b":
+                import gzip
+                raw = gzip.decompress(raw)
 
         raw_html = ""
         pdf_mod_date = ""
@@ -243,7 +246,7 @@ def _fetch_single_official_source(
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
     import os
     if max_extractions_per_run is None:
-        max_extractions_per_run = max(1, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "40")))
+        max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "75")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     products = read_products(ROOT)
     bindings = binding_index(products, ROOT)
@@ -251,8 +254,8 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     feature_sets = {
         product_id: {
             node_id: node_names[node_id]
-            for node_id, parent in product["atomicParents"].items()
-            if parent in product["capabilities"] and node_id in node_names
+            for node_id in product.get("inScopeNodes", set())
+            if node_id in node_names
         }
         for product_id, product in products.items()
     }
@@ -328,14 +331,14 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     }
     sitemap_hosts = {}
     for pid, product in products.items():
-        if pid in readable_products or not feature_sets[pid]:
+        if (pid in readable_products and len(verified_nodes_by_prod.get(pid, ())) >= 3) or not feature_sets[pid]:
             continue
-        blocked_hosts = {
+        source_hosts = {
             urllib.parse.urlparse(url).netloc for url in product["sources"]
         }
         publisher_hosts = {
-            host for blocked_host in blocked_hosts if blocked_host in host_map
-            for host in vendor_hosts.get(host_map[blocked_host]["vendorSlug"], set())
+            host for src_host in source_hosts if src_host in host_map
+            for host in vendor_hosts.get(host_map[src_host]["vendorSlug"], set())
         }
         if publisher_hosts:
             sitemap_hosts[pid] = publisher_hosts
@@ -362,7 +365,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
     discovered_meta = merge_discovered_sources(
-        ROOT, discovered_candidates, set(products), max_per_product=4,
+        ROOT, discovered_candidates, set(products), max_per_product=8,
         current_evidence_sources=current_evidence_sources,
     )
     bindings = binding_index(products, ROOT)

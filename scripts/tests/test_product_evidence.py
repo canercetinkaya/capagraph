@@ -336,6 +336,38 @@ class ProductEvidenceTests(unittest.TestCase):
              "https://files.vendor.example/endpoint-dlp-usb-blocking.pdf"},
         )
 
+    def test_multi_pilot_verifies_multiple_features_and_product_scope_filters_unrelated_groups(self):
+        from lib.product_evidence import MULTI_PILOTS, is_node_in_product_scope, verify_multi_pilots
+
+        url, rules = next(iter(MULTI_PILOTS.items()))
+        text = " ".join(anchor for rule in rules for anchor in rule[3])
+        verified = [fact for _, fact in verify_multi_pilots(self.target(url=url, cleaned_text=text), lambda *_: True) if fact]
+        self.assertEqual(len(verified), len(rules))
+        self.assertTrue(is_node_in_product_scope(
+            "esign_docs_work_mgmt.esignature_clm.qualified_global_esignature",
+            "bi-enterprise-analytics", ["bi-enterprise-analytics"], {"groups": {"esignature_clm"}, "leaves": set()},
+        ))
+        self.assertFalse(is_node_in_product_scope(
+            "bi_lowcode_automation.enterprise_bi.lakehouse_unified_data_fabric",
+            "bi-enterprise-analytics", ["bi-enterprise-analytics"], {"groups": {"esignature_clm"}, "leaves": set()},
+        ))
+
+    def test_repeated_or_typographically_quoted_verbatim_evidence_reaches_critic(self):
+        source = (
+            f"{self.quote} Overview table. "
+            "Product\u00a0Enterprise\u2019s policy explicitly includes configurable external shared channels."
+        )
+        answers = iter([
+            ({"facts": [self.claim(quote="Product Enterprise's policy explicitly includes configurable external shared channels.")]}, "model"),
+            ({"approved": [0]}, "model"),
+        ])
+        records, _, counts, _ = extract_verified_facts(
+            self.target(cleaned_text=source), {"id": self.product_id, "name": "Product Enterprise"},
+            {self.node_id: "External shared channels"}, lambda *_: next(answers), lambda *_: True,
+        )
+        self.assertEqual(len(records), 1)
+        self.assertEqual(counts["preCriticRejected"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

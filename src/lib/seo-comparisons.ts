@@ -8,7 +8,11 @@ import {
   RELATIONSHIP_LABELS,
 } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
-import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
+import {
+  getProductEvidenceNodes,
+  getProductFeatureEvidence,
+  isProductFeatureInScope,
+} from "@/lib/product-feature-evidence";
 
 export type ComparisonPageModel = NonNullable<ReturnType<typeof buildComparisonModelBySlug>>;
 
@@ -30,8 +34,11 @@ export function buildComparisonModelBySlug(slug: string) {
   const evidencedParents = new Set(ALL_SUB_FEATURES
     .filter((row) => row.ontologyId && evidenceNodes.has(row.ontologyId))
     .map((row) => row.parentCapabilityId));
+  const hasMappedCapabilities = Object.keys(comp.capabilities).length > 0;
   const relevantCapObjs = CAPABILITIES.filter((cap) =>
-    Boolean(comp.capabilities[cap.id]) || cap.category === comp.category || evidencedParents.has(cap.id)
+    Boolean(comp.capabilities[cap.id])
+    || (!hasMappedCapabilities && cap.category === comp.category)
+    || evidencedParents.has(cap.id)
   );
 
   const relevantCapabilities = relevantCapObjs.map((cap) => {
@@ -58,7 +65,12 @@ export function buildComparisonModelBySlug(slug: string) {
   });
 
   const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
-  const relevantSubFeatures = ALL_SUB_FEATURES.filter((row) => relevantCapIds.has(row.parentCapabilityId))
+  const relevantSubFeatures = ALL_SUB_FEATURES.filter(
+    (row) =>
+      relevantCapIds.has(row.parentCapabilityId) &&
+      (isProductFeatureInScope(comp.id, row.ontologyId) ||
+        Boolean(row.ontologyId && evidenceNodes.has(row.ontologyId)))
+  )
     .map((row) => {
       const evidence = getProductFeatureEvidence(comp.id, row.ontologyId);
       const addons = row.unlockedByAddons.map((id) => M365_SKUS.find((sku) => sku.id === id)?.shortName)

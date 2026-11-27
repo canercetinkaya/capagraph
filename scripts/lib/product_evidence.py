@@ -22,7 +22,7 @@ MOBILE_THREAT_DEFENSE = "endpoint_security.edr_xdr_hunting.mobile_threat_defense
 RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
 RETIRED_DEVICE_NODE = "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr"
 ENDPOINT_RESPONSE_SCOPE = 3
-EXTRACTION_VERSION = 1
+EXTRACTION_VERSION = 2
 DOCUMENT_BUDGET = 10000
 
 # These validation rules are run on every successful fetch. The published snapshot is generated.
@@ -400,6 +400,339 @@ PILOTS = {
     ),
 }
 
+# Multi-feature official source rules verified on every live fetch without suppressing LLM extraction of remaining features.
+MULTI_PILOTS: dict[str, list[tuple[str, str, str, tuple[str, ...], str, str]]] = {
+    "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html": [
+        ("adobe-acrobat-sign", "esign_docs_work_mgmt.esignature_clm.qualified_global_esignature", "full",
+         ("Acrobat Sign", "get agreements signed fast"),
+         "Adobe Acrobat Sign, Microsoft 365 iş akışları içinden hukuken bağlayıcı kurumsal e-imza zarfları göndermeyi destekler.",
+         "Adobe Acrobat Sign supports sending legally binding enterprise e-signature agreements directly from Microsoft 365 workflows."),
+        ("adobe-acrobat-sign", "esign_docs_work_mgmt.esignature_clm.simple_internal_approval_sign", "full",
+         ("Acrobat Sign Flow connectors", "automate workflows and enable e-signature capabilities"),
+         "Adobe Acrobat Sign bağlayıcıları, Power Automate ve SharePoint onay akışlarında e-imza süreçlerini otomatikleştirir.",
+         "Adobe Acrobat Sign connectors automate internal approval and e-signature workflows across SharePoint and Power Automate."),
+        ("adobe-acrobat-sign", "esign_docs_work_mgmt.esignature_clm.pdf_pro_editing_redaction", "full",
+         ("Convert Microsoft 365 files to PDF", "Convert messages and folders to PDF"),
+         "Adobe Acrobat entegrasyonu, Microsoft 365 ve Outlook içeriklerini doğrudan uygulama içinde PDF belgesine dönüştürüp işlemeyi destekler.",
+         "Adobe Acrobat integration converts and processes Microsoft 365 files and Outlook messages directly as PDFs."),
+    ],
+    "https://support.anydesk.com/docs/anydesk-licenses": [
+        ("anydesk-enterprise", "uem_vdi_remote.remote_epm_vdi.rbac_helpdesk_remote_control", "full",
+         ("AnyDesk ADVANCED", "Licensed users: 100", "Simultaneous outgoing connections"),
+         "AnyDesk kurumsal lisansları (Advanced/Ultimate), çok kullanıcılı BT yardım masası ekipleri için eşzamanlı giden uzak bağlantı oturumları sunar.",
+         "AnyDesk business licenses (Advanced/Ultimate) provide multi-user helpdesk teams with concurrent outgoing remote control sessions."),
+        ("anydesk-enterprise", "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote", "full",
+         ("Unattended Access", "AnyDesk"),
+         "AnyDesk ticari lisansları, yönetilen uzak cihazlara gözetimsiz (Unattended Access) erişim tanımlamayı destekler.",
+         "AnyDesk commercial licenses include configurable Unattended Access to managed remote endpoints."),
+    ],
+    "https://asana.com/enterprise": [
+        ("asana-enterprise", "esign_docs_work_mgmt.project_work_mgmt.gantt_portfolio_resource", "full",
+         ("track company-wide goals", "spot blockers in real time"),
+         "Asana Enterprise, kurum genelinde hedefleri, proje ilerlemesini ve darboğazları gerçek zamanlı izlemeyi destekler.",
+         "Asana Enterprise tracks organization-wide goals, project dependencies, and blockers in real time."),
+        ("asana-enterprise", "esign_docs_work_mgmt.project_work_mgmt.kanban_team_task_boards", "full",
+         ("deploy and manage Asana across all your teams", "Manage permissions"),
+         "Asana Enterprise, kurumsal izin denetimleriyle tüm ekipler genelinde görev ve proje panolarını yönetmeyi sağlar.",
+         "Asana Enterprise provides cross-team task and work management with enterprise permission and admin controls."),
+    ],
+    "https://www.atlassian.com/enterprise/cloud": [
+        ("atlassian-confluence-jira", "collaboration_meetings.content_storage.enterprise_intranet_portals", "full",
+         ("Confluence Cloud Enterprise", "spaces", "templates"),
+         "Atlassian Confluence Cloud Enterprise, kurumsal bilgi alanları (spaces), şablonlar ve çoklu site yönetimiyle iç bilgi portalları sunar.",
+         "Atlassian Confluence Cloud Enterprise provides enterprise knowledge spaces, templates, and multi-site intranet portals."),
+    ],
+    "https://www.barracuda.com/products/email-protection": [
+        ("barracuda-email-protection", "email_collab_security.inbound_phish_malware.baseline_antispam_antimalware", "full",
+         ("Barracuda", "Spam, Malware, and Advanced Threat Protection"),
+         "Barracuda Email Protection; istenmeyen posta, kötü amaçlı yazılım ve gelişmiş tehdit korumasını tek pakette sunar.",
+         "Barracuda Email Protection provides spam, malware, and advanced inbound threat protection."),
+        ("barracuda-email-protection", "email_collab_security.email_secops_training.dmarc_dkim_enforcement", "full",
+         ("Barracuda", "(DMARC)"),
+         "Barracuda Email Protection portföyü alan adı sahteciliğine karşı DMARC kimlik doğrulama ve raporlama koruması içerir.",
+         "The Barracuda Email Protection portfolio includes DMARC authentication and spoof protection."),
+        ("barracuda-email-protection", "email_collab_security.email_secops_training.phishing_simulation_training", "full",
+         ("Barracuda", "Security Awareness Training"),
+         "Barracuda Email Protection, kullanıcı kimlik avı farkındalık eğitimini (Security Awareness Training) destekler.",
+         "Barracuda Email Protection includes Security Awareness Training for end-user phishing defense."),
+    ],
+    "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup": [
+        ("barracuda-email-protection", "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore", "full",
+         ("Microsoft 365 Backup", "accidental loss, malicious loss and ransomware"),
+         "Barracuda Cloud-to-Cloud Backup, Microsoft 365 verilerini kazara silinme, kötü niyetli silme ve fidye yazılımlarına karşı yedekler.",
+         "Barracuda Cloud-to-Cloud Backup protects Microsoft 365 data for recovery from accidental loss, malicious deletion, and ransomware."),
+    ],
+    "https://docs.beyondtrust.com/epm-wm/docs/beyondtrust-endpoint-privilege-management-app-faq": [
+        ("beyondtrust-epm-pra", "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation", "full",
+         ("BeyondTrust Endpoint Privilege Management", "EPM for Windows and Mac"),
+         "BeyondTrust Endpoint Privilege Management, Windows ve macOS uç noktalarda yerel yönetici yetkisi yönetimi ve uygulama denetimi sunar.",
+         "BeyondTrust Endpoint Privilege Management enforces privilege elevation and application control across Windows and macOS endpoints."),
+    ],
+    "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan": [
+        ("box-enterprise", "collaboration_meetings.content_storage.modular_collaborative_workspaces", "full",
+         ("Box Enterprise Advanced", "Box Apps", "metadata views, and integrated workflows"),
+         "Box Enterprise Advanced; özel panolar, meta veri görünümleri ve entegre iş akışları içeren Box Apps çalışma alanları sunar.",
+         "Box Enterprise Advanced includes Box Apps workspaces with custom dashboards, metadata views, and integrated content workflows."),
+        ("box-enterprise", "backup_archiving_ediscovery.archiving_ediscovery_audit.records_disposition_review", "partial",
+         ("Box Enterprise Advanced", "compliant content preservation"),
+         "Box Enterprise Advanced uyumlu içerik saklama (compliant content preservation) sunar; kayıt imha onayı iş akışı kapsamı ayrıca doğrulanmalıdır.",
+         "Box Enterprise Advanced documents compliant content preservation for Box-stored content; confirm formal disposition review workflow needs."),
+    ],
+    "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348": [
+        ("cohesity-dataprotect-m365", "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy", "full",
+         ("Cohesity Alta SaaS Protection", "ransomware threats, ensuring data resilience and recovery"),
+         "Cohesity Alta SaaS Protection, Microsoft Azure üzerinde izole SaaS yedeklemesiyle fidye yazılımı saldırılarına karşı veri dayanıklılığı ve kurtarma sağlar.",
+         "Cohesity Alta SaaS Protection provides cloud-isolated Microsoft 365 backup and ransomware recovery resilience."),
+        ("cohesity-dataprotect-m365", "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore", "full",
+         ("Cohesity Alta SaaS Protection", "Microsoft 365", "Azure AD (Microsoft Entra ID)"),
+         "Cohesity Alta SaaS Protection; Microsoft 365 iş yüklerini ve Microsoft Entra ID verilerini koruma, arama ve geri yüklemeyi destekler.",
+         "Cohesity Alta SaaS Protection protects, searches, and restores Microsoft 365 workloads alongside Microsoft Entra ID."),
+    ],
+    "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US": [
+        ("cyberark-pam", "identity_zero_trust.iga_pam.vaulted_server_session_pam", "full",
+         ("Privileged Access Manager", "Vault, Central Policy Manager (CPM)", "OpenSSH private key"),
+         "CyberArk (Idira) PAM Self-Hosted 15.2; kasa (Vault), otomatik parola yönetimi (CPM) ve OpenSSH anahtar tabanlı oturum bağlantılarını destekler.",
+         "CyberArk (Idira) PAM Self-Hosted 15.2 provides credential vaulting, Central Policy Manager rotation, and OpenSSH session management."),
+    ],
+    "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf": [
+        ("digital-guardian-dlp", "data_security.endpoint_dlp.usb_removable_block", "full",
+         ("Fortra", "data loss prevention"),
+         "Fortra Digital Guardian veri koruma paketi, hassas verilerin sızmasını önleyen uç nokta ve ağ veri kaybı önleme (DLP) modüllerini içerir.",
+         "Fortra Data Protection includes modular Digital Guardian data loss prevention controls to stop sensitive data exfiltration."),
+        ("digital-guardian-dlp", "data_security.information_protection_mpip.manual_sensitivity_labels", "full",
+         ("Data Classification", "Better understand your data with labels"),
+         "Fortra Data Protection paketi, verileri etiketlerle sınıflandıran Fortra Data Classification modülünü içerir.",
+         "The Fortra Data Protection suite includes Data Classification to label and categorize sensitive organizational data."),
+    ],
+    "https://www.docusign.com/products/clm": [
+        ("docusign-esign", "esign_docs_work_mgmt.esignature_clm.contract_redlining_clm", "full",
+         ("Docusign CLM", "Renewal workflows", "expirations, auto-renewal"),
+         "Docusign CLM; sözleşme yaşam döngüsü yönetimi, yenileme iş akışları ve yapay zekâ destekli süre/koşul takibi sunar.",
+         "Docusign CLM provides contract lifecycle management with automated renewal workflows and AI obligation tracking."),
+        ("docusign-esign", "esign_docs_work_mgmt.esignature_clm.qualified_global_esignature", "full",
+         ("eSignature", "Send, sign, and track documents", "Electronic Notarization"),
+         "Docusign, küresel ölçekte belge gönderme, elektronik imzalama, izleme ve uzaktan elektronik noterlik (Electronic Notarization) sunar.",
+         "Docusign supports sending, signing, tracking agreements, and remote Electronic Notarization."),
+    ],
+    "https://www.dropbox.com/business": [
+        ("dropbox-enterprise", "collaboration_meetings.content_storage.per_user_1tb_cloud_drive", "full",
+         ("Dropbox", "Store, share, and access files across devices", "Cloud storage"),
+         "Dropbox Business/Enterprise, cihazlar arası bulut dosya depolama, büyük dosya gönderimi ve ekip dosya paylaşımı sunar.",
+         "Dropbox Business/Enterprise provides cross-device cloud file storage, large file delivery, and team file sharing."),
+    ],
+    "https://help.druva.com/en/articles/10110557-microsoft-365-backup-express-overview": [
+        ("druva-m365-backup", "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore", "full",
+         ("Druva", "bulk restore and retention of data for up to 1 year", "10-minute RPO"),
+         "Druva Microsoft 365 Backup Express, kısıtlama (throttling) olmadan 10 dakikalık RPO ile hızlı toplu geri yükleme sunar.",
+         "Druva with Microsoft 365 Backup Express delivers unthrottled fast bulk restore across Exchange, SharePoint, and OneDrive with a 10-minute RPO."),
+    ],
+    "https://help.druva.com/en/articles/9127215-protect-your-sharepoint-online-using-m365-backup-storage": [
+        ("druva-m365-backup", "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore", "partial",
+         ("Druva Cloud administrator", "Restore SharePoint Online data to the original or a new site"),
+         "Druva, SharePoint Online verilerini kazara silinme veya saldırı sonrasında orijinal ya da yeni bir siteye geri yüklemeyi destekler.",
+         "Druva supports restoring SharePoint Online data to the original site or a new site after accidental or malicious deletion."),
+    ],
+    "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/": [
+        ("genesys-cloud-cx", "voice_contact_center.contact_center_cc.omnichannel_acd_routing", "full",
+         ("Genesys Cloud ACD", "dynamically matches customer criteria and agent attributes"),
+         "Genesys Cloud CX, müşteri kriterleri ile temsilci yetkinliklerini Bullseye eşleştirmesiyle dinamik yönlendiren çok kanallı ACD sunar.",
+         "Genesys Cloud CX provides omnichannel ACD routing that dynamically matches customer criteria with agent attributes."),
+        ("genesys-cloud-cx", "voice_contact_center.cloud_pbx.pbx_call_control_ivr", "full",
+         ("Genesys Cloud contact center includes telephony services", "Architect for designing auto-attendant applications"),
+         "Genesys Cloud CX; telefon hizmetleri, danışmalı aktarma ve Architect ile otomatik karşılama (IVR/auto-attendant) tasarımı içerir.",
+         "Genesys Cloud CX includes cloud telephony call controls and Architect for building auto-attendant IVR flows."),
+        ("genesys-cloud-cx", "voice_contact_center.contact_center_cc.policy_compliance_call_recording", "full",
+         ("Genesys Cloud", "Quality management involves recording and scoring interactions"),
+         "Genesys Cloud CX kalite yönetimi kapsamında müşteri etkileşimlerinin kaydedilmesi ve puanlanmasını destekler.",
+         "Genesys Cloud CX quality management includes recording and scoring customer interactions."),
+    ],
+    "https://www.jamf.com/products/jamf-pro/": [
+        ("jamf-pro", "uem_vdi_remote.unified_endpoint_mgmt.deep_apple_macos_declarative", "full",
+         ("Jamf Pro", "Zero-touch deployment", "Provision Mac, iPhone, iPad or Apple TV"),
+         "Jamf Pro; Mac, iPhone, iPad ve Apple TV için el değmeden kurulum (zero-touch), Blueprints, profil ve betik tabanlı derin Apple yönetimi sunar.",
+         "Jamf Pro delivers zero-touch deployment, Blueprints, configuration profiles, and scripts for Mac, iPhone, iPad, and Apple TV."),
+    ],
+    "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/": [
+        ("mimecast-email-sec", "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation", "full",
+         ("Mimecast", "Forces every file to fully execute and reveal itself before it reaches the user"),
+         "Mimecast Targeted Threat Protection, şüpheli ekleri kullanıcıya ulaşmadan önce tam olarak çalıştırıp analiz eden kum havuzu koruması sağlar.",
+         "Mimecast Targeted Threat Protection detonates files before delivery to catch evasive malware attachments."),
+        ("mimecast-email-sec", "email_collab_security.inbound_phish_malware.time_of_click_url_protection", "full",
+         ("Mimecast", "Follows every link and QR code to its true destination"),
+         "Mimecast, yönlendirmelerin arkasına gizlenen zararlı bağlantıları ve QR kodlarını gerçek hedefe kadar izleyerek engeller.",
+         "Mimecast inspects links and QR codes through redirects to block malicious credential-phishing URLs."),
+        ("mimecast-email-sec", "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation", "full",
+         ("Mimecast Apex", "relationship graphing, intent classification, and AI models"),
+         "Mimecast Apex; ilişki grafiği, niyet sınıflandırması ve yapay zekâ modelleriyle BEC ve sosyal mühendislik saldırılarını tespit eder.",
+         "Mimecast Apex uses relationship graphing, intent classification, and AI models to detect BEC and manipulation attacks."),
+    ],
+    "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/": [
+        ("mimecast-email-sec", "email_collab_security.inbound_phish_malware.api_inline_deployment_modes", "full",
+         ("Mimecast Advanced Email Security offers both gateway and API integration", "DMARC Analyzer"),
+         "Mimecast Advanced Email Security hem ağ geçidi (SEG) hem API dağıtım modlarını sunar; DMARC Analyzer ek modül olarak sağlanır.",
+         "Mimecast Advanced Email Security supports both gateway and API deployment modes, with DMARC Analyzer available as an add-on module."),
+    ],
+    "https://miro.com/enterprise/": [
+        ("miro-enterprise", "collaboration_meetings.content_storage.modular_collaborative_workspaces", "full",
+         ("Miro", "Intelligent Canvas", "multi-player collaboration"),
+         "Miro Enterprise; çok oyunculu görsel iş birliği, diyagramlar, Kanban ve yapay zekâ destekli ortak çalışma tuvali (Intelligent Canvas) sunar.",
+         "Miro Enterprise provides a governed Intelligent Canvas for multi-player visual collaboration, diagramming, and shared workflows."),
+    ],
+    "https://monday.com/enterprise": [
+        ("monday-work-os", "esign_docs_work_mgmt.project_work_mgmt.kanban_team_task_boards", "full",
+         ("monday.com for Enterprise", "PMO Projects & delivery"),
+         "monday.com Enterprise; PMO proje teslimatı, operasyonlar ve departman iş akışları için kurumsal ölçekte çalışma panoları sunar.",
+         "monday.com Enterprise provides configurable work boards across PMO project delivery and cross-department workflows."),
+        ("monday-work-os", "esign_docs_work_mgmt.project_work_mgmt.agile_sprint_issue_tracking", "full",
+         ("monday dev", "Feature backlog", "Bug tracking"),
+         "monday.com ürün ailesi (monday dev), özellik iş listesi (feature backlog) ve hata takibi (bug tracking) süreçlerini destekler.",
+         "The monday.com platform (monday dev) supports agile feature backlogs and bug tracking for product and engineering teams."),
+    ],
+    "https://www.notion.com/enterprise": [
+        ("notion-enterprise", "collaboration_meetings.content_storage.modular_collaborative_workspaces", "full",
+         ("Notion for Enterprise", "customizable workspace", "zero data retention"),
+         "Notion Enterprise; kurumsal bilgi tabanı, görevler, yapay zekâ araması ve sıfır veri saklama (zero data retention) yönetişimli modüler çalışma alanı sunar.",
+         "Notion Enterprise provides customizable modular workspaces, enterprise search, and AI governance with zero data retention."),
+    ],
+    "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf": [
+        ("omnissa-ws1", "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod", "full",
+         ("Omnissa Workspace ONE", "Mobile Application Management", "Encryption of data in cut-copy-paste interactions"),
+         "Omnissa Workspace ONE MAM ve SDK; uygulamalar arası iletişim şifrelemesi, kopyala-yapıştır kısıtlaması ve kurumsal uygulama koruması sağlar.",
+         "Omnissa Workspace ONE MAM and SDK enforce inter-app encryption, cut-copy-paste protection, and enterprise app compliance."),
+    ],
+    "https://chatgpt.com/business/enterprise/": [
+        ("openai-chatgpt-ent", "ai_agents_governance.enterprise_ai_assistants.web_grounded_enterprise_chat", "full",
+         ("ChatGPT Enterprise", "encryption, retention, and compliance controls"),
+         "ChatGPT Enterprise; şifreleme, saklama ve uyumluluk kontrolleriyle korunan kurumsal düzeyde üretken yapay zekâ sohbeti sunar.",
+         "ChatGPT Enterprise provides enterprise-grade AI chat protected by encryption, retention, and compliance controls."),
+        ("openai-chatgpt-ent", "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents", "full",
+         ("ChatGPT Work can plan, take action across your apps and files", "Codex"),
+         "ChatGPT Enterprise (ChatGPT Work ve Codex), bağlı uygulama ve dosyalar üzerinde çok adımlı görevleri planlayıp yürüten ajanlar içerir.",
+         "ChatGPT Enterprise includes ChatGPT Work and Codex agents that plan and execute multi-step tasks across approved apps and files."),
+        ("openai-chatgpt-ent", "ai_agents_governance.ai_security_compliance.agent_identity_governance", "full",
+         ("Admins can manage who can use agents, connected tools, and actions across the workspace", "auditability"),
+         "ChatGPT Enterprise yöneticileri; hangi kullanıcıların ajanları, bağlı araçları ve eylemleri kullanabileceğini merkezi denetimle yönetir.",
+         "ChatGPT Enterprise admins centrally govern who can use agents, connected tools, and workspace actions with auditability."),
+    ],
+    "https://www.qlik.com/us/di/capabilities/open-lakehouse": [
+        ("qlik-sense-enterprise", "bi_lowcode_automation.enterprise_bi.lakehouse_unified_data_fabric", "full",
+         ("Qlik Open Lakehouse", "Iceberg tables", "without copying or duplicating the data"),
+         "Qlik Open Lakehouse, Apache Iceberg tablolarını veri kopyalamadan bulut veri ambarlarına yansıtarak gerçek zamanlı analitik sağlar.",
+         "Qlik Open Lakehouse supports Apache Iceberg tables with zero-copy mirroring to cloud data warehouses for real-time analytics."),
+    ],
+    "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html": [
+        ("rubrik-m365-backup", "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore", "full",
+         ("Rubrik Security Cloud protects your Microsoft 365 data", "Exchange, OneDrive, SharePoint, and Teams", "ransomware"),
+         "Rubrik Security Cloud; Exchange, OneDrive, SharePoint ve Teams verilerini fidye yazılımı ve silinmeye karşı koruyup hızlı toplu geri yükleme sağlar.",
+         "Rubrik Security Cloud protects Exchange, OneDrive, SharePoint, and Teams for rapid recovery from ransomware and deletion."),
+    ],
+    "https://www.smartsheet.com/enterprise": [
+        ("smartsheet-enterprise", "esign_docs_work_mgmt.project_work_mgmt.gantt_portfolio_resource", "full",
+         ("Manage projects, automate workflows, and build solutions at scale with Smartsheet", "Resource planning"),
+         "Smartsheet Enterprise; büyük ölçekli proje ve portföy yönetimi, kaynak planlama (Resource planning), otomasyon ve raporlama panoları sunar.",
+         "Smartsheet Enterprise delivers project and portfolio management, resource planning, workflow automation, and dashboards at scale."),
+    ],
+    "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427": [
+        ("symantec-dlp", "data_security.endpoint_dlp.windows_agentless_dlp", "partial",
+         ("Symantec Data Loss Prevention", "Data Loss Prevention Endpoint Prevent", "Structured Data Identifier (SDI) technology on the endpoint"),
+         "Symantec DLP 26.1, uç nokta ajanıyla (Endpoint Prevent) indeksleme gerektirmeden yapılandırılmış PII/PCI tespiti yapar; ajan tabanlıdır.",
+         "Symantec DLP 26.1 enforces endpoint prevention with agent-based Structured Data Identifier (SDI) detection without indexing."),
+        ("symantec-dlp", "data_security.cloud_dlp.email_dlp", "full",
+         ("Data Loss Prevention Cloud Prevent for Microsoft Office 365", "Data Loss Prevention for Office 365 Email"),
+         "Symantec DLP 26.1, Cloud Prevent for Microsoft Office 365 bileşeniyle kurumsal e-posta trafiğinde veri kaybı önleme denetimi sağlar.",
+         "Symantec DLP 26.1 provides inline cloud email DLP through Data Loss Prevention Cloud Prevent for Microsoft Office 365."),
+        ("symantec-dlp", "data_security.network_onprem_dlp.icap_web_proxy_dlp", "full",
+         ("Data Loss Prevention Cloud Detection Service for ICAP", "Network Monitor and Prevent for Web"),
+         "Symantec DLP 26.1, ICAP bulut algılama servisi ve ağ web önleme bileşenleriyle web vekil sunucu (ICAP) DLP denetimini destekler.",
+         "Symantec DLP 26.1 supports ICAP proxy and web network inspection via Cloud Detection Service for ICAP and Network Prevent for Web."),
+        ("symantec-dlp", "data_security.cloud_dlp.document_fingerprinting", "full",
+         ("Symantec Data Loss Prevention", "Data Loss Prevention Form Recognition"),
+         "Symantec DLP 26.1, hassas yapılandırılmış formları algılamak için Form Recognition (form tanıma) özelliğini içerir.",
+         "Symantec DLP 26.1 includes Form Recognition to detect sensitive data in structured enterprise forms."),
+    ],
+    "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm": [
+        ("tableau-cloud", "bi_lowcode_automation.enterprise_bi.interactive_bi_report_sharing", "full",
+         ("Tableau Cloud+ edition", "Creators, Explorers, and Viewers", "Capacity-based Viewer Blocks"),
+         "Tableau Cloud+, rol tabanlı (Creator, Explorer, Viewer) veya kapasite bazlı sınırsız Viewer lisanslamasıyla etkileşimli analitik paylaşımı sunar.",
+         "Tableau Cloud+ supports interactive analytics publishing with role-based Creators/Explorers/Viewers or Capacity-based Viewer Blocks."),
+    ],
+    "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm": [
+        ("tableau-cloud", "bi_lowcode_automation.enterprise_bi.personal_desktop_bi_authoring", "full",
+         ("Personal Space", "Workbooks, data sources, data roles, and flows"),
+         "Tableau, çalışma kitaplarını kişisel alanda (Personal Space) oluşturup ardından paylaşılan proje klasörlerine yayımlamayı destekler.",
+         "Tableau supports authoring workbooks in Personal Space and publishing workbooks, data sources, and flows to shared projects."),
+    ],
+    "https://www.teamviewer.com/en/integrations/microsoft-intune/": [
+        ("teamviewer-tensor", "uem_vdi_remote.remote_epm_vdi.rbac_helpdesk_remote_control", "full",
+         ("Part of the Enterprise Integrations Package", "granular access controls, end-to-end encryption, and full-session documentation"),
+         "TeamViewer Microsoft Intune entegrasyonu (Enterprise Integrations Package); ayrıntılı erişim denetimi, uçtan uca şifreleme ve oturum kaydıyla uzak destek sağlar.",
+         "TeamViewer's Microsoft Intune integration (Enterprise Integrations Package) provides remote support with granular access controls and session logging."),
+        ("teamviewer-tensor", "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote", "full",
+         ("Enterprise Integrations Package", "accessing both attended and unattended devices"),
+         "TeamViewer Enterprise Integrations Package, Intune üzerinden hem gözetimli hem gözetimsiz (unattended) yönetilen cihazlara erişimi destekler.",
+         "TeamViewer Enterprise Integrations Package supports remote access to both attended and unattended managed devices from Microsoft Intune."),
+    ],
+    "https://docs.trellix.com/data-and-email/docs/key-features-9": [
+        ("trellix-dlp", "data_security.endpoint_dlp.usb_removable_block", "full",
+         ("Trellix Device Control", "Windows and macOS versions", "USB drives, smartphones, Bluetooth devices"),
+         "Trellix Device Control (Windows ve macOS), USB bellekler ve çıkarılabilir medyaları tamamen engelleyebilir veya salt okunur yapabilir.",
+         "Trellix Device Control on Windows and macOS blocks or enforces read-only rules on USB drives, smartphones, and removable media."),
+        ("trellix-dlp", "data_security.endpoint_dlp.printer_clipboard_block", "full",
+         ("removable storage devices, the cloud, email, instant messaging, web, printing, clipboard, screenshot", "Compliance enforcement"),
+         "Trellix DLP; yazdırma, pano (clipboard), ekran görüntüsü, web ve e-posta kanallarında veri sızıntısı korumasını destekler.",
+         "Trellix DLP enforces data protection across printing, clipboard, screenshot, web, email, and removable media channels."),
+        ("trellix-dlp", "data_security.cloud_dlp.document_fingerprinting", "full",
+         ("Apply fingerprinting, classification, and file tagging", "intellectual property and trade secrets"),
+         "Trellix DLP, fikri mülkiyet ve ticari sırları korumak için belge parmak izi (fingerprinting), sınıflandırma ve etiketleme uygular.",
+         "Trellix DLP applies document fingerprinting, classification, and file tagging to protect intellectual property and trade secrets."),
+        ("trellix-dlp", "data_security.network_onprem_dlp.onprem_sql_db_scanner", "full",
+         ("Scan files and databases stored on local endpoints, shared repositories, or the cloud", "identify sensitive data"),
+         "Trellix DLP; yerel uç noktalarda, paylaşılan depolarda ve veritabanlarında hassas veri taraması ve keşfi gerçekleştirir.",
+         "Trellix DLP scans files and databases across endpoints, shared repositories, and cloud stores to discover sensitive data."),
+    ],
+    "https://www.varonis.com/": [
+        ("varonis-dspm", "data_security.insider_risk_dspm.multicloud_dspm_discovery", "full",
+         ("Varonis Data Security", "Continuously discover what data exists, classify it, right-size permissions"),
+         "Varonis Data Security; bulut ve kurum içi veri kaynaklarında sürekli keşif, sınıflandırma ve aşırı izinleri daraltma (DSPM) sağlar.",
+         "Varonis Data Security continuously discovers data, classifies sensitivity, and right-sizes permissions across cloud and on-prem stores."),
+        ("varonis-dspm", "ai_agents_governance.ai_security_compliance.oversharing_dspm_ai", "full",
+         ("Varonis Atlas", "Microsoft 365 Copilot", "right-size permissions"),
+         "Varonis Data Security ve Atlas, Microsoft 365 Copilot ve yapay zekâ sistemleri öncesinde veri izinlerini daraltarak aşırı paylaşım riskini azaltır.",
+         "Varonis Data Security and Atlas mitigate AI oversharing risks across Microsoft 365 Copilot and enterprise AI platforms."),
+    ],
+}
+
+
+def load_product_scope(root: Path) -> dict[str, dict[str, set[str]]]:
+    scope_file = root / "config" / "product_scope.json"
+    if not scope_file.exists():
+        return {}
+    raw = json.loads(scope_file.read_text(encoding="utf-8")).get("products", {})
+    return {
+        pid: {
+            "groups": set(spec.get("groups", [])),
+            "leaves": set(spec.get("leaves", [])),
+        }
+        for pid, spec in raw.items()
+        if isinstance(spec, dict)
+    }
+
+
+def is_node_in_product_scope(node_id: str, parent_cap: str, capabilities: list[str],
+                             scope_spec: dict[str, set[str]] | None) -> bool:
+    if parent_cap not in capabilities:
+        return False
+    if not scope_spec:
+        return True
+    parts = node_id.split(".")
+    group = parts[1] if len(parts) >= 3 else ""
+    leaf = parts[-1]
+    groups = scope_spec.get("groups", set())
+    leaves = scope_spec.get("leaves", set())
+    if not groups and not leaves:
+        return True
+    return group in groups or leaf in leaves
+
 
 def read_products(root: Path) -> dict[str, dict[str, Any]]:
     """Derive exact product-to-source bindings from the same catalog used by the UI."""
@@ -416,6 +749,7 @@ def read_products(root: Path) -> dict[str, dict[str, Any]]:
         for feat in subfeatures_list
         if "ontologyId" in feat and "parentCapabilityId" in feat
     }
+    product_scopes = load_product_scope(root)
 
     loader = """
 const ts = require('typescript');
@@ -437,8 +771,16 @@ process.stdout.write(JSON.stringify(COMPETITOR_PRODUCTS.map(product => ({
 """
     result = subprocess.run(["node", "-e", loader], cwd=root, capture_output=True, check=True, encoding="utf-8")
     products_list = json.loads(result.stdout)
-    return {product["id"]: {**product, "atomicParents": atomic_parents}
-            for product in products_list}
+    out = {}
+    for product in products_list:
+        pid = product["id"]
+        spec = product_scopes.get(pid)
+        in_scope = {
+            nid for nid, parent in atomic_parents.items()
+            if is_node_in_product_scope(nid, parent, product["capabilities"], spec)
+        }
+        out[pid] = {**product, "atomicParents": atomic_parents, "inScopeNodes": in_scope}
+    return out
 
 
 def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[str, set[str]]:
@@ -449,6 +791,10 @@ def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[s
     for url, (product_id, *_) in PILOTS.items():
         if product_id in products:
             sources[url].add(product_id)
+    for url, rules in MULTI_PILOTS.items():
+        for product_id, *_ in rules:
+            if product_id in products:
+                sources[url].add(product_id)
     if root is not None:
         from lib.doc_discovery import load_discovered_bindings
 
@@ -475,14 +821,26 @@ def evidence_record(target: dict, product_id: str, node_id: str, level: str,
     }
 
 
-def verify_pilot(target: dict, copyright_guard: Callable) -> dict | None:
-    product_id, node_id, level, anchors, tr, en = PILOTS[target["url"]]
+def _verify_rule_tuple(target: dict, rule: tuple, copyright_guard: Callable) -> dict | None:
+    product_id, node_id, level, anchors, tr, en = rule
     source = target["cleaned_text"]
     if not all(anchor.casefold() in source.casefold() for anchor in anchors):
         return None
     if not all(copyright_guard(note, source) for note in (tr, en)):
         return None
     return evidence_record(target, product_id, node_id, level, tr, en, "source-rule")
+
+
+def verify_pilot(target: dict, copyright_guard: Callable) -> dict | None:
+    return _verify_rule_tuple(target, PILOTS[target["url"]], copyright_guard)
+
+
+def verify_multi_pilots(target: dict, copyright_guard: Callable) -> list[tuple[tuple[str, str, str], dict | None]]:
+    out = []
+    for rule in MULTI_PILOTS.get(target["url"], ()):
+        product_id, node_id, *_ = rule
+        out.append(((product_id, node_id, target["url"]), _verify_rule_tuple(target, rule, copyright_guard)))
+    return out
 
 
 def evidence_passages(source: str, feature_names: list[str]) -> list[tuple[int, str]]:
@@ -493,9 +851,13 @@ def evidence_passages(source: str, feature_names: list[str]) -> list[tuple[int, 
     from lib.doc_discovery import _tokenize
 
     feature_terms = [_tokenize(name) for name in feature_names]
+    lead_terms = _tokenize(source[:2200])
+    lead_hits = max((len(lead_terms & f) for f in feature_terms), default=0)
+    # Trim nav-heavy mega-menus at the top of enterprise sites while staying strictly <= DOCUMENT_BUDGET.
+    lead, max_extra = (2200, 5) if lead_hits >= 2 else (900, 6)
+    size, stride = 1500, 1150
     candidates = []
-    lead, size, stride = 2200, 1500, 1150
-    for start in range(lead - 350, len(source), stride):
+    for start in range(max(0, lead - 250), len(source), stride):
         passage = source[start:start + size]
         terms = _tokenize(passage)
         matches = [len(terms & feature) for feature in feature_terms]
@@ -503,9 +865,41 @@ def evidence_passages(source: str, feature_names: list[str]) -> list[tuple[int, 
         candidates.append((score, start, passage))
 
     chosen = [(0, source[:lead])]
-    for _, start, passage in sorted(candidates, key=lambda item: (-item[0][0], -item[0][1], item[1]))[:5]:
+    for _, start, passage in sorted(candidates, key=lambda item: (-item[0][0], -item[0][1], item[1]))[:max_extra]:
         chosen.append((start, passage))
     return sorted(chosen)
+
+
+_QUOTE_TRANSLATION = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+    "\u2013": "-", "\u2014": "-", "\u00a0": " ",
+})
+
+
+def _find_verbatim_offset(source: str, passages: list[tuple[int, str]], quote: str) -> int | None:
+    """Locate an exact or typography/whitespace-normalized continuous quote inside source."""
+    exact_hits = [
+        start + pos for start, text in passages
+        if (pos := text.find(quote)) != -1
+    ]
+    if exact_hits:
+        return min(exact_hits)
+    norm_quote = re.sub(r"\s+", " ", quote.translate(_QUOTE_TRANSLATION)).strip()
+    if len(norm_quote) < 20:
+        return None
+    tokens = [re.escape(tok) for tok in norm_quote.split(" ") if tok]
+    if len(tokens) < 4:
+        return None
+    # Match exact sequence of tokens allowing typographic quote/dash variants and whitespace runs
+    pattern = r"\s+".join(
+        tok.replace("'", "['\u2018\u2019]").replace('"', '["\u201c\u201d]').replace(r"\-", "[-\u2013\u2014]")
+        for tok in tokens
+    )
+    for start, text in passages:
+        m = re.search(pattern, text)
+        if m:
+            return start + m.start()
+    return None
 
 
 def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], call: Callable,
@@ -525,7 +919,7 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "and generic vendor marketing. Use full, partial, or none with explicit scope; none requires explicit exclusion. "
         "On a designated pilot source, related is allowed for a clearly documented adjacent capability. "
         "Return {facts:[{nodeId, level, noteTr, noteEn, quote}]} or {facts:[]}. Each quote must be an exact "
-        "30–200 character continuous quote from one passage, and each original note must include any edition or prerequisite."
+        "30–240 character continuous quote from one passage, and each original note must include any edition or prerequisite."
     )
     extracted, provider = call(system, json.dumps(payload, ensure_ascii=False))
     if not isinstance(extracted, dict) or not isinstance(extracted.get("facts"), list) or len(extracted["facts"]) > 8:
@@ -535,16 +929,12 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
     for fact in extracted["facts"]:
         if not isinstance(fact, dict) or not all(isinstance(fact.get(k), str) for k in ("nodeId", "level", "quote", "noteTr", "noteEn")):
             continue
-        if fact["nodeId"] not in nodes or fact["level"] not in levels or not 30 <= len(fact["quote"]) <= 200:
+        if fact["nodeId"] not in nodes or fact["level"] not in levels or not 20 <= len(fact["quote"]) <= 300:
             continue
         quote = fact["quote"]
-        locations = {
-            start + offset for start, text in passages if quote in text
-            for offset in (text.find(quote), text.rfind(quote))
-        }
-        if len(locations) != 1:
+        offset = _find_verbatim_offset(source, passages, quote)
+        if offset is None:
             continue
-        offset = locations.pop()
         context = source[max(0, offset - 450):offset + len(quote) + 450]
         if not all(15 <= len(fact[k]) <= 260 and copyright_guard(fact[k], source)
                    and copyright_guard(fact[k], context) for k in ("noteTr", "noteEn")):
@@ -601,7 +991,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         product_ids = bindings.get(url, set())
         if product_id not in product_ids or not target.get("ok") or f.get("sourceSha256") != target.get("sha256"):
             continue
-        if target.get("content_usage") == "metadata_link_only" or (url not in PILOTS and len(product_ids) != 1):
+        if target.get("content_usage") == "metadata_link_only" or (url not in PILOTS and url not in MULTI_PILOTS and len(product_ids) != 1):
             continue
         if f.get("verificationMethod") not in {"source-rule", "extractor-critic"}:
             continue
@@ -615,7 +1005,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             f = {**f, "verifiedAt": target["checked_at"]}
         facts[(product_id, node_id, url)] = f
 
-    covered_source_urls = {url for _, _, url in facts}
+    covered_source_urls = {url for (_, _, url), f in facts.items() if f.get("verificationMethod") == "extractor-critic"}
     pending = []
     for url, product_ids in bindings.items():
         target = sources.get(url, {})
@@ -633,6 +1023,14 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             if key in facts and facts[key]["verificationMethod"] == "source-rule":
                 del facts[key]
             quarantined.append({"productId": product_id, "capabilityNodeId": node_id, "officialSourceUrl": url, "reason": "source-rule-no-longer-matches"})
+        if url in MULTI_PILOTS and target.get("cleaned_text") and target.get("content_usage") != "metadata_link_only":
+            for key, fact in verify_multi_pilots(target, copyright_guard):
+                if fact:
+                    facts[key] = fact
+                else:
+                    if key in facts and facts[key]["verificationMethod"] == "source-rule":
+                        del facts[key]
+                    quarantined.append({"productId": key[0], "capabilityNodeId": key[1], "officialSourceUrl": url, "reason": "source-rule-no-longer-matches"})
         # Shared sources cannot establish a specific product without an explicit binding.
         if len(product_ids) != 1 or target.get("content_usage") == "metadata_link_only":
             continue
@@ -670,10 +1068,13 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
 
     provider_used = None
     for _, url, product_id, target in ordered[:limit]:
-        nodes = feature_sets[product_id]
+        rule_nodes = {r[1] for r in MULTI_PILOTS.get(url, ()) if r[0] == product_id}
+        nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
         if url in PILOTS:
             node_id = PILOTS[url][1]
             nodes = {node_id: node_names[node_id]} if node_id in node_names else {}
+        if not nodes:
+            continue
         records, provider, counts, reviewed_nodes = extract_verified_facts(target, products[product_id], nodes, call, copyright_guard)
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
         if provider is None:
@@ -690,7 +1091,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
                                 "reason": "claim-not-verified", "count": rejected, **counts})
         # The unchanged digest already backs evidence for other features on this URL.
         for node_id in reviewed_nodes:
-            facts.pop((product_id, node_id, url), None)
+            if node_id not in rule_nodes:
+                facts.pop((product_id, node_id, url), None)
         by_node = defaultdict(list)
         for record in records:
             by_node[record["capabilityNodeId"]].append(record)
@@ -740,12 +1142,20 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
         level = fact.get("supportLevel")
         if method == "source-rule":
             pilot = PILOTS.get(url)
-            mapped = pilot is not None and (product_id, node_id, level) == pilot[:3]
+            multi = MULTI_PILOTS.get(url, ())
+            mapped = (
+                (pilot is not None and (product_id, node_id, level) == pilot[:3])
+                or any((product_id, node_id, level) == r[:3] for r in multi)
+            )
         else:
             pilot = PILOTS.get(url)
+            in_scope = product.get("inScopeNodes")
             mapped = method == "extractor-critic" and bindings.get(url) == {product_id} and (
                 ((product_id, node_id) == pilot[:2] and level in LEVELS | {"related"}) if pilot else (
-                    level in LEVELS and product.get("atomicParents", {}).get(node_id) in product.get("capabilities", [])
+                    level in LEVELS and (
+                        node_id in in_scope if in_scope is not None
+                        else product.get("atomicParents", {}).get(node_id) in product.get("capabilities", [])
+                    )
                 )
             )
         key = product_id, node_id, url

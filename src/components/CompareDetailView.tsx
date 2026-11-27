@@ -187,7 +187,13 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                       ? "Alt Özellik & Microsoft Service Plan"
                       : "Sub-Feature & Service Plan Code"}
                   </th>
-                  <th className="competitor-col">{competitor.vendor}</th>
+                  <th className="competitor-col">
+                    <div>{competitor.vendor}</div>
+                    <div style={{ fontSize: "0.7rem", fontWeight: 500, opacity: 0.78 }}>
+                      {verifiedSubCount}/{model.relevantSubFeatures.length}{" "}
+                      {isTr ? "Doğrulandı" : "Verified"}
+                    </div>
+                  </th>
                   <th>Business Premium</th>
                   <th>Microsoft 365 E3</th>
                   <th>Microsoft 365 E5</th>

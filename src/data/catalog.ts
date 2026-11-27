@@ -1551,6 +1551,14 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
     officialUrl: "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
     lastVerified: "2026-11-27",
     capabilities: {
+      "core-intune-mdm": {
+        level: "full",
+        architectureNote: {
+          tr: "Windows, macOS, iOS ve Android için MDM ve uygulama koruma (MAM) sunar; M365 Intune P1 ile doğrudan örtüşür.",
+          en: "Provides cross-platform MDM and mobile application management (MAM), overlapping Microsoft Intune P1.",
+        },
+        citationUrl: "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
+      },
       "uem-mdm-remote-apple": {
         level: "full",
         architectureNote: {
@@ -1907,8 +1915,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Entra ID P2 PIM yalnızca bulut/Entra rollerinde tam zamanında (JIT) yetki verir; sunucu/SSH/veritabanı parola kasası ve oturum kaydı için CyberArk yerel boşluğu doldurur.",
       en: "Entra PIM covers Entra/Azure RBAC JIT roles, NOT SSH/RDP server password vaulting or session recording—CyberArk fills this native gap.",
     },
-    officialUrl: "https://docs.cyberark.com/pam-self-hosted/latest/en/content/pasimp/privileged-account-security-solution-architecture.htm",
-    lastVerified: "2026-11-24",
+    officialUrl: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
+    lastVerified: "2026-11-27",
     capabilities: {
       "iam-ztna-sse-governance": {
         level: "full",

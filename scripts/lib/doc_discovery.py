@@ -37,7 +37,9 @@ SKIP_PATH_FRAGMENTS = (
     "/cart", "/checkout", "/contact", "/careers", "/jobs", "/press",
     "/newsroom", "/investors", "/legal", "/privacy", "/terms", "/cookie",
     "/status", "/community", "/forum", "/thread/", "/events", "/webinars/",
-    "/blog/", "/podcast", "/video", "/demo", "/trial", "/download", "/tags/", "/tag/",
+    "/blog/", "/blogs/", "/customer-stories/", "/customers/", "/case-studies/", "/case-study/",
+    "/fr/", "/de/", "/es/", "/pt/", "/br/", "/jp/", "/ja/", "/ko/",
+    "/podcast", "/video", "/demo", "/trial", "/download", "/tags/", "/tag/",
     ".zip", ".png", ".jpg", ".jpeg", ".svg", ".gif", ".mp4", ".exe", ".dmg",
 )
 
@@ -104,11 +106,12 @@ def extract_candidate_links(
         url_tokens = _tokenize(parsed.path.replace("-", " ").replace("_", " ").replace("/", " "))
         anchor_tokens = _tokenize(anchor_text)
         overlap = (url_tokens | anchor_tokens) & feature_tokens
-        if len(overlap) < 2:
+        is_doc_path = path_lower.endswith(".pdf") or any(good in path_lower for good in DOC_BONUS_FRAGMENTS)
+        if len(overlap) < 2 and not (is_doc_path and len(overlap) >= 1 and len(url_tokens & feature_tokens) >= 1):
             continue
 
         score = len(overlap) * 3 + len(url_tokens & feature_tokens) * 2
-        if path_lower.endswith(".pdf") or any(good in path_lower for good in DOC_BONUS_FRAGMENTS):
+        if is_doc_path:
             score += 4
         if len(anchor_text) >= 12:
             score += 1
@@ -187,21 +190,26 @@ def rank_sitemap_documents(
     existing_urls: set[str], limit: int = 3,
 ) -> list[dict[str, Any]]:
     product_terms = _tokenize(product_name)
+    if not product_terms:
+        return []
+    required_product_matches = min(2, len(product_terms))
     feature_terms = [_tokenize(name) for name in feature_names]
     candidates = {}
     for url, sitemap_url in locations:
         if url in existing_urls:
             continue
-        path = urllib.parse.unquote(urllib.parse.urlparse(url).path).lower()
+        parsed_url = urllib.parse.urlparse(url)
+        path = urllib.parse.unquote(parsed_url.path).lower()
         if any(fragment in path for fragment in SKIP_PATH_FRAGMENTS):
             continue
         kind = path.endswith(".pdf") or any(word in path for word in (*DOC_BONUS_FRAGMENTS, "/datasheets/"))
         if not kind:
             continue
         url_terms = _tokenize(path)
-        product_matches = len(url_terms & product_terms)
+        host_terms = _tokenize(parsed_url.netloc.replace(".", " ")) if len(product_terms) == 1 else set()
+        product_matches = len((url_terms | host_terms) & product_terms)
         feature_matches = max((len(url_terms & terms) for terms in feature_terms), default=0)
-        if product_matches < 2 or feature_matches < 1:
+        if product_matches < required_product_matches or feature_matches < 1:
             continue
         candidates[url] = {"url": url, "score": 2 * product_matches + feature_matches, "anchor": "",
                            "discoveredFrom": sitemap_url}
