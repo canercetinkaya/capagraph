@@ -434,8 +434,24 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if target.get("access_status") != "js_only" and target.get("cleaned_text") and needs_review:
             pending.append((old.get("attemptedAt", ""), url, product_id, target))
 
+    ordered = sorted(pending)
+    covered_products = {product_id for product_id, _, _ in facts}
+    catalog_sources = {pid: set(product.get("sources", [])) for pid, product in products.items()}
+    coverage_candidates = {}
+    # Reserve half the budget for distinct uncovered products. Prefer their catalog sources.
+    for item in ordered:
+        _, url, product_id, _ = item
+        if product_id in covered_products:
+            continue
+        current = coverage_candidates.get(product_id)
+        if current is None or (url in catalog_sources[product_id] and current[1] not in catalog_sources[product_id]):
+            coverage_candidates[product_id] = item
+    coverage_batch = sorted(coverage_candidates.values())[:(limit + 1) // 2]
+    selected_urls = {item[1] for item in coverage_batch}
+    ordered = coverage_batch + [item for item in ordered if item[1] not in selected_urls]
+
     provider_used = None
-    for _, url, product_id, target in sorted(pending)[:limit]:
+    for _, url, product_id, target in ordered[:limit]:
         nodes = feature_sets[product_id]
         if url in PILOTS:
             node_id = PILOTS[url][1]
@@ -452,6 +468,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if rejected:
             quarantined.append({"productId": product_id, "officialSourceUrl": url,
                                 "reason": "claim-not-verified", "count": rejected, **counts})
+        if counts.get("extractedClaims") == 0:
+            # A second pass with no candidates cannot overturn evidence retained from the same digest.
+            continue
         for key in [key for key in facts if key[0] == product_id and key[2] == url]:
             del facts[key]
         by_node = defaultdict(list)
