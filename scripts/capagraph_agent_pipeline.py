@@ -350,7 +350,21 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             ):
                 discovered_candidates.append({"productId": pid, **item})
 
-    discovered_meta = merge_discovered_sources(ROOT, discovered_candidates, set(products.keys()), max_per_product=4)
+    readable_digests = {
+        result["url"]: result["sha256"] for result in fetched_results
+        if result.get("access_status") == "ok" and result.get("content_usage") != "metadata_link_only"
+    }
+    current_evidence_sources = {
+        (pid, url) for fact in previous.get("facts", [])
+        if (pid := fact.get("productId")) is not None and (url := fact.get("officialSourceUrl")) in readable_digests
+        and bindings.get(url) == {pid} and fact.get("sourceSha256") == readable_digests[url]
+        and fact.get("capabilityNodeId") in feature_sets.get(pid, {})
+        and fact.get("supportLevel") in {"full", "partial", "none"}
+    }
+    discovered_meta = merge_discovered_sources(
+        ROOT, discovered_candidates, set(products), max_per_product=4,
+        current_evidence_sources=current_evidence_sources,
+    )
     bindings = binding_index(products, ROOT)
     newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
     if newly_discovered_urls:
