@@ -231,6 +231,7 @@ def merge_discovered_sources(
     new_entries: list[dict[str, Any]],
     valid_product_ids: set[str],
     max_per_product: int = 4,
+    current_evidence_sources: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Persist deduplicated, single-product-bound discovered official doc URLs."""
     path = root / DISCOVERED_FILE_REL
@@ -266,10 +267,14 @@ def merge_discovered_sources(
             continue
         per_product.setdefault(entry["productId"], []).append(entry)
 
+    current_evidence_sources = current_evidence_sources or set()
     final_sources: list[dict[str, Any]] = []
     for pid in sorted(per_product):
-        ranked = sorted(per_product[pid], key=lambda e: (-e["score"], e["url"]))[:max_per_product]
-        final_sources.extend(ranked)
+        # Keep proved sources ahead of discovery heuristics when the Watcher confirms the same content.
+        ranked = sorted(per_product[pid], key=lambda e: (
+            (pid, e["url"]) not in current_evidence_sources, -e["score"], e["url"],
+        ))
+        final_sources.extend(ranked[:max_per_product])
 
     payload = {
         "schemaVersion": 1,

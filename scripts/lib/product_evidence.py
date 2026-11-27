@@ -188,6 +188,24 @@ PILOTS = {
         "Webex Calling, bulut santral kapsamında otomatik karşılama (Auto Attendant) ve çağrı kuyruğu (Call Queue) yönlendirmesini destekler.",
         "Webex Calling provides cloud PBX call control including Auto Attendant and Call Queue routing.",
     ),
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles": (
+        "paloalto-cortex-xdr", "endpoint_security.epp_prevention.tamper_protection_anti_uninstall", "full",
+        ("XDR Agent Tampering Protection", "Uninstall Password", "uninstall the Cortex XDR agent"),
+        "Cortex XDR ajan ilkesi kurcalama korumasını ve kaldırma parolası ayarlamayı destekler.",
+        "Cortex XDR agent policies support tampering protection and an uninstall password.",
+    ),
+    "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/MDR/index.html": (
+        "sophos-intercept-x", "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch", "full",
+        ("Sophos MDR", "24/7 threat hunting", "remediation service"),
+        "Sophos MDR, MDR aboneliği kapsamında 7/24 tehdit avcılığı, algılama ve müdahale sunan yönetilen hizmettir.",
+        "The Sophos MDR subscription provides managed threat hunting, detection, and remediation around the clock.",
+    ),
+    "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EndpointProtection/ThreatProtectionPolicy/index.html": (
+        "sophos-intercept-x", "endpoint_security.epp_prevention.fileless_memory_exploit_guard", "partial",
+        ("Mitigate exploits in vulnerable applications", "Prevent credential theft", "from memory"),
+        "Sophos Endpoint ilkesi savunmasız uygulamalar için istismar azaltma ve bellekten kimlik bilgisi hırsızlığına karşı koruma sunar.",
+        "Sophos Endpoint policy offers exploit mitigation for vulnerable applications and protection against credential theft from memory.",
+    ),
     "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment": (
         "paloalto-cortex-xdr", DEVICE_ISOLATION, "partial",
         ("Isolate an endpoint from your network", "Windows only", "communicate only with Cortex XDR"),

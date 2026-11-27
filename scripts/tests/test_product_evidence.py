@@ -4,6 +4,7 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -218,6 +219,23 @@ class ProductEvidenceTests(unittest.TestCase):
             {self.node_id: "External shared channels"}, {"vendor": 7}, self.now, 3, call, lambda *_: True,
         )
         self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
+
+    def test_discovery_ranking_keeps_current_verified_sources(self):
+        from lib.doc_discovery import merge_discovered_sources
+
+        original = {"productId": self.product_id, "url": self.url, "score": 1}
+        candidate = {"productId": self.product_id, "url": self.url + "/new", "score": 9}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "db").mkdir()
+            merge_discovered_sources(root, [original], {self.product_id}, max_per_product=1)
+            result = merge_discovered_sources(
+                root, [candidate], {self.product_id}, max_per_product=1,
+                current_evidence_sources={(self.product_id, self.url)},
+            )
+            self.assertEqual([entry["url"] for entry in result["sources"]], [self.url])
+            result = merge_discovered_sources(root, [candidate], {self.product_id}, max_per_product=1)
+            self.assertEqual([entry["url"] for entry in result["sources"]], [candidate["url"]])
 
     def test_sitemap_discovery_requires_publisher_and_robots_permission(self):
         from lib.doc_discovery import rank_sitemap_documents, read_publisher_sitemaps
