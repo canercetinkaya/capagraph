@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T15:16:24.696493+00:00",
+  "updatedAt": "2026-11-27T15:27:44.220187+00:00",
   "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
@@ -134,6 +134,14 @@
     },
     {
       "productId": "checkpoint-harmony-endpoint",
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Common-Topics/Threat-Hunting.htm",
+      "score": 19,
+      "anchor": "save a query as a bookmark",
+      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Test_Plans_and_Resources.htm",
+      "discoveredAt": "2026-11-27T15:27:44.219459+00:00"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
       "url": "https://www.checkpoint.com/services/incident-response/managed-detection-and-response/",
       "score": 19,
       "anchor": "Managed Detection & Response (MDR)",
@@ -142,27 +150,19 @@
     },
     {
       "productId": "checkpoint-harmony-endpoint",
-      "url": "https://www.checkpoint.com/harmony/email-security/incident-response/",
-      "score": 11,
-      "anchor": "Incident Response as a Service",
-      "discoveredFrom": "https://www.checkpoint.com/harmony/email-office/",
-      "discoveredAt": "2026-11-27T13:27:26.450571+00:00"
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html",
+      "score": 16,
+      "anchor": "Endpoint Security for Terminal Server/ Remote Desktop Services",
+      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
+      "discoveredAt": "2026-11-27T15:27:44.219467+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
-      "url": "https://www.checkpoint.com/quantum/unified-management/agentic-network-security/",
-      "score": 11,
-      "anchor": "Agentic Network Security Orchestration",
-      "discoveredFrom": "https://www.checkpoint.com/harmony/email-office/",
-      "discoveredAt": "2026-11-27T13:27:26.450573+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "url": "https://www.checkpoint.com/services/managed-security/managed-xdr-with-siemsoar/",
-      "score": 11,
-      "anchor": "SOC-as-a-Service",
-      "discoveredFrom": "https://www.checkpoint.com/harmony/endpoint-security/",
-      "discoveredAt": "2026-11-27T13:27:26.450577+00:00"
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/supported-browsers/supported-browsers-for-the-browser-extension.html",
+      "score": 16,
+      "anchor": "Supported Browsers for the Browser Extension",
+      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
+      "discoveredAt": "2026-11-27T15:27:44.219470+00:00"
     },
     {
       "productId": "cisco-duo-umbrella",
@@ -830,35 +830,35 @@
     },
     {
       "productId": "paloalto-cortex-xdr",
-      "url": "https://www.paloaltonetworks.com/resources/guides/cfo-guide-managed-detection-and-response",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
+      "score": 22,
+      "anchor": "Identity Threat Detection and Response (ITDR)",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
+      "discoveredAt": "2026-11-27T15:27:44.219436+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-inventory",
+      "score": 21,
+      "anchor": "Host Inventory",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
+      "discoveredAt": "2026-11-27T15:27:44.219439+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "score": 21,
+      "anchor": "Set up agent settings profiles",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan",
+      "discoveredAt": "2026-11-27T15:27:44.219453+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/set-a-cortex-dr-agent-critical-environment-version",
       "score": 19,
-      "anchor": "Read now",
-      "discoveredFrom": "https://www.paloaltonetworks.com/unit42/respond/managed-detection-response",
-      "discoveredAt": "2026-11-27T13:37:27.949737+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://www.paloaltonetworks.com/network-security/advanced-threat-prevention",
-      "score": 16,
-      "anchor": "PHP attacks stopped before Day 1 with Frontier Virtual Patching. Start today.",
-      "discoveredFrom": "https://www.paloaltonetworks.com/",
-      "discoveredAt": "2026-11-27T13:27:26.450448+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://www.paloaltonetworks.com/resources/datasheets/remote-browser-isolation",
-      "score": 16,
-      "anchor": "Read Datasheet",
-      "discoveredFrom": "https://www.paloaltonetworks.com/sase/remote-browser-isolation",
-      "discoveredAt": "2026-11-27T13:37:27.949719+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://www.paloaltonetworks.com/resources/datasheets/remote-browser-isolation-privacy",
-      "score": 16,
-      "anchor": "DATASHEET Remote Browser Isolation Privacy Datasheet Assess the impact of RBI on your overall privacy posture by seeing ",
-      "discoveredFrom": "https://www.paloaltonetworks.com/sase/remote-browser-isolation",
-      "discoveredAt": "2026-11-27T13:37:27.949722+00:00"
+      "anchor": "Next Set a Cortex XDR agent Critical Environment version",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
+      "discoveredAt": "2026-11-27T15:27:44.219442+00:00"
     },
     {
       "productId": "ping-identity-workforce",
