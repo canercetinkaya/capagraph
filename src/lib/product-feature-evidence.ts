@@ -1,0 +1,73 @@
+import snapshot from "../../db/autonomous_verified_facts.json";
+import type { SupportLevel } from "@/data/catalog";
+
+export type ProductFeatureLevel = SupportLevel | "unverified";
+
+interface Evidence {
+  productId: string;
+  capabilityNodeId: string;
+  supportLevel: SupportLevel | "related";
+  factSummaryTr: string;
+  factSummaryEn: string;
+  officialSourceUrl: string;
+  sourceSha256: string;
+  verifiedAt: string;
+  verificationMethod: "source-rule" | "extractor-critic";
+}
+
+function isEvidence(value: unknown): value is Evidence {
+  if (!value || typeof value !== "object") return false;
+  const fact = value as Partial<Evidence>;
+  return (
+    typeof fact.productId === "string" && typeof fact.capabilityNodeId === "string" &&
+    typeof fact.factSummaryTr === "string" && typeof fact.factSummaryEn === "string" &&
+    typeof fact.officialSourceUrl === "string" && fact.officialSourceUrl.startsWith("https://") &&
+    typeof fact.sourceSha256 === "string" && /^[a-f0-9]{64}$/.test(fact.sourceSha256) &&
+    typeof fact.verifiedAt === "string" && Number.isFinite(Date.parse(fact.verifiedAt)) &&
+    (fact.verificationMethod === "source-rule" || fact.verificationMethod === "extractor-critic") &&
+    (fact.supportLevel === "full" || fact.supportLevel === "partial" ||
+      fact.supportLevel === "none" || fact.supportLevel === "related")
+  );
+}
+
+const evidenceByProduct = new Map<string, Map<string, Evidence[]>>();
+const published = snapshot as { schemaVersion?: number; facts?: unknown[] };
+
+if (published.schemaVersion === 2 && Array.isArray(published.facts)) {
+  for (const fact of published.facts) {
+    if (!isEvidence(fact)) continue;
+    let product = evidenceByProduct.get(fact.productId);
+    if (!product) {
+      product = new Map();
+      evidenceByProduct.set(fact.productId, product);
+    }
+    const evidence = product.get(fact.capabilityNodeId) ?? [];
+    evidence.push(fact);
+    product.set(fact.capabilityNodeId, evidence);
+  }
+}
+
+export function getProductFeatureEvidence(
+  productId: string,
+  ontologyId: string | undefined,
+): { level: ProductFeatureLevel; fact: Evidence | null } {
+  const records = ontologyId ? evidenceByProduct.get(productId)?.get(ontologyId) ?? [] : [];
+  const exact = records.filter((record) => record.supportLevel !== "related");
+  if (new Set(exact.map((record) => record.supportLevel)).size > 1) {
+    return { level: "unverified", fact: null };
+  }
+  const sorted = [...(exact.length ? exact : records)].sort(
+    (left, right) => Date.parse(right.verifiedAt) - Date.parse(left.verifiedAt) ||
+      left.officialSourceUrl.localeCompare(right.officialSourceUrl),
+  );
+  const fact = sorted[0] ?? null;
+  return {
+    level: fact && fact.supportLevel !== "related" ? fact.supportLevel : "unverified",
+    fact,
+  };
+}
+
+export function getProductEvidenceNodes(productId: string): ReadonlySet<string> {
+  const entries = evidenceByProduct.get(productId);
+  return new Set(entries?.keys());
+}

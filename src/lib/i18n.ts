@@ -127,6 +127,11 @@ export interface UiDictionary {
     detailVerified: string;
     detailFeatureTable: string;
     detailFaq: string;
+    evidenceUnverified: string;
+    evidenceExplanation: string;
+    evidenceSource: string;
+    noCounterpart: string;
+    separateLicense: string;
   };
   updates: {
     pageTitle: string;
@@ -229,6 +234,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Last verified",
       detailFeatureTable: "Atomic Sub-Feature & Service Plan Parity",
       detailFaq: "Architecture & Licensing FAQ",
+      evidenceUnverified: "Unverified",
+      evidenceExplanation: "Unverified means available sources do not establish support for this exact product and feature.",
+      evidenceSource: "Evidence",
+      noCounterpart: "No directly mapped Microsoft 365 SKU",
+      separateLicense: "Separate license",
     },
     updates: {
       pageTitle: "Official Source Verification & Live Microsoft 365 Roadmap",
@@ -329,6 +339,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Son doğrulama",
       detailFeatureTable: "Alt-Özellik & Service Plan Karşılaştırması",
       detailFaq: "Mimari & Lisanslama SSS",
+      evidenceUnverified: "Doğrulanamadı",
+      evidenceExplanation: "Doğrulanamadı etiketi, mevcut kaynakların bu ürün ve özelliğe özel desteği doğrulamadığını gösterir.",
+      evidenceSource: "Kanıt",
+      noCounterpart: "Doğrudan eşlenen Microsoft 365 SKU’su yok",
+      separateLicense: "Ayrı lisans",
     },
     updates: {
       pageTitle: "Resmi Kaynak Doğrulama & Canlı Microsoft 365 Yol Haritası",
@@ -429,6 +444,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Zuletzt geprüft",
       detailFeatureTable: "Unterfunktionen & Service-Plan-Abgleich",
       detailFaq: "Architektur- & Lizenz-FAQ",
+      evidenceUnverified: "Nicht verifiziert",
+      evidenceExplanation: "Die verfügbaren Quellen belegen die Unterstützung für dieses Produkt und diese Funktion nicht eindeutig.",
+      evidenceSource: "Nachweis",
+      noCounterpart: "Keine direkt zugeordnete Microsoft-365-SKU",
+      separateLicense: "Separate Lizenz",
     },
     updates: {
       pageTitle: "Offizielle Quellenprüfung & Live Microsoft 365 Roadmap",
@@ -529,6 +549,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Dernière vérification",
       detailFeatureTable: "Comparaison des Sous-Fonctions & Service Plans",
       detailFaq: "FAQ Architecture & Licences",
+      evidenceUnverified: "Non vérifié",
+      evidenceExplanation: "Les sources disponibles ne permettent pas de confirmer la prise en charge de cette fonctionnalité pour ce produit précis.",
+      evidenceSource: "Source probante",
+      noCounterpart: "Aucune référence Microsoft 365 directement associée",
+      separateLicense: "Licence distincte",
     },
     updates: {
       pageTitle: "Vérification Officielle & Feuille de Route Microsoft 365",
@@ -629,6 +654,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Última verificación",
       detailFeatureTable: "Paridad de Subfunciones y Service Plans",
       detailFaq: "Preguntas Frecuentes de Arquitectura",
+      evidenceUnverified: "Sin verificar",
+      evidenceExplanation: "Las fuentes disponibles no confirman la compatibilidad de este producto con esta función concreta.",
+      evidenceSource: "Evidencia",
+      noCounterpart: "Sin SKU de Microsoft 365 directamente asociado",
+      separateLicense: "Licencia independiente",
     },
     updates: {
       pageTitle: "Verificación Oficial y Roadmap en Vivo de Microsoft 365",
@@ -729,6 +759,11 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
       detailVerified: "Última verificação",
       detailFeatureTable: "Paridade de Subrecursos e Service Plans",
       detailFaq: "Perguntas Frequentes de Arquitetura",
+      evidenceUnverified: "Não verificado",
+      evidenceExplanation: "As fontes disponíveis não confirmam o suporte deste produto a esse recurso específico.",
+      evidenceSource: "Fonte de comprovação",
+      noCounterpart: "Sem SKU do Microsoft 365 diretamente associado",
+      separateLicense: "Licença separada",
     },
     updates: {
       pageTitle: "Verificação Oficial e Roadmap ao Vivo do Microsoft 365",

@@ -31,7 +31,9 @@ jobs:
         run: npm ci
 
       - name: Run Compliance-as-Code Gate (25 Vendor Policies & Official HTTPS Citations)
-        run: npm run check:compliance
+        run: |
+          npm run check:compliance
+          python3 -m unittest discover -s scripts/tests -p 'test_product_evidence.py'
 
       - name: Run 105-Question Licensing & Ecosystem Accuracy Benchmark (>=95% Gate)
         run: npm run test:accuracy

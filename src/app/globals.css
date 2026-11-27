@@ -767,6 +767,13 @@ kbd {
   border: 1px solid var(--amber-border);
 }
 
+/** Unverified evidence is separate from an explicit absence. */
+.status-tag.unverified {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
 .status-tag.none {
   background: var(--crimson-bg);
   color: var(--crimson-ink);

@@ -4,8 +4,8 @@
 import type { SubFeatureItem } from "./subfeatures";
 
 export const ONTOLOGY_SUBFEATURE_META = {
-  "generatedAt": "2026-11-26T08:52:02+00:00",
-  "skuIndexGeneratedAt": "2026-11-25T12:49:59.357816+00:00",
+  "generatedAt": "2026-11-27T10:55:08+00:00",
+  "skuIndexGeneratedAt": "2026-11-26T12:27:48.791166+00:00",
   "officialCsvUrl": "https://download.microsoft.com/download/e/3/e/e3e9faf2-f28b-490a-9ada-c6089a1fc5b0/Product%20names%20and%20service%20plan%20identifiers%20for%20licensing.csv",
   "atomicNodes": 195,
   "provenance": {
@@ -5837,7 +5837,7 @@ export const ONTOLOGY_SUB_FEATURES: SubFeatureItem[] = [
    "tr": "Yasal Saklama Süresi Sonu İmha Onay Akışı (Records Mgmt)",
    "en": "Regulatory Records Disposition Workflow"
   },
-  "microsoftDocUrl": "https://learn.microsoft.com/en-us/purview/ediscovery",
+  "microsoftDocUrl": "https://learn.microsoft.com/en-us/purview/disposition",
   "basePlanSupport": {
    "m365-f1": "none",
    "m365-f3": "none",

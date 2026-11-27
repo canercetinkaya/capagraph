@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   autonomous-intelligence-cycle:
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
     name: 4-Agent Sync + Dual Critic Gate + Zero-Touch Auto-Promote
     runs-on: ubuntu-latest
 
@@ -58,15 +60,27 @@ jobs:
       - name: Pre-Promotion Production Build Gate (Next.js 16 + TypeScript + ESLint)
         run: npx tsc --noEmit && npm run lint && npm run build
 
-      - name: Zero-Touch Auto-Commit & Deploy Verified Knowledge Graph Updates
+      - name: Publish verified knowledge graph updates
+        id: publish
         run: |
           git config user.name "capagraph-autonomous-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add db/
+          git add db/ src/data/subfeatures.generated.ts
           if git diff --cached --quiet; then
             echo "No knowledge graph changes to commit."
           else
             git commit -m "chore(autonomous-agents): sync verified M365 SKUs, roadmap & vendor facts [skip ci]"
-            git pull --rebase origin main
-            git push origin main
+            git push origin HEAD:main
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy-promoted-revision:
+    needs: autonomous-intelligence-cycle
+    if: ${{ needs.autonomous-intelligence-cycle.outputs.revision != '' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/capagraph-azure-deploy.yml
+    with:
+      revision: ${{ needs.autonomous-intelligence-cycle.outputs.revision }}
+    secrets: inherit

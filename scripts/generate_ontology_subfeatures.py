@@ -372,6 +372,7 @@ PARENT_BY_LEAF = {
 }
 
 L = "https://learn.microsoft.com/en-us/"
+DOC_BY_LEAF = {"records_disposition_review": L + "purview/disposition"}
 DOC_BY_GROUP = {
     "cloud_dlp": L + "purview/dlp-learn-about-dlp",
     "endpoint_dlp": L + "purview/endpoint-dlp-learn-about",
@@ -470,7 +471,7 @@ def main() -> None:
             "domainName": n["domainName"],
             "subcategory": n["groupName"],
             "name": n["name"],
-            "microsoftDocUrl": DOC_BY_GROUP[group],
+            "microsoftDocUrl": DOC_BY_LEAF.get(leaf, DOC_BY_GROUP[group]),
             "basePlanSupport": support,
             "unlockedByAddons": addons,
             "provenance": provenance,

@@ -35,7 +35,7 @@ def load_artifacts():
     return ms_index, sku_by_string_id, ontology, registry, catalog_ts
 
 
-def run_benchmark() -> int:
+def run_benchmark(threshold: float = 95.0) -> int:
     ms_index, sku_plans, ontology, registry, catalog_ts = load_artifacts()
     questions: list[tuple[str, str, Callable[[], bool]]] = []
 
@@ -239,8 +239,8 @@ def run_benchmark() -> int:
         "passedQuestions": passed,
         "failedQuestions": len(failures),
         "accuracyPercent": pct,
-        "targetThresholdPercent": 95.0,
-        "status": "PASSED" if pct >= 95.0 else "FAILED",
+        "targetThresholdPercent": threshold,
+        "status": "PASSED" if pct >= threshold else "FAILED",
         "failures": failures,
     }
 
@@ -249,15 +249,15 @@ def run_benchmark() -> int:
 
     print(
         f"✅ CAPAGRAPH BENCHMARK RESULT: {passed}/{total} ({pct}%) "
-        f"[Threshold: >= 95.0%] -> {report['status']}"
+        f"[Threshold: >= {threshold:.1f}%] -> {report['status']}"
     )
     if failures:
         for f in failures:
             print(f"  [FAIL] {f['id']}: {f['description']}")
-        if pct < 95.0:
+        if pct < threshold:
             return 1
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(run_benchmark())
+    sys.exit(run_benchmark(100.0 if "--require-perfect" in sys.argv[1:] else 95.0))

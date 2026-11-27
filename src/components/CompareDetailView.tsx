@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
+import type { ProductFeatureLevel } from "@/lib/product-feature-evidence";
 
 interface Props {
   model: ComparisonPageModel;
@@ -15,7 +16,8 @@ export default function CompareDetailView({ model, totalCount }: Props) {
   const isTr = dataLocale === "tr";
   const { competitor } = model;
 
-  const formatBadge = (level: "full" | "partial" | "none") => {
+  const formatBadge = (level: ProductFeatureLevel) => {
+    if (level === "unverified") return t.compare.evidenceUnverified;
     if (level === "full") return t.common.included;
     if (level === "partial") return t.common.partial;
     return t.common.missing;
@@ -42,7 +44,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
       <div className="hero-banner">
         <div className="hero-copy">
           <h1>
-            {competitor.vendor} ({competitor.productName}) vs Microsoft 365
+            {competitor.productName} vs Microsoft 365
           </h1>
           <p>{competitor.summary[dataLocale]}</p>
         </div>
@@ -72,7 +74,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         <div className="kpi-box">
           <span className="kpi-label">{t.compare.detailCounterpart}</span>
           <span className="kpi-value" style={{ fontSize: "1.06rem" }}>
-            {model.counterpartSkuName}
+            {model.counterpartSkuName ?? t.compare.noCounterpart}
           </span>
           <span className="kpi-note">
             {t.compare.detailVerified}: {competitor.lastVerified}
@@ -99,19 +101,6 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </div>
       </div>
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="panel-title">
-            {isTr
-              ? "Mimari & Lisanslama Kararı: Korunmalı mı, M365'e Geçilmeli mi?"
-              : "Architecture & Licensing Guidance: Coexist or Consolidate into M365?"}
-          </h2>
-        </div>
-        <div className="callout emerald" style={{ marginTop: 0 }}>
-          {competitor.partnerPitchBrief[dataLocale]}
-        </div>
-      </section>
-
       {model.relevantSubFeatures.length > 0 && (
         <section className="panel">
           <div className="panel-header">
@@ -119,6 +108,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
               <h2 className="panel-title">
                 {model.relevantSubFeatures.length} · {t.compare.detailFeatureTable}
               </h2>
+              <p className="panel-subtitle">{t.compare.evidenceExplanation}</p>
             </div>
           </div>
 
@@ -166,10 +156,16 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           <span className={`status-tag ${sf.competitorLevel}`}>
                             {formatBadge(sf.competitorLevel)}
                           </span>
-                          {(isTr ? sf.competitorNoteTr : sf.competitorNoteEn) && (
-                            <span className="cell-note-preview">
-                              {isTr ? sf.competitorNoteTr : sf.competitorNoteEn}
-                            </span>
+                          {sf.competitorFact && (
+                            <div className="cell-note-preview">
+                              {isTr ? sf.competitorFact.factSummaryTr : sf.competitorFact.factSummaryEn}
+                              {" "}
+                              <a href={sf.competitorFact.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                                {t.compare.evidenceSource} ↗
+                              </a>
+                              {" "}
+                              <time dateTime={sf.competitorFact.verifiedAt}>{sf.competitorFact.verifiedAt.slice(0, 10)}</time>
+                            </div>
                           )}
                         </td>
                         <td>
@@ -189,7 +185,9 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                         </td>
                         <td>
                           <span style={{ fontSize: "0.8rem", fontWeight: 600 }}>
-                            {sf.addonUnlockText}
+                            {sf.addonNames || (sf.separateSku
+                              ? t.compare.separateLicense + ": " + sf.separateSku[dataLocale]
+                              : "—")}
                           </span>
                         </td>
                         <td>
@@ -238,14 +236,14 @@ export default function CompareDetailView({ model, totalCount }: Props) {
               {model.relevantCapabilities.map((row) => (
                 <tr key={row.id}>
                   <td>
-                    <strong>{isTr ? row.nameTr : row.nameEn}</strong>
+                    <strong>{row.name[dataLocale]}</strong>
                   </td>
                   <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
                     <span className={`status-tag ${row.competitorLevel}`}>
                       {formatBadge(row.competitorLevel)}
                     </span>
                     <span className="cell-note-preview">
-                      {isTr ? row.competitorNoteTr : row.competitorNoteEn}
+                      {row.competitorNote?.[dataLocale]}
                     </span>
                   </td>
                   <td>
@@ -253,7 +251,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                       {formatBadge(row.e3Level)}
                     </span>
                     <span className="cell-note-preview">
-                      {isTr ? row.e3NoteTr : row.e3NoteEn}
+                      {row.e3Note?.[dataLocale]}
                     </span>
                   </td>
                   <td>
@@ -261,27 +259,27 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                       {formatBadge(row.addonOrSuiteLevel)}
                     </span>
                     <span className="cell-note-preview">
-                      {isTr ? row.e5NoteTr : row.e5NoteEn}
+                      {row.addonOrSuiteName && <strong>{row.addonOrSuiteName} · </strong>}
+                      {row.addonOrSuiteNote?.[dataLocale]}
                     </span>
                   </td>
                   <td>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                      <a
-                        href={row.competitorCitationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="doc-link"
-                      >
-                        {competitor.vendor} ↗
-                      </a>
-                      <a
-                        href={row.microsoftCitationUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="doc-link"
-                      >
-                        Microsoft Learn ↗
-                      </a>
+                      {row.competitorCitationUrl && (
+                        <a href={row.competitorCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                          {competitor.vendor} ↗
+                        </a>
+                      )}
+                      {row.e3CitationUrl && row.e3CitationUrl !== row.microsoftCitationUrl && (
+                        <a href={row.e3CitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                          Microsoft 365 E3 ↗
+                        </a>
+                      )}
+                      {row.microsoftCitationUrl && (
+                        <a href={row.microsoftCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                          Microsoft Learn ↗
+                        </a>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -289,6 +287,23 @@ export default function CompareDetailView({ model, totalCount }: Props) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="panel">
+        <h2 className="panel-title">{t.compare.detailFaq}</h2>
+        {model.faqItems.map((item) => (
+          <details key={item.question.en} className="v3-expand-box">
+            <summary>{item.question[dataLocale]}</summary>
+            <p className="v3-expand-note">
+              {item.answer[dataLocale]}
+              {item.source && (
+                <>{" "}<a href={item.source} target="_blank" rel="noopener noreferrer" className="doc-link">
+                  {t.compare.evidenceSource} ↗
+                </a></>
+              )}
+            </p>
+          </details>
+        ))}
       </section>
 
       <footer
@@ -306,8 +321,8 @@ export default function CompareDetailView({ model, totalCount }: Props) {
       >
         <span>
           {isTr
-            ? "Capagraph bağımsız bir karşılaştırma rehberidir; tüm özellik notları resmi üretici kaynaklarına dayanır."
-            : "Capagraph is an independent reference guide; all capability facts cite official vendor documentation."}
+            ? "Capagraph bağımsız bir karşılaştırma rehberidir."
+            : "Capagraph is an independent comparison guide."}
         </span>
         <Link href="/compare" className="doc-link">
           ← {t.compare.detailBreadcrumb} ({totalCount})

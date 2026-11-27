@@ -2,164 +2,115 @@ import {
   CAPABILITIES,
   CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
-  CompetitorProduct,
+  type CompetitorProduct,
+  type LocalizedText,
   M365_SKUS,
   RELATIONSHIP_LABELS,
-  SupportLevel,
 } from "@/data/catalog";
-import {
-  ALL_SUB_FEATURES,
-  evaluateCompetitorOnSubFeature,
-} from "@/data/subfeatures";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import { getProductEvidenceNodes, getProductFeatureEvidence } from "@/lib/product-feature-evidence";
 
-export interface ComparisonSubFeatureRow {
-  id: string;
-  nameTr: string;
-  nameEn: string;
-  servicePlanCode?: string;
-  subcategoryTr: string;
-  subcategoryEn: string;
-  provenance: string;
-  competitorLevel: SupportLevel;
-  competitorNoteTr: string;
-  competitorNoteEn: string;
-  bpLevel: SupportLevel;
-  e3Level: SupportLevel;
-  e5Level: SupportLevel;
-  addonUnlockText: string;
-  microsoftDocUrl: string;
-}
-
-export interface ComparisonPageModel {
-  slug: string;
-  competitor: CompetitorProduct;
-  categoryLabelEn: string;
-  categoryLabelTr: string;
-  relationshipLabelEn: string;
-  relationshipLabelTr: string;
-  counterpartSkuName: string;
-  counterpartPriceUsd: number | null;
-  relevantCapabilities: {
-    id: string;
-    nameEn: string;
-    nameTr: string;
-    descriptionEn: string;
-    competitorLevel: SupportLevel;
-    competitorNoteEn: string;
-    competitorNoteTr: string;
-    competitorCitationUrl: string;
-    e3Level: SupportLevel;
-    e3NoteEn: string;
-    e3NoteTr: string;
-    e5Level: SupportLevel;
-    e5NoteEn: string;
-    e5NoteTr: string;
-    addonOrSuiteLevel: SupportLevel;
-    microsoftCitationUrl: string;
-  }[];
-  relevantSubFeatures: ComparisonSubFeatureRow[];
-  faqItems: { question: string; answer: string }[];
-}
+export type ComparisonPageModel = NonNullable<ReturnType<typeof buildComparisonModelBySlug>>;
 
 export function getComparisonSlug(comp: CompetitorProduct): string {
-  return `${comp.id}-vs-microsoft-365`;
+  return comp.id + "-vs-microsoft-365";
 }
 
 export function getAllComparisonSlugs(): { slug: string }[] {
-  return COMPETITOR_PRODUCTS.map((comp) => ({
-    slug: getComparisonSlug(comp),
-  }));
+  return COMPETITOR_PRODUCTS.map((comp) => ({ slug: getComparisonSlug(comp) }));
 }
 
-export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | null {
+export function buildComparisonModelBySlug(slug: string) {
   const comp = COMPETITOR_PRODUCTS.find((c) => getComparisonSlug(c) === slug);
   if (!comp) return null;
 
-  const counterpartSku = M365_SKUS.find((s) => s.id === comp.overlapsM365Suite) || null;
-
-  const relevantCapObjs = CAPABILITIES.filter(
-    (cap) => Boolean(comp.capabilities[cap.id]) || cap.category === comp.category
+  const counterpart = M365_SKUS.find((sku) => sku.id === comp.overlapsM365Suite);
+  const counterpartSkuName = counterpart ? counterpart.name + " [" + counterpart.officialStringId + "]" : null;
+  const evidenceNodes = getProductEvidenceNodes(comp.id);
+  const evidencedParents = new Set(ALL_SUB_FEATURES
+    .filter((row) => row.ontologyId && evidenceNodes.has(row.ontologyId))
+    .map((row) => row.parentCapabilityId));
+  const relevantCapObjs = CAPABILITIES.filter((cap) =>
+    Boolean(comp.capabilities[cap.id]) || cap.category === comp.category || evidencedParents.has(cap.id)
   );
 
-  const relevantCaps = relevantCapObjs.map((cap) => {
-    const cEntry = comp.capabilities[cap.id];
+  const relevantCapabilities = relevantCapObjs.map((cap) => {
+    const entry = comp.capabilities[cap.id];
     const e3 = cap.skuSupport["m365-e3"];
     const e5 = cap.skuSupport["m365-e5"];
-    const suite =
-      (comp.overlapsM365Suite && cap.skuSupport[comp.overlapsM365Suite]) ||
-      cap.skuSupport["purview-suite"] ||
-      cap.skuSupport["intune-suite"] ||
-      e5;
-
+    const suiteId = [comp.overlapsM365Suite, "purview-suite", "intune-suite", "m365-e5"]
+      .find((id) => cap.skuSupport[id]);
+    const suite = suiteId ? cap.skuSupport[suiteId] : undefined;
     return {
       id: cap.id,
-      nameEn: cap.name.en,
-      nameTr: cap.name.tr,
-      descriptionEn: cap.description.en,
-      competitorLevel: cEntry?.level || "none",
-      competitorNoteEn:
-        cEntry?.architectureNote.en || "Outside primary scope of this product.",
-      competitorNoteTr:
-        cEntry?.architectureNote.tr || "Bu ürünün birincil kapsam alanı dışındadır.",
-      competitorCitationUrl: cEntry?.citationUrl || comp.officialUrl,
-      e3Level: e3?.level || "none",
-      e3NoteEn: e3?.note.en || "Not included in M365 E3.",
-      e3NoteTr: e3?.note.tr || "M365 E3 paketinde dahil değildir.",
-      e5Level: e5?.level || "none",
-      e5NoteEn: e5?.note.en || "Not included in M365 E5.",
-      e5NoteTr: e5?.note.tr || "M365 E5 paketinde dahil değildir.",
-      addonOrSuiteLevel: suite?.level || "none",
-      microsoftCitationUrl:
-        suite?.citationUrl || e5?.citationUrl || "https://learn.microsoft.com/",
+      name: cap.name,
+      competitorLevel: entry?.level ?? ("unverified" as const),
+      competitorNote: entry?.architectureNote ?? null,
+      competitorCitationUrl: entry?.citationUrl ?? null,
+      e3Level: e3?.level ?? ("unverified" as const),
+      e3Note: e3?.note ?? null,
+      e3CitationUrl: e3?.citationUrl ?? null,
+      addonOrSuiteLevel: suite?.level ?? ("unverified" as const),
+      addonOrSuiteNote: suite?.note ?? null,
+      addonOrSuiteName: M365_SKUS.find((sku) => sku.id === suiteId)?.name ?? null,
+      microsoftCitationUrl: suite?.citationUrl ?? e5?.citationUrl ?? null,
     };
   });
 
-  const relevantCapIds = new Set(relevantCapObjs.map((c) => c.id));
-  const relevantSubFeatures: ComparisonSubFeatureRow[] = ALL_SUB_FEATURES.filter((sf) =>
-    relevantCapIds.has(sf.parentCapabilityId)
-  ).map((sf) => {
-    const compEvalTr = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
-    const compEvalEn = evaluateCompetitorOnSubFeature(sf, comp.id, "en");
-    const addonNames = Array.from(
-      new Set(
-        sf.unlockedByAddons
-          .map((aid) => M365_SKUS.find((s) => s.id === aid)?.shortName)
-          .filter(Boolean)
-      )
-    ).join(" / ");
+  const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
+  const relevantSubFeatures = ALL_SUB_FEATURES.filter((row) => relevantCapIds.has(row.parentCapabilityId))
+    .map((row) => {
+      const evidence = getProductFeatureEvidence(comp.id, row.ontologyId);
+      const addons = row.unlockedByAddons.map((id) => M365_SKUS.find((sku) => sku.id === id)?.shortName)
+        .filter(Boolean);
+      return {
+        id: row.id,
+        nameTr: row.name.tr,
+        nameEn: row.name.en,
+        servicePlanCode: row.servicePlanCode,
+        subcategoryTr: row.subcategory?.tr ?? "Lisans Karar Noktaları",
+        subcategoryEn: row.subcategory?.en ?? "Licensing Decision Points",
+        competitorLevel: evidence.level,
+        competitorFact: evidence.fact,
+        bpLevel: row.basePlanSupport["m365-bp"] ?? ("none" as const),
+        e3Level: row.basePlanSupport["m365-e3"] ?? ("none" as const),
+        e5Level: row.basePlanSupport["m365-e5"] ?? ("none" as const),
+        addonNames: [...new Set(addons)].join(" / "),
+        separateSku: row.separateSku,
+        microsoftDocUrl: row.microsoftDocUrl,
+      };
+    });
 
-    return {
-      id: sf.id,
-      nameTr: sf.name.tr,
-      nameEn: sf.name.en,
-      servicePlanCode: sf.servicePlanCode,
-      subcategoryTr: sf.subcategory?.tr ?? "Lisans Karar Noktaları",
-      subcategoryEn: sf.subcategory?.en ?? "Licensing Decision Points",
-      provenance: sf.provenance ?? "curated",
-      competitorLevel: compEvalTr.level,
-      competitorNoteTr: compEvalTr.note,
-      competitorNoteEn: compEvalEn.note,
-      bpLevel: sf.basePlanSupport["m365-bp"] ?? "none",
-      e3Level: sf.basePlanSupport["m365-e3"] ?? "none",
-      e5Level: sf.basePlanSupport["m365-e5"] ?? "none",
-      addonUnlockText:
-        addonNames || (sf.separateSku ? `Ayrı Lisans: ${sf.separateSku.tr}` : "—"),
-      microsoftDocUrl: sf.microsoftDocUrl,
-    };
-  });
-
-  const faqItems = [
+  const featured = relevantSubFeatures.find((row) => row.competitorFact && row.competitorLevel !== "unverified")
+    ?? relevantSubFeatures.find((row) => row.competitorFact);
+  const fact = featured?.competitorFact;
+  const faqItems: { question: LocalizedText; answer: LocalizedText; source?: string }[] = [
     {
-      question: `Does Microsoft 365 E3 or E5 replace ${comp.vendor} ${comp.productName}?`,
-      answer: `${comp.productName} is classified as "${
-        RELATIONSHIP_LABELS[comp.relationship].en
-      }". ${comp.partnerPitchBrief.en}`,
+      question: {
+        en: fact && featured ? "What does the source say about " + comp.productName + " and " + featured.nameEn + "?"
+          : "What does this comparison cover for " + comp.productName + "?",
+        tr: fact && featured ? comp.productName + " ve " + featured.nameTr + " için kaynak neyi belgeliyor?"
+          : comp.productName + " karşılaştırması neyi kapsıyor?",
+      },
+      answer: fact && featured ? {
+        en: fact.factSummaryEn + (featured.competitorLevel === "unverified" ? " Support for this exact feature remains unverified." : ""),
+        tr: fact.factSummaryTr + (featured.competitorLevel === "unverified" ? " Bu özelliğe özgü destek doğrulanmış değil." : ""),
+      } : comp.summary,
+      source: fact?.officialSourceUrl ?? comp.officialUrl,
     },
     {
-      question: `Which Microsoft 365 license or add-on overlaps with ${comp.productName}?`,
-      answer: counterpartSku
-        ? `The primary Microsoft licensing counterpart is ${counterpartSku.name} [${counterpartSku.officialStringId}]. Organizations retaining ${comp.productName} should align per-persona base and add-on assignments to avoid duplicate capability licensing.`
-        : `${comp.productName} addresses capabilities not bundled inside standard M365 E3/E5/E7 per-user licenses, acting as a complementary ecosystem integration rather than a duplicate SKU.`,
+      question: {
+        en: "Which Microsoft 365 SKU is mapped for " + comp.productName + "?",
+        tr: comp.productName + " için hangi Microsoft 365 SKU’su eşleniyor?",
+      },
+      answer: counterpartSkuName ? {
+        en: "The catalog maps " + comp.productName + " to " + counterpartSkuName + ". Use the feature rows to verify overlap.",
+        tr: "Katalog, " + comp.productName + " için " + counterpartSkuName + " eşlemesini gösterir. Örtüşmeyi özellik satırlarından doğrulayın.",
+      } : {
+        en: "The catalog has no direct Microsoft 365 SKU mapping for " + comp.productName + ". Review the relevant features and prerequisites individually.",
+        tr: "Katalogda " + comp.productName + " için doğrudan Microsoft 365 SKU eşlemesi yok. Özellikleri ve önkoşulları ayrı ayrı inceleyin.",
+      },
+      source: counterpart?.officialDocUrl,
     },
   ];
 
@@ -170,12 +121,12 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
     categoryLabelTr: CATEGORY_LABELS[comp.category].tr,
     relationshipLabelEn: RELATIONSHIP_LABELS[comp.relationship].en,
     relationshipLabelTr: RELATIONSHIP_LABELS[comp.relationship].tr,
-    counterpartSkuName: counterpartSku
-      ? `${counterpartSku.name} [${counterpartSku.officialStringId}]`
-      : "Tamamlayıcı Ürün (Doğrudan Çakışan M365 Paketi Yok)",
-    counterpartPriceUsd: null,
-    relevantCapabilities: relevantCaps,
+    counterpartSkuName,
+    relevantCapabilities,
     relevantSubFeatures,
     faqItems,
+    metadataTitle: comp.productName + " vs " + (counterpart?.name ?? "Microsoft 365"),
+    metadataDescription: comp.summary.en + " Compare " + (featured?.nameEn ?? CATEGORY_LABELS[comp.category].en) +
+      " with " + (counterpart?.name ?? "Microsoft 365") + " and review the supporting sources.",
   };
 }
