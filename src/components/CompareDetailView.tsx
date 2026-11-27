@@ -166,9 +166,9 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           <span className={`status-tag ${sf.competitorLevel}`}>
                             {formatBadge(sf.competitorLevel)}
                           </span>
-                          {isTr && (
+                          {(isTr ? sf.competitorNoteTr : sf.competitorNoteEn) && (
                             <span className="cell-note-preview">
-                              {sf.competitorNoteTr}
+                              {isTr ? sf.competitorNoteTr : sf.competitorNoteEn}
                             </span>
                           )}
                         </td>

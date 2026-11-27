@@ -2512,18 +2512,22 @@ export default function LicensingWorkbench({
                                                               ? locale === "tr"
                                                                 ? "◐ Kısmi"
                                                                 : "◐ Partial"
-                                                              : "— Yok"}
+                                                              : locale === "tr"
+                                                              ? "— Yok"
+                                                              : "— None"}
                                                           </span>
-                                                          <div
-                                                            style={{
-                                                              fontSize: "0.69rem",
-                                                              color:
-                                                                "var(--ink-secondary)",
-                                                              marginTop: "0.18rem",
-                                                            }}
-                                                          >
-                                                            {compEval.note}
-                                                          </div>
+                                                          {compEval.note && (
+                                                            <div
+                                                              style={{
+                                                                fontSize: "0.69rem",
+                                                                color:
+                                                                  "var(--ink-secondary)",
+                                                                marginTop: "0.18rem",
+                                                              }}
+                                                            >
+                                                              {compEval.note}
+                                                            </div>
+                                                          )}
                                                         </td>
                                                       )}
                                                       {activePlanColumns.map((col) => {
@@ -2642,15 +2646,19 @@ export default function LicensingWorkbench({
                                           ? compCapDetail.architectureNote[locale]
                                           : selectedComp.partnerPitchBrief[locale]}
                                       </p>
-                                      <p
-                                        className="v3-expand-note"
-                                        style={{
-                                          fontWeight: 600,
-                                          color: "var(--ink-primary)",
-                                        }}
-                                      >
-                                        {selectedComp.partnerPitchBrief[locale]}
-                                      </p>
+                                      {compCapDetail &&
+                                        compCapDetail.architectureNote[locale] !==
+                                          selectedComp.partnerPitchBrief[locale] && (
+                                          <p
+                                            className="v3-expand-note"
+                                            style={{
+                                              fontWeight: 600,
+                                              color: "var(--ink-primary)",
+                                            }}
+                                          >
+                                            {selectedComp.partnerPitchBrief[locale]}
+                                          </p>
+                                        )}
                                       <div className="v3-expand-links">
                                         <a
                                           href={

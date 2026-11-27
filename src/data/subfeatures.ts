@@ -1347,23 +1347,20 @@ export function evaluateCompetitorOnSubFeature(
   if (parentCap) {
     return {
       level: parentCap.level,
-      note: parentCap.architectureNote[locale],
+      note: "",
     };
   }
 
   if (comp.category === "backup_continuity" && sub.parentCapabilityId === "backup-immutable-pitr") {
     return {
       level: "full",
-      note: comp.summary[locale],
+      note: "",
     };
   }
 
   return {
     level: "none",
-    note:
-      locale === "tr"
-        ? "Bu alt yetenek ürünün birincil kapsamı dışındadır."
-        : "Outside primary scope of this product.",
+    note: "",
   };
 }
 

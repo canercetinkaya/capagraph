@@ -22,6 +22,7 @@ export interface ComparisonSubFeatureRow {
   provenance: string;
   competitorLevel: SupportLevel;
   competitorNoteTr: string;
+  competitorNoteEn: string;
   bpLevel: SupportLevel;
   e3Level: SupportLevel;
   e5Level: SupportLevel;
@@ -117,7 +118,8 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
   const relevantSubFeatures: ComparisonSubFeatureRow[] = ALL_SUB_FEATURES.filter((sf) =>
     relevantCapIds.has(sf.parentCapabilityId)
   ).map((sf) => {
-    const compEval = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
+    const compEvalTr = evaluateCompetitorOnSubFeature(sf, comp.id, "tr");
+    const compEvalEn = evaluateCompetitorOnSubFeature(sf, comp.id, "en");
     const addonNames = Array.from(
       new Set(
         sf.unlockedByAddons
@@ -134,8 +136,9 @@ export function buildComparisonModelBySlug(slug: string): ComparisonPageModel | 
       subcategoryTr: sf.subcategory?.tr ?? "Lisans Karar Noktaları",
       subcategoryEn: sf.subcategory?.en ?? "Licensing Decision Points",
       provenance: sf.provenance ?? "curated",
-      competitorLevel: compEval.level,
-      competitorNoteTr: compEval.note,
+      competitorLevel: compEvalTr.level,
+      competitorNoteTr: compEvalTr.note,
+      competitorNoteEn: compEvalEn.note,
       bpLevel: sf.basePlanSupport["m365-bp"] ?? "none",
       e3Level: sf.basePlanSupport["m365-e3"] ?? "none",
       e5Level: sf.basePlanSupport["m365-e5"] ?? "none",
