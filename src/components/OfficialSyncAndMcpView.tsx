@@ -420,14 +420,20 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
                     </div>
                     <p className="rationale-text">{d.claimNote}</p>
                     <div className="citation-links">
-                      <a
-                        href={d.supportingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="doc-link"
-                      >
-                        {d.supportingUrl} ↗
-                      </a>
+                      {d.status === "resolved_updated" ? (
+                        <a
+                          href={d.supportingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="doc-link"
+                        >
+                          {d.supportingUrl} ↗
+                        </a>
+                      ) : (
+                        <code style={{ fontSize: "0.76rem", wordBreak: "break-all" }}>
+                          {d.supportingUrl}
+                        </code>
+                      )}
                     </div>
                   </div>
                 ))}

@@ -253,18 +253,21 @@ export async function POST(request: NextRequest) {
       }
 
       if (toolName === "solve_milp_license_mix") {
-        const personas: WorkforcePersona[] =
+        const rawPersonas: WorkforcePersona[] =
           Array.isArray(args.personas) && args.personas.length > 0
-            ? args.personas
+            ? args.personas.slice(0, 50).map((p: WorkforcePersona) => ({
+                ...p,
+                seats: Math.min(1_000_000, Math.max(0, Math.floor(Number(p?.seats) || 0))),
+              }))
             : SCENARIO_PRESETS[0].personas;
         const milpOut = solveMilpLicenseMix({
-          personas,
+          personas: rawPersonas,
           competitorSelections: (args.competitorSelections || {}) as Record<
             string,
             CompetitorAction
           >,
           requiredCapabilities: Array.isArray(args.requiredCapabilities)
-            ? args.requiredCapabilities
+            ? args.requiredCapabilities.slice(0, 100)
             : [],
         });
 
@@ -279,11 +282,14 @@ export async function POST(request: NextRequest) {
 
       if (toolName === "ask_capagraph_advisor") {
         const prompt = String(args.prompt || "").trim();
-        if (!prompt) {
+        if (!prompt || prompt.length > 4000) {
           return NextResponse.json({
             jsonrpc: "2.0",
             id,
-            error: { code: -32602, message: "Missing required argument: prompt" },
+            error: {
+              code: -32602,
+              message: "Argument 'prompt' is required and must be <= 4000 characters",
+            },
           });
         }
         const adv = analyzeNaturalLanguageAdvisory(
@@ -301,7 +307,14 @@ export async function POST(request: NextRequest) {
 
       if (toolName === "audit_graph_subscribed_skus") {
         const rawPayload = args.payload ?? SAMPLE_GRAPH_TENANTS[0].payload;
-        const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload);
+        if (typeof rawPayload === "string" && rawPayload.length > 262_144) {
+          return NextResponse.json({
+            jsonrpc: "2.0",
+            id,
+            error: { code: -32602, message: "Payload exceeds maximum size (256 KB)" },
+          });
+        }
+        const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload).slice(0, 500);
         let officialCatalog: OfficialSkuCatalogEntry[] = [];
         try {
           const raw = await fs.readFile(
@@ -327,23 +340,23 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({
         jsonrpc: "2.0",
         id,
-        error: { code: -32601, message: `Unknown tool: ${toolName}` },
+        error: { code: -32601, message: `Unknown tool: ${String(toolName).slice(0, 64)}` },
       });
     }
 
     return NextResponse.json({
       jsonrpc: "2.0",
       id,
-      error: { code: -32601, message: `Unsupported JSON-RPC method: ${method}` },
+      error: { code: -32601, message: `Unsupported JSON-RPC method: ${String(method).slice(0, 64)}` },
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       {
         jsonrpc: "2.0",
         id: null,
         error: {
           code: -32700,
-          message: err instanceof Error ? err.message : "Invalid JSON-RPC payload",
+          message: "Invalid JSON-RPC payload",
         },
       },
       { status: 400 }

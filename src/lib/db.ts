@@ -13,12 +13,13 @@ export function getPostgresPool(): Pool {
   if (!globalPool) {
     const connStr = process.env.DATABASE_URL as string;
     const isAzure = connStr.includes("postgres.database.azure.com");
+    const allowSelfSigned = process.env.PG_SSL_ALLOW_SELF_SIGNED === "true";
     globalPool = new Pool({
       connectionString: connStr,
       max: 10,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
-      ssl: isAzure ? { rejectUnauthorized: false } : undefined,
+      ssl: isAzure ? { rejectUnauthorized: !allowSelfSigned } : undefined,
     });
   }
   return globalPool;
@@ -55,12 +56,12 @@ export async function checkPostgresConnectivity(): Promise<{
       mode: "azure_postgresql_age_pgvector",
       latencyMs: Date.now() - start,
     };
-  } catch (err) {
+  } catch {
     return {
       configured: true,
       connected: false,
       mode: "precomputed_snapshot_fallback",
-      error: err instanceof Error ? err.message : "PostgreSQL connection failed",
+      error: "PostgreSQL connection unavailable",
     };
   }
 }

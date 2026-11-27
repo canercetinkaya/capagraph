@@ -7,8 +7,39 @@ import {
   sendGraphMail,
 } from "@/lib/mail";
 import { buildContactEmails } from "@/lib/email-templates";
+import {
+  checkRateLimit,
+  getClientIp,
+  isAllowedOrigin,
+  sanitizeHeaderLine,
+} from "@/lib/security";
+
+const ALLOWED_TOPICS = new Set([
+  "general",
+  "enterprise",
+  "correction",
+  "partnership",
+  "api",
+  "licensing",
+]);
 
 export async function POST(req: NextRequest) {
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden cross-origin request." },
+      { status: 403 }
+    );
+  }
+
+  const clientIp = getClientIp(req);
+  const ipLimit = checkRateLimit(`contact:ip:${clientIp}`, 4, 10 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many contact submissions. Please wait before retrying." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = (await req.json()) as {
       name?: string;
@@ -19,12 +50,13 @@ export async function POST(req: NextRequest) {
       locale?: string;
     };
 
-    const name = (body.name || "").trim().slice(0, 160);
-    const email = (body.email || "").trim().toLowerCase();
-    const company = (body.company || "").trim().slice(0, 200);
-    const topic = (body.topic || "general").trim().slice(0, 64);
-    const message = (body.message || "").trim().slice(0, 4000);
-    const locale = (body.locale || "en").trim().slice(0, 8);
+    const name = sanitizeHeaderLine(String(body.name || ""), 160);
+    const email = String(body.email || "").trim().toLowerCase();
+    const company = sanitizeHeaderLine(String(body.company || ""), 200);
+    const rawTopic = sanitizeHeaderLine(String(body.topic || "general"), 64).toLowerCase();
+    const topic = ALLOWED_TOPICS.has(rawTopic) ? rawTopic : "general";
+    const message = String(body.message || "").trim().slice(0, 4000);
+    const locale = body.locale === "tr" ? "tr" : "en";
 
     if (name.length < 2 || !isValidEmailAddress(email) || message.length < 8) {
       return NextResponse.json(
@@ -36,6 +68,20 @@ export async function POST(req: NextRequest) {
               : "Please enter your name, a valid email address, and a message (at least 8 characters).",
         },
         { status: 400 }
+      );
+    }
+
+    const emailLimit = checkRateLimit(`contact:email:${email}`, 2, 60 * 60 * 1000);
+    if (!emailLimit.allowed) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            locale === "tr"
+              ? "Bu e-posta adresinden kısa süre önce mesaj iletildi. Lütfen daha sonra tekrar deneyin."
+              : "An inquiry from this email address was recently received. Please try again later.",
+        },
+        { status: 429, headers: { "Retry-After": String(emailLimit.retryAfterSec) } }
       );
     }
 
@@ -96,12 +142,9 @@ export async function POST(req: NextRequest) {
           ? "Your message has been sent to hello@capagraph.com and a confirmation email is on its way."
           : "Your inquiry has been recorded. Email routing to hello@capagraph.com activates once Graph credentials are set.",
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      {
-        ok: false,
-        error: err instanceof Error ? err.message : "Contact submission failed",
-      },
+      { ok: false, error: "Contact submission failed." },
       { status: 500 }
     );
   }

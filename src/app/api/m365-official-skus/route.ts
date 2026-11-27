@@ -40,9 +40,9 @@ async function loadCatalog(): Promise<OfficialCatalogPayload> {
 export async function GET(request: NextRequest) {
   try {
     const catalog = await loadCatalog();
-    const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
-    const compareA = (request.nextUrl.searchParams.get("skuA") || "").trim();
-    const compareB = (request.nextUrl.searchParams.get("skuB") || "").trim();
+    const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase().slice(0, 120);
+    const compareA = (request.nextUrl.searchParams.get("skuA") || "").trim().slice(0, 120);
+    const compareB = (request.nextUrl.searchParams.get("skuB") || "").trim().slice(0, 120);
     const limit = Math.min(40, Math.max(5, Number(request.nextUrl.searchParams.get("limit")) || 20));
 
     let matched = catalog.skus;
@@ -85,9 +85,9 @@ export async function GET(request: NextRequest) {
       results: matched.slice(0, limit),
       diffComparison,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load official SKU catalog" },
+      { error: "Failed to load official SKU catalog" },
       { status: 500 }
     );
   }

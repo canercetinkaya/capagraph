@@ -20,6 +20,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from lib.safe_http import redact_secrets  # noqa: E402
+
 LEDGER_FILE = ROOT / "db" / "autonomous_sync_ledger.json"
 
 
@@ -33,7 +37,10 @@ def _run_step(name: str, cmd: list[str]) -> dict:
     )
     elapsed = round(time.time() - t0, 2)
     ok = proc.returncode == 0
-    tail = (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-4:]
+    raw_lines = proc.stdout.strip().splitlines()
+    if not ok and proc.stderr.strip():
+        raw_lines.extend(proc.stderr.strip().splitlines()[-2:])
+    tail = [redact_secrets(line)[:300] for line in raw_lines[-4:]]
     print(f"[{'PASS' if ok else 'FAIL'}] {name} ({elapsed}s)")
     for line in tail:
         print(f"    {line}")

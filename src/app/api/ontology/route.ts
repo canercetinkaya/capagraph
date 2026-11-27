@@ -45,8 +45,8 @@ async function loadOntology(): Promise<OntologyPayload> {
 export async function GET(request: NextRequest) {
   try {
     const ontology = await loadOntology();
-    const domain = (request.nextUrl.searchParams.get("domain") || "").trim();
-    const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase();
+    const domain = (request.nextUrl.searchParams.get("domain") || "").trim().slice(0, 64);
+    const q = (request.nextUrl.searchParams.get("q") || "").trim().toLowerCase().slice(0, 120);
 
     const filtered = ontology.nodes.filter((n) => {
       if (domain && domain !== "all" && n.domain !== domain) return false;
@@ -67,9 +67,9 @@ export async function GET(request: NextRequest) {
       matchedCount: filtered.length,
       nodes: filtered.slice(0, 60),
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load Capagraph Ontology v1" },
+      { error: "Failed to load Capagraph Ontology v1" },
       { status: 500 }
     );
   }

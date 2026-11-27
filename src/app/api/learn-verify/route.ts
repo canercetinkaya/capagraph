@@ -10,7 +10,7 @@ export interface OfficialLearnHit {
 }
 
 export async function GET(request: NextRequest) {
-  const query = request.nextUrl.searchParams.get("q")?.trim() || "";
+  const query = (request.nextUrl.searchParams.get("q")?.trim() || "").slice(0, 160);
 
   let snapshot = null;
   try {
@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
       )}&locale=en-us&$top=6`;
       const res = await fetch(apiUrl, {
         headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) {
         throw new Error(`Microsoft Learn API HTTP ${res.status}`);
@@ -49,8 +50,8 @@ export async function GET(request: NextRequest) {
           description: String(item.description || ""),
           lastUpdatedDate: item.lastUpdatedDate ? String(item.lastUpdatedDate) : undefined,
         }));
-    } catch (err) {
-      liveError = err instanceof Error ? err.message : "Live Microsoft Learn query failed";
+    } catch {
+      liveError = "Live Microsoft Learn query temporarily unavailable";
     }
   }
 

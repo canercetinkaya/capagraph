@@ -4,12 +4,26 @@ import path from "path";
 import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
 import { ensureMailTables, getMailConfig, sendGraphMail } from "@/lib/mail";
 import { buildDigestNewsletterEmail } from "@/lib/email-templates";
+import {
+  checkRateLimit,
+  getClientIp,
+  verifySecretConstantTime,
+} from "@/lib/security";
 
 export async function POST(req: NextRequest) {
+  const clientIp = getClientIp(req);
+  const ipLimit = checkRateLimit(`newsletter-dispatch:ip:${clientIp}`, 5, 15 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many dispatch attempts." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+
   const secret = (process.env.ADMIN_DISPATCH_SECRET || "").trim();
   const provided = (req.headers.get("x-capagraph-dispatch-secret") || "").trim();
 
-  if (!secret || provided !== secret) {
+  if (!verifySecretConstantTime(provided, secret)) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized dispatch request." },
       { status: 401 }
@@ -125,9 +139,9 @@ export async function POST(req: NextRequest) {
       queued: queuedCount,
       errors: errorCount,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { ok: false, error: err instanceof Error ? err.message : "Dispatch error" },
+      { ok: false, error: "Newsletter dispatch failed." },
       { status: 500 }
     );
   }
