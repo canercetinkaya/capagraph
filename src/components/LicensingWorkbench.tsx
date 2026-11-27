@@ -39,6 +39,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import TenantCsvAuditPanel from "@/components/TenantCsvAuditPanel";
 import ExecutiveDecisionBriefPanel from "@/components/ExecutiveDecisionBriefPanel";
 import AddonEligibilityMatrix from "@/components/AddonEligibilityMatrix";
+import { useTabs } from "@/lib/use-tabs";
 
 interface MatrixSectionGroup {
   id: string;
@@ -616,7 +617,7 @@ export default function LicensingWorkbench({
   mode?: "reference" | "planner";
 }) {
   const isPlanner = mode === "planner";
-  const { dataLocale: locale } = useLocale();
+  const { dataLocale: locale, t } = useLocale();
 
   const [officeSeats, setOfficeSeats] = useState<number>(250);
   const [frontlineSeats, setFrontlineSeats] = useState<number>(0);
@@ -657,6 +658,7 @@ export default function LicensingWorkbench({
   const [activeMatrixView, setActiveMatrixView] = useState<"capabilities" | "addons">(
     "capabilities"
   );
+  const matrixTabs = useTabs(activeMatrixView, setActiveMatrixView);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [showAssistant, setShowAssistant] = useState<boolean>(false);
   const [magicPrompt, setMagicPrompt] = useState<string>("");
@@ -1839,15 +1841,18 @@ export default function LicensingWorkbench({
 
         {/* v8.0 ULTRA-CLEAN 2-TAB MATRIX SWITCH: CAPABILITIES (196) | ADD-ON MATRIX (54) */}
         <div className="v8-view-switch-bar">
-          <div className="v8-segmented-tabs" role="tablist" aria-label="Matris Görünümü">
+          <div
+            className="v8-segmented-tabs"
+            role="tablist"
+            aria-label={t.accessibility.matrixView}
+            {...matrixTabs.tabListProps}
+          >
             <button
               type="button"
-              role="tab"
-              aria-selected={activeMatrixView === "capabilities"}
+              {...matrixTabs.tabProps("capabilities")}
               className={`v8-seg-tab ${
                 activeMatrixView === "capabilities" ? "active" : ""
               }`}
-              onClick={() => setActiveMatrixView("capabilities")}
             >
               {locale === "tr"
                 ? `Yetenek Matrisi (${totalAtomicCount})`
@@ -1855,10 +1860,8 @@ export default function LicensingWorkbench({
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={activeMatrixView === "addons"}
+              {...matrixTabs.tabProps("addons")}
               className={`v8-seg-tab ${activeMatrixView === "addons" ? "active" : ""}`}
-              onClick={() => setActiveMatrixView("addons")}
             >
               {locale === "tr"
                 ? "Eklenti (Add-on) Matrisi (54 SKU)"
@@ -1866,12 +1869,13 @@ export default function LicensingWorkbench({
             </button>
           </div>
 
-          <div className="v8-regime-seg" role="group" aria-label="Lisans Rejimi">
+          <div className="v8-regime-seg" role="group" aria-label={t.accessibility.licensingRegime}>
             {(["commercial", "eea", "education"] as LicensingRegime[]).map((regKey) => (
               <button
                 key={regKey}
                 type="button"
                 className={`v8-regime-btn ${regime === regKey ? "active" : ""}`}
+                aria-pressed={regime === regKey}
                 onClick={() => setRegime(regKey)}
               >
                 {REGIME_LABELS[regKey][locale]}
@@ -1881,10 +1885,10 @@ export default function LicensingWorkbench({
         </div>
 
         {/* MAIN INTERACTIVE MATRIX WITH FULL 196-CAPABILITY ATOMIC DRILLDOWN */}
-        {activeMatrixView === "capabilities" && (
+        {activeMatrixView === "capabilities" ? (
         <section
           className="v3-matrix-card v8-enter-card"
-          aria-label="Microsoft 365 Özellik, Alt-Yetenek ve Rakip Matrisi"
+          {...matrixTabs.panelProps("capabilities")}
         >
           {/* v8.0 Single-Row Calm Toolbar + Collapsible Filters Drawer */}
           <div className="v5-matrix-toolbar">
@@ -2064,7 +2068,7 @@ export default function LicensingWorkbench({
             )}
           </div>
 
-          <div className="v3-matrix-scroll">
+          <div className="v3-matrix-scroll" role="region" aria-label={t.nav.matrix} tabIndex={0}>
             <table className="v3-unified-table">
               <thead>
                 <tr>
@@ -2749,11 +2753,13 @@ export default function LicensingWorkbench({
             </table>
           </div>
         </section>
+        ) : (
+          <div {...matrixTabs.panelProps("capabilities")} />
         )}
 
         {/* FULL 54-SKU OFFICIAL MICROSOFT 365 ADD-ON ELIGIBILITY & PREREQUISITE MATRIX */}
-        {activeMatrixView === "addons" && (
-          <div className="v8-enter-card">
+        {activeMatrixView === "addons" ? (
+          <div className="v8-enter-card" {...matrixTabs.panelProps("addons")}>
             <AddonEligibilityMatrix
               locale={locale}
               licensingRegime={regime}
@@ -2763,6 +2769,8 @@ export default function LicensingWorkbench({
               recommendedAddonIds={recommendedAddonIds}
             />
           </div>
+        ) : (
+          <div {...matrixTabs.panelProps("addons")} />
         )}
 
         <footer
