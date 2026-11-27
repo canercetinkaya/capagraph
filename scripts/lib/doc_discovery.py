@@ -30,7 +30,7 @@ SKIP_PATH_FRAGMENTS = (
     "/cart", "/checkout", "/contact", "/careers", "/jobs", "/press",
     "/newsroom", "/investors", "/legal", "/privacy", "/terms", "/cookie",
     "/status", "/community", "/forum", "/thread/", "/events", "/webinars/",
-    "/blog/", "/podcast", "/video", "/demo", "/trial", "/download",
+    "/blog/", "/podcast", "/video", "/demo", "/trial", "/download", "/tags/", "/tag/",
     ".pdf", ".zip", ".png", ".jpg", ".jpeg", ".svg", ".gif", ".mp4", ".exe", ".dmg",
 )
 
@@ -70,19 +70,20 @@ def extract_candidate_links(
     scored: dict[str, tuple[int, str]] = {}
     for href, anchor_html in HREF_RE.findall(raw_html):
         href = href.strip()
-        if not href or href.startswith(("mailto:", "javascript:", "tel:")):
+        if not href or href.startswith(("mailto:", "javascript:", "tel:")) or any(c in href for c in ("\r", "\n", "\t")):
             continue
         resolved = urllib.parse.urljoin(base_url, href)
         parsed = urllib.parse.urlparse(resolved)
         if parsed.scheme != "https" or parsed.netloc not in allowed_hosts:
             continue
+        safe_path = urllib.parse.quote(parsed.path, safe="/:@!$&'()*+,;=-._~%")
         # Strip fragment and noisy tracking query params while preserving meaningful ?hl=en
         clean_query = ""
         if parsed.query:
             qs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
             kept = [(k, v) for k, v in qs if k.lower() in {"hl", "id", "article", "doc"}]
             clean_query = urllib.parse.urlencode(kept)
-        clean_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path, "", clean_query, ""))
+        clean_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, safe_path, "", clean_query, ""))
         if clean_url in existing_urls or clean_url == base_url:
             continue
 

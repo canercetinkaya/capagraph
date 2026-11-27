@@ -14,6 +14,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import html
+import http.client
 import json
 import re
 import sys
@@ -82,7 +83,7 @@ def check_live_robots_txt(url: str, user_agent: str = "CapagraphBot/1.0") -> boo
         return rp.can_fetch(user_agent, url)
     except urllib.error.HTTPError as exc:
         return exc.code in (404, 410)
-    except OSError:
+    except (OSError, ValueError, http.client.HTTPException):
         return False
 
 
@@ -170,7 +171,7 @@ def _fetch_single_official_source(
         }
     except PolicyViolationError as exc:
         return {"url": url, "ok": False, "reason": str(exc)}
-    except OSError as exc:
+    except (OSError, ValueError, http.client.HTTPException) as exc:
         if isinstance(exc, urllib.error.HTTPError) and exc.code in (404, 410):
             return {"url": url, "ok": False, "reason": "source_removed"}
         # An unavailable response can retain the last hash, never a fresh verification timestamp.
