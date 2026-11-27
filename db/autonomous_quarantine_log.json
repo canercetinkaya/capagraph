@@ -1,100 +1,70 @@
 {
-  "updatedAt": "2026-11-27T14:45:09.885758+00:00",
-  "quarantinedCount": 16,
+  "updatedAt": "2026-11-27T15:18:15.234555+00:00",
+  "quarantinedCount": 9,
   "items": [
+    {
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/key-features-9",
+      "reason": "claim-not-verified",
+      "count": 7,
+      "extractedClaims": 7,
+      "preCriticRejected": 7,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "anydesk-enterprise",
+      "officialSourceUrl": "https://support.anydesk.com/knowledge/unattended-access",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "tableau-cloud",
+      "officialSourceUrl": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "citrix-daas",
+      "officialSourceUrl": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
+      "reason": "claim-not-verified",
+      "count": 6,
+      "extractedClaims": 8,
+      "preCriticRejected": 6,
+      "criticReviewed": 2,
+      "criticRejected": 0
+    },
     {
       "productId": "cyberark-pam",
       "officialSourceUrl": "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "officialSourceUrl": "https://www.proofpoint.com/us/products/email-protection",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 4,
-      "preCriticRejected": 2,
-      "criticReviewed": 2,
-      "criticRejected": 1
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "officialSourceUrl": "https://www.smartsheet.com/enterprise",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
     },
     {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "tableau-cloud",
-      "officialSourceUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "officialSourceUrl": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "sailpoint-iga",
-      "officialSourceUrl": "https://www.sailpoint.com/products/identity-security-cloud",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 3
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/products/data-loss-prevention",
-      "reason": "claim-not-verified",
-      "count": 6,
-      "extractedClaims": 6,
-      "preCriticRejected": 6,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "slack-pro",
-      "officialSourceUrl": "https://slack.com/pricing",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 4,
-      "preCriticRejected": 3,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/enterprise-protection/",
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 4,
@@ -103,63 +73,19 @@
       "criticRejected": 0
     },
     {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://www.jamf.com/products/jamf-pro/",
+      "productId": "cisco-webex-suite",
+      "capabilityNodeId": "collaboration_meetings.video_events.live_captions_translation",
+      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "reason": "conflicting-claims"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/en-us/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 4,
-      "preCriticRejected": 3,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "trendmicro-email",
-      "officialSourceUrl": "https://www.trendaisecurity.com/en-us/platform/email-security",
-      "reason": "claim-not-verified",
-      "count": 5,
-      "extractedClaims": 5,
-      "preCriticRejected": 5,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "officialSourceUrl": "https://zoom.us/pricing",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 8,
-      "preCriticRejected": 3,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "abnormal-email-security",
-      "officialSourceUrl": "https://abnormal.ai/platform/misdirected-email",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "abnormal-email-security",
-      "officialSourceUrl": "https://abnormal.ai/resources/data-sheets/inbound-email-security",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
       "criticRejected": 1
     }
   ]

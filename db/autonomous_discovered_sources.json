@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T14:43:11.723488+00:00",
-  "totalDiscoveredSources": 168,
+  "updatedAt": "2026-11-27T15:16:24.696493+00:00",
+  "totalDiscoveredSources": 169,
   "productsCovered": 46,
   "sources": [
     {
@@ -102,6 +102,14 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
+      "discoveredAt": "2026-11-27T15:16:24.695894+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
       "score": 29,
       "anchor": "Datasheet",
@@ -123,14 +131,6 @@
       "anchor": "Identity Threat Detection &amp; Response",
       "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
       "discoveredAt": "2026-11-27T13:27:26.450555+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/en-us/business/products/inquire/managed-detection-response-mdr-inquire",
-      "score": 20,
-      "anchor": "Contact us",
-      "discoveredFrom": "https://www.bitdefender.com/en-us/business/products/managed-detection-response-service",
-      "discoveredAt": "2026-11-27T13:44:49.923550+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -1051,6 +1051,14 @@
       "anchor": "",
       "discoveredFrom": "https://www.sentinelone.com/sitemap-resources.xml",
       "discoveredAt": "2026-11-27T14:43:11.723353+00:00"
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "url": "https://www.sentinelone.com/resources/datasheets/sentinelone-go-for-singularity-endpoint/",
+      "score": 5,
+      "anchor": "",
+      "discoveredFrom": "https://www.sentinelone.com/sitemap-resources.xml",
+      "discoveredAt": "2026-11-27T15:16:24.696330+00:00"
     },
     {
       "productId": "slack-pro",
