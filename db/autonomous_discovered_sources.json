@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27T23:40:47.916145+00:00",
-  "totalDiscoveredSources": 447,
+  "updatedAt": "2026-11-27T23:44:10.306316+00:00",
+  "totalDiscoveredSources": 460,
   "productsCovered": 54,
   "sources": [
     {
@@ -27,6 +27,14 @@
       "anchor": "Guide The Complete Cloud Email Security Guide How behavioral AI protects the full email attack surface.",
       "discoveredFrom": "https://abnormal.ai/platform/email-security",
       "discoveredAt": "2026-11-27T22:21:12.338055+00:00"
+    },
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/platform/account-takeover-protection",
+      "score": 13,
+      "anchor": "Remediate Account: Andrew Waters Sign out of all active sessions Block account access Trigger password reset Cancel Reme",
+      "discoveredFrom": "https://abnormal.ai/solutions/detect-qr-code-attacks",
+      "discoveredAt": "2026-11-27T23:44:10.304250+00:00"
     },
     {
       "productId": "abnormal-email-security",
@@ -77,14 +85,6 @@
       "discoveredAt": "2026-11-27T23:40:47.913506+00:00"
     },
     {
-      "productId": "abnormal-email-security",
-      "url": "https://abnormal.ai/resources/analyst-research/gartner-peer-insights-voice-of-the-customer-email-security",
-      "score": 9,
-      "anchor": "Analyst Research 2026 Gartner® Peer Insights™ Voice of the Customer for Email Security Abnormal is the only email securi",
-      "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
-      "discoveredAt": "2026-11-27T13:27:26.450588+00:00"
-    },
-    {
       "productId": "anthropic-claude-ent",
       "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
       "score": 10,
@@ -99,6 +99,30 @@
       "anchor": "fewer context windows and fewer lossy handoffs",
       "discoveredFrom": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
       "discoveredAt": "2026-11-27T23:40:47.913544+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/tool-search-tool",
+      "score": 25,
+      "anchor": "Tool Search Tool",
+      "discoveredFrom": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+      "discoveredAt": "2026-11-27T23:44:10.304269+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/install-as-app",
+      "score": 22,
+      "anchor": "Article Nov 24, 2026 Turn artifacts into Mac and Windows apps Open the artifacts you use every day like any other app, a",
+      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "discoveredAt": "2026-11-27T23:44:10.304282+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/agent-identity-access-model",
+      "score": 20,
+      "anchor": "holds the user’s access",
+      "discoveredFrom": "https://claude.com/resources/articles/building-always-on-agents",
+      "discoveredAt": "2026-11-27T23:44:10.304292+00:00"
     },
     {
       "productId": "anthropic-claude-ent",
@@ -126,43 +150,19 @@
     },
     {
       "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+      "url": "https://claude.com/resources/articles/new-in-claude-managed-agents",
       "score": 18,
-      "anchor": "Article Nov 23, 2026 Zero data retention with Enterprise Frontier Safeguards is now in beta Claude Platform",
-      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-      "discoveredAt": "2026-11-27T23:40:47.913456+00:00"
+      "anchor": "multiagent orchestration in Claude Managed Agents)",
+      "discoveredFrom": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+      "discoveredAt": "2026-11-27T23:44:10.304272+00:00"
     },
     {
       "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-      "score": 17,
-      "anchor": "72 indirect prompt injection scenarios ten times each against the versions of each agent publicly available as of July 1",
-      "discoveredFrom": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
-      "discoveredAt": "2026-11-27T22:35:59.528084+00:00"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills",
-      "score": 17,
-      "anchor": "verify work",
-      "discoveredFrom": "https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk",
-      "discoveredAt": "2026-11-27T23:40:47.913605+00:00"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/claude-code-desktop-redesign",
-      "score": 17,
-      "anchor": "desktop app",
-      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-      "discoveredAt": "2026-11-27T23:40:47.913488+00:00"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/building-always-on-agents",
-      "score": 16,
-      "anchor": "Article Nov 13, 2026 Building always-on agents Always-on agents run indefinitely, deciding how and when to act across ma",
-      "discoveredFrom": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
-      "discoveredAt": "2026-11-27T23:40:47.913448+00:00"
+      "url": "https://claude.com/resources/articles/preview-review-and-merge-with-claude-code",
+      "score": 18,
+      "anchor": "running local app servers in the preview pane",
+      "discoveredFrom": "https://claude.com/resources/articles/claude-code-desktop-redesign",
+      "discoveredAt": "2026-11-27T23:44:10.304300+00:00"
     },
     {
       "productId": "anydesk-enterprise",
@@ -262,6 +262,14 @@
     },
     {
       "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/incident-response/plans",
+      "score": 19,
+      "anchor": "See Plans",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection/incident-response",
+      "discoveredAt": "2026-11-27T23:44:10.304326+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
       "url": "https://www.barracuda.com/products/email-protection/spam-malware",
       "score": 19,
       "anchor": "Spam, Malware, and Advanced Threat Protection",
@@ -278,6 +286,30 @@
     },
     {
       "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/incident-response/schedule-a-demo",
+      "score": 15,
+      "anchor": "Get a Demo",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection/incident-response",
+      "discoveredAt": "2026-11-27T23:44:10.304328+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/application-protection/secure-app-delivery/plans",
+      "score": 14,
+      "anchor": "See Plans",
+      "discoveredFrom": "https://www.barracuda.com/products/application-protection/secure-app-delivery",
+      "discoveredAt": "2026-11-27T23:44:10.304360+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/domain-fraud-protection/plans",
+      "score": 14,
+      "anchor": "See Plans",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection/domain-fraud-protection",
+      "discoveredAt": "2026-11-27T23:44:10.304347+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
       "url": "https://www.barracuda.com/products/email-protection/spam-malware/plans",
       "score": 14,
       "anchor": "See Plans",
@@ -291,38 +323,6 @@
       "anchor": "Free Email Threat Scan",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection",
       "discoveredAt": "2026-11-27T23:40:47.912911+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/application-protection/secure-app-delivery",
-      "score": 11,
-      "anchor": "Secure App Delivery",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T23:40:47.912915+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/domain-fraud-protection",
-      "score": 11,
-      "anchor": "Domain Fraud Protection (DMARC)",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T23:40:47.912920+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-scan/schedule-email-threat-scan",
-      "score": 11,
-      "anchor": "Run my free scan",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T22:15:20.975630+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/solutions/13-email-threat-types",
-      "score": 11,
-      "anchor": "Top 13 Email Threat Types",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup",
-      "discoveredAt": "2026-11-27T22:15:20.975637+00:00"
     },
     {
       "productId": "beyondtrust-epm-pra",
@@ -390,19 +390,19 @@
     },
     {
       "productId": "beyondtrust-epm-pra",
-      "url": "https://www.beyondtrust.com/docs/privileged-remote-access/how-to/integrations/ic/index.htm",
+      "url": "https://docs.beyondtrust.com/insights/docs/privileged-remote-access",
       "score": 15,
-      "anchor": "Integration Client Guide",
-      "discoveredFrom": "https://docs.beyondtrust.com/bips/docs/pathfinder-secure-remote-access",
-      "discoveredAt": "2026-11-27T23:40:47.913696+00:00"
+      "anchor": "Identity Security Insights",
+      "discoveredFrom": "https://www.beyondtrust.com/docs/privileged-remote-access/how-to/integrations/ic/index.htm",
+      "discoveredAt": "2026-11-27T23:44:10.304446+00:00"
     },
     {
       "productId": "beyondtrust-epm-pra",
-      "url": "https://docs.beyondtrust.com/bips/docs/ps-sra-integration",
-      "score": 11,
-      "anchor": "Secure Remote Access Appliance | PS",
-      "discoveredFrom": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
-      "discoveredAt": "2026-11-27T23:40:47.913654+00:00"
+      "url": "https://www.beyondtrust.com/docs/privileged-remote-access/how-to/integrations/ic/$%7Blink%7D",
+      "score": 15,
+      "anchor": "View features and information for this release.",
+      "discoveredFrom": "https://www.beyondtrust.com/docs/privileged-remote-access/how-to/integrations/ic/index.htm",
+      "discoveredAt": "2026-11-27T23:44:10.304449+00:00"
     },
     {
       "productId": "bitdefender-gravityzone",
@@ -502,11 +502,27 @@
     },
     {
       "productId": "checkpoint-harmony-endpoint",
+      "url": "https://www.checkpoint.com/quantum/next-generation-firewall/small-business-firewall/",
+      "score": 21,
+      "anchor": "SMB Firewalls",
+      "discoveredFrom": "https://www.checkpoint.com/harmony/endpoint-security/",
+      "discoveredAt": "2026-11-27T23:44:10.303943+00:00"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
       "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Common-Topics/Threat-Hunting.htm",
       "score": 19,
       "anchor": "save a query as a bookmark",
       "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-POC-Guide/Topics-HEP-POC-Guide/Test_Plans_and_Resources.htm",
       "discoveredAt": "2026-11-27T15:27:44.219459+00:00"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/deploying-endpoint-security-client-terminal-server.html",
+      "score": 19,
+      "anchor": "Deploying the Endpoint Security Client on a Terminal Server / Remote Desktop Service",
+      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html",
+      "discoveredAt": "2026-11-27T23:44:10.304474+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -547,22 +563,6 @@
       "anchor": "Firefox on Windows",
       "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-brave-windows.html",
       "discoveredAt": "2026-11-27T22:15:20.976145+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-microsoft-edge-windows.html",
-      "score": 16,
-      "anchor": "Microsoft Edge on Windows",
-      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-brave-windows.html",
-      "discoveredAt": "2026-11-27T22:15:20.976150+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/enable-browser-extension-in-incognito-or-inprivate-mode.html",
-      "score": 16,
-      "anchor": "Enabling the Browser Extension on a Browser with Incognito or InPrivate Mode",
-      "discoveredFrom": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/browser-settings/disable-modes-on-firefox-windows.html",
-      "discoveredAt": "2026-11-27T22:18:11.277314+00:00"
     },
     {
       "productId": "cisco-duo-umbrella",
@@ -614,6 +614,22 @@
     },
     {
       "productId": "cisco-duo-umbrella",
+      "url": "https://duo.com/product/multi-factor-authentication-mfa/authentication-methods/duo-push",
+      "score": 20,
+      "anchor": "Bolster defenses Duo uses adaptive authentication to assess risk in real time, utilizing stronger security measures when",
+      "discoveredFrom": "https://duo.com/product/adaptive-access-policies",
+      "discoveredAt": "2026-11-27T23:44:10.304494+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "url": "https://duo.com/product/multi-factor-authentication-mfa/duo-mobile-app",
+      "score": 16,
+      "anchor": "User-friendly authentication With Duo’s mobile app, users can verify their identity in just a tap. It’s a smooth, low-ef",
+      "discoveredFrom": "https://duo.com/product/multi-factor-authentication-mfa",
+      "discoveredAt": "2026-11-27T23:44:10.304499+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
       "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
       "score": 16,
       "anchor": "Shadow IT Discovery &#038; App Blocking",
@@ -627,22 +643,6 @@
       "anchor": "Adaptive Access Policies",
       "discoveredFrom": "https://duo.com/editions-and-pricing",
       "discoveredAt": "2026-11-27T23:40:47.912947+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "url": "https://duo.com/product/identity-security-posture-management-ispm",
-      "score": 11,
-      "anchor": "Identity Security Posture Management (ISPM)",
-      "discoveredFrom": "https://duo.com/editions-and-pricing",
-      "discoveredAt": "2026-11-27T22:15:20.975650+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "url": "https://duo.com/product/multi-factor-authentication-mfa",
-      "score": 11,
-      "anchor": "Multi-Factor Authentication (MFA)",
-      "discoveredFrom": "https://duo.com/editions-and-pricing",
-      "discoveredAt": "2026-11-27T23:40:47.912951+00:00"
     },
     {
       "productId": "cisco-webex-suite",
@@ -670,6 +670,22 @@
     },
     {
       "productId": "cisco-webex-suite",
+      "url": "https://help.webex.com/ar-ae/article/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
+      "score": 14,
+      "anchor": "العربية",
+      "discoveredFrom": "https://help.webex.com/en-us/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
+      "discoveredAt": "2026-11-27T23:44:10.304516+00:00"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "url": "https://help.webex.com/ar-ae/article/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
+      "score": 14,
+      "anchor": "العربية",
+      "discoveredFrom": "https://help.webex.com/en-us/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
+      "discoveredAt": "2026-11-27T23:44:10.304541+00:00"
+    },
+    {
+      "productId": "cisco-webex-suite",
       "url": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
       "score": 14,
       "anchor": "العربية",
@@ -678,51 +694,35 @@
     },
     {
       "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/en-us/article/4pj83q",
-      "score": 11,
-      "anchor": "Set your meeting scheduling preferences",
-      "discoveredFrom": "https://help.webex.com/en-us/article/5geecr/Closed-captioning-on-Board,-Desk,-and-Room-Series",
-      "discoveredAt": "2026-11-27T22:18:11.277373+00:00"
+      "url": "https://help.webex.com/ar-ae/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
+      "score": 14,
+      "anchor": "العربية",
+      "discoveredFrom": "https://help.webex.com/en-us/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&gt",
+      "discoveredAt": "2026-11-27T23:44:10.304578+00:00"
     },
     {
       "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/en-us/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
-      "score": 11,
-      "anchor": "Learn more about Cisco Webex integration with archiving and DLP solutions.",
-      "discoveredFrom": "https://ebooks.cisco.com/story/propack/page/4",
-      "discoveredAt": "2026-11-27T23:40:47.913048+00:00"
+      "url": "https://help.webex.com/bg-bg/article/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
+      "score": 14,
+      "anchor": "Български",
+      "discoveredFrom": "https://help.webex.com/en-us/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
+      "discoveredAt": "2026-11-27T23:44:10.304518+00:00"
     },
     {
       "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/en-us/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
-      "score": 11,
-      "anchor": "Learn how to set a retention policy",
-      "discoveredFrom": "https://ebooks.cisco.com/story/propack/page/4",
-      "discoveredAt": "2026-11-27T23:40:47.913053+00:00"
+      "url": "https://help.webex.com/bg-bg/article/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
+      "score": 14,
+      "anchor": "Български",
+      "discoveredFrom": "https://help.webex.com/en-us/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
+      "discoveredAt": "2026-11-27T23:44:10.304544+00:00"
     },
     {
       "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/en-us/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&gt",
-      "score": 11,
-      "anchor": "Learn how to ensure regulatory compliance of Webex content.",
-      "discoveredFrom": "https://ebooks.cisco.com/story/propack/page/4",
-      "discoveredAt": "2026-11-27T23:40:47.913057+00:00"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "url": "https://www.cisco.com/site/us/en/partners/connect-with-a-partner/index.html",
-      "score": 11,
-      "anchor": "Meet our Partners",
-      "discoveredFrom": "https://www.cisco.com/c/en/us/support/docs/unified-communications/webex-calling/218377-configure-call-forwarding-selective-for.html",
-      "discoveredAt": "2026-11-27T23:40:47.912697+00:00"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/ar-ae/article/5geecr/Closed-captioning-on-Board,-Desk,-and-Room-Series",
-      "score": 10,
-      "anchor": "التسمية التوضيحية المغلقة على سلسلة اللوحة والمكتب والغرفة",
-      "discoveredFrom": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
-      "discoveredAt": "2026-11-27T22:15:20.976170+00:00"
+      "url": "https://help.webex.com/bg-bg/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
+      "score": 14,
+      "anchor": "Български",
+      "discoveredFrom": "https://help.webex.com/en-us/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&gt",
+      "discoveredAt": "2026-11-27T23:44:10.304581+00:00"
     },
     {
       "productId": "citrix-daas",
@@ -1126,11 +1126,11 @@
     },
     {
       "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/productivity/pdf-editor",
-      "score": 9,
-      "anchor": "Edit PDFs",
-      "discoveredFrom": "https://help.dropbox.com/storage-space/storage-space",
-      "discoveredAt": "2026-11-27T23:40:47.912538+00:00"
+      "url": "https://www.dropbox.com/features/productivity/pdf-editor/merge",
+      "score": 10,
+      "anchor": "combine PDFs",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
+      "discoveredAt": "2026-11-27T23:44:10.304725+00:00"
     },
     {
       "productId": "druva-m365-backup",
@@ -1139,6 +1139,22 @@
       "anchor": "Protect Your SharePoint Online using Microsoft 365 Backup Express",
       "discoveredFrom": "https://help.druva.com/en/articles/9234459-protect-m365-data-using-m365-backup-storage",
       "discoveredAt": "2026-11-27T13:37:27.949599+00:00"
+    },
+    {
+      "productId": "druva-m365-backup",
+      "url": "https://help.druva.com/en/articles/8367724-configure-the-backup-retention-policy",
+      "score": 15,
+      "anchor": "Configure the backup retention policy",
+      "discoveredFrom": "https://help.druva.com/en/articles/8367767-backup-exchange-online-data",
+      "discoveredAt": "2026-11-27T23:44:10.304749+00:00"
+    },
+    {
+      "productId": "druva-m365-backup",
+      "url": "https://help.druva.com/en/articles/8702806-define-the-backup-interval-and-the-schedule-user-devices-and-saas-apps",
+      "score": 15,
+      "anchor": "Define the backup interval for SaaS Apps",
+      "discoveredFrom": "https://help.druva.com/en/articles/8367767-backup-exchange-online-data",
+      "discoveredAt": "2026-11-27T23:44:10.304752+00:00"
     },
     {
       "productId": "druva-m365-backup",
@@ -1197,28 +1213,20 @@
       "discoveredAt": "2026-11-27T22:18:11.277513+00:00"
     },
     {
-      "productId": "druva-m365-backup",
-      "url": "https://help.druva.com/en/articles/8367767-backup-exchange-online-data",
-      "score": 10,
-      "anchor": "Backup Exchange Online data",
-      "discoveredFrom": "https://help.druva.com/en/articles/9127214-protect-your-exchange-online-using-m365-backup-storage",
-      "discoveredAt": "2026-11-27T23:40:47.914077+00:00"
-    },
-    {
-      "productId": "druva-m365-backup",
-      "url": "https://help.druva.com/en/articles/8367792-backup-sharepoint-online-data",
-      "score": 10,
-      "anchor": "Backup SharePoint Online data",
-      "discoveredFrom": "https://help.druva.com/en/articles/9127215-protect-your-sharepoint-online-using-m365-backup-storage",
-      "discoveredAt": "2026-11-27T23:40:47.913411+00:00"
-    },
-    {
       "productId": "eset-protect-enterprise",
       "url": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
       "score": 12,
       "anchor": "Extended Detection and Response&nbsp;",
       "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450609+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/us/business/solutions/xdr-extended-detection-and-response/",
+      "score": 21,
+      "anchor": "Extended Detection &amp; Response",
+      "discoveredFrom": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
+      "discoveredAt": "2026-11-27T23:44:10.304761+00:00"
     },
     {
       "productId": "eset-protect-enterprise",
@@ -1254,6 +1262,14 @@
     },
     {
       "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/us/business/services/managed-detection-and-response/",
+      "score": 16,
+      "anchor": "Managed Detection &amp; Response",
+      "discoveredFrom": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
+      "discoveredAt": "2026-11-27T23:44:10.304763+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
       "url": "https://help.eset.com/protect_cloud/en-US/local_deployment_agent_macos.html",
       "score": 11,
       "anchor": "Full Disk Access for the ESET Management Agent",
@@ -1270,27 +1286,11 @@
     },
     {
       "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
+      "url": "https://www.eset.com/us/business/solutions/advanced-threat-defense/",
       "score": 11,
-      "anchor": "ESET Mobile Threat Defense",
-      "discoveredFrom": "https://help.eset.com/protect_cloud/en-US/cloud_mobile_device_management.html",
-      "discoveredAt": "2026-11-27T23:40:47.913304+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/inventory-page/business/compare-table-enterprise/",
-      "score": 10,
-      "anchor": "Try for free",
-      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T22:15:20.975568+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/business/complete-protection/",
-      "score": 9,
-      "anchor": "Vulnerability &amp; Patch Management",
-      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T23:40:47.912884+00:00"
+      "anchor": "Advanced Threat Defense",
+      "discoveredFrom": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
+      "discoveredAt": "2026-11-27T23:44:10.304766+00:00"
     },
     {
       "productId": "forcepoint-dlp",
@@ -1406,6 +1406,14 @@
     },
     {
       "productId": "fortinet-fortiedr",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/288187/remediating-a-device-upon-malware-detection",
+      "score": 16,
+      "anchor": "Remediating a device upon malware detection",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
+      "discoveredAt": "2026-11-27T23:44:10.304003+00:00"
+    },
+    {
+      "productId": "fortinet-fortiedr",
       "url": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/419440/automated-incident-response-playbooks-page",
       "score": 16,
       "anchor": "Automated Incident Response - Playbooks Page",
@@ -1422,6 +1430,14 @@
     },
     {
       "productId": "fortinet-fortiedr",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/000022/exporting-threat-hunting-logs",
+      "score": 11,
+      "anchor": "Exporting threat hunting logs",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/177933/threat-hunting",
+      "discoveredAt": "2026-11-27T23:44:10.304873+00:00"
+    },
+    {
+      "productId": "fortinet-fortiedr",
       "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/176732/extended-detection-source-integration",
       "score": 11,
       "anchor": "eXtended detection source integration",
@@ -1435,22 +1451,6 @@
       "anchor": "Threat Hunting",
       "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
       "discoveredAt": "2026-11-27T23:40:47.913292+00:00"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/288187/remediating-a-device-upon-malware-detection",
-      "score": 11,
-      "anchor": "Remediating a device upon malware detection",
-      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
-      "discoveredAt": "2026-11-27T20:28:47.294687+00:00"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "url": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/559754/iot-device-discovery",
-      "score": 11,
-      "anchor": "IoT Device Discovery",
-      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
-      "discoveredAt": "2026-11-27T20:28:47.294762+00:00"
     },
     {
       "productId": "genesys-cloud-cx",
@@ -1518,6 +1518,14 @@
     },
     {
       "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "score": 17,
+      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
+      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
+      "discoveredAt": "2026-11-27T23:44:10.304882+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
       "url": "https://www.glean.com/platform/api/lookbook",
       "score": 12,
       "anchor": "API lookbook Explore what you can build",
@@ -1531,14 +1539,6 @@
       "anchor": "Customer reference summary Create polished, reusable customer reference summaries from scattered notes.",
       "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
       "discoveredAt": "2026-11-27T23:40:47.914252+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/marketing-event-description",
-      "score": 11,
-      "anchor": "Marketing event description Turn your internal event brief and sales resources into an on-brand event description.",
-      "discoveredFrom": "https://www.glean.com/agent-library/persona-based-event-messaging",
-      "discoveredAt": "2026-11-27T22:35:59.528280+00:00"
     },
     {
       "productId": "google-workspace-ent",
@@ -1678,11 +1678,19 @@
     },
     {
       "productId": "gtb-dlp",
-      "url": "https://gttb.com/case-studies-next-dlp-disruption-insider-risk-casb/",
-      "score": 16,
-      "anchor": "Case Studies",
+      "url": "https://gttb.com/best-2023-dlp-global-leader/",
+      "score": 17,
+      "anchor": "2023 Best Data Loss Prevention (DLP) Solution Provider",
       "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
-      "discoveredAt": "2026-11-27T13:27:26.450365+00:00"
+      "discoveredAt": "2026-11-27T23:44:10.293041+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/autonomous-endpoint-management/mobile-threat-defense",
+      "score": 25,
+      "anchor": "Mobile Threat Defense (MTD) Deploy protection against “mishing” (mobile phishing) attacks from within the same console, ",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-device-management",
+      "discoveredAt": "2026-11-27T23:44:10.304901+00:00"
     },
     {
       "productId": "ivanti-neurons-uem",
@@ -1694,6 +1702,46 @@
     },
     {
       "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/en-au/autonomous-endpoint-management/mobile-device-management",
+      "score": 21,
+      "anchor": "English (Australia)",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-device-management",
+      "discoveredAt": "2026-11-27T23:44:10.304904+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/en-gb/autonomous-endpoint-management/mobile-device-management",
+      "score": 21,
+      "anchor": "English (United Kingdom)",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-device-management",
+      "discoveredAt": "2026-11-27T23:44:10.304906+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/it/autonomous-endpoint-management/mobile-device-management",
+      "score": 20,
+      "anchor": "Italiano",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-device-management",
+      "discoveredAt": "2026-11-27T23:44:10.304909+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/en-au/autonomous-endpoint-management/mobile-security",
+      "score": 16,
+      "anchor": "English (Australia)",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-security",
+      "discoveredAt": "2026-11-27T23:44:10.304915+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/en-gb/autonomous-endpoint-management/mobile-security",
+      "score": 16,
+      "anchor": "English (United Kingdom)",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-security",
+      "discoveredAt": "2026-11-27T23:44:10.304918+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
       "url": "https://www.ivanti.com/autonomous-endpoint-management/mobile-security",
       "score": 15,
       "anchor": "Learn More",
@@ -1702,19 +1750,19 @@
     },
     {
       "productId": "ivanti-neurons-uem",
+      "url": "https://www.ivanti.com/it/autonomous-endpoint-management/mobile-security",
+      "score": 15,
+      "anchor": "Italiano",
+      "discoveredFrom": "https://www.ivanti.com/autonomous-endpoint-management/mobile-security",
+      "discoveredAt": "2026-11-27T23:44:10.304920+00:00"
+    },
+    {
+      "productId": "ivanti-neurons-uem",
       "url": "https://www.ivanti.com/devices/mac-device-management",
       "score": 13,
       "anchor": "macOS",
       "discoveredFrom": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "discoveredAt": "2026-11-27T23:40:47.912769+00:00"
-    },
-    {
-      "productId": "ivanti-neurons-uem",
-      "url": "https://www.ivanti.com/autonomous-endpoint-management/unified-endpoint-management",
-      "score": 11,
-      "anchor": "English (Global)",
-      "discoveredFrom": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
-      "discoveredAt": "2026-11-27T23:40:47.912774+00:00"
     },
     {
       "productId": "jamf-pro",
@@ -1830,6 +1878,14 @@
     },
     {
       "productId": "knowbe4-security-awareness",
+      "url": "https://www.knowbe4.com/products/remediation-response/features",
+      "score": 14,
+      "anchor": "Features",
+      "discoveredFrom": "https://www.knowbe4.com/products/remediation-response",
+      "discoveredAt": "2026-11-27T23:44:10.304972+00:00"
+    },
+    {
+      "productId": "knowbe4-security-awareness",
       "url": "https://www.knowbe4.com/gartner-magic-quadrant-email-security-platforms",
       "score": 11,
       "anchor": "Download Magic Quadrant™",
@@ -1886,6 +1942,14 @@
     },
     {
       "productId": "manageengine-endpoint-central",
+      "url": "https://www.manageengine.com/products/desktop-central/mobile-application-management-mam.html",
+      "score": 24,
+      "anchor": "Mobile App Management(MAM)",
+      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/mobile-device-management-windows.html",
+      "discoveredAt": "2026-11-27T23:44:10.304977+00:00"
+    },
+    {
+      "productId": "manageengine-endpoint-central",
       "url": "https://www.manageengine.com/products/desktop-central/mobile-device-management-android.html",
       "score": 21,
       "anchor": "Mobile Device Management for Android",
@@ -1899,6 +1963,14 @@
       "anchor": "Mobile Device Management for Windows",
       "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
       "discoveredAt": "2026-11-27T23:40:47.912783+00:00"
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "url": "https://www.manageengine.com/products/desktop-central/bring-your-own-device-byod.html",
+      "score": 16,
+      "anchor": "Bring Your Own Device (BYOD)",
+      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
+      "discoveredAt": "2026-11-27T23:44:10.303903+00:00"
     },
     {
       "productId": "manageengine-endpoint-central",
@@ -1918,6 +1990,14 @@
     },
     {
       "productId": "manageengine-endpoint-central",
+      "url": "https://www.manageengine.com/products/desktop-central/mobile-device-management-ios.html",
+      "score": 16,
+      "anchor": "Mobile Device Management for iOS devices",
+      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
+      "discoveredAt": "2026-11-27T23:44:10.303907+00:00"
+    },
+    {
+      "productId": "manageengine-endpoint-central",
       "url": "https://www.manageengine.com/products/desktop-central/patch_management_supported_application.html",
       "score": 16,
       "anchor": "Patch Management Supported Applications",
@@ -1926,43 +2006,19 @@
     },
     {
       "productId": "manageengine-endpoint-central",
+      "url": "https://www.manageengine.com/products/desktop-central/windows-service-pack-deployment.html",
+      "score": 16,
+      "anchor": "Service Pack Deployment",
+      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
+      "discoveredAt": "2026-11-27T23:44:10.303911+00:00"
+    },
+    {
+      "productId": "manageengine-endpoint-central",
       "url": "https://www.manageengine.com/products/desktop-central/desktop-management-mobile-app.html",
       "score": 15,
       "anchor": "mobile app.",
       "discoveredFrom": "https://www.manageengine.com/products/desktop-central/automate-linux-patch-management.html",
       "discoveredAt": "2026-11-27T23:40:47.914389+00:00"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "url": "https://www.manageengine.com/products/desktop-central/free-trial.html",
-      "score": 14,
-      "anchor": "Free, 30-day trial",
-      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/secure-private-access.html",
-      "discoveredAt": "2026-11-27T13:37:27.949666+00:00"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "url": "https://www.manageengine.com/products/desktop-central/secure-private-access.html",
-      "score": 14,
-      "anchor": "Zero Trust Network Access",
-      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
-      "discoveredAt": "2026-11-27T13:27:26.450514+00:00"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "url": "https://www.manageengine.com/products/desktop-central/zero-acquisition.html",
-      "score": 14,
-      "anchor": "Profitable and reliable without external acquisitions",
-      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/",
-      "discoveredAt": "2026-11-27T13:27:26.450516+00:00"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "url": "https://www.manageengine.com/desktop-management-msp/free-trial.html",
-      "score": 11,
-      "anchor": "MSP solution",
-      "discoveredFrom": "https://www.manageengine.com/products/desktop-central/free-trial.html",
-      "discoveredAt": "2026-11-27T13:44:49.923705+00:00"
     },
     {
       "productId": "mimecast-email-sec",
@@ -2254,11 +2310,35 @@
     },
     {
       "productId": "openai-chatgpt-ent",
+      "url": "https://chatgpt.com/features/voice-with-video/",
+      "score": 15,
+      "anchor": "Voice with video",
+      "discoveredFrom": "https://chatgpt.com/features/voice/",
+      "discoveredAt": "2026-11-27T23:44:10.305113+00:00"
+    },
+    {
+      "productId": "openai-chatgpt-ent",
+      "url": "https://chatgpt.com/apps/spreadsheets/",
+      "score": 12,
+      "anchor": "ChatGPT for Excel and Google Sheets",
+      "discoveredFrom": "https://chatgpt.com/apps/powerpoint/",
+      "discoveredAt": "2026-11-27T23:44:10.305108+00:00"
+    },
+    {
+      "productId": "openai-chatgpt-ent",
       "url": "https://chatgpt.com/apps/powerpoint/",
       "score": 11,
       "anchor": "ChatGPT for PowerPoint",
       "discoveredFrom": "https://chatgpt.com/business/enterprise/",
       "discoveredAt": "2026-11-27T23:40:47.912566+00:00"
+    },
+    {
+      "productId": "openai-chatgpt-ent",
+      "url": "https://chatgpt.com/apps/word/",
+      "score": 11,
+      "anchor": "ChatGPT for Word",
+      "discoveredFrom": "https://chatgpt.com/apps/powerpoint/",
+      "discoveredAt": "2026-11-27T23:44:10.305110+00:00"
     },
     {
       "productId": "openai-chatgpt-ent",
@@ -2275,6 +2355,22 @@
       "anchor": "Voice",
       "discoveredFrom": "https://chatgpt.com/business/enterprise/",
       "discoveredAt": "2026-11-27T23:40:47.912571+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall/host-firewall-for-macos",
+      "score": 31,
+      "anchor": "Host firewall for macos",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305117+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall/host-firewall-for-windows",
+      "score": 31,
+      "anchor": "Host firewall for Windows",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305119+00:00"
     },
     {
       "productId": "paloalto-cortex-xdr",
@@ -2310,51 +2406,35 @@
     },
     {
       "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-identity-profiles",
+      "score": 26,
+      "anchor": "Set up Identity profiles",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "discoveredAt": "2026-11-27T23:44:10.304079+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-malware-prevention-profiles",
+      "score": 26,
+      "anchor": "Set up malware prevention profiles",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "discoveredAt": "2026-11-27T23:44:10.304082+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-restrictions-prevention-profiles",
+      "score": 26,
+      "anchor": "Set up restrictions prevention profiles",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-agent-settings-profiles",
+      "discoveredAt": "2026-11-27T23:44:10.304085+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
       "score": 22,
       "anchor": "Identity Threat Detection and Response (ITDR)",
       "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
       "discoveredAt": "2026-11-27T15:27:44.219436+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/active-directory-security-posture-management",
-      "score": 21,
-      "anchor": "Improve Active Directory posture with AD-SPM",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
-      "discoveredAt": "2026-11-27T23:40:47.914538+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/conditional-access-policy",
-      "score": 21,
-      "anchor": "Enforce dynamic access control with CAP",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
-      "discoveredAt": "2026-11-27T23:40:47.914543+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/investigate-user-risk",
-      "score": 21,
-      "anchor": "Investigate user risk",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
-      "discoveredAt": "2026-11-27T19:03:51.374019+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr",
-      "score": 21,
-      "anchor": "Manage role based access control (RBAC) in ITDR",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
-      "discoveredAt": "2026-11-27T19:03:51.374021+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/monitor-user-risk-exposure",
-      "score": 21,
-      "anchor": "Monitor user risk exposure",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr",
-      "discoveredAt": "2026-11-27T22:15:20.976441+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -2371,6 +2451,14 @@
       "anchor": "MFA & Passwordless 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-a",
       "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
       "discoveredAt": "2026-11-27T23:40:47.913175+00:00"
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "url": "https://www.pingidentity.com/en/capability/identity-governance.html",
+      "score": 11,
+      "anchor": "Identity Governance 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-",
+      "discoveredFrom": "https://www.pingidentity.com/en/solution/workforce-identity.html",
+      "discoveredAt": "2026-11-27T23:44:10.305214+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -2429,20 +2517,28 @@
       "discoveredAt": "2026-11-27T23:40:47.915247+00:00"
     },
     {
-      "productId": "ping-identity-workforce",
-      "url": "https://www.pingidentity.com/en-us/docs/assets/3503-pingone-for-workforce-datasheet",
-      "score": 5,
-      "anchor": "",
-      "discoveredFrom": "https://www.pingidentity.com/en-us/sitemap-docs.xml",
-      "discoveredAt": "2026-11-27T23:40:47.915252+00:00"
-    },
-    {
       "productId": "proofpoint-core-email",
       "url": "https://www.proofpoint.com/au/threat-reference/email-gateway",
       "score": 16,
       "anchor": "secure email gateways (SEGs)",
       "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
       "discoveredAt": "2026-11-27T13:59:24.786135+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
+      "score": 26,
+      "anchor": "English: Asia Pacific",
+      "discoveredFrom": "https://www.proofpoint.com/it/products/email-protection/threat-response-auto-pull",
+      "discoveredAt": "2026-11-27T23:44:10.305172+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/uk/products/email-protection/threat-response-auto-pull",
+      "score": 26,
+      "anchor": "English: Europe, Middle East, Africa",
+      "discoveredFrom": "https://www.proofpoint.com/it/products/email-protection/threat-response-auto-pull",
+      "discoveredAt": "2026-11-27T23:44:10.305175+00:00"
     },
     {
       "productId": "proofpoint-core-email",
@@ -2454,11 +2550,27 @@
     },
     {
       "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/au/products/security-awareness-training/phishing-simulations/features",
+      "score": 25,
+      "anchor": "phishing simulations",
+      "discoveredFrom": "https://www.proofpoint.com/au/products/security-awareness-training/phishing-simulations",
+      "discoveredAt": "2026-11-27T23:44:10.305193+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
       "url": "https://www.proofpoint.com/it/products/email-protection/threat-response-auto-pull",
       "score": 25,
       "anchor": "Italiano",
       "discoveredFrom": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
       "discoveredAt": "2026-11-27T23:40:47.914609+00:00"
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "url": "https://www.proofpoint.com/uk/products/security-awareness-training/phishing-simulations/features",
+      "score": 25,
+      "anchor": "phishing simulations",
+      "discoveredFrom": "https://www.proofpoint.com/uk/products/security-awareness-training/phishing-simulations",
+      "discoveredAt": "2026-11-27T23:44:10.305226+00:00"
     },
     {
       "productId": "proofpoint-core-email",
@@ -2483,38 +2595,6 @@
       "anchor": "Download Datasheet",
       "discoveredFrom": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
       "discoveredAt": "2026-11-27T23:40:47.914613+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/au/threat-reference/business-email-compromise",
-      "score": 21,
-      "anchor": "Business Email Compromise",
-      "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
-      "discoveredAt": "2026-11-27T23:40:47.914622+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/au/threat-reference/malicious-email-attachments",
-      "score": 21,
-      "anchor": "malicious attachments",
-      "discoveredFrom": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
-      "discoveredAt": "2026-11-27T23:40:47.914627+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/resources/data-sheets/threat-response-auto-pull",
-      "score": 21,
-      "anchor": "Threat Response Auto-Pull",
-      "discoveredFrom": "https://www.proofpoint.com/au/products/email-protection/threat-response-auto-pull",
-      "discoveredAt": "2026-11-27T23:40:47.914618+00:00"
-    },
-    {
-      "productId": "proofpoint-core-email",
-      "url": "https://www.proofpoint.com/uk/products/security-awareness-training/phishing-simulations",
-      "score": 21,
-      "anchor": "Proofpoint Assess",
-      "discoveredFrom": "https://www.proofpoint.com/uk/threat-reference/phishing-simulation",
-      "discoveredAt": "2026-11-27T23:40:47.914661+00:00"
     },
     {
       "productId": "qlik-sense-enterprise",
@@ -2606,6 +2686,14 @@
     },
     {
       "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
+      "score": 26,
+      "anchor": "Adding SharePoint groups for Microsoft 365 Backup Storage",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
+      "discoveredAt": "2026-11-27T23:44:10.305256+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
       "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_restoring_sharepoint.html",
       "score": 24,
       "anchor": "Restoring M365 SharePoint sites using Microsoft 365 Backup Storage",
@@ -2619,6 +2707,22 @@
       "anchor": "Mass recovery of Microsoft 365 Backup Storage groups",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
       "discoveredAt": "2026-11-27T23:40:47.914685+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/performing_mr_m365_b_s_sharepoint_data.html",
+      "score": 24,
+      "anchor": "Performing mass recovery of Microsoft 365 Backup Storage SharePoint data",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/mr_m365_b_s_groups.html",
+      "discoveredAt": "2026-11-27T23:44:10.305242+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_data_recovery.html",
+      "score": 21,
+      "anchor": "Data Recovery using Microsoft 365 Backup Storage",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
+      "discoveredAt": "2026-11-27T23:44:10.304232+00:00"
     },
     {
       "productId": "rubrik-m365-backup",
@@ -2646,35 +2750,11 @@
     },
     {
       "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_protection.html",
-      "score": 16,
-      "anchor": "Microsoft 365 Backup Storage protection",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
-      "discoveredAt": "2026-11-27T23:40:47.913439+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage.html",
-      "score": 16,
-      "anchor": "Microsoft 365 Backup Storage",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
-      "discoveredAt": "2026-11-27T23:40:47.912645+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
-      "score": 16,
-      "anchor": "Adding Entra ID groups for Microsoft 365 Backup Storage",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
-      "discoveredAt": "2026-11-27T22:21:12.338471+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
-      "score": 16,
-      "anchor": "Configuration of Microsoft 365 Backup Storage groups",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_groups_maintenance.html",
+      "score": 21,
+      "anchor": "Maintenance of Microsoft 365 Backup Storage groups",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_groups.html",
-      "discoveredAt": "2026-11-27T22:18:11.278022+00:00"
+      "discoveredAt": "2026-11-27T23:44:10.305235+00:00"
     },
     {
       "productId": "sailpoint-iga",
@@ -2822,14 +2902,6 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "score": 15,
-      "anchor": "United Kingdom (English)",
-      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/en-in/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "score": 15,
       "anchor": "India (English)",
@@ -2854,19 +2926,27 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "score": 15,
-      "anchor": "Latinoamérica (español)",
-      "discoveredFrom": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "discoveredAt": "2026-11-27T22:18:11.278055+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
       "score": 15,
       "anchor": "Italia (italiano)",
       "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/en-gb/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "score": 15,
+      "anchor": "United Kingdom (English)",
+      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "discoveredAt": "2026-11-27T13:27:26.450612+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "score": 15,
+      "anchor": "Latinoamérica (español)",
+      "discoveredFrom": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "discoveredAt": "2026-11-27T22:18:11.278055+00:00"
     },
     {
       "productId": "slack-pro",
@@ -2886,19 +2966,19 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace",
+      "url": "https://slack.com/help/articles/115005043766-Manage-custom-emoji-permissions",
       "score": 10,
-      "anchor": "custom emoji",
-      "discoveredFrom": "https://slack.com/help/articles/115004151203-Slack-Connect-guide--work-with-external-organizations",
-      "discoveredAt": "2026-11-27T23:40:47.913094+00:00"
+      "anchor": "restrict permissions",
+      "discoveredFrom": "https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace",
+      "discoveredAt": "2026-11-27T23:44:10.305288+00:00"
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/help/articles/236067467-Adjust-your-zoom-level-in-Slack",
+      "url": "https://slack.com/help/articles/1500005247141-Video--Emoji-reactions-for-getting-work-done",
       "score": 10,
-      "anchor": "Adjust your zoom level",
-      "discoveredFrom": "https://slack.com/help/articles/4455747966739-Accessibility-in-Slack",
-      "discoveredAt": "2026-11-27T23:40:47.913143+00:00"
+      "anchor": "helpful for getting work done",
+      "discoveredFrom": "https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace",
+      "discoveredAt": "2026-11-27T23:44:10.305291+00:00"
     },
     {
       "productId": "smartsheet-enterprise",
@@ -2998,6 +3078,22 @@
     },
     {
       "productId": "sophos-intercept-x",
+      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/public-cloud",
+      "score": 22,
+      "anchor": "Cloud Secure your public, private, and hybrid cloud environments with the world’s best network visibility, protection, a",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305355+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/all-in-one-protection",
+      "score": 21,
+      "anchor": "All-in-one If you’re looking for simple, consolidated, and affordable protection for a small office, we’ve got you cover",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305358+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
       "url": "https://www.sophos.com/en-us/products/xdr-with-next-gen-siem",
       "score": 21,
       "anchor": "Explore Sophos XDR",
@@ -3030,35 +3126,19 @@
     },
     {
       "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/products/endpoint-security/edr",
-      "score": 17,
-      "anchor": "EDR - Endpoint detection and response",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
-      "discoveredAt": "2026-11-27T23:40:47.912692+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/content/secure-your-network-from-ransomware",
-      "score": 16,
-      "anchor": "Firewall Best Practices Whitepaper",
+      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/features",
+      "score": 19,
+      "anchor": "Features",
       "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
-      "discoveredAt": "2026-11-27T22:18:11.278126+00:00"
+      "discoveredAt": "2026-11-27T23:44:10.305360+00:00"
     },
     {
       "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/products/identity-threat-detection-and-response",
-      "score": 16,
-      "anchor": "ITDR - Identity threat detection and response",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
-      "discoveredAt": "2026-11-27T13:27:26.450478+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/products/identity-threat-detection-and-response/free-trial",
-      "score": 16,
-      "anchor": "Start your free 30-day trial",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/identity-threat-detection-and-response",
-      "discoveredAt": "2026-11-27T13:37:27.949860+00:00"
+      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/school-protection",
+      "score": 19,
+      "anchor": "Schools Educational institutions have special requirements for compliance and protection that Sophos Firewall has been p",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305363+00:00"
     },
     {
       "productId": "symantec-dlp",
@@ -3238,11 +3318,27 @@
     },
     {
       "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/how-trellix-dlp-network-prevent-protects-email-traffic-1",
+      "score": 29,
+      "anchor": "Next",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/how-different-scan-types-protect-your-data-1",
+      "discoveredAt": "2026-11-27T23:44:10.305384+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
       "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-3-11-10-300-release-notes",
       "score": 24,
       "anchor": "Prev",
       "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/overview-9",
       "discoveredAt": "2026-11-27T23:40:47.914964+00:00"
+    },
+    {
+      "productId": "trellix-dlp",
+      "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-4-11-10-400-release-notes",
+      "score": 24,
+      "anchor": "Prev",
+      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-discover-11-10-update-3-11-10-300-release-notes",
+      "discoveredAt": "2026-11-27T23:44:10.305381+00:00"
     },
     {
       "productId": "trellix-dlp",
@@ -3275,22 +3371,6 @@
       "anchor": "Next",
       "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-windows-endpoints-1",
       "discoveredAt": "2026-11-27T23:18:21.971542+00:00"
-    },
-    {
-      "productId": "trellix-dlp",
-      "url": "https://docs.trellix.com/data-and-email/docs/how-it-works-7",
-      "score": 9,
-      "anchor": "Next",
-      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/key-features-9",
-      "discoveredAt": "2026-11-27T22:15:20.975405+00:00"
-    },
-    {
-      "productId": "trellix-dlp",
-      "url": "https://docs.trellix.com/data-and-email/docs/overview-9",
-      "score": 9,
-      "anchor": "Prev",
-      "discoveredFrom": "https://docs.trellix.com/data-and-email/docs/fips-140-3-compliance-with-trellix-dlp-endpoint-for-windows",
-      "discoveredAt": "2026-11-27T22:15:20.976610+00:00"
     },
     {
       "productId": "trendmicro-email",
@@ -3390,6 +3470,14 @@
     },
     {
       "productId": "uipath-automation",
+      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-api-workflows",
+      "score": 21,
+      "anchor": "About API workflows",
+      "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflow-specific-activities",
+      "discoveredAt": "2026-11-27T23:44:10.305445+00:00"
+    },
+    {
+      "productId": "uipath-automation",
       "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflows-licensing",
       "score": 21,
       "anchor": "API workflows licensing",
@@ -3414,43 +3502,35 @@
     },
     {
       "productId": "uipath-automation",
+      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/integrating-databricks-genie-api-with-api-workflows",
+      "score": 21,
+      "anchor": "Integrating Databricks Genie API with API workflows",
+      "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflow-specific-activities",
+      "discoveredAt": "2026-11-27T23:44:10.305447+00:00"
+    },
+    {
+      "productId": "uipath-automation",
+      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/integrating-snowflake-cortex-api-with-api-workflows",
+      "score": 21,
+      "anchor": "Integrating Snowflake Cortex API with API workflows",
+      "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflow-specific-activities",
+      "discoveredAt": "2026-11-27T23:44:10.305451+00:00"
+    },
+    {
+      "productId": "uipath-automation",
+      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/managing-api-workflows",
+      "score": 21,
+      "anchor": "Managing API workflows",
+      "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflow-specific-activities",
+      "discoveredAt": "2026-11-27T23:44:10.305453+00:00"
+    },
+    {
+      "productId": "uipath-automation",
       "url": "https://www.uipath.com/resources/automation-analyst-reports/forrester-wave-document-mining-and-analytics-platforms",
       "score": 21,
       "anchor": "Analyst Report The Forrester Wave™: Document Mining And Analytics Platforms, Q2 2026 Access the Forrester Wave™: Documen",
       "discoveredFrom": "https://www.uipath.com/resources/automation-analyst-reports",
       "discoveredAt": "2026-11-27T13:37:27.949880+00:00"
-    },
-    {
-      "productId": "uipath-automation",
-      "url": "https://www.uipath.com/resources/automation-analyst-reports/everest-group-process-orchestration-products-peak-matrix-assessment",
-      "score": 16,
-      "anchor": "Featured Analyst Report UiPath Named a Leader and Star Performer in Everest Group Process Orchestration Products PEAK Ma",
-      "discoveredFrom": "https://www.uipath.com/resources/automation-analyst-reports",
-      "discoveredAt": "2026-11-27T13:37:27.949882+00:00"
-    },
-    {
-      "productId": "uipath-automation",
-      "url": "https://www.uipath.com/resources/automation-analyst-reports/forrester-wave-adaptive-process-orchestration-software",
-      "score": 16,
-      "anchor": "Featured Analyst Report UiPath Named a Leader in The Forrester Wave™: Adaptive Process Orchestration Software, Q3 2026 S",
-      "discoveredFrom": "https://www.uipath.com/resources/automation-analyst-reports",
-      "discoveredAt": "2026-11-27T13:37:27.949885+00:00"
-    },
-    {
-      "productId": "uipath-automation",
-      "url": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/guidelines-for-building-accessible-apps",
-      "score": 15,
-      "anchor": "Guidelines for building accessible apps",
-      "discoveredFrom": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-api-workflows",
-      "discoveredAt": "2026-11-27T22:35:59.528532+00:00"
-    },
-    {
-      "productId": "uipath-automation",
-      "url": "https://www.uipath.com/platform/agentic-automation/rpa-and-api/ui-automation/screenplay",
-      "score": 15,
-      "anchor": "ScreenPlay",
-      "discoveredFrom": "https://www.uipath.com/",
-      "discoveredAt": "2026-11-27T13:27:26.450420+00:00"
     },
     {
       "productId": "varonis-dspm",
@@ -3478,6 +3558,14 @@
     },
     {
       "productId": "varonis-dspm",
+      "url": "https://www.varonis.com/platform/next-gen-dam",
+      "score": 10,
+      "anchor": "DAM Monitor and control activity across your databases. Learn more",
+      "discoveredFrom": "https://www.varonis.com/platform/atlas-ai-security",
+      "discoveredAt": "2026-11-27T23:44:10.305470+00:00"
+    },
+    {
+      "productId": "varonis-dspm",
       "url": "https://www.varonis.com/customer-stories/how-saia-reduced-costs-improved-security-and-migrated-to-the-cloud",
       "score": 9,
       "anchor": "View case study",
@@ -3491,6 +3579,22 @@
       "anchor": "View case study",
       "discoveredFrom": "https://www.varonis.com/",
       "discoveredAt": "2026-11-27T13:37:27.949162+00:00"
+    },
+    {
+      "productId": "varonis-dspm",
+      "url": "https://www.varonis.com/platform/interceptor-email-security",
+      "score": 9,
+      "anchor": "Interceptor Stop phishing at the inbox. Email, Teams, Slack. Learn more",
+      "discoveredFrom": "https://www.varonis.com/platform/atlas-ai-security",
+      "discoveredAt": "2026-11-27T23:44:10.305473+00:00"
+    },
+    {
+      "productId": "varonis-dspm",
+      "url": "https://www.varonis.com/platform",
+      "score": 7,
+      "anchor": "Secure collaboration Keep collaboration productive while protecting sensitive data. Learn more",
+      "discoveredFrom": "https://www.varonis.com/platform/atlas-ai-security",
+      "discoveredAt": "2026-11-27T23:44:10.305476+00:00"
     },
     {
       "productId": "varonis-dspm",
@@ -3510,6 +3614,14 @@
     },
     {
       "productId": "zoom-workplace-phone",
+      "url": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/",
+      "score": 20,
+      "anchor": "Free video conferencing",
+      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/breakout-rooms/",
+      "discoveredAt": "2026-11-27T23:44:10.305479+00:00"
+    },
+    {
+      "productId": "zoom-workplace-phone",
       "url": "https://www.zoom.com/en/products/virtual-meetings/features/screen-sharing/",
       "score": 20,
       "anchor": "Screen sharing",
@@ -3518,11 +3630,27 @@
     },
     {
       "productId": "zoom-workplace-phone",
+      "url": "https://www.zoom.com/ru/products/virtual-meetings/features/audio-conferencing/",
+      "score": 20,
+      "anchor": "&#x420;&#x443;&#x441;&#x441;&#x43A;&#x438;&#x439;",
+      "discoveredFrom": "https://www.zoom.com/tr/products/virtual-meetings/features/audio-conferencing/",
+      "discoveredAt": "2026-11-27T23:44:10.305507+00:00"
+    },
+    {
+      "productId": "zoom-workplace-phone",
       "url": "https://www.zoom.com/ru/products/virtual-meetings/features/breakout-rooms/",
       "score": 20,
       "anchor": "&#x421;&#x435;&#x441;&#x441;&#x438;&#x43E;&#x43D;&#x43D;&#x44B;&#x435; &#x437;&#x430;&#x43B;&#x44B;",
       "discoveredFrom": "https://www.zoom.com/ru/products/virtual-meetings/features/audio-conferencing/",
       "discoveredAt": "2026-11-27T23:40:47.915173+00:00"
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "url": "https://www.zoom.com/ru/products/virtual-meetings/features/free-video-conferencing/",
+      "score": 20,
+      "anchor": "&#x411;&#x435;&#x441;&#x43F;&#x43B;&#x430;&#x442;&#x43D;&#x44B;&#x435; &#x432;&#x438;&#x434;&#x435;&#x43E;&#x43A;&#x43E;",
+      "discoveredFrom": "https://www.zoom.com/ru/products/virtual-meetings/features/breakout-rooms/",
+      "discoveredAt": "2026-11-27T23:44:10.305516+00:00"
     },
     {
       "productId": "zoom-workplace-phone",
@@ -3542,43 +3670,19 @@
     },
     {
       "productId": "zoom-workplace-phone",
+      "url": "https://www.zoom.com/tr/products/virtual-meetings/features/breakout-rooms/",
+      "score": 20,
+      "anchor": "T&#252;rk&#231;e",
+      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/breakout-rooms/",
+      "discoveredAt": "2026-11-27T23:44:10.305482+00:00"
+    },
+    {
+      "productId": "zoom-workplace-phone",
       "url": "https://www.zoom.com/tr/products/virtual-meetings/features/free-video-conferencing/",
       "score": 20,
       "anchor": "T&#252;rk&#231;e",
       "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/",
       "discoveredAt": "2026-11-27T23:40:47.915164+00:00"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/vi/products/virtual-meetings/features/audio-conferencing/",
-      "score": 20,
-      "anchor": "Ti&#x1EBF;ng Vi&#x1EC7;t",
-      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/audio-conferencing/",
-      "discoveredAt": "2026-11-27T23:40:47.915157+00:00"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/vi/products/virtual-meetings/features/free-video-conferencing/",
-      "score": 20,
-      "anchor": "Ti&#x1EBF;ng Vi&#x1EC7;t",
-      "discoveredFrom": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/",
-      "discoveredAt": "2026-11-27T23:40:47.915168+00:00"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/en/products/screen-recorder/use-cases/technical-product/",
-      "score": 18,
-      "anchor": "Product and Technical Skip standups and update stakeholders with quick screen recordings. Use a custom avatar or select ",
-      "discoveredFrom": "https://www.zoom.com/en/products/screen-recorder/",
-      "discoveredAt": "2026-11-27T13:37:27.949909+00:00"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "url": "https://www.zoom.com/en/products/screen-recorder/use-cases/support/",
-      "score": 16,
-      "anchor": "Zoom Clips for CX and Support",
-      "discoveredFrom": "https://www.zoom.com/en/products/screen-recorder/features/custom-avatar/",
-      "discoveredAt": "2026-11-27T23:40:47.915092+00:00"
     }
   ]
 }
