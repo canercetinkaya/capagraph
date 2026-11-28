@@ -1,276 +1,196 @@
 {
-  "updatedAt": "2026-11-28T01:26:32.947091+00:00",
-  "quarantinedCount": 49,
+  "updatedAt": "2026-11-28T11:48:18.830755+00:00",
+  "quarantinedCount": 19,
   "items": [
     {
-      "productId": "abnormal-email-security",
-      "officialSourceUrl": "https://abnormal.ai/platform/account-takeover-protection",
+      "productId": "openai-chatgpt-ent",
+      "officialSourceUrl": "https://chatgpt.com/features/apps/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 2,
+      "extractedClaims": 1,
       "preCriticRejected": 1,
-      "criticReviewed": 1,
+      "criticReviewed": 0,
       "criticRejected": 0
     },
     {
       "productId": "openai-chatgpt-ent",
-      "officialSourceUrl": "https://chatgpt.com/apps/powerpoint/",
+      "officialSourceUrl": "https://help.openai.com/en/articles/8411955-what-workspace-settings-can-i-control-for-my-workspace",
       "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
+      "count": 3,
+      "extractedClaims": 5,
+      "preCriticRejected": 2,
+      "criticReviewed": 3,
       "criticRejected": 1
     },
     {
-      "productId": "openai-chatgpt-ent",
-      "officialSourceUrl": "https://chatgpt.com/apps/spreadsheets/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/agent-identity-access-model",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-gemini",
       "reason": "claim-not-verified",
       "count": 5,
-      "extractedClaims": 8,
+      "extractedClaims": 5,
       "preCriticRejected": 5,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
+      "reason": "claim-not-verified",
+      "count": 5,
+      "extractedClaims": 5,
+      "preCriticRejected": 5,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/how-to-use-predefined-content-detectors",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
       "criticReviewed": 3,
       "criticRejected": 0
     },
     {
-      "productId": "paloalto-cortex-xdr",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-identity-profiles",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/investigate-and-take-action-on-suspicious-files",
+      "reason": "claim-not-verified",
+      "count": 8,
+      "extractedClaims": 8,
+      "preCriticRejected": 8,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "delinea-secret-server",
-      "officialSourceUrl": "https://delinea.com/products/fastpath-access-control",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 0
     },
     {
-      "productId": "delinea-secret-server",
-      "officialSourceUrl": "https://delinea.com/solutions/privileged-access-management-for-financial-institutions",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "jamf-pro",
+      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "fortinet-fortiedr",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/177933/threat-hunting",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "checkpoint-harmony-endpoint",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 0
     },
     {
-      "productId": "fortinet-fortiedr",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/436289/enabling-disabling-application-blocking",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/application-protection/secure-app-delivery/plans",
+      "reason": "claim-not-verified",
+      "count": 5,
+      "extractedClaims": 5,
+      "preCriticRejected": 5,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "fortinet-fortiedr",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/288187/remediating-a-device-upon-malware-detection",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/domain-fraud-protection/plans",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 0
     },
     {
-      "productId": "fortinet-fortiedr",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/419440/automated-incident-response-playbooks-page",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-scan/schedule-email-threat-scan",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 0,
+      "criticReviewed": 5,
+      "criticRejected": 2
     },
     {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_data_recovery.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_get_start_protecting_apps.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_groups.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_permissions.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_restoring_sharepoint.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/mr_m365_b_s_groups.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "officialSourceUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/performing_mr_m365_b_s_sharepoint_data.html",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-mac-endpoints-1",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/how-different-scan-types-protect-your-data-1",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/how-network-discovery-works-1",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/how-trellix-dlp-network-prevent-protects-email-traffic-1",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "uipath-automation",
-      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflows-licensing",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "uipath-automation",
-      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/consuming-api-workflows",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "uipath-automation",
-      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/managing-api-workflows",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "officialSourceUrl": "https://duo.com/product/multi-factor-authentication-mfa/authentication-methods/duo-push",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "officialSourceUrl": "https://duo.com/product/multi-factor-authentication-mfa/duo-mobile-app",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/%ef%bb%bfenterprise-data-loss-prevention-data-protection-solutions/intellectual-property-protection-ip/",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/best-2023-dlp-global-leader/",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/cloud-dlp-2/data-loss-prevention-box/",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/compliance-regulatory-requirements/global-financial-institution-delivers-compliance-to-gdpr-and-ccpa/",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/data-loss-prevention/data-loss-prevention-dlp-printers/",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "commvault-cloud-m365",
+      "officialSourceUrl": "https://www.commvault.com/fr-fr/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
       "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://help.dropbox.com/storage-space/storage-space",
-      "reason": "extractor-or-critic-unavailable"
+      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/us/business/solutions/xdr-extended-detection-and-response/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 0
     },
     {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/it/product/email-data-loss-prevention-dlp",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 7,
+      "preCriticRejected": 1,
+      "criticReviewed": 6,
+      "criticRejected": 2
     },
     {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/ar-ae/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/use-case/prevent-data-loss",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
     },
     {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/bg-bg/article/nmbm0jk/Cisco-Webex-Teams-Integration-with-Archiving-and-Data-Loss-Prevention-Solutions",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/bg-bg/article/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/bg-bg/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/apps/control-which-third-party-and-internal-apps-access-google-workspace-data",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/apps/set-up-your-own-custom-saml-app",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/apps/setting-up-sso",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/devices/compare-mobile-management-features",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/devices/create-custom-zero-touch-configurations-for-android-devices",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
-      "reason": "extractor-or-critic-unavailable"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/gmail/advanced/email-log-search-export-fields",
-      "reason": "extractor-or-critic-unavailable"
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/agent-library/customer-reference-summary",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
     }
   ]
 }
