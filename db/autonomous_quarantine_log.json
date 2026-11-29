@@ -1,196 +1,232 @@
 {
-  "updatedAt": "2026-11-28T11:48:18.830755+00:00",
-  "quarantinedCount": 19,
+  "updatedAt": "2026-11-29T11:59:59.423300+00:00",
+  "quarantinedCount": 23,
   "items": [
     {
-      "productId": "openai-chatgpt-ent",
-      "officialSourceUrl": "https://chatgpt.com/features/apps/",
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/solutions/zero-standing-privilege",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "openai-chatgpt-ent",
-      "officialSourceUrl": "https://help.openai.com/en/articles/8411955-what-workspace-settings-can-i-control-for-my-workspace",
-      "reason": "claim-not-verified",
-      "count": 3,
       "extractedClaims": 5,
       "preCriticRejected": 2,
       "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "druva-m365-backup",
+      "officialSourceUrl": "https://help.druva.com/en/articles/12226774-manage-backup-policies-for-azure-file-share",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
       "criticRejected": 1
     },
     {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/about-dlp-for-gemini",
+      "productId": "druva-m365-backup",
+      "officialSourceUrl": "https://help.druva.com/en/articles/16555363-how-to-manage-backup-policy-for-openstack-virtual-machines",
       "reason": "claim-not-verified",
-      "count": 5,
-      "extractedClaims": 5,
-      "preCriticRejected": 5,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/deploy-2-step-verification",
-      "reason": "claim-not-verified",
-      "count": 5,
-      "extractedClaims": 5,
-      "preCriticRejected": 5,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/how-to-use-predefined-content-detectors",
-      "reason": "claim-not-verified",
-      "count": 1,
+      "count": 4,
       "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/investigate-and-take-action-on-suspicious-files",
-      "reason": "claim-not-verified",
-      "count": 8,
-      "extractedClaims": 8,
-      "preCriticRejected": 8,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 6,
-      "preCriticRejected": 1,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "jamf-pro",
-      "officialSourceUrl": "https://learn.microsoft.com/en-us/intune/device-security/conditional-access-integration/configure-jamf-cloud-connector",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/endpoint-security-for-terminal-server-rds/endpoint-security-for-terminal-server-remote-desktop-services.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 6,
-      "preCriticRejected": 1,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/application-protection/secure-app-delivery/plans",
-      "reason": "claim-not-verified",
-      "count": 5,
-      "extractedClaims": 5,
-      "preCriticRejected": 5,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/domain-fraud-protection/plans",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 0
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/email-scan/schedule-email-threat-scan",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 5,
       "preCriticRejected": 0,
-      "criticReviewed": 5,
-      "criticRejected": 2
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "officialSourceUrl": "https://www.commvault.com/fr-fr/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/us/business/solutions/xdr-extended-detection-and-response/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 6,
-      "preCriticRejected": 1,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/it/product/email-data-loss-prevention-dlp",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 7,
-      "preCriticRejected": 1,
-      "criticReviewed": 6,
-      "criticRejected": 2
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/use-case/prevent-data-loss",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
+      "criticReviewed": 4,
+      "criticRejected": 4
     },
     {
       "productId": "glean-work-ai",
-      "officialSourceUrl": "https://www.glean.com/agent-library/customer-reference-summary",
+      "officialSourceUrl": "https://www.glean.com/platform/api/lookbook",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 5,
+      "preCriticRejected": 1,
+      "criticReviewed": 4,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ivanti-neurons-uem",
+      "officialSourceUrl": "https://www.ivanti.com/zh-cn/autonomous-endpoint-management/mobile-device-management",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 5,
+      "preCriticRejected": 1,
+      "criticReviewed": 4,
+      "criticRejected": 2
+    },
+    {
+      "productId": "knowbe4-security-awareness",
+      "officialSourceUrl": "https://www.knowbe4.com/products/email-collaboration-security",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 4,
       "preCriticRejected": 1,
       "criticReviewed": 3,
       "criticRejected": 0
+    },
+    {
+      "productId": "knowbe4-security-awareness",
+      "officialSourceUrl": "https://www.knowbe4.com/products/remediation-response/pricing",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod",
+      "officialSourceUrl": "https://www.manageengine.com/mobile-device-management/mobile-profile-management.html",
+      "reason": "conflicting-claims"
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/bring-your-own-device-byod.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/mobile-device-management-android.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "officialSourceUrl": "https://www.manageengine.com/products/desktop-central/mobile-device-management-windows.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-and-collaboration-security/",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 4,
+      "preCriticRejected": 3,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/it/security-defined/what-is-zero-trust-network-access",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 1,
+      "criticReviewed": 4,
+      "criticRejected": 1
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/supported-third-party-software-catalog-apple-macos/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.okta.com/products/adaptive-multi-factor-authentication/",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 2
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.okta.com/resources/datasheets/identity-threat-protection-with-okta-ai/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 8,
+      "preCriticRejected": 0,
+      "criticReviewed": 8,
+      "criticRejected": 1
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "officialSourceUrl": "https://www.pingidentity.com/en/capability/multi-factor-authentication.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "officialSourceUrl": "https://www.proofpoint.com/au/products/security-awareness-training/phishing-simulations/features",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "officialSourceUrl": "https://www.proofpoint.com/uk/products/security-awareness-training/phishing-simulations/features",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "qlik-sense-enterprise",
+      "officialSourceUrl": "https://www.qlik.com/de-de/di/capabilities/open-lakehouse",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ringcentral-ex",
+      "officialSourceUrl": "https://www.ringcentral.com/teams/overview.html",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "sailpoint-iga",
+      "officialSourceUrl": "https://www.sailpoint.com/solutions/identity-workflows",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 5,
+      "preCriticRejected": 0,
+      "criticReviewed": 5,
+      "criticRejected": 1
     }
   ]
 }
