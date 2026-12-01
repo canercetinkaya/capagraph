@@ -6,6 +6,7 @@ import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
 import {
   getProductSourceStatus,
+  getUnverifiedReason,
   type ProductFeatureLevel,
 } from "@/lib/product-feature-evidence";
 
@@ -19,12 +20,19 @@ export default function CompareDetailView({ model, totalCount }: Props) {
   const isTr = dataLocale === "tr";
   const { competitor } = model;
   const sourceStatus = getProductSourceStatus(competitor.id);
+  const unverifiedReason = getUnverifiedReason(competitor.id);
   const verifiedSubCount = model.relevantSubFeatures.filter(
     (sf) => sf.competitorLevel !== "unverified"
   ).length;
 
-  const formatBadge = (level: ProductFeatureLevel) => {
-    if (level === "unverified") return t.compare.evidenceUnverified;
+  const formatBadge = (level: ProductFeatureLevel, isCompetitor = false) => {
+    if (level === "unverified") {
+      return isCompetitor
+        ? isTr
+          ? unverifiedReason.badgeTr
+          : unverifiedReason.badgeEn
+        : t.compare.evidenceUnverified;
+    }
     if (level === "full") return t.common.included;
     if (level === "partial") return t.common.partial;
     return t.common.missing;
@@ -225,9 +233,23 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           )}
                         </td>
                         <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
-                          <span className={`status-tag ${sf.competitorLevel}`}>
-                            {formatBadge(sf.competitorLevel)}
+                          <span
+                            className={`status-tag ${sf.competitorLevel}`}
+                            title={
+                              sf.competitorLevel === "unverified"
+                                ? isTr
+                                  ? unverifiedReason.detailTr
+                                  : unverifiedReason.detailEn
+                                : undefined
+                            }
+                          >
+                            {formatBadge(sf.competitorLevel, true)}
                           </span>
+                          {!sf.competitorFact && sf.competitorLevel === "unverified" && (
+                            <div className="cell-note-preview" style={{ opacity: 0.78 }}>
+                              {isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
+                            </div>
+                          )}
                           {sf.competitorFact && (
                             <div className="cell-note-preview">
                               {isTr ? sf.competitorFact.factSummaryTr : sf.competitorFact.factSummaryEn}

@@ -1,9 +1,19 @@
 import snapshot from "../../db/autonomous_verified_facts.json";
 import sourceStatusSnapshot from "../../db/autonomous_source_status.json";
+import discoveredSourcesSnapshot from "../../db/autonomous_discovered_sources.json";
 import productScopeConfig from "../../config/product_scope.json";
 import type { SupportLevel } from "@/data/catalog";
 
 export type ProductFeatureLevel = SupportLevel | "unverified";
+export type UnverifiedReasonKind = "bot_restricted" | "gated_docs" | "not_stated_publicly";
+
+export interface UnverifiedReasonMeta {
+  kind: UnverifiedReasonKind;
+  badgeTr: string;
+  badgeEn: string;
+  detailTr: string;
+  detailEn: string;
+}
 
 interface ScopeSpec {
   groups?: string[];
@@ -133,5 +143,52 @@ export function getProductSourceStatus(productId: string): ProductSourceStatus |
     ...entry,
     documentType: entry.documentType === "pdf" ? "pdf" : "html",
     isPublisherRestricted: RESTRICTED_STATUSES.has(entry.accessStatus),
+  };
+}
+
+const discoveredCountByProduct = new Map<string, number>();
+const rawDiscovered = (discoveredSourcesSnapshot as { sources?: { productId?: string }[] }).sources ?? [];
+for (const entry of rawDiscovered) {
+  if (typeof entry.productId === "string") {
+    discoveredCountByProduct.set(
+      entry.productId,
+      (discoveredCountByProduct.get(entry.productId) ?? 0) + 1,
+    );
+  }
+}
+
+export function getUnverifiedReason(productId: string): UnverifiedReasonMeta {
+  const status = getProductSourceStatus(productId);
+  if (status?.isPublisherRestricted) {
+    return {
+      kind: "bot_restricted",
+      badgeTr: "Bot Erişimi Kısıtlı",
+      badgeEn: "Bot Access Restricted",
+      detailTr:
+        "Üretici web sitesi otomatik bot erişimini kısıtladığı için Capagraph robots.txt kuralları gereği canlı tarama yapmadı. Resmi doküman bağlantısından manuel doğrulama önerilir.",
+      detailEn:
+        "Publisher restricts automated bot access; Capagraph honors robots.txt and access rules without bypassing them. Verify directly on the official vendor page.",
+    };
+  }
+  const publicDocCount = discoveredCountByProduct.get(productId) ?? 0;
+  if (publicDocCount <= 1) {
+    return {
+      kind: "gated_docs",
+      badgeTr: "Müşteri Portalı Gerekli",
+      badgeEn: "Gated Vendor Docs",
+      detailTr:
+        "Bu üretici ayrıntılı mimari ve teknik kılavuzları müşteri/iş ortağı portalında (oturum arkasında) tutuyor. Halka açık resmi özet dokümanlarda bu alt özellik doğrulanamadı.",
+      detailEn:
+        "Detailed technical guides for this vendor require a customer/partner portal login; this atomic capability was not stated in publicly accessible datasheets.",
+    };
+  }
+  return {
+    kind: "not_stated_publicly",
+    badgeTr: "Resmi Kaynakta Belirtilmedi",
+    badgeEn: "Not Stated in Public Docs",
+    detailTr:
+      "Üreticinin halka açık resmi dokümantasyonunda bu alt özellik için doğrudan 'dahil' veya 'hariç' beyanı bulunamadı. Capagraph sessizlikten varsayım üretmez; satın alma öncesi teknik teyit önerilir.",
+    detailEn:
+      "No explicit inclusion or exclusion statement was found in the vendor's public official docs. Capagraph never infers from silence; confirm with the vendor before procurement.",
   };
 }

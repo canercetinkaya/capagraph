@@ -28,6 +28,7 @@ import {
   getProductEvidenceNodes,
   getProductFeatureEvidence,
   getProductSourceStatus,
+  getUnverifiedReason,
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
@@ -2636,23 +2637,43 @@ export default function LicensingWorkbench({
                                                             >
                                                               {locale === "tr" ? "Kapsam Dışı" : "Out of Scope"}
                                                             </span>
-                                                          ) : (
-                                                            <span
-                                                              className={"status-tag " + compEval.level}
-                                                              title={
-                                                                compEval.level === "unverified"
-                                                                  ? locale === "tr"
-                                                                    ? "Bu alt özellik için üreticinin resmi teknik dokümantasyonundan henüz doğrudan kanıt eşleştirilemedi. Capagraph tahmin üretmez."
-                                                                    : "No direct official documentation evidence matched for this atomic capability yet. Capagraph does not guess."
-                                                                  : undefined
-                                                              }
-                                                            >
-                                                              {compEval.level === "unverified" ? t.compare.evidenceUnverified
-                                                                : compEval.level === "full" ? t.common.included
-                                                                : compEval.level === "partial" ? t.common.partial
-                                                                : t.common.missing}
-                                                            </span>
-                                                          )}
+                                                          ) : (() => {
+                                                            const unverifiedMeta =
+                                                              compEval.level === "unverified"
+                                                                ? getUnverifiedReason(selectedComp.id)
+                                                                : null;
+                                                            return (
+                                                              <>
+                                                                <span
+                                                                  className={"status-tag " + compEval.level}
+                                                                  title={
+                                                                    unverifiedMeta
+                                                                      ? locale === "tr"
+                                                                        ? unverifiedMeta.detailTr
+                                                                        : unverifiedMeta.detailEn
+                                                                      : undefined
+                                                                  }
+                                                                >
+                                                                  {unverifiedMeta
+                                                                    ? locale === "tr"
+                                                                      ? unverifiedMeta.badgeTr
+                                                                      : unverifiedMeta.badgeEn
+                                                                    : compEval.level === "full"
+                                                                      ? t.common.included
+                                                                      : compEval.level === "partial"
+                                                                        ? t.common.partial
+                                                                        : t.common.missing}
+                                                                </span>
+                                                                {!compEval.fact && unverifiedMeta && (
+                                                                  <div className="cell-note-preview" style={{ opacity: 0.78 }}>
+                                                                    {locale === "tr"
+                                                                      ? unverifiedMeta.detailTr
+                                                                      : unverifiedMeta.detailEn}
+                                                                  </div>
+                                                                )}
+                                                              </>
+                                                            );
+                                                          })()}
                                                           {compEval.fact && (
                                                             <div className="cell-note-preview">
                                                               {locale === "tr" ? compEval.fact.factSummaryTr : compEval.fact.factSummaryEn}
