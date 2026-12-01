@@ -1,0 +1,651 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  CAPABILITIES,
+  CATEGORY_LABELS,
+  COMPETITOR_PRODUCTS,
+  RELATIONSHIP_LABELS,
+  type CapabilityCategory,
+  type CompetitorProduct,
+} from "@/data/catalog";
+import { ALL_SUB_FEATURES, groupSubFeaturesBySubcategory } from "@/data/subfeatures";
+import {
+  getProductEvidenceNodes,
+  getProductFeatureEvidence,
+  getProductSourceStatus,
+  getUnverifiedReason,
+  isProductFeatureInScope,
+} from "@/lib/product-feature-evidence";
+import { computeProductCoverage } from "@/lib/seo-hubs";
+import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { useLocale } from "@/components/LocaleProvider";
+
+interface VersusPreset {
+  id: string;
+  labelTr: string;
+  labelEn: string;
+  a: string;
+  b: string;
+  c?: string;
+  m365: "m365-e5" | "m365-e3" | "m365-bp" | "none";
+}
+
+const VERSUS_PRESETS: VersusPreset[] = [
+  {
+    id: "edr",
+    labelTr: "EDR: CrowdStrike vs SentinelOne vs Cortex XDR",
+    labelEn: "EDR: CrowdStrike vs SentinelOne vs Cortex XDR",
+    a: "crowdstrike-falcon",
+    b: "sentinelone-singularity",
+    c: "paloalto-cortex-xdr",
+    m365: "m365-e5",
+  },
+  {
+    id: "email",
+    labelTr: "E-Posta: Proofpoint vs Mimecast vs Abnormal",
+    labelEn: "Email: Proofpoint vs Mimecast vs Abnormal",
+    a: "proofpoint-core-email",
+    b: "mimecast-email-sec",
+    c: "abnormal-email-security",
+    m365: "m365-e5",
+  },
+  {
+    id: "dlp",
+    labelTr: "DLP & DSPM: Forcepoint vs Symantec vs Cyera",
+    labelEn: "DLP & DSPM: Forcepoint vs Symantec vs Cyera",
+    a: "forcepoint-dlp",
+    b: "symantec-dlp",
+    c: "cyera-dspm",
+    m365: "m365-e5",
+  },
+  {
+    id: "sse",
+    labelTr: "SSE / Zero Trust: Okta+Zscaler vs Prisma Access vs Netskope",
+    labelEn: "SSE / Zero Trust: Okta+Zscaler vs Prisma Access vs Netskope",
+    a: "okta-zscaler-stack",
+    b: "paloalto-prisma-access",
+    c: "netskope-one-sse",
+    m365: "m365-e5",
+  },
+  {
+    id: "backup",
+    labelTr: "M365 Yedekleme: Veeam vs Rubrik vs AvePoint",
+    labelEn: "M365 Backup: Veeam vs Rubrik vs AvePoint",
+    a: "veeam-m365",
+    b: "rubrik-m365-backup",
+    c: "avepoint-cloud-backup",
+    m365: "m365-e5",
+  },
+];
+
+function shortTitle(comp: CompetitorProduct): string {
+  const shortProduct = comp.productName.split("(")[0].trim();
+  const vendor = comp.vendor.split("(")[0].trim();
+  if (shortProduct.toLowerCase().startsWith(vendor.toLowerCase())) {
+    return shortProduct;
+  }
+  return `${vendor} ${shortProduct}`;
+}
+
+export default function VersusStudioClient() {
+  const { dataLocale, t } = useLocale();
+  const isTr = dataLocale === "tr";
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const validIds = useMemo(() => new Set(COMPETITOR_PRODUCTS.map((c) => c.id)), []);
+  const initA = searchParams.get("a");
+  const initB = searchParams.get("b");
+  const initC = searchParams.get("c");
+  const initM365 = searchParams.get("m365");
+
+  const [slotA, setSlotA] = useState<string>(
+    initA && validIds.has(initA) ? initA : "crowdstrike-falcon"
+  );
+  const [slotB, setSlotB] = useState<string>(
+    initB && validIds.has(initB) ? initB : "sentinelone-singularity"
+  );
+  const [slotC, setSlotC] = useState<string>(
+    initC && validIds.has(initC) ? initC : "paloalto-cortex-xdr"
+  );
+  const [m365Plan, setM365Plan] = useState<"m365-e5" | "m365-e3" | "m365-bp" | "none">(
+    initM365 === "m365-e3" || initM365 === "m365-bp" || initM365 === "none"
+      ? initM365
+      : "m365-e5"
+  );
+  const [catFilter, setCatFilter] = useState<"all" | CapabilityCategory>("all");
+  const [rowMode, setRowMode] = useState<"all" | "diff" | "third_party" | "evidenced">("all");
+  const [copied, setCopied] = useState(false);
+
+  const syncUrl = (
+    nextA: string,
+    nextB: string,
+    nextC: string,
+    nextM365: "m365-e5" | "m365-e3" | "m365-bp" | "none"
+  ) => {
+    const params = new URLSearchParams();
+    if (nextA) params.set("a", nextA);
+    if (nextB) params.set("b", nextB);
+    if (nextC) params.set("c", nextC);
+    params.set("m365", nextM365);
+    router.replace(`/vs?${params.toString()}`, { scroll: false });
+  };
+
+  const applyPreset = (p: VersusPreset) => {
+    setSlotA(p.a);
+    setSlotB(p.b);
+    setSlotC(p.c ?? "");
+    setM365Plan(p.m365);
+    setCatFilter("all");
+    syncUrl(p.a, p.b, p.c ?? "", p.m365);
+  };
+
+  const pickerOptions = useMemo(() => {
+    const list =
+      catFilter === "all"
+        ? COMPETITOR_PRODUCTS
+        : COMPETITOR_PRODUCTS.filter((c) => c.category === catFilter);
+    return list
+      .map(computeProductCoverage)
+      .sort((a, b) => b.pct - a.pct || b.verifiedCount - a.verifiedCount);
+  }, [catFilter]);
+
+  const selectedProducts = useMemo(() => {
+    const ids = [slotA, slotB, slotC].filter(Boolean);
+    const unique = [...new Set(ids)];
+    return unique
+      .map((id) => COMPETITOR_PRODUCTS.find((c) => c.id === id))
+      .filter((c): c is CompetitorProduct => Boolean(c));
+  }, [slotA, slotB, slotC]);
+
+  // Union of relevant sub-features across selected products
+  const rows = useMemo(() => {
+    const relevantCapIds = new Set<string>();
+    const evidenceNodeUnion = new Set<string>();
+
+    for (const comp of selectedProducts) {
+      const nodes = getProductEvidenceNodes(comp.id);
+      for (const n of nodes) evidenceNodeUnion.add(n);
+      const hasMapped = Object.keys(comp.capabilities).length > 0;
+      for (const cap of CAPABILITIES) {
+        if (Boolean(comp.capabilities[cap.id]) || (!hasMapped && cap.category === comp.category)) {
+          relevantCapIds.add(cap.id);
+        }
+      }
+      for (const sf of ALL_SUB_FEATURES) {
+        if (sf.ontologyId && nodes.has(sf.ontologyId)) {
+          relevantCapIds.add(sf.parentCapabilityId);
+        }
+      }
+    }
+
+    const base = ALL_SUB_FEATURES.filter((sf) => {
+      if (!relevantCapIds.has(sf.parentCapabilityId)) return false;
+      return selectedProducts.some(
+        (comp) =>
+          isProductFeatureInScope(comp.id, sf.ontologyId) ||
+          Boolean(sf.ontologyId && evidenceNodeUnion.has(sf.ontologyId))
+      );
+    });
+
+    return base.filter((sf) => {
+      if (rowMode === "third_party" && sf.provenance !== "third_party") return false;
+      const levels = selectedProducts.map(
+        (c) => getProductFeatureEvidence(c.id, sf.ontologyId).level
+      );
+      if (rowMode === "evidenced" && levels.every((l) => l === "unverified")) return false;
+      if (rowMode === "diff") {
+        const allVals = new Set<string>(levels);
+        if (m365Plan !== "none") {
+          allVals.add(sf.basePlanSupport[m365Plan] ?? "none");
+        }
+        return allVals.size > 1;
+      }
+      return true;
+    });
+  }, [selectedProducts, rowMode, m365Plan]);
+
+  const groupedRows = useMemo(
+    () => groupSubFeaturesBySubcategory(rows, dataLocale),
+    [rows, dataLocale]
+  );
+
+  const scorecards = useMemo(() => {
+    return selectedProducts.map((comp) => {
+      const cov = computeProductCoverage(comp);
+      let fullCount = 0;
+      let partialCount = 0;
+      let uniqueThirdParty = 0;
+      for (const sf of rows) {
+        const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+        if (ev.level === "full") {
+          fullCount++;
+          if (sf.provenance === "third_party") uniqueThirdParty++;
+        } else if (ev.level === "partial") {
+          partialCount++;
+        }
+      }
+      return { comp, cov, fullCount, partialCount, uniqueThirdParty };
+    });
+  }, [selectedProducts, rows]);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const renderBadge = (level: string, compId?: string) => {
+    if (level === "full") {
+      return <span className="badge badge-full">✓ {t.common.included}</span>;
+    }
+    if (level === "partial") {
+      return <span className="badge badge-partial">◐ {t.common.partial}</span>;
+    }
+    if (level === "none") {
+      return <span className="badge badge-none">✗ {t.common.missing}</span>;
+    }
+    if (compId) {
+      const reason = getUnverifiedReason(compId);
+      return (
+        <span className="badge badge-neutral" title={isTr ? reason.detailTr : reason.detailEn}>
+          {isTr ? reason.badgeTr : reason.badgeEn}
+        </span>
+      );
+    }
+    return <span className="badge badge-neutral">—</span>;
+  };
+
+  return (
+    <main className="main-shell">
+      <div className="v3-top-intro" style={{ marginBottom: "0.85rem" }}>
+        <div>
+          <h1 style={{ marginBottom: "0.2rem" }}>
+            {isTr
+              ? "Çoklu Ürün Yan Yana Karşılaştırma (VS Stüdyosu)"
+              : "Head-to-Head Multi-Vendor Comparison Studio (VS)"}
+          </h1>
+          <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
+            {isTr
+              ? "80 kurumsal ürün arasından 2 veya 3 çözümü Microsoft 365 ile birlikte 223 atomik yetenek üzerinden yan yana kıyaslayın."
+              : "Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across 223 source-verified atomic capabilities."}
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={handleCopyLink}
+            style={{ cursor: "pointer" }}
+          >
+            {copied
+              ? isTr
+                ? "✓ Link Kopyalandı"
+                : "✓ Link Copied"
+              : isTr
+                ? "Paylaşılabilir Linki Kopyala"
+                : "Copy Shareable Link"}
+          </button>
+          <Link href="/compare" className="v3-pill" style={{ textDecoration: "none" }}>
+            {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length})
+          </Link>
+        </div>
+      </div>
+
+      {/* 1-Click Presets */}
+      <section
+        className="v5-matrix-toolbar"
+        style={{
+          borderRadius: "var(--radius-md)",
+          border: "1px solid var(--border-subtle)",
+          marginBottom: "1rem",
+        }}
+      >
+        <div className="v5-section-jump" style={{ marginBottom: "0.65rem" }}>
+          {VERSUS_PRESETS.map((p) => {
+            const isActive = slotA === p.a && slotB === p.b && (p.c ?? "") === slotC;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                className={`v5-jump-chip ${isActive ? "active" : ""}`}
+                onClick={() => applyPreset(p)}
+              >
+                {isTr ? p.labelTr : p.labelEn}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Product & M365 Selectors */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(195px, 1fr))",
+            gap: "0.6rem",
+            marginBottom: "0.7rem",
+          }}
+        >
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
+            <span>{isTr ? "Kategori Filtresi" : "Filter Category"}</span>
+            <select
+              className="v5-search-input"
+              style={{ padding: "0.45rem 0.6rem" }}
+              value={catFilter}
+              onChange={(e) => setCatFilter(e.target.value as "all" | CapabilityCategory)}
+            >
+              <option value="all">{isTr ? "Tüm Kategoriler (80)" : "All Categories (80)"}</option>
+              {(Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map((cat) => (
+                <option key={cat} value={cat}>
+                  {CATEGORY_LABELS[cat][dataLocale]}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
+            <span>{isTr ? "1. Ürün (A)" : "Product A"}</span>
+            <select
+              className="v5-search-input"
+              style={{ padding: "0.45rem 0.6rem" }}
+              value={slotA}
+              onChange={(e) => {
+                setSlotA(e.target.value);
+                syncUrl(e.target.value, slotB, slotC, m365Plan);
+              }}
+            >
+              {pickerOptions.map((o) => (
+                <option key={o.competitor.id} value={o.competitor.id}>
+                  {shortTitle(o.competitor)} ({o.pct}%)
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
+            <span>{isTr ? "2. Ürün (B)" : "Product B"}</span>
+            <select
+              className="v5-search-input"
+              style={{ padding: "0.45rem 0.6rem" }}
+              value={slotB}
+              onChange={(e) => {
+                setSlotB(e.target.value);
+                syncUrl(slotA, e.target.value, slotC, m365Plan);
+              }}
+            >
+              {pickerOptions.map((o) => (
+                <option key={o.competitor.id} value={o.competitor.id}>
+                  {shortTitle(o.competitor)} ({o.pct}%)
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
+            <span>{isTr ? "3. Ürün (Opsiyonel)" : "Product C (Optional)"}</span>
+            <select
+              className="v5-search-input"
+              style={{ padding: "0.45rem 0.6rem" }}
+              value={slotC}
+              onChange={(e) => {
+                setSlotC(e.target.value);
+                syncUrl(slotA, slotB, e.target.value, m365Plan);
+              }}
+            >
+              <option value="">{isTr ? "— Seçilmedi (2'li Kıyas) —" : "— None (2-Way Compare) —"}</option>
+              {pickerOptions.map((o) => (
+                <option key={o.competitor.id} value={o.competitor.id}>
+                  {shortTitle(o.competitor)} ({o.pct}%)
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
+            <span>{isTr ? "Microsoft 365 Referans Sütunu" : "Microsoft 365 Baseline"}</span>
+            <select
+              className="v5-search-input"
+              style={{ padding: "0.45rem 0.6rem" }}
+              value={m365Plan}
+              onChange={(e) => {
+                const v = e.target.value as "m365-e5" | "m365-e3" | "m365-bp" | "none";
+                setM365Plan(v);
+                syncUrl(slotA, slotB, slotC, v);
+              }}
+            >
+              <option value="m365-e5">Microsoft 365 E5</option>
+              <option value="m365-e3">Microsoft 365 E3</option>
+              <option value="m365-bp">M365 Business Premium</option>
+              <option value="none">{isTr ? "M365 Sütununu Gizle" : "Hide M365 Column"}</option>
+            </select>
+          </label>
+        </div>
+
+        {/* Smart Row Filters */}
+        <div className="v5-lens-group" role="group">
+          <button
+            type="button"
+            className={`v5-lens-chip ${rowMode === "all" ? "active" : ""}`}
+            onClick={() => setRowMode("all")}
+          >
+            {isTr ? `Tüm Ortak Özellikler (${rows.length})` : `All Shared Features (${rows.length})`}
+          </button>
+          <button
+            type="button"
+            className={`v5-lens-chip ${rowMode === "diff" ? "active" : ""}`}
+            onClick={() => setRowMode("diff")}
+          >
+            {isTr ? "Yalnızca Farklar" : "Differences Only"}
+          </button>
+          <button
+            type="button"
+            className={`v5-lens-chip ${rowMode === "third_party" ? "active" : ""}`}
+            onClick={() => setRowMode("third_party")}
+          >
+            {isTr ? "M365'te Olmayan (3. Parti Farkları)" : "3rd-Party Unique (Not in M365)"}
+          </button>
+          <button
+            type="button"
+            className={`v5-lens-chip ${rowMode === "evidenced" ? "active" : ""}`}
+            onClick={() => setRowMode("evidenced")}
+          >
+            {isTr ? "Yalnızca Resmi Kanıtlılar" : "Verified Evidence Only"}
+          </button>
+        </div>
+      </section>
+
+      {/* Top Scorecards */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+          gap: "0.75rem",
+          marginBottom: "1rem",
+        }}
+      >
+        {scorecards.map(({ comp, cov, fullCount, partialCount, uniqueThirdParty }) => {
+          const status = getProductSourceStatus(comp.id);
+          return (
+            <div key={comp.id} className="panel" style={{ marginBottom: 0, padding: "0.9rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.4rem" }}>
+                <span className="preset-tag">{RELATIONSHIP_LABELS[comp.relationship][dataLocale]}</span>
+                <span className={`v9-comp-pct tier-${cov.tier}`}>
+                  {cov.verifiedCount === 0 && cov.isRestricted
+                    ? isTr
+                      ? "Kısıtlı"
+                      : "Restricted"
+                    : `${cov.pct}%`}
+                </span>
+              </div>
+              <Link
+                href={`/compare/${getComparisonSlug(comp)}`}
+                style={{
+                  display: "block",
+                  fontWeight: 700,
+                  fontSize: "0.98rem",
+                  marginTop: "0.35rem",
+                  textDecoration: "none",
+                  color: "var(--ink-primary)",
+                }}
+              >
+                {shortTitle(comp)}
+              </Link>
+              <div
+                style={{
+                  display: "flex",
+                  gap: "0.75rem",
+                  flexWrap: "wrap",
+                  fontSize: "0.78rem",
+                  color: "var(--ink-secondary)",
+                  marginTop: "0.45rem",
+                }}
+              >
+                <span>✓ {fullCount} {isTr ? "Tam" : "Full"}</span>
+                <span>◐ {partialCount} {isTr ? "Kısmi" : "Partial"}</span>
+                <span>★ {uniqueThirdParty} {isTr ? "M365 Dışı" : "3P Unique"}</span>
+              </div>
+              <div style={{ marginTop: "0.5rem", display: "flex", gap: "0.7rem", fontSize: "0.76rem" }}>
+                <Link href={`/compare/${getComparisonSlug(comp)}`} className="doc-link">
+                  {t.compare.openDetail}
+                </Link>
+                <a
+                  href={status?.officialUrl ?? comp.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-link"
+                >
+                  {isTr ? "Resmi Kaynak ↗" : "Official Source ↗"}
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Head-to-Head Matrix Table */}
+      <section className="panel">
+        <div className="panel-header">
+          <h2 className="panel-title">
+            {isTr
+              ? `Atomik Yetenek Kıyaslama Matrisi (${rows.length} Özellik)`
+              : `Atomic Capability Head-to-Head Matrix (${rows.length} Features)`}
+          </h2>
+        </div>
+
+        {rows.length === 0 ? (
+          <div style={{ textAlign: "center", padding: "1.75rem", color: "var(--ink-secondary)" }}>
+            {isTr
+              ? "Seçili filtreye uyan özellik bulunamadı. Filtreyi 'Tüm Ortak Özellikler' yapabilirsiniz."
+              : "No features matched this filter. Switch to 'All Shared Features' to view the full matrix."}
+          </div>
+        ) : (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th style={{ minWidth: "240px" }}>{isTr ? "Atomik Yetenek" : "Atomic Capability"}</th>
+                  {m365Plan !== "none" && (
+                    <th style={{ minWidth: "120px" }}>
+                      {m365Plan === "m365-e5"
+                        ? "M365 E5"
+                        : m365Plan === "m365-e3"
+                          ? "M365 E3"
+                          : "M365 BP"}
+                    </th>
+                  )}
+                  {selectedProducts.map((comp) => (
+                    <th key={comp.id} style={{ minWidth: "160px" }}>
+                      <Link
+                        href={`/compare/${getComparisonSlug(comp)}`}
+                        className="doc-link"
+                        style={{ fontWeight: 700 }}
+                      >
+                        {shortTitle(comp)}
+                      </Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {groupedRows.map((grp) => (
+                  <React.Fragment key={grp.label}>
+                    <tr>
+                      <td
+                        colSpan={selectedProducts.length + (m365Plan !== "none" ? 2 : 1)}
+                        style={{
+                          background: "var(--bg-subtle)",
+                          fontWeight: 700,
+                          fontSize: "0.78rem",
+                          color: "var(--ink-secondary)",
+                          letterSpacing: "0.02em",
+                        }}
+                      >
+                        {grp.label} ({grp.items.length})
+                      </td>
+                    </tr>
+                    {grp.items.map((sf) => (
+                      <tr key={sf.id}>
+                        <td>
+                          <div style={{ fontWeight: 600, fontSize: "0.84rem" }}>
+                            {sf.name[dataLocale]}
+                          </div>
+                          <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.2rem", fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                            {sf.provenance === "third_party" && (
+                              <span style={{ color: "var(--accent-primary)", fontWeight: 600 }}>
+                                {isTr ? "★ 3. Parti Farkı" : "★ 3rd-Party Unique"}
+                              </span>
+                            )}
+                            {sf.servicePlanCode && <code>{sf.servicePlanCode}</code>}
+                          </div>
+                        </td>
+                        {m365Plan !== "none" && (
+                          <td>{renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}</td>
+                        )}
+                        {selectedProducts.map((comp) => {
+                          const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+                          return (
+                            <td key={comp.id}>
+                              {renderBadge(ev.level, comp.id)}
+                              {ev.fact && (
+                                <details className="v9-disclosure" style={{ marginTop: "0.3rem" }}>
+                                  <summary className="v9-disclosure-summary is-muted">
+                                    {isTr ? "Kanıt" : "Evidence"}
+                                  </summary>
+                                  <div className="v9-disclosure-body" style={{ fontSize: "0.75rem" }}>
+                                    <div>
+                                      {isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
+                                    </div>
+                                    <a
+                                      href={ev.fact.officialSourceUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="doc-link"
+                                      style={{ display: "inline-block", marginTop: "0.25rem" }}
+                                    >
+                                      {isTr ? "Resmi Kaynak ↗" : "Official Source ↗"}
+                                    </a>
+                                  </div>
+                                </details>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}

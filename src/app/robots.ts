@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         "/compare/",
         "/compare/category/",
         "/capabilities/",
+        "/vs",
         "/llms.txt",
         "/llms-full.txt",
       ],

@@ -126,9 +126,14 @@ export default function CompareDirectoryFilterClient() {
             {COMPETITOR_PRODUCTS.length} {t.compare.pageTitleSuffix}
           </h1>
         </div>
-        <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
-          {t.common.backToMatrix}
-        </Link>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <Link href="/vs" className="v3-pill" style={{ textDecoration: "none", fontWeight: 600 }}>
+            {dataLocale === "tr" ? "2–3 Ürünü Yan Yana Kıyasla (VS) →" : "Compare 2–3 Products Side-by-Side (VS) →"}
+          </Link>
+          <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
+            {t.common.backToMatrix}
+          </Link>
+        </div>
       </div>
 
       <section
