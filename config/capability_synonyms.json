@@ -485,6 +485,54 @@
     "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export": {
       "concept": "Cross-tenant Microsoft 365 restore and off-platform data portability exporting backed-up mailboxes, files, and sites to PST, EML, or ZIP formats",
       "aliases": ["PST export", "cross-tenant restore", "off-platform export", "backup data portability", "export mailbox to PST", "ZIP export"]
+    },
+    "endpoint_security.epp_prevention.offline_ondevice_ai_autonomy": {
+      "concept": "Autonomous on-device local AI malware and ransomware detection, prevention, and isolation operating with zero cloud connectivity",
+      "aliases": ["on-device AI", "autonomous offline prevention", "local AI engine", "disconnected endpoint protection", "offline ransomware prevention"]
+    },
+    "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console": {
+      "concept": "Fully on-premises, sovereign, or air-gapped EDR/EPP management console deployment requiring zero external cloud telemetry",
+      "aliases": ["on-premises console", "air-gapped deployment", "on-prem EDR management", "self-hosted management server", "sovereign offline EDR"]
+    },
+    "endpoint_security.edr_xdr_hunting.deception_honeypot_traps": {
+      "concept": "Built-in endpoint and Active Directory deception technology deploying decoy credentials, honeypot tokens, and canary files to trap attackers",
+      "aliases": ["deception technology", "honeypot", "decoy credentials", "AD deception", "canary trap", "active defense decoys"]
+    },
+    "email_collab_security.inbound_phish_malware.multichannel_saas_collab_protection": {
+      "concept": "Unified phishing, malware, and threat protection across multiple SaaS collaboration channels including Slack, Google Workspace, Zoom, Box, and Salesforce",
+      "aliases": ["Slack security", "Google Workspace protection", "multi-channel collaboration security", "SaaS collaboration threat protection", "Box Dropbox threat scanning"]
+    },
+    "email_collab_security.inbound_phish_malware.internal_ato_lateral_email_defense": {
+      "concept": "Behavioral AI detection of internal account takeover (ATO), lateral internal phishing emails, and automated session revocation",
+      "aliases": ["Account Takeover", "ATO protection", "internal phishing detection", "lateral email attack", "compromised mailbox remediation"]
+    },
+    "data_security.endpoint_dlp.dynamic_screen_watermark_capture_block": {
+      "concept": "Dynamic on-screen user/IP watermarking and anti-screen capture protection preventing screenshots, screen sharing, and phone camera leaks",
+      "aliases": ["screen watermarking", "dynamic watermark", "anti-screen capture", "screenshot blocking", "screen recording protection"]
+    },
+    "data_security.insider_risk_dspm.multicloud_datalake_auto_remediation": {
+      "concept": "Automated least-privilege access remediation and overexposed permission revocation across multi-cloud data lakes and databases (Snowflake, S3, BigQuery, Databricks)",
+      "aliases": ["Snowflake DSPM", "S3 access remediation", "BigQuery data security", "automated permission revocation", "data lake DSPM remediation"]
+    },
+    "identity_zero_trust.workforce_iam_ca.vendor_independent_multicloud_idp": {
+      "concept": "Vendor-neutral, Microsoft-independent enterprise Identity Provider (IdP) orchestrating multi-cloud SSO and MFA across AWS, GCP, M365, and on-premises apps",
+      "aliases": ["independent IdP", "multi-cloud identity", "vendor-neutral SSO", "avoid vendor lock-in identity", "enterprise IdP orchestration"]
+    },
+    "identity_zero_trust.iga_pam.ephemeral_zsp_multicloud_pam": {
+      "concept": "Zero Standing Privileges (ZSP) and ephemeral just-in-time access provisioning across AWS IAM, GCP, Kubernetes clusters, Linux servers, and production databases",
+      "aliases": ["Zero Standing Privileges", "ZSP", "ephemeral access", "just-in-time cloud infrastructure access", "multi-cloud PAM", "Kubernetes JIT access"]
+    },
+    "identity_zero_trust.sse_ztna.converged_sdwan_branch_sase": {
+      "concept": "Single-vendor converged SASE platform combining branch SD-WAN / next-gen firewall appliances with cloud-delivered ZTNA, SWG, and CASB",
+      "aliases": ["single-vendor SASE", "converged SD-WAN", "branch firewall SASE", "unified SASE", "SD-WAN and SSE"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore": {
+      "concept": "Automated malware, ransomware, and IOC scanning inside backup snapshots with clean-room cyber recovery validation before restore",
+      "aliases": ["cleanroom recovery", "malware scanning backups", "threat hunting in backups", "cyber recovery validation", "clean restore", "anomaly detection backup"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup": {
+      "concept": "Single-console unified SaaS backup protecting Microsoft 365 alongside Google Workspace, Salesforce, Jira, Dynamics 365, and other cloud apps",
+      "aliases": ["multi-SaaS backup", "Salesforce backup", "Google Workspace backup", "Jira backup", "unified SaaS data protection"]
     }
   }
 }

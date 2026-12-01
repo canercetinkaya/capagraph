@@ -1,12 +1,12 @@
 {
   "platform": "Capagraph",
   "ontologyVersion": "1.0.0",
-  "generatedAt": "2026-12-01T11:42:55.124625+00:00",
+  "generatedAt": "2026-12-01T11:56:23.882316+00:00",
   "stats": {
     "domains": 12,
     "subcategories": 30,
-    "atomicCapabilityNodes": 211,
-    "totalOntologyGraphNodes": 253
+    "atomicCapabilityNodes": 223,
+    "totalOntologyGraphNodes": 265
   },
   "domains": [
     {
@@ -17,7 +17,7 @@
         "en": "Data Security, DLP & Information Protection"
       },
       "groupCount": 5,
-      "capabilityNodeCount": 43
+      "capabilityNodeCount": 45
     },
     {
       "order": 2,
@@ -37,7 +37,7 @@
         "en": "Endpoint Security (EPP, EDR, XDR)"
       },
       "groupCount": 3,
-      "capabilityNodeCount": 28
+      "capabilityNodeCount": 31
     },
     {
       "order": 4,
@@ -47,7 +47,7 @@
         "en": "Email & Collaboration Threat Protection"
       },
       "groupCount": 2,
-      "capabilityNodeCount": 17
+      "capabilityNodeCount": 19
     },
     {
       "order": 5,
@@ -57,7 +57,7 @@
         "en": "Identity, IGA, PAM & Zero Trust (SSE)"
       },
       "groupCount": 3,
-      "capabilityNodeCount": 23
+      "capabilityNodeCount": 26
     },
     {
       "order": 6,
@@ -97,7 +97,7 @@
         "en": "SaaS Backup, Archiving & eDiscovery"
       },
       "groupCount": 2,
-      "capabilityNodeCount": 13
+      "capabilityNodeCount": 15
     },
     {
       "order": 10,
@@ -568,6 +568,24 @@
       ]
     },
     {
+      "id": "data_security.endpoint_dlp.dynamic_screen_watermark_capture_block",
+      "domain": "data_security",
+      "domainName": {
+        "tr": "Veri Güvenliği, DLP & Bilgi Koruması",
+        "en": "Data Security, DLP & Information Protection"
+      },
+      "group": "endpoint_dlp",
+      "groupName": {
+        "tr": "Uç Nokta (Endpoint) DLP",
+        "en": "Endpoint Data Loss Prevention"
+      },
+      "name": {
+        "tr": "Dinamik Ekran Filigranı & Ekran Görüntüsü / Paylaşım Engelleme",
+        "en": "Dynamic Screen Watermarking & Anti-Screen Capture"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
       "id": "data_security.network_onprem_dlp.onprem_smb_nfs_scanner",
       "domain": "data_security",
       "domainName": {
@@ -970,6 +988,24 @@
       "name": {
         "tr": "Veri Soy Ağacı (Lineage), Gölge Kopya & Bayat Veri Temizliği (DSPM)",
         "en": "Data Lineage, Shadow Copy & Stale Data Remediation"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "data_security.insider_risk_dspm.multicloud_datalake_auto_remediation",
+      "domain": "data_security",
+      "domainName": {
+        "tr": "Veri Güvenliği, DLP & Bilgi Koruması",
+        "en": "Data Security, DLP & Information Protection"
+      },
+      "group": "insider_risk_dspm",
+      "groupName": {
+        "tr": "İç Tehdit (Insider Risk) & DSPM",
+        "en": "Insider Risk & DSPM"
+      },
+      "name": {
+        "tr": "Çoklu Bulut Veri Gölü/DB Otomatik Yetki Daraltma (Snowflake, S3, BigQuery)",
+        "en": "Multi-Cloud Data Lake & DB Automated Access Remediation"
       },
       "microsoftServicePlanHints": []
     },
@@ -1471,6 +1507,24 @@
       ]
     },
     {
+      "id": "endpoint_security.epp_prevention.offline_ondevice_ai_autonomy",
+      "domain": "endpoint_security",
+      "domainName": {
+        "tr": "Uç Nokta Güvenliği (EPP, EDR, XDR)",
+        "en": "Endpoint Security (EPP, EDR, XDR)"
+      },
+      "group": "epp_prevention",
+      "groupName": {
+        "tr": "Önleyici Uç Nokta Koruması (EPP)",
+        "en": "Preventive Endpoint Protection"
+      },
+      "name": {
+        "tr": "Tam Çevrimdışı (On-Device) Otonom AI Algılama & Yalıtım",
+        "en": "Autonomous On-Device Offline AI Prevention"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
       "id": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
       "domain": "endpoint_security",
       "domainName": {
@@ -1763,6 +1817,42 @@
       "microsoftServicePlanHints": []
     },
     {
+      "id": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "domain": "endpoint_security",
+      "domainName": {
+        "tr": "Uç Nokta Güvenliği (EPP, EDR, XDR)",
+        "en": "Endpoint Security (EPP, EDR, XDR)"
+      },
+      "group": "edr_xdr_hunting",
+      "groupName": {
+        "tr": "Algılama, Yanıt & Tehdit Avcılığı (EDR/XDR)",
+        "en": "Detection, Response & Hunting"
+      },
+      "name": {
+        "tr": "Tamamen On-Premises / Air-Gapped (Bulutsuz) Yönetim Konsolu",
+        "en": "Air-Gapped / Fully On-Premises EDR Management Console"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "endpoint_security.edr_xdr_hunting.deception_honeypot_traps",
+      "domain": "endpoint_security",
+      "domainName": {
+        "tr": "Uç Nokta Güvenliği (EPP, EDR, XDR)",
+        "en": "Endpoint Security (EPP, EDR, XDR)"
+      },
+      "group": "edr_xdr_hunting",
+      "groupName": {
+        "tr": "Algılama, Yanıt & Tehdit Avcılığı (EDR/XDR)",
+        "en": "Detection, Response & Hunting"
+      },
+      "name": {
+        "tr": "Dahili Deception / Honeypot (Sahte Kimlik & Dosya Tuzağı)",
+        "en": "Built-In Endpoint & AD Deception / Honeypot Traps"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
       "id": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
       "domain": "endpoint_security",
       "domainName": {
@@ -2037,6 +2127,42 @@
       "microsoftServicePlanHints": [
         "ATP_ENTERPRISE"
       ]
+    },
+    {
+      "id": "email_collab_security.inbound_phish_malware.multichannel_saas_collab_protection",
+      "domain": "email_collab_security",
+      "domainName": {
+        "tr": "E-Posta & İş Birliği Tehdit Koruması",
+        "en": "Email & Collaboration Threat Protection"
+      },
+      "group": "inbound_phish_malware",
+      "groupName": {
+        "tr": "Gelen Tehdit, BEC & Sandbox Koruması",
+        "en": "Inbound Phishing, BEC & Sandbox"
+      },
+      "name": {
+        "tr": "Çoklu İş Birliği Kanalı Koruması (Slack, Google Workspace, Box, Salesforce)",
+        "en": "Multi-Channel SaaS Collaboration Protection (Slack/GWS/Box)"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "email_collab_security.inbound_phish_malware.internal_ato_lateral_email_defense",
+      "domain": "email_collab_security",
+      "domainName": {
+        "tr": "E-Posta & İş Birliği Tehdit Koruması",
+        "en": "Email & Collaboration Threat Protection"
+      },
+      "group": "inbound_phish_malware",
+      "groupName": {
+        "tr": "Gelen Tehdit, BEC & Sandbox Koruması",
+        "en": "Inbound Phishing, BEC & Sandbox"
+      },
+      "name": {
+        "tr": "İç Hesap Ele Geçirme (ATO) Yatay E-Posta Tespiti & Anında Oturum Sonlandırma",
+        "en": "Internal Account Takeover (ATO) & Lateral Email Defense"
+      },
+      "microsoftServicePlanHints": []
     },
     {
       "id": "email_collab_security.email_secops_training.automated_email_remediation",
@@ -2371,6 +2497,24 @@
       "microsoftServicePlanHints": []
     },
     {
+      "id": "identity_zero_trust.workforce_iam_ca.vendor_independent_multicloud_idp",
+      "domain": "identity_zero_trust",
+      "domainName": {
+        "tr": "Kimlik, IGA, PAM & Sıfır Güven Ağ (SSE)",
+        "en": "Identity, IGA, PAM & Zero Trust (SSE)"
+      },
+      "group": "workforce_iam_ca",
+      "groupName": {
+        "tr": "İş Gücü Kimlik & Koşullu Erişim",
+        "en": "Workforce SSO & Conditional Access"
+      },
+      "name": {
+        "tr": "Microsoft'tan Bağımsız Çoklu Bulut Kimlik Düzlemi (Vendor Lock-in Koruması)",
+        "en": "Vendor-Independent Multi-Cloud Identity Plane (IdP)"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
       "id": "identity_zero_trust.iga_pam.jit_privileged_role_pim",
       "domain": "identity_zero_trust",
       "domainName": {
@@ -2509,6 +2653,24 @@
       "microsoftServicePlanHints": []
     },
     {
+      "id": "identity_zero_trust.iga_pam.ephemeral_zsp_multicloud_pam",
+      "domain": "identity_zero_trust",
+      "domainName": {
+        "tr": "Kimlik, IGA, PAM & Sıfır Güven Ağ (SSE)",
+        "en": "Identity, IGA, PAM & Zero Trust (SSE)"
+      },
+      "group": "iga_pam",
+      "groupName": {
+        "tr": "Kimlik Yönetişimi (IGA) & Ayrıcalıklı Erişim",
+        "en": "Identity Governance & Privileged Access"
+      },
+      "name": {
+        "tr": "AWS / GCP / Kubernetes / Prod DB İçin Sıfır Kalıcı Yetki (ZSP / Ephemeral PAM)",
+        "en": "Zero Standing Privileges (ZSP) Multi-Cloud & DB PAM"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
       "id": "identity_zero_trust.sse_ztna.vpnless_private_app_ztna",
       "domain": "identity_zero_trust",
       "domainName": {
@@ -2643,6 +2805,24 @@
       "name": {
         "tr": "Riskli Web & Yönetilmeyen Cihazlar İçin Uzak Tarayıcı İzolasyonu (RBI)",
         "en": "Remote Browser Isolation (RBI) for Risky Web & BYOD"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "identity_zero_trust.sse_ztna.converged_sdwan_branch_sase",
+      "domain": "identity_zero_trust",
+      "domainName": {
+        "tr": "Kimlik, IGA, PAM & Sıfır Güven Ağ (SSE)",
+        "en": "Identity, IGA, PAM & Zero Trust (SSE)"
+      },
+      "group": "sse_ztna",
+      "groupName": {
+        "tr": "Sıfır Güven Ağ Erişimi (ZTNA & SWG)",
+        "en": "Zero Trust Network & Web Access"
+      },
+      "name": {
+        "tr": "SD-WAN / Şube Firewall ile Tekil SASE Ağı (Branch + ZTNA + SWG)",
+        "en": "Single-Vendor Converged SD-WAN & Branch SASE"
       },
       "microsoftServicePlanHints": []
     },
@@ -3537,6 +3717,42 @@
       "name": {
         "tr": "Kiracılar Arası Geri Yükleme & Harici PST/ZIP Dışa Aktarım Taşınabilirliği",
         "en": "Cross-Tenant Restore & Exportable PST/ZIP Portability"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "domain": "backup_archiving_ediscovery",
+      "domainName": {
+        "tr": "Yedekleme, Arşiv & Hukuki eKeşif",
+        "en": "SaaS Backup, Archiving & eDiscovery"
+      },
+      "group": "immutable_saas_backup",
+      "groupName": {
+        "tr": "Değiştirilemez (Immutable) SaaS Yedekleme",
+        "en": "Immutable Air-Gapped SaaS Backup"
+      },
+      "name": {
+        "tr": "Yedek Snapshot İçi Zararlı Yazılım Taraması & Clean-Room Kurtarma",
+        "en": "Backup Malware Scanning & Clean-Room Cyber Recovery"
+      },
+      "microsoftServicePlanHints": []
+    },
+    {
+      "id": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "domain": "backup_archiving_ediscovery",
+      "domainName": {
+        "tr": "Yedekleme, Arşiv & Hukuki eKeşif",
+        "en": "SaaS Backup, Archiving & eDiscovery"
+      },
+      "group": "immutable_saas_backup",
+      "groupName": {
+        "tr": "Değiştirilemez (Immutable) SaaS Yedekleme",
+        "en": "Immutable Air-Gapped SaaS Backup"
+      },
+      "name": {
+        "tr": "Çoklu SaaS Tek Konsol Yedekleme (M365 + Google Workspace + Salesforce + Jira)",
+        "en": "Multi-SaaS Unified Backup (M365 + GWS + Salesforce + Jira)"
       },
       "microsoftServicePlanHints": []
     },

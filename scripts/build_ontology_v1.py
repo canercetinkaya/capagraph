@@ -48,6 +48,7 @@ ONTOLOGY_SPEC = [
                     ("offline_partial_fingerprint", "Çevrimdışı (Offline) Yapılandırılmamış Kısmi Parmak İzi", "Offline Unstructured Partial File Fingerprinting", []),
                     ("jit_user_justification", "Kullanıcı Gerekçeli Geçici İzin (JIT Override)", "User Business-Justification & JIT Override", ["MICROSOFTENDPOINTDLP"]),
                     ("endpoint_evidence_collection", "İhlal Anında İhlal Edilen Dosya Örneğini Kanıt Arşivine Alma", "Matched File Evidence Collection on Alert", ["MICROSOFTENDPOINTDLP"]),
+                    ("dynamic_screen_watermark_capture_block", "Dinamik Ekran Filigranı & Ekran Görüntüsü / Paylaşım Engelleme", "Dynamic Screen Watermarking & Anti-Screen Capture", []),
                 ],
             },
             {
@@ -87,6 +88,7 @@ ONTOLOGY_SPEC = [
                     ("communication_compliance", "İletişim Uyumluluğu (Taciz, Çıkar Çatışması, Regülasyon)", "Communication Compliance Policy Monitoring", ["COMMUNICATIONS_COMPLIANCE"]),
                     ("multicloud_dspm_discovery", "Çoklu Bulut (AWS/GCP/Azure/SaaS) Ajansız DSPM", "Agentless Multi-Cloud Data Posture (DSPM)", []),
                     ("data_lineage_shadow_copies", "Veri Soy Ağacı (Lineage), Gölge Kopya & Bayat Veri Temizliği (DSPM)", "Data Lineage, Shadow Copy & Stale Data Remediation", []),
+                    ("multicloud_datalake_auto_remediation", "Çoklu Bulut Veri Gölü/DB Otomatik Yetki Daraltma (Snowflake, S3, BigQuery)", "Multi-Cloud Data Lake & DB Automated Access Remediation", []),
                 ],
             },
         ],
@@ -142,6 +144,7 @@ ONTOLOGY_SPEC = [
                     ("tamper_protection_anti_uninstall", "Yerel Yönetici Tarafından Kapatılmayı Önleme (Tamper Protection)", "Anti-Tamper & Sensor Uninstall Protection", ["MDE_LITE"]),
                     ("automated_ransomware_rollback", "Fidye Yazılımı Şifrelemesini Otomatik Geri Alma (Rollback)", "Autonomous OS/VSS Ransomware Rollback", []),
                     ("firmware_bios_kernel_integrity", "Donanım Firmware / BIOS Bütünlüğü & Çekirdek Koruması", "Hardware Firmware/BIOS & Kernel Integrity Protection", ["MDE_LITE", "WINDEFATP"]),
+                    ("offline_ondevice_ai_autonomy", "Tam Çevrimdışı (On-Device) Otonom AI Algılama & Yalıtım", "Autonomous On-Device Offline AI Prevention", []),
                 ],
             },
             {
@@ -163,6 +166,8 @@ ONTOLOGY_SPEC = [
                     ("siem_native_streaming_connector", "SIEM (Sentinel / Splunk) Ham Telemetri Akış Konnektörü", "Native Raw Telemetry SIEM Connector", ["WINDEFATP"]),
                     ("cloud_workload_container_edr", "Konteyner, Kubernetes & Bulut İş Yükü Çalışma Zamanı Koruması (CWPP)", "Container, Kubernetes & Cloud Workload Protection (CWPP)", []),
                     ("ot_iot_network_sensor", "OT / IoT & Endüstriyel Ağ Varlığı Tehdit Tespiti", "OT / IoT & Industrial Network Asset Threat Detection", []),
+                    ("airgapped_onprem_edr_console", "Tamamen On-Premises / Air-Gapped (Bulutsuz) Yönetim Konsolu", "Air-Gapped / Fully On-Premises EDR Management Console", []),
+                    ("deception_honeypot_traps", "Dahili Deception / Honeypot (Sahte Kimlik & Dosya Tuzağı)", "Built-In Endpoint & AD Deception / Honeypot Traps", []),
                 ],
             },
             {
@@ -195,6 +200,8 @@ ONTOLOGY_SPEC = [
                     ("zero_hour_auto_purge", "Teslim Edilmiş Zararlı İletileri Geri Çekme (ZAP)", "Post-Delivery Zero-Hour Auto Purge (ZAP)", ["ATP_ENTERPRISE"]),
                     ("api_inline_deployment_modes", "MX Ağ Geçidi (SEG) veya API Tabanlı (ICES) Kurulum Esnekliği", "MX Gateway (SEG) vs Native API Deployment", []),
                     ("vendor_supply_chain_compromise", "Tedarikçi Hesap Ele Geçirme (VEC) & Fatura Dolandırıcılığı Tespiti", "Vendor / Supply-Chain Email Compromise (VEC) Detection", ["ATP_ENTERPRISE"]),
+                    ("multichannel_saas_collab_protection", "Çoklu İş Birliği Kanalı Koruması (Slack, Google Workspace, Box, Salesforce)", "Multi-Channel SaaS Collaboration Protection (Slack/GWS/Box)", []),
+                    ("internal_ato_lateral_email_defense", "İç Hesap Ele Geçirme (ATO) Yatay E-Posta Tespiti & Anında Oturum Sonlandırma", "Internal Account Takeover (ATO) & Lateral Email Defense", []),
                 ],
             },
             {
@@ -230,6 +237,7 @@ ONTOLOGY_SPEC = [
                     ("continuous_access_token_binding", "Sürekli Erişim Değerlendirmesi (CAE) & Token Bağlama", "Continuous Access Evaluation & Token Protection", ["AAD_PREMIUM"]),
                     ("onprem_ad_lateral_movement_mdi", "Yerel Active Directory Kerberos/Pass-the-Hash Saldırı Tespiti", "On-Prem AD Identity Threat Detection (ITDR)", ["ATA"]),
                     ("b2c_customer_external_ciam", "Harici Müşteri Kimlik & Erişim Yönetimi (CIAM / B2C)", "External / Customer Identity & Access Management (CIAM)", []),
+                    ("vendor_independent_multicloud_idp", "Microsoft'tan Bağımsız Çoklu Bulut Kimlik Düzlemi (Vendor Lock-in Koruması)", "Vendor-Independent Multi-Cloud Identity Plane (IdP)", []),
                 ],
             },
             {
@@ -243,6 +251,7 @@ ONTOLOGY_SPEC = [
                     ("nonhuman_workload_identity_iam", "Servis Hesapları, API ve İş Yükü Kimliği Risk Koruması", "Workload & Service Principal Identity Protection", ["WORKLOAD_IDENTITY"]),
                     ("decentralized_verified_id", "Yüz Tanıma ve Doğrulanabilir Dijital Kimlik Kartı (Verified ID)", "Verifiable Credentials & Identity Verification", ["VERIFIED_ID"]),
                     ("vaulted_server_session_pam", "Sunucu Parola Kasası (Vault) & SSH/RDP Oturum Kaydı", "Credential Vaulting & Privileged Session Recording", []),
+                    ("ephemeral_zsp_multicloud_pam", "AWS / GCP / Kubernetes / Prod DB İçin Sıfır Kalıcı Yetki (ZSP / Ephemeral PAM)", "Zero Standing Privileges (ZSP) Multi-Cloud & DB PAM", []),
                 ],
             },
             {
@@ -256,6 +265,7 @@ ONTOLOGY_SPEC = [
                     ("casb_shadow_it_session", "Bulut Uygulama Güvenliği (CASB) & Oturum İçi Kontrol", "CASB Shadow IT Discovery & Inline Session Control", ["ADALLOM_S_STANDALONE"]),
                     ("saas_security_posture_sspm", "Üçüncü Taraf SaaS Güvenlik Yapılandırma Yönetimi (SSPM)", "SaaS Security Posture Management (SSPM)", ["ADALLOM_S_STANDALONE"]),
                     ("remote_browser_isolation_rbi", "Riskli Web & Yönetilmeyen Cihazlar İçin Uzak Tarayıcı İzolasyonu (RBI)", "Remote Browser Isolation (RBI) for Risky Web & BYOD", []),
+                    ("converged_sdwan_branch_sase", "SD-WAN / Şube Firewall ile Tekil SASE Ağı (Branch + ZTNA + SWG)", "Single-Vendor Converged SD-WAN & Branch SASE", []),
                 ],
             },
         ],
@@ -374,6 +384,8 @@ ONTOLOGY_SPEC = [
                     ("entra_id_intune_config_backup", "Entra ID Nesneleri, Grup ve Koşullu Erişim Politikası Yedekleme", "Entra ID & Intune Policy Configuration Backup", []),
                     ("byo_storage_azure_aws", "Kendi Depolama Alanını Getir (Azure Blob / AWS S3) Seçeneği", "Bring-Your-Own Cloud Storage Target", []),
                     ("cross_tenant_pst_export", "Kiracılar Arası Geri Yükleme & Harici PST/ZIP Dışa Aktarım Taşınabilirliği", "Cross-Tenant Restore & Exportable PST/ZIP Portability", []),
+                    ("cleanroom_malware_scanned_restore", "Yedek Snapshot İçi Zararlı Yazılım Taraması & Clean-Room Kurtarma", "Backup Malware Scanning & Clean-Room Cyber Recovery", []),
+                    ("multisaas_unified_backup", "Çoklu SaaS Tek Konsol Yedekleme (M365 + Google Workspace + Salesforce + Jira)", "Multi-SaaS Unified Backup (M365 + GWS + Salesforce + Jira)", []),
                 ],
             },
             {
