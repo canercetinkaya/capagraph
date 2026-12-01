@@ -1818,8 +1818,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "SentinelOne korunuyorsa M365 E5/E7 içindeki Defender for Endpoint P2 mükerrer maliyet yaratır; E3 + ihtiyaç duyulan modüler paketler tercih edilmelidir.",
       en: "Retaining SentinelOne makes Defender for Endpoint P2 inside M365 E5/E7 redundant; favor modular E3 + add-ons.",
     },
-    officialUrl: "https://www.sentinelone.com/platform/endpoint-security/",
-    lastVerified: "2026-11-24",
+    officialUrl: "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
+    lastVerified: "2026-12-01",
     capabilities: {
       "sec-edr-xdr": {
         level: "full",
@@ -1827,7 +1827,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Defender for Endpoint P2 ile doğrudan çakışır; bulut bağlantısı olmadan otonom ajan koruması ve rollback sunar.",
           en: "Directly overlaps Defender for Endpoint P2; features autonomous on-agent AI and rollback.",
         },
-        citationUrl: "https://www.sentinelone.com/platform/endpoint-security/",
+        citationUrl: "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
       },
     },
   },
@@ -3412,7 +3412,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Fortinet Security Fabric kullanan kurumlarda yaygın SEG/API e-posta korumasıdır; M365 E5 içindeki Defender for Office 365 P2 ile doğrudan çakışır.",
       en: "Widely deployed inside Fortinet Security Fabric estates; directly overlaps Defender for Office 365 P2 included in M365 E5.",
     },
-    officialUrl: "https://docs.fortinet.com/product/fortimail/8.0",
+    officialUrl: "https://docs.fortinet.com/document/fortimail/8.0.2/administration-guide/887639/configuring-antispam-profiles",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-email-phish-sandbox": {
@@ -3421,7 +3421,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Ağ geçidi (SEG) ve Microsoft 365 API modlarında anti-spam, kimlik avı, BEC ve FortiSandbox ek patlatma koruması sunar.",
           en: "Delivers gateway (SEG) and M365 API anti-phishing, BEC defense, and FortiSandbox attachment detonation.",
         },
-        citationUrl: "https://docs.fortinet.com/product/fortimail/8.0",
+        citationUrl: "https://docs.fortinet.com/document/fortimail/8.0.2/administration-guide/887639/configuring-antispam-profiles",
       },
     },
   },
@@ -3470,7 +3470,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "MX kaydı değiştirmeden API üzerinden teslimat öncesi kimlik avı ve Teams/OneDrive taraması yapar; M365 E5 Defender for Office 365 P2 ile doğrudan rekabet eder.",
       en: "Prevents phishing before the inbox via inline M365 API without MX changes; directly overlaps Defender for Office 365 P2.",
     },
-    officialUrl: "https://www.checkpoint.com/harmony/email-security/",
+    officialUrl: "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-email-phish-sandbox": {
@@ -3479,7 +3479,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "API tabanlı satır içi kimlik avı, BEC, QR kod ve Teams/SharePoint/OneDrive dosya güvenliği sunar.",
           en: "Provides inline API phishing, BEC, QR inspection, and Teams/SharePoint/OneDrive collaboration security.",
         },
-        citationUrl: "https://www.checkpoint.com/harmony/email-security/",
+        citationUrl: "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
       },
     },
   },

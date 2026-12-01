@@ -123,6 +123,31 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </div>
       </div>
 
+      {(verifiedSubCount === 0 || sourceStatus?.isPublisherRestricted) && (
+        <div
+          className="panel"
+          style={{
+            marginTop: "0.75rem",
+            padding: "0.75rem 1rem",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "0.6rem",
+            background: "var(--bg-subtle)",
+          }}
+        >
+          <span style={{ fontSize: "0.82rem", color: "var(--ink-secondary)" }}>
+            {isTr
+              ? `${competitor.vendor} üreticisi veya yetkili partneri misiniz? Açık erişimli resmi ürün dokümanı / PDF datasheet bağlantısı paylaşarak doğrulama kapsamını artırabilirsiniz.`
+              : `Are you a ${competitor.vendor} publisher or authorized partner? Share an open official documentation or PDF datasheet URL to expand verified feature coverage.`}
+          </span>
+          <Link href="/contact" className="v3-pill" style={{ textDecoration: "none", fontWeight: 600 }}>
+            {isTr ? "Resmi Kanıt Bildir →" : "Submit Official Source →"}
+          </Link>
+        </div>
+      )}
+
       {model.relevantSubFeatures.length > 0 && (
         <section className="panel">
           <div className="panel-header">
