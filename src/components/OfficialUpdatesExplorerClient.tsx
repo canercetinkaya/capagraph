@@ -97,7 +97,7 @@ export default function OfficialUpdatesExplorerClient({
   const [rmQuery, setRmQuery] = useState<string>("");
   const [rmStatus, setRmStatus] = useState<string>("all");
   const [rmProduct, setRmProduct] = useState<string>("all");
-  const [rmLimit, setRmLimit] = useState<number>(36);
+  const [rmLimit, setRmLimit] = useState<number>(18);
 
   // Official 620-SKU dictionary & diff state
   const [skuQuery, setSkuQuery] = useState<string>("SPE_E5");
@@ -359,7 +359,14 @@ export default function OfficialUpdatesExplorerClient({
                     </span>
                   </div>
                   <h3 className="v5-roadmap-title">{item.title}</h3>
-                  <p className="v5-roadmap-desc">{item.description}</p>
+                  {item.description && (
+                    <details className="v9-disclosure">
+                      <summary className="v9-disclosure-summary is-muted">
+                        {dataLocale === "tr" ? "Açıklamayı Gör" : "View Details"}
+                      </summary>
+                      <div className="v9-disclosure-body">{item.description}</div>
+                    </details>
+                  )}
                   <div className="v5-roadmap-foot">
                     <div className="v5-roadmap-tags">
                       {item.products.slice(0, 3).map((p) => (

@@ -461,7 +461,12 @@ function getPlanCellDisplay(
       return {
         badgeKind: "included",
         label: "✓ 50 GB",
-        microHint: planId === "m365-bp" ? "+ Arşiv" : "1 TB OneDrive",
+        microHint:
+          planId === "m365-bp"
+            ? locale === "tr"
+              ? "+ Arşiv"
+              : "+ Archive"
+            : "1 TB OneDrive",
         detailNote,
         citationUrl,
       };
@@ -2076,19 +2081,27 @@ export default function LicensingWorkbench({
           <div className="v3-matrix-legend-bar">
             <div className="v3-legend-items">
               <span className="v3-legend-dot">
-                <span className="v3-badge included">✓ Dahil</span>
-                {locale === "tr" ? "Pakette" : "Included"}
+                <span className="v3-badge included">
+                  {locale === "tr" ? "✓ Dahil" : "✓ Included"}
+                </span>
+                {locale === "tr" ? "Pakette" : "In Suite"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge addon">+ Eklenti</span>
+                <span className="v3-badge addon">
+                  {locale === "tr" ? "+ Eklenti" : "+ Add-on"}
+                </span>
                 {locale === "tr" ? "Add-on ile" : "Via add-on"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge partial">◐ Kısmi / ⚖ Kural</span>
+                <span className="v3-badge partial">
+                  {locale === "tr" ? "◐ Kısmi / ⚖ Kural" : "◐ Partial / ⚖ Rule"}
+                </span>
                 {locale === "tr" ? "Temel / Kural" : "Baseline / Rule"}
               </span>
               <span className="v3-legend-dot">
-                <span className="v3-badge missing">— / Ayrı / 3. Parti</span>
+                <span className="v3-badge missing">
+                  {locale === "tr" ? "— / Ayrı / 3. Parti" : "— / Separate / 3rd-Party"}
+                </span>
                 {locale === "tr" ? "Hariç" : "Excluded"}
               </span>
             </div>
@@ -2613,9 +2626,14 @@ export default function LicensingWorkbench({
                                                           </div>
                                                         )}
                                                         {sf.ruleNote && (
-                                                          <div className="v5-sub-micro">
-                                                            {sf.ruleNote[locale]}
-                                                          </div>
+                                                          <details className="v9-disclosure">
+                                                            <summary className="v9-disclosure-summary is-muted">
+                                                              {locale === "tr" ? "Kural Notu" : "Rule Note"}
+                                                            </summary>
+                                                            <div className="v9-disclosure-body">
+                                                              {sf.ruleNote[locale]}
+                                                            </div>
+                                                          </details>
                                                         )}
                                                       </td>
                                                       {selectedComp && compEval && (
@@ -2665,32 +2683,42 @@ export default function LicensingWorkbench({
                                                                         : t.common.missing}
                                                                 </span>
                                                                 {!compEval.fact && unverifiedMeta && (
-                                                                  <div className="cell-note-preview" style={{ opacity: 0.78 }}>
-                                                                    {locale === "tr"
-                                                                      ? unverifiedMeta.detailTr
-                                                                      : unverifiedMeta.detailEn}
-                                                                  </div>
+                                                                  <details className="v9-disclosure">
+                                                                    <summary className="v9-disclosure-summary is-muted">
+                                                                      {locale === "tr" ? "Neden?" : "Why?"}
+                                                                    </summary>
+                                                                    <div className="v9-disclosure-body">
+                                                                      {locale === "tr"
+                                                                        ? unverifiedMeta.detailTr
+                                                                        : unverifiedMeta.detailEn}
+                                                                    </div>
+                                                                  </details>
                                                                 )}
                                                               </>
                                                             );
                                                           })()}
                                                           {compEval.fact && (
-                                                            <div className="cell-note-preview">
-                                                              {locale === "tr" ? compEval.fact.factSummaryTr : compEval.fact.factSummaryEn}
-                                                              {" "}
-                                                              <a
-                                                                href={compEval.fact.officialSourceUrl}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="doc-link"
-                                                              >
-                                                                {t.compare.evidenceSource} ↗
-                                                              </a>
-                                                              {" "}
-                                                              <time dateTime={compEval.fact.verifiedAt}>
-                                                                {compEval.fact.verifiedAt.slice(0, 10)}
-                                                              </time>
-                                                            </div>
+                                                            <details className="v9-disclosure">
+                                                              <summary className="v9-disclosure-summary">
+                                                                {locale === "tr" ? "Kanıt & Kaynak" : "Evidence"}
+                                                              </summary>
+                                                              <div className="v9-disclosure-body">
+                                                                {locale === "tr" ? compEval.fact.factSummaryTr : compEval.fact.factSummaryEn}
+                                                                {" "}
+                                                                <a
+                                                                  href={compEval.fact.officialSourceUrl}
+                                                                  target="_blank"
+                                                                  rel="noopener noreferrer"
+                                                                  className="doc-link"
+                                                                >
+                                                                  {t.compare.evidenceSource} ↗
+                                                                </a>
+                                                                {" "}
+                                                                <time dateTime={compEval.fact.verifiedAt}>
+                                                                  {compEval.fact.verifiedAt.slice(0, 10)}
+                                                                </time>
+                                                              </div>
+                                                            </details>
                                                           )}
                                                         </td>
                                                       )}

@@ -246,20 +246,30 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                             {formatBadge(sf.competitorLevel, true)}
                           </span>
                           {!sf.competitorFact && sf.competitorLevel === "unverified" && (
-                            <div className="cell-note-preview" style={{ opacity: 0.78 }}>
-                              {isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
-                            </div>
+                            <details className="v9-disclosure">
+                              <summary className="v9-disclosure-summary is-muted">
+                                {isTr ? "Neden?" : "Why?"}
+                              </summary>
+                              <div className="v9-disclosure-body">
+                                {isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
+                              </div>
+                            </details>
                           )}
                           {sf.competitorFact && (
-                            <div className="cell-note-preview">
-                              {isTr ? sf.competitorFact.factSummaryTr : sf.competitorFact.factSummaryEn}
-                              {" "}
-                              <a href={sf.competitorFact.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                                {t.compare.evidenceSource} ↗
-                              </a>
-                              {" "}
-                              <time dateTime={sf.competitorFact.verifiedAt}>{sf.competitorFact.verifiedAt.slice(0, 10)}</time>
-                            </div>
+                            <details className="v9-disclosure">
+                              <summary className="v9-disclosure-summary">
+                                {isTr ? "Kanıt & Kaynak" : "Evidence"}
+                              </summary>
+                              <div className="v9-disclosure-body">
+                                {isTr ? sf.competitorFact.factSummaryTr : sf.competitorFact.factSummaryEn}
+                                {" "}
+                                <a href={sf.competitorFact.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                                  {t.compare.evidenceSource} ↗
+                                </a>
+                                {" "}
+                                <time dateTime={sf.competitorFact.verifiedAt}>{sf.competitorFact.verifiedAt.slice(0, 10)}</time>
+                              </div>
+                            </details>
                           )}
                         </td>
                         <td>
@@ -294,7 +304,14 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                             Learn ↗
                           </a>
                           {sf.microsoftRuleNote && (
-                            <span className="cell-note-preview">{sf.microsoftRuleNote[dataLocale]}</span>
+                            <details className="v9-disclosure">
+                              <summary className="v9-disclosure-summary is-muted">
+                                {isTr ? "Kural" : "Rule"}
+                              </summary>
+                              <div className="v9-disclosure-body">
+                                {sf.microsoftRuleNote[dataLocale]}
+                              </div>
+                            </details>
                           )}
                         </td>
                       </tr>
@@ -307,87 +324,112 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </section>
       )}
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="panel-title">
+      <details className="v9-section-disclosure">
+        <summary className="v9-section-summary">
+          <span>
             {isTr
-              ? "Üst Seviye Yetenek Özeti & Resmi Kaynaklar"
-              : "High-Level Capability Summary & Official Sources"}
-          </h2>
-        </div>
-
-        <div className="matrix-scroll">
-          <table className="matrix-table">
-            <thead>
-              <tr>
-                <th>{isTr ? "Ana Yetenek Grubu" : "Capability Domain"}</th>
-                <th className="competitor-col">
-                  {competitor.vendor} ({competitor.productName})
-                </th>
-                <th>Microsoft 365 E3</th>
-                <th>{isTr ? "Eklenti / Microsoft 365 E5" : "Add-on / Microsoft 365 E5"}</th>
-                <th>{isTr ? "Resmi Kaynaklar" : "Official Sources"}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {model.relevantCapabilities.map((row) => (
-                <tr key={row.id}>
-                  <td>
-                    <strong>{row.name[dataLocale]}</strong>
-                  </td>
-                  <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
-                    <span className={`status-tag ${row.competitorLevel}`}>
-                      {formatBadge(row.competitorLevel)}
-                    </span>
-                    <span className="cell-note-preview">
-                      {row.competitorNote?.[dataLocale]}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-tag ${row.e3Level}`}>
-                      {formatBadge(row.e3Level)}
-                    </span>
-                    <span className="cell-note-preview">
-                      {row.e3Note?.[dataLocale]}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-tag ${row.addonOrSuiteLevel}`}>
-                      {formatBadge(row.addonOrSuiteLevel)}
-                    </span>
-                    <span className="cell-note-preview">
-                      {row.addonOrSuiteName && <strong>{row.addonOrSuiteName} · </strong>}
-                      {row.addonOrSuiteNote?.[dataLocale]}
-                    </span>
-                  </td>
-                  <td>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-                      {row.competitorCitationUrl && (
-                        <a href={row.competitorCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                          {competitor.vendor} ↗
-                        </a>
-                      )}
-                      {row.e3CitationUrl && row.e3CitationUrl !== row.microsoftCitationUrl && (
-                        <a href={row.e3CitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                          Microsoft 365 E3 ↗
-                        </a>
-                      )}
-                      {row.microsoftCitationUrl && (
-                        <a href={row.microsoftCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                          Microsoft Learn ↗
-                        </a>
-                      )}
-                    </div>
-                  </td>
+              ? `Üst Seviye Yetenek Özeti & Resmi Kaynaklar (${model.relevantCapabilities.length})`
+              : `High-Level Capability Summary & Official Sources (${model.relevantCapabilities.length})`}
+          </span>
+        </summary>
+        <div className="v9-section-body">
+          <div className="matrix-scroll">
+            <table className="matrix-table">
+              <thead>
+                <tr>
+                  <th>{isTr ? "Ana Yetenek Grubu" : "Capability Domain"}</th>
+                  <th className="competitor-col">
+                    {competitor.vendor} ({competitor.productName})
+                  </th>
+                  <th>Microsoft 365 E3</th>
+                  <th>{isTr ? "Eklenti / Microsoft 365 E5" : "Add-on / Microsoft 365 E5"}</th>
+                  <th>{isTr ? "Resmi Kaynaklar" : "Official Sources"}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {model.relevantCapabilities.map((row) => (
+                  <tr key={row.id}>
+                    <td>
+                      <strong>{row.name[dataLocale]}</strong>
+                    </td>
+                    <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
+                      <span className={`status-tag ${row.competitorLevel}`}>
+                        {formatBadge(row.competitorLevel)}
+                      </span>
+                      {row.competitorNote?.[dataLocale] && (
+                        <details className="v9-disclosure">
+                          <summary className="v9-disclosure-summary is-muted">
+                            {isTr ? "Mimari Not" : "Architecture Note"}
+                          </summary>
+                          <div className="v9-disclosure-body">
+                            {row.competitorNote[dataLocale]}
+                          </div>
+                        </details>
+                      )}
+                    </td>
+                    <td>
+                      <span className={`status-tag ${row.e3Level}`}>
+                        {formatBadge(row.e3Level)}
+                      </span>
+                      {row.e3Note?.[dataLocale] && (
+                        <details className="v9-disclosure">
+                          <summary className="v9-disclosure-summary is-muted">
+                            {isTr ? "Detay" : "Details"}
+                          </summary>
+                          <div className="v9-disclosure-body">
+                            {row.e3Note[dataLocale]}
+                          </div>
+                        </details>
+                      )}
+                    </td>
+                    <td>
+                      <span className={`status-tag ${row.addonOrSuiteLevel}`}>
+                        {formatBadge(row.addonOrSuiteLevel)}
+                      </span>
+                      {(row.addonOrSuiteName || row.addonOrSuiteNote?.[dataLocale]) && (
+                        <details className="v9-disclosure">
+                          <summary className="v9-disclosure-summary is-muted">
+                            {row.addonOrSuiteName || (isTr ? "Detay" : "Details")}
+                          </summary>
+                          <div className="v9-disclosure-body">
+                            {row.addonOrSuiteName && <strong>{row.addonOrSuiteName} · </strong>}
+                            {row.addonOrSuiteNote?.[dataLocale]}
+                          </div>
+                        </details>
+                      )}
+                    </td>
+                    <td>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+                        {row.competitorCitationUrl && (
+                          <a href={row.competitorCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                            {competitor.vendor} ↗
+                          </a>
+                        )}
+                        {row.e3CitationUrl && row.e3CitationUrl !== row.microsoftCitationUrl && (
+                          <a href={row.e3CitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                            Microsoft 365 E3 ↗
+                          </a>
+                        )}
+                        {row.microsoftCitationUrl && (
+                          <a href={row.microsoftCitationUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
+                            Microsoft Learn ↗
+                          </a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </section>
+      </details>
 
-      <section className="panel">
-        <h2 className="panel-title">{t.compare.detailFaq}</h2>
+      <details className="v9-section-disclosure">
+        <summary className="v9-section-summary">
+          <span>{t.compare.detailFaq} ({model.faqItems.length})</span>
+        </summary>
+        <div className="v9-section-body">
         {model.faqItems.map((item) => (
           <details key={item.question.en} className="v3-expand-box">
             <summary>{item.question[dataLocale]}</summary>
@@ -401,7 +443,8 @@ export default function CompareDetailView({ model, totalCount }: Props) {
             </p>
           </details>
         ))}
-      </section>
+        </div>
+      </details>
 
       <footer
         style={{

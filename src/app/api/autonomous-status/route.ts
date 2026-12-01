@@ -33,10 +33,37 @@ export async function GET() {
         }
       : null;
 
+  const verifiedFactsSummary =
+    verifiedFacts && typeof verifiedFacts === "object"
+      ? {
+          schemaVersion: verifiedFacts.schemaVersion ?? 2,
+          updatedAt: verifiedFacts.updatedAt ?? null,
+          activeProvider: verifiedFacts.activeProvider ?? null,
+          totalVerifiedFacts:
+            typeof verifiedFacts.totalVerifiedFacts === "number"
+              ? verifiedFacts.totalVerifiedFacts
+              : Array.isArray(verifiedFacts.facts)
+              ? verifiedFacts.facts.length
+              : 0,
+          newlyPromotedInLastRun: verifiedFacts.newlyPromotedInLastRun ?? 0,
+          verifiedProductsCount: Array.isArray(verifiedFacts.facts)
+            ? new Set(
+                verifiedFacts.facts
+                  .map((f: { productId?: string }) => f?.productId)
+                  .filter(Boolean)
+              ).size
+            : 0,
+          checkedUrlsCount:
+            verifiedFacts.sourceChecks && typeof verifiedFacts.sourceChecks === "object"
+              ? Object.keys(verifiedFacts.sourceChecks).length
+              : 0,
+        }
+      : null;
+
   return NextResponse.json({
     architecture: "Capagraph Zero-Touch Self-Validating Multi-Agent Pipeline v1.2",
     ledger: sanitizedLedger,
-    verifiedFacts,
+    verifiedFacts: verifiedFactsSummary,
     onboardedVendors,
     quarantineCount: Array.isArray(quarantineLog?.items)
       ? quarantineLog.items.length

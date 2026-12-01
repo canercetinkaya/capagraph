@@ -195,9 +195,16 @@ export default function CompareDirectoryFilterClient() {
                           marginTop: "0.2rem",
                         }}
                       >
-                        {comp.vendor} ({comp.productName}) vs Microsoft 365
+                        {comp.vendor} ({comp.productName})
                       </Link>
-                      <span className="preset-desc">{comp.summary[dataLocale]}</span>
+                      <details className="v9-disclosure">
+                        <summary className="v9-disclosure-summary is-muted">
+                          {dataLocale === "tr" ? "Kısa Özet" : "Summary"}
+                        </summary>
+                        <div className="v9-disclosure-body">
+                          {comp.summary[dataLocale]}
+                        </div>
+                      </details>
                     </div>
                     <div
                       style={{
