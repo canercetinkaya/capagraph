@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { showToast } from "@/lib/toast";
 
 interface CopyMarkdownButtonProps {
   buildMarkdown: () => string;
@@ -22,6 +23,11 @@ export default function CopyMarkdownButton({
       const md = buildMarkdown();
       await navigator.clipboard.writeText(md);
       setCopied(true);
+      showToast(
+        isTr
+          ? "Doğrulanmış Markdown özeti panoya kopyalandı"
+          : "Verified Markdown brief copied to clipboard"
+      );
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       // Clipboard blocked

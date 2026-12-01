@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 import { SITE_URL } from "@/lib/seo-hubs";
+import { showToast } from "@/lib/toast";
 
 type ClientTab = "claude" | "cursor" | "vscode" | "curl";
 
@@ -81,6 +82,11 @@ export default function McpSetupClient() {
     try {
       await navigator.clipboard.writeText(activeSnippet.code);
       setCopied(true);
+      showToast(
+        isTr
+          ? `${activeSnippet.label} MCP yapılandırması kopyalandı`
+          : `${activeSnippet.label} MCP config copied`
+      );
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Ignore clipboard restriction

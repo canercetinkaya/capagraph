@@ -28,8 +28,14 @@ Every agent working in this repository MUST enforce the following platform invar
 - **Mobile Lock:** Maintain `0px` horizontal overflow at `390×844` viewport and single-row `48px` mobile nav pill.
 - **No Raw Developer Clutter:** Do not display raw `servicePlanCode` or `CSV` provenance badges inline on primary matrix titles (use hover tooltips or collapsed disclosures).
 
-### 4. Mandatory Pre-Push Verification Checklist
+### 4. Motion & Craft Discipline (Emil Kowalski / Impeccable / Taste)
+- **Fast, Purposeful Interactions:** Keep UI transitions between `150ms–250ms` using `--ease-spring` (`cubic-bezier(0.22, 1, 0.36, 1)`) and animate GPU-composited `transform` / `opacity` only.
+- **No Decorative AI Slop:** Never add purple neon gradients, fake testimonials, blinking dots disconnected from real telemetry, or continuous spinning loops on B2B data surfaces.
+- **Action Feedback:** Trigger `showToast(...)` (`src/lib/toast.ts`) for copy/export actions so users get calm, immediate confirmation without jarring alerts.
+
+### 5. Mandatory Pre-Push Verification Checklist
 - [ ] `npm run check:compliance` passes (0 policy/scope/ontology violations)
 - [ ] `npx tsc --noEmit && npm run lint && npm run build` passes with 0 errors
 - [ ] Never stage or commit `.agents/` scratch directories or secrets
+- [ ] For major layout/theme changes, run `python3 scripts/verify_ui_playwright.py` against a local build
 

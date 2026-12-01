@@ -426,6 +426,53 @@ export default function StackOverlapWizardClient() {
             </div>
           </div>
 
+          {/* 0 KB Executive 1Y / 3Y Cost Comparison Bar Chart */}
+          <div
+            style={{
+              padding: "0.85rem",
+              borderRadius: "10px",
+              background: "var(--bg-subtle)",
+              border: "1px solid var(--border-subtle)",
+              marginBottom: "1rem",
+            }}
+          >
+            <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--ink-muted)", marginBottom: "0.55rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+              {isTr ? "Yıllık Liste Maliyet Karşılaştırması (USD)" : "Annual List Spend Comparison (USD)"}
+            </div>
+            {[
+              {
+                label: isTr ? "Körlemesine M365 E5" : "Blind M365 E5",
+                amount: analysis.annualE5,
+                pct: 100,
+                barBg: "var(--ink-muted)",
+              },
+              {
+                label: isTr ? "Önerilen Mimari" : "Recommended Plan",
+                amount: analysis.annualRec,
+                pct: analysis.annualE5 > 0 ? Math.max(8, Math.round((analysis.annualRec / analysis.annualE5) * 100)) : 100,
+                barBg: "var(--accent-primary)",
+              },
+            ].map((row) => (
+              <div key={row.label} style={{ marginBottom: "0.5rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.76rem", marginBottom: "0.2rem" }}>
+                  <span style={{ fontWeight: 600, color: "var(--ink-secondary)" }}>{row.label}</span>
+                  <strong style={{ fontVariantNumeric: "tabular-nums" }}>{fmtUsd(row.amount)}/yr</strong>
+                </div>
+                <div style={{ height: "10px", borderRadius: "999px", background: "var(--bg-muted)", overflow: "hidden" }}>
+                  <div
+                    style={{
+                      height: "100%",
+                      width: `${row.pct}%`,
+                      borderRadius: "999px",
+                      background: row.barBg,
+                      transition: "width 0.36s var(--ease-spring)",
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
           <h3 style={{ margin: "0 0 0.5rem", fontSize: "0.88rem" }}>
             {isTr ? "4 Sütun Çakışma Özeti" : "4-Pillar Overlap Breakdown"}
           </h3>

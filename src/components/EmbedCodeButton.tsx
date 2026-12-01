@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { SITE_URL } from "@/lib/seo-hubs";
+import { showToast } from "@/lib/toast";
 
 interface EmbedCodeButtonProps {
   slug: string;
@@ -26,6 +27,11 @@ export default function EmbedCodeButton({
     try {
       await navigator.clipboard.writeText(snippet);
       setCopied(true);
+      showToast(
+        isTr
+          ? "Canlı iframe embed kodu panoya kopyalandı"
+          : "Live iframe embed snippet copied"
+      );
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Fallback: ignore if clipboard blocked
