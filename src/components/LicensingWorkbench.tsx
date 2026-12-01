@@ -38,6 +38,7 @@ import TcoConsolidationPanel from "@/components/TcoConsolidationPanel";
 import {
   LicensingRegime,
   REGIME_LABELS,
+  getEducationCapabilityOverride,
   getEeaTeamsAddonBadge,
   getMatrixColumnsForRegime,
   isTeamsDependentCapability,
@@ -2049,7 +2050,43 @@ export default function LicensingWorkbench({
           </div>
         </div>
 
-        {/* MAIN INTERACTIVE MATRIX WITH FULL 196-CAPABILITY ATOMIC DRILLDOWN */}
+        {/* Academic Licensing Context Strip (shown only in Education A1/A3/A5 regime) */}
+        {regime === "education" && (
+          <div
+            role="note"
+            style={{
+              marginBottom: "0.85rem",
+              padding: "0.7rem 0.95rem",
+              borderRadius: "10px",
+              border: "1px solid var(--border-subtle)",
+              background: "var(--accent-soft)",
+              color: "var(--ink-primary)",
+              fontSize: "0.81rem",
+              lineHeight: 1.5,
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.2rem",
+            }}
+          >
+            <div>
+              <strong style={{ color: "var(--accent-ink)" }}>
+                {locale === "tr"
+                  ? "Eğitim (A1 / A3 / A5) Lisans Kapsamı:"
+                  : "Education (A1 / A3 / A5) Licensing Scope:"}
+              </strong>{" "}
+              {locale === "tr"
+                ? "Çekirdek güvenlik, kimlik ve ofis servis planları E1/E3/E5 ile paraleldir. Office 365 A1 kiracı başına 100 TB havuz depolama (100 GB OneDrive/kullanıcı) kuralına tabidir; M365 A3/A5 ise Intune for Education ve 1:40 Student Use Benefit haklarını içerir."
+                : "Core security, identity, and Office service plans mirror E1/E3/E5. Office 365 A1 is subject to Microsoft's 100 TB pooled tenant storage (100 GB OneDrive/user); M365 A3/A5 include Intune for Education and 1:40 Student Use Benefit."}
+            </div>
+            <div style={{ color: "var(--ink-secondary)", fontSize: "0.77rem" }}>
+              {locale === "tr"
+                ? `Rakip kıyaslama sütunundaki ${totalCompetitorsCount} ürün, üniversite/okul IT ve siber güvenlik altyapısı (EDR, E-Posta, DLP, Yedekleme, Kimlik, UEM) açısından karşılaştırılır; akademik LMS araçları (Canvas/Moodle) kapsam dışıdır.`
+                : `The ${totalCompetitorsCount} tracked vendors are compared from a campus IT & cybersecurity infrastructure perspective (EDR, Email Security, DLP, Backup, Identity, UEM); academic LMS tools (Canvas/Moodle) are out of scope.`}
+            </div>
+          </div>
+        )}
+
+        {/* MAIN INTERACTIVE MATRIX WITH FULL ATOMIC DRILLDOWN */}
         {activeMatrixView === "capabilities" ? (
         <section
           className="v3-matrix-card v8-enter-card"
@@ -2529,14 +2566,23 @@ export default function LicensingWorkbench({
                                   rawCell.badgeKind === "included"
                                     ? getEeaTeamsAddonBadge(locale)
                                     : null;
-                                const badgeKind = eeaOverride
-                                  ? eeaOverride.kind
+                                const eduOverride =
+                                  regime === "education"
+                                    ? getEducationCapabilityOverride(
+                                        cap.id,
+                                        col.basePlanId,
+                                        locale
+                                      )
+                                    : null;
+                                const activeOverride = eeaOverride ?? eduOverride;
+                                const badgeKind = activeOverride
+                                  ? activeOverride.kind
                                   : rawCell.badgeKind;
-                                const badgeLabel = eeaOverride
-                                  ? eeaOverride.label
+                                const badgeLabel = activeOverride
+                                  ? activeOverride.label
                                   : rawCell.label;
-                                const microHint = eeaOverride
-                                  ? eeaOverride.microHint
+                                const microHint = activeOverride
+                                  ? activeOverride.microHint
                                   : rawCell.microHint;
 
                                 const isRecCol =

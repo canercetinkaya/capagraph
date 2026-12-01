@@ -134,3 +134,30 @@ export function getEeaTeamsAddonBadge(locale: Locale): {
     microHint: locale === "tr" ? "Ayrı lisans" : "Separate SKU",
   };
 }
+
+export function getEducationCapabilityOverride(
+  capId: string,
+  basePlanId: string,
+  locale: Locale
+): { kind: "included" | "partial"; label: string; microHint: string } | null {
+  // Official Microsoft 365 Education pooled storage policy (Aug 2024+):
+  // Office 365 A1 provides 100 GB OneDrive per user inside a 100 TB tenant pool (not 1 TB).
+  if (capId === "core-exchange-mailbox" && basePlanId === "o365-e1") {
+    return {
+      kind: "included",
+      label: "✓ 50 GB",
+      microHint:
+        locale === "tr"
+          ? "100 GB OneDrive · 100 TB havuz"
+          : "100 GB OneDrive · 100 TB pool",
+    };
+  }
+  if (capId === "device-mdm-intune-autopilot" && basePlanId === "m365-e3") {
+    return {
+      kind: "included",
+      label: locale === "tr" ? "✓ Dahil" : "✓ Included",
+      microHint: "Intune for Edu",
+    };
+  }
+  return null;
+}
