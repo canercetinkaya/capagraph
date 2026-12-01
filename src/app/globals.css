@@ -3609,10 +3609,32 @@ body {
 }
 
 /* ============================================================================
-   v9 Progressive Disclosure (On-Demand Click-to-Reveal Evidence & Notes)
+   v9 Progressive Disclosure & Tactile Micro-Interaction Motion System
    ============================================================================ */
+@keyframes v9-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes v9-row-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .v9-disclosure {
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
   display: block;
 }
 
@@ -3621,16 +3643,23 @@ body {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.72rem;
+  gap: 0.32rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--accent-ink, #1d4ed8);
-  background: rgba(37, 99, 235, 0.06);
+  background: rgba(37, 99, 235, 0.05);
   border: 1px solid rgba(37, 99, 235, 0.16);
   border-radius: 999px;
-  padding: 0.16rem 0.55rem;
+  padding: 0.16rem 0.56rem;
   user-select: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease;
 }
 
 .v9-disclosure-summary::-webkit-details-marker {
@@ -3640,12 +3669,25 @@ body {
 .v9-disclosure-summary::after {
   content: "▾";
   font-size: 0.72rem;
-  transition: transform 0.15s ease;
+  line-height: 1;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v9-disclosure-summary:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
+}
+
+.v9-disclosure-summary:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .v9-disclosure[open] > .v9-disclosure-summary {
   background: rgba(37, 99, 235, 0.12);
-  border-color: rgba(37, 99, 235, 0.3);
+  border-color: rgba(37, 99, 235, 0.34);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
 }
 
 .v9-disclosure[open] > .v9-disclosure-summary::after {
@@ -3654,21 +3696,41 @@ body {
 
 .v9-disclosure-summary.is-muted {
   color: var(--ink-muted, #475569);
-  background: rgba(15, 23, 42, 0.04);
-  border-color: rgba(15, 23, 42, 0.14);
+  background: transparent;
+  border-color: rgba(15, 23, 42, 0.12);
+  opacity: 0.82;
+}
+
+.v9-disclosure-summary.is-muted:hover,
+.v9-disclosure[open] > .v9-disclosure-summary.is-muted {
+  opacity: 1;
+  color: var(--ink-strong, #0f172a);
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.24);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
 }
 
 .v9-disclosure-body {
-  margin-top: 0.4rem;
-  padding: 0.5rem 0.65rem;
+  margin-top: 0.42rem;
+  padding: 0.56rem 0.72rem;
   font-size: 0.76rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink-body, #334155);
   background: #ffffff;
   border: 1px solid var(--border-subtle, #e2e8f0);
+  border-left: 3px solid var(--accent-ink, #2563eb);
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-  max-width: 340px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  max-width: 350px;
+  transform-origin: top left;
+}
+
+.v9-disclosure[open] > .v9-disclosure-body {
+  animation: v9-reveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.v9-disclosure > .v9-disclosure-summary.is-muted + .v9-disclosure-body {
+  border-left-color: #94a3b8;
 }
 
 .v9-section-disclosure {
@@ -3677,6 +3739,12 @@ body {
   background: var(--surface-card, #ffffff);
   margin-bottom: 1rem;
   overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.v9-section-disclosure:hover {
+  border-color: rgba(37, 99, 235, 0.24);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
 }
 
 .v9-section-summary {
@@ -3688,9 +3756,14 @@ body {
   gap: 0.75rem;
   padding: 0.9rem 1.15rem;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--ink-strong, #0f172a);
   user-select: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.v9-section-summary:hover {
+  background: rgba(37, 99, 235, 0.03);
 }
 
 .v9-section-summary::-webkit-details-marker {
@@ -3699,18 +3772,88 @@ body {
 
 .v9-section-summary::after {
   content: "▾";
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink-muted, #64748b);
-  transition: transform 0.18s ease;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s ease;
+}
+
+.v9-section-disclosure[open] > .v9-section-summary {
+  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  background: rgba(248, 250, 252, 0.85);
 }
 
 .v9-section-disclosure[open] > .v9-section-summary::after {
   transform: rotate(180deg);
+  color: var(--accent-ink, #1d4ed8);
 }
 
 .v9-section-body {
-  padding: 0 1.15rem 1.1rem;
+  padding: 0.95rem 1.15rem 1.15rem;
 }
+
+.v9-section-disclosure[open] > .v9-section-body,
+.v3-expand-box[open] > .v3-expand-note {
+  animation: v9-reveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth glide when expanding capability sub-rows in the main matrix */
+.v5-subcat-row,
+.v5-sub-row {
+  animation: v9-row-slide 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cohesive tactile feedback across primary platform buttons & filter chips */
+.v5-lens-chip,
+.v5-jump-chip,
+.v3-pill,
+.btn-primary,
+.btn-secondary {
+  transition:
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+}
+
+.v5-lens-chip:hover,
+.v5-jump-chip:hover,
+.v3-pill:hover,
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.v5-lens-chip:active,
+.v5-jump-chip:active,
+.v3-pill:active,
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v9-disclosure[open] > .v9-disclosure-body,
+  .v9-section-disclosure[open] > .v9-section-body,
+  .v3-expand-box[open] > .v3-expand-note,
+  .v5-subcat-row,
+  .v5-sub-row {
+    animation: none;
+  }
+
+  .v9-disclosure-summary,
+  .v9-disclosure-summary::after,
+  .v9-section-summary::after,
+  .v5-lens-chip,
+  .v5-jump-chip,
+  .v3-pill,
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
+    transform: none;
+  }
+}
+
 
 
 
