@@ -32,6 +32,7 @@ import {
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
+import TcoConsolidationPanel from "@/components/TcoConsolidationPanel";
 import {
   LicensingRegime,
   REGIME_LABELS,
@@ -1423,6 +1424,14 @@ export default function LicensingWorkbench({
                 );
               })}
             </div>
+
+            <TcoConsolidationPanel
+              locale={locale}
+              result={result}
+              competitorSelections={competitorSelections}
+              currencySymbol={CURRENCY_SYMBOL[currency]}
+              currencyCode={currency}
+            />
           </section>
         )}
 
