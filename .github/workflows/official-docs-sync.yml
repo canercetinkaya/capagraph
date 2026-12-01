@@ -22,7 +22,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Official Microsoft 620+ SKU CSV, Vendor Sync, Compliance & 105-Q Accuracy Gate
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Node dependencies for TypeScript catalog validation
+        run: npm ci
+
+      - name: Run Official Microsoft 620+ SKU CSV, Vendor Sync, Compliance & 115-Q Accuracy Gate
         run: |
           python3 scripts/ingest_microsoft_official_catalog.py
           python3 scripts/official_sync_colab.py
