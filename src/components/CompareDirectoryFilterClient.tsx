@@ -267,20 +267,30 @@ export default function CompareDirectoryFilterClient() {
               {items.map((comp) => {
                 const slug = getComparisonSlug(comp);
                 const cov = coverageMap.get(comp.id);
+                const calmTier =
+                  !cov || cov.verifiedCount === 0
+                    ? "restricted"
+                    : cov.pct >= 60
+                      ? "high"
+                      : "mid";
                 const pctText =
-                  cov && cov.verifiedCount === 0 && cov.isRestricted
-                    ? dataLocale === "tr"
-                      ? "Kısıtlı"
-                      : "Restricted"
-                    : `${cov?.pct ?? 0}%`;
+                  cov && cov.verifiedCount === 0
+                    ? cov.isRestricted
+                      ? dataLocale === "tr"
+                        ? "Kısıtlı"
+                        : "Restricted"
+                      : dataLocale === "tr"
+                        ? "Bekliyor"
+                        : "Pending"
+                    : `✓ ${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0}`;
                 const pctTitle =
                   cov && cov.verifiedCount === 0 && cov.isRestricted
                     ? dataLocale === "tr"
                       ? "Yayıncı bot kısıtı (403/robots)"
                       : "Publisher bot restricted (403/robots)"
                     : dataLocale === "tr"
-                      ? `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} resmi kanıtlı özellik`
-                      : `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} verified official features`;
+                      ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi resmi dokümanla doğrulandı`
+                      : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
 
                 return (
                   <div
@@ -306,7 +316,7 @@ export default function CompareDirectoryFilterClient() {
                           {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
                         </span>
                         <span
-                          className={`v9-comp-pct tier-${cov?.tier ?? "restricted"}`}
+                          className={`v9-comp-pct tier-${calmTier}`}
                           title={pctTitle}
                         >
                           {pctText}

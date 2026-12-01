@@ -709,6 +709,7 @@ export default function LicensingWorkbench({
   const [magicStatus, setMagicStatus] = useState<string>("");
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [printDateStr, setPrintDateStr] = useState<string>("");
+  const [showOutOfScopeByRow, setShowOutOfScopeByRow] = useState<Record<string, boolean>>({});
 
   const activePlanColumns = useMemo(
     () => getMatrixColumnsForRegime(regime),
@@ -2569,6 +2570,36 @@ export default function LicensingWorkbench({
                                                     {selectedVerifiedCount}/{selectedInScopeCount}{" "}
                                                     {locale === "tr" ? "Doğrulandı" : "Verified"}
                                                   </div>
+                                                  {groupedSubcategories.reduce((acc, g) => acc + g.items.length, 0) >
+                                                    selectedInScopeCount && (
+                                                    <button
+                                                      type="button"
+                                                      onClick={() =>
+                                                        setShowOutOfScopeByRow((prev) => ({
+                                                          ...prev,
+                                                          [cap.id]: !prev[cap.id],
+                                                        }))
+                                                      }
+                                                      style={{
+                                                        marginTop: "0.25rem",
+                                                        fontSize: "0.66rem",
+                                                        padding: "0.12rem 0.4rem",
+                                                        borderRadius: "4px",
+                                                        border: "1px solid var(--border-subtle)",
+                                                        background: "#ffffff",
+                                                        color: "var(--ink-secondary)",
+                                                        cursor: "pointer",
+                                                      }}
+                                                    >
+                                                      {showOutOfScopeByRow[cap.id]
+                                                        ? locale === "tr"
+                                                          ? "Kapsam dışını gizle"
+                                                          : "Hide out-of-scope"
+                                                        : locale === "tr"
+                                                          ? `+${groupedSubcategories.reduce((acc, g) => acc + g.items.length, 0) - selectedInScopeCount} kapsam dışı`
+                                                          : `+${groupedSubcategories.reduce((acc, g) => acc + g.items.length, 0) - selectedInScopeCount} out-of-scope`}
+                                                    </button>
+                                                  )}
                                                 </th>
                                               )}
                                               {activePlanColumns.map((col) => (
@@ -2582,7 +2613,24 @@ export default function LicensingWorkbench({
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            {groupedSubcategories.map((grp) => (
+                                            {groupedSubcategories.map((grp) => {
+                                              const visibleGrpItems =
+                                                selectedComp && !showOutOfScopeByRow[cap.id]
+                                                  ? grp.items.filter((sf) => {
+                                                      const ev = getProductFeatureEvidence(
+                                                        selectedComp.id,
+                                                        sf.ontologyId
+                                                      );
+                                                      return (
+                                                        isProductFeatureInScope(
+                                                          selectedComp.id,
+                                                          sf.ontologyId
+                                                        ) || ev.level !== "unverified"
+                                                      );
+                                                    })
+                                                  : grp.items;
+                                              if (visibleGrpItems.length === 0) return null;
+                                              return (
                                               <React.Fragment key={grp.label}>
                                                 <tr className="v5-subcat-row">
                                                   <td
@@ -2592,10 +2640,10 @@ export default function LicensingWorkbench({
                                                       (selectedComp ? 1 : 0)
                                                     }
                                                   >
-                                                    {grp.label} ({grp.items.length})
+                                                    {grp.label} ({visibleGrpItems.length})
                                                   </td>
                                                 </tr>
-                                                {grp.items.map((sf) => {
+                                                {visibleGrpItems.map((sf) => {
                                                   const compEval = selectedComp
                                                     ? getProductFeatureEvidence(selectedComp.id, sf.ontologyId)
                                                     : null;
@@ -2780,7 +2828,8 @@ export default function LicensingWorkbench({
                                                   );
                                                 })}
                                               </React.Fragment>
-                                            ))}
+                                              );
+                                            })}
                                           </tbody>
                                         </table>
                                       </div>

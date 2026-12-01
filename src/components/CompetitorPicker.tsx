@@ -33,17 +33,30 @@ function formatCleanCompetitorName(cand: CompetitorProduct): string {
 
 function getCoverageTier(
   verifiedCount: number,
-  inScopeCount: number,
-  isRestricted: boolean
-): { pct: number; tier: "high" | "mid" | "low" | "restricted" } {
-  if (verifiedCount === 0 && isRestricted) {
+  inScopeCount: number
+): { pct: number; tier: "high" | "mid" | "restricted" } {
+  if (verifiedCount === 0) {
     return { pct: 0, tier: "restricted" };
   }
-  const pct = inScopeCount > 0 ? Math.round((verifiedCount / inScopeCount) * 100) : 0;
-  if (pct >= 75) return { pct, tier: "high" };
-  if (pct >= 40) return { pct, tier: "mid" };
-  if (pct > 0) return { pct, tier: "low" };
-  return { pct: 0, tier: "restricted" };
+  const pct = inScopeCount > 0 ? Math.round((verifiedCount / inScopeCount) * 100) : 100;
+  if (pct >= 60) return { pct, tier: "high" };
+  return { pct, tier: "mid" };
+}
+
+function formatEvidencePill(
+  verifiedCount: number,
+  inScopeCount: number,
+  isRestricted: boolean,
+  locale: Locale
+): string {
+  if (verifiedCount === 0) {
+    if (isRestricted) return locale === "tr" ? "Kısıtlı" : "Restricted";
+    return locale === "tr" ? "Bekliyor" : "Pending";
+  }
+  if (inScopeCount > 0) {
+    return `✓ ${verifiedCount}/${inScopeCount}`;
+  }
+  return `✓ ${verifiedCount}`;
 }
 
 export default function CompetitorPicker({
@@ -69,11 +82,7 @@ export default function CompetitorPicker({
     ? options.find((o) => o.cand.id === selected.id) ?? null
     : null;
   const selectedTier = selectedOpt
-    ? getCoverageTier(
-        selectedOpt.verifiedCount,
-        selectedOpt.inScopeCount,
-        Boolean(selectedOpt.sourceStatus?.isPublisherRestricted)
-      )
+    ? getCoverageTier(selectedOpt.verifiedCount, selectedOpt.inScopeCount)
     : null;
 
   const updatePosition = () => {
@@ -155,8 +164,8 @@ export default function CompetitorPicker({
             <div className="v9-comp-popover-head">
               <span>
                 {locale === "tr"
-                  ? "Doğrulanmış Kapsam Oranı"
-                  : "Verified Coverage Match"}
+                  ? "Resmi Kanıtlı Özellik (Kapsam İçi)"
+                  : "Verified Official Evidence (In-Scope)"}
               </span>
               {selected && (
                 <button
@@ -172,12 +181,18 @@ export default function CompetitorPicker({
             <div className="v9-comp-popover-list">
               {options.map((opt) => {
                 const isSelected = selected?.id === opt.cand.id;
+                const isRestricted = Boolean(opt.sourceStatus?.isPublisherRestricted);
                 const { pct, tier } = getCoverageTier(
                   opt.verifiedCount,
-                  opt.inScopeCount,
-                  Boolean(opt.sourceStatus?.isPublisherRestricted)
+                  opt.inScopeCount
                 );
                 const cleanName = formatCleanCompetitorName(opt.cand);
+                const pillLabel = formatEvidencePill(
+                  opt.verifiedCount,
+                  opt.inScopeCount,
+                  isRestricted,
+                  locale
+                );
                 return (
                   <button
                     key={opt.cand.id}
@@ -189,18 +204,21 @@ export default function CompetitorPicker({
                   >
                     <div className="v9-comp-option-top">
                       <span className="v9-comp-option-name">{cleanName}</span>
-                      <span className={`v9-comp-pct tier-${tier}`}>
-                        {tier === "restricted" && opt.sourceStatus?.isPublisherRestricted
-                          ? locale === "tr"
-                            ? "Kısıtlı"
-                            : "Restricted"
-                          : `%${pct}`}
+                      <span
+                        className={`v9-comp-pct tier-${tier}`}
+                        title={
+                          locale === "tr"
+                            ? `Bu ürünün kapsamındaki ${opt.inScopeCount} özellikten ${opt.verifiedCount} tanesi resmi dokümanla doğrulandı`
+                            : `${opt.verifiedCount} of ${opt.inScopeCount} in-scope features verified via official docs`
+                        }
+                      >
+                        {pillLabel}
                       </span>
                     </div>
                     <div className="v9-comp-bar-track" aria-hidden="true">
                       <span
                         className={`v9-comp-bar-fill tier-${tier}`}
-                        style={{ width: `${Math.max(pct, tier === "restricted" ? 0 : 4)}%` }}
+                        style={{ width: `${Math.max(pct, tier === "restricted" ? 0 : 12)}%` }}
                       />
                     </div>
                   </button>
@@ -225,18 +243,18 @@ export default function CompetitorPicker({
         className={`v9-comp-trigger ${selected ? "has-value" : ""} ${open ? "is-open" : ""}`}
         onClick={() => setOpen((prev) => !prev)}
       >
-        {selected && selectedTier ? (
+        {selected && selectedOpt && selectedTier ? (
           <>
             <span className="v9-comp-trigger-name">
               {formatCleanCompetitorName(selected)}
             </span>
             <span className={`v9-comp-pct tier-${selectedTier.tier}`}>
-              {selectedTier.tier === "restricted" &&
-              selectedOpt?.sourceStatus?.isPublisherRestricted
-                ? locale === "tr"
-                  ? "Kısıtlı"
-                  : "Restricted"
-                : `%${selectedTier.pct}`}
+              {formatEvidencePill(
+                selectedOpt.verifiedCount,
+                selectedOpt.inScopeCount,
+                Boolean(selectedOpt.sourceStatus?.isPublisherRestricted),
+                locale
+              )}
             </span>
           </>
         ) : (
