@@ -1,10 +1,50 @@
 {
-  "updatedAt": "2026-12-01T11:18:32.584681+00:00",
-  "quarantinedCount": 13,
+  "updatedAt": "2026-12-01T11:51:23.154185+00:00",
+  "quarantinedCount": 17,
   "items": [
     {
-      "productId": "cyera-dspm",
-      "officialSourceUrl": "https://www.cyera.com/platform/dspm",
+      "productId": "abnormal-email-security",
+      "officialSourceUrl": "https://abnormal.ai/glossary/account-takeover-fraud",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/services/managed-detection-and-response/learn-more-about-eset-mdr-contained-goanywhere-attack/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/connectors/google-drive",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 2,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/it/security-defined/what-is-remote-browser-isolation-rbi",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "paloalto-prisma-access",
+      "officialSourceUrl": "https://www.paloaltonetworks.com/cyberpedia/what-is-secure-web-gateway",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 2,
@@ -13,122 +53,122 @@
       "criticRejected": 0
     },
     {
-      "productId": "netwrix-endpoint-protector",
-      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention",
+      "productId": "paloalto-prisma-access",
+      "officialSourceUrl": "https://www.paloaltonetworks.com/cyberpedia/what-is-zero-trust-network-access-2-0",
+      "reason": "claim-not-verified",
+      "count": 7,
+      "extractedClaims": 8,
+      "preCriticRejected": 0,
+      "criticReviewed": 8,
+      "criticRejected": 7
+    },
+    {
+      "productId": "paloalto-prisma-access",
+      "officialSourceUrl": "https://www.paloaltonetworks.com/network-security/advanced-dns-security",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "officialSourceUrl": "https://www.trendmicro.com/en_gb/business/products/cyber-risk-exposure-management/risk-based-vulnerability-management.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "officialSourceUrl": "https://www.trendmicro.com/en_us/business/products/cyber-risk-exposure-management/risk-based-vulnerability-management.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/platform/data-access-governance",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 8,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 1
+    },
+    {
+      "productId": "manageengine-endpoint-central",
+      "officialSourceUrl": "https://www.manageengine.com/mobile-device-management/mobile-application-management.html",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
       "preCriticRejected": 2,
-      "criticReviewed": 6,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/services/managed-detection-and-response/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
       "criticRejected": 0
     },
     {
       "productId": "glean-work-ai",
-      "officialSourceUrl": "https://www.glean.com/product/overview",
+      "officialSourceUrl": "https://www.glean.com/agent-library/daily-meeting-action-summary",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 4,
+      "extractedClaims": 5,
       "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
-    },
-    {
-      "productId": "spirion-data-classification",
-      "officialSourceUrl": "https://www.archtis.com/wp-content/uploads/2026/09/SOC3Report-archTIS-2026-Final1.pdf",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
-      "criticRejected": 3
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/security-awareness-training",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cisco-secure-email",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/cloud-mailbox-defense/secure-email-threat-defense-aag.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cisco-secure-endpoint",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/security/amp-endpoints/214849-amp-for-endpoints-mac-connector-os-compa.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cyera-dspm",
-      "officialSourceUrl": "https://www.cyera.com/platform/browser-shield",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cyera-dspm",
-      "officialSourceUrl": "https://www.cyera.com/platform/identity",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cyera-dspm",
-      "officialSourceUrl": "https://www.cyera.com/reports/the-forrester-wave-tm-sensitive-data-discovery-and-classification-solutions-q2-2026",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "netwrix-endpoint-protector",
-      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-DLP-for-Linux",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 7,
-      "preCriticRejected": 3,
       "criticReviewed": 4,
-      "criticRejected": 1
+      "criticRejected": 0
     },
     {
-      "productId": "netwrix-endpoint-protector",
-      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-DLP-for-Mac-OS-X",
+      "productId": "sophos-intercept-x",
+      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
       "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 4,
+      "count": 1,
+      "extractedClaims": 6,
       "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 1
+      "criticReviewed": 5,
+      "criticRejected": 0
     },
     {
-      "productId": "netwrix-endpoint-protector",
-      "officialSourceUrl": "https://www.endpointprotector.com/solutions/enforced-encryption",
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/agent-library/persona-based-event-messaging",
       "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 3,
-      "preCriticRejected": 3,
+      "count": 1,
+      "extractedClaims": 6,
+      "preCriticRejected": 1,
+      "criticReviewed": 5,
+      "criticRejected": 0
+    },
+    {
+      "productId": "beyondtrust-epm-pra",
+      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/provide-external-access-to-client-side-encrypted-content",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
     }
