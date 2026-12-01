@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { CAPABILITIES, Locale, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import type { OptimizationResult } from "@/lib/optimizer";
+import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 
 interface Props {
   locale: Locale;
@@ -213,9 +214,86 @@ export default function ExecutiveDecisionBriefPanel({
           <button
             type="button"
             className="v3-pill"
-            onClick={() => window.print()}
+            onClick={() => {
+              const headers =
+                locale === "tr"
+                  ? ["Tip", "SKU / Ürün Adı", "Resmi Kod (String ID)", "Kullanıcı Sayısı", "Resmi Kaynak"]
+                  : ["Type", "SKU / Product Name", "Official String ID", "Seats", "Official Source"];
+              const csvRows = bomLines.map((b) => [b.kind, b.name, b.code, b.seats, b.docUrl]);
+              downloadCsvReport(`capagraph-m365-plan-${dateStr || "brief"}.csv`, headers, csvRows);
+            }}
           >
-            {locale === "tr" ? "PDF Yazdır" : "Print PDF"}
+            {locale === "tr" ? "Excel / CSV İndir" : "Export Excel / CSV"}
+          </button>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={() => {
+              const totalSeats = result.totalSeats;
+              openPrintableExecutiveBrief({
+                title:
+                  locale === "tr"
+                    ? "Microsoft 365 Lisans & Mimari Yönetici Özeti"
+                    : "Microsoft 365 Licensing & Architecture Executive Brief",
+                subtitle:
+                  locale === "tr"
+                    ? "Departman profilleri, resmi SKU reçetesi ve zorunlu yetenek kapsamı"
+                    : "Department personas, official SKU Bill of Materials, and required capability coverage",
+                locale,
+                kpis: [
+                  {
+                    label: locale === "tr" ? "Toplam Kullanıcı" : "Total Seats",
+                    value: String(totalSeats),
+                  },
+                  {
+                    label: locale === "tr" ? "SKU Kalemi" : "SKU Line Items",
+                    value: String(bomLines.length),
+                  },
+                  {
+                    label: locale === "tr" ? "Kapsanan Yetenek" : "Required Capabilities",
+                    value: String(selectedCapObjects.length),
+                  },
+                ],
+                tables: [
+                  {
+                    title:
+                      locale === "tr"
+                        ? "Resmi Microsoft 365 SKU Reçetesi (BOM)"
+                        : "Official Microsoft 365 SKU Bill of Materials (BOM)",
+                    headers:
+                      locale === "tr"
+                        ? ["Tip", "Resmi SKU Adı", "Resmi Kod", "Adet"]
+                        : ["Type", "Official SKU Name", "Official String ID", "Seats"],
+                    rows: bomLines.map((b) => [b.kind, b.name, b.code, String(b.seats)]),
+                  },
+                  {
+                    title:
+                      locale === "tr"
+                        ? "Departman Bazlı Dağılım"
+                        : "Department Persona Breakdown",
+                    headers:
+                      locale === "tr"
+                        ? ["Departman", "Kullanıcı", "Önerilen Paketler"]
+                        : ["Department", "Seats", "Recommended SKUs"],
+                    rows: result.prescriptions.map((p) => [
+                      p.personaName[locale],
+                      String(p.slices.reduce((sum, sl) => sum + sl.seats, 0)),
+                      p.slices
+                        .map(
+                          (sl) =>
+                            `${sl.seats}× ${sl.baseSku.shortName}` +
+                            (sl.addons.length > 0
+                              ? ` + ${sl.addons.map((a) => a.shortName).join(", ")}`
+                              : "")
+                        )
+                        .join(" | "),
+                    ]),
+                  },
+                ],
+              });
+            }}
+          >
+            {locale === "tr" ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
           </button>
           <button type="button" className="v3-pill" onClick={onClose}>
             ✕

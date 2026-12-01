@@ -21,6 +21,7 @@ import {
 } from "@/lib/product-feature-evidence";
 import { computeProductCoverage } from "@/lib/seo-hubs";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 import { useLocale } from "@/components/LocaleProvider";
 
 interface VersusPreset {
@@ -242,6 +243,116 @@ export default function VersusStudioClient() {
     }
   };
 
+  const levelText = (lvl: string, compId?: string) => {
+    if (lvl === "full") return isTr ? "Tam (✓)" : "Full (✓)";
+    if (lvl === "partial") return isTr ? "Kısmi (◐)" : "Partial (◐)";
+    if (lvl === "none") return isTr ? "Yok (✗)" : "Missing (✗)";
+    if (compId) {
+      const r = getUnverifiedReason(compId);
+      return isTr ? r.badgeTr : r.badgeEn;
+    }
+    return "—";
+  };
+
+  const handleExportCsv = () => {
+    const m365Label =
+      m365Plan === "m365-e5"
+        ? "M365 E5"
+        : m365Plan === "m365-e3"
+          ? "M365 E3"
+          : m365Plan === "m365-bp"
+            ? "M365 BP"
+            : null;
+    const headers: string[] = [
+      isTr ? "Alt Kategori" : "Subcategory",
+      isTr ? "Atomik Yetenek" : "Atomic Capability",
+      isTr ? "Kaynak Tipi" : "Origin",
+      "Service Plan Code",
+    ];
+    if (m365Label) headers.push(m365Label);
+    for (const c of selectedProducts) {
+      const n = shortTitle(c);
+      headers.push(n, `${n} (${isTr ? "Kanıt" : "Evidence"})`, `${n} (URL)`);
+    }
+
+    const csvRows = rows.map((sf) => {
+      const r: (string | number)[] = [
+        sf.subcategory?.[dataLocale] ?? "",
+        sf.name[dataLocale],
+        sf.provenance === "third_party" ? (isTr ? "3. Parti Farkı" : "3rd-Party Unique") : "M365 / Standard",
+        sf.servicePlanCode ?? "",
+      ];
+      if (m365Label && m365Plan !== "none") {
+        r.push(levelText(sf.basePlanSupport[m365Plan] ?? "none"));
+      }
+      for (const c of selectedProducts) {
+        const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
+        r.push(
+          levelText(ev.level, c.id),
+          ev.fact ? (isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn) : "",
+          ev.fact?.officialSourceUrl ?? ""
+        );
+      }
+      return r;
+    });
+
+    const slugPart = selectedProducts.map((c) => c.id).join("-vs-");
+    downloadCsvReport(`capagraph-vs-${slugPart}.csv`, headers, csvRows);
+  };
+
+  const handleExportPdf = () => {
+    const m365Label =
+      m365Plan === "m365-e5"
+        ? "M365 E5"
+        : m365Plan === "m365-e3"
+          ? "M365 E3"
+          : m365Plan === "m365-bp"
+            ? "M365 BP"
+            : null;
+    const titleNames = selectedProducts.map(shortTitle).join(" vs ");
+    const tableHeaders = [
+      isTr ? "Atomik Yetenek" : "Atomic Capability",
+      ...(m365Label ? [m365Label] : []),
+      ...selectedProducts.map(shortTitle),
+    ];
+
+    openPrintableExecutiveBrief({
+      title: `${titleNames}${m365Label ? ` (+ ${m365Label})` : ""}`,
+      subtitle: isTr
+        ? `Capagraph Yan Yana Yetenek Kıyaslama Yönetici Özeti · ${rows.length} Atomik Özellik`
+        : `Capagraph Head-to-Head Capability Executive Brief · ${rows.length} Atomic Features`,
+      locale: dataLocale,
+      kpis: scorecards.map((sc) => ({
+        label: shortTitle(sc.comp),
+        value:
+          sc.cov.verifiedCount === 0 && sc.cov.isRestricted
+            ? isTr
+              ? "Kısıtlı"
+              : "Restricted"
+            : `${sc.cov.pct}% ${isTr ? "Kanıtlı" : "Verified"}`,
+        sub: `✓ ${sc.fullCount} ${isTr ? "Tam" : "Full"} · ◐ ${sc.partialCount} ${isTr ? "Kısmi" : "Partial"} · ★ ${sc.uniqueThirdParty} ${isTr ? "3P Farkı" : "3P Unique"}`,
+      })),
+      tables: [
+        {
+          title: isTr
+            ? `Yan Yana Atomik Özellik Matrisi (${rows.length})`
+            : `Side-by-Side Atomic Capability Matrix (${rows.length})`,
+          headers: tableHeaders,
+          rows: rows.map((sf) => [
+            sf.name[dataLocale] + (sf.servicePlanCode ? ` [${sf.servicePlanCode}]` : ""),
+            ...(m365Label && m365Plan !== "none"
+              ? [levelText(sf.basePlanSupport[m365Plan] ?? "none")]
+              : []),
+            ...selectedProducts.map((c) => {
+              const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
+              return levelText(ev.level, c.id);
+            }),
+          ]),
+        },
+      ],
+    });
+  };
+
   const renderBadge = (level: string, compId?: string) => {
     if (level === "full") {
       return <span className="badge badge-full">✓ {t.common.included}</span>;
@@ -279,6 +390,22 @@ export default function VersusStudioClient() {
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={handleExportCsv}
+            style={{ cursor: "pointer" }}
+          >
+            {isTr ? "Excel / CSV İndir" : "Export Excel / CSV"}
+          </button>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={handleExportPdf}
+            style={{ cursor: "pointer" }}
+          >
+            {isTr ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
+          </button>
           <button
             type="button"
             className="v3-pill"
