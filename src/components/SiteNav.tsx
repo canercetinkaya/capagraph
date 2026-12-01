@@ -7,7 +7,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import { SUPPORTED_UI_LOCALES, type UiLocale } from "@/lib/i18n";
 import CapagraphLogo from "@/components/CapagraphLogo";
 
-export type ActiveTab = "matrix" | "planner" | "compare" | "vs" | "updates";
+export type ActiveTab = "matrix" | "planner" | "compare" | "vs" | "rfp" | "updates";
 
 interface SiteNavProps {
   active: ActiveTab;
@@ -16,7 +16,7 @@ interface SiteNavProps {
 
 /**
  * Capagraph v8.0 Ultra-Clean Floating Pill Navigation.
- * Desktop: Centered Deep Navy (#0F172A) rounded pill with Concept 1 mark, 5 tabs, verified dot, and 6-language selector.
+ * Desktop: Centered Deep Navy (#0F172A) rounded pill with Concept 1 mark, 6 tabs, verified dot, and 6-language selector.
  * Mobile (<= 900px): Single compact pill with animated 2-bar burger dropdown (Escape & outside-click accessible).
  */
 export default function SiteNav({ active, rightSlot }: SiteNavProps) {
@@ -59,7 +59,12 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
     {
       id: "vs",
       href: "/vs",
-      label: uiLocale === "tr" ? "Yan Yana (VS)" : "VS Studio",
+      label: uiLocale === "tr" ? "VS" : "VS",
+    },
+    {
+      id: "rfp",
+      href: "/rfp",
+      label: "RFP",
     },
     { id: "updates", href: "/updates", label: t.nav.updates },
   ];

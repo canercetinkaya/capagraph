@@ -1,0 +1,610 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  CATEGORY_LABELS,
+  COMPETITOR_PRODUCTS,
+  RELATIONSHIP_LABELS,
+  type CapabilityCategory,
+  type CompetitorProduct,
+} from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import {
+  getProductFeatureEvidence,
+  getProductSourceStatus,
+} from "@/lib/product-feature-evidence";
+import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
+import { useLocale } from "@/components/LocaleProvider";
+
+interface RfpTemplate {
+  id: string;
+  labelTr: string;
+  labelEn: string;
+  category: CapabilityCategory;
+  ontologyIds: string[];
+}
+
+const RFP_TEMPLATES: RfpTemplate[] = [
+  {
+    id: "rfp-edr",
+    labelTr: "Kurumsal EDR / XDR İhalesi",
+    labelEn: "Enterprise EDR / XDR RFP",
+    category: "endpoint_security",
+    ontologyIds: [
+      "endpoint_security.epp_prevention.ngav_malware_prevention",
+      "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "endpoint_security.edr_xdr_hunting.server_edr",
+      "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+    ],
+  },
+  {
+    id: "rfp-email",
+    labelTr: "E-Posta Güvenliği & BEC İhalesi",
+    labelEn: "Email Security & BEC RFP",
+    category: "email_collab_security",
+    ontologyIds: [
+      "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "email_collab_security.email_secops_training.automated_email_remediation",
+    ],
+  },
+  {
+    id: "rfp-dlp",
+    labelTr: "DLP, Veri Sınıflandırma & DSPM İhalesi",
+    labelEn: "DLP, Data Classification & DSPM RFP",
+    category: "purview_data_security",
+    ontologyIds: [
+      "data_security.cloud_dlp.email_dlp",
+      "data_security.cloud_dlp.exact_data_match_edm",
+      "data_security.endpoint_dlp.usb_removable_block",
+      "data_security.endpoint_dlp.browser_upload_restriction",
+      "data_security.information_protection_mpip.manual_sensitivity_labels",
+      "data_security.insider_risk_dspm.multicloud_dspm_discovery",
+    ],
+  },
+  {
+    id: "rfp-backup",
+    labelTr: "M365 Değişmez (Immutable) Yedekleme İhalesi",
+    labelEn: "M365 Immutable Backup RFP",
+    category: "backup_continuity",
+    ontologyIds: [
+      "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+    ],
+  },
+];
+
+function shortTitle(comp: CompetitorProduct): string {
+  const shortProduct = comp.productName.split("(")[0].trim();
+  const vendor = comp.vendor.split("(")[0].trim();
+  if (shortProduct.toLowerCase().startsWith(vendor.toLowerCase())) {
+    return shortProduct;
+  }
+  return `${vendor} ${shortProduct}`;
+}
+
+export default function RfpBuilderClient() {
+  const { dataLocale } = useLocale();
+  const isTr = dataLocale === "tr";
+
+  const [selectedIds, setSelectedIds] = useState<string[]>(RFP_TEMPLATES[0].ontologyIds);
+  const [search, setSearch] = useState<string>("");
+  const [catScope, setCatScope] = useState<"all" | CapabilityCategory>("endpoint_security");
+
+  const ontologyFeatures = useMemo(
+    () => ALL_SUB_FEATURES.filter((sf) => Boolean(sf.ontologyId)),
+    []
+  );
+
+  const selectedFeatures = useMemo(() => {
+    const set = new Set(selectedIds);
+    return ontologyFeatures.filter((sf) => sf.ontologyId && set.has(sf.ontologyId));
+  }, [ontologyFeatures, selectedIds]);
+
+  const filteredCatalog = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return ontologyFeatures.filter((sf) => {
+      if (!q) return true;
+      const hay = `${sf.name.tr} ${sf.name.en} ${sf.servicePlanCode ?? ""} ${sf.subcategory?.tr ?? ""} ${sf.subcategory?.en ?? ""}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [ontologyFeatures, search]);
+
+  const toggleFeature = (oid: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(oid) ? prev.filter((x) => x !== oid) : [...prev, oid]
+    );
+  };
+
+  const applyTemplate = (tpl: RfpTemplate) => {
+    setSelectedIds(tpl.ontologyIds);
+    setCatScope(tpl.category);
+  };
+
+  // Score Microsoft 365 E3 / E5 + all in-scope competitors against the chosen RFP requirements
+  const m365Scores = useMemo(() => {
+    const calc = (planId: "m365-e3" | "m365-e5") => {
+      let full = 0;
+      let partial = 0;
+      for (const sf of selectedFeatures) {
+        const lvl = sf.basePlanSupport[planId] ?? "none";
+        if (lvl === "full") full++;
+        else if (lvl === "partial") partial++;
+      }
+      const total = selectedFeatures.length;
+      const score = total > 0 ? Math.round(((full + partial * 0.5) / total) * 100) : 0;
+      return { full, partial, total, score };
+    };
+    return { e3: calc("m365-e3"), e5: calc("m365-e5") };
+  }, [selectedFeatures]);
+
+  const rankedVendors = useMemo(() => {
+    const pool =
+      catScope === "all"
+        ? COMPETITOR_PRODUCTS
+        : COMPETITOR_PRODUCTS.filter((c) => c.category === catScope);
+
+    return pool
+      .map((comp) => {
+        let full = 0;
+        let partial = 0;
+        let missing = 0;
+        let unverified = 0;
+        for (const sf of selectedFeatures) {
+          const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+          if (ev.level === "full") full++;
+          else if (ev.level === "partial") partial++;
+          else if (ev.level === "none") missing++;
+          else unverified++;
+        }
+        const total = selectedFeatures.length;
+        const score = total > 0 ? Math.round(((full + partial * 0.5) / total) * 100) : 0;
+        const tier: "high" | "mid" | "low" | "restricted" =
+          score >= 75 ? "high" : score >= 40 ? "mid" : score > 0 ? "low" : "restricted";
+        const status = getProductSourceStatus(comp.id);
+        return {
+          comp,
+          full,
+          partial,
+          missing,
+          unverified,
+          total,
+          score,
+          tier,
+          isRestricted: Boolean(status?.isPublisherRestricted),
+        };
+      })
+      .sort((a, b) => b.score - a.score || b.full - a.full || a.unverified - b.unverified);
+  }, [catScope, selectedFeatures]);
+
+  const top3VsHref = useMemo(() => {
+    const top = rankedVendors.slice(0, 3);
+    if (top.length < 2) return "/vs";
+    const params = new URLSearchParams();
+    params.set("a", top[0].comp.id);
+    params.set("b", top[1].comp.id);
+    if (top[2]) params.set("c", top[2].comp.id);
+    params.set("m365", "m365-e5");
+    return `/vs?${params.toString()}`;
+  }, [rankedVendors]);
+
+  const handleExportCsv = () => {
+    const top10 = rankedVendors.slice(0, 10);
+    const headers = [
+      isTr ? "Sıra" : "Rank",
+      isTr ? "Ürün / Üretici" : "Product / Vendor",
+      isTr ? "Uyum Skoru (%)" : "Match Score (%)",
+      isTr ? "Tam (✓)" : "Full (✓)",
+      isTr ? "Kısmi (◐)" : "Partial (◐)",
+      isTr ? "Doğrulanmadı" : "Unverified",
+      isTr ? "İlişki" : "Relationship",
+      isTr ? "Resmi Kaynak" : "Official Source",
+    ];
+    const rows = [
+      [
+        "—",
+        "Microsoft 365 E5 (Referans)",
+        `${m365Scores.e5.score}%`,
+        m365Scores.e5.full,
+        m365Scores.e5.partial,
+        0,
+        "Baseline",
+        "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
+      ],
+      [
+        "—",
+        "Microsoft 365 E3 (Referans)",
+        `${m365Scores.e3.score}%`,
+        m365Scores.e3.full,
+        m365Scores.e3.partial,
+        0,
+        "Baseline",
+        "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
+      ],
+      ...top10.map((v, idx) => [
+        idx + 1,
+        shortTitle(v.comp),
+        `${v.score}%`,
+        v.full,
+        v.partial,
+        v.unverified,
+        RELATIONSHIP_LABELS[v.comp.relationship][dataLocale],
+        v.comp.officialUrl,
+      ]),
+    ];
+    downloadCsvReport("capagraph-rfp-scorecard.csv", headers, rows);
+  };
+
+  const handleExportPdf = () => {
+    const top10 = rankedVendors.slice(0, 10);
+    openPrintableExecutiveBrief({
+      title: isTr
+        ? "RFP / POC İhale Şartname & Aday Skorlama Raporu"
+        : "RFP / POC Requirements & Vendor Scorecard Brief",
+      subtitle: isTr
+        ? `${selectedFeatures.length} zorunlu teknik kriter üzerinden resmi kanıtlı aday değerlendirmesi`
+        : `Source-verified vendor evaluation across ${selectedFeatures.length} mandatory technical criteria`,
+      locale: dataLocale,
+      kpis: [
+        {
+          label: isTr ? "Zorunlu Şart" : "Mandatory Criteria",
+          value: String(selectedFeatures.length),
+        },
+        {
+          label: "Microsoft 365 E5",
+          value: `${m365Scores.e5.score}%`,
+          sub: `✓ ${m365Scores.e5.full} · ◐ ${m365Scores.e5.partial}`,
+        },
+        {
+          label: "Microsoft 365 E3",
+          value: `${m365Scores.e3.score}%`,
+          sub: `✓ ${m365Scores.e3.full} · ◐ ${m365Scores.e3.partial}`,
+        },
+        {
+          label: isTr ? "1. Sıra Aday" : "Top Ranked Vendor",
+          value: top10[0] ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
+        },
+      ],
+      tables: [
+        {
+          title: isTr
+            ? `Şartname Kriter Listesi (${selectedFeatures.length})`
+            : `Selected RFP Requirements (${selectedFeatures.length})`,
+          headers: [
+            isTr ? "Kriter / Atomik Yetenek" : "Requirement / Atomic Capability",
+            "Service Plan",
+            "M365 E3",
+            "M365 E5",
+          ],
+          rows: selectedFeatures.map((sf) => [
+            sf.name[dataLocale],
+            sf.servicePlanCode ?? (sf.provenance === "third_party" ? "3rd-Party" : "—"),
+            sf.basePlanSupport["m365-e3"] ?? "none",
+            sf.basePlanSupport["m365-e5"] ?? "none",
+          ]),
+        },
+        {
+          title: isTr ? "Aday Ürün Skor Tablosu (İlk 10)" : "Candidate Vendor Scorecard (Top 10)",
+          headers: [
+            "#",
+            isTr ? "Ürün" : "Product",
+            isTr ? "Skor" : "Score",
+            isTr ? "Tam" : "Full",
+            isTr ? "Kısmi" : "Partial",
+            isTr ? "Doğrulanmadı" : "Unverified",
+          ],
+          rows: top10.map((v, idx) => [
+            String(idx + 1),
+            shortTitle(v.comp),
+            `${v.score}%`,
+            String(v.full),
+            String(v.partial),
+            String(v.unverified),
+          ]),
+        },
+      ],
+    });
+  };
+
+  return (
+    <main className="main-shell">
+      <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
+        <div>
+          <h1 style={{ marginBottom: "0.2rem" }}>
+            {isTr
+              ? "RFP / POC İhale Şartname & Otomatik Skorlama Aracı"
+              : "RFP / POC Requirements Builder & Vendor Scorecard"}
+          </h1>
+          <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
+            {isTr
+              ? "223 atomik yetenekten kurumunuzun zorunlu şartlarını seçin; 80 ürün ve Microsoft 365 E3/E5 anında resmi kanıtlarla puanlansın."
+              : "Select your mandatory technical requirements from 223 atomic capabilities to automatically score 80 enterprise products and Microsoft 365 E3/E5."}
+          </p>
+        </div>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <Link
+            href={top3VsHref}
+            className="v3-pill"
+            style={{ textDecoration: "none", fontWeight: 600 }}
+          >
+            {isTr ? "İlk 3 Lideri VS'de Kıyasla →" : "Compare Top 3 in VS →"}
+          </Link>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={handleExportCsv}
+            style={{ cursor: "pointer" }}
+          >
+            {isTr ? "Excel / CSV İndir" : "Export Excel / CSV"}
+          </button>
+          <button
+            type="button"
+            className="v3-pill"
+            onClick={handleExportPdf}
+            style={{ cursor: "pointer" }}
+          >
+            {isTr ? "RFP Raporu (PDF)" : "RFP Brief (PDF)"}
+          </button>
+        </div>
+      </div>
+
+      {/* 1-Click RFP Templates */}
+      <section
+        className="v5-matrix-toolbar"
+        style={{
+          borderRadius: "var(--radius-md)",
+          border: "1px solid var(--border-subtle)",
+          marginBottom: "1rem",
+        }}
+      >
+        <div className="v5-section-jump" style={{ marginBottom: "0.65rem" }}>
+          {RFP_TEMPLATES.map((tpl) => (
+            <button
+              key={tpl.id}
+              type="button"
+              className={`v5-jump-chip ${catScope === tpl.category ? "active" : ""}`}
+              onClick={() => applyTemplate(tpl)}
+            >
+              {isTr ? tpl.labelTr : tpl.labelEn}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ display: "flex", gap: "0.65rem", flexWrap: "wrap", alignItems: "center" }}>
+          <input
+            type="search"
+            className="v5-search-input"
+            style={{ flex: "1 1 260px" }}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={
+              isTr
+                ? "Şartname kriteri ara (örn. air-gapped, USB DLP, DMARC, PST export, MDR)..."
+                : "Search requirements (e.g. air-gapped, USB DLP, DMARC, PST export, MDR)..."
+            }
+          />
+          <select
+            className="v5-search-input"
+            style={{ width: "auto", minWidth: "210px", padding: "0.45rem 0.65rem" }}
+            value={catScope}
+            onChange={(e) => setCatScope(e.target.value as "all" | CapabilityCategory)}
+          >
+            <option value="all">{isTr ? "Tüm 80 Ürünü Puanla" : "Score All 80 Products"}</option>
+            {(Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map((cat) => (
+              <option key={cat} value={cat}>
+                {CATEGORY_LABELS[cat][dataLocale]}
+              </option>
+            ))}
+          </select>
+          {selectedIds.length > 0 && (
+            <button
+              type="button"
+              className="v3-pill"
+              onClick={() => setSelectedIds([])}
+              style={{ cursor: "pointer" }}
+            >
+              {isTr ? `Seçimi Temizle (${selectedIds.length})` : `Clear (${selectedIds.length})`}
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* 2-Column Layout: Left = Requirement Picker, Right = Live Ranked Scorecard */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: "1rem",
+          alignItems: "start",
+        }}
+      >
+        {/* Left: Requirements Checklist */}
+        <section className="panel" style={{ marginBottom: 0 }}>
+          <div className="panel-header">
+            <h2 className="panel-title">
+              {isTr
+                ? `1. Zorunlu Kriterleri Seç (${selectedIds.length} Seçili)`
+                : `1. Select Mandatory Criteria (${selectedIds.length} Selected)`}
+            </h2>
+          </div>
+
+          <div
+            style={{
+              maxHeight: "560px",
+              overflowY: "auto",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.35rem",
+              paddingRight: "0.25rem",
+            }}
+          >
+            {filteredCatalog.slice(0, 80).map((sf) => {
+              const oid = sf.ontologyId!;
+              const checked = selectedIds.includes(oid);
+              return (
+                <label
+                  key={sf.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "0.55rem",
+                    padding: "0.5rem 0.65rem",
+                    borderRadius: "8px",
+                    border: checked
+                      ? "1px solid var(--accent-primary)"
+                      : "1px solid var(--border-subtle)",
+                    background: checked ? "var(--accent-soft)" : "var(--bg-surface)",
+                    cursor: "pointer",
+                    fontSize: "0.82rem",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleFeature(oid)}
+                    style={{ marginTop: "0.18rem" }}
+                  />
+                  <div>
+                    <div style={{ fontWeight: 600 }}>{sf.name[dataLocale]}</div>
+                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                      {sf.subcategory?.[dataLocale]}
+                      {sf.provenance === "third_party"
+                        ? isTr
+                          ? " · ★ 3. Parti Farkı"
+                          : " · ★ 3P Unique"
+                        : ""}
+                    </div>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Right: Live Ranked Scorecard */}
+        <section className="panel" style={{ marginBottom: 0 }}>
+          <div className="panel-header">
+            <h2 className="panel-title">
+              {isTr
+                ? `2. Canlı Aday Skor Tablosu (${rankedVendors.length} Ürün)`
+                : `2. Live Candidate Scorecard (${rankedVendors.length} Products)`}
+            </h2>
+          </div>
+
+          {/* M365 Baseline Reference Strip */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "0.55rem",
+              marginBottom: "0.85rem",
+            }}
+          >
+            <div
+              style={{
+                padding: "0.65rem 0.8rem",
+                borderRadius: "8px",
+                background: "var(--bg-subtle)",
+                border: "1px solid var(--border-subtle)",
+              }}
+            >
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
+                Microsoft 365 E5 (Referans)
+              </div>
+              <div style={{ fontSize: "1.1rem", fontWeight: 700, marginTop: "0.15rem" }}>
+                {m365Scores.e5.score}%
+              </div>
+              <div style={{ fontSize: "0.74rem", color: "var(--ink-muted)" }}>
+                ✓ {m365Scores.e5.full} {isTr ? "Tam" : "Full"} · ◐ {m365Scores.e5.partial}{" "}
+                {isTr ? "Kısmi" : "Partial"}
+              </div>
+            </div>
+            <div
+              style={{
+                padding: "0.65rem 0.8rem",
+                borderRadius: "8px",
+                background: "var(--bg-subtle)",
+                border: "1px solid var(--border-subtle)",
+              }}
+            >
+              <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
+                Microsoft 365 E3 (Referans)
+              </div>
+              <div style={{ fontSize: "1.1rem", fontWeight: 700, marginTop: "0.15rem" }}>
+                {m365Scores.e3.score}%
+              </div>
+              <div style={{ fontSize: "0.74rem", color: "var(--ink-muted)" }}>
+                ✓ {m365Scores.e3.full} {isTr ? "Tam" : "Full"} · ◐ {m365Scores.e3.partial}{" "}
+                {isTr ? "Kısmi" : "Partial"}
+              </div>
+            </div>
+          </div>
+
+          {selectedFeatures.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "1.5rem", color: "var(--ink-secondary)" }}>
+              {isTr
+                ? "Skorlamayı görmek için soldan en az 1 zorunlu kriter seçin veya yukarıdan hazır bir RFP şablonuna tıklayın."
+                : "Select at least 1 requirement on the left or pick an RFP template above to score vendors."}
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {rankedVendors.slice(0, 15).map((v, idx) => (
+                <div
+                  key={v.comp.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.65rem",
+                    padding: "0.6rem 0.75rem",
+                    borderRadius: "8px",
+                    border: "1px solid var(--border-subtle)",
+                    background: "var(--bg-surface)",
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
+                      <span style={{ color: "var(--ink-muted)", marginRight: "0.4rem" }}>
+                        #{idx + 1}
+                      </span>
+                      <Link
+                        href={`/compare/${getComparisonSlug(v.comp)}`}
+                        style={{ textDecoration: "none", color: "var(--ink-primary)" }}
+                      >
+                        {shortTitle(v.comp)}
+                      </Link>
+                    </div>
+                    <div style={{ fontSize: "0.74rem", color: "var(--ink-secondary)", marginTop: "0.15rem" }}>
+                      ✓ {v.full} {isTr ? "Tam" : "Full"} · ◐ {v.partial}{" "}
+                      {isTr ? "Kısmi" : "Partial"} · ? {v.unverified}{" "}
+                      {isTr ? "Doğrulanmadı" : "Unverified"}
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <span className={`v9-comp-pct tier-${v.tier}`}>
+                      {v.score === 0 && v.isRestricted
+                        ? isTr
+                          ? "Kısıtlı"
+                          : "Restricted"
+                        : `${v.score}%`}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}

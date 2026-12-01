@@ -15,6 +15,7 @@ export function GET() {
     `- [License & Add-on Optimizer (MILP Planner)](${SITE_URL}/planner): Department persona and third-party stack licensing optimizer.`,
     `- [All ${COMPETITOR_PRODUCTS.length} Enterprise Comparisons](${SITE_URL}/compare): Security-first directory with verified official evidence coverage percentages.`,
     `- [Head-to-Head Multi-Vendor Studio (VS)](${SITE_URL}/vs): Compare 2–3 enterprise vendors side-by-side alongside Microsoft 365 across 223 atomic capabilities.`,
+    `- [Enterprise RFP & POC Scorecard Builder](${SITE_URL}/rfp): Select mandatory requirements from 223 atomic capabilities to automatically score all ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5.`,
     `- [Official Microsoft SKU Dictionary & Live Roadmap](${SITE_URL}/updates): Daily verified Microsoft Learn service descriptions, 620 SKUs, 796 Service Plan GUIDs, and 2,400+ Roadmap items.`,
     `- [Full AI Reference Index (llms-full.txt)](${SITE_URL}/llms-full.txt): Complete structured list of all ${COMPETITOR_PRODUCTS.length} products, 10 category hubs, and 15 capability guides.`,
     "",
