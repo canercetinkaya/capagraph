@@ -11,22 +11,19 @@ import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { CATEGORY_SEO_SLUGS } from "@/lib/seo-hubs";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
+import { getClientIp, isAllowedOrigin, isPayloadTooLarge } from "@/lib/security";
 
 const MAX_QUERIES_PER_DAY = 5;
+const MAX_GLOBAL_QUERIES_PER_DAY = 250;
 const COOKIE_NAME = "capagraph_guide_q";
 
 // In-memory IP daily quota map (fallback when PostgreSQL is unavailable; paired with HttpOnly cookie)
 const ipQuotaMap = new Map<string, { day: string; count: number }>();
+let globalMemQuota = { day: "", count: 0 };
 let quotaTableInitialized = false;
 
 function getTodayUtc(): string {
   return new Date().toISOString().slice(0, 10);
-}
-
-function getClientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
 }
 
 function hashClientIp(ip: string): string {
@@ -51,6 +48,23 @@ async function ensureQuotaTable(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+async function readGlobalDailyCount(today: string): Promise<number> {
+  const memCount = globalMemQuota.day === today ? globalMemQuota.count : 0;
+  if (await ensureQuotaTable()) {
+    try {
+      const res = await queryGraphDb<{ total: string | number | null }>(
+        "SELECT COALESCE(SUM(query_count), 0) AS total FROM guide_chat_quota WHERE quota_day = $1",
+        [today]
+      );
+      const dbTotal = Number(res.rows[0]?.total ?? 0);
+      return Math.max(dbTotal, memCount);
+    } catch {
+      // Fall back to in-memory global count
+    }
+  }
+  return memCount;
 }
 
 async function readDailyQuota(
@@ -79,6 +93,11 @@ async function readDailyQuota(
 
 async function recordDailyQuota(ip: string, today: string, nextUsed: number): Promise<void> {
   ipQuotaMap.set(ip, { day: today, count: nextUsed });
+  if (globalMemQuota.day === today) {
+    globalMemQuota.count += 1;
+  } else {
+    globalMemQuota = { day: today, count: 1 };
+  }
   if (await ensureQuotaTable()) {
     try {
       const ipHash = hashClientIp(ip);
@@ -333,11 +352,14 @@ export async function GET(req: NextRequest) {
   const ip = getClientIp(req);
   const cookieCount = parseCookieCount(req, today);
   const { used, storage } = await readDailyQuota(ip, today, cookieCount);
+  const globalUsed = await readGlobalDailyCount(today);
   const geminiKeysCount = getGeminiApiKeys().length;
   return NextResponse.json({
     limit: MAX_QUERIES_PER_DAY,
     used,
     remaining: Math.max(0, MAX_QUERIES_PER_DAY - used),
+    globalLimit: MAX_GLOBAL_QUERIES_PER_DAY,
+    globalRemaining: Math.max(0, MAX_GLOBAL_QUERIES_PER_DAY - globalUsed),
     geminiConfigured: geminiKeysCount > 0,
     geminiKeysCount,
     quotaStorage: storage,
@@ -345,6 +367,19 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403 }
+    );
+  }
+  if (isPayloadTooLarge(req, 16_384)) {
+    return NextResponse.json(
+      { error: "Request payload exceeds 16 KB limit." },
+      { status: 413 }
+    );
+  }
+
   try {
     const body = await req.json();
     const question = String(body?.question ?? "").trim().slice(0, 500);
@@ -372,6 +407,28 @@ export async function POST(req: NextRequest) {
           limit: MAX_QUERIES_PER_DAY,
           used,
           remaining: 0,
+          links: [
+            { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
+            { label: locale === "tr" ? "RFP Skorlayıcı" : "RFP Builder", href: "/rfp" },
+            { label: locale === "tr" ? "Lisans Planlayıcı" : "Planner", href: "/planner" },
+          ],
+        },
+        { status: 429 }
+      );
+    }
+
+    const globalUsed = await readGlobalDailyCount(today);
+    if (globalUsed >= MAX_GLOBAL_QUERIES_PER_DAY) {
+      return NextResponse.json(
+        {
+          error:
+            locale === "tr"
+              ? "Capagraph AI Rehber'in bugünkü topluluk kotası doldu (yarın 00:00 UTC'de yenilenir). Tüm interaktif karşılaştırma ve planlama araçlarını sınırsız kullanabilirsiniz."
+              : "Capagraph AI Guide has reached today's community quota (resets 00:00 UTC). All interactive comparison and planning tools remain unlimited.",
+          limit: MAX_QUERIES_PER_DAY,
+          used,
+          remaining: Math.max(0, MAX_QUERIES_PER_DAY - used),
+          globalCapReached: true,
           links: [
             { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
             { label: locale === "tr" ? "RFP Skorlayıcı" : "RFP Builder", href: "/rfp" },

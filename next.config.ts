@@ -58,6 +58,24 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: embedCsp },
         ],
       },
+      {
+        source: "/compare/:slug/opengraph-image",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/api/(m365-official-skus|m365-roadmap|ontology)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=900, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
     ];
   },
 };

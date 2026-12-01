@@ -46,6 +46,8 @@ export function checkRateLimit(
 }
 
 export function getClientIp(req: NextRequest): string {
+  const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp && cfIp.length <= 64) return cfIp;
   const xff = req.headers.get("x-forwarded-for");
   if (xff) {
     const first = xff.split(",")[0]?.trim();
@@ -54,6 +56,13 @@ export function getClientIp(req: NextRequest): string {
   const realIp = req.headers.get("x-real-ip")?.trim();
   if (realIp && realIp.length <= 64) return realIp;
   return "local";
+}
+
+export function isPayloadTooLarge(req: NextRequest, maxBytes: number): boolean {
+  const raw = req.headers.get("content-length");
+  if (!raw) return false;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > maxBytes;
 }
 
 export function isAllowedOrigin(req: NextRequest): boolean {

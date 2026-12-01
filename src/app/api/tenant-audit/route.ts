@@ -8,6 +8,7 @@ import {
   parseGraphOrCsvTenantInput,
 } from "@/lib/graph-tenant-audit";
 import { CompetitorAction } from "@/data/catalog";
+import { checkRateLimit, getClientIp, isPayloadTooLarge } from "@/lib/security";
 
 async function loadOfficialCatalog(): Promise<OfficialSkuCatalogEntry[]> {
   try {
@@ -34,6 +35,21 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const clientIp = getClientIp(request);
+  const ipLimit = checkRateLimit(`tenant-audit:ip:${clientIp}`, 20, 5 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many tenant audit requests. Please wait before retrying." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+  if (isPayloadTooLarge(request, 262_144)) {
+    return NextResponse.json(
+      { error: "SubscribedSkus payload exceeds maximum size (256 KB)." },
+      { status: 413 }
+    );
+  }
+
   try {
     const body = await request.json();
     const rawPayload = body?.payload ?? body?.rawPayload;

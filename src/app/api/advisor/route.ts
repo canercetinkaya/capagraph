@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, getClientIp, isPayloadTooLarge } from "@/lib/security";
 import { promises as fs } from "fs";
 import path from "path";
 import { analyzeNaturalLanguageAdvisory } from "@/lib/advisor-engine";
@@ -102,6 +103,21 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const clientIp = getClientIp(request);
+  const ipLimit = checkRateLimit(`advisor:ip:${clientIp}`, 20, 5 * 60 * 1000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many advisor requests. Please wait before retrying." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSec) } }
+    );
+  }
+  if (isPayloadTooLarge(request, 262_144)) {
+    return NextResponse.json(
+      { error: "Request payload exceeds 256 KB limit." },
+      { status: 413 }
+    );
+  }
+
   try {
     const body = await request.json();
     const prompt = String(body?.prompt || "").trim();
