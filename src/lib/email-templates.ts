@@ -116,8 +116,8 @@ export function buildWelcomeEmail(opts: {
       en: "Live M365 Roadmap (Rolling Out & Launched)",
     },
     vendors: {
-      tr: "67 Kurumsal Yazılım & Rakip Güncellemeleri",
-      en: "67 Enterprise Software & Competitor Updates",
+      tr: "80 Kurumsal Yazılım & Rakip Güncellemeleri",
+      en: "80 Enterprise Software & Competitor Updates",
     },
   };
 

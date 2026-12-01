@@ -173,8 +173,8 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
               },
               {
                 id: "vendors",
-                tr: "67 Kurumsal Rakip Güncellemeleri",
-                en: "67 Vendor Updates",
+                tr: "80 Kurumsal Rakip Güncellemeleri",
+                en: "80 Vendor Updates",
               },
             ] as const
           ).map((item) => {

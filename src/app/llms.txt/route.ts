@@ -7,7 +7,7 @@ export function GET() {
   const lines: string[] = [
     "# Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
     "",
-    "> Independent, source-verified enterprise capability graph mapping 620 official Microsoft 365 SKUs, 54 Add-on eligibility rules, 196 atomic sub-features, and " +
+    "> Independent, source-verified enterprise capability graph mapping 620 official Microsoft 365 SKUs, 54 Add-on eligibility rules, 223 atomic sub-features, and " +
       `${COMPETITOR_PRODUCTS.length} enterprise software products across EDR/XDR, Email Security, DLP/DSPM, Zero Trust/SSE, UEM/MDM, SaaS Backup, AI Governance, and Collaboration.`,
     "",
     "## Core Platform Pages",

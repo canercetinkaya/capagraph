@@ -209,7 +209,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Enterprise Software vs Microsoft 365 Guide",
       searchPlaceholder:
-        "Search 67 enterprise tools or categories (CrowdStrike, Symantec DLP, Veeam, Zoom, Okta, Zscaler...)",
+        "Search 80 enterprise tools or categories (CrowdStrike, Symantec DLP, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "All",
       relReplaces: "Direct Replacement",
       relHybrid: "Hybrid Overlap",
@@ -314,7 +314,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Kurumsal Yazılım vs Microsoft 365 Rehberi",
       searchPlaceholder:
-        "67 kurumsal yazılım veya kategori ara (örn: CrowdStrike, Symantec DLP, Veeam, Zoom, Okta, Zscaler...)",
+        "80 kurumsal yazılım veya kategori ara (örn: CrowdStrike, Symantec DLP, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "Tümü",
       relReplaces: "Konsolidasyon / İkame",
       relHybrid: "Kısmi Çakışma",
@@ -419,7 +419,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Enterprise-Software vs. Microsoft 365 Leitfaden",
       searchPlaceholder:
-        "67 Enterprise-Tools oder Kategorien suchen (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
+        "80 Enterprise-Tools oder Kategorien suchen (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "Alle",
       relReplaces: "Direkter Ersatz",
       relHybrid: "Teilweise Überschneidung",
@@ -524,7 +524,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Logiciels d'Entreprise vs Microsoft 365",
       searchPlaceholder:
-        "Rechercher parmi 67 outils ou catégories (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
+        "Rechercher parmi 80 outils ou catégories (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "Tous",
       relReplaces: "Remplacement direct",
       relHybrid: "Chevauchement hybride",
@@ -629,7 +629,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Software Empresarial vs Microsoft 365",
       searchPlaceholder:
-        "Buscar entre 67 herramientas o categorías (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
+        "Buscar entre 80 herramientas o categorías (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "Todos",
       relReplaces: "Reemplazo directo",
       relHybrid: "Solapamiento híbrido",
@@ -734,7 +734,7 @@ export const UI_DICTIONARIES: Record<UiLocale, UiDictionary> = {
     compare: {
       pageTitleSuffix: "Software Corporativo vs Microsoft 365",
       searchPlaceholder:
-        "Pesquisar entre 67 ferramentas ou categorias (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
+        "Pesquisar entre 80 ferramentas ou categorias (CrowdStrike, Veeam, Zoom, Okta, Zscaler...)",
       relAll: "Todos",
       relReplaces: "Substituição direta",
       relHybrid: "Sobreposição híbrida",

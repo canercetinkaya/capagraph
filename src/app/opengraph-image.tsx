@@ -132,7 +132,7 @@ export default function OpenGraphImage() {
         {/* Bottom Proof Pills */}
         <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
           {[
-            "196 Atomic Capabilities",
+            "223 Atomic Capabilities",
             "620 Official SKUs",
             "54 Add-on Rules",
             "80 Enterprise Vendors",
