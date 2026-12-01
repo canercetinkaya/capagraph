@@ -2759,18 +2759,16 @@ export default function LicensingWorkbench({
                                                   return (
                                                     <tr key={sf.id}>
                                                       <td>
-                                                        <div>
+                                                        <div
+                                                          title={
+                                                            sf.servicePlanCode
+                                                              ? locale === "tr"
+                                                                ? `Microsoft Service Plan Kodu: ${sf.servicePlanCode}`
+                                                                : `Microsoft Service Plan Code: ${sf.servicePlanCode}`
+                                                              : undefined
+                                                          }
+                                                        >
                                                           {sf.name[locale]}
-                                                          {sf.servicePlanCode && (
-                                                            <span className="v4-guid-pill">
-                                                              {sf.servicePlanCode}
-                                                            </span>
-                                                          )}
-                                                          {sf.provenance === "csv" && (
-                                                            <span className="v5-prov-tag csv">
-                                                              CSV
-                                                            </span>
-                                                          )}
                                                         </div>
                                                         {sf.separateSku && (
                                                           <div className="v5-sub-micro">
@@ -2785,7 +2783,12 @@ export default function LicensingWorkbench({
                                                               {locale === "tr" ? "Kural Notu" : "Rule Note"}
                                                             </summary>
                                                             <div className="v9-disclosure-body">
-                                                              {sf.ruleNote[locale]}
+                                                              <div>{sf.ruleNote[locale]}</div>
+                                                              {sf.servicePlanCode && (
+                                                                <div style={{ marginTop: "0.35rem", fontSize: "0.74rem", opacity: 0.8 }}>
+                                                                  Microsoft Service Plan: <code>{sf.servicePlanCode}</code>
+                                                                </div>
+                                                              )}
                                                             </div>
                                                           </details>
                                                         )}

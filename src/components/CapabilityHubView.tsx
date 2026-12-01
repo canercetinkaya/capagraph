@@ -50,23 +50,30 @@ export default function CapabilityHubView({ model }: Props) {
             {capability.description[dataLocale]}
           </p>
           {model.servicePlanCodes.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "0.65rem" }}>
-              {model.servicePlanCodes.map((code) => (
-                <code
-                  key={code}
-                  style={{
-                    fontSize: "0.73rem",
-                    padding: "0.18rem 0.48rem",
-                    borderRadius: "6px",
-                    background: "var(--bg-subtle)",
-                    border: "1px solid var(--border-subtle)",
-                    color: "var(--ink-primary)",
-                  }}
-                >
-                  {code}
-                </code>
-              ))}
-            </div>
+            <details className="v9-disclosure" style={{ marginBottom: "0.65rem" }}>
+              <summary className="v9-disclosure-summary is-muted">
+                {isTr
+                  ? `Teknik Microsoft Service Plan Kodları (${model.servicePlanCodes.length})`
+                  : `Technical Microsoft Service Plan Codes (${model.servicePlanCodes.length})`}
+              </summary>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginTop: "0.45rem" }}>
+                {model.servicePlanCodes.map((code) => (
+                  <code
+                    key={code}
+                    style={{
+                      fontSize: "0.73rem",
+                      padding: "0.18rem 0.48rem",
+                      borderRadius: "6px",
+                      background: "var(--bg-subtle)",
+                      border: "1px solid var(--border-subtle)",
+                      color: "var(--ink-primary)",
+                    }}
+                  >
+                    {code}
+                  </code>
+                ))}
+              </div>
+            </details>
           )}
           <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
             <Link href="/planner" className="v3-pill" style={{ textDecoration: "none" }}>
@@ -96,7 +103,7 @@ export default function CapabilityHubView({ model }: Props) {
           <table className="data-table">
             <thead>
               <tr>
-                <th>{isTr ? "Özellik & Service Plan Kodu" : "Feature & Service Plan Code"}</th>
+                <th>{isTr ? "Özellik" : "Feature"}</th>
                 <th>M365 BP</th>
                 <th>M365 E3</th>
                 <th>M365 E5</th>
@@ -107,10 +114,18 @@ export default function CapabilityHubView({ model }: Props) {
               {model.subFeatures.map((sf) => (
                 <tr key={sf.id}>
                   <td>
-                    <div style={{ fontWeight: 600 }}>{sf.name[dataLocale]}</div>
+                    <div
+                      style={{ fontWeight: 600 }}
+                      title={
+                        sf.servicePlanCode
+                          ? `Microsoft Service Plan: ${sf.servicePlanCode}`
+                          : undefined
+                      }
+                    >
+                      {sf.name[dataLocale]}
+                    </div>
                     <div style={{ fontSize: "0.75rem", color: "var(--ink-muted)", marginTop: "0.15rem" }}>
                       {sf.subcategory[dataLocale]}
-                      {sf.servicePlanCode ? ` · ${sf.servicePlanCode}` : ""}
                     </div>
                   </td>
                   <td>{formatLvl(sf.bpLevel)}</td>

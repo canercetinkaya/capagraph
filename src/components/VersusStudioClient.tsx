@@ -720,17 +720,21 @@ export default function VersusStudioClient() {
                     {grp.items.map((sf) => (
                       <tr key={sf.id}>
                         <td>
-                          <div style={{ fontWeight: 600, fontSize: "0.84rem" }}>
+                          <div
+                            style={{ fontWeight: 600, fontSize: "0.84rem" }}
+                            title={
+                              sf.servicePlanCode
+                                ? `Microsoft Service Plan: ${sf.servicePlanCode}`
+                                : undefined
+                            }
+                          >
                             {sf.name[dataLocale]}
                           </div>
-                          <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.2rem", fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                            {sf.provenance === "third_party" && (
-                              <span style={{ color: "var(--accent-primary)", fontWeight: 600 }}>
-                                {isTr ? "★ 3. Parti Farkı" : "★ 3rd-Party Unique"}
-                              </span>
-                            )}
-                            {sf.servicePlanCode && <code>{sf.servicePlanCode}</code>}
-                          </div>
+                          {sf.provenance === "third_party" && (
+                            <div style={{ marginTop: "0.2rem", fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600 }}>
+                              {isTr ? "★ 3. Parti Farkı" : "★ 3rd-Party Unique"}
+                            </div>
+                          )}
                         </td>
                         {m365Plan !== "none" && (
                           <td>{renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}</td>

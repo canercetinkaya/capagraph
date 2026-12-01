@@ -259,10 +259,15 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                       )}
                       <tr>
                         <td>
-                          <strong>{isTr ? sf.nameTr : sf.nameEn}</strong>
-                          {sf.servicePlanCode && (
-                            <span className="v4-guid-pill">{sf.servicePlanCode}</span>
-                          )}
+                          <strong
+                            title={
+                              sf.servicePlanCode
+                                ? `Microsoft Service Plan: ${sf.servicePlanCode}`
+                                : undefined
+                            }
+                          >
+                            {isTr ? sf.nameTr : sf.nameEn}
+                          </strong>
                         </td>
                         <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
                           <span
