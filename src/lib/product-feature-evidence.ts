@@ -33,7 +33,7 @@ export function isProductFeatureInScope(
   productId: string,
   ontologyId: string | undefined,
 ): boolean {
-  if (!ontologyId) return true;
+  if (!ontologyId) return false;
   const spec = scopeByProduct.get(productId);
   if (!spec || (spec.groups.size === 0 && spec.leaves.size === 0)) {
     return true;

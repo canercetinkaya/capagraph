@@ -8,6 +8,7 @@ import {
 } from "@/data/catalog";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { CATEGORY_SEO_SLUGS } from "@/lib/seo-hubs";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 
 const MAX_QUERIES_PER_DAY = 5;
 const COOKIE_NAME = "capagraph_guide_q";
@@ -48,8 +49,8 @@ function getFullCapagraphIndex(): string {
 
   const lines: string[] = [
     "=== CAPAGRAPH PLATFORM ROUTES ===",
-    "- / : Interactive M365 Capability Matrix (223 atomic features, BP/E3/E5/Add-ons vs 80 products)",
-    "- /compare : Full Directory of 80 Enterprise Products (Security-First order)",
+    `- / : Interactive M365 Capability Matrix (${ALL_SUB_FEATURES.length} atomic features, BP/E3/E5/Add-ons vs ${COMPETITOR_PRODUCTS.length} products)`,
+    `- /compare : Full Directory of ${COMPETITOR_PRODUCTS.length} Enterprise Products (Security-First order)`,
     "- /vs?a=<idA>&b=<idB>&m365=m365-e5 : Side-by-Side Head-to-Head Comparison Studio (2-3 products + M365)",
     "- /rfp : RFP / POC Requirements Builder & Live 80-Vendor Scorecard",
     "- /planner : MILP M365 License Planner, Department Personas & 1Y/3Y CFO TCO Simulator",
@@ -182,7 +183,7 @@ async function askGeminiFullCatalog(
     `You are the official Capagraph Platform Guide & Microsoft 365 Licensing Architect (https://capagraph.com).`,
     `Answer in ${langName}.`,
     `STRICT RULES:`,
-    `1. Answer ONLY using the Capagraph platform catalog & licensing rules provided below (80 enterprise products, 223 atomic capabilities, M365 SKUs, Add-on rules, and platform tools).`,
+    `1. Answer ONLY using the Capagraph platform catalog & licensing rules provided below (${COMPETITOR_PRODUCTS.length} enterprise products, ${ALL_SUB_FEATURES.length} atomic capabilities, M365 SKUs, Add-on rules, and platform tools).`,
     `2. NEVER fabricate product features, pricing, or URLs that are not in the catalog below. If a very specific sub-feature (e.g. a narrow export flag) is not explicitly listed in the summary, state clearly which verified products in that category are tracked on Capagraph and direct the user to the exact comparison page.`,
     `3. If the user's question is unrelated to Microsoft 365, enterprise software/security comparisons, licensing, RFP, or Capagraph, politely decline in 1-2 sentences and suggest relevant Capagraph tools.`,
     `4. Be crystal-clear, logical, and executive-ready (3-5 concise sentences). Start with a direct verdict, then explain the exact 'why' without abrupt jumps—when mentioning a different M365 pillar (e.g. Purview, Teams Phone, Power BI) in an E3 vs E5 question, explicitly explain that E3 does not include E5's non-overlapping pillars and that selective Add-ons avoid paying twice for overlapping modules.`,

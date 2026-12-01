@@ -1,13 +1,16 @@
 import React from "react";
 import type { Metadata } from "next";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { SITE_URL } from "@/lib/seo-hubs";
 import SiteNav from "@/components/SiteNav";
 import RfpBuilderClient from "@/components/RfpBuilderClient";
 
+const FEATURE_COUNT = ALL_SUB_FEATURES.length;
+
 export const metadata: Metadata = {
   title: `Enterprise RFP & POC Requirements Builder — Score ${COMPETITOR_PRODUCTS.length} Products`,
-  description: `Build a custom enterprise security & M365 RFP/POC checklist across 223 atomic capabilities, automatically score ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5 with verified official citations, and export to Excel or PDF.`,
+  description: `Build a custom enterprise security & M365 RFP/POC checklist across ${FEATURE_COUNT} atomic capabilities, automatically score ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5 with verified official citations, and export to Excel or PDF.`,
   keywords: [
     "EDR RFP template",
     "DLP RFP requirements checklist",
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/rfp`,
     title: "Enterprise RFP & POC Requirements Builder | Capagraph",
     description:
-      "Select mandatory technical capabilities from 223 atomic criteria and score 80 enterprise products + M365 E3/E5 with verified official evidence.",
+      `Select mandatory technical capabilities from ${FEATURE_COUNT} atomic criteria and score ${COMPETITOR_PRODUCTS.length} enterprise products + M365 E3/E5 with verified official evidence.`,
   },
 };
 

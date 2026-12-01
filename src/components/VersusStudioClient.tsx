@@ -385,8 +385,8 @@ export default function VersusStudioClient() {
           </h1>
           <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
             {isTr
-              ? "80 kurumsal ürün arasından 2 veya 3 çözümü Microsoft 365 ile birlikte 223 atomik yetenek üzerinden yan yana kıyaslayın."
-              : "Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across 223 source-verified atomic capabilities."}
+              ? `${COMPETITOR_PRODUCTS.length} kurumsal ürün arasından 2 veya 3 çözümü Microsoft 365 ile birlikte ${ALL_SUB_FEATURES.length} atomik yetenek üzerinden yan yana kıyaslayın.`
+              : `Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across ${ALL_SUB_FEATURES.length} source-verified atomic capabilities.`}
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>

@@ -37,6 +37,10 @@ on:
         required: false
       ADMIN_DISPATCH_SECRET:
         required: false
+      GEMINI_API_KEY:
+        required: false
+      GEMINI_API_KEY_2:
+        required: false
 
 permissions:
   id-token: write

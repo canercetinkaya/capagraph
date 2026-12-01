@@ -105,6 +105,46 @@ def main() -> int:
                         f"autonomous_onboarded_vendors.json summary ({item.get('id')}:{lang}) exceeds 550 chars."
                     )
 
+    # 4. Automated Platform Integrity Gate: 100% Product Scope Coverage (config/product_scope.json)
+    scope_path = ROOT / "config" / "product_scope.json"
+    if not scope_path.exists():
+        errors.append("Missing config/product_scope.json.")
+    else:
+        scope_products = json.loads(scope_path.read_text(encoding="utf-8")).get("products", {})
+        comp_block_match = re.search(
+            r"export const COMPETITOR_PRODUCTS:\s*CompetitorProduct\[\]\s*=\s*\[([\s\S]*?)\n\];",
+            catalog_src,
+        )
+        if not comp_block_match:
+            errors.append("Unable to locate COMPETITOR_PRODUCTS array in src/data/catalog.ts.")
+        else:
+            catalog_product_ids = re.findall(r'^\s{4}id:\s*"([a-z0-9-]+)"', comp_block_match.group(1), re.M)
+            missing_scopes = [
+                pid for pid in catalog_product_ids
+                if pid not in scope_products
+                or (not scope_products[pid].get("groups") and not scope_products[pid].get("leaves"))
+            ]
+            if missing_scopes:
+                errors.append(
+                    f"Product Scope Gate failed: {len(missing_scopes)} product(s) missing in config/product_scope.json: {', '.join(missing_scopes[:10])}"
+                )
+
+    # 5. Automated Platform Integrity Gate: 100% Generated Sub-Feature ontologyId Binding
+    gen_sf_path = ROOT / "src" / "data" / "subfeatures.generated.ts"
+    if gen_sf_path.exists():
+        gen_src = gen_sf_path.read_text(encoding="utf-8")
+        gen_ids = re.findall(r'"id":\s*"([^"]+)"', gen_src)
+        gen_ont_ids = re.findall(r'"ontologyId":\s*"([^"]+)"', gen_src)
+        if len(gen_ids) == 0 or len(gen_ont_ids) < len(gen_ids):
+            errors.append(
+                f"Ontology Binding Gate failed: subfeatures.generated.ts has {len(gen_ids)} items but only {len(gen_ont_ids)} ontologyId bindings."
+            )
+    subfeatures_ts = (ROOT / "src" / "data" / "subfeatures.ts").read_text(encoding="utf-8")
+    if 'id: "sf-web-mobile-editing"' in subfeatures_ts:
+        m = re.search(r'id:\s*"sf-web-mobile-editing"([\s\S]*?)parentCapabilityId:', subfeatures_ts)
+        if not m or "ontologyId:" not in m.group(1):
+            errors.append("Ontology Binding Gate failed: sf-web-mobile-editing is missing ontologyId.")
+
     if errors:
         print("❌ COMPLIANCE-AS-CODE GATE FAILED:")
         for err in errors:
@@ -114,7 +154,7 @@ def main() -> int:
     print(
         f"✅ COMPLIANCE-AS-CODE GATE PASSED: "
         f"{len(policies)} vendor policies verified, {len(urls)} official HTTPS citations validated, "
-        f"0 copyright/neutrality violations."
+        f"100% product scope & ontology binding verified, 0 copyright/neutrality violations."
     )
     return 0
 

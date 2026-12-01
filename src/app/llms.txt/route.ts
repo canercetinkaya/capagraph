@@ -1,21 +1,23 @@
 import { NextResponse } from "next/server";
 import { CAPABILITIES, CATEGORY_LABELS, COMPETITOR_PRODUCTS, type CapabilityCategory } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { CATEGORY_SEO_SLUGS, SITE_URL } from "@/lib/seo-hubs";
 
 export function GET() {
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
+  const featureCount = ALL_SUB_FEATURES.length;
   const lines: string[] = [
     "# Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
     "",
-    "> Independent, source-verified enterprise capability graph mapping 620 official Microsoft 365 SKUs, 54 Add-on eligibility rules, 223 atomic sub-features, and " +
+    `> Independent, source-verified enterprise capability graph mapping 620 official Microsoft 365 SKUs, 54 Add-on eligibility rules, ${featureCount} atomic sub-features, and ` +
       `${COMPETITOR_PRODUCTS.length} enterprise software products across EDR/XDR, Email Security, DLP/DSPM, Zero Trust/SSE, UEM/MDM, SaaS Backup, AI Governance, and Collaboration.`,
     "",
     "## Core Platform Pages",
     `- [Interactive Capability Matrix](${SITE_URL}/): Compare Microsoft 365 F1, F3, Business Premium, E3, E5, and Add-ons against ${COMPETITOR_PRODUCTS.length} enterprise vendors.`,
     `- [License & Add-on Optimizer (MILP Planner)](${SITE_URL}/planner): Department persona and third-party stack licensing optimizer.`,
     `- [All ${COMPETITOR_PRODUCTS.length} Enterprise Comparisons](${SITE_URL}/compare): Security-first directory with verified official evidence coverage percentages.`,
-    `- [Head-to-Head Multi-Vendor Studio (VS)](${SITE_URL}/vs): Compare 2–3 enterprise vendors side-by-side alongside Microsoft 365 across 223 atomic capabilities.`,
-    `- [Enterprise RFP & POC Scorecard Builder](${SITE_URL}/rfp): Select mandatory requirements from 223 atomic capabilities to automatically score all ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5.`,
+    `- [Head-to-Head Multi-Vendor Studio (VS)](${SITE_URL}/vs): Compare 2–3 enterprise vendors side-by-side alongside Microsoft 365 across ${featureCount} atomic capabilities.`,
+    `- [Enterprise RFP & POC Scorecard Builder](${SITE_URL}/rfp): Select mandatory requirements from ${featureCount} atomic capabilities to automatically score all ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5.`,
     `- [Official Microsoft SKU Dictionary & Live Roadmap](${SITE_URL}/updates): Daily verified Microsoft Learn service descriptions, 620 SKUs, 796 Service Plan GUIDs, and 2,400+ Roadmap items.`,
     `- [Full AI Reference Index (llms-full.txt)](${SITE_URL}/llms-full.txt): Complete structured list of all ${COMPETITOR_PRODUCTS.length} products, 10 category hubs, and 15 capability guides.`,
     "",

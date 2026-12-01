@@ -91,6 +91,7 @@ export const SUB_FEATURES: SubFeatureItem[] = [
   },
   {
     id: "sf-web-mobile-editing",
+    ontologyId: "client_apps_licensing_rules.client_runtime_rights.web_mobile_office_editing",
     parentCapabilityId: "core-office-desktop-apps",
     name: {
       tr: "Tarayıcı (Web) ve Mobil Uygulamalarda Belge Oluşturma & Düzenleme",

@@ -187,8 +187,8 @@ export default function CapagraphGuideWidget() {
               <div className="v10-guide-welcome">
                 <p style={{ margin: "0 0 0.6rem", fontSize: "0.8rem", color: "var(--ink-secondary)" }}>
                   {isTr
-                    ? "Merhaba! 80 kurumsal ürün, 223 atomik yetenek ve Microsoft 365 lisans kuralları hakkında soru sorabilir veya doğru sayfaya hızlıca yönlendirilebilirsiniz."
-                    : "Hi! Ask about our 80 enterprise products, 223 atomic capabilities, or Microsoft 365 licensing rules and I will point you to the exact verified view."}
+                    ? "Merhaba! 80 kurumsal ürün, 224 atomik yetenek ve Microsoft 365 lisans kuralları hakkında soru sorabilir veya doğru sayfaya hızlıca yönlendirilebilirsiniz."
+                    : "Hi! Ask about our 80 enterprise products, 224 atomic capabilities, or Microsoft 365 licensing rules and I will point you to the exact verified view."}
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
                   {QUICK_PROMPTS[dataLocale].map((qp) => (

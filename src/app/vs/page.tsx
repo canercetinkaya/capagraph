@@ -1,13 +1,16 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { SITE_URL } from "@/lib/seo-hubs";
 import SiteNav from "@/components/SiteNav";
 import VersusStudioClient from "@/components/VersusStudioClient";
 
+const FEATURE_COUNT = ALL_SUB_FEATURES.length;
+
 export const metadata: Metadata = {
   title: `Head-to-Head Multi-Vendor Comparison Studio (VS) — ${COMPETITOR_PRODUCTS.length} Enterprise Products`,
-  description: `Compare 2 or 3 enterprise security, DLP/DSPM, Email Security, EDR/XDR, Zero Trust, and M365 Backup solutions side-by-side alongside Microsoft 365 across 223 source-verified atomic capabilities.`,
+  description: `Compare 2 or 3 enterprise security, DLP/DSPM, Email Security, EDR/XDR, Zero Trust, and M365 Backup solutions side-by-side alongside Microsoft 365 across ${FEATURE_COUNT} source-verified atomic capabilities.`,
   keywords: [
     "CrowdStrike vs SentinelOne vs Microsoft Defender",
     "Proofpoint vs Mimecast vs Abnormal Security",
@@ -46,7 +49,7 @@ export default function VersusStudioPage() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         description:
-          "Interactive side-by-side comparison of 80 enterprise software vendors and Microsoft 365 across 223 atomic capabilities.",
+          `Interactive side-by-side comparison of ${COMPETITOR_PRODUCTS.length} enterprise software vendors and Microsoft 365 across ${FEATURE_COUNT} atomic capabilities.`,
       },
     ],
   };
