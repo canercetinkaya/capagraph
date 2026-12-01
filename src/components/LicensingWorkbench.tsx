@@ -41,6 +41,7 @@ import {
   isTeamsDependentSubFeature,
 } from "@/lib/licensing-regimes";
 import SiteNav from "@/components/SiteNav";
+import CompetitorPicker from "@/components/CompetitorPicker";
 import { useLocale } from "@/components/LocaleProvider";
 import TenantCsvAuditPanel from "@/components/TenantCsvAuditPanel";
 import ExecutiveDecisionBriefPanel from "@/components/ExecutiveDecisionBriefPanel";
@@ -2333,37 +2334,18 @@ export default function LicensingWorkbench({
                                 </div>
                               </td>
 
-                              {/* Column 2: Competitor Dropdown (+ Keep/Migrate only in Planner) */}
+                              {/* Column 2: Animated Color-Coded Competitor Picker (+ Keep/Migrate only in Planner) */}
                               <td className="v3-comp-cell">
-                                <select
+                                <CompetitorPicker
                                   id={`sel-${cap.id}`}
-                                  aria-label={`${cap.name[locale]} rakip seçimi`}
-                                  className={`v3-comp-select ${
-                                    selectedComp ? "has-value" : ""
-                                  }`}
-                                  value={selectedComp ? selectedComp.id : "none"}
-                                  onChange={(e) =>
-                                    handleRowCompetitorSelect(cap.id, e.target.value)
+                                  ariaLabel={`${cap.name[locale]} ${locale === "tr" ? "rakip seçimi" : "competitor comparison"}`}
+                                  locale={locale}
+                                  options={rowCandidates}
+                                  selected={selectedComp}
+                                  onSelect={(val) =>
+                                    handleRowCompetitorSelect(cap.id, val)
                                   }
-                                >
-                                  <option value="none">
-                                    {locale === "tr"
-                                      ? `— Rakip Seç (${rowCandidates.length}) —`
-                                      : `— Compare (${rowCandidates.length}) —`}
-                                  </option>
-                                  {rowCandidates.map(({ cand, verifiedCount, inScopeCount, sourceStatus }) => (
-                                    <option key={cand.id} value={cand.id}>
-                                      {cand.vendor} — {cand.productName.split("(")[0].trim()}
-                                      {verifiedCount > 0
-                                        ? ` (${verifiedCount}/${inScopeCount} ✓)`
-                                        : sourceStatus?.isPublisherRestricted
-                                        ? locale === "tr"
-                                          ? " (Bot kısıtlı)"
-                                          : " (Bot restricted)"
-                                        : ` (0/${inScopeCount})`}
-                                    </option>
-                                  ))}
-                                </select>
+                                />
 
                                 {selectedComp && isPlanner && (
                                   <div className="v3-comp-actions">
