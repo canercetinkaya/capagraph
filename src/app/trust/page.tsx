@@ -2,7 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
-import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import TrustCoverageChart, { type CategoryCoverageDatum } from "@/components/TrustCoverageChart";
+import { CATEGORY_LABELS, COMPETITOR_PRODUCTS, type CapabilityCategory } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import {
   getProductFeatureEvidence,
@@ -30,22 +31,46 @@ export default function TrustPage() {
   let noneCount = 0;
   let openSources = 0;
   let restrictedSources = 0;
+  const catStats = new Map<CapabilityCategory, { verified: number; unverified: number }>();
 
   for (const comp of COMPETITOR_PRODUCTS) {
     const st = getProductSourceStatus(comp.id);
     if (st?.isPublisherRestricted) restrictedSources++;
     else openSources++;
 
+    const bucket = catStats.get(comp.category) ?? { verified: 0, unverified: 0 };
+
     for (const sf of ALL_SUB_FEATURES) {
       const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
       if (isProductFeatureInScope(comp.id, sf.ontologyId) || ev.level !== "unverified") {
         inScopeCells++;
-        if (ev.level === "full") fullCount++;
-        else if (ev.level === "partial") partialCount++;
-        else if (ev.level === "none") noneCount++;
+        if (ev.level === "full") {
+          fullCount++;
+          bucket.verified++;
+        } else if (ev.level === "partial") {
+          partialCount++;
+          bucket.verified++;
+        } else if (ev.level === "none") {
+          noneCount++;
+          bucket.verified++;
+        } else {
+          bucket.unverified++;
+        }
       }
     }
+    catStats.set(comp.category, bucket);
   }
+
+  const categoryChartData: CategoryCoverageDatum[] = (
+    Object.keys(CATEGORY_LABELS) as CapabilityCategory[]
+  ).map((cat) => {
+    const b = catStats.get(cat) ?? { verified: 0, unverified: 0 };
+    return {
+      category: CATEGORY_LABELS[cat].en.split("(")[0].trim(),
+      verified: b.verified,
+      unverified: b.unverified,
+    };
+  });
 
   const verifiedTotal = fullCount + partialCount + noneCount;
   const verifiedPct = inScopeCells > 0 ? Math.round((verifiedTotal / inScopeCells) * 100) : 0;
@@ -87,6 +112,16 @@ export default function TrustPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="panel" style={{ padding: "1.25rem", marginBottom: "1.15rem" }}>
+          <h2 style={{ margin: "0 0 0.25rem", fontSize: "1.02rem" }}>
+            Live Verified Coverage by Category (10 Enterprise Domains)
+          </h2>
+          <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--ink-secondary)" }}>
+            In-scope official capability claims verified vs unverified across all {COMPETITOR_PRODUCTS.length} tracked products.
+          </p>
+          <TrustCoverageChart data={categoryChartData} />
         </section>
 
         <section className="panel" style={{ padding: "1.25rem", marginBottom: "1.15rem" }}>

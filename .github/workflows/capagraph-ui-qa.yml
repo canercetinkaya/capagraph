@@ -1,0 +1,51 @@
+name: Capagraph Playwright UI & Dark Mode QA
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Sunday 05:00 UTC automated Desktop + Mobile Light/Dark visual regression gate
+    - cron: "0 5 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  playwright-ui-qa:
+    name: Desktop (1440x900) & Mobile (390x844) Light/Dark QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node & Playwright Chromium
+        run: |
+          npm ci
+          pip install --quiet playwright
+          python3 -m playwright install chromium
+
+      - name: Build Production Next.js App
+        run: npm run build
+
+      - name: Run Automated Playwright UI & Overflow Gate
+        run: |
+          npx next start -p 3199 > /tmp/next_ci_qa.log 2>&1 &
+          SRV_PID=$!
+          trap 'kill $SRV_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://127.0.0.1:3199/; then break; fi
+            sleep 0.5
+          done
+          python3 scripts/verify_ui_playwright.py --base-url http://127.0.0.1:3199

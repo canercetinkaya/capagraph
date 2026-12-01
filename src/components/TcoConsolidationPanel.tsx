@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   COMPETITOR_PRODUCTS,
   type CompetitorAction,
@@ -8,6 +9,10 @@ import {
 } from "@/data/catalog";
 import type { OptimizationResult } from "@/lib/optimizer";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
+
+const TcoBarChart = dynamic(() => import("@/components/TcoBarChart"), {
+  ssr: false,
+});
 
 interface Props {
   locale: Locale;
@@ -255,6 +260,14 @@ export default function TcoConsolidationPanel({
           </div>
         </div>
       </div>
+
+      <TcoBarChart
+        isTr={isTr}
+        currencySymbol={currencySymbol}
+        annualM365={Math.round(monthlyM365Usd * 12)}
+        annualKeep={Math.round(vendorTotals.keepTotal / horizonYears)}
+        annualMigrateSavings={Math.round(vendorTotals.migrateSavings / horizonYears)}
+      />
 
       {vendorTotals.rows.length > 0 ? (
         <div className="v5-price-grid">
