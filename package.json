@@ -19,6 +19,7 @@
     "sync:ms-skus": "python3 scripts/ingest_microsoft_official_catalog.py"
   },
   "dependencies": {
+    "lucide-react": "^1.85.0",
     "next": "16.4.6",
     "pg": "^8.23.1",
     "react": "19.3.0",

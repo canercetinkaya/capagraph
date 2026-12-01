@@ -2,6 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+
+const RfpScoreChart = dynamic(() => import("@/components/RfpScoreChart"), {
+  ssr: false,
+});
 import {
   CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
@@ -557,8 +562,26 @@ export default function RfpBuilderClient() {
                 : "Select at least 1 requirement on the left or pick an RFP template above to score vendors."}
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              {rankedVendors.slice(0, 15).map((v, idx) => (
+            <>
+              <RfpScoreChart
+                isTr={isTr}
+                data={[
+                  {
+                    name: "Microsoft 365 E5",
+                    full: m365Scores.e5.full,
+                    partial: m365Scores.e5.partial,
+                    pct: m365Scores.e5.score,
+                  },
+                  ...rankedVendors.slice(0, 5).map((v) => ({
+                    name: shortTitle(v.comp),
+                    full: v.full,
+                    partial: v.partial,
+                    pct: v.score,
+                  })),
+                ]}
+              />
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                {rankedVendors.slice(0, 15).map((v, idx) => (
                 <div
                   key={v.comp.id}
                   style={{
@@ -601,7 +624,8 @@ export default function RfpBuilderClient() {
                   </div>
                 </div>
               ))}
-            </div>
+              </div>
+            </>
           )}
         </section>
       </div>

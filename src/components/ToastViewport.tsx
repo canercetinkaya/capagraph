@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Check, Info } from "lucide-react";
 import type { ToastDetail, ToastTone } from "@/lib/toast";
 
 interface ToastItem {
@@ -40,7 +41,7 @@ export default function ToastViewport() {
       {toasts.map((t) => (
         <div key={t.id} className={`v11-toast ${t.tone === "success" ? "is-success" : "is-info"}`}>
           <span className="v11-toast-dot" aria-hidden="true">
-            {t.tone === "success" ? "✓" : "i"}
+            {t.tone === "success" ? <Check size={12} strokeWidth={2.5} /> : <Info size={12} strokeWidth={2.2} />}
           </span>
           <span>{t.message}</span>
         </div>
