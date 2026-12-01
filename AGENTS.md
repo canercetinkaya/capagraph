@@ -7,3 +7,29 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Capagraph Engineering, Data & Design Constitution
+
+Every agent working in this repository MUST enforce the following platform invariants before committing or pushing to `main`:
+
+### 1. Zero-Hallucination & Source Compliance
+- Never fabricate competitor feature claims, pricing, or unverified M365 rules.
+- Every vendor citation must be a live, publisher-accessible `https://` URL registered in `config/source_policy_registry.json`.
+- Never bypass `robots.txt`, WAFs, CAPTCHAs, or publisher access controls.
+
+### 2. Catalog, Scope & Ontology Invariants (CI-Enforced)
+- **100% Product Scope Coverage:** Every product in `COMPETITOR_PRODUCTS` (`src/data/catalog.ts`) MUST have an explicit domain scope (`groups` and/or `leaves`) in `config/product_scope.json`.
+- **100% Ontology Binding:** Every sub-feature in `ALL_SUB_FEATURES` (`src/data/subfeatures.ts` + `subfeatures.generated.ts`) MUST carry a valid `ontologyId`.
+- **No Hardcoded Drift Counts:** Always derive vendor and capability totals dynamically from `COMPETITOR_PRODUCTS.length` and `ALL_SUB_FEATURES.length`.
+
+### 3. Design System & Accessibility (Capagraph v11)
+- **Zero Unnecessary Dependencies:** Keep `package.json` lean; build UI enhancements with semantic CSS custom properties in `src/app/globals.css`.
+- **Dark Mode Parity:** Every new surface, badge, table, or popover MUST use semantic tokens (`--bg-surface`, `--bg-elevated`, `--ink-primary`, `--border-subtle`) and look crisp under both light and `html[data-theme="dark"]`.
+- **Mobile Lock:** Maintain `0px` horizontal overflow at `390×844` viewport and single-row `48px` mobile nav pill.
+- **No Raw Developer Clutter:** Do not display raw `servicePlanCode` or `CSV` provenance badges inline on primary matrix titles (use hover tooltips or collapsed disclosures).
+
+### 4. Mandatory Pre-Push Verification Checklist
+- [ ] `npm run check:compliance` passes (0 policy/scope/ontology violations)
+- [ ] `npx tsc --noEmit && npm run lint && npm run build` passes with 0 errors
+- [ ] Never stage or commit `.agents/` scratch directories or secrets
+

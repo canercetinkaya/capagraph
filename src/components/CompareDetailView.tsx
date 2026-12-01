@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
+import EmbedCodeButton from "@/components/EmbedCodeButton";
 import {
   getProductSourceStatus,
   getUnverifiedReason,
@@ -150,13 +151,18 @@ export default function CompareDetailView({ model, totalCount }: Props) {
 
       {model.relevantSubFeatures.length > 0 && (
         <section className="panel">
-          <div className="panel-header">
+          <div className="panel-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem", flexWrap: "wrap" }}>
             <div>
               <h2 className="panel-title">
                 {model.relevantSubFeatures.length} · {t.compare.detailFeatureTable}
               </h2>
               <p className="panel-subtitle">{t.compare.evidenceExplanation}</p>
             </div>
+            <EmbedCodeButton
+              slug={model.slug}
+              productName={competitor.productName}
+              isTr={isTr}
+            />
           </div>
 
           {sourceStatus?.isPublisherRestricted && verifiedSubCount === 0 && (

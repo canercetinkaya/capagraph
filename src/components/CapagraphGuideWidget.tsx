@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import CapagraphLogo from "@/components/CapagraphLogo";
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -31,8 +32,10 @@ const QUICK_PROMPTS = {
 };
 
 export default function CapagraphGuideWidget() {
+  const pathname = usePathname();
   const { dataLocale } = useLocale();
   const isTr = dataLocale === "tr";
+  const isEmbed = pathname?.startsWith("/embed") ?? false;
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -137,6 +140,8 @@ export default function CapagraphGuideWidget() {
       setLoading(false);
     }
   };
+
+  if (isEmbed) return null;
 
   return (
     <div className="v10-guide-root" aria-live="polite">

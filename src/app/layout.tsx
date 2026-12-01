@@ -1,3 +1,4 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -123,7 +124,9 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>
             {children}
-            <CapagraphGuideWidget />
+            <Suspense fallback={null}>
+              <CapagraphGuideWidget />
+            </Suspense>
           </LocaleProvider>
         </ThemeProvider>
       </body>
