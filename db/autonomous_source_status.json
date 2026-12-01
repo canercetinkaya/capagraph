@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-01T09:29:44.744484+00:00",
-  "totalProducts": 67,
-  "restrictedCount": 1,
+  "updatedAt": "2026-12-01T11:09:06.698230+00:00",
+  "totalProducts": 80,
+  "restrictedCount": 2,
   "products": {
     "abnormal-email-security": {
       "officialUrl": "https://abnormal.ai/platform/inbound-email-security",
@@ -11,7 +11,17 @@
       "pdfModDate": "",
       "extractedChars": 11154,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:25.385005+00:00"
+      "checkedAt": "2026-12-01T11:06:16.249521+00:00"
+    },
+    "acronis-cyber-protect": {
+      "officialUrl": "https://www.acronis.com/en/platform/backup/",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 19833,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:18.126065+00:00"
     },
     "adobe-acrobat-sign": {
       "officialUrl": "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
@@ -21,7 +31,7 @@
       "pdfModDate": "",
       "extractedChars": 3328,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:16.527823+00:00"
+      "checkedAt": "2026-12-01T11:06:09.073759+00:00"
     },
     "anthropic-claude-ent": {
       "officialUrl": "https://claude.com/solutions/enterprise",
@@ -31,7 +41,7 @@
       "pdfModDate": "",
       "extractedChars": 22677,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.495733+00:00"
+      "checkedAt": "2026-12-01T11:06:15.437372+00:00"
     },
     "anydesk-enterprise": {
       "officialUrl": "https://support.anydesk.com/docs/anydesk-licenses",
@@ -41,7 +51,7 @@
       "pdfModDate": "",
       "extractedChars": 9002,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:22.458859+00:00"
+      "checkedAt": "2026-12-01T11:06:14.790205+00:00"
     },
     "asana-enterprise": {
       "officialUrl": "https://asana.com/enterprise",
@@ -51,7 +61,7 @@
       "pdfModDate": "",
       "extractedChars": 7035,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:22.612263+00:00"
+      "checkedAt": "2026-12-01T11:06:14.475868+00:00"
     },
     "atlassian-confluence-jira": {
       "officialUrl": "https://www.atlassian.com/enterprise/cloud",
@@ -61,7 +71,7 @@
       "pdfModDate": "",
       "extractedChars": 4348,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.090963+00:00"
+      "checkedAt": "2026-12-01T11:06:12.950922+00:00"
     },
     "avepoint-cloud-backup": {
       "officialUrl": "https://www.avepoint.com/products/cloud/backup",
@@ -71,17 +81,17 @@
       "pdfModDate": "",
       "extractedChars": 8377,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:16.533075+00:00"
+      "checkedAt": "2026-12-01T11:06:09.080147+00:00"
     },
     "barracuda-email-protection": {
       "officialUrl": "https://www.barracuda.com/products/email-protection",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 07:46:14 GMT",
+      "lastModified": "Tue, 01 Dec 2026 08:36:05 GMT",
       "pdfModDate": "",
       "extractedChars": 20592,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:24.975533+00:00"
+      "checkedAt": "2026-12-01T11:06:16.042506+00:00"
     },
     "beyondtrust-epm-pra": {
       "officialUrl": "https://docs.beyondtrust.com/epm-wm/docs/welcome-to-endpoint-privilege-management-for-windows-and-mac",
@@ -91,7 +101,7 @@
       "pdfModDate": "",
       "extractedChars": 10911,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:22.653820+00:00"
+      "checkedAt": "2026-12-01T11:06:13.794672+00:00"
     },
     "bitdefender-gravityzone": {
       "officialUrl": "https://www.bitdefender.com/en-us/business/products/enterprise-security",
@@ -101,7 +111,7 @@
       "pdfModDate": "",
       "extractedChars": 12900,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.836725+00:00"
+      "checkedAt": "2026-12-01T11:06:15.691124+00:00"
     },
     "box-enterprise": {
       "officialUrl": "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
@@ -111,7 +121,17 @@
       "pdfModDate": "",
       "extractedChars": 3562,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.879534+00:00"
+      "checkedAt": "2026-12-01T11:06:12.886695+00:00"
+    },
+    "checkpoint-harmony-email": {
+      "officialUrl": "https://www.checkpoint.com/harmony/email-security/",
+      "accessStatus": "js_only",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 0,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.307867+00:00"
     },
     "checkpoint-harmony-endpoint": {
       "officialUrl": "https://www.checkpoint.com/harmony/endpoint-security/",
@@ -121,7 +141,7 @@
       "pdfModDate": "",
       "extractedChars": 7653,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:24.502782+00:00"
+      "checkedAt": "2026-12-01T11:06:16.109440+00:00"
     },
     "cisco-duo-umbrella": {
       "officialUrl": "https://duo.com/editions-and-pricing",
@@ -131,7 +151,27 @@
       "pdfModDate": "",
       "extractedChars": 7465,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:25.580538+00:00"
+      "checkedAt": "2026-12-01T11:06:16.554110+00:00"
+    },
+    "cisco-secure-email": {
+      "officialUrl": "https://www.cisco.com/site/us/en/products/security/secure-email/index.html",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 7340,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.465824+00:00"
+    },
+    "cisco-secure-endpoint": {
+      "officialUrl": "https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 7115,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:18.086477+00:00"
     },
     "cisco-webex-suite": {
       "officialUrl": "https://help.webex.com/en-us/article/nhxkyce/Webex-Suite-Meetings-Security-technical-paper",
@@ -141,17 +181,17 @@
       "pdfModDate": "",
       "extractedChars": 74246,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.952813+00:00"
+      "checkedAt": "2026-12-01T11:06:12.810155+00:00"
     },
     "citrix-daas": {
       "officialUrl": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:28:21 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:06:21 GMT",
       "pdfModDate": "",
-      "extractedChars": 49315,
+      "extractedChars": 49314,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.495148+00:00"
+      "checkedAt": "2026-12-01T11:06:21.793288+00:00"
     },
     "cloudflare-zero-trust": {
       "officialUrl": "https://www.cloudflare.com/zero-trust/",
@@ -161,7 +201,7 @@
       "pdfModDate": "",
       "extractedChars": 13887,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.473987+00:00"
+      "checkedAt": "2026-12-01T11:06:12.103837+00:00"
     },
     "cohesity-dataprotect-m365": {
       "officialUrl": "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348",
@@ -171,7 +211,7 @@
       "pdfModDate": "",
       "extractedChars": 4841,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.875752+00:00"
+      "checkedAt": "2026-12-01T11:06:13.638656+00:00"
     },
     "commvault-cloud-m365": {
       "officialUrl": "https://www.commvault.com/microsoft-365-backup",
@@ -181,17 +221,17 @@
       "pdfModDate": "",
       "extractedChars": 12289,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.097639+00:00"
+      "checkedAt": "2026-12-01T11:06:13.687058+00:00"
     },
     "crowdstrike-falcon": {
       "officialUrl": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 06:57:46 GMT",
+      "lastModified": "Tue, 01 Dec 2026 10:48:35 GMT",
       "pdfModDate": "",
       "extractedChars": 21989,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:14.787761+00:00"
+      "checkedAt": "2026-12-01T11:06:07.262091+00:00"
     },
     "cyberark-pam": {
       "officialUrl": "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
@@ -201,7 +241,27 @@
       "pdfModDate": "",
       "extractedChars": 5911,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.355954+00:00"
+      "checkedAt": "2026-12-01T11:06:11.294897+00:00"
+    },
+    "cyera-dspm": {
+      "officialUrl": "https://www.cyera.com/platform/dspm",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Tue, 01 Dec 2026 02:52:42 GMT",
+      "pdfModDate": "",
+      "extractedChars": 11022,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.119001+00:00"
+    },
+    "darktrace-email": {
+      "officialUrl": "https://www.darktrace.com/products/email",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Tue, 01 Dec 2026 10:30:46 GMT",
+      "pdfModDate": "",
+      "extractedChars": 17036,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.623051+00:00"
     },
     "delinea-secret-server": {
       "officialUrl": "https://delinea.com/products/secret-server",
@@ -211,7 +271,7 @@
       "pdfModDate": "",
       "extractedChars": 15165,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:26.273811+00:00"
+      "checkedAt": "2026-12-01T11:06:16.754929+00:00"
     },
     "digital-guardian-dlp": {
       "officialUrl": "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
@@ -221,7 +281,7 @@
       "pdfModDate": "2025-11-04",
       "extractedChars": 5399,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.813674+00:00"
+      "checkedAt": "2026-12-01T11:06:15.046796+00:00"
     },
     "docusign-esign": {
       "officialUrl": "https://www.docusign.com/integrations/microsoft",
@@ -231,7 +291,7 @@
       "pdfModDate": "",
       "extractedChars": 6772,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:13.718773+00:00"
+      "checkedAt": "2026-12-01T11:06:06.553881+00:00"
     },
     "dropbox-enterprise": {
       "officialUrl": "https://www.dropbox.com/business",
@@ -241,7 +301,7 @@
       "pdfModDate": "",
       "extractedChars": 7664,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:16.735718+00:00"
+      "checkedAt": "2026-12-01T11:06:09.157524+00:00"
     },
     "druva-m365-backup": {
       "officialUrl": "https://help.druva.com/en/articles/10110557-microsoft-365-backup-express-overview",
@@ -251,7 +311,7 @@
       "pdfModDate": "",
       "extractedChars": 2509,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.730527+00:00"
+      "checkedAt": "2026-12-01T11:06:14.370729+00:00"
     },
     "eight-by-eight-voice": {
       "officialUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
@@ -261,7 +321,7 @@
       "pdfModDate": "2024-01-24",
       "extractedChars": 5232,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.991944+00:00"
+      "checkedAt": "2026-12-01T11:06:13.654658+00:00"
     },
     "eset-protect-enterprise": {
       "officialUrl": "https://www.eset.com/uk/business/enterprise-protection/",
@@ -271,7 +331,7 @@
       "pdfModDate": "",
       "extractedChars": 38310,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:25.448622+00:00"
+      "checkedAt": "2026-12-01T11:06:16.031009+00:00"
     },
     "forcepoint-dlp": {
       "officialUrl": "https://www.forcepoint.com/product/dlp-data-loss-prevention",
@@ -281,7 +341,7 @@
       "pdfModDate": "",
       "extractedChars": 19237,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:17.674400+00:00"
+      "checkedAt": "2026-12-01T11:06:09.682089+00:00"
     },
     "fortinet-fortiedr": {
       "officialUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
@@ -291,7 +351,17 @@
       "pdfModDate": "",
       "extractedChars": 28740,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:24.510129+00:00"
+      "checkedAt": "2026-12-01T11:06:15.406832+00:00"
+    },
+    "fortinet-fortimail": {
+      "officialUrl": "https://docs.fortinet.com/product/fortimail/8.0",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 18376,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.403029+00:00"
     },
     "genesys-cloud-cx": {
       "officialUrl": "https://help.genesys.cloud/articles/about-genesys-cloud-contact-center/",
@@ -301,17 +371,17 @@
       "pdfModDate": "",
       "extractedChars": 5066,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.478579+00:00"
+      "checkedAt": "2026-12-01T11:06:13.274620+00:00"
     },
     "glean-work-ai": {
       "officialUrl": "https://www.glean.com/product/overview",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 08:42:31 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:06:15 GMT",
       "pdfModDate": "",
-      "extractedChars": 7664,
+      "extractedChars": 7660,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.507418+00:00"
+      "checkedAt": "2026-12-01T11:06:15.306088+00:00"
     },
     "google-workspace-ent": {
       "officialUrl": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
@@ -321,27 +391,27 @@
       "pdfModDate": "",
       "extractedChars": 34555,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:14.880260+00:00"
+      "checkedAt": "2026-12-01T11:06:07.726068+00:00"
     },
     "gtb-dlp": {
       "officialUrl": "https://gttb.com/endpoint-enterprise-dlp/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:03:56 GMT",
+      "lastModified": "Tue, 01 Dec 2026 10:26:49 GMT",
       "pdfModDate": "",
       "extractedChars": 20077,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:13.858406+00:00"
+      "checkedAt": "2026-12-01T11:06:07.138010+00:00"
     },
     "ivanti-neurons-uem": {
       "officialUrl": "https://www.ivanti.com/products/ivanti-neurons-for-uem",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 06:35:16 GMT",
+      "lastModified": "Tue, 01 Dec 2026 03:51:06 GMT",
       "pdfModDate": "",
       "extractedChars": 6786,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.507132+00:00"
+      "checkedAt": "2026-12-01T11:06:13.804575+00:00"
     },
     "jamf-pro": {
       "officialUrl": "https://www.jamf.com/products/jamf-pro/",
@@ -351,7 +421,7 @@
       "pdfModDate": "",
       "extractedChars": 4397,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:13.212087+00:00"
+      "checkedAt": "2026-12-01T11:06:06.001896+00:00"
     },
     "kaspersky-next-edr": {
       "officialUrl": "https://www.kaspersky.com/Next",
@@ -361,7 +431,7 @@
       "pdfModDate": "",
       "extractedChars": 9161,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:28.041670+00:00"
+      "checkedAt": "2026-12-01T11:06:17.904858+00:00"
     },
     "knowbe4-security-awareness": {
       "officialUrl": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
@@ -371,7 +441,7 @@
       "pdfModDate": "",
       "extractedChars": 15347,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:25.681044+00:00"
+      "checkedAt": "2026-12-01T11:06:16.993901+00:00"
     },
     "manageengine-endpoint-central": {
       "officialUrl": "https://www.manageengine.com/products/desktop-central/",
@@ -381,7 +451,7 @@
       "pdfModDate": "",
       "extractedChars": 13034,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:21.626812+00:00"
+      "checkedAt": "2026-12-01T11:06:13.630331+00:00"
     },
     "mimecast-email-sec": {
       "officialUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
@@ -391,7 +461,7 @@
       "pdfModDate": "",
       "extractedChars": 5200,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.010971+00:00"
+      "checkedAt": "2026-12-01T11:06:11.060173+00:00"
     },
     "miro-enterprise": {
       "officialUrl": "https://miro.com/enterprise/",
@@ -401,37 +471,47 @@
       "pdfModDate": "",
       "extractedChars": 5805,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.672577+00:00"
+      "checkedAt": "2026-12-01T11:06:13.131048+00:00"
     },
     "monday-work-os": {
       "officialUrl": "https://monday.com/enterprise",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 08:39:15 GMT",
+      "lastModified": "Mon, 30 Nov 2026 19:25:47 GMT",
       "pdfModDate": "",
       "extractedChars": 25553,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.539912+00:00"
+      "checkedAt": "2026-12-01T11:06:14.662927+00:00"
     },
     "netskope-one-sse": {
       "officialUrl": "https://www.netskope.com/products/security-service-edge",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:28:18 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:06:09 GMT",
       "pdfModDate": "",
       "extractedChars": 26869,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:18.332541+00:00"
+      "checkedAt": "2026-12-01T11:06:10.014888+00:00"
+    },
+    "netwrix-endpoint-protector": {
+      "officialUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Tue, 01 Dec 2026 09:40:53 GMT",
+      "pdfModDate": "",
+      "extractedChars": 13888,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:18.446170+00:00"
     },
     "ninjaone-rmm": {
       "officialUrl": "https://www.ninjaone.com/endpoint-management/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Mon, 30 Nov 2026 20:13:08 GMT",
+      "lastModified": "Mon, 30 Nov 2026 19:36:34 GMT",
       "pdfModDate": "",
-      "extractedChars": 22759,
+      "extractedChars": 22684,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.284626+00:00"
+      "checkedAt": "2026-12-01T11:06:11.637535+00:00"
     },
     "notion-enterprise": {
       "officialUrl": "https://www.notion.com/enterprise",
@@ -441,27 +521,27 @@
       "pdfModDate": "",
       "extractedChars": 5806,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:20.018998+00:00"
+      "checkedAt": "2026-12-01T11:06:12.883229+00:00"
     },
     "okta-zscaler-stack": {
       "officialUrl": "https://www.okta.com/products/identity-governance/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:26:13 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:06:07 GMT",
       "pdfModDate": "",
       "extractedChars": 18361,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:14.036773+00:00"
+      "checkedAt": "2026-12-01T11:06:07.826078+00:00"
     },
     "omnissa-ws1": {
       "officialUrl": "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
       "accessStatus": "ok",
       "documentType": "pdf",
-      "lastModified": "Tue, 10 Nov 2026 17:30:57 GMT",
+      "lastModified": "Tue, 10 Nov 2026 17:30:56 GMT",
       "pdfModDate": "2025-03-17",
       "extractedChars": 44399,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:17.999987+00:00"
+      "checkedAt": "2026-12-01T11:06:12.870223+00:00"
     },
     "openai-chatgpt-ent": {
       "officialUrl": "https://chatgpt.com/business/enterprise/",
@@ -471,37 +551,47 @@
       "pdfModDate": "",
       "extractedChars": 5745,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:17.261876+00:00"
+      "checkedAt": "2026-12-01T11:06:09.357890+00:00"
     },
     "paloalto-cortex-xdr": {
       "officialUrl": "https://www.paloaltonetworks.com/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:04:09 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:02:04 GMT",
       "pdfModDate": "",
       "extractedChars": 13674,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:18.132666+00:00"
+      "checkedAt": "2026-12-01T11:06:09.589060+00:00"
+    },
+    "paloalto-prisma-access": {
+      "officialUrl": "https://www.paloaltonetworks.com/sase/access",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Tue, 01 Dec 2026 05:57:50 GMT",
+      "pdfModDate": "",
+      "extractedChars": 12155,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:18.089943+00:00"
     },
     "ping-identity-workforce": {
       "officialUrl": "https://www.pingidentity.com/en/platform.html",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:28:28 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:01:23 GMT",
       "pdfModDate": "",
       "extractedChars": 7053,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:29.671718+00:00"
+      "checkedAt": "2026-12-01T11:06:17.612262+00:00"
     },
     "proofpoint-core-email": {
       "officialUrl": "https://www.proofpoint.com/us/products/email-protection",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 09:28:18 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:06:10 GMT",
       "pdfModDate": "",
       "extractedChars": 16589,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:18.341683+00:00"
+      "checkedAt": "2026-12-01T11:06:10.858380+00:00"
     },
     "qlik-sense-enterprise": {
       "officialUrl": "https://www.qlik.com/us/products/qlik-sense",
@@ -511,17 +601,17 @@
       "pdfModDate": "",
       "extractedChars": 9126,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:22.382670+00:00"
+      "checkedAt": "2026-12-01T11:06:14.674759+00:00"
     },
     "ringcentral-ex": {
       "officialUrl": "https://www.ringcentral.com/office/plansandpricing.html",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 00:03:28 GMT",
+      "lastModified": "Tue, 01 Dec 2026 00:02:19 GMT",
       "pdfModDate": "",
       "extractedChars": 12964,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:16.242908+00:00"
+      "checkedAt": "2026-12-01T11:06:08.878183+00:00"
     },
     "rubrik-m365-backup": {
       "officialUrl": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage_gated_overview.html",
@@ -531,7 +621,17 @@
       "pdfModDate": "",
       "extractedChars": 7422,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.112650+00:00"
+      "checkedAt": "2026-12-01T11:06:10.866381+00:00"
+    },
+    "safetica-dlp": {
+      "officialUrl": "https://safetica.com/solutions/data-loss-prevention",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Fri, 13 Nov 2026 20:30:48 GMT",
+      "pdfModDate": "",
+      "extractedChars": 5452,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.056653+00:00"
     },
     "sailpoint-iga": {
       "officialUrl": "https://www.sailpoint.com/products/identity-security-cloud",
@@ -541,7 +641,7 @@
       "pdfModDate": "",
       "extractedChars": 18643,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:18.916716+00:00"
+      "checkedAt": "2026-12-01T11:06:11.399025+00:00"
     },
     "sentinelone-singularity": {
       "officialUrl": "https://www.sentinelone.com/platform/endpoint-security/",
@@ -551,7 +651,7 @@
       "pdfModDate": "",
       "extractedChars": 0,
       "reason": "HTTP Error 429: Too Many Requests",
-      "checkedAt": "2026-12-01T09:29:44.744402+00:00"
+      "checkedAt": "2026-12-01T11:09:06.698030+00:00"
     },
     "slack-pro": {
       "officialUrl": "https://slack.com/pricing",
@@ -561,7 +661,7 @@
       "pdfModDate": "",
       "extractedChars": 36060,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:12.387447+00:00"
+      "checkedAt": "2026-12-01T11:06:04.697872+00:00"
     },
     "smartsheet-enterprise": {
       "officialUrl": "https://www.smartsheet.com/enterprise",
@@ -571,17 +671,27 @@
       "pdfModDate": "",
       "extractedChars": 12478,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:22.767083+00:00"
+      "checkedAt": "2026-12-01T11:06:14.508966+00:00"
     },
     "sophos-intercept-x": {
       "officialUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Mon, 30 Nov 2026 21:13:15 GMT",
+      "lastModified": "Tue, 01 Dec 2026 11:05:36 GMT",
       "pdfModDate": "",
-      "extractedChars": 27712,
+      "extractedChars": 27744,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:19.408359+00:00"
+      "checkedAt": "2026-12-01T11:06:12.481736+00:00"
+    },
+    "spirion-data-classification": {
+      "officialUrl": "https://www.archtis.com/spirion-sensitive-data-platform/",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "Tue, 10 Nov 2026 05:06:00 GMT",
+      "pdfModDate": "",
+      "extractedChars": 6794,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:16.781060+00:00"
     },
     "symantec-dlp": {
       "officialUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
@@ -591,7 +701,7 @@
       "pdfModDate": "",
       "extractedChars": 7258,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.118762+00:00"
+      "checkedAt": "2026-12-01T11:06:15.073510+00:00"
     },
     "tableau-cloud": {
       "officialUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
@@ -601,7 +711,7 @@
       "pdfModDate": "",
       "extractedChars": 9328,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:13.613832+00:00"
+      "checkedAt": "2026-12-01T11:06:06.813977+00:00"
     },
     "teamviewer-tensor": {
       "officialUrl": "https://www.teamviewer.com/en/integrations/microsoft-intune/",
@@ -611,7 +721,7 @@
       "pdfModDate": "",
       "extractedChars": 8577,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:14.429716+00:00"
+      "checkedAt": "2026-12-01T11:06:07.302026+00:00"
     },
     "trellix-dlp": {
       "officialUrl": "https://docs.trellix.com/data-and-email/docs/key-features-9",
@@ -621,7 +731,17 @@
       "pdfModDate": "",
       "extractedChars": 5879,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:23.143125+00:00"
+      "checkedAt": "2026-12-01T11:06:14.726764+00:00"
+    },
+    "trellix-endpoint-edr": {
+      "officialUrl": "https://docs.trellix.com/endpoint-security",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 1946,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:18.131360+00:00"
     },
     "trendmicro-email": {
       "officialUrl": "https://www.trendaisecurity.com/en-us/platform/email-security",
@@ -631,7 +751,17 @@
       "pdfModDate": "",
       "extractedChars": 13612,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:14.598852+00:00"
+      "checkedAt": "2026-12-01T11:06:08.266689+00:00"
+    },
+    "trendmicro-vision-one-edr": {
+      "officialUrl": "https://www.trendaisecurity.com/en-us/platform/endpoint-security",
+      "accessStatus": "ok",
+      "documentType": "html",
+      "lastModified": "",
+      "pdfModDate": "",
+      "extractedChars": 10780,
+      "reason": "",
+      "checkedAt": "2026-12-01T11:06:17.692294+00:00"
     },
     "uipath-automation": {
       "officialUrl": "https://www.uipath.com/",
@@ -641,17 +771,17 @@
       "pdfModDate": "",
       "extractedChars": 10844,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:17.184699+00:00"
+      "checkedAt": "2026-12-01T11:06:09.356155+00:00"
     },
     "varonis-dspm": {
       "officialUrl": "https://www.varonis.com/",
       "accessStatus": "ok",
       "documentType": "html",
-      "lastModified": "Tue, 01 Dec 2026 00:02:26 GMT",
+      "lastModified": "Tue, 01 Dec 2026 00:13:09 GMT",
       "pdfModDate": "",
       "extractedChars": 8210,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:17.733118+00:00"
+      "checkedAt": "2026-12-01T11:06:09.646260+00:00"
     },
     "veeam-m365": {
       "officialUrl": "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
@@ -661,7 +791,7 @@
       "pdfModDate": "",
       "extractedChars": 24909,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:13.185419+00:00"
+      "checkedAt": "2026-12-01T11:06:05.633683+00:00"
     },
     "zoom-workplace-phone": {
       "officialUrl": "https://zoom.us/pricing",
@@ -671,7 +801,7 @@
       "pdfModDate": "",
       "extractedChars": 24621,
       "reason": "",
-      "checkedAt": "2026-12-01T09:28:12.628915+00:00"
+      "checkedAt": "2026-12-01T11:06:05.475109+00:00"
     }
   }
 }

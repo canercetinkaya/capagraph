@@ -3,14 +3,40 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  CAPABILITIES,
   CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
   CapabilityCategory,
+  CompetitorProduct,
   EcosystemRelationship,
   RELATIONSHIP_LABELS,
 } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import {
+  getProductEvidenceNodes,
+  getProductFeatureEvidence,
+  getProductSourceStatus,
+  isProductFeatureInScope,
+} from "@/lib/product-feature-evidence";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
+
+function formatCleanCardTitle(comp: CompetitorProduct): string {
+  const shortProduct = comp.productName.split("(")[0].trim();
+  const vendor = comp.vendor.split("(")[0].trim();
+  if (shortProduct.toLowerCase().startsWith(vendor.toLowerCase())) {
+    return shortProduct;
+  }
+  return `${vendor} — ${shortProduct}`;
+}
+
+interface CoverageStat {
+  verifiedCount: number;
+  inScopeCount: number;
+  pct: number;
+  tier: "high" | "mid" | "low" | "restricted";
+  isRestricted: boolean;
+}
 
 export default function CompareDirectoryFilterClient() {
   const { dataLocale, t } = useLocale();
@@ -20,6 +46,54 @@ export default function CompareDirectoryFilterClient() {
 
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
   const q = query.trim().toLowerCase();
+
+  const coverageMap = useMemo(() => {
+    const map = new Map<string, CoverageStat>();
+    for (const comp of COMPETITOR_PRODUCTS) {
+      const evidenceNodes = getProductEvidenceNodes(comp.id);
+      const evidencedParents = new Set(
+        ALL_SUB_FEATURES.filter(
+          (row) => row.ontologyId && evidenceNodes.has(row.ontologyId)
+        ).map((row) => row.parentCapabilityId)
+      );
+      const hasMappedCapabilities = Object.keys(comp.capabilities).length > 0;
+      const relevantCapIds = new Set(
+        CAPABILITIES.filter(
+          (cap) =>
+            Boolean(comp.capabilities[cap.id]) ||
+            (!hasMappedCapabilities && cap.category === comp.category) ||
+            evidencedParents.has(cap.id)
+        ).map((cap) => cap.id)
+      );
+      const relevant = ALL_SUB_FEATURES.filter(
+        (sf) =>
+          relevantCapIds.has(sf.parentCapabilityId) &&
+          (isProductFeatureInScope(comp.id, sf.ontologyId) ||
+            Boolean(sf.ontologyId && evidenceNodes.has(sf.ontologyId)))
+      );
+      let verifiedCount = 0;
+      for (const sf of relevant) {
+        if (getProductFeatureEvidence(comp.id, sf.ontologyId)) verifiedCount++;
+      }
+      const inScopeCount = relevant.length;
+      const status = getProductSourceStatus(comp.id);
+      const isRestricted = Boolean(status?.isPublisherRestricted);
+      const pct =
+        inScopeCount > 0 ? Math.round((verifiedCount / inScopeCount) * 100) : 0;
+      let tier: CoverageStat["tier"] = "restricted";
+      if (verifiedCount === 0 && isRestricted) {
+        tier = "restricted";
+      } else if (pct >= 75) {
+        tier = "high";
+      } else if (pct >= 40) {
+        tier = "mid";
+      } else if (pct > 0) {
+        tier = "low";
+      }
+      map.set(comp.id, { verifiedCount, inScopeCount, pct, tier, isRestricted });
+    }
+    return map;
+  }, []);
 
   const filtered = useMemo(() => {
     return COMPETITOR_PRODUCTS.filter((c) => {
@@ -156,7 +230,15 @@ export default function CompareDirectoryFilterClient() {
       )}
 
       {categories.map((catKey) => {
-        const items = filtered.filter((c) => c.category === catKey);
+        const items = filtered
+          .filter((c) => c.category === catKey)
+          .sort((a, b) => {
+            const sa = coverageMap.get(a.id);
+            const sb = coverageMap.get(b.id);
+            const pctDiff = (sb?.pct ?? 0) - (sa?.pct ?? 0);
+            if (pctDiff !== 0) return pctDiff;
+            return (sb?.verifiedCount ?? 0) - (sa?.verifiedCount ?? 0);
+          });
         if (items.length === 0) return null;
         return (
           <section key={catKey} className="panel">
@@ -171,6 +253,22 @@ export default function CompareDirectoryFilterClient() {
             <div className="preset-strip" style={{ marginBottom: 0 }}>
               {items.map((comp) => {
                 const slug = getComparisonSlug(comp);
+                const cov = coverageMap.get(comp.id);
+                const pctText =
+                  cov && cov.verifiedCount === 0 && cov.isRestricted
+                    ? dataLocale === "tr"
+                      ? "Kısıtlı"
+                      : "Restricted"
+                    : `${cov?.pct ?? 0}%`;
+                const pctTitle =
+                  cov && cov.verifiedCount === 0 && cov.isRestricted
+                    ? dataLocale === "tr"
+                      ? "Yayıncı bot kısıtı (403/robots)"
+                      : "Publisher bot restricted (403/robots)"
+                    : dataLocale === "tr"
+                      ? `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} resmi kanıtlı özellik`
+                      : `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} verified official features`;
+
                 return (
                   <div
                     key={comp.id}
@@ -183,19 +281,34 @@ export default function CompareDirectoryFilterClient() {
                     }}
                   >
                     <div>
-                      <span className="preset-tag">
-                        {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
-                      </span>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "0.45rem",
+                        }}
+                      >
+                        <span className="preset-tag">
+                          {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
+                        </span>
+                        <span
+                          className={`v9-comp-pct tier-${cov?.tier ?? "restricted"}`}
+                          title={pctTitle}
+                        >
+                          {pctText}
+                        </span>
+                      </div>
                       <Link
                         href={`/compare/${slug}`}
                         className="preset-title"
                         style={{
                           textDecoration: "none",
                           display: "block",
-                          marginTop: "0.2rem",
+                          marginTop: "0.3rem",
                         }}
                       >
-                        {comp.vendor} ({comp.productName})
+                        {formatCleanCardTitle(comp)}
                       </Link>
                       <details className="v9-disclosure">
                         <summary className="v9-disclosure-summary is-muted">

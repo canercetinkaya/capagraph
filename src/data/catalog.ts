@@ -130,13 +130,29 @@ export const RELATIONSHIP_LABELS: Record<EcosystemRelationship, LocalizedText> =
 };
 
 export const CATEGORY_LABELS: Record<CapabilityCategory, LocalizedText> = {
-  collaboration_meetings: {
-    tr: "İletişim, Toplantı & Ortak Çalışma",
-    en: "Collaboration, Chat & Meetings",
+  endpoint_security: {
+    tr: "Uç Nokta Güvenliği (EDR / XDR)",
+    en: "Endpoint Security (EDR / XDR)",
   },
-  voice_telephony: {
-    tr: "Bulut Santral & Ses (PSTN / Voice)",
-    en: "Cloud Voice & Telephony",
+  email_collab_security: {
+    tr: "E-Posta & İş Birliği Güvenliği",
+    en: "Email & Collaboration Security",
+  },
+  purview_data_security: {
+    tr: "Veri Sınıflandırma, DLP & DSPM (Purview)",
+    en: "Data Classification, DLP & DSPM (Purview)",
+  },
+  identity_zero_trust: {
+    tr: "Kimlik, PAM & Sıfır Güven Ağ (Entra / SSE)",
+    en: "Identity, PAM & Zero Trust (Entra / SSE)",
+  },
+  collaboration_meetings: {
+    tr: "Üretkenlik, İletişim & Ortak Çalışma",
+    en: "Productivity, Collaboration & Meetings",
+  },
+  ai_copilot_governance: {
+    tr: "Copilot & Üretken AI Yönetişimi",
+    en: "Copilot & GenAI Governance",
   },
   endpoint_uem_remote: {
     tr: "Cihaz Yönetimi (UEM), Apple & Uzak Destek",
@@ -146,29 +162,13 @@ export const CATEGORY_LABELS: Record<CapabilityCategory, LocalizedText> = {
     tr: "M365 Yedekleme & İş Sürekliliği",
     en: "SaaS Backup & Continuity",
   },
+  voice_telephony: {
+    tr: "Bulut Santral & Ses (PSTN / Voice)",
+    en: "Cloud Voice & Telephony",
+  },
   workflow_esign_bi: {
     tr: "İş Zekası (BI), E-İmza & Otomasyon",
     en: "BI Analytics, eSignature & Workflow",
-  },
-  purview_data_security: {
-    tr: "Veri Güvenliği & Purview DLP",
-    en: "Data Security & Purview DLP",
-  },
-  ai_copilot_governance: {
-    tr: "Copilot & Üretken AI Yönetişimi",
-    en: "Copilot & GenAI Governance",
-  },
-  endpoint_security: {
-    tr: "Uç Nokta Güvenliği (EDR / XDR)",
-    en: "Endpoint Security (EDR / XDR)",
-  },
-  email_collab_security: {
-    tr: "E-Posta & İş Birliği Güvenliği",
-    en: "Email & Collaboration Security",
-  },
-  identity_zero_trust: {
-    tr: "Kimlik & Sıfır Güven Ağ (Entra / SSE)",
-    en: "Identity & Zero Trust (Entra / SSE)",
   },
 };
 
@@ -3261,6 +3261,407 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           en: "Fills server/infrastructure PAM vaulting & session recording alongside Entra ID.",
         },
         citationUrl: "https://delinea.com/products/secret-server",
+      },
+    },
+  },
+  {
+    id: "spirion-data-classification",
+    vendor: "Spirion (archTIS)",
+    productName: "Spirion Sensitive Data Platform (Classification & Discovery)",
+    category: "purview_data_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 7.5,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Yüksek doğruluklu hassas veri keşfi, otomatik veri sınıflandırma (classification) ve gizlilik uyumluluk platformu.",
+      en: "High-accuracy sensitive data discovery, automated classification, and privacy compliance platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Microsoft Purview MIP etiketleme ekosistemini kurum içi ve karma depolarda yüksek hassasiyetli PII/PHI keşfi ve kalıcı sınıflandırma ile tamamlar.",
+      en: "Complements Microsoft Purview MPIP labeling with high-precision sensitive data discovery and persistent classification across hybrid stores.",
+    },
+    officialUrl: "https://www.archtis.com/spirion-sensitive-data-platform/",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "full",
+        architectureNote: {
+          tr: "Otomatik veri keşfi ve hassasiyet sınıflandırmasıyla Purview Information Protection etiketleme süreçlerini besler.",
+          en: "Automates sensitive data discovery and classification to feed Purview Information Protection labeling.",
+        },
+        citationUrl: "https://www.archtis.com/spirion-sensitive-data-platform/",
+      },
+      "dlp-onprem-network-ocr": {
+        level: "full",
+        architectureNote: {
+          tr: "Kurum içi dosya sunucuları ve yapılandırılmış veritabanlarında hassas veri taraması ve sınıflandırma yapar.",
+          en: "Discovers and classifies sensitive data across on-premises file shares and structured databases.",
+        },
+        citationUrl: "https://www.archtis.com/spirion-sensitive-data-platform/",
+      },
+    },
+  },
+  {
+    id: "netwrix-endpoint-protector",
+    vendor: "Netwrix",
+    productName: "Netwrix Endpoint Protector (CoSoSys DLP)",
+    category: "purview_data_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 7.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Windows, macOS ve Linux uç noktaları için içerik farkındalıklı USB/cihaz kontrolü ve çapraz platform Endpoint DLP.",
+      en: "Cross-platform Endpoint DLP and content-aware USB/device control across Windows, macOS, and Linux.",
+    },
+    partnerPitchBrief: {
+      tr: "macOS ve Linux ağırlıklı ortamlarda güçlü yerel USB/çıkarılabilir medya DLP kontrolü sağlar; M365 Copilot içi Graph koruması için Purview Suite gereklidir.",
+      en: "Delivers strong cross-OS Windows, macOS, and Linux USB/endpoint DLP, while native M365 Copilot Graph governance requires Purview Suite.",
+    },
+    officialUrl: "https://www.endpointprotector.com/solutions/data-loss-prevention",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "dlp-teams-endpoint": {
+        level: "full",
+        architectureNote: {
+          tr: "Windows, macOS ve Linux uç noktalarında USB, yazıcı, pano ve tarayıcı veri aktarımını ajan üzerinden denetler.",
+          en: "Enforces endpoint DLP for USB, printing, clipboard, and browser transfers across Windows, macOS, and Linux.",
+        },
+        citationUrl: "https://www.endpointprotector.com/solutions/data-loss-prevention",
+      },
+    },
+  },
+  {
+    id: "safetica-dlp",
+    vendor: "Safetica",
+    productName: "Safetica Intelligent Data Security (DLP & Insider Risk)",
+    category: "purview_data_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 6.5,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Uç nokta ve bulut veri kaybı önleme (DLP), veri sınıflandırma ve içeriden tehdit risk analitiği platformu.",
+      en: "Unified Endpoint & Cloud DLP, data classification, and insider risk protection platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Hızlı kurulumlu uç nokta DLP ve içeriden tehdit denetimi sunar; M365 E5/Purview Suite geçişinde çift lisans çakışması değerlendirilmelidir.",
+      en: "Provides fast-deployment endpoint DLP and insider risk visibility; evaluate consolidation overlap when adopting M365 E5 or Purview Suite.",
+    },
+    officialUrl: "https://safetica.com/solutions/data-loss-prevention",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "dlp-teams-endpoint": {
+        level: "full",
+        architectureNote: {
+          tr: "Uç noktalarda USB, web yükleme, e-posta ve yazıcı kanallarında hassas veri çıkışını engeller ve denetler.",
+          en: "Monitors and blocks sensitive data exfiltration across USB, web uploads, email, and print channels.",
+        },
+        citationUrl: "https://safetica.com/solutions/data-loss-prevention",
+      },
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "İçeriden risk tespiti ve veri sınıflandırma desteği sunar; yerel Microsoft Graph Copilot prompt denetimi Purview'a özgüdür.",
+          en: "Provides insider risk detection and classification; native Microsoft Graph Copilot prompt blocking remains Purview-native.",
+        },
+        citationUrl: "https://safetica.com/solutions/data-loss-prevention",
+      },
+    },
+  },
+  {
+    id: "cyera-dspm",
+    vendor: "Cyera",
+    productName: "Cyera Data Security Platform (DSPM)",
+    category: "purview_data_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 11.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Ajansız çoklu bulut veri keşfi, yapay zekâ destekli sınıflandırma ve AI veri güvenliği duruş yönetimi (DSPM).",
+      en: "Agentless multi-cloud Data Security Posture Management (DSPM), AI classification, and oversharing remediation.",
+    },
+    partnerPitchBrief: {
+      tr: "AWS, GCP, Snowflake, Databricks ve M365 genelinde gölge verileri ajansız keşfederek Purview DSPM'yi çoklu bulut ölçeğinde güçlendirir.",
+      en: "Extends Purview DSPM with agentless shadow-data discovery and AI-powered classification across AWS, GCP, Azure, and SaaS.",
+    },
+    officialUrl: "https://www.cyera.com/platform/dspm",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "full",
+        architectureNote: {
+          tr: "Çoklu bulut ve SaaS veri depolarında hassas veri keşfi, aşırı paylaşım analizi ve AI veri duruşu yönetimi sağlar.",
+          en: "Delivers agentless multi-cloud DSPM, sensitive data classification, and pre-AI oversharing risk posture.",
+        },
+        citationUrl: "https://www.cyera.com/platform/dspm",
+      },
+    },
+  },
+  {
+    id: "fortinet-fortimail",
+    vendor: "Fortinet",
+    productName: "Fortinet FortiMail (Email Security Gateway & API)",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "FortiGuard tehdit istihbaratıyla güçlendirilmiş kurumsal e-posta ağ geçidi (SEG), API entegrasyonu, BEC ve sandbox koruması.",
+      en: "Enterprise email security gateway (SEG) and Microsoft 365 API protection powered by FortiGuard threat intelligence.",
+    },
+    partnerPitchBrief: {
+      tr: "Fortinet Security Fabric kullanan kurumlarda yaygın SEG/API e-posta korumasıdır; M365 E5 içindeki Defender for Office 365 P2 ile doğrudan çakışır.",
+      en: "Widely deployed inside Fortinet Security Fabric estates; directly overlaps Defender for Office 365 P2 included in M365 E5.",
+    },
+    officialUrl: "https://docs.fortinet.com/product/fortimail/8.0",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Ağ geçidi (SEG) ve Microsoft 365 API modlarında anti-spam, kimlik avı, BEC ve FortiSandbox ek patlatma koruması sunar.",
+          en: "Delivers gateway (SEG) and M365 API anti-phishing, BEC defense, and FortiSandbox attachment detonation.",
+        },
+        citationUrl: "https://docs.fortinet.com/product/fortimail/8.0",
+      },
+    },
+  },
+  {
+    id: "cisco-secure-email",
+    vendor: "Cisco",
+    productName: "Cisco Secure Email Threat Defense",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 5.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Cisco Talos istihbaratı destekli bulut-yerel API ve ağ geçidi e-posta kimlik avı, BEC ve zararlı yazılım koruması.",
+      en: "Cloud-native API and gateway email threat defense backed by Cisco Talos intelligence against phishing and BEC.",
+    },
+    partnerPitchBrief: {
+      tr: "Cisco Talos entegrasyonuyla güçlü BEC ve kimlik avı tespiti sağlar; M365 E5/Defender Suite konsolidasyonunda doğrudan maliyet çakışması oluşturur.",
+      en: "Pairs Cisco Talos telemetry with M365 API integration; directly overlaps Defender for Office 365 P2 in M365 E5.",
+    },
+    officialUrl: "https://www.cisco.com/site/us/en/products/security/secure-email/index.html",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Microsoft 365 ile doğrudan API üzerinden entegre olarak kimlik avı, BEC, zararlı ek ve teslimat sonrası geri çekme sağlar.",
+          en: "Integrates via M365 API and gateway modes for phishing, BEC, malware sandboxing, and post-delivery remediation.",
+        },
+        citationUrl: "https://www.cisco.com/site/us/en/products/security/secure-email/index.html",
+      },
+    },
+  },
+  {
+    id: "checkpoint-harmony-email",
+    vendor: "Check Point",
+    productName: "Check Point Harmony Email & Collaboration (Avanan)",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 5.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Microsoft 365, Teams, OneDrive ve SharePoint için satır içi API tabanlı (Avanan) kimlik avı, BEC ve iş birliği koruması.",
+      en: "Inline API-based email and collaboration security (Avanan) protecting Exchange Online, Teams, OneDrive, and SharePoint.",
+    },
+    partnerPitchBrief: {
+      tr: "MX kaydı değiştirmeden API üzerinden teslimat öncesi kimlik avı ve Teams/OneDrive taraması yapar; M365 E5 Defender for Office 365 P2 ile doğrudan rekabet eder.",
+      en: "Prevents phishing before the inbox via inline M365 API without MX changes; directly overlaps Defender for Office 365 P2.",
+    },
+    officialUrl: "https://www.checkpoint.com/harmony/email-security/",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "API tabanlı satır içi kimlik avı, BEC, QR kod ve Teams/SharePoint/OneDrive dosya güvenliği sunar.",
+          en: "Provides inline API phishing, BEC, QR inspection, and Teams/SharePoint/OneDrive collaboration security.",
+        },
+        citationUrl: "https://www.checkpoint.com/harmony/email-security/",
+      },
+    },
+  },
+  {
+    id: "darktrace-email",
+    vendor: "Darktrace",
+    productName: "Darktrace / EMAIL (Self-Learning AI)",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 5.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Kurum içi iletişim alışkanlıklarını öğrenen davranışsal yapay zekâ ile yeni nesil kimlik avı, BEC ve hesap ele geçirme koruması.",
+      en: "Self-learning behavioral AI email security stopping novel phishing, BEC, and account takeover via M365 API.",
+    },
+    partnerPitchBrief: {
+      tr: "İmza tabanlı filtreleri aşan sıfırıncı gün sosyal mühendislik ve hesap ele geçirme saldırılarına karşı Defender üzerine API katmanı olarak konumlanır.",
+      en: "Deploys via API alongside Exchange Online/Defender to catch novel social engineering and lateral mailbox hijacking.",
+    },
+    officialUrl: "https://www.darktrace.com/products/email",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Davranışsal yapay zekâ ile BEC, kimlik avı bağlantıları ve olağandışı giden e-postaları otonom olarak sınırlar.",
+          en: "Applies behavioral AI to neutralize BEC, malicious links, and anomalous outbound/internal email threats.",
+        },
+        citationUrl: "https://www.darktrace.com/products/email",
+      },
+    },
+  },
+  {
+    id: "trendmicro-vision-one-edr",
+    vendor: "Trend Micro (TrendAI)",
+    productName: "TrendAI Vision One Endpoint Security (EDR / XDR)",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 10.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "İş istasyonu, sunucu ve bulut iş yükleri için birleşik EPP, davranışsal EDR/XDR ve sanal yama koruması.",
+      en: "Unified EPP, behavioral EDR/XDR, and vulnerability virtual patching across workstations, servers, and cloud workloads.",
+    },
+    partnerPitchBrief: {
+      tr: "TrendAI Vision One uç nokta koruması aktifse M365 E5 içindeki Defender for Endpoint P2 ile doğrudan bütçe çakışması yaratır.",
+      en: "Directly overlaps Defender for Endpoint P2 inside M365 E5/E7 when retained across enterprise endpoints.",
+    },
+    officialUrl: "https://www.trendaisecurity.com/en-us/platform/endpoint-security",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Windows, macOS, Linux ve sunucularda NGAV, EDR/XDR korelasyonu, tehdit avcılığı ve CREM zafiyet yönetimi sunar.",
+          en: "Provides cross-OS NGAV, EDR/XDR incident correlation, threat hunting, and risk exposure management.",
+        },
+        citationUrl: "https://www.trendaisecurity.com/en-us/platform/endpoint-security",
+      },
+    },
+  },
+  {
+    id: "cisco-secure-endpoint",
+    vendor: "Cisco",
+    productName: "Cisco Secure Endpoint (AMP EDR / XDR)",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 9.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Cisco Talos istihbaratı ve Orbital osquery tehdit avcılığı ile birleşik bulut tabanlı EPP/EDR ve XDR platformu.",
+      en: "Cloud-native EPP, behavioral EDR, and Orbital osquery threat hunting backed by Cisco Talos and Cisco XDR.",
+    },
+    partnerPitchBrief: {
+      tr: "Cisco XDR ekosisteminde standart uç nokta sensörüdür; M365 E5 Defender for Endpoint P2 ile doğrudan konsolidasyon adayıdır.",
+      en: "Standard endpoint sensor in Cisco XDR estates; direct consolidation counterpart to Defender for Endpoint P2 in M365 E5.",
+    },
+    officialUrl: "https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Sürekli dosya analizi, cihaz izolasyonu, Orbital osquery tehdit avcılığı ve Cisco XDR olay korelasyonu sunar.",
+          en: "Delivers continuous file analysis, host isolation, Orbital osquery hunting, and Cisco XDR correlation.",
+        },
+        citationUrl: "https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/index.html",
+      },
+    },
+  },
+  {
+    id: "trellix-endpoint-edr",
+    vendor: "Trellix",
+    productName: "Trellix Endpoint Security (ENS / EDR / HX)",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 9.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "McAfee ENS ve FireEye HX teknolojilerini birleştiren kurumsal uç nokta koruma (EPP), EDR ve XDR platformu.",
+      en: "Enterprise EPP, behavioral EDR, and XDR unifying McAfee ENS and FireEye HX endpoint defense.",
+    },
+    partnerPitchBrief: {
+      tr: "Trellix ENS/EDR yenileme dönemlerinde M365 E5 Defender for Endpoint P2 konsolidasyonu yüksek lisans tasarrufu sağlar.",
+      en: "Prime consolidation target for Defender for Endpoint P2 during M365 E5/E7 enterprise renewals.",
+    },
+    officialUrl: "https://docs.trellix.com/endpoint-security",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Çoklu işletim sisteminde tehdit önleme, uyarlanabilir savunma, cihaz izolasyonu ve EDR olay soruşturması sağlar.",
+          en: "Provides cross-OS threat prevention, adaptive defense, host containment, and EDR investigation.",
+        },
+        citationUrl: "https://docs.trellix.com/endpoint-security",
+      },
+    },
+  },
+  {
+    id: "paloalto-prisma-access",
+    vendor: "Palo Alto Networks",
+    productName: "Palo Alto Networks Prisma Access (SSE / SASE)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 14.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Bulut tabanlı ZTNA 2.0, Güvenli Web Ağ Geçidi (SWG), CASB, FWaaS ve kurumsal tarayıcı güvenliğini birleştiren SASE/SSE platformu.",
+      en: "Cloud-delivered SSE/SASE unifying ZTNA 2.0, Secure Web Gateway (SWG), CASB, and Enterprise DLP.",
+    },
+    partnerPitchBrief: {
+      tr: "Prisma Access yatırımı süren kurumlarda M365 E7 içindeki Entra Suite (Global Secure Access) ile ağ erişimi tarafında çakışma oluşur; modüler E3/E5 kurgusu önerilir.",
+      en: "Overlaps Microsoft Entra Global Secure Access (SSE/ZTNA) bundled in M365 E7; pair with modular E3/E5 when retaining Prisma Access.",
+    },
+    officialUrl: "https://www.paloaltonetworks.com/sase/access",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "ZTNA 2.0 özel uygulama erişimi, SWG internet güvenliği ve CASB SaaS oturum denetimiyle Entra Global Secure Access'in doğrudan muadilidir.",
+          en: "Directly overlaps Entra Global Secure Access with ZTNA 2.0 private access, SWG, and inline CASB.",
+        },
+        citationUrl: "https://www.paloaltonetworks.com/sase/access",
+      },
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Enterprise DLP ve AI Access Security modülleriyle gölge yapay zekâ ve bulut veri çıkışını denetler.",
+          en: "Governs shadow GenAI and cloud egress through Prisma Access Enterprise DLP and AI Access Security.",
+        },
+        citationUrl: "https://www.paloaltonetworks.com/sase/access",
+      },
+    },
+  },
+  {
+    id: "acronis-cyber-protect",
+    vendor: "Acronis",
+    productName: "Acronis Cyber Protect Cloud (M365 Backup)",
+    category: "backup_continuity",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 3.5,
+    overlapsM365Suite: "m365-backup-payg",
+    summary: {
+      tr: "Exchange Online, SharePoint, OneDrive ve Teams için buluttan buluta değiştirilemez (immutable) yedekleme ve hızlı kurtarma.",
+      en: "Cloud-to-cloud immutable backup and fast point-in-time recovery for Exchange Online, SharePoint, OneDrive, and Teams.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 yerel saklama ilkeleri gerçek bir harici yedek değildir; Acronis özellikle KOBİ ve MSP ortamlarında düşük maliyetli bağımsız M365 yedekleme boşluğunu doldurur.",
+      en: "Fills Microsoft 365's independent off-tenant backup gap with fast Exchange, OneDrive, SharePoint, and Teams recovery.",
+    },
+    officialUrl: "https://www.acronis.com/en/platform/backup/",
+    lastVerified: "2026-12-01",
+    capabilities: {
+      "backup-immutable-pitr": {
+        level: "full",
+        architectureNote: {
+          tr: "Kiracı dışı izole bulut depolamada Exchange, OneDrive, SharePoint ve Teams için öğe düzeyinde hızlı kurtarma sunar.",
+          en: "Provides tenant-isolated cloud backup and granular item restore for Exchange, OneDrive, SharePoint, and Teams.",
+        },
+        citationUrl: "https://www.acronis.com/en/platform/backup/",
       },
     },
   },

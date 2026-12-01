@@ -114,7 +114,7 @@ const MATRIX_SECTIONS: MatrixSectionGroup[] = [
   },
 ];
 
-// Explicit mapping of all 62 enterprise software competitors to the exact capability rows where users select them
+// Explicit mapping of all 80 enterprise software competitors to the exact capability rows where users select them
 const ROW_COMPETITOR_MAP: Record<string, string[]> = {
   "core-office-desktop-apps": [
     "google-workspace-ent",
@@ -159,6 +159,7 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "druva-m365-backup",
     "commvault-cloud-m365",
     "cohesity-dataprotect-m365",
+    "acronis-cyber-protect",
     "barracuda-email-protection",
   ],
   "core-intune-mdm": [
@@ -187,6 +188,8 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "symantec-dlp",
     "trellix-dlp",
     "digital-guardian-dlp",
+    "netwrix-endpoint-protector",
+    "safetica-dlp",
     "netskope-one-sse",
   ],
   "dlp-copilot-mip-dspm": [
@@ -194,15 +197,20 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "openai-chatgpt-ent",
     "anthropic-claude-ent",
     "glean-work-ai",
+    "spirion-data-classification",
     "gtb-dlp",
     "forcepoint-dlp",
     "symantec-dlp",
     "trellix-dlp",
     "digital-guardian-dlp",
-    "netskope-one-sse",
+    "safetica-dlp",
+    "cyera-dspm",
     "varonis-dspm",
+    "netskope-one-sse",
+    "paloalto-prisma-access",
   ],
   "dlp-onprem-network-ocr": [
+    "spirion-data-classification",
     "gtb-dlp",
     "forcepoint-dlp",
     "symantec-dlp",
@@ -220,6 +228,9 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "sentinelone-singularity",
     "paloalto-cortex-xdr",
     "sophos-intercept-x",
+    "trendmicro-vision-one-edr",
+    "cisco-secure-endpoint",
+    "trellix-endpoint-edr",
     "kaspersky-next-edr",
     "bitdefender-gravityzone",
     "fortinet-fortiedr",
@@ -231,12 +242,17 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "proofpoint-core-email",
     "mimecast-email-sec",
     "abnormal-email-security",
+    "checkpoint-harmony-email",
+    "darktrace-email",
+    "fortinet-fortimail",
+    "cisco-secure-email",
     "barracuda-email-protection",
     "checkpoint-harmony-endpoint",
     "knowbe4-security-awareness",
   ],
   "iam-ztna-sse-governance": [
     "okta-zscaler-stack",
+    "paloalto-prisma-access",
     "netskope-one-sse",
     "cisco-duo-umbrella",
     "cloudflare-zero-trust",
