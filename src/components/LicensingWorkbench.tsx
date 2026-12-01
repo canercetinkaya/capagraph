@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   CAPABILITIES,
+  CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
   Capability,
   CompetitorAction,
@@ -32,6 +33,7 @@ import {
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
+import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 import TcoConsolidationPanel from "@/components/TcoConsolidationPanel";
 import {
   LicensingRegime,
@@ -1935,18 +1937,115 @@ export default function LicensingWorkbench({
             </button>
           </div>
 
-          <div className="v8-regime-seg" role="group" aria-label={t.accessibility.licensingRegime}>
-            {(["commercial", "eea", "education"] as LicensingRegime[]).map((regKey) => (
-              <button
-                key={regKey}
-                type="button"
-                className={`v8-regime-btn ${regime === regKey ? "active" : ""}`}
-                aria-pressed={regime === regKey}
-                onClick={() => setRegime(regKey)}
-              >
-                {REGIME_LABELS[regKey][locale]}
-              </button>
-            ))}
+          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
+            <div className="v8-regime-seg" role="group" aria-label={t.accessibility.licensingRegime}>
+              {(["commercial", "eea", "education"] as LicensingRegime[]).map((regKey) => (
+                <button
+                  key={regKey}
+                  type="button"
+                  className={`v8-regime-btn ${regime === regKey ? "active" : ""}`}
+                  aria-pressed={regime === regKey}
+                  onClick={() => setRegime(regKey)}
+                >
+                  {REGIME_LABELS[regKey][locale]}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="v3-pill"
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                const headers = [
+                  locale === "tr" ? "Kategori" : "Category",
+                  locale === "tr" ? "Ana Yetenek" : "Capability",
+                  locale === "tr" ? "Seçili Rakip" : "Selected Competitor",
+                  "M365 BP",
+                  "M365 E3",
+                  "M365 E5",
+                ];
+                const rows = CAPABILITIES.map((c) => {
+                  const compId = referenceCompetitors[c.id];
+                  const comp = compId
+                    ? COMPETITOR_PRODUCTS.find((p) => p.id === compId)
+                    : null;
+                  return [
+                    CATEGORY_LABELS[c.category][locale],
+                    c.name[locale],
+                    comp ? `${comp.vendor} — ${comp.productName.split("(")[0].trim()}` : "—",
+                    c.skuSupport["m365-bp"]?.level ?? "none",
+                    c.skuSupport["m365-e3"]?.level ?? "none",
+                    c.skuSupport["m365-e5"]?.level ?? "none",
+                  ];
+                });
+                downloadCsvReport("capagraph-m365-matrix.csv", headers, rows);
+              }}
+            >
+              {locale === "tr" ? "CSV İndir" : "CSV"}
+            </button>
+            <button
+              type="button"
+              className="v3-pill"
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                const chosenComps = Object.values(referenceCompetitors).filter(Boolean);
+                openPrintableExecutiveBrief({
+                  title:
+                    locale === "tr"
+                      ? "Microsoft 365 Yetenek & Ekosistem Karşılaştırma Özeti"
+                      : "Microsoft 365 Capability & Ecosystem Executive Summary",
+                  subtitle:
+                    locale === "tr"
+                      ? `Rejim: ${REGIME_LABELS[regime].tr} · ${CAPABILITIES.length} Ana Yetenek · ${totalAtomicCount} Atomik Özellik`
+                      : `Regime: ${REGIME_LABELS[regime].en} · ${CAPABILITIES.length} Capabilities · ${totalAtomicCount} Atomic Features`,
+                  locale,
+                  kpis: [
+                    {
+                      label: locale === "tr" ? "Atomik Yetenek" : "Atomic Capabilities",
+                      value: String(totalAtomicCount),
+                    },
+                    {
+                      label: locale === "tr" ? "Katalog Ürünü" : "Tracked Vendors",
+                      value: String(COMPETITOR_PRODUCTS.length),
+                    },
+                    {
+                      label: locale === "tr" ? "Seçili Rakip" : "Selected Competitors",
+                      value: String(new Set(chosenComps).size),
+                    },
+                  ],
+                  tables: [
+                    {
+                      title:
+                        locale === "tr"
+                          ? "Microsoft 365 Yetenek Matrisi (BP / E3 / E5)"
+                          : "Microsoft 365 Capability Matrix (BP / E3 / E5)",
+                      headers: [
+                        locale === "tr" ? "Yetenek" : "Capability",
+                        locale === "tr" ? "Seçili Rakip" : "Selected Vendor",
+                        "BP",
+                        "E3",
+                        "E5",
+                      ],
+                      rows: CAPABILITIES.map((c) => {
+                        const compId = referenceCompetitors[c.id];
+                        const comp = compId
+                          ? COMPETITOR_PRODUCTS.find((p) => p.id === compId)
+                          : null;
+                        return [
+                          c.name[locale],
+                          comp ? comp.productName.split("(")[0].trim() : "—",
+                          c.skuSupport["m365-bp"]?.level ?? "none",
+                          c.skuSupport["m365-e3"]?.level ?? "none",
+                          c.skuSupport["m365-e5"]?.level ?? "none",
+                        ];
+                      }),
+                    },
+                  ],
+                });
+              }}
+            >
+              PDF
+            </button>
           </div>
         </div>
 
