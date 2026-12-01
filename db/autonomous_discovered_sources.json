@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T08:59:09.310539+00:00",
+  "updatedAt": "2026-12-01T09:14:38.323210+00:00",
   "totalDiscoveredSources": 464,
   "productsCovered": 54,
   "sources": [
@@ -27,6 +27,14 @@
       "anchor": "Detect QR Code Attacks Block quishing threats",
       "discoveredFrom": "https://abnormal.ai/platform/inbound-email-security",
       "discoveredAt": "2026-11-27T23:40:47.912978+00:00"
+    },
+    {
+      "productId": "abnormal-email-security",
+      "url": "https://abnormal.ai/learning/behavioral-ai-email-security",
+      "score": 11,
+      "anchor": "Blog Why Behavioral AI Is the Future of Email Security The architectural shift from signatures to behavior.",
+      "discoveredFrom": "https://abnormal.ai/platform/email-security",
+      "discoveredAt": "2026-11-27T22:21:12.338057+00:00"
     },
     {
       "productId": "abnormal-email-security",
@@ -70,19 +78,19 @@
     },
     {
       "productId": "abnormal-email-security",
-      "url": "https://abnormal.ai/learning/behavioral-ai-email-security",
-      "score": 11,
-      "anchor": "Blog Why Behavioral AI Is the Future of Email Security The architectural shift from signatures to behavior.",
-      "discoveredFrom": "https://abnormal.ai/platform/email-security",
-      "discoveredAt": "2026-11-27T22:21:12.338057+00:00"
-    },
-    {
-      "productId": "abnormal-email-security",
       "url": "https://abnormal.ai/glossary/insider-threat",
       "score": 9,
       "anchor": "insider risk",
       "discoveredFrom": "https://abnormal.ai/learning/behavioral-ai-email-security",
       "discoveredAt": "2026-11-27T23:40:47.913502+00:00"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "url": "https://claude.com/resources/articles/install-as-app",
+      "score": 22,
+      "anchor": "Article Nov 24, 2026 Turn artifacts into Mac and Windows apps Open the artifacts you use every day like any other app, a",
+      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "discoveredAt": "2026-11-27T23:44:10.304282+00:00"
     },
     {
       "productId": "anthropic-claude-ent",
@@ -107,14 +115,6 @@
       "anchor": "72 indirect prompt injection scenarios ten times each against the versions of each agent publicly available as of July 1",
       "discoveredFrom": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
       "discoveredAt": "2026-11-28T11:43:23.176127+00:00"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "url": "https://claude.com/resources/articles/install-as-app",
-      "score": 22,
-      "anchor": "Article Nov 24, 2026 Turn artifacts into Mac and Windows apps Open the artifacts you use every day like any other app, a",
-      "discoveredFrom": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-      "discoveredAt": "2026-11-27T23:44:10.304282+00:00"
     },
     {
       "productId": "anthropic-claude-ent",
@@ -174,14 +174,6 @@
     },
     {
       "productId": "anydesk-enterprise",
-      "url": "https://support.anydesk.com/knowledge/interactive-access",
-      "score": 10,
-      "anchor": "Interactive Access",
-      "discoveredFrom": "https://support.anydesk.com/docs/anydesk-licenses",
-      "discoveredAt": "2026-11-27T22:15:20.975387+00:00"
-    },
-    {
-      "productId": "anydesk-enterprise",
       "url": "https://support.anydesk.com/knowledge/remote-restart",
       "score": 10,
       "anchor": "Remote Restart",
@@ -195,6 +187,14 @@
       "anchor": "Prev",
       "discoveredFrom": "https://support.anydesk.com/knowledge/unattended-access",
       "discoveredAt": "2026-11-27T22:15:20.976129+00:00"
+    },
+    {
+      "productId": "anydesk-enterprise",
+      "url": "https://support.anydesk.com/knowledge/interactive-access",
+      "score": 10,
+      "anchor": "Interactive Access",
+      "discoveredFrom": "https://support.anydesk.com/docs/anydesk-licenses",
+      "discoveredAt": "2026-11-27T22:15:20.975387+00:00"
     },
     {
       "productId": "avepoint-cloud-backup",
@@ -254,6 +254,14 @@
     },
     {
       "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/spam-malware",
+      "score": 19,
+      "anchor": "Spam, Malware, and Advanced Threat Protection",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
+      "discoveredAt": "2026-11-27T22:15:20.975621+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
       "url": "https://www.barracuda.com/products/email-protection/incident-response",
       "score": 16,
       "anchor": "Incident Response",
@@ -307,14 +315,6 @@
       "anchor": "Plans and Pricing",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection",
       "discoveredAt": "2026-11-27T22:18:11.276832+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/spam-malware",
-      "score": 19,
-      "anchor": "Spam, Malware, and Advanced Threat Protection",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-11-27T22:15:20.975621+00:00"
     },
     {
       "productId": "barracuda-email-protection",
@@ -406,11 +406,27 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
+      "discoveredAt": "2026-11-27T15:16:24.695894+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
       "score": 30,
       "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
       "discoveredFrom": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
       "discoveredAt": "2026-11-27T19:03:51.373655+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77212-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77212-533523-ransomware-prevention-and-mitigation.html",
+      "discoveredAt": "2026-11-27T20:28:47.294786+00:00"
     },
     {
       "productId": "bitdefender-gravityzone",
@@ -443,22 +459,6 @@
       "anchor": "Bitdefender Endpoint Security Tools does not block websites in Firefox",
       "discoveredFrom": "https://www.bitdefender.com/business/support/en/77212-533523-ransomware-prevention-and-mitigation.html",
       "discoveredAt": "2026-11-27T23:40:47.913331+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
-      "score": 30,
-      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
-      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
-      "discoveredAt": "2026-11-27T15:16:24.695894+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/business/support/en/77212-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
-      "score": 30,
-      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
-      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77212-533523-ransomware-prevention-and-mitigation.html",
-      "discoveredAt": "2026-11-27T20:28:47.294786+00:00"
     },
     {
       "productId": "bitdefender-gravityzone",
@@ -790,22 +790,6 @@
     },
     {
       "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/en-sa/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "score": 11,
-      "anchor": "Saudi Arabia English",
-      "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "discoveredAt": "2026-11-27T22:15:20.976185+00:00"
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/it-it/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "score": 11,
-      "anchor": "Italia Italiano",
-      "discoveredFrom": "https://www.commvault.com/en-ae/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "discoveredAt": "2026-11-27T23:40:47.913808+00:00"
-    },
-    {
-      "productId": "commvault-cloud-m365",
       "url": "https://www.commvault.com/en-gb/supported-technologies/microsoft/microsoft-365-backup-storage",
       "score": 11,
       "anchor": "Great Britain English",
@@ -822,11 +806,27 @@
     },
     {
       "productId": "commvault-cloud-m365",
+      "url": "https://www.commvault.com/en-sa/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "score": 11,
+      "anchor": "Saudi Arabia English",
+      "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "discoveredAt": "2026-11-27T22:15:20.976185+00:00"
+    },
+    {
+      "productId": "commvault-cloud-m365",
       "url": "https://www.commvault.com/es-es/supported-technologies/microsoft/microsoft-365-backup-storage",
       "score": 11,
       "anchor": "España Español",
       "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
       "discoveredAt": "2026-11-27T22:18:11.277380+00:00"
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "url": "https://www.commvault.com/it-it/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "score": 11,
+      "anchor": "Italia Italiano",
+      "discoveredFrom": "https://www.commvault.com/en-ae/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "discoveredAt": "2026-11-27T23:40:47.913808+00:00"
     },
     {
       "productId": "commvault-cloud-m365",
@@ -1214,38 +1214,6 @@
     },
     {
       "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
-      "score": 12,
-      "anchor": "Extended Detection and Response&nbsp;",
-      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450609+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/us/business/services/managed-detection-and-response/learn-more-about-eset-mdr-contained-goanywhere-attack/",
-      "score": 26,
-      "anchor": "Explore details",
-      "discoveredFrom": "https://www.eset.com/us/business/services/managed-detection-and-response/",
-      "discoveredAt": "2026-11-28T11:43:23.176459+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/us/business/services/managed-detection-and-response/learn-more-about-eset-mdr-stopped-attack/",
-      "score": 26,
-      "anchor": "Explore details",
-      "discoveredFrom": "https://www.eset.com/us/business/services/managed-detection-and-response/",
-      "discoveredAt": "2026-11-28T11:43:23.176462+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "url": "https://www.eset.com/us/business/solutions/xdr-extended-detection-and-response/",
-      "score": 21,
-      "anchor": "Extended Detection &amp; Response",
-      "discoveredFrom": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
-      "discoveredAt": "2026-11-27T23:44:10.304761+00:00"
-    },
-    {
-      "productId": "eset-protect-enterprise",
       "url": "https://www.eset.com/uk/business/services/managed-detection-and-response/",
       "score": 19,
       "anchor": "MDR services",
@@ -1275,6 +1243,38 @@
       "anchor": "Extended Detection &amp; Response",
       "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
       "discoveredAt": "2026-11-27T22:15:20.975563+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/uk/business/solutions/learn-more-about-xdr/",
+      "score": 12,
+      "anchor": "Extended Detection and Response&nbsp;",
+      "discoveredFrom": "https://www.eset.com/uk/business/enterprise-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450609+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/us/business/services/managed-detection-and-response/learn-more-about-eset-mdr-contained-goanywhere-attack/",
+      "score": 26,
+      "anchor": "Explore details",
+      "discoveredFrom": "https://www.eset.com/us/business/services/managed-detection-and-response/",
+      "discoveredAt": "2026-11-28T11:43:23.176459+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/us/business/services/managed-detection-and-response/learn-more-about-eset-mdr-stopped-attack/",
+      "score": 26,
+      "anchor": "Explore details",
+      "discoveredFrom": "https://www.eset.com/us/business/services/managed-detection-and-response/",
+      "discoveredAt": "2026-11-28T11:43:23.176462+00:00"
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "url": "https://www.eset.com/us/business/solutions/xdr-extended-detection-and-response/",
+      "score": 21,
+      "anchor": "Extended Detection &amp; Response",
+      "discoveredFrom": "https://www.eset.com/us/business/solutions/mobile-threat-defense/",
+      "discoveredAt": "2026-11-27T23:44:10.304761+00:00"
     },
     {
       "productId": "eset-protect-enterprise",
@@ -1486,6 +1486,22 @@
     },
     {
       "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/daily-meeting-action-summary",
+      "score": 15,
+      "anchor": "",
+      "discoveredFrom": "https://www.glean.com/ai-agents/agent-library",
+      "discoveredAt": "2026-11-27T13:37:27.949625+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/meeting-recap",
+      "score": 15,
+      "anchor": "",
+      "discoveredFrom": "https://www.glean.com/ai-agents/agent-library",
+      "discoveredAt": "2026-11-27T13:37:27.949628+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
       "url": "https://www.glean.com/platform/api/lookbook",
       "score": 12,
       "anchor": "API lookbook Explore what you can build",
@@ -1507,22 +1523,6 @@
       "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
       "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
       "discoveredAt": "2026-11-27T23:44:10.304882+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/daily-meeting-action-summary",
-      "score": 15,
-      "anchor": "",
-      "discoveredFrom": "https://www.glean.com/ai-agents/agent-library",
-      "discoveredAt": "2026-11-27T13:37:27.949625+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/meeting-recap",
-      "score": 15,
-      "anchor": "",
-      "discoveredFrom": "https://www.glean.com/ai-agents/agent-library",
-      "discoveredAt": "2026-11-27T13:37:27.949628+00:00"
     },
     {
       "productId": "glean-work-ai",
@@ -1798,6 +1798,30 @@
     },
     {
       "productId": "kaspersky-next-edr",
+      "url": "https://www.kaspersky.com/next-edr-foundations",
+      "score": 11,
+      "anchor": "Kaspersky Next EDR Foundations",
+      "discoveredFrom": "https://www.kaspersky.com/Next",
+      "discoveredAt": "2026-11-27T22:15:20.975815+00:00"
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "url": "https://www.kaspersky.com/next-xdr-optimum",
+      "score": 11,
+      "anchor": "Kaspersky Next XDR Optimum",
+      "discoveredFrom": "https://www.kaspersky.com/Next",
+      "discoveredAt": "2026-11-27T22:15:20.975819+00:00"
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "url": "https://www.kaspersky.com/windows-antivirus",
+      "score": 11,
+      "anchor": "Windows Antivirus",
+      "discoveredFrom": "https://www.kaspersky.com/Next",
+      "discoveredAt": "2026-11-27T22:15:20.975828+00:00"
+    },
+    {
+      "productId": "kaspersky-next-edr",
       "url": "https://support.kaspersky.com/help/KPM/common/en-US/298829.htm",
       "score": 11,
       "anchor": "Kaspersky Password Manager for iOS/macOS",
@@ -1822,22 +1846,6 @@
     },
     {
       "productId": "kaspersky-next-edr",
-      "url": "https://www.kaspersky.com/next-edr-foundations",
-      "score": 11,
-      "anchor": "Kaspersky Next EDR Foundations",
-      "discoveredFrom": "https://www.kaspersky.com/Next",
-      "discoveredAt": "2026-11-27T22:15:20.975815+00:00"
-    },
-    {
-      "productId": "kaspersky-next-edr",
-      "url": "https://www.kaspersky.com/next-xdr-optimum",
-      "score": 11,
-      "anchor": "Kaspersky Next XDR Optimum",
-      "discoveredFrom": "https://www.kaspersky.com/Next",
-      "discoveredAt": "2026-11-27T22:15:20.975819+00:00"
-    },
-    {
-      "productId": "kaspersky-next-edr",
       "url": "https://www.kaspersky.com/vpn-secure-connection/vpn-for-android",
       "score": 11,
       "anchor": "VPN for Android",
@@ -1851,14 +1859,6 @@
       "anchor": "VPN for Windows",
       "discoveredFrom": "https://www.kaspersky.com/Next",
       "discoveredAt": "2026-11-27T23:40:47.913166+00:00"
-    },
-    {
-      "productId": "kaspersky-next-edr",
-      "url": "https://www.kaspersky.com/windows-antivirus",
-      "score": 11,
-      "anchor": "Windows Antivirus",
-      "discoveredFrom": "https://www.kaspersky.com/Next",
-      "discoveredAt": "2026-11-27T22:15:20.975828+00:00"
     },
     {
       "productId": "knowbe4-security-awareness",
@@ -2022,14 +2022,6 @@
     },
     {
       "productId": "mimecast-email-sec",
-      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
-      "score": 9,
-      "anchor": "Get the Report",
-      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
-    },
-    {
-      "productId": "mimecast-email-sec",
       "url": "https://www.mimecast.com/products/email-and-collaboration-security/",
       "score": 11,
       "anchor": "Email &amp; Collaboration Security",
@@ -2043,6 +2035,14 @@
       "anchor": "Learn more",
       "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450464+00:00"
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
+      "score": 9,
+      "anchor": "Get the Report",
+      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
     },
     {
       "productId": "monday-work-os",
@@ -2094,6 +2094,14 @@
     },
     {
       "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "score": 20,
+      "anchor": "Italiano",
+      "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "discoveredAt": "2026-11-27T22:15:20.976423+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
       "url": "https://www.netskope.com/it/secure-web-gateway-use-cases",
       "score": 19,
       "anchor": "I 6 principali casi d'uso per NG SWG",
@@ -2133,14 +2141,6 @@
       "discoveredAt": "2026-11-27T13:37:27.949730+00:00"
     },
     {
-      "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
-      "score": 20,
-      "anchor": "Italiano",
-      "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
-      "discoveredAt": "2026-11-27T22:15:20.976423+00:00"
-    },
-    {
       "productId": "ninjaone-rmm",
       "url": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
       "score": 20,
@@ -2163,6 +2163,14 @@
       "anchor": "NinjaOne Backup: Error 305: Unable to access local storage",
       "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
       "discoveredAt": "2026-11-27T13:44:49.923747+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/endpoint-management/advanced-automations/",
+      "score": 15,
+      "anchor": "Advanced Automations with NinjaOne",
+      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "discoveredAt": "2026-11-27T22:15:20.976393+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -2195,14 +2203,6 @@
       "anchor": "Third-Party Patching (3PP) Catalog: Apple macOS",
       "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
       "discoveredAt": "2026-11-27T23:18:21.971160+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/endpoint-management/advanced-automations/",
-      "score": 15,
-      "anchor": "Advanced Automations with NinjaOne",
-      "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
-      "discoveredAt": "2026-11-27T22:15:20.976393+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -2390,6 +2390,14 @@
     },
     {
       "productId": "paloalto-cortex-xdr",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall",
+      "score": 26,
+      "anchor": "Host firewall",
+      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
+      "discoveredAt": "2026-11-27T23:40:47.913203+00:00"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall/host-firewall-for-windows",
       "score": 31,
       "anchor": "Host firewall for Windows",
@@ -2419,14 +2427,6 @@
       "anchor": "Prevent malicious LDAP queries",
       "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
       "discoveredAt": "2026-11-27T23:40:47.914534+00:00"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/host-firewall",
-      "score": 26,
-      "anchor": "Host firewall",
-      "discoveredFrom": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
-      "discoveredAt": "2026-11-27T23:40:47.913203+00:00"
     },
     {
       "productId": "paloalto-cortex-xdr",
@@ -2958,14 +2958,6 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "score": 15,
-      "anchor": "Italia (italiano)",
-      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
-      "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
       "score": 15,
       "anchor": "Latinoamérica (español)",
@@ -2987,6 +2979,14 @@
       "anchor": "File Sharing",
       "discoveredFrom": "https://slack.com/pricing",
       "discoveredAt": "2026-11-27T22:15:20.975041+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "score": 15,
+      "anchor": "Italia (italiano)",
+      "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
+      "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
     },
     {
       "productId": "slack-pro",
@@ -3198,22 +3198,6 @@
     },
     {
       "productId": "tableau-cloud",
-      "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm",
-      "score": 16,
-      "anchor": "Create Custom Color Palettes",
-      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
-      "discoveredAt": "2026-11-27T13:44:49.923858+00:00"
-    },
-    {
-      "productId": "tableau-cloud",
-      "url": "https://help.tableau.com/current/pro/desktop/en-us/maps_howto_simple.htm",
-      "score": 16,
-      "anchor": "Build a simple map",
-      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
-      "discoveredAt": "2026-11-27T13:37:27.949831+00:00"
-    },
-    {
-      "productId": "tableau-cloud",
       "url": "https://help.tableau.com/current/pro/desktop/en-us/personal_space.htm",
       "score": 11,
       "anchor": "Create and Edit Private Content in Personal Space",
@@ -3227,6 +3211,22 @@
       "anchor": "Format at the workbook level",
       "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
       "discoveredAt": "2026-11-27T22:15:20.976058+00:00"
+    },
+    {
+      "productId": "tableau-cloud",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm",
+      "score": 16,
+      "anchor": "Create Custom Color Palettes",
+      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/getstarted_web_authoring.htm",
+      "discoveredAt": "2026-11-27T13:44:49.923858+00:00"
+    },
+    {
+      "productId": "tableau-cloud",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/maps_howto_simple.htm",
+      "score": 16,
+      "anchor": "Build a simple map",
+      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
+      "discoveredAt": "2026-11-27T13:37:27.949831+00:00"
     },
     {
       "productId": "tableau-cloud",
@@ -3398,19 +3398,19 @@
     },
     {
       "productId": "trendmicro-email",
-      "url": "https://www.trendmicro.com/vinfo/ph/security/research-and-analysis/threat-reports/roundup/pushing-the-outer-limits-trend-micro-2024-midyear-cybersecurity-threat-report",
-      "score": 20,
-      "anchor": "2024 Midyear Cybersecurity Threat Report",
-      "discoveredFrom": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
-      "discoveredAt": "2026-11-27T23:40:47.914970+00:00"
-    },
-    {
-      "productId": "trendmicro-email",
       "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
       "score": 19,
       "anchor": "Learn why",
       "discoveredFrom": "https://www.trendaisecurity.com/en-us/platform/email-security",
       "discoveredAt": "2026-11-27T13:27:26.450384+00:00"
+    },
+    {
+      "productId": "trendmicro-email",
+      "url": "https://www.trendmicro.com/vinfo/ph/security/research-and-analysis/threat-reports/roundup/pushing-the-outer-limits-trend-micro-2024-midyear-cybersecurity-threat-report",
+      "score": 20,
+      "anchor": "2024 Midyear Cybersecurity Threat Report",
+      "discoveredFrom": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "discoveredAt": "2026-11-27T23:40:47.914970+00:00"
     },
     {
       "productId": "trendmicro-email",

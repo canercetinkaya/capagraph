@@ -1,60 +1,60 @@
 {
-  "updatedAt": "2026-12-01T09:04:26.695798+00:00",
-  "quarantinedCount": 27,
+  "updatedAt": "2026-12-01T09:19:21.605320+00:00",
+  "quarantinedCount": 26,
   "items": [
     {
-      "productId": "checkpoint-harmony-endpoint",
-      "officialSourceUrl": "https://www.checkpoint.com/harmony/email-office/",
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-identity-profiles",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 4,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "uipath-automation",
+      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/api-workflows-licensing",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "uipath-automation",
+      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/consuming-api-workflows",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
       "preCriticRejected": 1,
-      "criticReviewed": 3,
+      "criticReviewed": 0,
       "criticRejected": 0
     },
     {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/mobile-threat-defense/",
+      "productId": "uipath-automation",
+      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/managing-api-workflows",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 5,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
+    },
+    {
+      "productId": "cisco-duo-umbrella",
+      "officialSourceUrl": "https://duo.com/product/multi-factor-authentication-mfa/duo-mobile-app",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 6,
       "preCriticRejected": 2,
-      "criticReviewed": 3,
-      "criticRejected": 0
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 0
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77212-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 8,
-      "preCriticRejected": 4,
       "criticReviewed": 4,
       "criticRejected": 0
     },
     {
-      "productId": "kaspersky-next-edr",
-      "officialSourceUrl": "https://www.kaspersky.com/android-antivirus",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/best-2023-dlp-global-leader/",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -63,58 +63,8 @@
       "criticRejected": 0
     },
     {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/combine-dlp-rules-with-context-aware-access-conditions",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 6,
-      "preCriticRejected": 1,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 5,
-      "preCriticRejected": 0,
-      "criticReviewed": 5,
-      "criticRejected": 2
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/business",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-1125602-network-attack-defense-and-risk-management.html",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "extractedClaims": 8,
-      "preCriticRejected": 3,
-      "criticReviewed": 5,
-      "criticRejected": 0
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-403275-collect-mobile-security-app-device-debug-logs--ios-and-android-.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 0
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "officialSourceUrl": "https://www.commvault.com/en-gb/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/cloud-dlp-2/data-loss-prevention-box/",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 3,
@@ -123,68 +73,28 @@
       "criticRejected": 1
     },
     {
-      "productId": "docusign-esign",
-      "officialSourceUrl": "https://www.docusign.com/resources/guides/how-organizations-are-using-clm",
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/compliance-regulatory-requirements/global-financial-institution-delivers-compliance-to-gdpr-and-ccpa/",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 0
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video",
-      "reason": "claim-not-verified",
-      "count": 2,
       "extractedClaims": 2,
       "preCriticRejected": 0,
       "criticReviewed": 2,
-      "criticRejected": 2
+      "criticRejected": 1
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video/crop-video",
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/data-loss-prevention/data-loss-prevention-dlp-printers/",
       "reason": "claim-not-verified",
-      "count": 2,
+      "count": 1,
       "extractedClaims": 2,
       "preCriticRejected": 0,
       "criticReviewed": 2,
-      "criticRejected": 2
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video/trim-video",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
       "criticRejected": 1
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/transcribe-video-to-text",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner",
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/bg-bg/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -193,18 +103,18 @@
       "criticRejected": 0
     },
     {
-      "productId": "kaspersky-next-edr",
-      "officialSourceUrl": "https://www.kaspersky.com/windows-antivirus",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/devices/create-custom-zero-touch-configurations-for-android-devices",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 8,
+      "extractedClaims": 1,
       "preCriticRejected": 1,
-      "criticReviewed": 7,
+      "criticReviewed": 0,
       "criticRejected": 0
     },
     {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-business-editions",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 4,
@@ -213,28 +123,38 @@
       "criticRejected": 0
     },
     {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/advanced-automations/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1
-    },
-    {
-      "productId": "trendmicro-email",
-      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 3,
+      "extractedClaims": 6,
       "preCriticRejected": 2,
-      "criticReviewed": 1,
+      "criticReviewed": 4,
       "criticRejected": 0
     },
     {
       "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/agent-identity-access-model",
+      "officialSourceUrl": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 3
+    },
+    {
+      "productId": "openai-chatgpt-ent",
+      "officialSourceUrl": "https://help.openai.com/en/articles/8411955-what-workspace-settings-can-i-control-for-my-workspace",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 7,
+      "preCriticRejected": 1,
+      "criticReviewed": 6,
+      "criticRejected": 2
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -243,18 +163,68 @@
       "criticRejected": 0
     },
     {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/us/business/services/managed-detection-and-response/",
       "reason": "claim-not-verified",
-      "count": 8,
-      "extractedClaims": 8,
-      "preCriticRejected": 2,
-      "criticReviewed": 6,
-      "criticRejected": 6
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
     },
     {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/install-as-app",
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/agent-library/customer-reference-summary",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 2,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-and-collaboration-security/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 0,
+      "criticReviewed": 4,
+      "criticRejected": 1
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/active-directory-user-management/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/supported-third-party-software-catalog-apple-macos/",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 2,
@@ -263,14 +233,34 @@
       "criticRejected": 0
     },
     {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/new-in-claude-managed-agents",
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/third-party-patching-3pp-catalog-apple-macos/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/monitor-user-risk-exposure",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
       "criticRejected": 1
+    },
+    {
+      "productId": "monday-work-os",
+      "officialSourceUrl": "https://monday.com/enterprise",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
     }
   ]
 }
