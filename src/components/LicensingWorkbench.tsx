@@ -32,7 +32,6 @@ import {
   getUnverifiedReason,
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
-import { getRoadmapForCapability } from "@/lib/roadmap-capability-links";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 import TcoConsolidationPanel from "@/components/TcoConsolidationPanel";
 import {
@@ -2374,7 +2373,6 @@ export default function LicensingWorkbench({
                           rowSubFeatures,
                           locale
                         );
-                        const rowRoadmap = getRoadmapForCapability(cap.id);
 
                         const isChecked = requiredCapabilities.includes(cap.id);
                         const getCandidateCoverage = (productId: string) => {
@@ -2447,7 +2445,7 @@ export default function LicensingWorkbench({
                                 isChecked ? "row-needed" : ""
                               }`}
                             >
-                              {/* Column 1: Concise Title + Roadmap Pill + Expandable Count */}
+                              {/* Column 1: Concise Title + Expandable Count */}
                               <td className="v3-feature-cell">
                                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.45rem", flexWrap: "wrap" }}>
                                   <label className="v3-feature-label" style={{ marginBottom: 0 }}>
@@ -2463,21 +2461,6 @@ export default function LicensingWorkbench({
                                     </span>
                                   </label>
                                   <div style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
-                                    {rowRoadmap.upcomingCount > 0 && (
-                                      <button
-                                        type="button"
-                                        className="v7-roadmap-pill"
-                                        onClick={() => toggleExpandedRow(cap.id)}
-                                        title={
-                                          locale === "tr"
-                                            ? "Geliştirilen / Dağıtımdaki Resmi M365 Yol Haritası Özellikleri"
-                                            : "Upcoming Official M365 Roadmap Features"
-                                        }
-                                      >
-                                        ● {rowRoadmap.upcomingCount}{" "}
-                                        {locale === "tr" ? "Yakında" : "Roadmap"}
-                                      </button>
-                                    )}
                                     <button
                                       type="button"
                                       className="v4-drill-btn"
@@ -2980,42 +2963,6 @@ export default function LicensingWorkbench({
                                             })}
                                           </tbody>
                                         </table>
-                                      </div>
-                                    </div>
-                                  )}
-
-                                  {/* Inline Live Microsoft 365 Roadmap Strip for this Capability */}
-                                  {rowRoadmap.topItems.length > 0 && (
-                                    <div className="v7-roadmap-strip">
-                                      <div className="v7-roadmap-strip-head">
-                                        <strong>
-                                          {locale === "tr"
-                                            ? `Canlı Microsoft 365 Yol Haritası (${rowRoadmap.upcomingCount} Aktif Geliştirme / Dağıtım)`
-                                            : `Live Microsoft 365 Roadmap (${rowRoadmap.upcomingCount} Active Rollout / Dev Items)`}
-                                        </strong>
-                                        <Link href="/updates" className="doc-link">
-                                          {locale === "tr"
-                                            ? "Tüm Yol Haritası →"
-                                            : "All Roadmap →"}
-                                        </Link>
-                                      </div>
-                                      <div className="v7-roadmap-strip-items">
-                                        {rowRoadmap.topItems.map((rm) => (
-                                          <a
-                                            key={rm.id}
-                                            href={rm.officialUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="v7-roadmap-mini"
-                                          >
-                                            <span className="v7-rm-tag">
-                                              {rm.status} · GA: {rm.gaDate || "—"}
-                                            </span>
-                                            <span className="v7-rm-title">
-                                              {rm.title} ↗
-                                            </span>
-                                          </a>
-                                        ))}
                                       </div>
                                     </div>
                                   )}
