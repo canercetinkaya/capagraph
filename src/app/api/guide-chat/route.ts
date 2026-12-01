@@ -127,11 +127,49 @@ function getGeminiApiKeys(): string[] {
   return out;
 }
 
+function extractJsonObject(rawText: string): Record<string, unknown> | null {
+  const cleaned = rawText
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  try {
+    const parsed = JSON.parse(cleaned);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    // Fallback: extract first balanced {...} block
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      try {
+        const parsed = JSON.parse(cleaned.slice(start, end + 1));
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          return parsed as Record<string, unknown>;
+        }
+      } catch {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+const GEMINI_MODELS = [
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest",
+  "gemini-2.5-flash",
+];
+
 async function askGeminiFullCatalog(
   apiKeys: string[],
   question: string,
   locale: "tr" | "en"
-): Promise<{ answer: string; links: GuideLink[] } | null> {
+): Promise<{
+  reply: { answer: string; links: GuideLink[]; model: string } | null;
+  lastError: string | null;
+}> {
   const catalogIndex = getFullCapagraphIndex();
   const langName = locale === "tr" ? "Turkish (Türkçe)" : "English";
 
@@ -146,65 +184,72 @@ async function askGeminiFullCatalog(
     `5. Return STRICT JSON ONLY matching this schema: {"answer": "string", "links": [{"label": "string", "href": "/valid-capagraph-path"}]} with 2 to 4 directly relevant internal Capagraph links (e.g. /compare/<slug>, /vs?a=<id1>&b=<id2>&m365=m365-e5, /compare/category/<slug>, /capabilities/<id>, /rfp, /planner).`,
   ].join("\n");
 
-  for (const model of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
-    const generationConfig: Record<string, unknown> = {
+  const payload = {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: `${catalogIndex}\n\nUSER QUESTION:\n${question}`,
+          },
+        ],
+      },
+    ],
+    generationConfig: {
       temperature: 0.15,
       maxOutputTokens: 1024,
       responseMimeType: "application/json",
-    };
-    if (model.startsWith("gemini-2.5")) {
-      generationConfig.thinkingConfig = { thinkingBudget: 0 };
-    }
+    },
+  };
 
-    const payload = {
-      system_instruction: { parts: [{ text: systemPrompt }] },
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: `${catalogIndex}\n\nUSER QUESTION:\n${question}`,
-            },
-          ],
-        },
-      ],
-      generationConfig,
-    };
+  let lastError: string | null = null;
 
+  for (const model of GEMINI_MODELS) {
     for (const apiKey of apiKeys) {
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
             body: JSON.stringify(payload),
             signal: AbortSignal.timeout(15000),
           }
         );
-        if (!res.ok) continue;
+        if (!res.ok) {
+          lastError = `${model}:HTTP_${res.status}`;
+          continue;
+        }
         const data = await res.json();
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (typeof rawText !== "string" || !rawText.trim()) continue;
-
-        const cleaned = rawText
-          .replace(/^```json\s*/i, "")
-          .replace(/^```\s*/i, "")
-          .replace(/\s*```$/i, "")
-          .trim();
-
-        const parsed = JSON.parse(cleaned);
-        const answer = String(parsed?.answer ?? "").trim();
-        const links = sanitizeInternalLinks(parsed?.links);
-        if (answer.length >= 10) {
-          return { answer, links };
+        if (typeof rawText !== "string" || !rawText.trim()) {
+          lastError = `${model}:EMPTY_CANDIDATE`;
+          continue;
         }
-      } catch {
+
+        const parsed = extractJsonObject(rawText);
+        if (!parsed) {
+          lastError = `${model}:JSON_PARSE`;
+          continue;
+        }
+
+        const answer = String(parsed.answer ?? "").trim();
+        const links = sanitizeInternalLinks(parsed.links);
+        if (answer.length >= 10) {
+          return { reply: { answer, links, model }, lastError: null };
+        }
+        lastError = `${model}:SHORT_ANSWER`;
+      } catch (err) {
+        lastError = `${model}:${err instanceof Error ? err.name : "FETCH_ERR"}`;
         continue;
       }
     }
   }
-  return null;
+  return { reply: null, lastError };
 }
 
 export async function GET(req: NextRequest) {
@@ -265,10 +310,10 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKeys = getGeminiApiKeys();
-    const geminiReply =
+    const { reply: geminiReply, lastError } =
       apiKeys.length > 0
         ? await askGeminiFullCatalog(apiKeys, question, locale)
-        : null;
+        : { reply: null, lastError: "NO_API_KEY" };
 
     if (!geminiReply) {
       return NextResponse.json(
@@ -287,6 +332,7 @@ export async function POST(req: NextRequest) {
           used,
           remaining: Math.max(0, MAX_QUERIES_PER_DAY - used),
           source: "unavailable",
+          diagnostic: lastError,
         },
         { status: 200 }
       );
@@ -307,6 +353,7 @@ export async function POST(req: NextRequest) {
       used: nextUsed,
       remaining: Math.max(0, MAX_QUERIES_PER_DAY - nextUsed),
       source: "gemini",
+      model: geminiReply.model,
     });
 
     res.cookies.set(COOKIE_NAME, `${today}:${nextUsed}`, {
