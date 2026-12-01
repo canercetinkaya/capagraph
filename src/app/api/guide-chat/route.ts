@@ -65,6 +65,11 @@ function getFullCapagraphIndex(): string {
       (cap) => `- ${cap.name.en} -> /capabilities/${cap.id}`
     ),
     "",
+    "=== M365 E3 vs E5 & ADD-ON DECOUPLING RULES ===",
+    "- M365 E5 bundles 4 major pillars on top of E3: (1) Microsoft Defender Suite (EDR/XDR, Defender for Office 365 P2, Entra ID P2, Defender for Cloud Apps), (2) Microsoft Purview Suite (DLP, Auto-Labeling, eDiscovery Premium, Insider Risk), (3) Teams Phone System, (4) Power BI Pro.",
+    "- Keeping a 3rd-party security tool (e.g. CrowdStrike EDR, Proofpoint Email, Okta Identity) creates overlap ONLY with its matching Defender/Entra pillar—NOT with Purview, Teams Phone, or Power BI Pro.",
+    "- Therefore, when keeping a 3rd-party EDR/Email/Identity vendor, staying on M365 E3 avoids double-paying for overlapping Defender modules, and any remaining E5 pillar still needed (e.g. Purview Suite for DLP/compliance, or Teams Phone) can be added selectively via official M365 E3 Add-ons.",
+    "",
     "=== KEY MICROSOFT 365 BASE & ADD-ON SKUS ===",
     ...M365_SKUS.slice(0, 14).map(
       (s) => `- ${s.name} [${s.officialStringId}]: ${s.summary.en}`
@@ -157,8 +162,8 @@ function extractJsonObject(rawText: string): Record<string, unknown> | null {
 }
 
 const GEMINI_MODELS = [
-  "gemini-flash-lite-latest",
   "gemini-flash-latest",
+  "gemini-flash-lite-latest",
   "gemini-2.5-flash",
 ];
 
@@ -174,14 +179,15 @@ async function askGeminiFullCatalog(
   const langName = locale === "tr" ? "Turkish (Türkçe)" : "English";
 
   const systemPrompt = [
-    `You are the official Capagraph Platform Guide Assistant (https://capagraph.com).`,
+    `You are the official Capagraph Platform Guide & Microsoft 365 Licensing Architect (https://capagraph.com).`,
     `Answer in ${langName}.`,
     `STRICT RULES:`,
-    `1. Answer ONLY using the Capagraph platform catalog & data provided below (80 enterprise products, 223 atomic capabilities, M365 SKUs, Add-on rules, and platform tools).`,
-    `2. NEVER fabricate product features, pricing, or URLs that are not in the catalog below.`,
+    `1. Answer ONLY using the Capagraph platform catalog & licensing rules provided below (80 enterprise products, 223 atomic capabilities, M365 SKUs, Add-on rules, and platform tools).`,
+    `2. NEVER fabricate product features, pricing, or URLs that are not in the catalog below. If a very specific sub-feature (e.g. a narrow export flag) is not explicitly listed in the summary, state clearly which verified products in that category are tracked on Capagraph and direct the user to the exact comparison page.`,
     `3. If the user's question is unrelated to Microsoft 365, enterprise software/security comparisons, licensing, RFP, or Capagraph, politely decline in 1-2 sentences and suggest relevant Capagraph tools.`,
-    `4. Be direct, practical, and concise (3-5 sentences max). Always cite exact product names and M365 plans (E3/E5/Add-ons) when relevant.`,
-    `5. Return STRICT JSON ONLY matching this schema: {"answer": "string", "links": [{"label": "string", "href": "/valid-capagraph-path"}]} with 2 to 4 directly relevant internal Capagraph links (e.g. /compare/<slug>, /vs?a=<id1>&b=<id2>&m365=m365-e5, /compare/category/<slug>, /capabilities/<id>, /rfp, /planner).`,
+    `4. Be crystal-clear, logical, and executive-ready (3-5 concise sentences). Start with a direct verdict, then explain the exact 'why' without abrupt jumps—when mentioning a different M365 pillar (e.g. Purview, Teams Phone, Power BI) in an E3 vs E5 question, explicitly explain that E3 does not include E5's non-overlapping pillars and that selective Add-ons avoid paying twice for overlapping modules.`,
+    `5. Use **bold** sparingly for key product and M365 plan names so the answer scans effortlessly.`,
+    `6. Return STRICT JSON ONLY matching this schema: {"answer": "string", "links": [{"label": "string", "href": "/valid-capagraph-path"}]} with 2 to 4 directly relevant internal Capagraph links (e.g. /compare/<slug>, /vs?a=<id1>&b=<id2>&m365=m365-e5, /compare/category/<slug>, /capabilities/<id>, /rfp, /planner).`,
   ].join("\n");
 
   const payload = {
