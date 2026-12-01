@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T12:02:09.771820+00:00",
-  "totalDiscoveredSources": 590,
+  "updatedAt": "2026-12-01T13:16:08.589026+00:00",
+  "totalDiscoveredSources": 595,
   "productsCovered": 69,
   "sources": [
     {
@@ -254,6 +254,22 @@
     },
     {
       "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/uk/products/cloud/backup/google-workspace-backup",
+      "score": 16,
+      "anchor": "Google Workspace",
+      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
+      "discoveredAt": "2026-12-01T12:02:09.768780+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/products/cloud-backup/dynamics-365",
+      "score": 11,
+      "anchor": "Dynamics 365",
+      "discoveredFrom": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
+      "discoveredAt": "2026-12-01T12:02:09.769477+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
       "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
       "score": 11,
       "anchor": "Ransomware Warranty",
@@ -262,11 +278,27 @@
     },
     {
       "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/solutions/multi-tenant-management",
+      "score": 11,
+      "anchor": "Multi-Tenant Management at Scale",
+      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
+      "discoveredAt": "2026-12-01T12:02:09.768782+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
       "url": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
       "score": 11,
       "anchor": "Ransomware Protection &amp; Disaster Recovery",
       "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
       "discoveredAt": "2026-11-27T23:40:47.912542+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/products/cloud-backup/salesforce",
+      "score": 10,
+      "anchor": "Salesforce",
+      "discoveredFrom": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
+      "discoveredAt": "2026-12-01T12:02:09.769481+00:00"
     },
     {
       "productId": "avepoint-cloud-backup",
@@ -294,43 +326,11 @@
     },
     {
       "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/uk/products/cloud/backup/google-workspace-backup",
-      "score": 16,
-      "anchor": "Google Workspace",
-      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
-      "discoveredAt": "2026-12-01T12:02:09.768780+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/products/cloud-backup/dynamics-365",
-      "score": 11,
-      "anchor": "Dynamics 365",
-      "discoveredFrom": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
-      "discoveredAt": "2026-12-01T12:02:09.769477+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/solutions/multi-tenant-management",
-      "score": 11,
-      "anchor": "Multi-Tenant Management at Scale",
-      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
-      "discoveredAt": "2026-12-01T12:02:09.768782+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
       "url": "https://www.avepoint.com/company/ransomware-recovery-warranty-faqs",
       "score": 10,
       "anchor": "FAQs",
       "discoveredFrom": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
       "discoveredAt": "2026-11-27T23:40:47.913582+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/products/cloud-backup/salesforce",
-      "score": 10,
-      "anchor": "Salesforce",
-      "discoveredFrom": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
-      "discoveredAt": "2026-12-01T12:02:09.769481+00:00"
     },
     {
       "productId": "barracuda-email-protection",
@@ -355,6 +355,14 @@
       "anchor": "Incident Response",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection",
       "discoveredAt": "2026-11-27T23:40:47.912906+00:00"
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "url": "https://www.barracuda.com/products/email-protection/protect-google-workspace",
+      "score": 16,
+      "anchor": "Google Workspace",
+      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
+      "discoveredAt": "2026-12-01T12:02:09.769010+00:00"
     },
     {
       "productId": "barracuda-email-protection",
@@ -403,14 +411,6 @@
       "anchor": "Account Takeover Protection",
       "discoveredFrom": "https://www.barracuda.com/products/email-protection",
       "discoveredAt": "2026-12-01T11:46:25.413706+00:00"
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "url": "https://www.barracuda.com/products/email-protection/protect-google-workspace",
-      "score": 16,
-      "anchor": "Google Workspace",
-      "discoveredFrom": "https://www.barracuda.com/products/email-protection",
-      "discoveredAt": "2026-12-01T12:02:09.769010+00:00"
     },
     {
       "productId": "beyondtrust-epm-pra",
@@ -750,6 +750,14 @@
     },
     {
       "productId": "cisco-secure-email",
+      "url": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.pdf",
+      "score": 29,
+      "anchor": "PDF",
+      "discoveredFrom": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.html",
+      "discoveredAt": "2026-12-01T12:02:09.769673+00:00"
+    },
+    {
+      "productId": "cisco-secure-email",
       "url": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.html",
       "score": 25,
       "anchor": "How large language models enhance Cisco Secure Email Threat Defense",
@@ -787,14 +795,6 @@
       "anchor": "Read white paper",
       "discoveredFrom": "https://www.cisco.com/site/us/en/products/security/secure-email/index.html",
       "discoveredAt": "2026-12-01T11:13:27.259424+00:00"
-    },
-    {
-      "productId": "cisco-secure-email",
-      "url": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.pdf",
-      "score": 29,
-      "anchor": "PDF",
-      "discoveredFrom": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.html",
-      "discoveredAt": "2026-12-01T12:02:09.769673+00:00"
     },
     {
       "productId": "cisco-secure-email",
@@ -894,6 +894,22 @@
     },
     {
       "productId": "cisco-webex-suite",
+      "url": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "score": 14,
+      "anchor": "العربية",
+      "discoveredFrom": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
+      "discoveredAt": "2026-11-27T13:27:26.450715+00:00"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "url": "https://help.webex.com/ar-ae/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
+      "score": 14,
+      "anchor": "العربية",
+      "discoveredFrom": "https://help.webex.com/en-us/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&gt",
+      "discoveredAt": "2026-11-27T23:44:10.304578+00:00"
+    },
+    {
+      "productId": "cisco-webex-suite",
       "url": "https://help.webex.com/ar-ae/article/ncd9ukq/Grant-Licenses-for-Real-time-Translation",
       "score": 15,
       "anchor": "الترجمة في الوقت الفعلي",
@@ -915,22 +931,6 @@
       "anchor": "Real-time translation",
       "discoveredFrom": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
       "discoveredAt": "2026-11-27T13:27:26.450713+00:00"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/ar-ae/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
-      "score": 14,
-      "anchor": "العربية",
-      "discoveredFrom": "https://help.webex.com/en-us/article/nqzpeei/show-real-time-translation-and-transcription-in-meetings-and-webinars",
-      "discoveredAt": "2026-11-27T13:27:26.450715+00:00"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "url": "https://help.webex.com/ar-ae/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
-      "score": 14,
-      "anchor": "العربية",
-      "discoveredFrom": "https://help.webex.com/en-us/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&gt",
-      "discoveredAt": "2026-11-27T23:44:10.304578+00:00"
     },
     {
       "productId": "cisco-webex-suite",
@@ -974,19 +974,19 @@
     },
     {
       "productId": "citrix-daas",
-      "url": "https://docs.citrix.com/us/en/citrix-daas/graphics/hdx-3d-pro/gpu-acceleration-server.html",
-      "score": 12,
-      "anchor": "GPU acceleration for Windows multi-session OS",
-      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
-      "discoveredAt": "2026-11-27T13:27:26.450497+00:00"
-    },
-    {
-      "productId": "citrix-daas",
       "url": "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/install-configure/server-vdi.html",
       "score": 15,
       "anchor": "Server VDI",
       "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       "discoveredAt": "2026-11-27T13:27:26.450495+00:00"
+    },
+    {
+      "productId": "citrix-daas",
+      "url": "https://docs.citrix.com/us/en/citrix-daas/graphics/hdx-3d-pro/gpu-acceleration-server.html",
+      "score": 12,
+      "anchor": "GPU acceleration for Windows multi-session OS",
+      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
+      "discoveredAt": "2026-11-27T13:27:26.450497+00:00"
     },
     {
       "productId": "citrix-daas",
@@ -1006,6 +1006,14 @@
     },
     {
       "productId": "cloudflare-zero-trust",
+      "url": "https://www.cloudflare.com/sase/products/wan/",
+      "score": 11,
+      "anchor": "WAN modernization",
+      "discoveredFrom": "https://www.cloudflare.com/zero-trust/use-cases/secure-workforce-use-of-genai/",
+      "discoveredAt": "2026-12-01T12:02:09.769859+00:00"
+    },
+    {
+      "productId": "cloudflare-zero-trust",
       "url": "https://www.cloudflare.com/zero-trust/use-cases/secure-workforce-use-of-genai/",
       "score": 10,
       "anchor": "Learn more",
@@ -1014,11 +1022,11 @@
     },
     {
       "productId": "cloudflare-zero-trust",
-      "url": "https://www.cloudflare.com/sase/products/wan/",
-      "score": 11,
-      "anchor": "WAN modernization",
-      "discoveredFrom": "https://www.cloudflare.com/zero-trust/use-cases/secure-workforce-use-of-genai/",
-      "discoveredAt": "2026-12-01T12:02:09.769859+00:00"
+      "url": "https://www.cloudflare.com/sase/",
+      "score": 9,
+      "anchor": "SSE and SASE platform",
+      "discoveredFrom": "https://www.cloudflare.com/zero-trust/",
+      "discoveredAt": "2026-12-01T12:02:09.768882+00:00"
     },
     {
       "productId": "cloudflare-zero-trust",
@@ -1029,12 +1037,12 @@
       "discoveredAt": "2026-12-01T11:46:25.413579+00:00"
     },
     {
-      "productId": "cloudflare-zero-trust",
-      "url": "https://www.cloudflare.com/sase/",
-      "score": 9,
-      "anchor": "SSE and SASE platform",
-      "discoveredFrom": "https://www.cloudflare.com/zero-trust/",
-      "discoveredAt": "2026-12-01T12:02:09.768882+00:00"
+      "productId": "commvault-cloud-m365",
+      "url": "https://www.commvault.com/solutions/cyber-recover",
+      "score": 15,
+      "anchor": "Clean, isolated recovery and validation",
+      "discoveredFrom": "https://www.commvault.com/microsoft-365-backup",
+      "discoveredAt": "2026-12-01T12:02:09.768905+00:00"
     },
     {
       "productId": "commvault-cloud-m365",
@@ -1107,14 +1115,6 @@
       "anchor": "Italia Italiano",
       "discoveredFrom": "https://www.commvault.com/en-ae/supported-technologies/microsoft/microsoft-365-backup-storage",
       "discoveredAt": "2026-11-27T23:40:47.913808+00:00"
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/solutions/cyber-recover",
-      "score": 15,
-      "anchor": "Clean, isolated recovery and validation",
-      "discoveredFrom": "https://www.commvault.com/microsoft-365-backup",
-      "discoveredAt": "2026-12-01T12:02:09.768905+00:00"
     },
     {
       "productId": "crowdstrike-falcon",
@@ -1518,6 +1518,30 @@
     },
     {
       "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/content-collaboration/transcribe-video-to-text",
+      "score": 10,
+      "anchor": "Video transcription",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
+      "discoveredAt": "2026-11-27T22:18:11.277534+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/productivity/document-scanner/",
+      "score": 10,
+      "anchor": "scanned documents",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
+      "discoveredAt": "2026-11-27T23:21:33.674642+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "url": "https://www.dropbox.com/features/productivity/pdf-editor",
+      "score": 10,
+      "anchor": "combine PDFs",
+      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor/merge",
+      "discoveredAt": "2026-11-28T11:43:23.176440+00:00"
+    },
+    {
+      "productId": "dropbox-enterprise",
       "url": "https://www.dropbox.com/features/content-collaboration/edit-video",
       "score": 13,
       "anchor": "Online video editor",
@@ -1550,14 +1574,6 @@
     },
     {
       "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/content-collaboration/transcribe-video-to-text",
-      "score": 10,
-      "anchor": "Video transcription",
-      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor",
-      "discoveredAt": "2026-11-27T22:18:11.277534+00:00"
-    },
-    {
-      "productId": "dropbox-enterprise",
       "url": "https://www.dropbox.com/features/productivity/document-scanner",
       "score": 10,
       "anchor": "Document scanner",
@@ -1566,27 +1582,11 @@
     },
     {
       "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/productivity/document-scanner/",
-      "score": 10,
-      "anchor": "scanned documents",
-      "discoveredFrom": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
-      "discoveredAt": "2026-11-27T23:21:33.674642+00:00"
-    },
-    {
-      "productId": "dropbox-enterprise",
       "url": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
       "score": 10,
       "anchor": "optical character recognition (OCR)",
       "discoveredFrom": "https://www.dropbox.com/features/productivity/document-scanner/",
       "discoveredAt": "2026-11-27T23:40:47.914063+00:00"
-    },
-    {
-      "productId": "dropbox-enterprise",
-      "url": "https://www.dropbox.com/features/productivity/pdf-editor",
-      "score": 10,
-      "anchor": "combine PDFs",
-      "discoveredFrom": "https://www.dropbox.com/features/productivity/pdf-editor/merge",
-      "discoveredAt": "2026-11-28T11:43:23.176440+00:00"
     },
     {
       "productId": "druva-m365-backup",
@@ -2558,14 +2558,6 @@
     },
     {
       "productId": "mimecast-email-sec",
-      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
-      "score": 9,
-      "anchor": "Get the Report",
-      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
-    },
-    {
-      "productId": "mimecast-email-sec",
       "url": "https://www.mimecast.com/products/email-and-collaboration-security/",
       "score": 11,
       "anchor": "Email &amp; Collaboration Security",
@@ -2579,6 +2571,14 @@
       "anchor": "Learn more",
       "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450464+00:00"
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
+      "score": 9,
+      "anchor": "Get the Report",
+      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
     },
     {
       "productId": "monday-work-os",
@@ -2603,22 +2603,6 @@
       "anchor": "See Next Gen SWG Monitoring and Assessment in Action",
       "discoveredFrom": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
       "discoveredAt": "2026-11-27T13:37:27.949746+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/it/security-defined/what-is-zero-trust-network-access",
-      "score": 24,
-      "anchor": "Che cos'è l'Accesso alla Rete Zero Trust (ZTNA)?",
-      "discoveredFrom": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
-      "discoveredAt": "2026-11-27T23:40:47.914487+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/security-defined/what-is-zero-trust-network-access",
-      "score": 24,
-      "anchor": "What is Zero Trust Network Access (ZTNA)?",
-      "discoveredFrom": "https://www.netskope.com/products/security-service-edge",
-      "discoveredAt": "2026-11-27T23:40:47.912603+00:00"
     },
     {
       "productId": "netskope-one-sse",
@@ -2667,6 +2651,22 @@
       "anchor": "Azure Web App Permissions for Microsoft Office 365 Teams",
       "discoveredFrom": "https://docs.netskope.com/en/configure-microsoft-office-365-teams-for-api-data-protection",
       "discoveredAt": "2026-11-27T23:40:47.913117+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/it/security-defined/what-is-zero-trust-network-access",
+      "score": 24,
+      "anchor": "Che cos'è l'Accesso alla Rete Zero Trust (ZTNA)?",
+      "discoveredFrom": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "discoveredAt": "2026-11-27T23:40:47.914487+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/security-defined/what-is-zero-trust-network-access",
+      "score": 24,
+      "anchor": "What is Zero Trust Network Access (ZTNA)?",
+      "discoveredFrom": "https://www.netskope.com/products/security-service-edge",
+      "discoveredAt": "2026-11-27T23:40:47.912603+00:00"
     },
     {
       "productId": "netskope-one-sse",
@@ -2750,11 +2750,11 @@
     },
     {
       "productId": "netwrix-endpoint-protector",
-      "url": "https://www.endpointprotector.com/solutions/device-control/$%7BfieldTranslations%5B",
+      "url": "https://www.endpointprotector.com/resources/white-papers/$%7BfieldTranslations%5B",
       "score": 61,
       "anchor": "${fieldTranslations['privacyLink']} `; } break; case \"label\": translateTargetEl = formEl.querySelector('[data-wrapper=\"'",
-      "discoveredFrom": "https://www.endpointprotector.com/solutions/device-control/usb-blocker",
-      "discoveredAt": "2026-12-01T12:02:09.770418+00:00"
+      "discoveredFrom": "https://www.endpointprotector.com/resources/white-papers/data-loss-prevention-for-macos-en",
+      "discoveredAt": "2026-12-01T13:16:08.587600+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -3110,6 +3110,14 @@
     },
     {
       "productId": "paloalto-prisma-access",
+      "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-sase",
+      "score": 18,
+      "anchor": "What is Secure Access Service Edge (SASE)? Secure access service edge (SASE) is the convergence of WAN and network secur",
+      "discoveredFrom": "https://www.paloaltonetworks.com/cyberpedia/what-is-zero-trust-network-access-ztna",
+      "discoveredAt": "2026-12-01T12:02:09.770482+00:00"
+    },
+    {
+      "productId": "paloalto-prisma-access",
       "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-zero-trust-network-access-ztna",
       "score": 16,
       "anchor": "What Is Zero Trust Network Access (ZTNA)",
@@ -3142,19 +3150,11 @@
     },
     {
       "productId": "paloalto-prisma-access",
-      "url": "https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/datasheets/cloud-secure-web-gateway.pdf",
-      "score": 19,
-      "anchor": "Learn more",
-      "discoveredFrom": "https://www.paloaltonetworks.com/sase/secure-web-gateway",
-      "discoveredAt": "2026-12-01T11:13:27.260492+00:00"
-    },
-    {
-      "productId": "paloalto-prisma-access",
-      "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-sase",
-      "score": 18,
-      "anchor": "What is Secure Access Service Edge (SASE)? Secure access service edge (SASE) is the convergence of WAN and network secur",
-      "discoveredFrom": "https://www.paloaltonetworks.com/cyberpedia/what-is-zero-trust-network-access-ztna",
-      "discoveredAt": "2026-12-01T12:02:09.770482+00:00"
+      "url": "https://www.paloaltonetworks.com/resources/guides/prisma-sase-buyers-guide",
+      "score": 25,
+      "anchor": "Buyer's Guide: Creating Security RFPs That Get Results Learn what a next-gen CASB is and how it keeps SaaS apps and sens",
+      "discoveredFrom": "https://www.paloaltonetworks.com/cyberpedia/what-is-sase",
+      "discoveredAt": "2026-12-01T13:16:08.587723+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -3171,6 +3171,14 @@
       "anchor": "Identity Governance 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-",
       "discoveredFrom": "https://www.pingidentity.com/en/solution/workforce-identity.html",
       "discoveredAt": "2026-11-27T23:44:10.305214+00:00"
+    },
+    {
+      "productId": "ping-identity-workforce",
+      "url": "https://www.pingidentity.com/en/capability/identity-orchestration.html",
+      "score": 11,
+      "anchor": "Learn More About Orchestration 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lot",
+      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
+      "discoveredAt": "2026-12-01T12:02:09.769221+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -3211,14 +3219,6 @@
       "anchor": "",
       "discoveredFrom": "https://www.pingidentity.com/de-de/sitemap-docs.xml",
       "discoveredAt": "2026-11-27T23:40:47.915247+00:00"
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "url": "https://www.pingidentity.com/en/capability/identity-orchestration.html",
-      "score": 11,
-      "anchor": "Learn More About Orchestration 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lot",
-      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
-      "discoveredAt": "2026-12-01T12:02:09.769221+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -3398,38 +3398,6 @@
     },
     {
       "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
-      "score": 26,
-      "anchor": "Adding Entra ID groups for Microsoft 365 Backup Storage",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
-      "discoveredAt": "2026-11-28T11:43:23.182206+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/performing_mr_m365_b_s_sharepoint_data.html",
-      "score": 24,
-      "anchor": "Performing mass recovery of Microsoft 365 Backup Storage SharePoint data",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/mr_m365_b_s_groups.html",
-      "discoveredAt": "2026-11-27T23:44:10.305242+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
-      "score": 11,
-      "anchor": "Adding Microsoft 365 Backup Storage subscriptions",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage.html",
-      "discoveredAt": "2026-11-27T13:37:27.949837+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
-      "score": 26,
-      "anchor": "Adding SharePoint groups for Microsoft 365 Backup Storage",
-      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
-      "discoveredAt": "2026-11-27T23:44:10.305256+00:00"
-    },
-    {
-      "productId": "rubrik-m365-backup",
       "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_permissions.html",
       "score": 26,
       "anchor": "Microsoft 365 Backup Storage permissions",
@@ -3438,11 +3406,11 @@
     },
     {
       "productId": "rubrik-m365-backup",
-      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
       "score": 26,
-      "anchor": "Configuration of Microsoft 365 Backup Storage groups",
+      "anchor": "Adding Entra ID groups for Microsoft 365 Backup Storage",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
-      "discoveredAt": "2026-11-28T11:43:23.182208+00:00"
+      "discoveredAt": "2026-11-28T11:43:23.182206+00:00"
     },
     {
       "productId": "rubrik-m365-backup",
@@ -3475,6 +3443,38 @@
       "anchor": "Managing protection for Microsoft 365 Backup Storage groups",
       "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
       "discoveredAt": "2026-12-01T12:02:09.770691+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/performing_mr_m365_b_s_sharepoint_data.html",
+      "score": 24,
+      "anchor": "Performing mass recovery of Microsoft 365 Backup Storage SharePoint data",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/mr_m365_b_s_groups.html",
+      "discoveredAt": "2026-11-27T23:44:10.305242+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_subscriptions.html",
+      "score": 11,
+      "anchor": "Adding Microsoft 365 Backup Storage subscriptions",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_backup_storage.html",
+      "discoveredAt": "2026-11-27T13:37:27.949837+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
+      "score": 26,
+      "anchor": "Adding SharePoint groups for Microsoft 365 Backup Storage",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_adding_entra_id_groups.html",
+      "discoveredAt": "2026-11-27T23:44:10.305256+00:00"
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "url": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_bs_configuration_groups.html",
+      "score": 26,
+      "anchor": "Configuration of Microsoft 365 Backup Storage groups",
+      "discoveredFrom": "https://docs.rubrik.com/en-us/saas/m365_backup_storage/m365_b_s_adding_sharepoint_groups.html",
+      "discoveredAt": "2026-11-28T11:43:23.182208+00:00"
     },
     {
       "productId": "safetica-dlp",
@@ -3678,6 +3678,22 @@
     },
     {
       "productId": "slack-pro",
+      "url": "https://slack.com/features/huddles",
+      "score": 11,
+      "anchor": "Meetings &amp; Video Video chat with your team",
+      "discoveredFrom": "https://slack.com/pricing",
+      "discoveredAt": "2026-11-27T22:15:20.975017+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/features/document-sharing",
+      "score": 10,
+      "anchor": "File Sharing",
+      "discoveredFrom": "https://slack.com/pricing",
+      "discoveredAt": "2026-11-27T22:15:20.975041+00:00"
+    },
+    {
+      "productId": "slack-pro",
       "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "score": 15,
       "anchor": "Latinoamérica (español)",
@@ -3699,22 +3715,6 @@
       "anchor": "Italia (italiano)",
       "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
-    },
-    {
-      "productId": "slack-pro",
-      "url": "https://slack.com/features/huddles",
-      "score": 11,
-      "anchor": "Meetings &amp; Video Video chat with your team",
-      "discoveredFrom": "https://slack.com/pricing",
-      "discoveredAt": "2026-11-27T22:15:20.975017+00:00"
-    },
-    {
-      "productId": "slack-pro",
-      "url": "https://slack.com/features/document-sharing",
-      "score": 10,
-      "anchor": "File Sharing",
-      "discoveredFrom": "https://slack.com/pricing",
-      "discoveredAt": "2026-11-27T22:15:20.975041+00:00"
     },
     {
       "productId": "slack-pro",
@@ -3814,27 +3814,11 @@
     },
     {
       "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/all-in-one-protection",
-      "score": 21,
-      "anchor": "All-in-one If you’re looking for simple, consolidated, and affordable protection for a small office, we’ve got you cover",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
-      "discoveredAt": "2026-11-27T23:44:10.305358+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
       "url": "https://www.sophos.com/en-us/content/secure-your-network-from-ransomware",
       "score": 19,
       "anchor": "Firewall Best Practices Whitepaper",
       "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
       "discoveredAt": "2026-11-28T11:43:23.182312+00:00"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "url": "https://www.sophos.com/en-us/content/state-of-ransomware",
-      "score": 19,
-      "anchor": "$ 1.7 M the average cost to recover from a ransomware attack in 2026 Sophos State of Ransomware Report 2026",
-      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
-      "discoveredAt": "2026-11-27T23:40:47.912678+00:00"
     },
     {
       "productId": "sophos-intercept-x",
@@ -3878,11 +3862,27 @@
     },
     {
       "productId": "sophos-intercept-x",
+      "url": "https://www.sophos.com/en-us/products/next-gen-firewall/all-in-one-protection",
+      "score": 21,
+      "anchor": "All-in-one If you’re looking for simple, consolidated, and affordable protection for a small office, we’ve got you cover",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-firewall",
+      "discoveredAt": "2026-11-27T23:44:10.305358+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
       "url": "https://www.sophos.com/en-us/products/xdr-with-next-gen-siem",
       "score": 21,
       "anchor": "Explore Sophos XDR",
       "discoveredFrom": "https://www.sophos.com/en-us/products/next-gen-siem",
       "discoveredAt": "2026-11-27T22:18:11.278121+00:00"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "url": "https://www.sophos.com/en-us/content/state-of-ransomware",
+      "score": 19,
+      "anchor": "$ 1.7 M the average cost to recover from a ransomware attack in 2026 Sophos State of Ransomware Report 2026",
+      "discoveredFrom": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "discoveredAt": "2026-11-27T23:40:47.912678+00:00"
     },
     {
       "productId": "sophos-intercept-x",
@@ -4286,6 +4286,14 @@
     },
     {
       "productId": "trendmicro-email",
+      "url": "https://www.trendmicro.com/en_us/business/products/user-protection/sps/email-and-collaboration.html",
+      "score": 21,
+      "anchor": "Trend Vision One – Email and Collaboration Protection",
+      "discoveredFrom": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/trend-2025-cyber-risk-report",
+      "discoveredAt": "2026-12-01T12:02:09.770894+00:00"
+    },
+    {
+      "productId": "trendmicro-email",
       "url": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
       "score": 19,
       "anchor": "Learn why",
@@ -4315,14 +4323,6 @@
       "anchor": "English (U.S.)",
       "discoveredFrom": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
       "discoveredAt": "2026-12-01T12:02:09.770886+00:00"
-    },
-    {
-      "productId": "trendmicro-email",
-      "url": "https://www.trendmicro.com/en_us/business/products/user-protection/sps/email-and-collaboration.html",
-      "score": 21,
-      "anchor": "Trend Vision One – Email and Collaboration Protection",
-      "discoveredFrom": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/trend-2025-cyber-risk-report",
-      "discoveredAt": "2026-12-01T12:02:09.770894+00:00"
     },
     {
       "productId": "trendmicro-email",
@@ -4643,6 +4643,46 @@
       "anchor": "",
       "discoveredFrom": "https://www.veeam.com/sitemap.xml",
       "discoveredAt": "2026-12-01T12:02:09.771088+00:00"
+    },
+    {
+      "productId": "veeam-m365",
+      "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_tenant_add.html",
+      "score": 15,
+      "anchor": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_tenant_add.html",
+      "discoveredFrom": "https://www.veeam.com/compare/veeam-vs-m365-vendors",
+      "discoveredAt": "2026-12-01T13:16:08.588115+00:00"
+    },
+    {
+      "productId": "veeam-m365",
+      "url": "https://www.veeam.com/environments/public-cloud/google-cloud-backup",
+      "score": 11,
+      "anchor": "Google Cloud",
+      "discoveredFrom": "https://www.veeam.com/veeam-data-cloud/change-log/item/manual-backup-and-new-policy-details-page.html",
+      "discoveredAt": "2026-12-01T13:16:08.588126+00:00"
+    },
+    {
+      "productId": "veeam-m365",
+      "url": "https://helpcenter.veeam.com/docs/vdc/userguide/entra_id_backup_run.html",
+      "score": 10,
+      "anchor": "visit the User Guide",
+      "discoveredFrom": "https://www.veeam.com/veeam-data-cloud/change-log/item/manual-backup-and-new-policy-details-page.html",
+      "discoveredAt": "2026-12-01T13:16:08.588129+00:00"
+    },
+    {
+      "productId": "veeam-m365",
+      "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_dashboard.html",
+      "score": 10,
+      "anchor": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_dashboard.html",
+      "discoveredFrom": "https://www.veeam.com/compare/veeam-vs-m365-vendors",
+      "discoveredAt": "2026-12-01T13:16:08.588117+00:00"
+    },
+    {
+      "productId": "veeam-m365",
+      "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_getting_started.html",
+      "score": 10,
+      "anchor": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_getting_started.html",
+      "discoveredFrom": "https://www.veeam.com/compare/veeam-vs-m365-vendors",
+      "discoveredAt": "2026-12-01T13:16:08.588120+00:00"
     },
     {
       "productId": "zoom-workplace-phone",
