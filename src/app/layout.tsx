@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import CapagraphGuideWidget from "@/components/CapagraphGuideWidget";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import "./globals.css";
 
@@ -109,7 +110,10 @@ export default function RootLayout({
             __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
           }}
         />
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          {children}
+          <CapagraphGuideWidget />
+        </LocaleProvider>
       </body>
     </html>
   );
