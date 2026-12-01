@@ -1,60 +1,60 @@
 {
-  "updatedAt": "2026-12-01T08:17:55.986678+00:00",
-  "quarantinedCount": 18,
+  "updatedAt": "2026-12-01T09:04:26.695798+00:00",
+  "quarantinedCount": 27,
   "items": [
     {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "productId": "checkpoint-harmony-endpoint",
+      "officialSourceUrl": "https://www.checkpoint.com/harmony/email-office/",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1
-    },
-    {
-      "productId": "atlassian-confluence-jira",
-      "officialSourceUrl": "https://www.atlassian.com/enterprise/cloud",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/products/data-loss-prevention",
-      "reason": "claim-not-verified",
-      "count": 2,
       "extractedClaims": 4,
-      "preCriticRejected": 2,
-      "criticReviewed": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
       "criticRejected": 0
     },
     {
-      "productId": "omnissa-ws1",
-      "officialSourceUrl": "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/mobile-threat-defense/",
       "reason": "claim-not-verified",
-      "count": 6,
-      "extractedClaims": 7,
+      "count": 2,
+      "extractedClaims": 5,
+      "preCriticRejected": 2,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 8,
       "preCriticRejected": 1,
-      "criticReviewed": 6,
-      "criticRejected": 5
+      "criticReviewed": 7,
+      "criticRejected": 0
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77212-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "extractedClaims": 8,
+      "preCriticRejected": 4,
+      "criticReviewed": 4,
+      "criticRejected": 0
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "officialSourceUrl": "https://www.kaspersky.com/android-antivirus",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
     },
     {
       "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://docs.beyondtrust.com/epm-wm/docs/using-bt-endpoint-privilege-management-with-local-ai-agents",
+      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -63,48 +63,88 @@
       "criticRejected": 0
     },
     {
-      "productId": "druva-m365-backup",
-      "officialSourceUrl": "https://help.druva.com/en/articles/9127215-protect-your-sharepoint-online-using-m365-backup-storage",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/combine-dlp-rules-with-context-aware-access-conditions",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
+      "extractedClaims": 6,
       "preCriticRejected": 1,
-      "criticReviewed": 0,
+      "criticReviewed": 5,
       "criticRejected": 0
     },
     {
-      "productId": "cisco-duo-umbrella",
-      "officialSourceUrl": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0
-    },
-    {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 3,
-      "preCriticRejected": 2,
-      "criticReviewed": 1,
+      "extractedClaims": 5,
+      "preCriticRejected": 0,
+      "criticReviewed": 5,
+      "criticRejected": 2
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/business",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-1125602-network-attack-defense-and-risk-management.html",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 8,
+      "preCriticRejected": 3,
+      "criticReviewed": 5,
+      "criticRejected": 0
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-403275-collect-mobile-security-app-device-debug-logs--ios-and-android-.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
       "criticRejected": 0
     },
     {
       "productId": "commvault-cloud-m365",
-      "officialSourceUrl": "https://www.commvault.com/en-ca/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "officialSourceUrl": "https://www.commvault.com/en-gb/supported-technologies/microsoft/microsoft-365-backup-storage",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 1
     },
     {
       "productId": "docusign-esign",
-      "officialSourceUrl": "https://www.docusign.com/customer-stories/genuine-parts-company-adopts-an-enterprise-approach-to-contract-management-with-docusign-clm",
+      "officialSourceUrl": "https://www.docusign.com/resources/guides/how-organizations-are-using-clm",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 1,
+      "criticReviewed": 2,
+      "criticRejected": 0
+    },
+    {
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video",
       "reason": "claim-not-verified",
       "count": 2,
       "extractedClaims": 2,
@@ -113,28 +153,18 @@
       "criticRejected": 2
     },
     {
-      "productId": "docusign-esign",
-      "officialSourceUrl": "https://www.docusign.com/customer-stories/vestwell-ramps-up-automation-and-boosts-revenue-by-investing-in-docusign-clm",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video/crop-video",
       "reason": "claim-not-verified",
       "count": 2,
       "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
     },
     {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/identity-verification.html",
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video/trim-video",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -143,8 +173,8 @@
       "criticRejected": 1
     },
     {
-      "productId": "ping-identity-workforce",
-      "officialSourceUrl": "https://www.pingidentity.com/en/capability/verifiable-credentials.html",
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/transcribe-video-to-text",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -153,8 +183,8 @@
       "criticRejected": 1
     },
     {
-      "productId": "paloalto-cortex-xdr",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/set-up-endpoint-protection/set-up-endpoint-profiles-and-exception-rules/set-up-exploit-prevention-profiles",
+      "productId": "dropbox-enterprise",
+      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -163,24 +193,84 @@
       "criticRejected": 0
     },
     {
-      "productId": "cohesity-dataprotect-m365",
-      "officialSourceUrl": "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346423-173916348",
+      "productId": "kaspersky-next-edr",
+      "officialSourceUrl": "https://www.kaspersky.com/windows-antivirus",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 0
+    },
+    {
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/it/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/advanced-automations/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "trendmicro-email",
+      "officialSourceUrl": "https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/email-threat-landscape-report-evolving-threats-in-email-based-attacks",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 2,
+      "extractedClaims": 3,
       "preCriticRejected": 2,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/agent-identity-access-model",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
     },
     {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/harnessing-claudes-intelligence",
       "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 7,
+      "count": 8,
+      "extractedClaims": 8,
       "preCriticRejected": 2,
-      "criticReviewed": 5,
+      "criticReviewed": 6,
+      "criticRejected": 6
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/install-as-app",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
       "criticRejected": 0
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/articles/new-in-claude-managed-agents",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
     }
   ]
 }

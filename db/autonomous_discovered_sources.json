@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T08:12:51.213659+00:00",
+  "updatedAt": "2026-12-01T08:59:09.310539+00:00",
   "totalDiscoveredSources": 464,
   "productsCovered": 54,
   "sources": [
@@ -198,6 +198,14 @@
     },
     {
       "productId": "avepoint-cloud-backup",
+      "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
+      "score": 11,
+      "anchor": "Ransomware Warranty",
+      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
+      "discoveredAt": "2026-11-27T13:27:26.450407+00:00"
+    },
+    {
+      "productId": "avepoint-cloud-backup",
       "url": "https://www.avepoint.com/solutions/ransomware-protection-disaster-recovery",
       "score": 11,
       "anchor": "Ransomware Protection &amp; Disaster Recovery",
@@ -219,14 +227,6 @@
       "anchor": "Express Recovery for Microsoft 365",
       "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
       "discoveredAt": "2026-11-27T23:40:47.912546+00:00"
-    },
-    {
-      "productId": "avepoint-cloud-backup",
-      "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
-      "score": 11,
-      "anchor": "Ransomware Warranty",
-      "discoveredFrom": "https://www.avepoint.com/products/cloud/backup",
-      "discoveredAt": "2026-11-27T13:27:26.450407+00:00"
     },
     {
       "productId": "avepoint-cloud-backup",
@@ -406,6 +406,14 @@
     },
     {
       "productId": "bitdefender-gravityzone",
+      "url": "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
+      "score": 30,
+      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
+      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
+      "discoveredAt": "2026-11-27T19:03:51.373655+00:00"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
       "url": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
       "score": 29,
       "anchor": "Datasheet",
@@ -443,14 +451,6 @@
       "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
       "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
       "discoveredAt": "2026-11-27T15:16:24.695894+00:00"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "url": "https://www.bitdefender.com/business/support/en/77211-376349-endpoint-detection-and-response--edr--and-supported-linux-kernels.html",
-      "score": 30,
-      "anchor": "Endpoint Detection and Response (EDR) and supported Linux kernels",
-      "discoveredFrom": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
-      "discoveredAt": "2026-11-27T19:03:51.373655+00:00"
     },
     {
       "productId": "bitdefender-gravityzone",
@@ -582,6 +582,14 @@
     },
     {
       "productId": "cisco-duo-umbrella",
+      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
+      "score": 16,
+      "anchor": "Shadow IT Discovery &#038; App Blocking",
+      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
+      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
+    },
+    {
+      "productId": "cisco-duo-umbrella",
       "url": "https://duo.com/editions-and-pricing/duo-advantage",
       "score": 11,
       "anchor": "#svgicon-mb6s986t-1 svg path { fill: #41722f } Duo Advantage Best for dynamic threat detection, identity security, and d",
@@ -635,14 +643,6 @@
       "anchor": "User-friendly authentication With Duo’s mobile app, users can verify their identity in just a tap. It’s a smooth, low-ef",
       "discoveredFrom": "https://duo.com/product/multi-factor-authentication-mfa",
       "discoveredAt": "2026-11-27T23:44:10.304499+00:00"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "url": "https://umbrella.cisco.com/solutions/shadow-it-app-discovery",
-      "score": 16,
-      "anchor": "Shadow IT Discovery &#038; App Blocking",
-      "discoveredFrom": "https://umbrella.cisco.com/products/packages",
-      "discoveredAt": "2026-11-27T13:27:26.450622+00:00"
     },
     {
       "productId": "cisco-webex-suite",
@@ -726,19 +726,19 @@
     },
     {
       "productId": "citrix-daas",
-      "url": "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/install-configure/server-vdi.html",
-      "score": 15,
-      "anchor": "Server VDI",
-      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
-      "discoveredAt": "2026-11-27T13:27:26.450495+00:00"
-    },
-    {
-      "productId": "citrix-daas",
       "url": "https://docs.citrix.com/us/en/citrix-daas/graphics/hdx-3d-pro/gpu-acceleration-server.html",
       "score": 12,
       "anchor": "GPU acceleration for Windows multi-session OS",
       "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       "discoveredAt": "2026-11-27T13:27:26.450497+00:00"
+    },
+    {
+      "productId": "citrix-daas",
+      "url": "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/install-configure/server-vdi.html",
+      "score": 15,
+      "anchor": "Server VDI",
+      "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
+      "discoveredAt": "2026-11-27T13:27:26.450495+00:00"
     },
     {
       "productId": "citrix-daas",
@@ -755,22 +755,6 @@
       "anchor": "Remote PC Access",
       "discoveredFrom": "https://docs.citrix.com/us/en/citrix-daas/overview.html",
       "discoveredAt": "2026-11-27T13:27:26.450500+00:00"
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/en-sa/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "score": 11,
-      "anchor": "Saudi Arabia English",
-      "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "discoveredAt": "2026-11-27T22:15:20.976185+00:00"
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "url": "https://www.commvault.com/it-it/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "score": 11,
-      "anchor": "Italia Italiano",
-      "discoveredFrom": "https://www.commvault.com/en-ae/supported-technologies/microsoft/microsoft-365-backup-storage",
-      "discoveredAt": "2026-11-27T23:40:47.913808+00:00"
     },
     {
       "productId": "commvault-cloud-m365",
@@ -803,6 +787,22 @@
       "anchor": "Canada English",
       "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
       "discoveredAt": "2026-11-27T13:44:49.923590+00:00"
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "url": "https://www.commvault.com/en-sa/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "score": 11,
+      "anchor": "Saudi Arabia English",
+      "discoveredFrom": "https://www.commvault.com/de-de/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "discoveredAt": "2026-11-27T22:15:20.976185+00:00"
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "url": "https://www.commvault.com/it-it/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "score": 11,
+      "anchor": "Italia Italiano",
+      "discoveredFrom": "https://www.commvault.com/en-ae/supported-technologies/microsoft/microsoft-365-backup-storage",
+      "discoveredAt": "2026-11-27T23:40:47.913808+00:00"
     },
     {
       "productId": "commvault-cloud-m365",
@@ -918,6 +918,14 @@
     },
     {
       "productId": "delinea-secret-server",
+      "url": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
+      "score": 21,
+      "anchor": "Continuous Identity Discovery Continuously discover and inventory every identity across your enterprise.",
+      "discoveredFrom": "https://delinea.com/products/secret-server",
+      "discoveredAt": "2026-12-01T08:12:51.211574+00:00"
+    },
+    {
+      "productId": "delinea-secret-server",
       "url": "https://delinea.com/solutions/privileged-access-management-for-financial-institutions",
       "score": 20,
       "anchor": "Financial Services Reduce identity risk and strengthen governance across financial institutions.",
@@ -987,14 +995,6 @@
       "anchor": "Learn more about discovery",
       "discoveredFrom": "https://delinea.com/products/secret-server",
       "discoveredAt": "2026-11-27T22:18:11.276867+00:00"
-    },
-    {
-      "productId": "delinea-secret-server",
-      "url": "https://delinea.com/products/privilege-control-for-cloud-entitlements/features/continuous-identity-discovery",
-      "score": 21,
-      "anchor": "Continuous Identity Discovery Continuously discover and inventory every identity across your enterprise.",
-      "discoveredFrom": "https://delinea.com/products/secret-server",
-      "discoveredAt": "2026-12-01T08:12:51.211574+00:00"
     },
     {
       "productId": "docusign-esign",
@@ -1206,11 +1206,11 @@
     },
     {
       "productId": "druva-m365-backup",
-      "url": "https://help.druva.com/en/articles/16441111-configure-backup-for-azure-data-lake-storage",
+      "url": "https://help.druva.com/en/articles/14701085-restore-azure-data-lake-storage-data-to-an-alternate-location",
       "score": 20,
-      "anchor": "Configure Backup for Azure Data Lake Storage",
-      "discoveredFrom": "https://help.druva.com/en/articles/11812144-configure-azure-blob-storage-for-backup",
-      "discoveredAt": "2026-12-01T08:12:51.212266+00:00"
+      "anchor": "Restore Azure Data Lake Storage Data to an Alternate Location",
+      "discoveredFrom": "https://help.druva.com/en/articles/16441111-configure-backup-for-azure-data-lake-storage",
+      "discoveredAt": "2026-12-01T08:59:09.309262+00:00"
     },
     {
       "productId": "eset-protect-enterprise",
@@ -1470,14 +1470,6 @@
     },
     {
       "productId": "glean-work-ai",
-      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
-      "score": 17,
-      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
-      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
-      "discoveredAt": "2026-11-27T23:44:10.304882+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
       "url": "https://www.glean.com/ai-agents/agent-governance",
       "score": 16,
       "anchor": "Agent governance Scale agents with control",
@@ -1491,6 +1483,30 @@
       "anchor": "Gouvernance des agents Déployez vos agents en toute maîtrise",
       "discoveredFrom": "https://www.glean.com/fr/agent-library/daily-meeting-action-summary",
       "discoveredAt": "2026-11-27T13:59:24.785900+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/platform/api/lookbook",
+      "score": 12,
+      "anchor": "API lookbook Explore what you can build",
+      "discoveredFrom": "https://www.glean.com/product/overview",
+      "discoveredAt": "2026-11-27T23:40:47.912892+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/ai-agents/agent-library",
+      "score": 11,
+      "anchor": "Agent library Discover trusted, reusable agents",
+      "discoveredFrom": "https://www.glean.com/product/overview",
+      "discoveredAt": "2026-11-27T22:15:20.975554+00:00"
+    },
+    {
+      "productId": "glean-work-ai",
+      "url": "https://www.glean.com/agent-library/persona-based-event-messaging",
+      "score": 17,
+      "anchor": "Persona-based event messaging Build persona-specific event messaging grounded in real customer wins and partner insight.",
+      "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
+      "discoveredAt": "2026-11-27T23:44:10.304882+00:00"
     },
     {
       "productId": "glean-work-ai",
@@ -1510,27 +1526,11 @@
     },
     {
       "productId": "glean-work-ai",
-      "url": "https://www.glean.com/platform/api/lookbook",
-      "score": 12,
-      "anchor": "API lookbook Explore what you can build",
-      "discoveredFrom": "https://www.glean.com/product/overview",
-      "discoveredAt": "2026-11-27T23:40:47.912892+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
       "url": "https://www.glean.com/agent-library/customer-reference-summary",
       "score": 11,
       "anchor": "Customer reference summary Create polished, reusable customer reference summaries from scattered notes.",
       "discoveredFrom": "https://www.glean.com/agent-library/marketing-event-description",
       "discoveredAt": "2026-11-27T23:40:47.914252+00:00"
-    },
-    {
-      "productId": "glean-work-ai",
-      "url": "https://www.glean.com/ai-agents/agent-library",
-      "score": 11,
-      "anchor": "Agent library Discover trusted, reusable agents",
-      "discoveredFrom": "https://www.glean.com/product/overview",
-      "discoveredAt": "2026-11-27T22:15:20.975554+00:00"
     },
     {
       "productId": "glean-work-ai",
@@ -1547,14 +1547,6 @@
       "anchor": "Email and chat retention policies",
       "discoveredFrom": "https://knowledge.workspace.google.com/admin/getting-started/editions/compare-enterprise-editions",
       "discoveredAt": "2026-11-27T23:18:21.969651+00:00"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "url": "https://knowledge.workspace.google.com/admin/security/provide-external-access-to-client-side-encrypted-content",
-      "score": 25,
-      "anchor": "Provide external access to client-side encrypted content",
-      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
-      "discoveredAt": "2026-11-27T23:18:21.969704+00:00"
     },
     {
       "productId": "google-workspace-ent",
@@ -1579,6 +1571,14 @@
       "anchor": "Email log search export fields",
       "discoveredFrom": "https://knowledge.workspace.google.com/admin/meet/compare-meet-features-across-google-workspace-editions",
       "discoveredAt": "2026-11-27T23:18:21.970258+00:00"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "url": "https://knowledge.workspace.google.com/admin/security/provide-external-access-to-client-side-encrypted-content",
+      "score": 25,
+      "anchor": "Provide external access to client-side encrypted content",
+      "discoveredFrom": "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-context-aware-access",
+      "discoveredAt": "2026-11-27T23:18:21.969704+00:00"
     },
     {
       "productId": "google-workspace-ent",
@@ -1611,6 +1611,22 @@
       "anchor": "100% Catch Rate .... You Bet! We give this product our SC Lab Approved rating, the highest recognition we offer. If you ",
       "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
       "discoveredAt": "2026-11-27T14:35:38.992505+00:00"
+    },
+    {
+      "productId": "gtb-dlp",
+      "url": "https://gttb.com/cybersecurity-best-practices-global-governance-risk-compliance/",
+      "score": 21,
+      "anchor": "Best Practices for Global Governance Risk &amp; Compliance (GRC)",
+      "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
+      "discoveredAt": "2026-11-27T13:27:26.450363+00:00"
+    },
+    {
+      "productId": "gtb-dlp",
+      "url": "https://gttb.com/portfolio/case-study-data-security-gtb-email-dlp/",
+      "score": 19,
+      "anchor": "Case Study: Safeguarding Sensitive Data",
+      "discoveredFrom": "https://gttb.com/case-studies-next-dlp-disruption-insider-risk-casb/",
+      "discoveredAt": "2026-11-27T13:37:27.949648+00:00"
     },
     {
       "productId": "gtb-dlp",
@@ -1654,27 +1670,11 @@
     },
     {
       "productId": "gtb-dlp",
-      "url": "https://gttb.com/cybersecurity-best-practices-global-governance-risk-compliance/",
-      "score": 21,
-      "anchor": "Best Practices for Global Governance Risk &amp; Compliance (GRC)",
-      "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
-      "discoveredAt": "2026-11-27T13:27:26.450363+00:00"
-    },
-    {
-      "productId": "gtb-dlp",
       "url": "https://gttb.com/compliance-regulatory-requirements/global-financial-institution-delivers-compliance-to-gdpr-and-ccpa/",
       "score": 20,
       "anchor": "CCPA GDPR",
       "discoveredFrom": "https://gttb.com/endpoint-enterprise-dlp/",
       "discoveredAt": "2026-11-27T23:40:47.912453+00:00"
-    },
-    {
-      "productId": "gtb-dlp",
-      "url": "https://gttb.com/portfolio/case-study-data-security-gtb-email-dlp/",
-      "score": 19,
-      "anchor": "Case Study: Safeguarding Sensitive Data",
-      "discoveredFrom": "https://gttb.com/case-studies-next-dlp-disruption-insider-risk-casb/",
-      "discoveredAt": "2026-11-27T13:37:27.949648+00:00"
     },
     {
       "productId": "gtb-dlp",
@@ -1910,6 +1910,14 @@
     },
     {
       "productId": "knowbe4-security-awareness",
+      "url": "https://www.knowbe4.com/products/real-time-coaching",
+      "score": 11,
+      "anchor": "Real-Time Coaching",
+      "discoveredFrom": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
+      "discoveredAt": "2026-11-27T13:27:26.450603+00:00"
+    },
+    {
+      "productId": "knowbe4-security-awareness",
       "url": "https://www.knowbe4.com/products/remediation-response",
       "score": 11,
       "anchor": "Remediation &amp; Response",
@@ -1923,14 +1931,6 @@
       "anchor": "Remediation &amp; Response",
       "discoveredFrom": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
       "discoveredAt": "2026-11-27T23:40:47.913076+00:00"
-    },
-    {
-      "productId": "knowbe4-security-awareness",
-      "url": "https://www.knowbe4.com/products/real-time-coaching",
-      "score": 11,
-      "anchor": "Real-Time Coaching",
-      "discoveredFrom": "https://www.knowbe4.com/products/enterprise-security-awareness-training",
-      "discoveredAt": "2026-11-27T13:27:26.450603+00:00"
     },
     {
       "productId": "knowbe4-security-awareness",
@@ -2022,6 +2022,14 @@
     },
     {
       "productId": "mimecast-email-sec",
+      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
+      "score": 9,
+      "anchor": "Get the Report",
+      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
+    },
+    {
+      "productId": "mimecast-email-sec",
       "url": "https://www.mimecast.com/products/email-and-collaboration-security/",
       "score": 11,
       "anchor": "Email &amp; Collaboration Security",
@@ -2035,14 +2043,6 @@
       "anchor": "Learn more",
       "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
       "discoveredAt": "2026-11-27T13:27:26.450464+00:00"
-    },
-    {
-      "productId": "mimecast-email-sec",
-      "url": "https://www.mimecast.com/resources/analyst-reports/mimecast-leader-gartner-email-security/",
-      "score": 9,
-      "anchor": "Get the Report",
-      "discoveredFrom": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "discoveredAt": "2026-11-27T13:27:26.450467+00:00"
     },
     {
       "productId": "monday-work-os",
@@ -2059,6 +2059,14 @@
       "anchor": "Kanban",
       "discoveredFrom": "https://monday.com/enterprise",
       "discoveredAt": "2026-11-27T22:15:20.975536+00:00"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "url": "https://www.netskope.com/secure-web-gateway-use-cases/monitor-and-assess",
+      "score": 28,
+      "anchor": "See Next Gen SWG Monitoring and Assessment in Action",
+      "discoveredFrom": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
+      "discoveredAt": "2026-11-27T13:37:27.949746+00:00"
     },
     {
       "productId": "netskope-one-sse",
@@ -2110,14 +2118,6 @@
     },
     {
       "productId": "netskope-one-sse",
-      "url": "https://www.netskope.com/secure-web-gateway-use-cases/monitor-and-assess",
-      "score": 28,
-      "anchor": "See Next Gen SWG Monitoring and Assessment in Action",
-      "discoveredFrom": "https://www.netskope.com/security-defined/next-gen-secure-web-gateway",
-      "discoveredAt": "2026-11-27T13:37:27.949746+00:00"
-    },
-    {
-      "productId": "netskope-one-sse",
       "url": "https://docs.netskope.com/en/netskope-help/data-security/api-data-protection/api-data-protection-for-microsoft-office-365-teams/azure-web-app-permissions-for-microsoft-office-365-teams/",
       "score": 26,
       "anchor": "Azure Web App Permissions for Microsoft Office 365 Teams",
@@ -2139,6 +2139,30 @@
       "anchor": "Italiano",
       "discoveredFrom": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
       "discoveredAt": "2026-11-27T22:15:20.976423+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
+      "score": 20,
+      "anchor": "NinjaOne Remote Troubleshooting: Cannot Connect to macOS Devices",
+      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
+      "discoveredAt": "2026-11-27T13:44:49.923745+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
+      "score": 16,
+      "anchor": "Red Hat Server Management Elevate your server management experience with NinjaOne Red Hat Server Management – the ultima",
+      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/linux-management/",
+      "discoveredAt": "2026-11-27T13:37:27.949684+00:00"
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "url": "https://www.ninjaone.com/docs/backup/backup-troubleshooting/error-305-unable-to-access-local-storage/",
+      "score": 15,
+      "anchor": "NinjaOne Backup: Error 305: Unable to access local storage",
+      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
+      "discoveredAt": "2026-11-27T13:44:49.923747+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -2171,30 +2195,6 @@
       "anchor": "Third-Party Patching (3PP) Catalog: Apple macOS",
       "discoveredFrom": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
       "discoveredAt": "2026-11-27T23:18:21.971160+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/remote-and-quick-connect/remote-troubleshooting/macos-remote-access-issues/",
-      "score": 20,
-      "anchor": "NinjaOne Remote Troubleshooting: Cannot Connect to macOS Devices",
-      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
-      "discoveredAt": "2026-11-27T13:44:49.923745+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/endpoint-management/linux-management/rhel-server/",
-      "score": 16,
-      "anchor": "Red Hat Server Management Elevate your server management experience with NinjaOne Red Hat Server Management – the ultima",
-      "discoveredFrom": "https://www.ninjaone.com/endpoint-management/linux-management/",
-      "discoveredAt": "2026-11-27T13:37:27.949684+00:00"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "url": "https://www.ninjaone.com/docs/backup/backup-troubleshooting/error-305-unable-to-access-local-storage/",
-      "score": 15,
-      "anchor": "NinjaOne Backup: Error 305: Unable to access local storage",
-      "discoveredFrom": "https://www.ninjaone.com/docs/patch-management/linux-policy-setup/",
-      "discoveredAt": "2026-11-27T13:44:49.923747+00:00"
     },
     {
       "productId": "ninjaone-rmm",
@@ -2486,6 +2486,14 @@
     },
     {
       "productId": "ping-identity-workforce",
+      "url": "https://www.pingidentity.com/en/capability/single-sign-on.html",
+      "score": 11,
+      "anchor": "Single Sign-On 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-3a11b",
+      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
+      "discoveredAt": "2026-11-27T13:27:26.450666+00:00"
+    },
+    {
+      "productId": "ping-identity-workforce",
       "url": "https://www.pingidentity.com/en/solution/workforce-identity.html",
       "score": 11,
       "anchor": "Explore 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-fec4d615-e02",
@@ -2507,14 +2515,6 @@
       "anchor": "Identity Verification 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-playe",
       "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
       "discoveredAt": "2026-11-27T13:27:26.450632+00:00"
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "url": "https://www.pingidentity.com/en/capability/single-sign-on.html",
-      "score": 11,
-      "anchor": "Single Sign-On 'use strict';window.addEventListener(\"load\",function(){let a=document.getElementById(\"lottie-player-3a11b",
-      "discoveredFrom": "https://www.pingidentity.com/en/platform.html",
-      "discoveredAt": "2026-11-27T13:27:26.450666+00:00"
     },
     {
       "productId": "ping-identity-workforce",
@@ -2790,6 +2790,14 @@
     },
     {
       "productId": "sailpoint-iga",
+      "url": "https://www.sailpoint.com/products/identity-security-software/identity-iq",
+      "score": 12,
+      "anchor": "IdentityIQ Enterprise identity governance to secure access at scale",
+      "discoveredFrom": "https://www.sailpoint.com/products/identity-security-cloud",
+      "discoveredAt": "2026-11-27T13:27:26.450471+00:00"
+    },
+    {
+      "productId": "sailpoint-iga",
       "url": "https://www.sailpoint.com/solutions/identity-workflows",
       "score": 11,
       "anchor": "Automate identity workflows",
@@ -2811,14 +2819,6 @@
       "anchor": "Get report",
       "discoveredFrom": "https://www.sailpoint.com/products/use-case/just-in-time-access",
       "discoveredAt": "2026-11-27T13:37:27.949778+00:00"
-    },
-    {
-      "productId": "sailpoint-iga",
-      "url": "https://www.sailpoint.com/products/identity-security-software/identity-iq",
-      "score": 12,
-      "anchor": "IdentityIQ Enterprise identity governance to secure access at scale",
-      "discoveredFrom": "https://www.sailpoint.com/products/identity-security-cloud",
-      "discoveredAt": "2026-11-27T13:27:26.450471+00:00"
     },
     {
       "productId": "sailpoint-iga",
@@ -2958,19 +2958,19 @@
     },
     {
       "productId": "slack-pro",
-      "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "score": 15,
-      "anchor": "Latinoamérica (español)",
-      "discoveredFrom": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
-      "discoveredAt": "2026-11-27T22:18:11.278055+00:00"
-    },
-    {
-      "productId": "slack-pro",
       "url": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
       "score": 15,
       "anchor": "Italia (italiano)",
       "discoveredFrom": "https://slack.com/help/articles/4406235165587-Record-audio-and-video-clips-in-Slack",
       "discoveredAt": "2026-11-27T22:15:20.975710+00:00"
+    },
+    {
+      "productId": "slack-pro",
+      "url": "https://slack.com/intl/es-la/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "score": 15,
+      "anchor": "Latinoamérica (español)",
+      "discoveredFrom": "https://slack.com/intl/it-it/help/articles/4406235165587-Registrare-clip-audio-e-video-su-Slack",
+      "discoveredAt": "2026-11-27T22:18:11.278055+00:00"
     },
     {
       "productId": "slack-pro",
@@ -3190,6 +3190,14 @@
     },
     {
       "productId": "tableau-cloud",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/perf_checklist.htm",
+      "score": 16,
+      "anchor": "Workbook performance checklist",
+      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
+      "discoveredAt": "2026-11-27T13:37:27.949834+00:00"
+    },
+    {
+      "productId": "tableau-cloud",
       "url": "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm",
       "score": 16,
       "anchor": "Create Custom Color Palettes",
@@ -3203,14 +3211,6 @@
       "anchor": "Build a simple map",
       "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
       "discoveredAt": "2026-11-27T13:37:27.949831+00:00"
-    },
-    {
-      "productId": "tableau-cloud",
-      "url": "https://help.tableau.com/current/pro/desktop/en-us/perf_checklist.htm",
-      "score": 16,
-      "anchor": "Workbook performance checklist",
-      "discoveredFrom": "https://help.tableau.com/current/pro/desktop/en-us/default.htm",
-      "discoveredAt": "2026-11-27T13:37:27.949834+00:00"
     },
     {
       "productId": "tableau-cloud",
