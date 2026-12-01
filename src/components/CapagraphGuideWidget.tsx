@@ -207,7 +207,15 @@ export default function CapagraphGuideWidget() {
             ) : (
               messages.map((m) => (
                 <div key={m.id} className={`v10-guide-msg is-${m.role}`}>
-                  <div className="v10-guide-bubble">{m.text}</div>
+                  <div className="v10-guide-bubble">
+                    {m.text.split(/(\*\*[^*]+\*\*)/g).map((seg, idx) =>
+                      seg.startsWith("**") && seg.endsWith("**") ? (
+                        <strong key={idx}>{seg.slice(2, -2)}</strong>
+                      ) : (
+                        <React.Fragment key={idx}>{seg}</React.Fragment>
+                      )
+                    )}
+                  </div>
                   {m.links && m.links.length > 0 && (
                     <div className="v10-guide-links">
                       {m.links.map((lk) => (

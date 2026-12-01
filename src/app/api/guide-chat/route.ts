@@ -41,47 +41,70 @@ interface GuideLink {
   href: string;
 }
 
+const GENERIC_STOPWORDS = new Set([
+  "m365", "microsoft", "365", "office", "e1", "e3", "e5", "e7", "f1", "f3", "bp",
+  "mi", "mı", "mu", "mü", "ve", "ile", "için", "icin", "ne", "nedir", "nasıl",
+  "nasil", "hangi", "var", "yok", "bir", "bu", "şu", "o", "da", "de", "en",
+  "almalıyız", "almaliyiz", "tutarsak", "farkı", "farki", "ürünlerde", "urunlerde",
+  "ürün", "urun", "ürünler", "urunler", "paket", "lisans", "plan", "suite", "cloud",
+  "security", "enterprise", "for", "the", "and", "or", "vs", "with", "from", "that",
+  "this", "what", "which", "how", "does", "should", "buy", "keep", "we", "our", "if",
+  "compare", "support", "tools", "products", "solution", "solutions",
+]);
+
+function hasWholeToken(haystack: string, token: string): boolean {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${escaped}([^\\p{L}\\p{N}]|$)`, "iu").test(haystack);
+}
+
 function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
   const q = question.toLowerCase();
-  const tokens = q
+  const allTokens = q
     .replace(/[^\p{L}\p{N}\s-]/gu, " ")
     .split(/\s+/)
     .filter((w) => w.length >= 2);
 
-  // 1. Score matching products
+  const specificTokens = allTokens.filter((w) => !GENERIC_STOPWORDS.has(w) && w.length >= 3);
+
+  // 1. Score matching products strictly on specific (non-generic) tokens
   const scoredProducts = COMPETITOR_PRODUCTS.map((c) => {
-    const hay = `${c.id} ${c.vendor} ${c.productName} ${c.summary.tr} ${c.summary.en} ${CATEGORY_LABELS[c.category].tr} ${CATEGORY_LABELS[c.category].en}`.toLowerCase();
+    const vendorName = c.vendor.toLowerCase();
+    const prodName = c.productName.toLowerCase();
+    const idNorm = c.id.replace(/-/g, " ");
+    const summaryHay = `${c.summary.tr} ${c.summary.en} ${CATEGORY_LABELS[c.category].tr} ${CATEGORY_LABELS[c.category].en}`.toLowerCase();
     let score = 0;
-    for (const tok of tokens) {
-      if (c.vendor.toLowerCase().includes(tok) || c.productName.toLowerCase().includes(tok)) {
-        score += 5;
-      } else if (hay.includes(tok)) {
-        score += 1;
+    for (const tok of specificTokens) {
+      if (hasWholeToken(vendorName, tok) || hasWholeToken(prodName, tok) || hasWholeToken(idNorm, tok)) {
+        score += 25;
+      } else if (tok.length >= 4 && (vendorName.includes(tok) || prodName.includes(tok))) {
+        score += 12;
+      } else if (hasWholeToken(summaryHay, tok)) {
+        score += 2;
       }
     }
     return { comp: c, score };
   })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 4)
     .sort((a, b) => b.score - a.score)
     .slice(0, 4);
 
-  // 2. Score matching atomic sub-features
+  // 2. Score matching atomic sub-features on specific tokens (whole-word)
   const scoredFeatures = ALL_SUB_FEATURES.map((sf) => {
     const hay = `${sf.name.tr} ${sf.name.en} ${sf.servicePlanCode ?? ""} ${sf.subcategory?.tr ?? ""} ${sf.subcategory?.en ?? ""}`.toLowerCase();
     let score = 0;
-    for (const tok of tokens) {
-      if (hay.includes(tok)) score += 2;
+    for (const tok of specificTokens) {
+      if (hasWholeToken(hay, tok)) score += 5;
     }
     return { sf, score };
   })
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 5)
     .sort((a, b) => b.score - a.score)
     .slice(0, 6);
 
-  // 3. Score matching categories
+  // 3. Score matching categories with whole-word boundary (prevents "mail" matching "ai")
   const matchedCategories = (Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).filter((cat) => {
-    const hay = `${cat} ${CATEGORY_LABELS[cat].tr} ${CATEGORY_LABELS[cat].en}`.toLowerCase();
-    return tokens.some((tok) => hay.includes(tok));
+    const hay = `${cat.replace(/_/g, " ")} ${CATEGORY_LABELS[cat].tr} ${CATEGORY_LABELS[cat].en}`.toLowerCase();
+    return specificTokens.some((tok) => hasWholeToken(hay, tok));
   });
 
   // 4. Build verified navigation links
@@ -98,10 +121,11 @@ function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
       href: `/vs?a=${scoredProducts[0].comp.id}&b=${scoredProducts[1].comp.id}&m365=m365-e5`,
     });
   }
-  if (matchedCategories[0]) {
+  const primaryCat = matchedCategories[0] ?? scoredProducts[0]?.comp.category;
+  if (primaryCat) {
     links.push({
-      label: CATEGORY_LABELS[matchedCategories[0]][locale],
-      href: `/compare/category/${CATEGORY_SEO_SLUGS[matchedCategories[0]]}`,
+      label: CATEGORY_LABELS[primaryCat][locale],
+      href: `/compare/category/${CATEGORY_SEO_SLUGS[primaryCat]}`,
     });
   }
   if (/\b(rfp|poc|ihale|şartname|sartname|skor|score)\b/i.test(q)) {
@@ -123,6 +147,11 @@ function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
       { label: locale === "tr" ? "Lisans Planlayıcı" : "License Planner", href: "/planner" }
     );
   }
+
+  // Deduplicate links by href
+  const uniqueLinks = links.filter(
+    (lk, idx, arr) => arr.findIndex((x) => x.href === lk.href) === idx
+  );
 
   // 5. Build grounded context text for Gemini
   const contextLines: string[] = [
@@ -158,7 +187,7 @@ function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
   }
 
   const m365Mentioned = M365_SKUS.filter((s) =>
-    q.includes(s.shortName.toLowerCase()) || q.includes(s.officialStringId.toLowerCase())
+    hasWholeToken(q, s.shortName.toLowerCase()) || hasWholeToken(q, s.officialStringId.toLowerCase())
   ).slice(0, 3);
   if (m365Mentioned.length > 0) {
     contextLines.push("Matched M365 SKUs:");
@@ -172,7 +201,7 @@ function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
     scoredFeatures.length > 0 ||
     matchedCategories.length > 0 ||
     m365Mentioned.length > 0 ||
-    /\b(m365|microsoft|365|e3|e5|e7|f1|f3|purview|defender|intune|entra|copilot|dlp|dspm|edr|xdr|email|e-posta|backup|yedek|lisans|license|sku|add-on|eklenti|rfp|poc|tco|rakip|vendor|capagraph|kıyas|karşılaştır|compare)\b/i.test(
+    /\b(m365|microsoft|365|e3|e5|e7|f1|f3|purview|defender|intune|entra|copilot|dlp|dspm|edr|xdr|email|e-posta|backup|yedek|yedekleme|lisans|license|sku|add-on|eklenti|rfp|poc|tco|rakip|vendor|capagraph|kıyas|karşılaştır|compare)\b/i.test(
       q
     );
 
@@ -181,7 +210,7 @@ function retrieveCapagraphContext(question: string, locale: "tr" | "en") {
     contextText: contextLines.join("\n"),
     scoredProducts,
     scoredFeatures,
-    links: links.slice(0, 4),
+    links: uniqueLinks.slice(0, 4),
   };
 }
 
@@ -199,31 +228,42 @@ function buildLocalFallbackAnswer(
 
   const parts: string[] = [];
   if (scoredProducts.length > 0) {
-    const p = scoredProducts[0].comp;
-    parts.push(
-      locale === "tr"
-        ? `**${p.productName}**: ${p.summary.tr} ${p.partnerPitchBrief.tr}`
-        : `**${p.productName}**: ${p.summary.en} ${p.partnerPitchBrief.en}`
-    );
+    for (const { comp } of scoredProducts.slice(0, 2)) {
+      parts.push(
+        locale === "tr"
+          ? `**${comp.productName.split("(")[0].trim()}**: ${comp.partnerPitchBrief.tr}`
+          : `**${comp.productName.split("(")[0].trim()}**: ${comp.partnerPitchBrief.en}`
+      );
+    }
   }
   if (scoredFeatures.length > 0) {
     const sf = scoredFeatures[0].sf;
-    const e3 = sf.basePlanSupport["m365-e3"] ?? "none";
-    const e5 = sf.basePlanSupport["m365-e5"] ?? "none";
+    const fmt = (lvl: string) =>
+      lvl === "full"
+        ? locale === "tr"
+          ? "Dahil"
+          : "Included"
+        : lvl === "partial"
+          ? locale === "tr"
+            ? "Kısmi"
+            : "Partial"
+          : locale === "tr"
+            ? "Yok"
+            : "Not included";
     parts.push(
       locale === "tr"
-        ? `İlgili yetenek (**${sf.name.tr}**): M365 E3 → ${e3}, M365 E5 → ${e5}.`
-        : `Relevant capability (**${sf.name.en}**): M365 E3 → ${e3}, M365 E5 → ${e5}.`
+        ? `İlgili yetenek (**${sf.name.tr}**): M365 E3 → ${fmt(sf.basePlanSupport["m365-e3"] ?? "none")}, M365 E5 → ${fmt(sf.basePlanSupport["m365-e5"] ?? "none")}.`
+        : `Relevant capability (**${sf.name.en}**): M365 E3 → ${fmt(sf.basePlanSupport["m365-e3"] ?? "none")}, M365 E5 → ${fmt(sf.basePlanSupport["m365-e5"] ?? "none")}.`
     );
   }
   if (parts.length === 0) {
     parts.push(
       locale === "tr"
-        ? "Capagraph üzerinde 80 kurumsal ürünü 223 atomik yetenek üzerinden Microsoft 365 ile kıyaslayabilir, `/vs` ekranında 2–3 ürünü yan yana açabilir veya `/planner` ile 3 yıllık TCO ve lisans reçetesi çıkarabilirsiniz."
-        : "On Capagraph you can compare 80 enterprise products across 223 atomic capabilities against Microsoft 365, open 2–3 vendors side-by-side in `/vs`, or build a 3-year TCO and SKU plan in `/planner`."
+        ? "Capagraph üzerinde 80 kurumsal ürünü 223 atomik yetenek üzerinden Microsoft 365 ile kıyaslayabilir, Yan Yana Stüdyo (/vs) ile 2–3 ürünü tek ekranda açabilir veya Planlayıcı (/planner) ile 3 yıllık TCO ve lisans reçetesi çıkarabilirsiniz."
+        : "On Capagraph you can compare 80 enterprise products across 223 atomic capabilities against Microsoft 365, open 2–3 vendors side-by-side in VS Studio (/vs), or build a 3-year TCO and SKU plan in Planner (/planner)."
     );
   }
-  return parts.join(" ");
+  return parts.join("\n\n");
 }
 
 async function callFreeGemini(
