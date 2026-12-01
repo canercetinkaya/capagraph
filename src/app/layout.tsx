@@ -4,6 +4,7 @@ import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import CapagraphGuideWidget from "@/components/CapagraphGuideWidget";
+import CommandPalette from "@/components/CommandPalette";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import "./globals.css";
 
@@ -129,6 +130,7 @@ export default function RootLayout({
             {children}
             <Suspense fallback={null}>
               <CapagraphGuideWidget />
+              <CommandPalette />
             </Suspense>
           </LocaleProvider>
         </ThemeProvider>

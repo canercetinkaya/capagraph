@@ -122,6 +122,28 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           {rightSlot}
           <button
             type="button"
+            className="v11-theme-toggle v11-cmdk-btn"
+            onClick={() => window.dispatchEvent(new CustomEvent("capagraph:open-palette"))}
+            aria-label={uiLocale === "tr" ? "Hızlı arama (Ctrl+K)" : "Quick search (Ctrl+K)"}
+            title={uiLocale === "tr" ? "Hızlı arama (⌘K / Ctrl+K)" : "Quick search (⌘K / Ctrl+K)"}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+          <button
+            type="button"
             className="v11-theme-toggle"
             onClick={toggleTheme}
             aria-label={

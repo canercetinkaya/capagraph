@@ -41,6 +41,8 @@ export function GET() {
     `  (Supports ?theme=light|dark and ?lang=en|tr)`,
     `- Side-by-Side Multi-Vendor Studio: ${SITE_URL}/vs?a=<id1>&b=<id2>&m365=m365-e5`,
     `- Enterprise RFP / POC Scorecard:   ${SITE_URL}/rfp`,
+    `- Security Stack Overlap Wizard:    ${SITE_URL}/stack`,
+    `- Data Transparency & Trust Center: ${SITE_URL}/trust`,
     "",
     "--------------------------------------------------------------------------------",
     "3. MICROSOFT 365 LICENSING GROUNDING RULES (ANTI-HALLUCINATION)",
