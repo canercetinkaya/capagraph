@@ -19,12 +19,15 @@ import io
 import json
 import re
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.robotparser
 import urllib.request
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -138,6 +141,43 @@ def _classify_http_reason(exc: Exception) -> str:
     return "fetch_error"
 
 
+_HOST_RATE_LOCK = threading.Lock()
+_HOST_LAST_REQUEST_TS: dict[str, float] = {}
+_POLITE_HOST_MIN_INTERVAL_SEC = 1.0
+_MAX_RETRY_AFTER_SEC = 15.0
+
+
+def _wait_polite_host_slot(host: str) -> None:
+    """Enforce polite per-host spacing so parallel workers avoid burst 429 limits."""
+    with _HOST_RATE_LOCK:
+        now = time.monotonic()
+        prev = _HOST_LAST_REQUEST_TS.get(host, 0.0)
+        wait = _POLITE_HOST_MIN_INTERVAL_SEC - (now - prev)
+        if wait > 0:
+            _HOST_LAST_REQUEST_TS[host] = prev + _POLITE_HOST_MIN_INTERVAL_SEC
+        else:
+            _HOST_LAST_REQUEST_TS[host] = now
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _parse_retry_after_seconds(header_val: str | None) -> float:
+    """Parse RFC 9110 Retry-After header (seconds or HTTP-date), capped safely."""
+    if not header_val:
+        return 3.0
+    raw = header_val.strip()
+    if raw.isdigit():
+        return min(float(int(raw)), _MAX_RETRY_AFTER_SEC)
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        delta = (dt - datetime.now(timezone.utc)).total_seconds()
+        return max(1.0, min(delta, _MAX_RETRY_AFTER_SEC))
+    except Exception:
+        return 3.0
+
+
 def _fetch_single_official_source(
     url: str, host_map: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
 ) -> dict[str, Any]:
@@ -154,19 +194,33 @@ def _fetch_single_official_source(
             headers={"User-Agent": "CapagraphBot/1.0 (+https://capagraph.com/bot-policy)"},
         )
         opener = urllib.request.build_opener(OfficialSourceRedirect(host_map, pol))
-        with opener.open(req, timeout=15) as resp:
-            ctype = resp.headers.get_content_type()
-            last_modified = resp.headers.get("Last-Modified", "")
-            is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
-            if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
-                return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
-            max_bytes = 6_000_000 if is_pdf else 3_000_000
-            raw = resp.read(max_bytes + 1)
-            if len(raw) > max_bytes:
-                return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
-            if raw[:2] == b"\x1f\x8b":
-                import gzip
-                raw = gzip.decompress(raw)
+        resp_data = None
+        for attempt in range(2):
+            _wait_polite_host_slot(parsed.netloc)
+            try:
+                with opener.open(req, timeout=15) as resp:
+                    ctype = resp.headers.get_content_type()
+                    last_modified = resp.headers.get("Last-Modified", "")
+                    is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
+                    if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
+                        return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
+                    max_bytes = 6_000_000 if is_pdf else 3_000_000
+                    raw = resp.read(max_bytes + 1)
+                    if len(raw) > max_bytes:
+                        return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
+                    if raw[:2] == b"\x1f\x8b":
+                        import gzip
+                        raw = gzip.decompress(raw)
+                    resp_data = (ctype, last_modified, is_pdf, raw)
+                    break
+            except urllib.error.HTTPError as http_exc:
+                if http_exc.code in (429, 503) and attempt == 0:
+                    delay = _parse_retry_after_seconds(http_exc.headers.get("Retry-After") if http_exc.headers else None)
+                    time.sleep(delay)
+                    continue
+                raise
+        assert resp_data is not None
+        ctype, last_modified, is_pdf, raw = resp_data
 
         raw_html = ""
         pdf_mod_date = ""
