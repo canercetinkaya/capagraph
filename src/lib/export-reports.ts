@@ -4,6 +4,8 @@
  * 2. Boardroom-clean printable Executive Brief (PDF via browser print dialog).
  */
 
+import { showToast } from "@/lib/toast";
+
 function escapeCsvCell(val: unknown): string {
   const str = String(val ?? "").replace(/\r?\n/g, " ").trim();
   if (/[",;\n]/.test(str)) {
@@ -25,12 +27,14 @@ export function downloadCsvReport(
   const blob = new Blob([csvBody], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+  const finalName = filename.endsWith(".csv") ? filename : `${filename}.csv`;
   a.href = url;
-  a.download = filename.endsWith(".csv") ? filename : `${filename}.csv`;
+  a.download = finalName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`CSV indirildi / exported: ${finalName}`);
 }
 
 function escapeHtml(text: string): string {
@@ -66,6 +70,7 @@ export interface PrintableBriefOptions {
 
 export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
   const dateIso = new Date().toISOString().slice(0, 10);
+  const isTr = opts.locale === "tr";
   const kpiHtml = opts.kpis
     .map(
       (k) => `
@@ -114,6 +119,34 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
       background: #FFFFFF;
       font-size: 12px;
       line-height: 1.45;
+    }
+    .no-print {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      font-size: 12px;
+    }
+    .no-print-actions { display: flex; gap: 8px; }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
     }
     .hdr {
       display: flex;
@@ -197,6 +230,7 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
       justify-content: space-between;
     }
     @media print {
+      .no-print { display: none !important; }
       body { padding: 12px 16px; }
       .sec { page-break-inside: auto; }
       tr { page-break-inside: avoid; }
@@ -204,6 +238,13 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
   </style>
 </head>
 <body>
+  <div class="no-print">
+    <span>${isTr ? "Yazdırma penceresinde <strong>PDF olarak kaydet</strong> seçeneğini seçin." : "Choose <strong>Save as PDF</strong> in your browser print dialog."}</span>
+    <div class="no-print-actions">
+      <button type="button" class="btn btn-primary" onclick="window.print()">${isTr ? "PDF Kaydet / Yazdır" : "Save PDF / Print"}</button>
+      <button type="button" class="btn" onclick="window.close()">${isTr ? "Kapat" : "Close"}</button>
+    </div>
+  </div>
   <header class="hdr">
     <div>
       <div class="brand">CAPAGRAPH · ENTERPRISE CAPABILITY GRAPH</div>
@@ -211,33 +252,65 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
       <p class="sub">${escapeHtml(opts.subtitle)}</p>
     </div>
     <div class="meta">
-      ${opts.preparedFor ? `<div><strong>${opts.locale === "tr" ? "Hazırlanan Kurum" : "Prepared For"}:</strong> ${escapeHtml(opts.preparedFor)}</div>` : ""}
-      ${opts.preparedBy ? `<div><strong>${opts.locale === "tr" ? "Hazırlayan" : "Prepared By"}:</strong> ${escapeHtml(opts.preparedBy)}</div>` : ""}
-      <div><strong>${opts.locale === "tr" ? "Tarih" : "Date"}:</strong> ${dateIso}</div>
+      ${opts.preparedFor ? `<div><strong>${isTr ? "Hazırlanan Kurum" : "Prepared For"}:</strong> ${escapeHtml(opts.preparedFor)}</div>` : ""}
+      ${opts.preparedBy ? `<div><strong>${isTr ? "Hazırlayan" : "Prepared By"}:</strong> ${escapeHtml(opts.preparedBy)}</div>` : ""}
+      <div><strong>${isTr ? "Tarih" : "Date"}:</strong> ${dateIso}</div>
       <div>https://capagraph.com</div>
     </div>
   </header>
   <div class="kpi-grid">${kpiHtml}</div>
   ${tablesHtml}
   <footer class="ftr">
-    <span>${escapeHtml(opts.footerNote ?? (opts.locale === "tr" ? "Capagraph bağımsız, resmi kaynak doğrulamalı kurumsal yetenek karşılaştırma raporudur." : "Capagraph independent, source-verified enterprise capability brief."))}</span>
+    <span>${escapeHtml(opts.footerNote ?? (isTr ? "Capagraph bağımsız, resmi kaynak doğrulamalı kurumsal yetenek karşılaştırma raporudur." : "Capagraph independent, source-verified enterprise capability brief."))}</span>
     <span>capagraph.com · ${dateIso}</span>
   </footer>
   <script>
     window.addEventListener("load", function() {
-      setTimeout(function() { window.print(); }, 180);
+      setTimeout(function() { window.print(); }, 220);
     });
   </script>
 </body>
 </html>`;
 
-  const win = window.open("", "_blank", "noopener,noreferrer");
-  if (!win) {
-    // Popup blocked fallback: print current page cleanly
-    window.print();
+  // Primary path: open a Blob HTML document in a new tab (never returns null like noopener+about:blank)
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const blobUrl = URL.createObjectURL(blob);
+  const win = window.open(blobUrl, "_blank");
+
+  if (win) {
+    win.opener = null;
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+    showToast(
+      isTr
+        ? "PDF Yönetici Raporu yeni sekmede açıldı"
+        : "Printable PDF Executive Brief opened in a new tab"
+    );
     return;
   }
-  win.document.open();
-  win.document.write(html);
-  win.document.close();
+
+  // Popup-blocked fallback: print the exact Executive Brief via a hidden iframe (never prints raw app chrome)
+  URL.revokeObjectURL(blobUrl);
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.srcdoc = html;
+  iframe.onload = () => {
+    try {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+    } finally {
+      setTimeout(() => iframe.remove(), 3000);
+    }
+  };
+  document.body.appendChild(iframe);
+  showToast(
+    isTr
+      ? "Yazdırma penceresi (PDF) hazırlanıyor..."
+      : "Preparing PDF print dialog..."
+  );
 }
