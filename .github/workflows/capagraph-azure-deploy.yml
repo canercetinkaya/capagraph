@@ -250,6 +250,7 @@ jobs:
           GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
           ADMIN_DISPATCH_SECRET: ${{ secrets.ADMIN_DISPATCH_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: |
           if [ -n "$POSTGRES_APP_PASSWORD" ]; then
             ENCODED_APP_PASS=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["POSTGRES_APP_PASSWORD"], safe=""))')
@@ -264,6 +265,13 @@ jobs:
               --name "$APP_NAME" \
               --resource-group "$RG_NAME" \
               --secrets "gemini-api-key=${GEMINI_API_KEY}" \
+              --output none
+          fi
+          if [ -n "$GEMINI_API_KEY_2" ]; then
+            az containerapp secret set \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --secrets "gemini-api-key-2=${GEMINI_API_KEY_2}" \
               --output none
           fi
           if [ -n "$GRAPH_TENANT_ID" ] && [ -n "$GRAPH_CLIENT_ID" ] && [ -n "$GRAPH_CLIENT_SECRET" ]; then
@@ -313,11 +321,25 @@ jobs:
               --image "${ACR_SERVER}/capagraph:${IMAGE_TAG}" \
               --output none
           fi
-          if [ -n "$GEMINI_API_KEY" ]; then
+          if [ -n "$GEMINI_API_KEY" ] && [ -n "$GEMINI_API_KEY_2" ]; then
+            az containerapp update \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --set-env-vars \
+                "GEMINI_API_KEY=secretref:gemini-api-key" \
+                "GEMINI_API_KEY_2=secretref:gemini-api-key-2" \
+              --output none
+          elif [ -n "$GEMINI_API_KEY" ]; then
             az containerapp update \
               --name "$APP_NAME" \
               --resource-group "$RG_NAME" \
               --set-env-vars "GEMINI_API_KEY=secretref:gemini-api-key" \
+              --output none
+          elif [ -n "$GEMINI_API_KEY_2" ]; then
+            az containerapp update \
+              --name "$APP_NAME" \
+              --resource-group "$RG_NAME" \
+              --set-env-vars "GEMINI_API_KEY_2=secretref:gemini-api-key-2" \
               --output none
           fi
           echo "Deployed Live URL: $APP_URL"
