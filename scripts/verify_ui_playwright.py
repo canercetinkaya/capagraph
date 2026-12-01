@@ -17,32 +17,44 @@ ROUTES = ["/", "/compare", "/vs", "/rfp", "/planner", "/stack", "/mcp", "/trust"
 def verify(base_url: str) -> int:
     errors: list[str] = []
     with sync_playwright() as p:
-        # Desktop 1440x900 Light + Dark
-        b1 = p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
-        )
+        # Desktop 1440x900 Light + Dark toggle verification
+        launch_args = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+        b1 = p.chromium.launch(headless=True, args=launch_args)
         ctx = b1.new_context(viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(f"desktop pageerror: {e}"))
         page.goto(f"{base_url}/", wait_until="load")
         page.wait_for_timeout(350)
-        page.locator("button.v11-theme-toggle").click()
+        page.locator("button.v11-theme-toggle:not(.v11-cmdk-btn)").click()
         page.wait_for_timeout(250)
         assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+        storage_state = ctx.storage_state()
         page.close()
-
-        for route in ROUTES:
-            p2 = ctx.new_page()
-            p2.on("pageerror", lambda e, r=route: errors.append(f"desktop {r}: {e}"))
-            p2.goto(f"{base_url}{route}", wait_until="load")
-            p2.wait_for_timeout(250)
-            ovf = p2.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-            if ovf > 2:
-                errors.append(f"desktop overflow on {route}: {ovf}px")
-            p2.close()
         ctx.close()
         b1.close()
+
+        # Batch desktop routes (3 per browser instance) to avoid container /dev/shm OOM
+        batch_size = 3
+        for idx in range(0, len(ROUTES), batch_size):
+            batch = ROUTES[idx : idx + batch_size]
+            browser = p.chromium.launch(headless=True, args=launch_args)
+            bctx = browser.new_context(
+                viewport={"width": 1440, "height": 900},
+                storage_state=storage_state,
+            )
+            for route in batch:
+                p2 = bctx.new_page()
+                p2.on("pageerror", lambda e, r=route: errors.append(f"desktop {r}: {e}"))
+                p2.goto(f"{base_url}{route}", wait_until="load")
+                p2.wait_for_timeout(250)
+                ovf = p2.evaluate(
+                    "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+                )
+                if ovf > 2:
+                    errors.append(f"desktop overflow on {route}: {ovf}px")
+                p2.close()
+            bctx.close()
+            browser.close()
 
         # Mobile 390x844 Dark + single-row pill lock
         b2 = p.chromium.launch(
@@ -54,7 +66,7 @@ def verify(base_url: str) -> int:
         mpage.on("pageerror", lambda e: errors.append(f"mobile pageerror: {e}"))
         mpage.goto(f"{base_url}/", wait_until="load")
         mpage.wait_for_timeout(350)
-        mpage.locator("button.v11-theme-toggle").click()
+        mpage.locator("button.v11-theme-toggle:not(.v11-cmdk-btn)").click()
         mpage.wait_for_timeout(250)
         ph = mpage.locator(".v8-pill-nav").bounding_box()["height"]
         ovf = mpage.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
