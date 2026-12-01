@@ -1,5 +1,136 @@
 {
-  "updatedAt": "2026-12-01T11:09:07.435531+00:00",
-  "quarantinedCount": 0,
-  "items": []
+  "updatedAt": "2026-12-01T11:18:32.584681+00:00",
+  "quarantinedCount": 13,
+  "items": [
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/platform/dspm",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 8,
+      "preCriticRejected": 2,
+      "criticReviewed": 6,
+      "criticRejected": 0
+    },
+    {
+      "productId": "glean-work-ai",
+      "officialSourceUrl": "https://www.glean.com/product/overview",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0
+    },
+    {
+      "productId": "spirion-data-classification",
+      "officialSourceUrl": "https://www.archtis.com/wp-content/uploads/2026/09/SOC3Report-archTIS-2026-Final1.pdf",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 3
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/security-awareness-training",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cisco-secure-email",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/cloud-mailbox-defense/secure-email-threat-defense-aag.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/security/amp-endpoints/214849-amp-for-endpoints-mac-connector-os-compa.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/platform/browser-shield",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 1,
+      "criticReviewed": 2,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/platform/identity",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/reports/the-forrester-wave-tm-sensitive-data-discovery-and-classification-solutions-q2-2026",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-DLP-for-Linux",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "extractedClaims": 7,
+      "preCriticRejected": 3,
+      "criticReviewed": 4,
+      "criticRejected": 1
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-DLP-for-Mac-OS-X",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 1
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "officialSourceUrl": "https://www.endpointprotector.com/solutions/enforced-encryption",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 3,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    }
+  ]
 }
