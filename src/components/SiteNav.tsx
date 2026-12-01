@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { TRUST_STATUS } from "@/lib/trust-status";
 import { useLocale } from "@/components/LocaleProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { SUPPORTED_UI_LOCALES, type UiLocale } from "@/lib/i18n";
 import CapagraphLogo from "@/components/CapagraphLogo";
 
@@ -21,6 +22,8 @@ interface SiteNavProps {
  */
 export default function SiteNav({ active, rightSlot }: SiteNavProps) {
   const { uiLocale, setUiLocale, t } = useLocale();
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const trust = TRUST_STATUS;
   const mobileMenuId = useId();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -117,6 +120,69 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
 
         <div className="v8-pill-right">
           {rightSlot}
+          <button
+            type="button"
+            className="v11-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={
+              isDark
+                ? uiLocale === "tr"
+                  ? "Aydınlık temaya geç"
+                  : "Switch to light mode"
+                : uiLocale === "tr"
+                ? "Karanlık temaya geç"
+                : "Switch to dark mode"
+            }
+            title={
+              isDark
+                ? uiLocale === "tr"
+                  ? "Aydınlık tema"
+                  : "Light mode"
+                : uiLocale === "tr"
+                ? "Karanlık tema"
+                : "Dark mode"
+            }
+          >
+            {isDark ? (
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="v11-theme-icon"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            ) : (
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="v11-theme-icon"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            )}
+          </button>
           <label className="v8-lang-wrap" aria-label={t.nav.languageAria}>
             <svg
               width="13"

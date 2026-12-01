@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import CapagraphGuideWidget from "@/components/CapagraphGuideWidget";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import "./globals.css";
+
+const THEME_INIT_SCRIPT = `(function(){try{var k=localStorage.getItem('capagraph-theme');var d=k==='dark'||(k==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
 const ibmPlexSans = IBM_Plex_Sans({
   variable: "--font-sans",
@@ -102,7 +105,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
@@ -110,10 +120,12 @@ export default function RootLayout({
             __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
           }}
         />
-        <LocaleProvider>
-          {children}
-          <CapagraphGuideWidget />
-        </LocaleProvider>
+        <ThemeProvider>
+          <LocaleProvider>
+            {children}
+            <CapagraphGuideWidget />
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
