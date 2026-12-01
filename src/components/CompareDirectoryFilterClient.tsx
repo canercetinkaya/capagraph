@@ -19,6 +19,7 @@ import {
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { getCategorySlug } from "@/lib/seo-hubs";
 import { useLocale } from "@/components/LocaleProvider";
 
 function formatCleanCardTitle(comp: CompetitorProduct): string {
@@ -248,6 +249,13 @@ export default function CompareDirectoryFilterClient() {
                   {CATEGORY_LABELS[catKey][dataLocale]} ({items.length})
                 </h2>
               </div>
+              <Link
+                href={`/compare/category/${getCategorySlug(catKey)}`}
+                className="doc-link"
+                style={{ fontWeight: 600, fontSize: "0.82rem" }}
+              >
+                {dataLocale === "tr" ? "Kategori Rehberi →" : "Category Hub →"}
+              </Link>
             </div>
 
             <div className="preset-strip" style={{ marginBottom: 0 }}>

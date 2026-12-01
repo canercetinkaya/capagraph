@@ -1,44 +1,75 @@
 import type { MetadataRoute } from "next";
-import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import { CAPABILITIES, CATEGORY_LABELS, COMPETITOR_PRODUCTS, type CapabilityCategory } from "@/data/catalog";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { CATEGORY_SEO_SLUGS, SITE_URL } from "@/lib/seo-hubs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://capagraph.com";
-  const lastModified = new Date("2026-11-24T00:00:00Z");
+  const latestDateStr =
+    COMPETITOR_PRODUCTS.map((c) => c.lastVerified)
+      .sort()
+      .reverse()[0] ?? "2026-12-01";
+  const lastModified = new Date(`${latestDateStr}T00:00:00Z`);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: SITE_URL,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/planner`,
+      url: `${SITE_URL}/planner`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/compare`,
+      url: `${SITE_URL}/compare`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.9,
+      priority: 0.95,
     },
     {
-      url: `${baseUrl}/updates`,
+      url: `${SITE_URL}/updates`,
       lastModified,
       changeFrequency: "daily",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
   ];
 
+  const categoryRoutes: MetadataRoute.Sitemap = (
+    Object.keys(CATEGORY_LABELS) as CapabilityCategory[]
+  ).map((cat) => ({
+    url: `${SITE_URL}/compare/category/${CATEGORY_SEO_SLUGS[cat]}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
+  const capabilityRoutes: MetadataRoute.Sitemap = CAPABILITIES.map((cap) => ({
+    url: `${SITE_URL}/capabilities/${cap.id}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   const comparisonRoutes: MetadataRoute.Sitemap = COMPETITOR_PRODUCTS.map((comp) => ({
-    url: `${baseUrl}/compare/${getComparisonSlug(comp)}`,
+    url: `${SITE_URL}/compare/${getComparisonSlug(comp)}`,
     lastModified: new Date(`${comp.lastVerified}T00:00:00Z`),
     changeFrequency: "weekly",
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...comparisonRoutes];
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...capabilityRoutes,
+    ...comparisonRoutes,
+  ];
 }

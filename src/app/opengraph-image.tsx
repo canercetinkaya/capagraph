@@ -125,7 +125,7 @@ export default function OpenGraphImage() {
             }}
           >
             Source-verified capability matrix, 54 official Add-on SKUs, 620 Microsoft
-            Service Plan mappings, and 67 enterprise vendor comparisons.
+            Service Plan mappings, and 80 enterprise vendor comparisons.
           </div>
         </div>
 
@@ -135,7 +135,7 @@ export default function OpenGraphImage() {
             "196 Atomic Capabilities",
             "620 Official SKUs",
             "54 Add-on Rules",
-            "67 Enterprise Vendors",
+            "80 Enterprise Vendors",
           ].map((pill) => (
             <div
               key={pill}

@@ -9,6 +9,7 @@ import {
   getUnverifiedReason,
   type ProductFeatureLevel,
 } from "@/lib/product-feature-evidence";
+import { getCategorySlug, getRelatedCompetitors } from "@/lib/seo-hubs";
 
 interface Props {
   model: ComparisonPageModel;
@@ -19,6 +20,8 @@ export default function CompareDetailView({ model, totalCount }: Props) {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
   const { competitor } = model;
+  const categorySlug = getCategorySlug(competitor.category);
+  const relatedPeers = getRelatedCompetitors(competitor, 6);
   const sourceStatus = getProductSourceStatus(competitor.id);
   const unverifiedReason = getUnverifiedReason(competitor.id);
   const verifiedSubCount = model.relevantSubFeatures.filter(
@@ -49,6 +52,10 @@ export default function CompareDetailView({ model, totalCount }: Props) {
       >
         <Link href="/compare" className="doc-link">
           ← {t.compare.detailBreadcrumb} ({totalCount})
+        </Link>{" "}
+        /{" "}
+        <Link href={`/compare/category/${categorySlug}`} className="doc-link">
+          {isTr ? model.categoryLabelTr : model.categoryLabelEn}
         </Link>{" "}
         /{" "}
         <strong>
@@ -445,6 +452,50 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         ))}
         </div>
       </details>
+
+      {relatedPeers.length > 0 && (
+        <section className="panel" style={{ marginTop: "1rem" }}>
+          <div className="panel-header">
+            <h2 className="panel-title">
+              {isTr
+                ? `Aynı Kategorideki Diğer Çözümler (${model.categoryLabelTr})`
+                : `Other Solutions in ${model.categoryLabelEn}`}
+            </h2>
+            <Link
+              href={`/compare/category/${categorySlug}`}
+              className="doc-link"
+              style={{ fontWeight: 600 }}
+            >
+              {isTr ? "Tüm Kategori Rehberi →" : "Full Category Guide →"}
+            </Link>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "0.5rem",
+            }}
+          >
+            {relatedPeers.map((peer) => (
+              <Link
+                key={peer.competitor.id}
+                href={`/compare/${peer.slug}`}
+                className="v3-pill"
+                style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+              >
+                <span>{peer.competitor.productName.split("(")[0].trim()}</span>
+                <span className={`v9-comp-pct tier-${peer.tier}`}>
+                  {peer.verifiedCount === 0 && peer.isRestricted
+                    ? isTr
+                      ? "Kısıtlı"
+                      : "Restricted"
+                    : `${peer.pct}%`}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <footer
         style={{

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -17,14 +18,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const PRODUCT_COUNT = COMPETITOR_PRODUCTS.length;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://capagraph.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
     template: "%s | Capagraph",
   },
-  description:
-    "Independent, source-verified capability graph, 54 official Add-on eligibility rules, 620 Microsoft SKU Service Plan mappings, and 67 enterprise software comparisons (capagraph.com).",
+  description: `Independent, source-verified capability graph, 54 official Add-on eligibility rules, 620 Microsoft SKU Service Plan mappings, and ${PRODUCT_COUNT} enterprise software comparisons (EDR, Email Security, DLP, DSPM, Zero Trust, Backup).`,
+  keywords: [
+    "Microsoft 365 licensing matrix",
+    "Microsoft 365 E3 vs E5",
+    "Microsoft Purview DLP vs Forcepoint Symantec Spirion Cyera",
+    "Microsoft Defender for Endpoint vs CrowdStrike SentinelOne",
+    "Microsoft Defender for Office 365 vs Proofpoint Mimecast FortiMail",
+    "Microsoft Entra ID vs Okta Zscaler Prisma Access",
+    "Microsoft Intune vs Jamf Workspace ONE",
+    "Microsoft 365 Service Plan GUID",
+    "Enterprise Capability Graph",
+    "Capagraph",
+  ],
   applicationName: "Capagraph",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -36,14 +53,12 @@ export const metadata: Metadata = {
     url: "https://capagraph.com",
     siteName: "Capagraph",
     title: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
-    description:
-      "Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, 620 Service Plan mappings, and 67 enterprise vendor comparisons.",
+    description: `Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, 620 Service Plan mappings, and ${PRODUCT_COUNT} enterprise vendor comparisons.`,
   },
   twitter: {
     card: "summary_large_image",
     title: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
-    description:
-      "Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, and 67 enterprise vendor comparisons.",
+    description: `Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, and ${PRODUCT_COUNT} enterprise vendor comparisons.`,
   },
 };
 
@@ -68,6 +83,14 @@ const ORGANIZATION_JSON_LD = {
       url: "https://capagraph.com",
       name: "Capagraph",
       publisher: { "@id": "https://capagraph.com/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: "https://capagraph.com/compare?q={search_term_string}",
+        },
+        "query-input": "required name=search_term_string",
+      },
     },
   ],
 };

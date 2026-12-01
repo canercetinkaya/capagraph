@@ -97,6 +97,14 @@ export function buildComparisonModelBySlug(slug: string) {
   const featured = relevantSubFeatures.find((row) => row.competitorFact && row.competitorLevel !== "unverified")
     ?? relevantSubFeatures.find((row) => row.competitorFact);
   const fact = featured?.competitorFact;
+  const spCodes = [
+    ...new Set(
+      relevantSubFeatures
+        .map((sf) => sf.servicePlanCode)
+        .filter((c): c is string => Boolean(c))
+    ),
+  ].slice(0, 6);
+
   const faqItems: { question: LocalizedText; answer: LocalizedText; source?: string }[] = [
     {
       question: {
@@ -125,6 +133,32 @@ export function buildComparisonModelBySlug(slug: string) {
       },
       source: counterpart?.officialDocUrl,
     },
+    {
+      question: {
+        en: "Does " + comp.productName + " replace Microsoft 365 or work alongside it?",
+        tr: comp.productName + " Microsoft 365’in yerini mi alır yoksa birlikte mi çalışır?",
+      },
+      answer: {
+        en: comp.productName + " is classified as " + RELATIONSHIP_LABELS[comp.relationship].en + " in " + CATEGORY_LABELS[comp.category].en + ". " + comp.summary.en,
+        tr: comp.productName + ", " + CATEGORY_LABELS[comp.category].tr + " kategorisinde \"" + RELATIONSHIP_LABELS[comp.relationship].tr + "\" olarak sınıflandırılır. " + comp.summary.tr,
+      },
+      source: comp.officialUrl,
+    },
+    ...(spCodes.length > 0
+      ? [
+          {
+            question: {
+              en: "Which Microsoft 365 Service Plan codes overlap with " + comp.productName + "?",
+              tr: comp.productName + " ile çakışan Microsoft 365 Service Plan kodları hangileridir?",
+            },
+            answer: {
+              en: "Mapped official Microsoft Service Plan string IDs for this comparison include: " + spCodes.join(", ") + ".",
+              tr: "Bu karşılaştırmada eşlenen resmi Microsoft Service Plan kodları: " + spCodes.join(", ") + ".",
+            },
+            source: counterpart?.officialDocUrl,
+          },
+        ]
+      : []),
   ];
 
   return {

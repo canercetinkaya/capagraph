@@ -10,10 +10,19 @@ import roadmapSnapshot from "../../../db/microsoft_roadmap_snapshot.json";
 import watchlistSnapshot from "../../../db/official_watchlist_snapshot.json";
 
 export const metadata: Metadata = {
-  title:
-    "Official Source Verification, 620 Microsoft SKU Dictionary & Live M365 Roadmap | Capagraph",
+  title: "Official Source Verification, 620 Microsoft SKU Dictionary & Live M365 Roadmap",
   description:
-    "Daily verified official Microsoft 365 service descriptions, 620 official SKUs and 796 Service Plan GUIDs, 2,400+ live Microsoft 365 Roadmap features, and 67 enterprise vendor watchlists.",
+    "Daily verified official Microsoft 365 service descriptions, 620 official SKUs and 796 Service Plan GUIDs, 2,400+ live Microsoft 365 Roadmap features, and 80 enterprise vendor watchlists.",
+  alternates: {
+    canonical: "/updates",
+  },
+  openGraph: {
+    title: "Official Source Verification, 620 Microsoft SKUs & Live M365 Roadmap",
+    description:
+      "Track daily verified Microsoft 365 SKUs, Service Plan GUIDs, Roadmap updates, and 80 enterprise vendor documentation watchlists.",
+    url: "/updates",
+    type: "website",
+  },
 };
 
 export default async function OfficialUpdatesPage() {
