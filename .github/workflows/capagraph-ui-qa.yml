@@ -1,6 +1,11 @@
 name: Capagraph Playwright UI & Dark Mode QA
 
 on:
+  pull_request:
+    paths:
+      - "src/components/**"
+      - "src/app/**"
+      - "scripts/verify_ui_playwright.py"
   workflow_dispatch:
   schedule:
     # Weekly Sunday 05:00 UTC automated Desktop + Mobile Light/Dark visual regression gate
@@ -41,11 +46,22 @@ jobs:
 
       - name: Run Automated Playwright UI & Overflow Gate
         run: |
-          npx next start -p 3199 > /tmp/next_ci_qa.log 2>&1 &
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          PORT=3199 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/next_ci_qa.log 2>&1 &
           SRV_PID=$!
           trap 'kill $SRV_PID 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
             if curl -s -o /dev/null http://127.0.0.1:3199/; then break; fi
             sleep 0.5
           done
-          python3 scripts/verify_ui_playwright.py --base-url http://127.0.0.1:3199
+          python3 scripts/verify_ui_playwright.py --base-url http://127.0.0.1:3199 --screenshots-dir /tmp/capagraph-ui-qa
+
+      - name: Upload Visual Regression Screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: capagraph-ui-qa-screenshots
+          path: /tmp/capagraph-ui-qa
+          retention-days: 14
+          if-no-files-found: ignore

@@ -6,6 +6,7 @@ import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
 import EmbedCodeButton from "@/components/EmbedCodeButton";
 import CopyMarkdownButton from "@/components/CopyMarkdownButton";
+import EvidencePopover from "@/components/EvidencePopover";
 import {
   getProductSourceStatus,
   getUnverifiedReason,
@@ -197,14 +198,14 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                 padding: "0.65rem 0.9rem",
                 marginBottom: "0.85rem",
                 borderRadius: "8px",
-                background: "hsl(39, 70%, 96%)",
-                border: "1px solid hsl(39, 55%, 82%)",
+                background: "var(--bg-subtle)",
+                border: "1px solid var(--border-strong)",
                 fontSize: "0.82rem",
-                color: "hsl(30, 35%, 26%)",
+                color: "var(--ink-secondary)",
                 lineHeight: 1.5,
               }}
             >
-              <strong>
+              <strong style={{ color: "var(--ink-primary)" }}>
                 {isTr
                   ? "Üretici bot erişimini kısıtlıyor"
                   : "Publisher restricts bot access"}
@@ -230,10 +231,10 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                 padding: "0.5rem 0.85rem",
                 marginBottom: "0.85rem",
                 borderRadius: "8px",
-                background: "hsl(214, 65%, 97%)",
-                border: "1px solid hsl(214, 45%, 86%)",
+                background: "var(--accent-soft)",
+                border: "1px solid var(--border-subtle)",
                 fontSize: "0.8rem",
-                color: "hsl(217, 33%, 25%)",
+                color: "var(--ink-secondary)",
               }}
             >
               {isTr
@@ -301,44 +302,46 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                             {isTr ? sf.nameTr : sf.nameEn}
                           </strong>
                         </td>
-                        <td style={{ background: "hsla(36, 86%, 96%, 0.55)" }}>
-                          <span
-                            className={`status-tag ${sf.competitorLevel}`}
-                            title={
-                              sf.competitorLevel === "unverified"
-                                ? isTr
-                                  ? unverifiedReason.detailTr
-                                  : unverifiedReason.detailEn
-                                : undefined
-                            }
-                          >
-                            {formatBadge(sf.competitorLevel, true)}
-                          </span>
+                        <td style={{ background: "var(--bg-subtle)" }}>
+                          <div>
+                            <span
+                              className={`status-tag ${sf.competitorLevel}`}
+                              title={
+                                sf.competitorLevel === "unverified"
+                                  ? isTr
+                                    ? unverifiedReason.detailTr
+                                    : unverifiedReason.detailEn
+                                  : undefined
+                              }
+                            >
+                              {formatBadge(sf.competitorLevel, true)}
+                            </span>
+                          </div>
                           {!sf.competitorFact && sf.competitorLevel === "unverified" && (
-                            <details className="v9-disclosure">
-                              <summary className="v9-disclosure-summary is-muted">
-                                {isTr ? "Neden?" : "Why?"}
-                              </summary>
-                              <div className="v9-disclosure-body">
-                                {isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
-                              </div>
-                            </details>
+                            <EvidencePopover
+                              triggerLabel={isTr ? "Neden?" : "Why?"}
+                              title={isTr ? "Doğrulama Durumu" : "Verification Status"}
+                              summary={isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
+                              sourceUrl={competitor.officialUrl}
+                              sourceLabel={competitor.vendor}
+                              muted
+                              closeLabel={isTr ? "Kapat" : "Close"}
+                            />
                           )}
                           {sf.competitorFact && (
-                            <details className="v9-disclosure">
-                              <summary className="v9-disclosure-summary">
-                                {isTr ? "Kanıt & Kaynak" : "Evidence"}
-                              </summary>
-                              <div className="v9-disclosure-body">
-                                {isTr ? sf.competitorFact.factSummaryTr : sf.competitorFact.factSummaryEn}
-                                {" "}
-                                <a href={sf.competitorFact.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="doc-link">
-                                  {t.compare.evidenceSource} ↗
-                                </a>
-                                {" "}
-                                <time dateTime={sf.competitorFact.verifiedAt}>{sf.competitorFact.verifiedAt.slice(0, 10)}</time>
-                              </div>
-                            </details>
+                            <EvidencePopover
+                              triggerLabel={isTr ? "Kanıt & Kaynak" : "Evidence"}
+                              title={`${competitor.vendor} · ${isTr ? sf.nameTr : sf.nameEn}`}
+                              summary={
+                                isTr
+                                  ? sf.competitorFact.factSummaryTr
+                                  : sf.competitorFact.factSummaryEn
+                              }
+                              sourceUrl={sf.competitorFact.officialSourceUrl}
+                              sourceLabel={t.compare.evidenceSource}
+                              verifiedDate={sf.competitorFact.verifiedAt}
+                              closeLabel={isTr ? "Kapat" : "Close"}
+                            />
                           )}
                         </td>
                         <td>

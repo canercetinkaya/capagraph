@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { CornerDownLeft, Search } from "lucide-react";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -59,6 +60,10 @@ export default function CommandPalette() {
   }, [open]);
 
   const allItems = useMemo<PaletteItem[]>(() => {
+    const productCount = COMPETITOR_PRODUCTS.length;
+    const categoryKeys = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
+    const capabilityCount = CAPABILITIES.length;
+
     const tools: PaletteItem[] = [
       {
         id: "tool-matrix",
@@ -128,27 +133,25 @@ export default function CommandPalette() {
 
     const products: PaletteItem[] = COMPETITOR_PRODUCTS.map((c) => ({
       id: `prod-${c.id}`,
-      group: isTr ? "Ürün Karşılaştırmaları (80)" : "Vendor Comparisons (80)",
+      group: isTr ? `Ürün Karşılaştırmaları (${productCount})` : `Vendor Comparisons (${productCount})`,
       label: c.productName,
       sub: `${c.vendor} · ${CATEGORY_LABELS[c.category][dataLocale]}`,
       href: `/compare/${getComparisonSlug(c)}`,
       keywords: `${c.id} ${c.vendor} ${c.productName} ${CATEGORY_LABELS[c.category].en} ${CATEGORY_LABELS[c.category].tr}`,
     }));
 
-    const categories: PaletteItem[] = (Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map(
-      (cat) => ({
-        id: `cat-${cat}`,
-        group: isTr ? "Kategoriler (10)" : "Categories (10)",
-        label: CATEGORY_LABELS[cat][dataLocale],
-        sub: `/compare/category/${CATEGORY_SEO_SLUGS[cat]}`,
-        href: `/compare/category/${CATEGORY_SEO_SLUGS[cat]}`,
-        keywords: `${cat} ${CATEGORY_LABELS[cat].en} ${CATEGORY_LABELS[cat].tr}`,
-      })
-    );
+    const categories: PaletteItem[] = categoryKeys.map((cat) => ({
+      id: `cat-${cat}`,
+      group: isTr ? `Kategoriler (${categoryKeys.length})` : `Categories (${categoryKeys.length})`,
+      label: CATEGORY_LABELS[cat][dataLocale],
+      sub: `/compare/category/${CATEGORY_SEO_SLUGS[cat]}`,
+      href: `/compare/category/${CATEGORY_SEO_SLUGS[cat]}`,
+      keywords: `${cat} ${CATEGORY_LABELS[cat].en} ${CATEGORY_LABELS[cat].tr}`,
+    }));
 
     const caps: PaletteItem[] = CAPABILITIES.map((cap) => ({
       id: `cap-${cap.id}`,
-      group: isTr ? "M365 Yetenek Rehberleri (15)" : "M365 Capability Guides (15)",
+      group: isTr ? `M365 Yetenek Rehberleri (${capabilityCount})` : `M365 Capability Guides (${capabilityCount})`,
       label: cap.name[dataLocale],
       sub: `/capabilities/${cap.id}`,
       href: `/capabilities/${cap.id}`,
@@ -220,9 +223,7 @@ export default function CommandPalette() {
             borderBottom: "1px solid var(--border-subtle)",
           }}
         >
-          <span style={{ color: "var(--ink-muted)", fontSize: "0.95rem" }} aria-hidden="true">
-            ⌕
-          </span>
+          <Search size={15} strokeWidth={2} style={{ color: "var(--ink-muted)", flexShrink: 0 }} aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -245,8 +246,8 @@ export default function CommandPalette() {
             }}
             placeholder={
               isTr
-                ? "Ürün, yetenek, kategori veya araç ara (CrowdStrike, DLP, MCP, Stack)..."
-                : "Search 80 products, 15 capabilities, or tools (CrowdStrike, DLP, MCP, Stack)..."
+                ? `Ürün (${COMPETITOR_PRODUCTS.length}), yetenek (${CAPABILITIES.length}), kategori veya araç ara (CrowdStrike, DLP, MCP, Stack)...`
+                : `Search ${COMPETITOR_PRODUCTS.length} products, ${CAPABILITIES.length} capabilities, or tools (CrowdStrike, DLP, MCP, Stack)...`
             }
             style={{
               flex: 1,
@@ -311,12 +312,16 @@ export default function CommandPalette() {
                   <span
                     style={{
                       flexShrink: 0,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.3rem",
                       fontSize: "0.68rem",
                       fontWeight: 600,
                       color: active ? "var(--accent-ink)" : "var(--ink-muted)",
                     }}
                   >
-                    {item.group} ↵
+                    <span>{item.group}</span>
+                    <CornerDownLeft size={11} strokeWidth={2} aria-hidden="true" />
                   </span>
                 </button>
               );

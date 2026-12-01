@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { showToast } from "@/lib/toast";
 
 interface CopyMarkdownButtonProps {
@@ -38,7 +39,7 @@ export default function CopyMarkdownButton({
     <button
       type="button"
       className="v3-pill"
-      style={{ cursor: "pointer" }}
+      style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
       onClick={handleCopy}
       title={
         isTr
@@ -46,13 +47,20 @@ export default function CopyMarkdownButton({
           : "Copy verified comparison table & official citations as Markdown for ChatGPT, Claude, or Copilot"
       }
     >
-      {copied
-        ? isTr
-          ? "✓ Markdown Kopyalandı"
-          : "✓ Markdown Copied"
-        : isTr
-        ? labelTr
-        : labelEn}
+      {copied ? (
+        <Check size={13} strokeWidth={2.2} aria-hidden="true" />
+      ) : (
+        <Copy size={13} strokeWidth={2} aria-hidden="true" />
+      )}
+      <span>
+        {copied
+          ? isTr
+            ? "Markdown Kopyalandı"
+            : "Markdown Copied"
+          : isTr
+          ? labelTr
+          : labelEn}
+      </span>
     </button>
   );
 }
