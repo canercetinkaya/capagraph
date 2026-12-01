@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
   CAPABILITIES,
@@ -9,12 +10,14 @@ import {
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { CATEGORY_SEO_SLUGS } from "@/lib/seo-hubs";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
 
 const MAX_QUERIES_PER_DAY = 5;
 const COOKIE_NAME = "capagraph_guide_q";
 
-// In-memory IP daily quota map (paired with HttpOnly cookie for dual-layer protection)
+// In-memory IP daily quota map (fallback when PostgreSQL is unavailable; paired with HttpOnly cookie)
 const ipQuotaMap = new Map<string, { day: string; count: number }>();
+let quotaTableInitialized = false;
 
 function getTodayUtc(): string {
   return new Date().toISOString().slice(0, 10);
@@ -24,6 +27,72 @@ function getClientIp(req: NextRequest): string {
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
   return req.headers.get("x-real-ip") || "unknown";
+}
+
+function hashClientIp(ip: string): string {
+  return crypto.createHash("sha256").update(`capagraph-guide:${ip}`).digest("hex").slice(0, 32);
+}
+
+async function ensureQuotaTable(): Promise<boolean> {
+  if (!isPostgresConfigured()) return false;
+  if (quotaTableInitialized) return true;
+  try {
+    await queryGraphDb(`
+      CREATE TABLE IF NOT EXISTS guide_chat_quota (
+        ip_hash TEXT NOT NULL,
+        quota_day TEXT NOT NULL,
+        query_count INT NOT NULL DEFAULT 0,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (ip_hash, quota_day)
+      )
+    `);
+    quotaTableInitialized = true;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function readDailyQuota(
+  ip: string,
+  today: string,
+  cookieCount: number
+): Promise<{ used: number; storage: "postgres" | "memory" }> {
+  const memEntry = ipQuotaMap.get(ip);
+  const memCount = memEntry && memEntry.day === today ? memEntry.count : 0;
+
+  if (await ensureQuotaTable()) {
+    try {
+      const ipHash = hashClientIp(ip);
+      const res = await queryGraphDb<{ query_count: number }>(
+        "SELECT query_count FROM guide_chat_quota WHERE ip_hash = $1 AND quota_day = $2",
+        [ipHash, today]
+      );
+      const dbCount = Number(res.rows[0]?.query_count ?? 0);
+      return { used: Math.max(dbCount, memCount, cookieCount), storage: "postgres" };
+    } catch {
+      // Fall through to memory + cookie
+    }
+  }
+  return { used: Math.max(memCount, cookieCount), storage: "memory" };
+}
+
+async function recordDailyQuota(ip: string, today: string, nextUsed: number): Promise<void> {
+  ipQuotaMap.set(ip, { day: today, count: nextUsed });
+  if (await ensureQuotaTable()) {
+    try {
+      const ipHash = hashClientIp(ip);
+      await queryGraphDb(
+        `INSERT INTO guide_chat_quota (ip_hash, quota_day, query_count, updated_at)
+         VALUES ($1, $2, $3, NOW())
+         ON CONFLICT (ip_hash, quota_day)
+         DO UPDATE SET query_count = GREATEST(guide_chat_quota.query_count + 1, $3), updated_at = NOW()`,
+        [ipHash, today, nextUsed]
+      );
+    } catch {
+      // Keep memory + cookie fallback seamlessly
+    }
+  }
 }
 
 function parseCookieCount(req: NextRequest, today: string): number {
@@ -262,10 +331,8 @@ async function askGeminiFullCatalog(
 export async function GET(req: NextRequest) {
   const today = getTodayUtc();
   const ip = getClientIp(req);
-  const ipEntry = ipQuotaMap.get(ip);
-  const ipCount = ipEntry && ipEntry.day === today ? ipEntry.count : 0;
   const cookieCount = parseCookieCount(req, today);
-  const used = Math.max(ipCount, cookieCount);
+  const { used, storage } = await readDailyQuota(ip, today, cookieCount);
   const geminiKeysCount = getGeminiApiKeys().length;
   return NextResponse.json({
     limit: MAX_QUERIES_PER_DAY,
@@ -273,6 +340,7 @@ export async function GET(req: NextRequest) {
     remaining: Math.max(0, MAX_QUERIES_PER_DAY - used),
     geminiConfigured: geminiKeysCount > 0,
     geminiKeysCount,
+    quotaStorage: storage,
   });
 }
 
@@ -291,10 +359,8 @@ export async function POST(req: NextRequest) {
 
     const today = getTodayUtc();
     const ip = getClientIp(req);
-    const ipEntry = ipQuotaMap.get(ip);
-    const ipCount = ipEntry && ipEntry.day === today ? ipEntry.count : 0;
     const cookieCount = parseCookieCount(req, today);
-    const used = Math.max(ipCount, cookieCount);
+    const { used } = await readDailyQuota(ip, today, cookieCount);
 
     if (used >= MAX_QUERIES_PER_DAY) {
       return NextResponse.json(
@@ -346,7 +412,7 @@ export async function POST(req: NextRequest) {
     }
 
     const nextUsed = used + 1;
-    ipQuotaMap.set(ip, { day: today, count: nextUsed });
+    await recordDailyQuota(ip, today, nextUsed);
 
     const defaultLinks: GuideLink[] = [
       { label: locale === "tr" ? "80 Ürün Karşılaştırma" : "80 Comparisons", href: "/compare" },
