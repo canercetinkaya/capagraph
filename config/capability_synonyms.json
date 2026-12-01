@@ -433,6 +433,58 @@
     "bi_lowcode_automation.lowcode_rpa.process_task_mining": {
       "concept": "Process Mining and Task Mining analyzing system event logs and user workflows to discover bottlenecks and automation opportunities",
       "aliases": ["Process Mining", "Task Mining", "process intelligence", "workflow discovery", "bottleneck analysis"]
+    },
+    "data_security.cloud_dlp.genai_browser_prompt_dlp": {
+      "concept": "Inline browser or SSE data loss prevention inspecting and blocking sensitive PII, source code, or confidential text pasted or uploaded into third-party GenAI web applications such as ChatGPT, Claude, or Gemini",
+      "aliases": ["GenAI DLP", "ChatGPT DLP", "AI prompt inspection", "Shadow AI data protection", "browser GenAI upload block", "LLM prompt DLP", "AI browser guardrails"]
+    },
+    "data_security.information_protection_mpip.non_office_cad_archive_labeling": {
+      "concept": "Persistent data classification, custom metadata tagging, and visual marking across non-Office file formats including CAD drawings, ZIP/RAR archives, PDFs, source code, and engineering files",
+      "aliases": ["CAD classification", "non-Office file classification", "metadata tagging", "visual marking header footer", "archive classification", "persistent file classification"]
+    },
+    "data_security.insider_risk_dspm.data_lineage_shadow_copies": {
+      "concept": "DSPM data lineage tracking, shadow data discovery, duplicate sensitive copy identification, and automated stale/overexposed data remediation across cloud and SaaS repositories",
+      "aliases": ["data lineage", "shadow data discovery", "stale data remediation", "ROT data cleanup", "sensitive data flow mapping", "DSPM remediation"]
+    },
+    "endpoint_security.epp_prevention.firmware_bios_kernel_integrity": {
+      "concept": "Hardware-level BIOS, UEFI firmware tamper detection, Secure Boot attestation, and kernel-mode rootkit integrity protection on endpoints",
+      "aliases": ["BIOS firmware protection", "UEFI rootkit detection", "kernel integrity", "hardware-enforced protection", "firmware attack surface"]
+    },
+    "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr": {
+      "concept": "Cloud Workload Protection Platform (CWPP) providing runtime threat detection, container/Kubernetes security, and cloud VM EDR across AWS, Azure, and GCP",
+      "aliases": ["CWPP", "container security", "Kubernetes runtime protection", "cloud workload protection", "cloud EDR", "CWP"]
+    },
+    "endpoint_security.edr_xdr_hunting.ot_iot_network_sensor": {
+      "concept": "Passive or agentless Operational Technology (OT), IoT, SCADA, and unmanaged industrial network asset discovery and anomaly threat detection",
+      "aliases": ["OT security", "IoT threat detection", "ICS SCADA monitoring", "industrial network sensor", "unmanaged IoT security"]
+    },
+    "endpoint_security.vulnerability_exposure.automated_patch_remediation": {
+      "concept": "Automated vulnerability patch deployment or host-based virtual patching (IPS / exploit shielding) remediating CVEs without waiting for OS patch windows",
+      "aliases": ["virtual patching", "automated patch remediation", "host IPS shielding", "vulnerability auto-remediation", "exploit shield patching"]
+    },
+    "email_collab_security.inbound_phish_malware.vendor_supply_chain_compromise": {
+      "concept": "Behavioral AI detection of Vendor Email Compromise (VEC), compromised third-party supplier accounts, and fraudulent invoice or wire-transfer requests",
+      "aliases": ["Vendor Email Compromise", "VEC", "supply chain email attack", "compromised vendor detection", "invoice fraud detection", "account takeover email"]
+    },
+    "email_collab_security.email_secops_training.email_continuity_spooling": {
+      "concept": "Independent cloud email continuity spooling and emergency webmail inbox keeping business email operational during Exchange Online or primary mail server outages",
+      "aliases": ["email continuity", "emergency inbox", "mail spooling", "outage resilience", "disaster recovery webmail", "always-on email"]
+    },
+    "email_collab_security.email_secops_training.outbound_email_encryption_smime": {
+      "concept": "Policy-driven outbound email encryption using S/MIME, forced TLS, or secure web portal delivery for regulated external communications",
+      "aliases": ["email encryption", "S/MIME encryption", "Identity-Based Encryption", "IBE", "secure email portal", "outbound TLS enforcement"]
+    },
+    "identity_zero_trust.workforce_iam_ca.b2c_customer_external_ciam": {
+      "concept": "Customer Identity and Access Management (CIAM / B2C) providing branded external user registration, social login, MFA, and API authentication at consumer scale",
+      "aliases": ["CIAM", "Customer Identity", "B2C authentication", "external identity", "consumer SSO", "Auth0"]
+    },
+    "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi": {
+      "concept": "Remote Browser Isolation (RBI) executing untrusted web pages, risky links, or unmanaged BYOD SaaS sessions inside disposable cloud containers",
+      "aliases": ["Remote Browser Isolation", "RBI", "browser isolation", "clientless web isolation", "zero trust browsing"]
+    },
+    "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export": {
+      "concept": "Cross-tenant Microsoft 365 restore and off-platform data portability exporting backed-up mailboxes, files, and sites to PST, EML, or ZIP formats",
+      "aliases": ["PST export", "cross-tenant restore", "off-platform export", "backup data portability", "export mailbox to PST", "ZIP export"]
     }
   }
 }

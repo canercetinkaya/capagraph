@@ -30,6 +30,7 @@ ONTOLOGY_SPEC = [
                     ("named_entities_builtin", "Hazır Ülke/Regülasyon Kimlik & Finansal Şablonları", "Prebuilt Global PII/Financial Named Entities", ["MIP_S_CLP1"]),
                     ("document_fingerprinting", "Form Şablonu Belge Parmak İzi Eşleştirme", "Structured Form Document Fingerprinting", ["MIP_S_CLP1"]),
                     ("adaptive_policy_scopes", "Kullanıcı Özniteliğine Göre Dinamik Politika Kapsamı", "Attribute-Driven Adaptive Policy Scopes", ["MIP_S_CLP2"]),
+                    ("genai_browser_prompt_dlp", "Tarayıcı Üzerinden 3. Parti GenAI (ChatGPT/Claude) Prompt & Yükleme DLP", "Inline Browser GenAI Prompt & Upload DLP", ["MICROSOFTENDPOINTDLP"]),
                 ],
             },
             {
@@ -72,6 +73,7 @@ ONTOLOGY_SPEC = [
                     ("pdf_native_label_encryption", "PDF Dosyalarında Yerel ISO Standartlı Etiket Şifrelemesi", "Native PDF Sensitivity Label Encryption", ["MIP_S_CLP1"]),
                     ("teams_site_container_labels", "Teams Ekibi ve SharePoint Sitesi Düzeyinde Kapsayıcı Etiketi", "Teams & SharePoint Container-Level Labels", ["MIP_S_CLP1"]),
                     ("double_key_byok", "Çift Anahtarlı Şifreleme (DKE) & Müşteri Anahtarı (Customer Key)", "Double Key Encryption (DKE) & Customer Key", ["CUSTOMER_KEY"]),
+                    ("non_office_cad_archive_labeling", "Office Dışı (CAD, Arşiv, Kaynak Kod) Dosya Sınıflandırma & Özel Üst Veri Etiketi", "Non-Office, CAD, Archive & Custom Metadata Classification", []),
                 ],
             },
             {
@@ -84,6 +86,7 @@ ONTOLOGY_SPEC = [
                     ("adaptive_protection_dlp", "Kullanıcı Riskine Göre Dinamik DLP Sıkılaştırma", "Adaptive Protection Risk-Driven DLP", ["INSIDER_RISK"]),
                     ("communication_compliance", "İletişim Uyumluluğu (Taciz, Çıkar Çatışması, Regülasyon)", "Communication Compliance Policy Monitoring", ["COMMUNICATIONS_COMPLIANCE"]),
                     ("multicloud_dspm_discovery", "Çoklu Bulut (AWS/GCP/Azure/SaaS) Ajansız DSPM", "Agentless Multi-Cloud Data Posture (DSPM)", []),
+                    ("data_lineage_shadow_copies", "Veri Soy Ağacı (Lineage), Gölge Kopya & Bayat Veri Temizliği (DSPM)", "Data Lineage, Shadow Copy & Stale Data Remediation", []),
                 ],
             },
         ],
@@ -138,6 +141,7 @@ ONTOLOGY_SPEC = [
                     ("usb_device_control_allowlist", "Seri Numarası / Üretici Bazlı USB Cihaz Kontrolü", "Granular Hardware-ID USB Device Control", ["MDE_LITE"]),
                     ("tamper_protection_anti_uninstall", "Yerel Yönetici Tarafından Kapatılmayı Önleme (Tamper Protection)", "Anti-Tamper & Sensor Uninstall Protection", ["MDE_LITE"]),
                     ("automated_ransomware_rollback", "Fidye Yazılımı Şifrelemesini Otomatik Geri Alma (Rollback)", "Autonomous OS/VSS Ransomware Rollback", []),
+                    ("firmware_bios_kernel_integrity", "Donanım Firmware / BIOS Bütünlüğü & Çekirdek Koruması", "Hardware Firmware/BIOS & Kernel Integrity Protection", ["MDE_LITE", "WINDEFATP"]),
                 ],
             },
             {
@@ -157,6 +161,8 @@ ONTOLOGY_SPEC = [
                     ("automatic_attack_disruption", "Aktif Fidye/Yanal Hareket Saldırısında Kullanıcıyı ve Cihazı Otomatik Kilitleme", "XDR Automatic In-Progress Attack Disruption", ["MTP"]),
                     ("managed_mdr_overwatch", "7/24 Yönetilen Tehdit Avcılığı (MDR) Servis Seçeneği", "24/7 Managed Detection & Response (MDR)", []),
                     ("siem_native_streaming_connector", "SIEM (Sentinel / Splunk) Ham Telemetri Akış Konnektörü", "Native Raw Telemetry SIEM Connector", ["WINDEFATP"]),
+                    ("cloud_workload_container_edr", "Konteyner, Kubernetes & Bulut İş Yükü Çalışma Zamanı Koruması (CWPP)", "Container, Kubernetes & Cloud Workload Protection (CWPP)", []),
+                    ("ot_iot_network_sensor", "OT / IoT & Endüstriyel Ağ Varlığı Tehdit Tespiti", "OT / IoT & Industrial Network Asset Threat Detection", []),
                 ],
             },
             {
@@ -167,6 +173,7 @@ ONTOLOGY_SPEC = [
                     ("security_baseline_cis_benchmark", "CIS / Güvenlik Sıkılaştırma Konfigürasyon Denetimi", "CIS & OS Security Configuration Baselines", ["TVM_PREMIUM"]),
                     ("certificate_browser_ext_inventory", "Süresi Dolan Sertifika ve Riskli Tarayıcı Eklentisi Envanteri", "Certificate & Browser Extension Risk Inventory", ["TVM_PREMIUM"]),
                     ("attack_path_chokepoint", "Saldırı Yolu (Attack Path) & Kritik Düğüm Analizi", "Attack Path & Blast-Radius Modeling", ["MTP"]),
+                    ("automated_patch_remediation", "Otomatik Zafiyet Yamalama & Sanal Yama (Virtual Patching / IPS)", "Automated Vulnerability Patching & Virtual Patching (IPS)", []),
                 ],
             },
         ],
@@ -187,6 +194,7 @@ ONTOLOGY_SPEC = [
                     ("qr_code_quishing_detection", "Görsel İçi QR Kod (Quishing) Kimlik Avı Analizi", "Embedded QR Code Phishing Inspection", ["ATP_ENTERPRISE"]),
                     ("zero_hour_auto_purge", "Teslim Edilmiş Zararlı İletileri Geri Çekme (ZAP)", "Post-Delivery Zero-Hour Auto Purge (ZAP)", ["ATP_ENTERPRISE"]),
                     ("api_inline_deployment_modes", "MX Ağ Geçidi (SEG) veya API Tabanlı (ICES) Kurulum Esnekliği", "MX Gateway (SEG) vs Native API Deployment", []),
+                    ("vendor_supply_chain_compromise", "Tedarikçi Hesap Ele Geçirme (VEC) & Fatura Dolandırıcılığı Tespiti", "Vendor / Supply-Chain Email Compromise (VEC) Detection", ["ATP_ENTERPRISE"]),
                 ],
             },
             {
@@ -199,6 +207,8 @@ ONTOLOGY_SPEC = [
                     ("user_report_phish_triage", "Kullanıcı 'Oltalama Bildir' Butonu & Otomatik Triyaj", "User Phish-Report Button & Auto-Triage", ["THREAT_INTELLIGENCE"]),
                     ("dmarc_dkim_enforcement", "DMARC / DKIM Raporlama ve Alan Adı Sahteciliği Önleme", "DMARC / DKIM Spoof Reporting & Enforcement", []),
                     ("outbound_misdirected_email_guard", "Yanlış Alıcıya E-Posta Gönderimini Davranışsal Uyarma", "Behavioral Misdirected Email Prevention", []),
+                    ("email_continuity_spooling", "Exchange Kesintisinde Acil E-Posta Sürekliliği (Emergency Continuity)", "Email Continuity & Outage Spooling (Emergency Inbox)", []),
+                    ("outbound_email_encryption_smime", "Giden E-Posta Şifreleme (S/MIME, Zorunlu TLS & Şifreli Portal)", "Outbound Email Encryption (S/MIME, TLS & Portal)", ["RMS_S_ENTERPRISE"]),
                 ],
             },
         ],
@@ -219,6 +229,7 @@ ONTOLOGY_SPEC = [
                     ("risk_based_identity_protection", "Sızdırılmış Parola ve Anormal Oturum Riski Engelleme", "Anomalous Sign-In & Leaked Credential Risk", ["AAD_PREMIUM_P2"]),
                     ("continuous_access_token_binding", "Sürekli Erişim Değerlendirmesi (CAE) & Token Bağlama", "Continuous Access Evaluation & Token Protection", ["AAD_PREMIUM"]),
                     ("onprem_ad_lateral_movement_mdi", "Yerel Active Directory Kerberos/Pass-the-Hash Saldırı Tespiti", "On-Prem AD Identity Threat Detection (ITDR)", ["ATA"]),
+                    ("b2c_customer_external_ciam", "Harici Müşteri Kimlik & Erişim Yönetimi (CIAM / B2C)", "External / Customer Identity & Access Management (CIAM)", []),
                 ],
             },
             {
@@ -244,6 +255,7 @@ ONTOLOGY_SPEC = [
                     ("universal_tenant_restrictions", "Kurumsal Cihazdan Yabancı Kişisel Bulut Kiracısına Girişi Önleme", "Universal Tenant Restrictions", ["ENTRA_INTERNET_ACCESS"]),
                     ("casb_shadow_it_session", "Bulut Uygulama Güvenliği (CASB) & Oturum İçi Kontrol", "CASB Shadow IT Discovery & Inline Session Control", ["ADALLOM_S_STANDALONE"]),
                     ("saas_security_posture_sspm", "Üçüncü Taraf SaaS Güvenlik Yapılandırma Yönetimi (SSPM)", "SaaS Security Posture Management (SSPM)", ["ADALLOM_S_STANDALONE"]),
+                    ("remote_browser_isolation_rbi", "Riskli Web & Yönetilmeyen Cihazlar İçin Uzak Tarayıcı İzolasyonu (RBI)", "Remote Browser Isolation (RBI) for Risky Web & BYOD", []),
                 ],
             },
         ],
@@ -361,6 +373,7 @@ ONTOLOGY_SPEC = [
                     ("granular_item_permission_restore", "Tekil E-Posta, Teams Mesajı ve Klasör İzinleriyle Geri Dönüş", "Granular Item, Teams Chat & Permission Restore", []),
                     ("entra_id_intune_config_backup", "Entra ID Nesneleri, Grup ve Koşullu Erişim Politikası Yedekleme", "Entra ID & Intune Policy Configuration Backup", []),
                     ("byo_storage_azure_aws", "Kendi Depolama Alanını Getir (Azure Blob / AWS S3) Seçeneği", "Bring-Your-Own Cloud Storage Target", []),
+                    ("cross_tenant_pst_export", "Kiracılar Arası Geri Yükleme & Harici PST/ZIP Dışa Aktarım Taşınabilirliği", "Cross-Tenant Restore & Exportable PST/ZIP Portability", []),
                 ],
             },
             {
