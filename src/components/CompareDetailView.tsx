@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
 import EmbedCodeButton from "@/components/EmbedCodeButton";
+import CopyMarkdownButton from "@/components/CopyMarkdownButton";
 import {
   getProductSourceStatus,
   getUnverifiedReason,
@@ -158,11 +159,36 @@ export default function CompareDetailView({ model, totalCount }: Props) {
               </h2>
               <p className="panel-subtitle">{t.compare.evidenceExplanation}</p>
             </div>
-            <EmbedCodeButton
-              slug={model.slug}
-              productName={competitor.productName}
-              isTr={isTr}
-            />
+            <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
+              <CopyMarkdownButton
+                isTr={isTr}
+                buildMarkdown={() => {
+                  const lines: string[] = [
+                    `# ${competitor.productName} vs Microsoft 365`,
+                    `Source: https://capagraph.com/compare/${model.slug}`,
+                    `Verified in-scope capabilities: ${verifiedSubCount}/${model.relevantSubFeatures.length}`,
+                    "",
+                    `| Capability | ${competitor.vendor} | M365 E3 | M365 E5 |`,
+                    "| :--- | :---: | :---: | :---: |",
+                    ...model.relevantSubFeatures
+                      .filter((sf) => sf.competitorLevel !== "unverified")
+                      .slice(0, 40)
+                      .map(
+                        (sf) =>
+                          `| ${isTr ? sf.nameTr : sf.nameEn} | ${sf.competitorLevel} | ${sf.e3Level} | ${sf.e5Level} |`
+                      ),
+                    "",
+                    `Official vendor source: ${competitor.officialUrl}`,
+                  ];
+                  return lines.join("\n");
+                }}
+              />
+              <EmbedCodeButton
+                slug={model.slug}
+                productName={competitor.productName}
+                isTr={isTr}
+              />
+            </div>
           </div>
 
           {sourceStatus?.isPublisherRestricted && verifiedSubCount === 0 && (

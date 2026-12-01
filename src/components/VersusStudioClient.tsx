@@ -22,6 +22,7 @@ import {
 import { computeProductCoverage } from "@/lib/seo-hubs";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
+import CopyMarkdownButton from "@/components/CopyMarkdownButton";
 import { useLocale } from "@/components/LocaleProvider";
 
 interface VersusPreset {
@@ -120,6 +121,7 @@ export default function VersusStudioClient() {
   const [catFilter, setCatFilter] = useState<"all" | CapabilityCategory>("all");
   const [rowMode, setRowMode] = useState<"all" | "diff" | "third_party" | "evidenced">("all");
   const [copied, setCopied] = useState(false);
+  const [clientOrg, setClientOrg] = useState("");
 
   const syncUrl = (
     nextA: string,
@@ -322,6 +324,7 @@ export default function VersusStudioClient() {
         ? `Capagraph Yan Yana Yetenek Kıyaslama Yönetici Özeti · ${rows.length} Atomik Özellik`
         : `Capagraph Head-to-Head Capability Executive Brief · ${rows.length} Atomic Features`,
       locale: dataLocale,
+      preparedFor: clientOrg.trim() || undefined,
       kpis: scorecards.map((sc) => ({
         label: shortTitle(sc.comp),
         value:
@@ -389,7 +392,24 @@ export default function VersusStudioClient() {
               : `Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across ${ALL_SUB_FEATURES.length} source-verified atomic capabilities.`}
           </p>
         </div>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+          <input
+            type="text"
+            value={clientOrg}
+            onChange={(e) => setClientOrg(e.target.value)}
+            maxLength={64}
+            placeholder={isTr ? "Müşteri adı (PDF başlığı)" : "Client org (PDF header)"}
+            aria-label={isTr ? "PDF için müşteri kurum adı" : "Client organization name for PDF brief"}
+            style={{
+              padding: "0.34rem 0.6rem",
+              borderRadius: "999px",
+              border: "1px solid var(--border-subtle)",
+              background: "var(--bg-surface)",
+              color: "var(--ink-primary)",
+              fontSize: "0.76rem",
+              width: "165px",
+            }}
+          />
           <button
             type="button"
             className="v3-pill"
@@ -406,6 +426,31 @@ export default function VersusStudioClient() {
           >
             {isTr ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
           </button>
+          <CopyMarkdownButton
+            isTr={isTr}
+            buildMarkdown={() => {
+              const names = selectedProducts.map(shortTitle);
+              const hdr = ["Capability", ...(m365Plan !== "none" ? [m365Plan.toUpperCase()] : []), ...names];
+              const sep = hdr.map(() => ":---:");
+              sep[0] = ":---";
+              const mdRows = rows.slice(0, 50).map((sf) => {
+                const cells = [
+                  sf.name[dataLocale],
+                  ...(m365Plan !== "none" ? [sf.basePlanSupport[m365Plan] ?? "none"] : []),
+                  ...selectedProducts.map((c) => getProductFeatureEvidence(c.id, sf.ontologyId).level),
+                ];
+                return `| ${cells.join(" | ")} |`;
+              });
+              return [
+                `# ${names.join(" vs ")} — Capagraph Comparison`,
+                `Source: https://capagraph.com/vs`,
+                "",
+                `| ${hdr.join(" | ")} |`,
+                `| ${sep.join(" | ")} |`,
+                ...mdRows,
+              ].join("\n");
+            }}
+          />
           <button
             type="button"
             className="v3-pill"

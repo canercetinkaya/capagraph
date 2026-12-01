@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://capagraph.com"),
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
   },
   title: {
     default: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",

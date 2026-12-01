@@ -21,6 +21,8 @@ export function GET() {
     "1. MACHINE-READABLE API & MCP ENDPOINTS",
     "--------------------------------------------------------------------------------",
     `- MCP Server (JSON-RPC 2.0):        POST ${SITE_URL}/api/mcp`,
+    `- 1-Click MCP Setup Guide:          ${SITE_URL}/mcp`,
+    `- Live RSS / Teams / Slack Feed:    GET  ${SITE_URL}/feed.xml`,
     `- Full Atomic Ontology (JSON):      GET  ${SITE_URL}/api/ontology`,
     `- 620 Official Microsoft SKUs:      GET  ${SITE_URL}/api/m365-official-skus`,
     `- Live M365 Roadmap (2,400+ items): GET  ${SITE_URL}/api/m365-roadmap`,

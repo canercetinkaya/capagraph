@@ -60,6 +60,8 @@ export interface PrintableBriefOptions {
   kpis: PrintableKpi[];
   tables: PrintableTable[];
   footerNote?: string;
+  preparedFor?: string;
+  preparedBy?: string;
 }
 
 export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
@@ -209,6 +211,8 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
       <p class="sub">${escapeHtml(opts.subtitle)}</p>
     </div>
     <div class="meta">
+      ${opts.preparedFor ? `<div><strong>${opts.locale === "tr" ? "Hazırlanan Kurum" : "Prepared For"}:</strong> ${escapeHtml(opts.preparedFor)}</div>` : ""}
+      ${opts.preparedBy ? `<div><strong>${opts.locale === "tr" ? "Hazırlayan" : "Prepared By"}:</strong> ${escapeHtml(opts.preparedBy)}</div>` : ""}
       <div><strong>${opts.locale === "tr" ? "Tarih" : "Date"}:</strong> ${dateIso}</div>
       <div>https://capagraph.com</div>
     </div>

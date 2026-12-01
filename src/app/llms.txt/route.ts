@@ -21,6 +21,8 @@ export function GET() {
     `- [Official Microsoft SKU Dictionary & Live Roadmap](${SITE_URL}/updates): Daily verified Microsoft Learn service descriptions, 620 SKUs, 796 Service Plan GUIDs, and 2,400+ Roadmap items.`,
     `- [Full AI Reference Index (llms-full.txt)](${SITE_URL}/llms-full.txt): Complete structured list of all ${COMPETITOR_PRODUCTS.length} products, 10 category hubs, and 15 capability guides.`,
     `- [AI Agent Grounding & Citation Protocol (agents.txt)](${SITE_URL}/agents.txt): Mandatory verification checklist, MCP/API endpoints, and M365 licensing decoupling rules for AI agents.`,
+    `- [1-Click MCP Server Setup (Claude / Cursor / VS Code)](${SITE_URL}/mcp): Copy-paste MCP JSON configs and live JSON-RPC 2.0 tool tester.`,
+    `- [Live Change Feed (RSS / Teams / Slack)](${SITE_URL}/feed.xml): Real-time RSS 2.0 feed of verified capability updates.`,
     "",
     "## Category Comparison Hubs (10 Pillars)",
     ...categories.map((cat) => {
