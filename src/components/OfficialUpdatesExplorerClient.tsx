@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 import { useTabs } from "@/lib/use-tabs";
+import { downloadCsvReport } from "@/lib/export-reports";
 import type { UiDictionary } from "@/lib/i18n";
 
 export interface RoadmapClientItem {
@@ -90,8 +91,21 @@ export default function OfficialUpdatesExplorerClient({
   trustSummary,
 }: Props) {
   const { uiLocale, dataLocale, t } = useLocale();
-  const [activeTab, setActiveTab] = useState<"roadmap" | "skus" | "sources">("roadmap");
+  const [activeTab, setActiveTab] = useState<"radar" | "roadmap" | "skus" | "sources">("radar");
   const updateTabs = useTabs(activeTab, setActiveTab);
+
+  const changedVendorDocs = useMemo(
+    () => watchlistSources.filter((s) => s.changed_since_last_run),
+    [watchlistSources]
+  );
+
+  const recentRoadmapChanges = useMemo(
+    () =>
+      [...roadmapItems]
+        .sort((a, b) => (b.modified || "").localeCompare(a.modified || ""))
+        .slice(0, 12),
+    [roadmapItems]
+  );
 
   // Roadmap filter state
   const [rmQuery, setRmQuery] = useState<string>("");
@@ -221,13 +235,30 @@ export default function OfficialUpdatesExplorerClient({
         </section>
       )}
 
-      {/* Clean 3-Segment Sub-Navigation */}
+      {/* Clean 4-Segment Sub-Navigation */}
       <div
         className="v5-updates-tabs"
         role="tablist"
         aria-label={t.updates.pageTitle}
         {...updateTabs.tabListProps}
       >
+        <button
+          type="button"
+          {...updateTabs.tabProps("radar")}
+          className={`v5-updates-tab ${activeTab === "radar" ? "active" : ""}`}
+        >
+          <strong>
+            {dataLocale === "tr"
+              ? `Bu Hafta Ne Değişti? (${changedVendorDocs.length + recentRoadmapChanges.length})`
+              : `Live Change Radar (${changedVendorDocs.length + recentRoadmapChanges.length})`}
+          </strong>
+          <span>
+            {dataLocale === "tr"
+              ? "Değişen resmi vendor dokümanları & son M365 Roadmap akışı"
+              : "Changed vendor docs & latest M365 Roadmap feed"}
+          </span>
+        </button>
+
         <button
           type="button"
           {...updateTabs.tabProps("roadmap")}
@@ -259,6 +290,157 @@ export default function OfficialUpdatesExplorerClient({
           <span>{t.updates.tabSourcesSub}</span>
         </button>
       </div>
+
+      {/* TAB 0: LIVE CHANGE RADAR ("WHAT CHANGED THIS WEEK?") */}
+      {activeTab === "radar" ? (
+        <section className="panel" {...updateTabs.panelProps("radar")}>
+          <div className="panel-header">
+            <div>
+              <h2 className="panel-title">
+                {dataLocale === "tr"
+                  ? "Canlı Değişiklik Akışı — Resmi Vendor Dokümanları & M365 Roadmap"
+                  : "Live Change Radar — Official Vendor Docs & M365 Roadmap"}
+              </h2>
+            </div>
+            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className="v3-pill"
+                style={{ cursor: "pointer" }}
+                onClick={() => {
+                  const headers =
+                    dataLocale === "tr"
+                      ? ["Kaynak Tipi", "Üretici / Ürün", "Başlık / Konu", "Tarih", "Resmi URL"]
+                      : ["Source Type", "Vendor / Product", "Title / Topic", "Date", "Official URL"];
+                  const rows = [
+                    ...changedVendorDocs.map((s) => [
+                      "Vendor Doc Change",
+                      s.vendor,
+                      s.topic,
+                      s.checked_at,
+                      s.url,
+                    ]),
+                    ...recentRoadmapChanges.map((r) => [
+                      `M365 Roadmap (${r.status})`,
+                      r.products.join(" / "),
+                      r.title,
+                      r.modified || r.gaDate,
+                      r.officialUrl,
+                    ]),
+                  ];
+                  downloadCsvReport("capagraph-change-radar.csv", headers, rows);
+                }}
+              >
+                {dataLocale === "tr" ? "Değişiklikleri CSV İndir" : "Export Changes CSV"}
+              </button>
+              <Link href="/contact" className="v3-pill" style={{ textDecoration: "none" }}>
+                {dataLocale === "tr" ? "Haftalık Bültene Abone Ol →" : "Subscribe to Weekly Digest →"}
+              </Link>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <h3 style={{ fontSize: "0.9rem", marginBottom: "0.55rem" }}>
+                {dataLocale === "tr"
+                  ? `Değişiklik Tespit Edilen Resmi Vendor Dokümanları (${changedVendorDocs.length})`
+                  : `Recently Changed Official Vendor Docs (${changedVendorDocs.length})`}
+              </h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                {changedVendorDocs.slice(0, 15).map((s) => (
+                  <div
+                    key={`${s.vendor}-${s.url}`}
+                    style={{
+                      padding: "0.55rem 0.7rem",
+                      borderRadius: "8px",
+                      border: "1px solid var(--border-subtle)",
+                      background: "var(--bg-surface)",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "0.6rem",
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: "0.84rem", textTransform: "capitalize" }}>
+                        {s.vendor}
+                      </div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--ink-secondary)" }}>
+                        {s.topic}
+                      </div>
+                    </div>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="doc-link"
+                      style={{ whiteSpace: "nowrap", fontSize: "0.76rem" }}
+                    >
+                      Docs ↗
+                    </a>
+                  </div>
+                ))}
+                {changedVendorDocs.length === 0 && (
+                  <div style={{ fontSize: "0.82rem", color: "var(--ink-muted)" }}>
+                    {dataLocale === "tr"
+                      ? "Son taramada tüm izlenen dokümanlar güncel."
+                      : "All monitored vendor docs are unchanged since the last check."}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: "0.9rem", marginBottom: "0.55rem" }}>
+                {dataLocale === "tr"
+                  ? `En Son Güncellenen M365 Roadmap Kalemleri (${recentRoadmapChanges.length})`
+                  : `Most Recently Updated M365 Roadmap Items (${recentRoadmapChanges.length})`}
+              </h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                {recentRoadmapChanges.map((rm) => {
+                  const st = statusLabelLocalized(rm.status, t);
+                  return (
+                    <div
+                      key={rm.id}
+                      style={{
+                        padding: "0.55rem 0.7rem",
+                        borderRadius: "8px",
+                        border: "1px solid var(--border-subtle)",
+                        background: "var(--bg-surface)",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center" }}>
+                        <span className={`v3-badge ${st.cls}`}>{st.label}</span>
+                        <span style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                          {rm.gaDate || rm.modified}
+                        </span>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: "0.83rem", marginTop: "0.3rem" }}>
+                        <a
+                          href={rm.officialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="doc-link"
+                        >
+                          {rm.title} ↗
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <div {...updateTabs.panelProps("radar")} />
+      )}
 
       {/* TAB 1: LIVE M365 ROADMAP */}
       {activeTab === "roadmap" ? (
