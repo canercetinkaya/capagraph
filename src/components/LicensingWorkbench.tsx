@@ -766,6 +766,23 @@ export default function LicensingWorkbench({
       const focusComp = params.get("focus");
       const encodedScenario = params.get("scenario");
       const capsParam = params.get("caps");
+      const toolParam = params.get("tool");
+      const viewParam = params.get("view");
+      const regimeParam = params.get("regime");
+
+      if (viewParam === "addons") {
+        setActiveMatrixView("addons");
+      }
+      if (regimeParam === "edu" || regimeParam === "education") {
+        setRegime("education");
+      } else if (regimeParam === "eea") {
+        setRegime("eea");
+      }
+      if (isPlanner && toolParam) {
+        if (toolParam === "tco") setShowCostMode(true);
+        else if (toolParam === "csv") setShowTenantAudit(true);
+        else if (toolParam === "brief") setShowDecisionBrief(true);
+      }
 
       if (capsParam) {
         const validCaps = capsParam

@@ -5405,7 +5405,7 @@ html[data-theme="dark"] .v5-jump-chip.active {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 280px;
+  width: 300px;
   padding: 0.42rem;
   border-radius: 14px;
   background: var(--bg-surface);
@@ -5415,6 +5415,20 @@ html[data-theme="dark"] .v5-jump-chip.active {
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
+}
+
+.v12-tools-popover::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.v12-tools-popover.is-left {
+  left: 0;
+  right: auto;
 }
 
 .v12-tools-item {
