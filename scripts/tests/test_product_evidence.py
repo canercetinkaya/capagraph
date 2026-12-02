@@ -10,8 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
-    DEVICE_ISOLATION, INTERACTIVE_SHELL, MOBILE_THREAT_DEFENSE, PILOTS, RETIRED_DEVICE_NODE,
-    RETIRED_RESPONSE_NODE, WORKSTATION_EDR, evidence_record,
+    DEVICE_ISOLATION, DOCUMENT_BUDGET, INTERACTIVE_SHELL, MOBILE_THREAT_DEFENSE, PILOTS,
+    RETIRED_DEVICE_NODE, RETIRED_RESPONSE_NODE, WORKSTATION_EDR, evidence_record,
     extract_verified_facts, reconcile_evidence, verify_pilot,
 )
 
@@ -136,7 +136,7 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(provider, "model")
         self.assertEqual(counts["criticReviewed"], 1)
         self.assertEqual(reviewed, {self.node_id})
-        self.assertLessEqual(sum(map(len, prompts[0]["documentPassages"])), 10000)
+        self.assertLessEqual(sum(map(len, prompts[0]["documentPassages"])), DOCUMENT_BUDGET)
         self.assertIn(official, prompts[1]["candidates"][0]["context"])
 
     def test_unchanged_sources_without_facts_are_retried_with_new_extraction_strategy(self):

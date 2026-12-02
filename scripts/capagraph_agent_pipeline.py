@@ -415,7 +415,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             for item in rank_sitemap_documents(
                 [doc for host in sorted(hosts) for doc in sitemap_documents[host]],
                 products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), existing_url_set,
-                limit=5,
+                limit=8,
             ):
                 discovered_candidates.append({"productId": pid, **item})
 
@@ -431,7 +431,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
     discovered_meta = merge_discovered_sources(
-        ROOT, discovered_candidates, set(products), max_per_product=10,
+        ROOT, discovered_candidates, set(products), max_per_product=16,
         current_evidence_sources=current_evidence_sources,
     )
     bindings = binding_index(products, ROOT)

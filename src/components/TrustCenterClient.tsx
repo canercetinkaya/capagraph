@@ -54,7 +54,7 @@ export default function TrustCenterClient({
       label: isTr ? "Doğrulanmış Resmi Kanıt" : "Verified Official Claims",
       value: String(verifiedTotal),
       sub: isTr
-        ? `${inScopeCells} kapsam içi hücrenin %${verifiedPct}'i`
+        ? `${inScopeCells} kapsam içi hücrede %${verifiedPct}`
         : `${verifiedPct}% of ${inScopeCells} in-scope cells`,
     },
     {

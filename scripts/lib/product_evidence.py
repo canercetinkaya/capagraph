@@ -22,8 +22,8 @@ MOBILE_THREAT_DEFENSE = "endpoint_security.edr_xdr_hunting.mobile_threat_defense
 RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
 RETIRED_DEVICE_NODE = "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr"
 ENDPOINT_RESPONSE_SCOPE = 3
-EXTRACTION_VERSION = 3
-DOCUMENT_BUDGET = 10000
+EXTRACTION_VERSION = 4
+DOCUMENT_BUDGET = 24000
 
 # These validation rules are run on every successful fetch. The published snapshot is generated.
 PILOTS = {
@@ -1480,7 +1480,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             pending.append((old.get("attemptedAt", ""), url, product_id, target))
 
     ordered = sorted(pending)
-    covered_products = {product_id for product_id, _, _ in facts}
+    verified_nodes_by_product: dict[str, set[str]] = defaultdict(set)
+    for prod_id, nid, _ in facts:
+        verified_nodes_by_product[prod_id].add(nid)
+    covered_products = set(verified_nodes_by_product)
     catalog_sources = {pid: set(product.get("sources", [])) for pid, product in products.items()}
     coverage_candidates = {}
     # Reserve half the budget for distinct uncovered products. Prefer their catalog sources.
@@ -1493,12 +1496,45 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             coverage_candidates[product_id] = item
     coverage_batch = sorted(coverage_candidates.values())[:(limit + 1) // 2]
     selected_urls = {item[1] for item in coverage_batch}
-    ordered = coverage_batch + [item for item in ordered if item[1] not in selected_urls]
+
+    # Gap-first round-robin scheduling for remaining pending docs:
+    # products with the most unverified in-scope capabilities go first, interleaved fairly.
+    remaining_by_product: dict[str, list[tuple[str, str, str, dict[str, Any]]]] = defaultdict(list)
+    for item in ordered:
+        if item[1] not in selected_urls:
+            remaining_by_product[item[2]].append(item)
+
+    def _gap_key(pid: str) -> tuple[int, int, str]:
+        total = len(feature_sets.get(pid, {}))
+        verified = len(verified_nodes_by_product.get(pid, set()) & set(feature_sets.get(pid, {})))
+        return (-(total - verified), verified, pid)
+
+    gap_sorted_pids = sorted(remaining_by_product.keys(), key=_gap_key)
+    gap_batch: list[tuple[str, str, str, dict[str, Any]]] = []
+    round_idx = 0
+    while True:
+        added_in_round = False
+        for pid in gap_sorted_pids:
+            bucket = remaining_by_product[pid]
+            if round_idx < len(bucket):
+                gap_batch.append(bucket[round_idx])
+                added_in_round = True
+        if not added_in_round:
+            break
+        round_idx += 1
+
+    ordered = coverage_batch + gap_batch
 
     provider_used = None
     for _, url, product_id, target in ordered[:limit]:
         rule_nodes = {r[1] for r in MULTI_PILOTS.get(url, ()) if r[0] == product_id}
-        nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
+        all_nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
+        # Focus LLM extraction on unverified in-scope capabilities when this URL isn't already backing them
+        verified_elsewhere = {
+            nid for p, nid, u in facts if p == product_id and u != url
+        }
+        missing_nodes = {nid: fname for nid, fname in all_nodes.items() if nid not in verified_elsewhere}
+        nodes = missing_nodes or all_nodes
         if url in PILOTS:
             node_id = PILOTS[url][1]
             nodes = {node_id: node_names[node_id]} if node_id in node_names else {}
@@ -1528,6 +1564,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         for node_id, candidates in by_node.items():
             if len({record["supportLevel"] for record in candidates}) == 1:
                 facts[(product_id, node_id, url)] = candidates[0]
+                verified_nodes_by_product[product_id].add(node_id)
             else:
                 quarantined.append({"productId": product_id, "capabilityNodeId": node_id, "officialSourceUrl": url, "reason": "conflicting-claims"})
 
