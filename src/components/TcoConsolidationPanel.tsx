@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   COMPETITOR_PRODUCTS,
@@ -310,6 +311,34 @@ export default function TcoConsolidationPanel({
             : "Select 'Keep' or 'Migrate to M365' on any 3rd-party vendor below to simulate consolidation savings."}
         </div>
       )}
+
+      <div
+        style={{
+          marginTop: "0.85rem",
+          paddingTop: "0.7rem",
+          borderTop: "1px solid var(--border-subtle)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "0.65rem",
+          flexWrap: "wrap",
+          fontSize: "0.78rem",
+          color: "var(--ink-muted)",
+        }}
+      >
+        <span>
+          {isTr
+            ? "EA / CSP yenileme bütçeniz için tarafsız lisans değerlendirmesi veya Pro erken erişim mi gerekiyor?"
+            : "Need an impartial EA / CSP renewal licensing review or Capagraph Pro early access?"}
+        </span>
+        <Link
+          href="/contact?topic=licensing&context=planner"
+          className="v3-pill"
+          style={{ textDecoration: "none", fontWeight: 600 }}
+        >
+          {isTr ? "Partner / Pro Değerlendirmesi →" : "Partner / Pro Review →"}
+        </Link>
+      </div>
     </div>
   );
 }

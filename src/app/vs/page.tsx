@@ -32,6 +32,33 @@ export const metadata: Metadata = {
 };
 
 export default function VersusStudioPage() {
+  const highIntentMatchups = [
+    {
+      name: "CrowdStrike Falcon vs SentinelOne Singularity vs Microsoft Defender for Endpoint",
+      url: `${SITE_URL}/vs?a=crowdstrike-falcon&b=sentinelone-singularity`,
+    },
+    {
+      name: "Varonis DSPM vs Netskope One SSE vs Microsoft Purview DLP & DSPM",
+      url: `${SITE_URL}/vs?a=varonis-dspm&b=netskope-one-sse`,
+    },
+    {
+      name: "Forcepoint DLP vs Digital Guardian DLP vs Microsoft Purview Endpoint DLP",
+      url: `${SITE_URL}/vs?a=forcepoint-dlp&b=digital-guardian-dlp`,
+    },
+    {
+      name: "Proofpoint Enterprise Protection vs Mimecast vs Microsoft Defender for Office 365",
+      url: `${SITE_URL}/vs?a=proofpoint-email&b=mimecast-email`,
+    },
+    {
+      name: "Veeam Data Cloud vs Rubrik Security Cloud vs Microsoft 365 Backup",
+      url: `${SITE_URL}/vs?a=veeam-m365-backup&b=rubrik-m365-backup`,
+    },
+    {
+      name: "Okta Workforce Identity vs CyberArk vs Microsoft Entra ID P2",
+      url: `${SITE_URL}/vs?a=okta-workforce&b=cyberark-identity`,
+    },
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -50,6 +77,46 @@ export default function VersusStudioPage() {
         operatingSystem: "Web",
         description:
           `Interactive side-by-side comparison of ${COMPETITOR_PRODUCTS.length} enterprise software vendors and Microsoft 365 across ${FEATURE_COUNT} atomic capabilities.`,
+      },
+      {
+        "@type": "ItemList",
+        name: "High-Intent Enterprise Security & M365 Head-to-Head Comparisons",
+        numberOfItems: highIntentMatchups.length,
+        itemListElement: highIntentMatchups.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.name,
+          url: item.url,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Can Microsoft 365 E5 replace third-party EDR, Email Security, and DLP tools?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Microsoft 365 E5 includes Defender for Endpoint P2, Defender for Office 365 P2, Entra ID P2, and Purview DLP/Information Protection. Capagraph maps ${COMPETITOR_PRODUCTS.length} enterprise products against Microsoft 365 across ${FEATURE_COUNT} atomic capabilities using official publisher citations so teams can verify exact feature parity and gaps before consolidating.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does Capagraph verify competitor and Microsoft 365 capability claims?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Every capability support status is backed by live, publisher-accessible official documentation or current official PDF datasheets (checked against robots.txt and a 12-month freshness policy). Claims without official evidence remain explicitly marked as unverified.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can AI agents query Capagraph comparison data directly?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Yes. Capagraph exposes a public Model Context Protocol (MCP) endpoint at ${SITE_URL}/api/mcp and machine-readable documentation at ${SITE_URL}/llms.txt for verified Microsoft 365 licensing and vendor comparisons.`,
+            },
+          },
+        ],
       },
     ],
   };
