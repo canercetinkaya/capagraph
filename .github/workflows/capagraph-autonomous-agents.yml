@@ -20,7 +20,7 @@ jobs:
       revision: ${{ steps.publish.outputs.revision }}
     name: 4-Agent Sync + Dual Critic Gate + Zero-Touch Auto-Promote
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -48,7 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MIN_INTERVAL_SEC: "2.5"
-          CAPAGRAPH_MAX_EXTRACTIONS: "200"
+          CAPAGRAPH_MAX_EXTRACTIONS: "140"
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
