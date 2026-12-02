@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Check, ExternalLink, FileText, Link2, Table2 } from "lucide-react";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -22,7 +23,9 @@ import {
 import { computeProductCoverage } from "@/lib/seo-hubs";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
+import { showToast } from "@/lib/toast";
 import CopyMarkdownButton from "@/components/CopyMarkdownButton";
+import EvidencePopover from "@/components/EvidencePopover";
 import { useLocale } from "@/components/LocaleProvider";
 
 interface VersusPreset {
@@ -239,6 +242,11 @@ export default function VersusStudioClient() {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+      showToast(
+        isTr
+          ? "Paylaşılabilir VS karşılaştırma linki panoya kopyalandı"
+          : "Shareable VS comparison link copied to clipboard"
+      );
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
@@ -379,12 +387,24 @@ export default function VersusStudioClient() {
 
   return (
     <main className="main-shell">
-      <div className="v3-top-intro" style={{ marginBottom: "0.85rem" }}>
+      <div className="v3-top-intro" style={{ marginBottom: "1rem" }}>
         <div>
-          <h1 style={{ marginBottom: "0.2rem" }}>
+          <div
+            style={{
+              fontSize: "0.72rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.07em",
+              color: "var(--accent-primary)",
+              marginBottom: "0.22rem",
+            }}
+          >
+            {isTr ? "Yan Yana Üretici Değerlendirme (/vs)" : "Side-by-Side Vendor Evaluation (/vs)"}
+          </div>
+          <h1 style={{ marginBottom: "0.25rem" }}>
             {isTr
-              ? "Çoklu Ürün Yan Yana Karşılaştırma (VS Stüdyosu)"
-              : "Head-to-Head Multi-Vendor Comparison Studio (VS)"}
+              ? "VS Stüdyosu — Çoklu Ürün Karşılaştırma"
+              : "VS Studio — Multi-Vendor Comparison Workbench"}
           </h1>
           <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
             {isTr
@@ -392,42 +412,37 @@ export default function VersusStudioClient() {
               : `Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across ${ALL_SUB_FEATURES.length} source-verified atomic capabilities.`}
           </p>
         </div>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
           <input
             type="text"
             value={clientOrg}
             onChange={(e) => setClientOrg(e.target.value)}
             maxLength={64}
-            placeholder={isTr ? "Müşteri adı (PDF başlığı)" : "Client org (PDF header)"}
+            placeholder={isTr ? "Müşteri adı (PDF)" : "Client org (PDF)"}
             aria-label={isTr ? "PDF için müşteri kurum adı" : "Client organization name for PDF brief"}
             style={{
-              padding: "0.34rem 0.6rem",
+              padding: "0.34rem 0.65rem",
               borderRadius: "999px",
               border: "1px solid var(--border-subtle)",
               background: "var(--bg-surface)",
               color: "var(--ink-primary)",
               fontSize: "0.76rem",
-              width: "165px",
+              width: "152px",
             }}
           />
           <button
             type="button"
             className="v3-pill"
             onClick={handleExportCsv}
-            style={{ cursor: "pointer" }}
+            style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.32rem" }}
           >
-            {isTr ? "Excel / CSV İndir" : "Export Excel / CSV"}
-          </button>
-          <button
-            type="button"
-            className="v3-pill"
-            onClick={handleExportPdf}
-            style={{ cursor: "pointer" }}
-          >
-            {isTr ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
+            <Table2 size={13} strokeWidth={2} aria-hidden="true" />
+            <span>{isTr ? "CSV İndir" : "Export CSV"}</span>
           </button>
           <CopyMarkdownButton
             isTr={isTr}
+            labelTr="Markdown Kopyala"
+            labelEn="Copy Markdown"
             buildMarkdown={() => {
               const names = selectedProducts.map(shortTitle);
               const hdr = ["Capability", ...(m365Plan !== "none" ? [m365Plan.toUpperCase()] : []), ...names];
@@ -453,25 +468,38 @@ export default function VersusStudioClient() {
           />
           <button
             type="button"
+            className="v3-pill active"
+            onClick={handleExportPdf}
+            style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.32rem" }}
+          >
+            <FileText size={13} strokeWidth={2} aria-hidden="true" />
+            <span>{isTr ? "PDF Raporu" : "Export PDF"}</span>
+          </button>
+          <button
+            type="button"
             className="v3-pill"
             onClick={handleCopyLink}
-            style={{ cursor: "pointer" }}
+            style={{ cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.32rem" }}
           >
-            {copied
-              ? isTr
-                ? "✓ Link Kopyalandı"
-                : "✓ Link Copied"
-              : isTr
-                ? "Paylaşılabilir Linki Kopyala"
-                : "Copy Shareable Link"}
+            {copied ? (
+              <Check size={13} strokeWidth={2.2} aria-hidden="true" />
+            ) : (
+              <Link2 size={13} strokeWidth={2} aria-hidden="true" />
+            )}
+            <span>
+              {copied
+                ? isTr
+                  ? "Link Kopyalandı"
+                  : "Link Copied"
+                : isTr
+                ? "Linki Kopyala"
+                : "Copy Link"}
+            </span>
           </button>
-          <Link href="/compare" className="v3-pill" style={{ textDecoration: "none" }}>
-            {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length})
-          </Link>
         </div>
       </div>
 
-      {/* 1-Click Presets */}
+      {/* 1-Click Presets, Selectors & Difference-Only Bar */}
       <section
         className="v5-matrix-toolbar"
         style={{
@@ -487,6 +515,7 @@ export default function VersusStudioClient() {
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={isActive}
                 className={`v5-jump-chip ${isActive ? "active" : ""}`}
                 onClick={() => applyPreset(p)}
               >
@@ -502,7 +531,7 @@ export default function VersusStudioClient() {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(195px, 1fr))",
             gap: "0.6rem",
-            marginBottom: "0.7rem",
+            marginBottom: "0.75rem",
           }}
         >
           <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem", fontSize: "0.76rem", fontWeight: 600 }}>
@@ -513,7 +542,11 @@ export default function VersusStudioClient() {
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value as "all" | CapabilityCategory)}
             >
-              <option value="all">{isTr ? "Tüm Kategoriler (80)" : "All Categories (80)"}</option>
+              <option value="all">
+                {isTr
+                  ? `Tüm Kategoriler (${COMPETITOR_PRODUCTS.length})`
+                  : `All Categories (${COMPETITOR_PRODUCTS.length})`}
+              </option>
               {(Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map((cat) => (
                 <option key={cat} value={cat}>
                   {CATEGORY_LABELS[cat][dataLocale]}
@@ -600,91 +633,127 @@ export default function VersusStudioClient() {
           </label>
         </div>
 
-        {/* Smart Row Filters */}
-        <div className="v5-lens-group" role="group">
-          <button
-            type="button"
-            className={`v5-lens-chip ${rowMode === "all" ? "active" : ""}`}
-            onClick={() => setRowMode("all")}
+        {/* Smart Row Filters + Live Counter (Stitch-inspired) */}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap" }}>
+          <div className="v5-lens-group" role="group">
+            <button
+              type="button"
+              className={`v5-lens-chip v12-tabular ${rowMode === "all" ? "active" : ""}`}
+              onClick={() => setRowMode("all")}
+            >
+              {isTr ? "Tüm Ortak Özellikler" : "All Shared Features"}
+            </button>
+            <button
+              type="button"
+              className={`v5-lens-chip ${rowMode === "diff" ? "active" : ""}`}
+              onClick={() => setRowMode("diff")}
+            >
+              {isTr ? "Yalnızca Farklar" : "Differences Only"}
+            </button>
+            <button
+              type="button"
+              className={`v5-lens-chip ${rowMode === "third_party" ? "active" : ""}`}
+              onClick={() => setRowMode("third_party")}
+            >
+              {isTr ? "M365'te Olmayan (3. Parti)" : "3rd-Party Unique"}
+            </button>
+            <button
+              type="button"
+              className={`v5-lens-chip ${rowMode === "evidenced" ? "active" : ""}`}
+              onClick={() => setRowMode("evidenced")}
+            >
+              {isTr ? "Yalnızca Resmi Kanıtlılar" : "Verified Evidence Only"}
+            </button>
+          </div>
+          <span
+            className="v12-tabular"
+            style={{
+              fontSize: "0.74rem",
+              fontFamily: "var(--font-mono), monospace",
+              color: "var(--ink-muted)",
+              whiteSpace: "nowrap",
+            }}
           >
-            {isTr ? `Tüm Ortak Özellikler (${rows.length})` : `All Shared Features (${rows.length})`}
-          </button>
-          <button
-            type="button"
-            className={`v5-lens-chip ${rowMode === "diff" ? "active" : ""}`}
-            onClick={() => setRowMode("diff")}
-          >
-            {isTr ? "Yalnızca Farklar" : "Differences Only"}
-          </button>
-          <button
-            type="button"
-            className={`v5-lens-chip ${rowMode === "third_party" ? "active" : ""}`}
-            onClick={() => setRowMode("third_party")}
-          >
-            {isTr ? "M365'te Olmayan (3. Parti Farkları)" : "3rd-Party Unique (Not in M365)"}
-          </button>
-          <button
-            type="button"
-            className={`v5-lens-chip ${rowMode === "evidenced" ? "active" : ""}`}
-            onClick={() => setRowMode("evidenced")}
-          >
-            {isTr ? "Yalnızca Resmi Kanıtlılar" : "Verified Evidence Only"}
-          </button>
+            {isTr ? `${rows.length} yetenek gösteriliyor` : `Showing ${rows.length} capabilities`}
+          </span>
         </div>
       </section>
 
-      {/* Top Scorecards */}
+      {/* Top Vendor Scorecards with Verified Coverage Bars */}
       <div
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-          gap: "0.75rem",
+          gap: "0.85rem",
           marginBottom: "1rem",
         }}
       >
         {scorecards.map(({ comp, cov, fullCount, partialCount, uniqueThirdParty }) => {
           const status = getProductSourceStatus(comp.id);
+          const isRestricted = cov.verifiedCount === 0 && cov.isRestricted;
           return (
-            <div key={comp.id} className="panel" style={{ marginBottom: 0, padding: "0.9rem" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.4rem" }}>
-                <span className="preset-tag">{RELATIONSHIP_LABELS[comp.relationship][dataLocale]}</span>
-                <span className={`v9-comp-pct tier-${cov.tier}`}>
-                  {cov.verifiedCount === 0 && cov.isRestricted
-                    ? isTr
-                      ? "Kısıtlı"
-                      : "Restricted"
-                    : `${cov.pct}%`}
-                </span>
+            <article key={comp.id} className="v12-dir-card" style={{ gap: "0.65rem" }}>
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.4rem" }}>
+                  <span className="preset-tag">{RELATIONSHIP_LABELS[comp.relationship][dataLocale]}</span>
+                  <span
+                    className="v12-tabular"
+                    style={{
+                      fontFamily: "var(--font-mono), monospace",
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                      color: isRestricted ? "var(--ink-muted)" : "var(--ink-primary)",
+                    }}
+                  >
+                    {isRestricted ? (isTr ? "Kısıtlı" : "Restricted") : `${cov.pct}%`}
+                  </span>
+                </div>
+                <Link
+                  href={`/compare/${getComparisonSlug(comp)}`}
+                  style={{
+                    display: "block",
+                    fontWeight: 700,
+                    fontSize: "0.96rem",
+                    marginTop: "0.35rem",
+                    textDecoration: "none",
+                    color: "var(--ink-primary)",
+                  }}
+                >
+                  {shortTitle(comp)}
+                </Link>
+                <div className="v12-dir-bar-track" style={{ marginTop: "0.5rem" }}>
+                  <div
+                    className={`v12-dir-bar-fill ${isRestricted ? "is-restricted" : ""}`}
+                    style={{ width: `${isRestricted ? 100 : Math.max(cov.pct, 4)}%` }}
+                  />
+                </div>
               </div>
-              <Link
-                href={`/compare/${getComparisonSlug(comp)}`}
-                style={{
-                  display: "block",
-                  fontWeight: 700,
-                  fontSize: "0.98rem",
-                  marginTop: "0.35rem",
-                  textDecoration: "none",
-                  color: "var(--ink-primary)",
-                }}
-              >
-                {shortTitle(comp)}
-              </Link>
+
               <div
+                className="v12-tabular"
                 style={{
                   display: "flex",
-                  gap: "0.75rem",
+                  gap: "0.7rem",
                   flexWrap: "wrap",
-                  fontSize: "0.78rem",
+                  fontSize: "0.76rem",
                   color: "var(--ink-secondary)",
-                  marginTop: "0.45rem",
                 }}
               >
                 <span>✓ {fullCount} {isTr ? "Tam" : "Full"}</span>
                 <span>◐ {partialCount} {isTr ? "Kısmi" : "Partial"}</span>
                 <span>★ {uniqueThirdParty} {isTr ? "M365 Dışı" : "3P Unique"}</span>
               </div>
-              <div style={{ marginTop: "0.5rem", display: "flex", gap: "0.7rem", fontSize: "0.76rem" }}>
-                <Link href={`/compare/${getComparisonSlug(comp)}`} className="doc-link">
+
+              <div
+                style={{
+                  paddingTop: "0.5rem",
+                  borderTop: "1px solid var(--border-subtle)",
+                  display: "flex",
+                  gap: "0.75rem",
+                  fontSize: "0.75rem",
+                }}
+              >
+                <Link href={`/compare/${getComparisonSlug(comp)}`} className="doc-link" style={{ fontWeight: 600 }}>
                   {t.compare.openDetail}
                 </Link>
                 <a
@@ -692,23 +761,28 @@ export default function VersusStudioClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="doc-link"
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.22rem" }}
                 >
-                  {isTr ? "Resmi Kaynak ↗" : "Official Source ↗"}
+                  <span>{isTr ? "Resmi Kaynak" : "Official Source"}</span>
+                  <ExternalLink size={11} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
 
-      {/* Head-to-Head Matrix Table */}
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="panel-title">
+      {/* Head-to-Head Matrix Table with Sticky Header & Accessible EvidencePopover */}
+      <section className="panel" style={{ padding: 0, overflow: "hidden" }}>
+        <div className="panel-header" style={{ padding: "0.95rem 1.15rem", marginBottom: 0 }}>
+          <h2 className="panel-title v12-tabular">
             {isTr
               ? `Atomik Yetenek Kıyaslama Matrisi (${rows.length} Özellik)`
               : `Atomic Capability Head-to-Head Matrix (${rows.length} Features)`}
           </h2>
+          <Link href="/compare" className="doc-link" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
+            {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length}) →
+          </Link>
         </div>
 
         {rows.length === 0 ? (
@@ -718,22 +792,22 @@ export default function VersusStudioClient() {
               : "No features matched this filter. Switch to 'All Shared Features' to view the full matrix."}
           </div>
         ) : (
-          <div className="table-wrap">
-            <table className="data-table">
+          <div className="v12-vs-table-wrap">
+            <table className="data-table v12-vs-table">
               <thead>
                 <tr>
                   <th style={{ minWidth: "240px" }}>{isTr ? "Atomik Yetenek" : "Atomic Capability"}</th>
                   {m365Plan !== "none" && (
-                    <th style={{ minWidth: "120px" }}>
+                    <th className="v12-vs-m365-col" style={{ minWidth: "130px", color: "var(--accent-primary)" }}>
                       {m365Plan === "m365-e5"
-                        ? "M365 E5"
+                        ? "M365 E5 (Ref)"
                         : m365Plan === "m365-e3"
-                          ? "M365 E3"
-                          : "M365 BP"}
+                        ? "M365 E3 (Ref)"
+                        : "M365 BP (Ref)"}
                     </th>
                   )}
                   {selectedProducts.map((comp) => (
-                    <th key={comp.id} style={{ minWidth: "160px" }}>
+                    <th key={comp.id} style={{ minWidth: "165px" }}>
                       <Link
                         href={`/compare/${getComparisonSlug(comp)}`}
                         className="doc-link"
@@ -754,9 +828,10 @@ export default function VersusStudioClient() {
                         style={{
                           background: "var(--bg-subtle)",
                           fontWeight: 700,
-                          fontSize: "0.78rem",
+                          fontSize: "0.76rem",
                           color: "var(--ink-secondary)",
-                          letterSpacing: "0.02em",
+                          letterSpacing: "0.03em",
+                          textTransform: "uppercase",
                         }}
                       >
                         {grp.label} ({grp.items.length})
@@ -782,33 +857,25 @@ export default function VersusStudioClient() {
                           )}
                         </td>
                         {m365Plan !== "none" && (
-                          <td>{renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}</td>
+                          <td className="v12-vs-m365-col">
+                            {renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}
+                          </td>
                         )}
                         {selectedProducts.map((comp) => {
                           const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
                           return (
                             <td key={comp.id}>
-                              {renderBadge(ev.level, comp.id)}
+                              <div>{renderBadge(ev.level, comp.id)}</div>
                               {ev.fact && (
-                                <details className="v9-disclosure" style={{ marginTop: "0.3rem" }}>
-                                  <summary className="v9-disclosure-summary is-muted">
-                                    {isTr ? "Kanıt" : "Evidence"}
-                                  </summary>
-                                  <div className="v9-disclosure-body" style={{ fontSize: "0.75rem" }}>
-                                    <div>
-                                      {isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
-                                    </div>
-                                    <a
-                                      href={ev.fact.officialSourceUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="doc-link"
-                                      style={{ display: "inline-block", marginTop: "0.25rem" }}
-                                    >
-                                      {isTr ? "Resmi Kaynak ↗" : "Official Source ↗"}
-                                    </a>
-                                  </div>
-                                </details>
+                                <EvidencePopover
+                                  triggerLabel={isTr ? "Kanıt" : "Evidence"}
+                                  title={`${shortTitle(comp)} · ${sf.name[dataLocale]}`}
+                                  summary={isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
+                                  sourceUrl={ev.fact.officialSourceUrl}
+                                  sourceLabel={isTr ? "Resmi Kaynak" : "Official Source"}
+                                  verifiedDate={ev.fact.verifiedAt}
+                                  closeLabel={isTr ? "Kapat" : "Close"}
+                                />
                               )}
                             </td>
                           );

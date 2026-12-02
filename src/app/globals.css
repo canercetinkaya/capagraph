@@ -5207,3 +5207,25 @@ html[data-theme="dark"] .v10-guide-fab {
   overflow: hidden;
 }
 
+/* Stitch-Inspired VS Studio Sticky Header & Reference Column */
+.v12-vs-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 76vh;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.v12-vs-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-surface);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+
+.v12-vs-m365-col {
+  background: var(--accent-soft);
+}
+
+
