@@ -129,6 +129,62 @@ def _extract_pdf_text(raw: bytes, max_pages: int = 25) -> tuple[str, str]:
         return "", ""
 
 
+_PDF_FRESH_MAX_DAYS = 365
+_PDF_MAX_AGE_YEARS = 2
+
+
+def _evaluate_pdf_freshness(
+    pdf_mod_date: str,
+    last_modified: str,
+    url: str,
+    now: datetime | None = None,
+) -> tuple[str, str]:
+    """Classify official PDF freshness:
+    - Hard cutoff: strictly older than (current_year - 2) -> ('expired', effective_date)
+    - Fresh: <= 12 months (365 days) -> ('fresh', effective_date)
+    - Aging: > 12 months but >= (current_year - 2) -> ('aging', effective_date)
+    - Undated: no metadata/header/URL year -> ('undated', '')
+    """
+    ref_now = now or datetime.now(timezone.utc)
+    min_allowed_year = ref_now.year - _PDF_MAX_AGE_YEARS
+    doc_dt: datetime | None = None
+    effective_iso = ""
+
+    if pdf_mod_date:
+        try:
+            doc_dt = datetime.strptime(pdf_mod_date[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            effective_iso = pdf_mod_date[:10]
+        except ValueError:
+            doc_dt = None
+
+    if doc_dt is None and last_modified:
+        try:
+            parsed_lm = parsedate_to_datetime(last_modified)
+            if parsed_lm.tzinfo is None:
+                parsed_lm = parsed_lm.replace(tzinfo=timezone.utc)
+            doc_dt = parsed_lm
+            effective_iso = parsed_lm.strftime("%Y-%m-%d")
+        except Exception:
+            doc_dt = None
+
+    if doc_dt is None:
+        m = re.search(r"(?:^|[/\-_])(20\d{2})(?:[/\-_]|$)", urllib.parse.urlparse(url).path)
+        if m:
+            yr = int(m.group(1))
+            if 2000 <= yr <= ref_now.year + 1:
+                doc_dt = datetime(yr, 1, 1, tzinfo=timezone.utc)
+                effective_iso = f"{yr}-01-01"
+
+    if doc_dt is None:
+        return "undated", ""
+    if doc_dt.year < min_allowed_year:
+        return "expired", effective_iso
+    age_days = (ref_now - doc_dt).days
+    if age_days > _PDF_FRESH_MAX_DAYS:
+        return "aging", effective_iso
+    return "fresh", effective_iso
+
+
 def _classify_http_reason(exc: Exception) -> str:
     if isinstance(exc, urllib.error.HTTPError):
         if exc.code == 403:
@@ -224,10 +280,24 @@ def _fetch_single_official_source(
 
         raw_html = ""
         pdf_mod_date = ""
+        pdf_freshness = ""
         if is_pdf:
             cleaned, pdf_mod_date = _extract_pdf_text(raw)
             if not cleaned:
                 return {"url": url, "ok": False, "access_status": "pdf_extract_empty", "reason": "pdf_extract_empty"}
+            pdf_freshness, effective_iso = _evaluate_pdf_freshness(pdf_mod_date, last_modified, url)
+            if effective_iso and not pdf_mod_date:
+                pdf_mod_date = effective_iso
+            if pdf_freshness == "expired":
+                return {
+                    "url": url,
+                    "ok": False,
+                    "access_status": "stale_pdf_expired",
+                    "reason": "stale_pdf_expired",
+                    "document_type": "pdf",
+                    "pdf_mod_date": pdf_mod_date,
+                    "pdf_freshness": "expired",
+                }
         else:
             raw_html = raw.decode("utf-8", errors="replace")
             cleaned = re.sub(
@@ -259,6 +329,7 @@ def _fetch_single_official_source(
             "document_type": "pdf" if is_pdf else "html",
             "last_modified": last_modified,
             "pdf_mod_date": pdf_mod_date,
+            "pdf_freshness": pdf_freshness,
             "vendor": pol["vendorSlug"],
             "content_usage": pol["contentUsagePolicy"],
             "topic": f"{pol['legalName']} ({parsed.path[:55] or '/'})",

@@ -437,6 +437,27 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertIn("Threat Response Auto-Pull", payloads[0]["atomicFeatures"][zap_id])
         self.assertIn("Threat Response Auto-Pull", payloads[1]["candidates"][0]["feature"])
 
+    def test_pdf_freshness_12_month_and_two_year_cutoff(self):
+        from capagraph_agent_pipeline import _evaluate_pdf_freshness
+
+        ref = datetime(2026, 12, 2, tzinfo=timezone.utc)
+        self.assertEqual(
+            _evaluate_pdf_freshness("2026-06-15", "", "https://vendor.example/ds.pdf", now=ref),
+            ("fresh", "2026-06-15"),
+        )
+        self.assertEqual(
+            _evaluate_pdf_freshness("2024-05-01", "", "https://vendor.example/ds.pdf", now=ref),
+            ("aging", "2024-05-01"),
+        )
+        self.assertEqual(
+            _evaluate_pdf_freshness("2023-11-30", "", "https://vendor.example/ds.pdf", now=ref),
+            ("expired", "2023-11-30"),
+        )
+        self.assertEqual(
+            _evaluate_pdf_freshness("", "", "https://vendor.example/wp-content/uploads/2020/03/old.pdf", now=ref),
+            ("expired", "2020-01-01"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
