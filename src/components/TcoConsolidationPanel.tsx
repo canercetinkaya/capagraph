@@ -317,27 +317,39 @@ export default function TcoConsolidationPanel({
           marginTop: "0.85rem",
           paddingTop: "0.7rem",
           borderTop: "1px solid var(--border-subtle)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "0.65rem",
-          flexWrap: "wrap",
+          display: "grid",
+          gap: "0.5rem",
           fontSize: "0.78rem",
           color: "var(--ink-muted)",
         }}
       >
-        <span>
+        <p style={{ margin: 0, fontSize: "0.72rem", lineHeight: 1.45 }}>
           {isTr
-            ? "EA / CSP yenileme bütçeniz için tarafsız lisans değerlendirmesi veya Pro erken erişim mi gerekiyor?"
-            : "Need an impartial EA / CSP renewal licensing review or Capagraph Pro early access?"}
-        </span>
-        <Link
-          href="/pro?context=planner"
-          className="v3-pill"
-          style={{ textDecoration: "none", fontWeight: 600 }}
+            ? "Simülasyon Notu: Hesaplamalar kamuya açık liste fiyatları ve girdiğiniz özel birim fiyatlara dayalıdır; bağlayıcı fiyat teklifi veya mali/hukuki danışmanlık değildir. Gerçek EA/CSP iskontoları için yetkili iş ortağınızla doğrulayın."
+            : "Simulation Notice: Figures reflect public list prices and your custom unit-price inputs; not a binding vendor quote or legal/financial advice. Confirm actual EA/CSP discounts with your authorized partner."}
+        </p>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "0.65rem",
+            flexWrap: "wrap",
+          }}
         >
-          {isTr ? "Partner / Pro Değerlendirmesi →" : "Partner / Pro Review →"}
-        </Link>
+          <span>
+            {isTr
+              ? "EA / CSP yenileme bütçeniz için tarafsız lisans değerlendirmesi veya Pro erken erişim mi gerekiyor?"
+              : "Need an impartial EA / CSP renewal licensing review or Capagraph Pro early access?"}
+          </span>
+          <Link
+            href="/pro?context=planner"
+            className="v3-pill"
+            style={{ textDecoration: "none", fontWeight: 600 }}
+          >
+            {isTr ? "Partner / Pro Değerlendirmesi →" : "Partner / Pro Review →"}
+          </Link>
+        </div>
       </div>
     </div>
   );

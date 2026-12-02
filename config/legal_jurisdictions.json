@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "2026-12-02",
+  "operatorPlaceholder": "Capagraph (hello@capagraph.com)",
+  "complianceBaselineNote": "Engineered to the highest common denominator across supported locales (GDPR + EU AI Act Art. 50 + KVKK 6698/7499 data minimization + objective evidence-backed comparisons). Compliance-engineering documentation; subject to local counsel review prior to commercial launch.",
+  "jurisdictions": [
+    {
+      "code": "TR",
+      "locales": ["tr"],
+      "regionEn": "Türkiye",
+      "regionTr": "Türkiye",
+      "dataProtectionLaw": "KVKK (6698 sayılı Kanun & 7499 sayılı Kanun md. 9 değişikliği)",
+      "crossBorderRuleEn": "Regular cross-border transfers require adequacy decision or Turkish Standard Contractual Clauses (SCCs) notified to KVKK within 5 business days; explicit consent applies only to occasional incidental transfers.",
+      "crossBorderRuleTr": "Düzenli yurt dışı veri aktarımları yeterlilik kararı veya 5 iş günü içinde KVKK’ya bildirilen Standart Sözleşme (SCC) gerektirir; açık rıza yalnızca arızi aktarımlarda geçerlidir.",
+      "aiTransparencyRule": "KVKK automated processing transparency (md. 11) + upfront AI disclosure.",
+      "comparisonAndIpRule": "TTK 6102 md. 54–55 (Haksız Rekabet), SMK 6769 (İsimsel Marka Atfı), FSEK 5846 (Yalnızca olgu/veri; metin kopyalanmaz), ETK 6563 (Ticari ileti onayı & ret hakkı).",
+      "authority": "Kişisel Verileri Koruma Kurumu (KVKK) — kvkk.gov.tr"
+    },
+    {
+      "code": "EU_EEA",
+      "locales": ["en", "de", "fr", "es", "it", "nl", "pt"],
+      "regionEn": "European Union & EEA",
+      "regionTr": "Avrupa Birliği & EEA",
+      "dataProtectionLaw": "GDPR (Regulation (EU) 2016/679) & ePrivacy Directive",
+      "crossBorderRuleEn": "EU SCCs / EU-US Data Privacy Framework or adequacy decisions for transfers outside EEA.",
+      "crossBorderRuleTr": "EEA dışına aktarımlarda AB Standart Sözleşme Maddeleri (SCC), yeterlilik kararı veya EU-US DPF gerekir.",
+      "aiTransparencyRule": "EU AI Act Article 50 (in force 2 Aug 2026): upfront chatbot AI disclosure at first interaction (Art. 50(1)/(5)) and machine-readable AI marking (Art. 50(2)).",
+      "comparisonAndIpRule": "Directive 2006/114/EC (Objective, verifiable B2B comparisons), EU Trademark Regulation (Nominative reference), EU Database/Copyright facts-only policy.",
+      "authority": "National Data Protection Authorities (EDPB) & EU AI Office"
+    },
+    {
+      "code": "UK",
+      "locales": ["en"],
+      "regionEn": "United Kingdom",
+      "regionTr": "Birleşik Krallık",
+      "dataProtectionLaw": "UK GDPR, Data Protection Act 2018 & PECR",
+      "crossBorderRuleEn": "UK IDTA / UK Addendum to EU SCCs or UK adequacy regulations.",
+      "crossBorderRuleTr": "Birleşik Krallık dışına aktarımlarda UK IDTA / UK SCC Eki veya yeterlilik kararı uygulanır.",
+      "aiTransparencyRule": "ICO AI fairness & transparency guidance; upfront AI disclosure.",
+      "comparisonAndIpRule": "Business Protection from Misleading Marketing Regulations 2008; Trade Marks Act 1994 (honest descriptive/nominative use).",
+      "authority": "Information Commissioner's Office (ICO) — ico.org.uk"
+    },
+    {
+      "code": "US",
+      "locales": ["en"],
+      "regionEn": "United States",
+      "regionTr": "Amerika Birleşik Devletleri",
+      "dataProtectionLaw": "CCPA / CPRA (California) & State Privacy Laws (VA, CO, CT, TX)",
+      "crossBorderRuleEn": "No general localization mandate; clear privacy notice, opt-out of sale/sharing (Capagraph does not sell personal data).",
+      "crossBorderRuleTr": "Genel yerelleştirme zorunluluğu yok; açık gizlilik bildirimi ve veri satışından çıkma hakkı (Capagraph kişisel veri satmaz).",
+      "aiTransparencyRule": "FTC truth-in-advertising & AI claim substantiation standards.",
+      "comparisonAndIpRule": "Lanham Act § 43(a) (truthful, substantiated comparisons & nominative fair use), 17 U.S.C. § 102(b) (facts are not copyrightable).",
+      "authority": "FTC & California Privacy Protection Agency (CPPA)"
+    },
+    {
+      "code": "JP",
+      "locales": ["ja"],
+      "regionEn": "Japan",
+      "regionTr": "Japonya",
+      "dataProtectionLaw": "APPI (Act on the Protection of Personal Information)",
+      "crossBorderRuleEn": "Prior informed consent or equivalent-standard contractual safeguards for cross-border third-party transfers.",
+      "crossBorderRuleTr": "Yurt dışı üçüncü taraf aktarımlarda bilgilendirilmiş onay veya eşdeğer koruma sözleşmesi gerekir.",
+      "aiTransparencyRule": "METI/MIC AI Guidelines for Business — transparency & explainability.",
+      "comparisonAndIpRule": "Act against Unjustifiable Premiums and Misleading Representations (objective evidence required).",
+      "authority": "Personal Information Protection Commission (PPC)"
+    },
+    {
+      "code": "BR",
+      "locales": ["pt"],
+      "regionEn": "Brazil",
+      "regionTr": "Brezilya",
+      "dataProtectionLaw": "LGPD (Law No. 13.709/2018)",
+      "crossBorderRuleEn": "ANPD Standard Contractual Clauses (CD/ANPD No. 19/2024) or adequacy decision.",
+      "crossBorderRuleTr": "ANPD Standart Sözleşme Maddeleri veya yeterlilik kararı gerekir.",
+      "aiTransparencyRule": "LGPD Art. 20 right to review automated decisions + upfront AI notice.",
+      "comparisonAndIpRule": "Industrial Property Law (Law No. 9.279/1996) — objective, non-disparaging comparisons.",
+      "authority": "Autoridade Nacional de Proteção de Dados (ANPD)"
+    },
+    {
+      "code": "MENA_AE",
+      "locales": ["ar", "en"],
+      "regionEn": "UAE & GCC (MENA)",
+      "regionTr": "BAE & Körfez (MENA)",
+      "dataProtectionLaw": "UAE Federal Decree-Law No. 45/2021 (PDPL)",
+      "crossBorderRuleEn": "Adequate-protection country or contractual safeguards / explicit consent where permitted.",
+      "crossBorderRuleTr": "Yeterli koruma sağlayan ülke, sözleşmesel güvence veya mevzuatın izin verdiği hallerde açık rıza.",
+      "aiTransparencyRule": "UAE National AI Charter transparency principles.",
+      "comparisonAndIpRule": "UAE Commercial Transactions & Trademark Law (truthful, verifiable technical facts).",
+      "authority": "UAE Data Office"
+    }
+  ]
+}

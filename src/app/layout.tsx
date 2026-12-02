@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import CapagraphGuideWidget from "@/components/CapagraphGuideWidget";
 import CommandPalette from "@/components/CommandPalette";
+import SiteFooter from "@/components/SiteFooter";
 import ToastViewport from "@/components/ToastViewport";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import "./globals.css";
@@ -136,6 +137,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>
             {children}
+            <SiteFooter />
             <Suspense fallback={null}>
               <CapagraphGuideWidget />
               <CommandPalette />

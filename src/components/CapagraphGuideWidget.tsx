@@ -278,11 +278,28 @@ export default function CapagraphGuideWidget() {
 
             <div ref={scrollRef} className="v10-guide-body" style={{ flex: 1, maxHeight: "none", padding: "1rem" }}>
               {messages.length === 0 ? (
-                <div className="v10-guide-welcome">
+                <div className="v10-guide-welcome" style={{ display: "grid", gap: "0.65rem" }}>
                   <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--ink-secondary)", lineHeight: 1.55 }}>
                     {isTr
                       ? `Merhaba! ${COMPETITOR_PRODUCTS.length} kurumsal ürün, ${ALL_SUB_FEATURES.length} atomik yetenek ve Microsoft 365 lisans kuralları hakkında soru sorabilir veya yukarıdaki hızlı önerilerden birini seçebilirsiniz.`
                       : `Hi! Ask about our ${COMPETITOR_PRODUCTS.length} enterprise products, ${ALL_SUB_FEATURES.length} atomic capabilities, or Microsoft 365 licensing rules, or click a suggested prompt above.`}
+                  </p>
+                  <p
+                    role="note"
+                    style={{
+                      margin: 0,
+                      padding: "0.5rem 0.65rem",
+                      borderRadius: "6px",
+                      background: "var(--bg-subtle)",
+                      border: "1px solid var(--border-subtle)",
+                      fontSize: "0.72rem",
+                      lineHeight: 1.45,
+                      color: "var(--ink-muted)",
+                    }}
+                  >
+                    {isTr
+                      ? "Yapay Zekâ Bildirimi (EU AI Act m. 50): Bu asistan Google Gemini üretken yapay zekâsı ile çalışır. Yazdığınız sorular yanıt üretmek için harici API’ye iletilir; lütfen kişisel veri (PII) veya gizli kurumsal bilgi girmeyin. Yanıtlar bilgilendirme amaçlıdır ve bağlayıcı değildir."
+                      : "AI Disclosure (EU AI Act Art. 50): This assistant is powered by Google Gemini generative AI. Your prompts are transmitted externally to generate replies; do not enter personal data (PII) or confidential information. Responses are informational and non-binding."}
                   </p>
                 </div>
               ) : (

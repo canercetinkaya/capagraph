@@ -261,7 +261,7 @@ export function openPrintableExecutiveBrief(opts: PrintableBriefOptions): void {
   <div class="kpi-grid">${kpiHtml}</div>
   ${tablesHtml}
   <footer class="ftr">
-    <span>${escapeHtml(opts.footerNote ?? (isTr ? "Capagraph bağımsız, resmi kaynak doğrulamalı kurumsal yetenek karşılaştırma raporudur." : "Capagraph independent, source-verified enterprise capability brief."))}</span>
+    <span>${escapeHtml(opts.footerNote ?? (isTr ? "Capagraph bağımsız, resmi kaynak doğrulamalı simülasyon raporudur — bağlayıcı fiyat teklifi veya mali/hukuki danışmanlık değildir. Marka adları ilgili hak sahiplerine aittir." : "Capagraph independent, source-verified indicative simulation — not a binding vendor quote or legal/financial advice. All trademarks belong to their respective owners."))}</span>
     <span>capagraph.com · ${dateIso}</span>
   </footer>
   <script>

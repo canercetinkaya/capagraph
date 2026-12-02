@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 
 interface Props {
@@ -147,6 +148,39 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
               ? "Abone Ol"
               : "Subscribe"}
           </button>
+          <label
+            style={{
+              flex: "1 0 100%",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.45rem",
+              fontSize: "0.72rem",
+              color: "var(--ink-muted)",
+              lineHeight: 1.4,
+              cursor: "pointer",
+            }}
+          >
+            <input type="checkbox" required style={{ marginTop: "0.15rem" }} />
+            <span>
+              {isTr ? (
+                <>
+                  Resmi değişiklik bülteni almayı ve{" "}
+                  <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                    Gizlilik & KVKK Metni
+                  </Link>{" "}
+                  kapsamında e-postamın işlenmesini onaylıyorum (tek tıkla çıkış). *
+                </>
+              ) : (
+                <>
+                  I consent to receive official change digests under the{" "}
+                  <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                    Privacy Policy (GDPR / KVKK)
+                  </Link>{" "}
+                  (one-click unsubscribe anytime). *
+                </>
+              )}
+            </span>
+          </label>
         </form>
       </div>
 

@@ -136,6 +136,8 @@ export default function ProPartnerPageClient() {
   const [company, setCompany] = useState<string>("");
   const [seatBand, setSeatBand] = useState<string>("251–1,000");
   const [notes, setNotes] = useState<string>(initialNotes);
+  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(false);
+  const [partnerShareOptIn, setPartnerShareOptIn] = useState<boolean>(false);
   const [sending, setSending] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -143,12 +145,15 @@ export default function ProPartnerPageClient() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!privacyAccepted) return;
     setSending(true);
     setFeedback(null);
 
     const structuredMessage = [
       `[Program]: ${activeTrack.titleEn}`,
       `[Organization Scale]: ${seatBand}`,
+      `[Privacy Notice Accepted]: yes (policy 2026-12-02)`,
+      `[Partner Evaluation Opt-In]: ${partnerShareOptIn ? "yes" : "no"}`,
       rawContext ? `[Origin Context]: /${rawContext}` : null,
       "",
       notes.trim(),
@@ -395,9 +400,79 @@ export default function ProPartnerPageClient() {
               style={{ resize: "vertical", fontFamily: "inherit" }}
             />
 
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "0.5rem",
+                fontSize: "0.78rem",
+                color: "var(--ink-muted)",
+                lineHeight: 1.45,
+                cursor: "pointer",
+              }}
+            >
+              <input
+                type="checkbox"
+                required
+                checked={privacyAccepted}
+                onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                style={{ marginTop: "0.2rem" }}
+              />
+              <span>
+                {isTr ? (
+                  <>
+                    <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                      Gizlilik Politikası & KVKK Metni
+                    </Link>{" "}
+                    ile{" "}
+                    <Link href="/terms" style={{ color: "var(--accent-primary)" }}>
+                      Kullanım Koşulları
+                    </Link>
+                    ’nı okudum ve talebimin yanıtlanması için bilgilerimin işlenmesini onaylıyorum. *
+                  </>
+                ) : (
+                  <>
+                    I have read the{" "}
+                    <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                      Privacy Policy (GDPR / KVKK)
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/terms" style={{ color: "var(--accent-primary)" }}>
+                      Terms of Use
+                    </Link>
+                    , and consent to processing my details to respond to this request. *
+                  </>
+                )}
+              </span>
+            </label>
+
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "0.5rem",
+                fontSize: "0.76rem",
+                color: "var(--ink-muted)",
+                lineHeight: 1.45,
+                cursor: "pointer",
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={partnerShareOptIn}
+                onChange={(e) => setPartnerShareOptIn(e.target.checked)}
+                style={{ marginTop: "0.2rem" }}
+              />
+              <span>
+                {isTr
+                  ? "(Opsiyonel) Talebimin yalnızca bağımsız değerlendirme/teklif amacıyla onaylı bir Microsoft Solutions Partner ile paylaşılmasına açık rıza veriyorum."
+                  : "(Optional) I explicitly consent to sharing this request with a verified Microsoft Solutions Partner solely for an impartial review/quote."}
+              </span>
+            </label>
+
             <button
               type="submit"
-              disabled={sending}
+              disabled={sending || !privacyAccepted}
               className="btn-primary"
               style={{ justifySelf: "start" }}
             >
@@ -448,8 +523,8 @@ export default function ProPartnerPageClient() {
               <strong>{isTr ? "3. KVKK & GDPR Öncelikli Gizlilik" : "3. Privacy-First (GDPR / KVKK)"}</strong>
               <p className="rationale-text" style={{ margin: "0.25rem 0 0" }}>
                 {isTr
-                  ? "Planlayıcı ve CSV analizleri tarayıcınızda çalışır; açık onayınız olmadan hiçbir iletişim bilgisi üçüncü taraflarla paylaşılmaz."
-                  : "Planner and CSV audits run locally in your browser; contact details are never shared with third parties without explicit consent."}
+                  ? "CSV analizinde e-posta/UPN içeren kişisel veriler tarayıcıda engellenir ve yalnızca anonim SKU adetleri işlenir; açık onayınız olmadan hiçbir iletişim bilgisi üçüncü taraflarla paylaşılmaz."
+                  : "Tenant CSV audits block emails/UPNs locally in your browser and process only anonymous SKU counts; contact details are never shared with third parties without your explicit opt-in."}
               </p>
             </div>
           </div>

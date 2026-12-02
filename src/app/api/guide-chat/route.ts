@@ -476,15 +476,30 @@ export async function POST(req: NextRequest) {
       { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
     ];
 
-    const res = NextResponse.json({
-      answer: geminiReply.answer,
-      links: geminiReply.links.length > 0 ? geminiReply.links : defaultLinks,
-      limit: MAX_QUERIES_PER_DAY,
-      used: nextUsed,
-      remaining: Math.max(0, MAX_QUERIES_PER_DAY - nextUsed),
-      source: "gemini",
-      model: geminiReply.model,
-    });
+    const res = NextResponse.json(
+      {
+        answer: geminiReply.answer,
+        links: geminiReply.links.length > 0 ? geminiReply.links : defaultLinks,
+        limit: MAX_QUERIES_PER_DAY,
+        used: nextUsed,
+        remaining: Math.max(0, MAX_QUERIES_PER_DAY - nextUsed),
+        source: "gemini",
+        model: geminiReply.model,
+        aiDisclosure: {
+          isAiGenerated: true,
+          provider: "google",
+          model: geminiReply.model,
+          standard: "EU-AI-Act-Art-50",
+          nonBinding: true,
+        },
+      },
+      {
+        headers: {
+          "X-AI-Generated": "true",
+          "X-AI-Provider": "google-gemini",
+        },
+      }
+    );
 
     res.cookies.set(COOKIE_NAME, `${today}:${nextUsed}`, {
       httpOnly: true,

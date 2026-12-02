@@ -145,6 +145,36 @@ def main() -> int:
         if not m or "ontologyId:" not in m.group(1):
             errors.append("Ontology Binding Gate failed: sf-web-mobile-editing is missing ontologyId.")
 
+    # 6. Legal, Privacy (KVKK/GDPR) & EU AI Act Art. 50 Compliance Gate
+    for legal_route in ("privacy", "terms", "legal"):
+        route_file = ROOT / "src" / "app" / legal_route / "page.tsx"
+        if not route_file.exists():
+            errors.append(f"Legal Route Gate failed: missing src/app/{legal_route}/page.tsx")
+
+    jurisdictions_path = ROOT / "config" / "legal_jurisdictions.json"
+    if not jurisdictions_path.exists():
+        errors.append("Jurisdiction Gate failed: missing config/legal_jurisdictions.json")
+    else:
+        jdata = json.loads(jurisdictions_path.read_text(encoding="utf-8"))
+        if len(jdata.get("jurisdictions", [])) < 4:
+            errors.append("Jurisdiction Gate failed: config/legal_jurisdictions.json has fewer than 4 jurisdictions.")
+
+    guide_route_src = (ROOT / "src" / "app" / "api" / "guide-chat" / "route.ts").read_text(encoding="utf-8")
+    if '"X-AI-Generated"' not in guide_route_src or "aiDisclosure" not in guide_route_src:
+        errors.append("EU AI Act Art. 50 Gate failed: /api/guide-chat must emit X-AI-Generated header and aiDisclosure payload.")
+
+    export_src = (ROOT / "src" / "lib" / "export-reports.ts").read_text(encoding="utf-8")
+    if "not a binding vendor quote" not in export_src:
+        errors.append("Disclaimer Gate failed: src/lib/export-reports.ts missing non-binding simulation disclaimer.")
+
+    for form_file in (
+        ROOT / "src" / "components" / "ContactPageClient.tsx",
+        ROOT / "src" / "components" / "ProPartnerPageClient.tsx",
+        ROOT / "src" / "components" / "NewsletterSubscribeStrip.tsx",
+    ):
+        if "/privacy" not in form_file.read_text(encoding="utf-8"):
+            errors.append(f"Privacy Consent Gate failed: {form_file.name} must link to /privacy.")
+
     if errors:
         print("❌ COMPLIANCE-AS-CODE GATE FAILED:")
         for err in errors:
@@ -154,7 +184,7 @@ def main() -> int:
     print(
         f"✅ COMPLIANCE-AS-CODE GATE PASSED: "
         f"{len(policies)} vendor policies verified, {len(urls)} official HTTPS citations validated, "
-        f"100% product scope & ontology binding verified, 0 copyright/neutrality violations."
+        f"100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
     )
     return 0
 

@@ -142,6 +142,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ...advisory,
       officialCatalogRecords,
+      provenance: {
+        engineType: "deterministic_rule_based",
+        isGenerativeAi: false,
+      },
+      disclaimer:
+        "Indicative licensing simulation based on public list prices and official documentation; not a binding vendor quote or legal/financial advice.",
       generatedAt: new Date().toISOString(),
     });
   } catch {

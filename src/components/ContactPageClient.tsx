@@ -219,6 +219,46 @@ export default function ContactPageClient() {
               style={{ resize: "vertical", fontFamily: "inherit" }}
             />
 
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "0.5rem",
+                fontSize: "0.78rem",
+                color: "var(--ink-muted)",
+                lineHeight: 1.45,
+                cursor: "pointer",
+              }}
+            >
+              <input type="checkbox" required style={{ marginTop: "0.2rem" }} />
+              <span>
+                {isTr ? (
+                  <>
+                    <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                      Gizlilik Politikası & KVKK Aydınlatma Metni
+                    </Link>{" "}
+                    ile{" "}
+                    <Link href="/terms" style={{ color: "var(--accent-primary)" }}>
+                      Kullanım Koşulları
+                    </Link>
+                    ’nı okudum ve talebimin yanıtlanması amacıyla iletişim bilgilerimin işlenmesini onaylıyorum. *
+                  </>
+                ) : (
+                  <>
+                    I have read the{" "}
+                    <Link href="/privacy" style={{ color: "var(--accent-primary)" }}>
+                      Privacy Policy (GDPR / KVKK)
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/terms" style={{ color: "var(--accent-primary)" }}>
+                      Terms of Use
+                    </Link>
+                    , and consent to processing my contact details to respond to this inquiry. *
+                  </>
+                )}
+              </span>
+            </label>
+
             <button
               type="submit"
               disabled={sending}

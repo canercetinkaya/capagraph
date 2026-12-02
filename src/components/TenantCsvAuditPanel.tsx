@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import { CompetitorAction, Locale, WorkforcePersona } from "@/data/catalog";
-import type { GraphTenantAuditReport } from "@/lib/graph-tenant-audit";
+import {
+  parseGraphOrCsvTenantInput,
+  type GraphTenantAuditReport,
+} from "@/lib/graph-tenant-audit";
+
+const EMAIL_OR_UPN_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 
 interface Props {
   locale: Locale;
@@ -41,11 +46,38 @@ export default function TenantCsvAuditPanel({
     setErrorMsg("");
     setAppliedBanner(false);
     try {
+      // Client-side PII Shield: block user-level CSVs containing emails/UPNs before any request
+      if (EMAIL_OR_UPN_RE.test(payloadText)) {
+        setErrorMsg(
+          locale === "tr"
+            ? "Kişisel veri (e-posta / UPN) tespit edildi ve tarayıcıda engellendi. Lütfen kullanıcı listesi değil, yalnızca anonim SKU özeti (SkuPartNumber, Enabled, Consumed) yükleyin."
+            : "Personal data (email / UPN) detected and blocked locally in your browser. Please upload only an anonymous SKU summary (SkuPartNumber, Enabled, Consumed), never a user list."
+        );
+        return;
+      }
+
+      // Parse locally and strip strictly to anonymous SKU counts
+      const parsed = parseGraphOrCsvTenantInput(payloadText);
+      if (parsed.length === 0) {
+        setErrorMsg(
+          locale === "tr"
+            ? "Geçerli SKU satırı bulunamadı (SkuPartNumber, Enabled, Consumed)."
+            : "No valid SKU rows found (SkuPartNumber, Enabled, Consumed)."
+        );
+        return;
+      }
+      const sanitizedCsv = [
+        "SkuPartNumber,Enabled,Consumed",
+        ...parsed.map(
+          (s) => `${s.skuPartNumber},${s.enabledUnits},${s.consumedUnits}`
+        ),
+      ].join("\n");
+
       const res = await fetch("/api/tenant-audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          payload: payloadText,
+          payload: sanitizedCsv,
           competitorSelections,
         }),
       });
