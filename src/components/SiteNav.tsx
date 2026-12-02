@@ -382,35 +382,37 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
                   </button>
                 )}
 
-                {isOpen && (
-                  <div
-                    className={`v12-tools-popover ${grp.align === "left" ? "is-left" : ""}`}
-                    role="menu"
-                    onMouseEnter={cancelScheduledClose}
-                    onMouseLeave={handleGroupLeave}
-                  >
-                    {grp.items.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.id}
-                          href={item.href}
-                          role="menuitem"
-                          className={`v12-tools-item ${item.isActive ? "is-active" : ""}`}
-                          onClick={() => setOpenGroup(null)}
-                        >
-                          <span className="v12-tools-icon" aria-hidden="true">
-                            <Icon size={15} strokeWidth={1.9} />
-                          </span>
-                          <span className="v12-tools-copy">
-                            <span className="v12-tools-title">{item.label}</span>
-                            <span className="v12-tools-sub">{item.sub}</span>
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
+                <div
+                  className={`v12-tools-popover ${grp.align === "left" ? "is-left" : ""} ${isOpen ? "is-open" : ""}`}
+                  role="menu"
+                  aria-hidden={!isOpen}
+                  inert={!isOpen || undefined}
+                  onMouseEnter={cancelScheduledClose}
+                  onMouseLeave={handleGroupLeave}
+                >
+                  {grp.items.map((item, idx) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        role="menuitem"
+                        tabIndex={isOpen ? 0 : -1}
+                        className={`v12-tools-item ${item.isActive ? "is-active" : ""}`}
+                        style={{ "--item-idx": idx } as React.CSSProperties}
+                        onClick={() => setOpenGroup(null)}
+                      >
+                        <span className="v12-tools-icon" aria-hidden="true">
+                          <Icon size={15} strokeWidth={1.9} />
+                        </span>
+                        <span className="v12-tools-copy">
+                          <span className="v12-tools-title">{item.label}</span>
+                          <span className="v12-tools-sub">{item.sub}</span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             );
           })}
@@ -490,9 +492,10 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         {/* Mobile Floating Dropdown Menu */}
         <nav
           id={mobileMenuId}
-          className="v8-mobile-dropdown"
+          className={`v8-mobile-dropdown ${menuOpen ? "is-open" : ""}`}
           aria-label={t.nav.mainMenuAria}
-          hidden={!menuOpen}
+          aria-hidden={!menuOpen}
+          inert={!menuOpen || undefined}
         >
           {navGroups.map((grp, gIdx) => (
             <React.Fragment key={grp.id}>

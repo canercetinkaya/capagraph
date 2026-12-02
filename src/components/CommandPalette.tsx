@@ -53,9 +53,16 @@ export default function CommandPalette() {
     };
   }, [isEmbed]);
 
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (open) {
-      window.setTimeout(() => inputRef.current?.focus(), 20);
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
+      const t = window.setTimeout(() => inputRef.current?.focus(), 30);
+      return () => window.clearTimeout(t);
+    } else if (prevFocusRef.current) {
+      prevFocusRef.current.focus();
+      prevFocusRef.current = null;
     }
   }, [open]);
 
@@ -181,38 +188,21 @@ export default function CommandPalette() {
     router.push(href);
   };
 
-  if (isEmbed || !open) return null;
+  if (isEmbed) return null;
 
   return (
     <div
       role="dialog"
-      aria-modal="true"
+      aria-modal={open}
+      aria-hidden={!open}
+      inert={!open || undefined}
       aria-label={isTr ? "Hızlı Komut Paleti" : "Quick Command Palette"}
+      className={`v12-cmdk-backdrop ${open ? "is-open" : ""}`}
       onClick={() => setOpen(false)}
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9998,
-        background: "rgba(9, 13, 22, 0.56)",
-        backdropFilter: "blur(6px)",
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        padding: "min(12vh, 96px) 1rem 1rem",
-      }}
     >
       <div
-        className="panel"
+        className="panel v12-cmdk-dialog"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: "min(620px, 100%)",
-          maxHeight: "min(520px, 76vh)",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden",
-          boxShadow: "var(--shadow-lg)",
-          padding: 0,
-        }}
       >
         <div
           style={{

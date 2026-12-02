@@ -47,7 +47,13 @@ export default function CapagraphGuideWidget() {
   const [limit, setLimit] = useState<number>(5);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const fabRef = useRef<HTMLButtonElement | null>(null);
   const msgSeqRef = useRef<number>(0);
+  const wasOpenRef = useRef<boolean>(false);
+  const touchStartXRef = useRef<number | null>(null);
+  const [dragX, setDragX] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
   useEffect(() => {
     if (!open) return;
@@ -63,12 +69,21 @@ export default function CapagraphGuideWidget() {
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    if (open) {
+      wasOpenRef.current = true;
+      const t = window.setTimeout(() => inputRef.current?.focus(), 60);
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setOpen(false);
+      };
+      window.addEventListener("keydown", onKey);
+      return () => {
+        window.clearTimeout(t);
+        window.removeEventListener("keydown", onKey);
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      fabRef.current?.focus();
+    }
   }, [open]);
 
   useEffect(() => {
@@ -148,19 +163,42 @@ export default function CapagraphGuideWidget() {
 
   return (
     <div className="v10-guide-root" aria-live="polite">
-      {open && (
-        <div
-          className="v12-drawer-backdrop"
-          onClick={() => setOpen(false)}
-          role="presentation"
+      <div
+        className={`v12-drawer-backdrop ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+        inert={!open || undefined}
+        onClick={() => setOpen(false)}
+        role="presentation"
+      >
+        <aside
+          className={`v12-drawer-panel ${isDragging ? "is-dragging" : ""}`}
+          role="dialog"
+          aria-modal={open}
+          aria-label={isTr ? "Capagraph AI Rehber" : "Capagraph AI Guide"}
+          style={isDragging && dragX > 0 ? { transform: `translate3d(${dragX}px, 0, 0)` } : undefined}
+          onClick={(e) => e.stopPropagation()}
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            setIsDragging(false);
+            setDragX(0);
+          }}
+          onTouchMove={(e) => {
+            if (touchStartXRef.current === null) return;
+            const dx = (e.touches[0]?.clientX ?? 0) - touchStartXRef.current;
+            if (dx > 8) {
+              setIsDragging(true);
+              setDragX(dx);
+            }
+          }}
+          onTouchEnd={() => {
+            if (isDragging && dragX > 88) {
+              setOpen(false);
+            }
+            touchStartXRef.current = null;
+            setIsDragging(false);
+            setDragX(0);
+          }}
         >
-          <aside
-            className="v12-drawer-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label={isTr ? "Capagraph AI Rehber" : "Capagraph AI Guide"}
-            onClick={(e) => e.stopPropagation()}
-          >
             <header className="v10-guide-header" style={{ borderRadius: 0, padding: "0.95rem 1.1rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                 <div
@@ -296,6 +334,7 @@ export default function CapagraphGuideWidget() {
               }}
             >
               <input
+                ref={inputRef}
                 type="text"
                 className="v10-guide-input"
                 value={input}
@@ -323,9 +362,9 @@ export default function CapagraphGuideWidget() {
             </form>
           </aside>
         </div>
-      )}
 
       <button
+        ref={fabRef}
         type="button"
         className={`v10-guide-fab ${open ? "is-open" : ""}`}
         onClick={() => setOpen((v) => !v)}

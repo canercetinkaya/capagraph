@@ -94,60 +94,47 @@ export default function EvidencePopover({
         <span>{triggerLabel}</span>
       </button>
 
-      {open && (
+      <div
+        role="dialog"
+        aria-label={title}
+        aria-hidden={!open}
+        inert={!open || undefined}
+        className={`v12-ev-popover is-${placement.vertical} is-${placement.horizontal} ${open ? "is-open" : ""}`}
+      >
         <div
-          role="dialog"
-          aria-label={title}
           style={{
-            position: "absolute",
-            zIndex: 60,
-            ...(placement.vertical === "bottom"
-              ? { top: "calc(100% + 6px)" }
-              : { bottom: "calc(100% + 6px)" }),
-            ...(placement.horizontal === "left" ? { left: 0 } : { right: 0 }),
-            width: "min(320px, 84vw)",
-            padding: "0.78rem 0.85rem",
-            borderRadius: "12px",
-            background: "var(--bg-elevated)",
-            border: "1px solid var(--border-strong)",
-            boxShadow: "var(--shadow-lg)",
-            color: "var(--ink-primary)",
-            textAlign: "left",
-            lineHeight: 1.48,
-            fontSize: "0.78rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "0.5rem",
+            marginBottom: "0.4rem",
           }}
         >
-          <div
+          <strong style={{ fontSize: "0.76rem", color: "var(--ink-primary)" }}>{title}</strong>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              btnRef.current?.focus();
+            }}
+            aria-label={closeLabel}
             style={{
-              display: "flex",
+              display: "inline-flex",
               alignItems: "center",
-              justifyContent: "space-between",
-              gap: "0.5rem",
-              marginBottom: "0.4rem",
+              justifyContent: "center",
+              width: "22px",
+              height: "22px",
+              borderRadius: "6px",
+              border: "1px solid var(--border-subtle)",
+              background: "var(--bg-subtle)",
+              color: "var(--ink-muted)",
+              cursor: "pointer",
+              flexShrink: 0,
             }}
           >
-            <strong style={{ fontSize: "0.76rem", color: "var(--ink-primary)" }}>{title}</strong>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={closeLabel}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "22px",
-                height: "22px",
-                borderRadius: "6px",
-                border: "1px solid var(--border-subtle)",
-                background: "var(--bg-subtle)",
-                color: "var(--ink-muted)",
-                cursor: "pointer",
-                flexShrink: 0,
-              }}
-            >
-              <X size={12} strokeWidth={2} aria-hidden="true" />
-            </button>
-          </div>
+            <X size={12} strokeWidth={2} aria-hidden="true" />
+          </button>
+        </div>
 
           <p style={{ margin: 0, color: "var(--ink-secondary)", whiteSpace: "normal" }}>{summary}</p>
 
@@ -185,8 +172,7 @@ export default function EvidencePopover({
               )}
             </div>
           )}
-        </div>
-      )}
+      </div>
     </div>
   );
 }
