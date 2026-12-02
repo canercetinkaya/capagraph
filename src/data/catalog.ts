@@ -1678,7 +1678,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Basit kişisel Office/Teams otomasyonları M365 içindeki yerleşik Power Automate ile ücretsiz karşılanır; ancak karmaşık eski ERP/Citrix ekran otomasyonlarında UiPath üstünlüğünü korur.",
       en: "Standard Office/SharePoint cloud flows can move to seeded Power Automate, whereas complex Citrix/SAP UI bots warrant retaining UiPath.",
     },
-    officialUrl: "https://www.uipath.com/",
+    officialUrl: "https://www.uipath.com/platform",
     lastVerified: "2026-11-24",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -1979,7 +1979,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Entra ID P2 PIM yalnızca bulut/Entra rollerinde tam zamanında (JIT) yetki verir; sunucu/SSH/veritabanı parola kasası ve oturum kaydı için CyberArk yerel boşluğu doldurur.",
       en: "Entra PIM covers Entra/Azure RBAC JIT roles, NOT SSH/RDP server password vaulting or session recording—CyberArk fills this native gap.",
     },
-    officialUrl: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
+    officialUrl: "https://www.cyberark.com/products/privileged-access-manager/",
     lastVerified: "2026-11-27",
     capabilities: {
       "iam-ztna-sse-governance": {
@@ -2190,7 +2190,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Genel kurumsal dokümanlarda SharePoint/Loop kullanılsa da yazılım ekiplerinde Jira/Confluence standarttır; M365 Copilot Graph Connector ve Entra ID SSO ile entegre korunması önerilir.",
       en: "Coexists with Teams & SharePoint in engineering orgs via official M365 Copilot Graph Connectors and Entra ID SSO.",
     },
-    officialUrl: "https://www.atlassian.com/enterprise/cloud",
+    officialUrl: "https://www.atlassian.com/trust/security/security-practices",
     lastVerified: "2026-11-24",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2293,7 +2293,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Microsoft Loop ve SharePoint sayfaları temel ekip wiki ihtiyacını M365 içinde ücretsiz karşılar; ürün ekipleri Notion'u koruyorsa Entra ID SAML SSO ile entegre edilir.",
       en: "Microsoft Loop and SharePoint cover internal team wikis at $0 extra; product teams keeping Notion integrate via Entra ID SAML SSO.",
     },
-    officialUrl: "https://www.notion.com/enterprise",
+    officialUrl: "https://www.notion.com/pricing",
     lastVerified: "2026-11-25",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2322,7 +2322,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Genel kullanıcılar için M365 içindeki Microsoft Whiteboard yeterlidir; sadece Ar-Ge/UX ekiplerinde Miro korunup geri kalan koltuklar Microsoft Whiteboard'a sadeleştirilmelidir.",
       en: "Standard users can rely on bundled Microsoft Whiteboard while retaining Miro seats selectively for UX and engineering teams.",
     },
-    officialUrl: "https://miro.com/enterprise/",
+    officialUrl: "https://miro.com/pricing/",
     lastVerified: "2026-11-25",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2657,7 +2657,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Basit görev panoları kullanan ekipler M365 içindeki ücretsiz Microsoft Planner + Loop'a geçirilebilir; karmaşık portföy otomasyonu kullanan birimler Teams + Entra SSO entegrasyonuyla korunabilir.",
       en: "Casual task users can consolidate onto bundled Microsoft Planner, retaining Asana licenses only for complex cross-org portfolio teams.",
     },
-    officialUrl: "https://asana.com/enterprise",
+    officialUrl: "https://asana.com/pricing",
     lastVerified: "2026-11-25",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -2715,7 +2715,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Salt görüntüleyici (Viewer) kullanıcılar ücretsiz plana çekilip standart tablolar Excel Online / Microsoft Lists'e taşınarak lisans adedi optimize edilir.",
       en: "Consolidate basic grid tracking into Excel Co-Authoring and Microsoft Lists while keeping Smartsheet for PMO leads.",
     },
-    officialUrl: "https://www.smartsheet.com/enterprise",
+    officialUrl: "https://www.smartsheet.com/pricing",
     lastVerified: "2026-11-25",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -3528,7 +3528,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "TrendAI Vision One uç nokta koruması aktifse M365 E5 içindeki Defender for Endpoint P2 ile doğrudan bütçe çakışması yaratır.",
       en: "Directly overlaps Defender for Endpoint P2 inside M365 E5/E7 when retained across enterprise endpoints.",
     },
-    officialUrl: "https://www.trendaisecurity.com/en-us/platform/endpoint-security",
+    officialUrl: "https://www.trendmicro.com/en_us/business/products/detection-response/xdr.html",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-edr-xdr": {
