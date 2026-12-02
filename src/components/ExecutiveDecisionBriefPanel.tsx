@@ -297,7 +297,7 @@ export default function ExecutiveDecisionBriefPanel({
             {locale === "tr" ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
           </button>
           <Link
-            href="/contact?topic=licensing&context=planner"
+            href="/pro?context=planner"
             className="v3-pill"
             style={{ textDecoration: "none" }}
           >

@@ -332,7 +332,7 @@ export default function TcoConsolidationPanel({
             : "Need an impartial EA / CSP renewal licensing review or Capagraph Pro early access?"}
         </span>
         <Link
-          href="/contact?topic=licensing&context=planner"
+          href="/pro?context=planner"
           className="v3-pill"
           style={{ textDecoration: "none", fontWeight: 600 }}
         >
