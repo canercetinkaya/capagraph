@@ -3,19 +3,21 @@
 # Runs anywhere: Azure Container Apps (scale-to-zero), Kubernetes, AWS, or VPS
 # ==============================================================================
 
-FROM node:22-alpine AS deps
+FROM public.ecr.aws/docker/library/node:22-alpine AS base
+
+FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:22-alpine AS builder
+FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
