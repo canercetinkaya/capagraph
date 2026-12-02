@@ -312,14 +312,14 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         },
         {
           id: "vendors-dlp",
-          href: "/compare/category/data-security-dlp-dspm",
+          href: "/compare/category/data-classification-dlp-dspm",
           icon: Shield,
           label: isTr ? "Purview DLP & DSPM" : "Data Security, DLP & DSPM",
           sub: "Forcepoint, Symantec, Cyera",
         },
         {
           id: "vendors-backup",
-          href: "/compare/category/m365-backup-continuity",
+          href: "/compare/category/m365-saas-backup-continuity",
           icon: HardDrive,
           label: isTr ? "SaaS Yedekleme & Süreklilik" : "M365 Backup & Continuity",
           sub: "Veeam, Rubrik, AvePoint",
