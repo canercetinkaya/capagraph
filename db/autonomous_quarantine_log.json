@@ -1,50 +1,48 @@
 {
-  "updatedAt": "2026-12-02T18:10:56.022821+00:00",
-  "quarantinedCount": 7,
+  "updatedAt": "2026-12-02T18:45:49.694927+00:00",
+  "quarantinedCount": 35,
   "items": [
     {
-      "productId": "asana-enterprise",
-      "officialSourceUrl": "https://asana.com/pricing",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0
-    },
-    {
-      "productId": "smartsheet-enterprise",
-      "officialSourceUrl": "https://www.smartsheet.com/pricing",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 0
+      "productId": "google-workspace-ent",
+      "capabilityNodeId": "collaboration_meetings.content_storage.realtime_office_coauthoring",
+      "officialSourceUrl": "https://support.google.com/drive/answer/9406611?hl=en",
+      "reason": "source-rule-no-longer-matches"
     },
     {
       "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://support.google.com/docs/answer/14206696?hl=en",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 2
+      "capabilityNodeId": "collaboration_meetings.messaging_channels.external_b2b_shared_channels",
+      "officialSourceUrl": "https://support.google.com/chat/answer/16997417?hl=en",
+      "reason": "source-rule-no-longer-matches"
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video",
+      "productId": "google-workspace-ent",
+      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys",
+      "officialSourceUrl": "https://support.google.com/accounts/answer/13548313?hl=en",
+      "reason": "source-rule-no-longer-matches"
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/security/secure-endpoint/217463-automated-actions-forensic-snapshot.pdf",
       "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner",
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-263797-joining-an-endpoint-to-active-directory.html",
+      "reason": "claim-not-verified",
+      "count": 5,
+      "extractedClaims": 5,
+      "preCriticRejected": 5,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "box-enterprise",
+      "officialSourceUrl": "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -53,8 +51,28 @@
       "criticRejected": 1
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/productivity/document-scanner/ocr",
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/meeting-rooms/features/workspace/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "officialSourceUrl": "https://www.smartsheet.com/content-center/best-practices/project-management/how-to-budget-for-construction-projects",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 3,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "monday-work-os",
+      "officialSourceUrl": "https://monday.com/enterprise",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -63,13 +81,263 @@
       "criticRejected": 0
     },
     {
+      "productId": "commvault-cloud-m365",
+      "officialSourceUrl": "https://www.commvault.com/capabilities/microsoft-365-backup",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "veeam-m365",
+      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_activity_backup.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "ninjaone-rmm",
+      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/tr/product/email-data-loss-prevention-dlp",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/platform/data-security-platform",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/177933/threat-hunting",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/platform/endpoint",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 1
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/file-server-security/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-windows-endpoints-1",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/solutions/zero-day-malware-detection/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "paloalto-prisma-access",
+      "officialSourceUrl": "https://www.paloaltonetworks.com/cyberpedia/sdwan-vs-sase-vs-sse",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-for-thin-clients",
+      "reason": "claim-not-verified",
+      "count": 8,
+      "extractedClaims": 8,
+      "preCriticRejected": 0,
+      "criticReviewed": 8,
+      "criticRejected": 8
+    },
+    {
+      "productId": "abnormal-email-security",
+      "officialSourceUrl": "https://abnormal.ai/learning/ai-driven-auto-remediation",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "knowbe4-security-awareness",
+      "officialSourceUrl": "https://www.knowbe4.com/products/outbound-email-security",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/features/zoom-phone-mobile/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "uipath-automation",
+      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/apps-in-studio-web",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 3,
+      "preCriticRejected": 1,
+      "criticReviewed": 2,
+      "criticRejected": 0
+    },
+    {
+      "productId": "delinea-secret-server",
+      "officialSourceUrl": "https://delinea.com/products/privilege-control-for-servers",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "anydesk-enterprise",
+      "officialSourceUrl": "https://support.anydesk.com/knowledge/interactive-access",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1
+    },
+    {
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/platform/interceptor-email-security",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 1
+    },
+    {
+      "productId": "spirion-data-classification",
+      "officialSourceUrl": "https://www.archtis.com/nc-protect-for-microsoft-teams-security/",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "extractedClaims": 4,
+      "preCriticRejected": 0,
+      "criticReviewed": 4,
+      "criticRejected": 4
+    },
+    {
       "productId": "mimecast-email-sec",
       "officialSourceUrl": "https://www.mimecast.com/products/email-and-collaboration-security/",
       "reason": "claim-not-verified",
       "count": 2,
-      "extractedClaims": 5,
+      "extractedClaims": 4,
       "preCriticRejected": 2,
-      "criticReviewed": 3,
+      "criticReviewed": 2,
+      "criticRejected": 0
+    },
+    {
+      "productId": "gtb-dlp",
+      "officialSourceUrl": "https://gttb.com/msp-for-data-security-dlp-discovery-endpoint-classification/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 5,
+      "preCriticRejected": 0,
+      "criticReviewed": 5,
+      "criticRejected": 1
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 6,
+      "preCriticRejected": 0,
+      "criticReviewed": 6,
+      "criticRejected": 2
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "officialSourceUrl": "https://www.okta.com/resources/datasheets/okta-adaptive-multi-factor-authentication-product-datasheet/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/hardware/guide/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "beyondtrust-epm-pra",
+      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
       "criticRejected": 0
     }
   ]
