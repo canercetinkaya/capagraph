@@ -218,17 +218,17 @@ export default function RfpBuilderClient() {
     const rows = [
       [
         "—",
-        "Microsoft 365 E5 (Referans)",
+        isTr ? "Microsoft 365 E5 (Referans)" : "Microsoft 365 E5 (Baseline)",
         `${m365Scores.e5.score}%`,
         m365Scores.e5.full,
         m365Scores.e5.partial,
         0,
-        "Baseline",
+        isTr ? "Referans" : "Baseline",
         "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
       ],
       [
         "—",
-        "Microsoft 365 E3 (Referans)",
+        isTr ? "Microsoft 365 E3 (Referans)" : "Microsoft 365 E3 (Baseline)",
         `${m365Scores.e3.score}%`,
         m365Scores.e3.full,
         m365Scores.e3.partial,
@@ -524,7 +524,7 @@ export default function RfpBuilderClient() {
               }}
             >
               <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
-                Microsoft 365 E5 (Referans)
+                {isTr ? "Microsoft 365 E5 (Referans)" : "Microsoft 365 E5 (Baseline)"}
               </div>
               <div style={{ fontSize: "1.1rem", fontWeight: 700, marginTop: "0.15rem" }}>
                 {m365Scores.e5.score}%
@@ -543,7 +543,7 @@ export default function RfpBuilderClient() {
               }}
             >
               <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--ink-secondary)" }}>
-                Microsoft 365 E3 (Referans)
+                {isTr ? "Microsoft 365 E3 (Referans)" : "Microsoft 365 E3 (Baseline)"}
               </div>
               <div style={{ fontSize: "1.1rem", fontWeight: 700, marginTop: "0.15rem" }}>
                 {m365Scores.e3.score}%

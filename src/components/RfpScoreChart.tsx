@@ -64,8 +64,9 @@ export default function RfpScoreChart({
             <YAxis
               type="category"
               dataKey="name"
-              width={140}
+              width={156}
               tick={{ fill: "var(--ink-secondary)", fontSize: 11 }}
+              tickFormatter={(v: string) => (v.length > 22 ? `${v.slice(0, 21)}…` : v)}
             />
             <Tooltip
               contentStyle={{
@@ -82,6 +83,7 @@ export default function RfpScoreChart({
               stackId="rfp"
               name={isTr ? "Tam Destek" : "Full Match"}
               fill="#10B981"
+              animationDuration={220}
             />
             <Bar
               dataKey="partial"
@@ -89,6 +91,7 @@ export default function RfpScoreChart({
               name={isTr ? "Kısmi / Eklenti" : "Partial / Add-on"}
               fill="#F59E0B"
               radius={[0, 4, 4, 0]}
+              animationDuration={220}
             />
           </BarChart>
         </ResponsiveContainer>
