@@ -2,7 +2,18 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { Globe, Moon, Search, Sun } from "lucide-react";
+import {
+  ChevronDown,
+  ClipboardCheck,
+  Globe,
+  Layers,
+  Moon,
+  Plug,
+  Radar,
+  Search,
+  ShieldCheck,
+  Sun,
+} from "lucide-react";
 import { TRUST_STATUS } from "@/lib/trust-status";
 import { useLocale } from "@/components/LocaleProvider";
 import { useTheme } from "@/components/ThemeProvider";
@@ -17,31 +28,38 @@ interface SiteNavProps {
 }
 
 /**
- * Capagraph v8.0 Ultra-Clean Floating Pill Navigation.
- * Desktop: Centered Deep Navy (#0F172A) rounded pill with Concept 1 mark, 6 tabs, verified dot, and 6-language selector.
- * Mobile (<= 900px): Single compact pill with animated 2-bar burger dropdown (Escape & outside-click accessible).
+ * Capagraph v12 Ultra-Clean Stitch Floating Pill Navigation.
+ * Desktop: 4 concise primary tabs + 1 keyboard-accessible "Tools" dropdown (RFP, Stack, Roadmap, MCP, Trust).
+ * Mobile (<= 900px): Single 48px pill with animated 2-bar burger dropdown (Escape & outside-click accessible).
  */
 export default function SiteNav({ active, rightSlot }: SiteNavProps) {
   const { uiLocale, setUiLocale, t } = useLocale();
+  const isTr = uiLocale === "tr";
   const { resolvedTheme, toggleTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const trust = TRUST_STATUS;
   const mobileMenuId = useId();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [toolsOpen, setToolsOpen] = useState<boolean>(false);
   const pillRef = useRef<HTMLDivElement | null>(null);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
+  const toolsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !toolsOpen) return;
     function onPointerDown(e: PointerEvent) {
-      if (pillRef.current && !pillRef.current.contains(e.target as Node)) {
+      if (menuOpen && pillRef.current && !pillRef.current.contains(e.target as Node)) {
         setMenuOpen(false);
+      }
+      if (toolsOpen && toolsRef.current && !toolsRef.current.contains(e.target as Node)) {
+        setToolsOpen(false);
       }
     }
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMenuOpen(false);
-        burgerRef.current?.focus();
+        setToolsOpen(false);
+        if (menuOpen) burgerRef.current?.focus();
       }
     }
     document.addEventListener("pointerdown", onPointerDown);
@@ -50,28 +68,58 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, toolsOpen]);
 
-  const tabs: { id: ActiveTab; href: string; label: string }[] = [
-    { id: "matrix", href: "/", label: t.nav.matrix },
-    { id: "planner", href: "/planner", label: t.nav.planner },
+  const primaryTabs: { id: ActiveTab; href: string; label: string }[] = [
+    { id: "matrix", href: "/", label: isTr ? "Matris" : "Matrix" },
+    { id: "planner", href: "/planner", label: isTr ? "Planlayıcı" : "Planner" },
     {
       id: "compare",
       href: "/compare",
-      label: `${t.nav.compare} (${trust.competitors})`,
+      label: isTr ? `Rakipler (${trust.competitors})` : `Vendors (${trust.competitors})`,
     },
-    {
-      id: "vs",
-      href: "/vs",
-      label: uiLocale === "tr" ? "VS" : "VS",
-    },
+    { id: "vs", href: "/vs", label: "VS" },
+  ];
+
+  const toolItems = [
     {
       id: "rfp",
       href: "/rfp",
-      label: "RFP",
+      icon: ClipboardCheck,
+      label: isTr ? "RFP / POC Skorlayıcı" : "RFP / POC Scoring",
+      sub: isTr ? "İhale şartname & puanlama" : "Requirements & vendor scorecard",
     },
-    { id: "updates", href: "/updates", label: t.nav.updates },
+    {
+      id: "stack",
+      href: "/stack",
+      icon: Layers,
+      label: isTr ? "Stack Çakışma & Tasarruf" : "Stack Overlap & Savings",
+      sub: isTr ? "M365 E3/E5 1Y & 3Y CFO özeti" : "1Y & 3Y M365 consolidation CFO brief",
+    },
+    {
+      id: "updates",
+      href: "/updates",
+      icon: Radar,
+      label: isTr ? "Canlı Roadmap & 620 SKU" : "Live Roadmap & 620 SKUs",
+      sub: isTr ? "Resmi Microsoft değişim radarı" : "Official Microsoft change radar",
+    },
+    {
+      id: "mcp",
+      href: "/mcp",
+      icon: Plug,
+      label: isTr ? "MCP & AI Kurulumu" : "MCP & AI Setup",
+      sub: isTr ? "Claude, Cursor & VS Code 1-tık" : "1-click Claude, Cursor & VS Code",
+    },
+    {
+      id: "trust",
+      href: "/trust",
+      icon: ShieldCheck,
+      label: isTr ? "Veri Şeffaflığı (Trust)" : "Data Transparency (Trust)",
+      sub: isTr ? "Doğrulama & kaynak politikası" : "Verification & source policy",
+    },
   ];
+
+  const isToolsActive = active === "rfp" || active === "updates";
 
   return (
     <header className="v8-header-shell">
@@ -101,7 +149,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         </div>
 
         <nav className="v8-pill-links" aria-label={t.nav.mainMenuAria}>
-          {tabs.map((tab) =>
+          {primaryTabs.map((tab) =>
             tab.id === active ? (
               <span key={tab.id} className="v8-pill-link active" aria-current="page">
                 {tab.label}
@@ -117,6 +165,54 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
               </Link>
             )
           )}
+
+          {/* Compact Accessible Tools Dropdown */}
+          <div ref={toolsRef} className="v12-tools-wrap">
+            <button
+              type="button"
+              className={`v8-pill-link v12-tools-trigger ${isToolsActive ? "active" : ""}`}
+              onClick={() => setToolsOpen((v) => !v)}
+              aria-expanded={toolsOpen}
+              aria-haspopup="menu"
+            >
+              <span>{isTr ? "Araçlar" : "Tools"}</span>
+              <ChevronDown
+                size={13}
+                strokeWidth={2.2}
+                style={{
+                  transform: toolsOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 160ms var(--ease-spring)",
+                }}
+                aria-hidden="true"
+              />
+            </button>
+
+            {toolsOpen && (
+              <div className="v12-tools-popover" role="menu">
+                {toolItems.map((item) => {
+                  const Icon = item.icon;
+                  const itemActive = item.id === active;
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      role="menuitem"
+                      className={`v12-tools-item ${itemActive ? "is-active" : ""}`}
+                      onClick={() => setToolsOpen(false)}
+                    >
+                      <span className="v12-tools-icon" aria-hidden="true">
+                        <Icon size={15} strokeWidth={1.9} />
+                      </span>
+                      <span className="v12-tools-copy">
+                        <span className="v12-tools-title">{item.label}</span>
+                        <span className="v12-tools-sub">{item.sub}</span>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </nav>
 
         <div className="v8-pill-right">
@@ -125,8 +221,8 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
             type="button"
             className="v11-theme-toggle v11-cmdk-btn"
             onClick={() => window.dispatchEvent(new CustomEvent("capagraph:open-palette"))}
-            aria-label={uiLocale === "tr" ? "Hızlı arama (Ctrl+K)" : "Quick search (Ctrl+K)"}
-            title={uiLocale === "tr" ? "Hızlı arama (⌘K / Ctrl+K)" : "Quick search (⌘K / Ctrl+K)"}
+            aria-label={isTr ? "Hızlı arama (Ctrl+K)" : "Quick search (Ctrl+K)"}
+            title={isTr ? "Hızlı arama (⌘K / Ctrl+K)" : "Quick search (⌘K / Ctrl+K)"}
           >
             <Search size={14} strokeWidth={1.8} aria-hidden="true" />
           </button>
@@ -136,19 +232,19 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
             onClick={toggleTheme}
             aria-label={
               isDark
-                ? uiLocale === "tr"
+                ? isTr
                   ? "Aydınlık temaya geç"
                   : "Switch to light mode"
-                : uiLocale === "tr"
+                : isTr
                 ? "Karanlık temaya geç"
                 : "Switch to dark mode"
             }
             title={
               isDark
-                ? uiLocale === "tr"
+                ? isTr
                   ? "Aydınlık tema"
                   : "Light mode"
-                : uiLocale === "tr"
+                : isTr
                 ? "Karanlık tema"
                 : "Dark mode"
             }
@@ -197,7 +293,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           aria-label={t.nav.mainMenuAria}
           hidden={!menuOpen}
         >
-          {tabs.map((tab) => (
+          {primaryTabs.map((tab) => (
             <Link
               key={tab.id}
               href={tab.href}
@@ -206,6 +302,18 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
               onClick={() => setMenuOpen(false)}
             >
               {tab.label}
+            </Link>
+          ))}
+          <div className="v8-mobile-sep" />
+          {toolItems.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className={`v8-mobile-link ${item.id === active ? "active" : ""}`}
+              aria-current={item.id === active ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
             </Link>
           ))}
           <div className="v8-mobile-sep" />
