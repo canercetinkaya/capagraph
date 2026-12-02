@@ -1,68 +1,62 @@
 {
-  "updatedAt": "2026-12-02T18:45:49.694927+00:00",
-  "quarantinedCount": 35,
+  "updatedAt": "2026-12-02T19:10:43.351812+00:00",
+  "quarantinedCount": 30,
   "items": [
     {
       "productId": "google-workspace-ent",
-      "capabilityNodeId": "collaboration_meetings.content_storage.realtime_office_coauthoring",
-      "officialSourceUrl": "https://support.google.com/drive/answer/9406611?hl=en",
+      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
+      "officialSourceUrl": "https://support.google.com/a/answer/9541083?hl=en",
       "reason": "source-rule-no-longer-matches"
     },
     {
       "productId": "google-workspace-ent",
-      "capabilityNodeId": "collaboration_meetings.messaging_channels.external_b2b_shared_channels",
-      "officialSourceUrl": "https://support.google.com/chat/answer/16997417?hl=en",
+      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning",
+      "officialSourceUrl": "https://support.google.com/a/answer/9541083?hl=en",
       "reason": "source-rule-no-longer-matches"
     },
     {
-      "productId": "google-workspace-ent",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys",
-      "officialSourceUrl": "https://support.google.com/accounts/answer/13548313?hl=en",
-      "reason": "source-rule-no-longer-matches"
-    },
-    {
-      "productId": "cisco-secure-endpoint",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/security/secure-endpoint/217463-automated-actions-forensic-snapshot.pdf",
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/it/platform-products/data-loss-prevention-dlp",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
+      "extractedClaims": 2,
       "preCriticRejected": 1,
-      "criticReviewed": 0,
+      "criticReviewed": 1,
       "criticRejected": 0
     },
     {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-263797-joining-an-endpoint-to-active-directory.html",
+      "productId": "spirion-data-classification",
+      "officialSourceUrl": "https://www.archtis.com/company/information-security-collaboration-software-provider/",
       "reason": "claim-not-verified",
-      "count": 5,
-      "extractedClaims": 5,
-      "preCriticRejected": 5,
-      "criticReviewed": 0,
+      "count": 1,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
       "criticRejected": 0
     },
     {
-      "productId": "box-enterprise",
-      "officialSourceUrl": "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
+      "extractedClaims": 4,
       "preCriticRejected": 0,
-      "criticReviewed": 1,
+      "criticReviewed": 4,
       "criticRejected": 1
     },
     {
-      "productId": "zoom-workplace-phone",
-      "officialSourceUrl": "https://www.zoom.com/en/products/meeting-rooms/features/workspace/",
+      "productId": "abnormal-email-security",
+      "officialSourceUrl": "https://abnormal.ai/learning/api-based-email-security-vs-seg",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
       "criticReviewed": 1,
-      "criticRejected": 1
+      "criticRejected": 0
     },
     {
-      "productId": "smartsheet-enterprise",
-      "officialSourceUrl": "https://www.smartsheet.com/content-center/best-practices/project-management/how-to-budget-for-construction-projects",
+      "productId": "notion-enterprise",
+      "officialSourceUrl": "https://www.notion.com/pricing",
       "reason": "claim-not-verified",
       "count": 3,
       "extractedClaims": 3,
@@ -71,38 +65,28 @@
       "criticRejected": 0
     },
     {
-      "productId": "monday-work-os",
-      "officialSourceUrl": "https://monday.com/enterprise",
+      "productId": "docusign-esign",
+      "officialSourceUrl": "https://www.docusign.com/products/clm",
       "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "commvault-cloud-m365",
-      "officialSourceUrl": "https://www.commvault.com/capabilities/microsoft-365-backup",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "veeam-m365",
-      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_activity_backup.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
       "criticReviewed": 0,
       "criticRejected": 0
     },
     {
       "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-tools/remote-tools-setting-timeouts-for-multi-factor-authentication-mfa/",
+      "officialSourceUrl": "https://www.ninjaone.com/patch-management/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/zh-hans/product/email-data-loss-prevention-dlp",
       "reason": "claim-not-verified",
       "count": 2,
       "extractedClaims": 2,
@@ -111,8 +95,98 @@
       "criticRejected": 1
     },
     {
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/it/resources/data-sheets/netskope-data-loss-prevention-dlp",
+      "reason": "claim-not-verified",
+      "count": 8,
+      "extractedClaims": 8,
+      "preCriticRejected": 0,
+      "criticReviewed": 8,
+      "criticRejected": 8
+    },
+    {
+      "productId": "varonis-dspm",
+      "officialSourceUrl": "https://www.varonis.com/platform/next-gen-dam",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 2,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-file-server-security/",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 1,
+      "criticReviewed": 2,
+      "criticRejected": 2
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "officialSourceUrl": "https://www.mimecast.com/products/email-and-collaboration-security/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 2
+    },
+    {
+      "productId": "cyera-dspm",
+      "officialSourceUrl": "https://www.cyera.com/research/that-file-in-teams-your-entire-organization-might-be-able-to-access-it",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/setting-up-trellix-dlp-capture-storage-array-for-use-with-trellix-dlp-7700",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "barracuda-email-protection",
+      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/email-encryption/plans",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 2
+    },
+    {
+      "productId": "veeam-m365",
+      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_backup_edit_express.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0
+    },
+    {
+      "productId": "qlik-sense-enterprise",
+      "officialSourceUrl": "https://www.qlik.com/de-de/di/capabilities/open-lakehouse",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
       "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/tr/product/email-data-loss-prevention-dlp",
+      "officialSourceUrl": "https://www.forcepoint.com/zh-hant/product/email-data-loss-prevention-dlp",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -122,37 +196,17 @@
     },
     {
       "productId": "varonis-dspm",
-      "officialSourceUrl": "https://www.varonis.com/platform/data-security-platform",
+      "officialSourceUrl": "https://www.varonis.com/customer-stories/how-aflac-uses-varonis-to-safeguard-sensitive-data",
       "reason": "claim-not-verified",
       "count": 1,
-      "extractedClaims": 2,
+      "extractedClaims": 1,
       "preCriticRejected": 0,
-      "criticReviewed": 2,
+      "criticReviewed": 1,
       "criticRejected": 1
     },
     {
-      "productId": "fortinet-fortiedr",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/177933/threat-hunting",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "cyera-dspm",
-      "officialSourceUrl": "https://www.cyera.com/platform/endpoint",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 1
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/file-server-security/",
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/cs-cz/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -162,27 +216,7 @@
     },
     {
       "productId": "trellix-dlp",
-      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-windows-endpoints-1",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1
-    },
-    {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/solutions/zero-day-malware-detection/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "paloalto-prisma-access",
-      "officialSourceUrl": "https://www.paloaltonetworks.com/cyberpedia/sdwan-vs-sase-vs-sse",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/setting-up-trellix-dlp-capture-storage-array-for-use-with-trellix-dlp-8800-2",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
@@ -191,154 +225,74 @@
       "criticRejected": 1
     },
     {
-      "productId": "netwrix-endpoint-protector",
-      "officialSourceUrl": "https://www.endpointprotector.com/solutions/data-loss-prevention-for-thin-clients",
-      "reason": "claim-not-verified",
-      "count": 8,
-      "extractedClaims": 8,
-      "preCriticRejected": 0,
-      "criticReviewed": 8,
-      "criticRejected": 8
-    },
-    {
-      "productId": "abnormal-email-security",
-      "officialSourceUrl": "https://abnormal.ai/learning/ai-driven-auto-remediation",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "knowbe4-security-awareness",
-      "officialSourceUrl": "https://www.knowbe4.com/products/outbound-email-security",
+      "productId": "cisco-duo-umbrella",
+      "officialSourceUrl": "https://umbrella.cisco.com/products/remote-browser-isolation",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/features/zoom-phone-mobile/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "uipath-automation",
-      "officialSourceUrl": "https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/apps-in-studio-web",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 0
-    },
-    {
-      "productId": "delinea-secret-server",
-      "officialSourceUrl": "https://delinea.com/products/privilege-control-for-servers",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0
-    },
-    {
-      "productId": "anydesk-enterprise",
-      "officialSourceUrl": "https://support.anydesk.com/knowledge/interactive-access",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1
-    },
-    {
-      "productId": "varonis-dspm",
-      "officialSourceUrl": "https://www.varonis.com/platform/interceptor-email-security",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 1
-    },
-    {
-      "productId": "spirion-data-classification",
-      "officialSourceUrl": "https://www.archtis.com/nc-protect-for-microsoft-teams-security/",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "extractedClaims": 4,
-      "preCriticRejected": 0,
-      "criticReviewed": 4,
-      "criticRejected": 4
-    },
-    {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-and-collaboration-security/",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 4,
-      "preCriticRejected": 2,
-      "criticReviewed": 2,
-      "criticRejected": 0
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/msp-for-data-security-dlp-discovery-endpoint-classification/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 5,
-      "preCriticRejected": 0,
-      "criticReviewed": 5,
-      "criticRejected": 1
     },
     {
       "productId": "proofpoint-core-email",
-      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/api-based-email-security",
+      "officialSourceUrl": "https://www.proofpoint.com/au/threat-reference/malicious-email-attachments",
       "reason": "claim-not-verified",
-      "count": 2,
-      "extractedClaims": 6,
+      "count": 4,
+      "extractedClaims": 5,
       "preCriticRejected": 0,
-      "criticReviewed": 6,
-      "criticRejected": 2
+      "criticReviewed": 5,
+      "criticRejected": 4
     },
     {
-      "productId": "okta-zscaler-stack",
-      "officialSourceUrl": "https://www.okta.com/resources/datasheets/okta-adaptive-multi-factor-authentication-product-datasheet/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "officialSourceUrl": "https://www.zoom.com/en/products/voip-phone/hardware/guide/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1
-    },
-    {
-      "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/ps-endpoint-privilege-management",
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr/manage-role-based-access-control-rbac-in-itdr",
       "reason": "claim-not-verified",
       "count": 1,
       "extractedClaims": 1,
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0
+    },
+    {
+      "productId": "spirion-data-classification",
+      "officialSourceUrl": "https://www.archtis.com/data-discovery-classification-protection-software-secure-collaboration/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "paloalto-prisma-access",
+      "officialSourceUrl": "https://www.paloaltonetworks.com/sase/ztna",
+      "reason": "claim-not-verified",
+      "count": 5,
+      "extractedClaims": 5,
+      "preCriticRejected": 2,
+      "criticReviewed": 3,
+      "criticRejected": 3
+    },
+    {
+      "productId": "veeam-m365",
+      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore_sharepoint_sites.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1
+    },
+    {
+      "productId": "teamviewer-tensor",
+      "officialSourceUrl": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/deployment/mass-deployment-user-guide/create-a-package-in-microsoft-endpoint-manager-via-intune-win32/",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "extractedClaims": 3,
+      "preCriticRejected": 2,
+      "criticReviewed": 1,
+      "criticRejected": 1
     }
   ]
 }
