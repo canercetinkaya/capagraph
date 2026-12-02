@@ -86,7 +86,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       >
         <div className="v8-pill-left">
           <Link href="/" className="v8-brand" style={{ textDecoration: "none" }}>
-            <CapagraphLogo size={24} variant="dark" />
+            <CapagraphLogo size={24} variant={isDark ? "dark" : "light"} />
             <span>Capagraph</span>
           </Link>
           <Link

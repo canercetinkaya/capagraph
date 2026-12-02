@@ -1,46 +1,46 @@
 :root {
-  /* Capagraph Brand Palette — Deep Navy (#0F172A) & Electric Cobalt (#2563EB) on Crisp Slate (#F8FAFC) */
-  --bg-canvas: #F8FAFC;
+  /* Capagraph Stitch Palette — Crisp Linear / Stripe Docs Light Surfaces */
+  --bg-canvas: #FAF8FF;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #F8FAFC;
-  --bg-subtle: #F1F5F9;
-  --bg-muted: #E8ECF1;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F3F3FE;
+  --bg-muted: #EDEDF9;
   --bg-hover: #EFF6FF;
 
   --border-subtle: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border-strong: #C3C6D7;
 
-  --ink-primary: #0F172A;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
+  --ink-primary: #191B23;
+  --ink-secondary: #434655;
+  --ink-muted: #737686;
 
-  /* Brand & Action — Concept 1 Electric Cobalt */
-  --accent-primary: #2563EB;
-  --accent-primary-hover: #1D4ED8;
+  /* Brand & Action — Stitch Primary Cobalt + Obsidian Pills */
+  --accent-primary: #004AC6;
+  --accent-primary-hover: #2563EB;
   --accent-soft: #EFF6FF;
-  --accent-ink: #1E40AF;
+  --accent-ink: #1D4ED8;
 
-  /* Semantic Statuses (WCAG AA >= 4.5:1 verified) */
+  /* Semantic Statuses (Stitch WCAG AA Verified) */
   --emerald-bg: #ECFDF5;
-  --emerald-ink: #065F46;
+  --emerald-ink: #047857;
   --emerald-border: #A7F3D0;
 
   --amber-bg: #FFFBEB;
-  --amber-ink: #92400E;
+  --amber-ink: #B45309;
   --amber-border: #FDE68A;
 
-  --crimson-bg: #FEF2F2;
-  --crimson-ink: #991B1B;
+  --crimson-bg: #FFDAD6;
+  --crimson-ink: #93000A;
   --crimson-border: #FECACA;
 
   /* Tactile Depth */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
   --max-width: 1380px;
 }
@@ -69,6 +69,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display), var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--ink-primary);
@@ -4497,50 +4498,50 @@ body {
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Layered Obsidian-Slate Surfaces (daisyUI v5 base-100/200/300 depth model) */
-  --bg-canvas: #090d16;
-  --bg-surface: #0f1624;
-  --bg-elevated: #141d2f;
-  --bg-subtle: #182338;
-  --bg-muted: #1e2b42;
-  --bg-hover: rgba(59, 130, 246, 0.14);
+  /* Stitch Layered Dark Slate Surfaces (#11131B -> #191B23 -> #1D1F27 -> #282A32) */
+  --bg-canvas: #11131B;
+  --bg-surface: #191B23;
+  --bg-elevated: #1D1F27;
+  --bg-subtle: #0C0E16;
+  --bg-muted: #282A32;
+  --bg-hover: rgba(180, 197, 255, 0.12);
 
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.3);
+  --border-subtle: #282A32;
+  --border-strong: #434655;
 
   /* High-Contrast WCAG AA Typography */
-  --ink-primary: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
+  --ink-primary: #E1E2ED;
+  --ink-secondary: #C3C6D7;
+  --ink-muted: #8D90A0;
 
-  /* Brand & Action — Luminous Electric Cobalt */
-  --accent-primary: #3b82f6;
-  --accent-primary-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --accent-ink: #93c5fd;
-  --ring-focus: rgba(96, 165, 250, 0.36);
+  /* Brand & Action — Stitch Dark Primary (#B4C5FF / #2563EB) */
+  --accent-primary: #B4C5FF;
+  --accent-primary-hover: #DCE5FF;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-ink: #B4C5FF;
+  --ring-focus: rgba(180, 197, 255, 0.34);
 
   /* Calibrated Dark-Mode Semantic Statuses */
-  --emerald-bg: rgba(16, 185, 129, 0.14);
-  --emerald-ink: #6ee7b7;
-  --emerald-border: rgba(16, 185, 129, 0.34);
+  --emerald-bg: rgba(16, 185, 129, 0.15);
+  --emerald-ink: #6EE7B7;
+  --emerald-border: rgba(16, 185, 129, 0.35);
 
   --amber-bg: rgba(245, 158, 11, 0.15);
-  --amber-ink: #fcd34d;
+  --amber-ink: #FCD34D;
   --amber-border: rgba(245, 158, 11, 0.35);
 
-  --crimson-bg: rgba(239, 68, 68, 0.15);
-  --crimson-ink: #fca5a5;
-  --crimson-border: rgba(239, 68, 68, 0.34);
+  --crimson-bg: rgba(239, 68, 68, 0.16);
+  --crimson-ink: #FFB4AB;
+  --crimson-border: rgba(239, 68, 68, 0.35);
 
   /* Deep Tactile Elevation */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  --surface-glass: rgba(9, 13, 22, 0.82);
-  --border-glass: rgba(148, 163, 184, 0.16);
-  --card-sheen: rgba(96, 165, 250, 0.36);
+  --surface-glass: rgba(17, 19, 27, 0.86);
+  --border-glass: rgba(141, 144, 160, 0.2);
+  --card-sheen: rgba(180, 197, 255, 0.36);
 }
 
 /* Smooth theme transition on root surfaces */
@@ -5227,5 +5228,161 @@ html[data-theme="dark"] .v10-guide-fab {
 .v12-vs-m365-col {
   background: var(--accent-soft);
 }
+
+/* ============================================================================
+   Capagraph v12 — Google Stitch Global Visual Layer (Light & Dark Parity)
+   ============================================================================ */
+.v8-header-shell {
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 248, 255, 0.94) 68%,
+    rgba(250, 248, 255, 0)
+  );
+}
+
+.v8-pill-nav {
+  background: #FFFFFF;
+  color: #191B23;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.v8-brand {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  color: #191B23;
+}
+
+.v8-verified-dot-link {
+  background: #F3F3FE;
+  border: 1px solid #E2E8F0;
+  color: #434655;
+  font-family: var(--font-mono), monospace;
+}
+
+.v8-verified-dot-link:hover {
+  background: #EDEDF9;
+  color: #191B23;
+}
+
+.v8-pill-link {
+  color: #434655;
+  font-weight: 600;
+}
+
+.v8-pill-link:hover {
+  background: #F3F3FE;
+  color: #191B23;
+}
+
+.v8-pill-link.active {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.v8-pill-nav .v11-theme-toggle,
+.v8-pill-nav .v8-lang-wrap {
+  background: #F3F3FE;
+  border: 1px solid #E2E8F0;
+  color: #191B23;
+}
+
+.v8-pill-nav .v11-theme-toggle:hover,
+.v8-pill-nav .v8-lang-wrap:hover {
+  background: #EDEDF9;
+  color: #191B23;
+}
+
+.v8-pill-nav .v8-lang-select {
+  color: #191B23;
+}
+
+.v8-pill-nav .v8-burger-bar {
+  background: #191B23;
+}
+
+.v8-pill-nav .v8-mobile-burger {
+  background: #F3F3FE;
+  border: 1px solid #E2E8F0;
+}
+
+/* Obsidian Active Pills & Crisp 1px Stitch Cards (Light Mode) */
+.v3-pill.active,
+.v5-lens-chip.active,
+.v5-jump-chip.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.panel {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Dark Mode Stitch Floating Pill & Active Obsidian/Cobalt Overrides */
+html[data-theme="dark"] .v8-header-shell {
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 19, 27, 0.94) 68%,
+    rgba(17, 19, 27, 0)
+  );
+}
+
+html[data-theme="dark"] .v8-pill-nav {
+  background: #191B23;
+  color: #E1E2ED;
+  border: 1px solid #282A32;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .v8-brand {
+  color: #E1E2ED;
+}
+
+html[data-theme="dark"] .v8-verified-dot-link {
+  background: #0C0E16;
+  border-color: #282A32;
+  color: #C3C6D7;
+}
+
+html[data-theme="dark"] .v8-pill-link {
+  color: #C3C6D7;
+}
+
+html[data-theme="dark"] .v8-pill-link:hover {
+  background: #282A32;
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .v8-pill-link.active {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .v8-pill-nav .v11-theme-toggle,
+html[data-theme="dark"] .v8-pill-nav .v8-lang-wrap,
+html[data-theme="dark"] .v8-pill-nav .v8-mobile-burger {
+  background: #0C0E16;
+  border-color: #282A32;
+  color: #E1E2ED;
+}
+
+html[data-theme="dark"] .v8-pill-nav .v8-lang-select {
+  color: #E1E2ED;
+}
+
+html[data-theme="dark"] .v8-pill-nav .v8-burger-bar {
+  background: #E1E2ED;
+}
+
+html[data-theme="dark"] .v3-pill.active,
+html[data-theme="dark"] .v5-lens-chip.active,
+html[data-theme="dark"] .v5-jump-chip.active {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
 
 

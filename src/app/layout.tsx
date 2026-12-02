@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, Red_Hat_Mono, Red_Hat_Text } from "next/font/google";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import CapagraphGuideWidget from "@/components/CapagraphGuideWidget";
@@ -11,17 +11,24 @@ import "./globals.css";
 
 const THEME_INIT_SCRIPT = `(function(){try{var k=localStorage.getItem('capagraph-theme');var d=k==='dark'||(k==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var t=d?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
-const ibmPlexSans = IBM_Plex_Sans({
+const instrumentSans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const redHatText = Red_Hat_Text({
+  variable: "--font-display",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const redHatMono = Red_Hat_Mono({
   variable: "--font-mono",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -113,7 +120,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSans.variable} ${redHatText.variable} ${redHatMono.variable}`}
       suppressHydrationWarning
     >
       <head>
