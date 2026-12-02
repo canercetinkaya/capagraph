@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSlidingPill } from "@/hooks/useSlidingPill";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -704,6 +705,8 @@ export default function LicensingWorkbench({
     "capabilities"
   );
   const matrixTabs = useTabs(activeMatrixView, setActiveMatrixView);
+  const [matrixContainerRef, matrixPillRef] = useSlidingPill(`${activeMatrixView}-${locale}`);
+  const [regimeContainerRef, regimePillRef] = useSlidingPill(`${regime}-${locale}`);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
   const [showAssistant, setShowAssistant] = useState<boolean>(false);
   const [magicPrompt, setMagicPrompt] = useState<string>("");
@@ -1329,40 +1332,44 @@ export default function LicensingWorkbench({
 
         {/* PLANNER-ONLY PANELS: CSV Tenant Audit, Decision Brief, Cost Drawer */}
         {isPlanner && showTenantAudit && (
-          <TenantCsvAuditPanel
-            locale={locale}
-            competitorSelections={competitorSelections}
-            onApplyAudit={(personas, inferredCaps) => {
-              setActivePresetTag("tenant-csv");
-              setCustomPersonasOverride(personas);
-              setShowPersonaProfiler(true);
-              if (inferredCaps.length > 0) {
-                setRequiredCapabilities(
-                  Array.from(new Set([...CORE_DEFAULT_CHECKED, ...inferredCaps]))
-                );
-              }
-            }}
-            onClose={() => setShowTenantAudit(false)}
-          />
+          <div className="v12-panel-unfold">
+            <TenantCsvAuditPanel
+              locale={locale}
+              competitorSelections={competitorSelections}
+              onApplyAudit={(personas, inferredCaps) => {
+                setActivePresetTag("tenant-csv");
+                setCustomPersonasOverride(personas);
+                setShowPersonaProfiler(true);
+                if (inferredCaps.length > 0) {
+                  setRequiredCapabilities(
+                    Array.from(new Set([...CORE_DEFAULT_CHECKED, ...inferredCaps]))
+                  );
+                }
+              }}
+              onClose={() => setShowTenantAudit(false)}
+            />
+          </div>
         )}
 
         {isPlanner && showDecisionBrief && (
-          <ExecutiveDecisionBriefPanel
-            locale={locale}
-            result={result}
-            requiredCapabilities={
-              requiredCapabilities.length > 0
-                ? requiredCapabilities
-                : CORE_DEFAULT_CHECKED
-            }
-            dateStr={printDateStr}
-            onClose={() => setShowDecisionBrief(false)}
-          />
+          <div className="v12-panel-unfold">
+            <ExecutiveDecisionBriefPanel
+              locale={locale}
+              result={result}
+              requiredCapabilities={
+                requiredCapabilities.length > 0
+                  ? requiredCapabilities
+                  : CORE_DEFAULT_CHECKED
+              }
+              dateStr={printDateStr}
+              onClose={() => setShowDecisionBrief(false)}
+            />
+          </div>
         )}
 
         {isPlanner && showCostMode && (
           <section
-            className="v4-profile-panel"
+            className="v4-profile-panel v12-panel-unfold"
             aria-label="İsteğe Bağlı Maliyet ve Kurumsal Teklif Simülatörü"
           >
             <div className="v4-profile-header">
@@ -1927,11 +1934,18 @@ export default function LicensingWorkbench({
         {/* v8.0 ULTRA-CLEAN 2-TAB MATRIX SWITCH: CAPABILITIES (196) | ADD-ON MATRIX (54) */}
         <div className="v8-view-switch-bar">
           <div
+            ref={matrixContainerRef}
             className="v8-segmented-tabs"
             role="tablist"
             aria-label={t.accessibility.matrixView}
             {...matrixTabs.tabListProps}
           >
+            <span
+              ref={matrixPillRef}
+              className="v12-seg-pill"
+              aria-hidden="true"
+              style={{ opacity: 0 }}
+            />
             <button
               type="button"
               {...matrixTabs.tabProps("capabilities")}
@@ -1955,7 +1969,18 @@ export default function LicensingWorkbench({
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
-            <div className="v8-regime-seg" role="group" aria-label={t.accessibility.licensingRegime}>
+            <div
+              ref={regimeContainerRef}
+              className="v8-regime-seg"
+              role="group"
+              aria-label={t.accessibility.licensingRegime}
+            >
+              <span
+                ref={regimePillRef}
+                className="v12-seg-pill"
+                aria-hidden="true"
+                style={{ opacity: 0 }}
+              />
               {(["commercial", "eea", "education"] as LicensingRegime[]).map((regKey) => (
                 <button
                   key={regKey}

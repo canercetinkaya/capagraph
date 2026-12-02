@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import {
@@ -46,6 +46,10 @@ export default function CompareDirectoryFilterClient() {
   const [query, setQuery] = useState<string>("");
   const [relFilter, setRelFilter] = useState<"all" | EcosystemRelationship>("all");
   const [catFilter, setCatFilter] = useState<"all" | CapabilityCategory>("all");
+
+  const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
+  const prevRectsRef = useRef<Map<string, { left: number; top: number }>>(new Map());
+  const hasMountedRef = useRef<boolean>(false);
 
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
   const q = query.trim().toLowerCase();
@@ -108,6 +112,57 @@ export default function CompareDirectoryFilterClient() {
       return hay.includes(q);
     });
   }, [q, relFilter, catFilter]);
+
+  // Pattern d + h: Vanilla FLIP layout reflow on filter/search changes (zero deps, GPU transform only)
+  useLayoutEffect(() => {
+    const nextRects = new Map<string, { left: number; top: number }>();
+    const toAnimate: Array<{ el: HTMLElement; dx: number; dy: number }> = [];
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    for (const comp of filtered) {
+      const el = cardNodesRef.current.get(comp.id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      nextRects.set(comp.id, { left: r.left, top: r.top });
+
+      if (hasMountedRef.current && !reduceMotion) {
+        const prev = prevRectsRef.current.get(comp.id);
+        if (prev) {
+          const dx = prev.left - r.left;
+          const dy = prev.top - r.top;
+          const dist = Math.abs(dx) + Math.abs(dy);
+          if (dist > 1 && dist < 850) {
+            toAnimate.push({ el, dx, dy });
+          }
+        }
+      }
+    }
+
+    if (toAnimate.length > 0) {
+      for (const { el, dx, dy } of toAnimate) {
+        el.style.transition = "none";
+        el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      }
+      // Single layout commit before playing GPU transform back to resting coordinates
+      void document.body.offsetHeight;
+
+      for (const { el } of toAnimate) {
+        el.style.transition = "transform 240ms cubic-bezier(0.32, 0.72, 0, 1)";
+        el.style.transform = "translate3d(0, 0, 0)";
+        const cleanup = () => {
+          el.style.transition = "";
+          el.style.transform = "";
+          el.removeEventListener("transitionend", cleanup);
+        };
+        el.addEventListener("transitionend", cleanup);
+      }
+    }
+
+    prevRectsRef.current = nextRects;
+    hasMountedRef.current = true;
+  }, [filtered]);
 
   const relCounts = useMemo(() => {
     const counts: Record<EcosystemRelationship, number> = {
@@ -325,7 +380,17 @@ export default function CompareDirectoryFilterClient() {
                   : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
 
                 return (
-                  <article key={comp.id} className="v12-dir-card">
+                  <article
+                    key={comp.id}
+                    className="v12-dir-card"
+                    ref={(node) => {
+                      if (node) {
+                        cardNodesRef.current.set(comp.id, node);
+                      } else {
+                        cardNodesRef.current.delete(comp.id);
+                      }
+                    }}
+                  >
                     <div>
                       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem" }}>
                         <Link

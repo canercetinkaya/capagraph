@@ -5747,6 +5747,148 @@ html[data-theme="dark"] .v5-jump-chip.active {
   }
 }
 
+/* ============================================================================
+   Interface Continuity Spec — Pattern g (Shared Selection Pill),
+   Pattern h/e (Planner Panel Unfold) & Pattern d/h (/compare FLIP Cards)
+   ============================================================================ */
+.v8-segmented-tabs,
+.v8-regime-seg {
+  position: relative;
+}
+
+.v8-segmented-tabs .v8-seg-tab,
+.v8-regime-seg .v8-regime-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.v8-segmented-tabs.has-pill .v8-seg-tab.active,
+.v8-regime-seg.has-pill .v8-regime-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+.v12-seg-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.v8-regime-seg .v12-seg-pill {
+  border-radius: 999px;
+  background: #0F172A;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+
+html[data-theme="dark"] .v8-segmented-tabs .v12-seg-pill {
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .v8-regime-seg .v12-seg-pill {
+  background: #2563EB;
+}
+
+.v12-seg-pill.is-static {
+  transition: none !important;
+}
+
+@media (max-width: 860px) {
+  .v12-seg-pill {
+    transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+@keyframes v12PanelUnfold {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.v12-panel-unfold {
+  transform-origin: top center;
+  animation: v12PanelUnfold 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes v12TabSlideLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes v12TabSlideRight {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.v12-tab-enter-left {
+  animation: v12TabSlideLeft 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.v12-tab-enter-right {
+  animation: v12TabSlideRight 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes v12CardFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.v12-dir-card-enter {
+  animation: v12CardFadeIn 180ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes v12ReduceFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v12-seg-pill {
+    transition: none !important;
+  }
+
+  .v12-panel-unfold,
+  .v12-tab-enter-left,
+  .v12-tab-enter-right,
+  .v12-dir-card-enter {
+    animation: v12ReduceFadeOnly 150ms ease both !important;
+  }
+}
+
 
 
 
