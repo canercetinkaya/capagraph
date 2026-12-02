@@ -1202,6 +1202,14 @@ def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[s
             for pid in pids:
                 if pid in products:
                     sources[url].add(pid)
+        curated_path = root / "config" / "curated_datasheets.json"
+        if curated_path.exists():
+            curated_data = json.loads(curated_path.read_text(encoding="utf-8"))
+            for pid, urls in (curated_data.get("products") or {}).items():
+                if pid in products and isinstance(urls, list):
+                    for url in urls:
+                        if isinstance(url, str) and url.startswith("https://"):
+                            sources[url].add(pid)
     return dict(sources)
 
 

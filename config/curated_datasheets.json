@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated official publisher PDF datasheets (2024-2026) validated against vendor_registry.json, robots.txt, and the 12-month/2-year freshness guard.",
+  "products": {
+    "crowdstrike-falcon": [
+      "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
+      "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-endpoint-protection-enterprise-data-sheet.pdf"
+    ],
+    "checkpoint-harmony-endpoint": [
+      "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint-Solution_Brief-2025.pdf",
+      "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint_Data_Sheet.pdf"
+    ],
+    "netskope-one-sse": [
+      "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf"
+    ],
+    "safetica-dlp": [
+      "https://safetica.com/hubfs/Marketing/2025%20Data%20Sheets/Safetica-data-sheet-EN-ext-v1.pdf"
+    ],
+    "digital-guardian-dlp": [
+      "https://static.fortra.com/digital-guardian/pdfs/brochure/fta-dg-br.pdf"
+    ]
+  }
+}
