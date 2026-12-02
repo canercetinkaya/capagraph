@@ -58,8 +58,8 @@ export default function TcoBarChart({
         }}
       >
         {isTr
-          ? "3 Yıllık Kümülatif CFO Nakit Akışı Projeksiyonu (Recharts)"
-          : "3-Year Cumulative CFO Spend Projection (Recharts)"}
+          ? "3 Yıllık Kümülatif CFO Nakit Akışı Projeksiyonu"
+          : "3-Year Cumulative CFO Spend Projection"}
       </div>
       <div style={{ width: "100%", height: 230 }}>
         <ResponsiveContainer width="100%" height="100%">

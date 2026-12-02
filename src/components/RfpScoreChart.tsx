@@ -49,8 +49,8 @@ export default function RfpScoreChart({
         }}
       >
         {isTr
-          ? "İlk 6 Ürün & M365 RFP Uyum Grafiği (Recharts)"
-          : "Top 6 Vendors & M365 RFP Match Chart (Recharts)"}
+          ? "İlk 6 Ürün & M365 RFP Uyum Grafiği"
+          : "Top 6 Vendors & M365 RFP Match Chart"}
       </div>
       <div style={{ width: "100%", height: 240 }}>
         <ResponsiveContainer width="100%" height="100%">

@@ -366,10 +366,10 @@ export default function VersusStudioClient() {
 
   const renderBadge = (level: string, compId?: string) => {
     if (level === "full") {
-      return <span className="badge badge-full">✓ {t.common.included}</span>;
+      return <span className="badge badge-full">{t.common.included}</span>;
     }
     if (level === "partial") {
-      return <span className="badge badge-partial">◐ {t.common.partial}</span>;
+      return <span className="badge badge-partial">{t.common.partial}</span>;
     }
     if (level === "none") {
       return <span className="badge badge-none">✗ {t.common.missing}</span>;

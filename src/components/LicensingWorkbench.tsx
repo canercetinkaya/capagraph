@@ -453,7 +453,7 @@ function getPlanCellDisplay(
     return {
       badgeKind: "included",
       label: locale === "tr" ? "✓ Tam Ofis" : "✓ Desktop",
-      microHint: planId === "m365-e7" ? "+ Copilot" : "5 Cihaz",
+      microHint: planId === "m365-e7" ? "+ Copilot" : locale === "tr" ? "5 Cihaz" : "5 Devices",
       detailNote,
       citationUrl,
     };
@@ -1403,7 +1403,7 @@ export default function LicensingWorkbench({
                   className="v3-pill"
                   onClick={() => applyDiscountPercent(18)}
                 >
-                  -18% Kurumsal
+                  {locale === "tr" ? "-18% Kurumsal" : "-18% Enterprise"}
                 </button>
                 <button
                   type="button"
@@ -1426,12 +1426,13 @@ export default function LicensingWorkbench({
               {M365_SKUS.map((sku) => {
                 const val = privatePriceOverrides[sku.id] ?? sku.listPriceUsd;
                 return (
-                  <label key={sku.id} className="v5-price-item">
-                    <span>
-                      <strong>{sku.shortName}</strong>{" "}
-                      <small style={{ color: "var(--ink-muted)" }}>
-                        ({sku.officialStringId})
-                      </small>
+                  <label
+                    key={sku.id}
+                    className="v5-price-item"
+                    title={`${sku.shortName} · ${sku.officialStringId}`}
+                  >
+                    <span className="v5-price-label">
+                      <strong>{sku.shortName}</strong>
                     </span>
                     <input
                       type="number"
