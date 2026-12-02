@@ -281,6 +281,11 @@ export default function TcoConsolidationPanel({
           style={{ flex: "1 1 180px", padding: "0.3rem 0.55rem" }}
           aria-label={isTr ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
         />
+        <span style={{ flex: "1 0 100%", fontSize: "0.71rem", color: "var(--ink-muted)" }}>
+          {isTr
+            ? "Yalnızca tarayıcınızda işlenir; özel iskonto ve kurum/MSP adları sunucuya gönderilmez ve saklanmaz."
+            : "Processed locally in your browser only — custom discounts and client/MSP names are never sent to or stored on our servers."}
+        </span>
       </div>
 
       {/* KPI Summary Strip */}

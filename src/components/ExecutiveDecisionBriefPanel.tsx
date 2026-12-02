@@ -392,6 +392,11 @@ export default function ExecutiveDecisionBriefPanel({
           style={{ flex: "1 1 200px", maxWidth: "none" }}
           aria-label={locale === "tr" ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
         />
+        <span style={{ flex: "1 0 100%", fontSize: "0.71rem", color: "var(--ink-muted)" }}>
+          {locale === "tr"
+            ? "Yalnızca tarayıcınızda işlenir; kurum/MSP başlıkları sunucuya gönderilmez ve saklanmaz."
+            : "Processed locally in your browser only — client/MSP headers are never sent to or stored on our servers."}
+        </span>
       </div>
 
       {/* 1. Official SKU Bill of Materials */}

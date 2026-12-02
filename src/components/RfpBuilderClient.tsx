@@ -459,6 +459,11 @@ export default function RfpBuilderClient() {
             style={{ flex: "1 1 210px", padding: "0.32rem 0.6rem" }}
             aria-label={isTr ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
           />
+          <span style={{ flex: "1 0 100%", fontSize: "0.71rem", color: "var(--ink-muted)" }}>
+            {isTr
+              ? "Yalnızca tarayıcınızda işlenir; kurum/MSP adları sunucuya gönderilmez ve saklanmaz."
+              : "Processed locally in your browser only — client/MSP names are never sent to or stored on our servers."}
+          </span>
         </div>
       </section>
 
