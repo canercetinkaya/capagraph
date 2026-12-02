@@ -32,6 +32,9 @@ export default function TcoConsolidationPanel({
 }: Props) {
   const isTr = locale === "tr";
   const [horizonYears, setHorizonYears] = useState<1 | 3>(3);
+  const [eaDiscountPct, setEaDiscountPct] = useState<number>(0);
+  const [preparedFor, setPreparedFor] = useState<string>("");
+  const [preparedBy, setPreparedBy] = useState<string>("");
   const [vendorPrices, setVendorPrices] = useState<Record<string, number>>({});
 
   const activeVendors = useMemo(() => {
@@ -51,7 +54,9 @@ export default function TcoConsolidationPanel({
 
   const months = horizonYears * 12;
   const seats = Math.max(1, result.totalSeats);
-  const monthlyM365Usd = result.prescriptions.reduce((sum, p) => sum + p.totalMonthlyUsd, 0);
+  const safeDiscountPct = Math.min(45, Math.max(0, Number.isFinite(eaDiscountPct) ? eaDiscountPct : 0));
+  const listMonthlyM365Usd = result.prescriptions.reduce((sum, p) => sum + p.totalMonthlyUsd, 0);
+  const monthlyM365Usd = listMonthlyM365Usd * (1 - safeDiscountPct / 100);
   const m365Total = Math.round(monthlyM365Usd * months);
 
   const vendorTotals = useMemo(() => {
@@ -78,7 +83,9 @@ export default function TcoConsolidationPanel({
       : ["Line Item", "Decision", "Monthly Unit Price", "Seats", `${horizonYears}-Year Total (${currencyCode})`];
     const csvRows: (string | number)[][] = [
       [
-        "Microsoft 365 Optimal Stack",
+        safeDiscountPct > 0
+          ? `Microsoft 365 Optimal Stack (-${safeDiscountPct}% EA/CSP)`
+          : "Microsoft 365 Optimal Stack",
         isTr ? "Önerilen Mimari" : "Recommended",
         Math.round((monthlyM365Usd / seats) * 100) / 100,
         seats,
@@ -107,13 +114,21 @@ export default function TcoConsolidationPanel({
         ? `${horizonYears} Yıllık TCO & 3. Parti Konsolidasyon CFO Özeti`
         : `${horizonYears}-Year TCO & 3rd-Party Consolidation CFO Brief`,
       subtitle: isTr
-        ? `${seats} kullanıcı için Microsoft 365 mimarisi ve mevcut 3. parti sözleşme analizi`
-        : `Microsoft 365 architecture and third-party contract consolidation analysis for ${seats} seats`,
+        ? `${seats} kullanıcı için Microsoft 365 mimarisi${safeDiscountPct > 0 ? ` (%${safeDiscountPct} özel EA/CSP iskontosu ile)` : ""} ve mevcut 3. parti sözleşme analizi`
+        : `Microsoft 365 architecture${safeDiscountPct > 0 ? ` (with ${safeDiscountPct}% custom EA/CSP discount)` : ""} and third-party contract consolidation analysis for ${seats} seats`,
       locale,
+      preparedFor: preparedFor.trim() || undefined,
+      preparedBy: preparedBy.trim() || undefined,
       kpis: [
         {
           label: isTr ? `${horizonYears}Y M365 Toplam` : `${horizonYears}Y M365 Total`,
           value: fmt(m365Total),
+          sub:
+            safeDiscountPct > 0
+              ? isTr
+                ? `-%${safeDiscountPct} EA/CSP iskontosu uygulandı`
+                : `-${safeDiscountPct}% EA/CSP discount applied`
+              : undefined,
         },
         {
           label: isTr ? `${horizonYears}Y 3. Parti Tasarrufu` : `${horizonYears}Y Replaced Savings`,
@@ -217,6 +232,55 @@ export default function TcoConsolidationPanel({
             {isTr ? "CFO Özeti (PDF)" : "CFO Brief (PDF)"}
           </button>
         </div>
+      </div>
+
+      {/* Custom EA/CSP Discount & White-Label PDF Controls */}
+      <div
+        style={{
+          display: "flex",
+          gap: "0.55rem",
+          flexWrap: "wrap",
+          alignItems: "center",
+          marginBottom: "0.75rem",
+          padding: "0.55rem 0.75rem",
+          borderRadius: "var(--radius-md)",
+          background: "var(--bg-subtle)",
+          border: "1px solid var(--border-subtle)",
+          fontSize: "0.78rem",
+        }}
+      >
+        <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontWeight: 600 }}>
+          <span>{isTr ? "EA / CSP İskontosu (%):" : "EA / CSP Discount (%):"}</span>
+          <input
+            type="number"
+            min={0}
+            max={45}
+            step={1}
+            value={eaDiscountPct}
+            onChange={(e) => setEaDiscountPct(Number(e.target.value) || 0)}
+            className="v5-search-input"
+            style={{ width: "68px", padding: "0.28rem 0.45rem", textAlign: "right" }}
+            aria-label={isTr ? "EA veya CSP iskonto yüzdesi" : "EA or CSP discount percentage"}
+          />
+        </label>
+        <input
+          type="text"
+          value={preparedFor}
+          onChange={(e) => setPreparedFor(e.target.value)}
+          placeholder={isTr ? "PDF: Hazırlanan Kurum (opsiyonel)" : "PDF: Prepared For (optional)"}
+          className="v5-search-input"
+          style={{ flex: "1 1 180px", padding: "0.3rem 0.55rem" }}
+          aria-label={isTr ? "Hazırlanan kurum adı" : "Prepared for organization"}
+        />
+        <input
+          type="text"
+          value={preparedBy}
+          onChange={(e) => setPreparedBy(e.target.value)}
+          placeholder={isTr ? "PDF: Hazırlayan MSP / Ekip (opsiyonel)" : "PDF: Prepared By MSP / Team (optional)"}
+          className="v5-search-input"
+          style={{ flex: "1 1 180px", padding: "0.3rem 0.55rem" }}
+          aria-label={isTr ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
+        />
       </div>
 
       {/* KPI Summary Strip */}

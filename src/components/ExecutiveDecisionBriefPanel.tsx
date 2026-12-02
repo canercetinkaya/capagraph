@@ -24,6 +24,8 @@ export default function ExecutiveDecisionBriefPanel({
 }: Props) {
   const [copiedMd, setCopiedMd] = useState<boolean>(false);
   const [showEmailForm, setShowEmailForm] = useState<boolean>(false);
+  const [preparedFor, setPreparedFor] = useState<string>("");
+  const [preparedBy, setPreparedBy] = useState<string>("");
   const [recipientEmail, setRecipientEmail] = useState<string>("");
   const [emailSending, setEmailSending] = useState<boolean>(false);
   const [emailStatus, setEmailStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -241,6 +243,8 @@ export default function ExecutiveDecisionBriefPanel({
                     ? "Departman profilleri, resmi SKU reçetesi ve zorunlu yetenek kapsamı"
                     : "Department personas, official SKU Bill of Materials, and required capability coverage",
                 locale,
+                preparedFor: preparedFor.trim() || undefined,
+                preparedBy: preparedBy.trim() || undefined,
                 kpis: [
                   {
                     label: locale === "tr" ? "Toplam Kullanıcı" : "Total Seats",
@@ -360,6 +364,35 @@ export default function ExecutiveDecisionBriefPanel({
           )}
         </form>
       )}
+
+      {/* Optional White-Label PDF Header */}
+      <div
+        style={{
+          display: "flex",
+          gap: "0.55rem",
+          flexWrap: "wrap",
+          marginBottom: "0.75rem",
+        }}
+      >
+        <input
+          type="text"
+          value={preparedFor}
+          onChange={(e) => setPreparedFor(e.target.value)}
+          placeholder={locale === "tr" ? "PDF: Hazırlanan Kurum (opsiyonel)" : "PDF: Prepared For (optional)"}
+          className="v7-addon-search"
+          style={{ flex: "1 1 200px", maxWidth: "none" }}
+          aria-label={locale === "tr" ? "Hazırlanan kurum adı" : "Prepared for organization"}
+        />
+        <input
+          type="text"
+          value={preparedBy}
+          onChange={(e) => setPreparedBy(e.target.value)}
+          placeholder={locale === "tr" ? "PDF: Hazırlayan MSP / Ekip (opsiyonel)" : "PDF: Prepared By MSP / Team (optional)"}
+          className="v7-addon-search"
+          style={{ flex: "1 1 200px", maxWidth: "none" }}
+          aria-label={locale === "tr" ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
+        />
+      </div>
 
       {/* 1. Official SKU Bill of Materials */}
       <div className="v3-matrix-scroll" style={{ marginBottom: "0.9rem" }}>

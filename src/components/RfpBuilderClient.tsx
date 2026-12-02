@@ -105,6 +105,8 @@ export default function RfpBuilderClient() {
   const [selectedIds, setSelectedIds] = useState<string[]>(RFP_TEMPLATES[0].ontologyIds);
   const [search, setSearch] = useState<string>("");
   const [catScope, setCatScope] = useState<"all" | CapabilityCategory>("endpoint_security");
+  const [preparedFor, setPreparedFor] = useState<string>("");
+  const [preparedBy, setPreparedBy] = useState<string>("");
 
   const ontologyFeatures = useMemo(
     () => ALL_SUB_FEATURES.filter((sf) => Boolean(sf.ontologyId)),
@@ -260,6 +262,8 @@ export default function RfpBuilderClient() {
         ? `${selectedFeatures.length} zorunlu teknik kriter üzerinden resmi kanıtlı aday değerlendirmesi`
         : `Source-verified vendor evaluation across ${selectedFeatures.length} mandatory technical criteria`,
       locale: dataLocale,
+      preparedFor: preparedFor.trim() || undefined,
+      preparedBy: preparedBy.trim() || undefined,
       kpis: [
         {
           label: isTr ? "Zorunlu Şart" : "Mandatory Criteria",
@@ -428,6 +432,33 @@ export default function RfpBuilderClient() {
               {isTr ? `Seçimi Temizle (${selectedIds.length})` : `Clear (${selectedIds.length})`}
             </button>
           )}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            gap: "0.55rem",
+            flexWrap: "wrap",
+            marginTop: "0.6rem",
+          }}
+        >
+          <input
+            type="text"
+            value={preparedFor}
+            onChange={(e) => setPreparedFor(e.target.value)}
+            placeholder={isTr ? "RFP PDF: Hazırlanan Kurum (opsiyonel)" : "RFP PDF: Prepared For (optional)"}
+            className="v5-search-input"
+            style={{ flex: "1 1 210px", padding: "0.32rem 0.6rem" }}
+            aria-label={isTr ? "Hazırlanan kurum adı" : "Prepared for organization"}
+          />
+          <input
+            type="text"
+            value={preparedBy}
+            onChange={(e) => setPreparedBy(e.target.value)}
+            placeholder={isTr ? "RFP PDF: Hazırlayan MSP / Ekip (opsiyonel)" : "RFP PDF: Prepared By MSP / Team (optional)"}
+            className="v5-search-input"
+            style={{ flex: "1 1 210px", padding: "0.32rem 0.6rem" }}
+            aria-label={isTr ? "Hazırlayan MSP veya ekip" : "Prepared by MSP or team"}
+          />
         </div>
       </section>
 
