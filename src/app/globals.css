@@ -5054,12 +5054,65 @@ html[data-theme="dark"] .v10-guide-fab {
   }
 }
 
+/* ============================================================================
+   Capagraph v12 — Stitch-Inspired 2-Column Bento & Sticky CFO Scorecard
+   ============================================================================ */
+.v12-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.25rem;
+  align-items: start;
+}
 
+.v12-bento-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
 
+.v12-bento-sticky {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
 
+.v12-kpi-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
 
+.v12-cfo-bar-track {
+  flex: 1;
+  height: 11px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
 
+.v12-cfo-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 220ms var(--ease-spring);
+}
 
+.v12-tabular {
+  font-variant-numeric: tabular-nums;
+}
 
-
-
+@media (max-width: 960px) {
+  .v12-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .v12-bento-sticky {
+    position: static;
+  }
+  .v12-kpi-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
