@@ -3,8 +3,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowRight, Send, Sparkles, X } from "lucide-react";
 import CapagraphLogo from "@/components/CapagraphLogo";
 import { useLocale } from "@/components/LocaleProvider";
+import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 
 interface GuideLink {
   label: string;
@@ -146,139 +149,180 @@ export default function CapagraphGuideWidget() {
   return (
     <div className="v10-guide-root" aria-live="polite">
       {open && (
-        <section
-          className="v10-guide-panel"
-          role="dialog"
-          aria-label={isTr ? "Capagraph AI Rehber" : "Capagraph AI Guide"}
+        <div
+          className="v12-drawer-backdrop"
+          onClick={() => setOpen(false)}
+          role="presentation"
         >
-          <header className="v10-guide-header">
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <CapagraphLogo size={22} variant="dark" />
-              <div>
-                <div style={{ fontWeight: 700, fontSize: "0.86rem", lineHeight: 1.15 }}>
-                  {isTr ? "Capagraph Rehber" : "Capagraph Guide"}
+          <aside
+            className="v12-drawer-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isTr ? "Capagraph AI Rehber" : "Capagraph AI Guide"}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <header className="v10-guide-header" style={{ borderRadius: 0, padding: "0.95rem 1.1rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                <div
+                  style={{
+                    width: "34px",
+                    height: "34px",
+                    borderRadius: "999px",
+                    background: "rgba(255,255,255,0.12)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Sparkles size={16} strokeWidth={2} aria-hidden="true" />
                 </div>
-                <div style={{ fontSize: "0.68rem", opacity: 0.78 }}>
-                  {isTr
-                    ? "Yalnızca doğrulanmış platform verileri"
-                    : "Verified platform data only"}
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: "0.92rem", lineHeight: 1.2 }}>
+                    {isTr ? "Capagraph AI Rehber" : "Capagraph AI Guide"}
+                  </div>
+                  <div
+                    className="v12-tabular"
+                    style={{ fontSize: "0.7rem", opacity: 0.8, fontFamily: "var(--font-mono), monospace" }}
+                  >
+                    {COMPETITOR_PRODUCTS.length} {isTr ? "Rakip" : "Vendors"} · {ALL_SUB_FEATURES.length}{" "}
+                    {isTr ? "Yetenek" : "Controls"}
+                  </div>
                 </div>
               </div>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
-              <span
-                className="v10-guide-quota"
-                title={
-                  isTr
-                    ? `Günlük kalan ücretsiz sorgu hakkınız: ${remaining}/${limit}`
-                    : `Free daily queries remaining: ${remaining}/${limit}`
-                }
-              >
-                {remaining}/{limit}
-              </span>
-              <button
-                type="button"
-                className="v10-guide-close"
-                onClick={() => setOpen(false)}
-                aria-label={isTr ? "Kapat" : "Close"}
-              >
-                ✕
-              </button>
-            </div>
-          </header>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+                <span
+                  className="v10-guide-quota v12-tabular"
+                  title={
+                    isTr
+                      ? `Günlük kalan ücretsiz sorgu hakkınız: ${remaining}/${limit}`
+                      : `Free daily queries remaining: ${remaining}/${limit}`
+                  }
+                >
+                  {remaining}/{limit}
+                </span>
+                <button
+                  type="button"
+                  className="v10-guide-close"
+                  onClick={() => setOpen(false)}
+                  aria-label={isTr ? "Kapat" : "Close"}
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+                >
+                  <X size={15} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+            </header>
 
-          <div ref={scrollRef} className="v10-guide-body">
-            {messages.length === 0 ? (
-              <div className="v10-guide-welcome">
-                <p style={{ margin: "0 0 0.6rem", fontSize: "0.8rem", color: "var(--ink-secondary)" }}>
-                  {isTr
-                    ? "Merhaba! 80 kurumsal ürün, 224 atomik yetenek ve Microsoft 365 lisans kuralları hakkında soru sorabilir veya doğru sayfaya hızlıca yönlendirilebilirsiniz."
-                    : "Hi! Ask about our 80 enterprise products, 224 atomic capabilities, or Microsoft 365 licensing rules and I will point you to the exact verified view."}
-                </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-                  {QUICK_PROMPTS[dataLocale].map((qp) => (
-                    <button
-                      key={qp}
-                      type="button"
-                      className="v10-guide-chip"
-                      disabled={remaining <= 0}
-                      onClick={() => sendQuestion(qp)}
-                    >
-                      {qp}
-                    </button>
-                  ))}
+            {/* Quick Suggested Prompts Bar */}
+            <div
+              style={{
+                padding: "0.65rem 1rem",
+                borderBottom: "1px solid var(--border-subtle)",
+                background: "var(--bg-subtle)",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.35rem",
+              }}
+            >
+              {QUICK_PROMPTS[dataLocale].map((qp) => (
+                <button
+                  key={qp}
+                  type="button"
+                  className="v10-guide-chip"
+                  style={{ fontSize: "0.72rem", padding: "0.28rem 0.6rem" }}
+                  disabled={loading || remaining <= 0}
+                  onClick={() => sendQuestion(qp)}
+                >
+                  {qp}
+                </button>
+              ))}
+            </div>
+
+            <div ref={scrollRef} className="v10-guide-body" style={{ flex: 1, maxHeight: "none", padding: "1rem" }}>
+              {messages.length === 0 ? (
+                <div className="v10-guide-welcome">
+                  <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--ink-secondary)", lineHeight: 1.55 }}>
+                    {isTr
+                      ? `Merhaba! ${COMPETITOR_PRODUCTS.length} kurumsal ürün, ${ALL_SUB_FEATURES.length} atomik yetenek ve Microsoft 365 lisans kuralları hakkında soru sorabilir veya yukarıdaki hızlı önerilerden birini seçebilirsiniz.`
+                      : `Hi! Ask about our ${COMPETITOR_PRODUCTS.length} enterprise products, ${ALL_SUB_FEATURES.length} atomic capabilities, or Microsoft 365 licensing rules, or click a suggested prompt above.`}
+                  </p>
                 </div>
-              </div>
-            ) : (
-              messages.map((m) => (
-                <div key={m.id} className={`v10-guide-msg is-${m.role}`}>
-                  <div className="v10-guide-bubble">
-                    {m.text.split(/(\*\*[^*]+\*\*)/g).map((seg, idx) =>
-                      seg.startsWith("**") && seg.endsWith("**") ? (
-                        <strong key={idx}>{seg.slice(2, -2)}</strong>
-                      ) : (
-                        <React.Fragment key={idx}>{seg}</React.Fragment>
-                      )
+              ) : (
+                messages.map((m) => (
+                  <div key={m.id} className={`v10-guide-msg is-${m.role}`}>
+                    <div className="v10-guide-bubble">
+                      {m.text.split(/(\*\*[^*]+\*\*)/g).map((seg, idx) =>
+                        seg.startsWith("**") && seg.endsWith("**") ? (
+                          <strong key={idx}>{seg.slice(2, -2)}</strong>
+                        ) : (
+                          <React.Fragment key={idx}>{seg}</React.Fragment>
+                        )
+                      )}
+                    </div>
+                    {m.links && m.links.length > 0 && (
+                      <div className="v10-guide-links">
+                        {m.links.map((lk) => (
+                          <Link
+                            key={`${m.id}-${lk.href}`}
+                            href={lk.href}
+                            className="v10-guide-link-pill"
+                            style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
+                            onClick={() => setOpen(false)}
+                          >
+                            <span>{lk.label}</span>
+                            <ArrowRight size={11} strokeWidth={2} aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
                     )}
                   </div>
-                  {m.links && m.links.length > 0 && (
-                    <div className="v10-guide-links">
-                      {m.links.map((lk) => (
-                        <Link
-                          key={`${m.id}-${lk.href}`}
-                          href={lk.href}
-                          className="v10-guide-link-pill"
-                          onClick={() => setOpen(false)}
-                        >
-                          {lk.label} →
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                ))
+              )}
+              {loading && (
+                <div className="v10-guide-msg is-assistant">
+                  <div className="v10-guide-bubble" style={{ opacity: 0.72 }}>
+                    {isTr ? "Capagraph verileri taranıyor..." : "Searching verified Capagraph data..."}
+                  </div>
                 </div>
-              ))
-            )}
-            {loading && (
-              <div className="v10-guide-msg is-assistant">
-                <div className="v10-guide-bubble" style={{ opacity: 0.72 }}>
-                  {isTr ? "Capagraph verileri taranıyor..." : "Searching verified Capagraph data..."}
-                </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <form
-            className="v10-guide-footer"
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendQuestion(input);
-            }}
-          >
-            <input
-              type="text"
-              className="v10-guide-input"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              disabled={loading || remaining <= 0}
-              placeholder={
-                remaining <= 0
-                  ? isTr
-                    ? "Günlük 5 sorgu limitine ulaşıldı"
-                    : "Daily 5-query limit reached"
-                  : isTr
-                    ? "Ürün, lisans veya özellik sorun..."
-                    : "Ask about a product, SKU, or feature..."
-              }
-            />
-            <button
-              type="submit"
-              className="v10-guide-send"
-              disabled={loading || remaining <= 0 || !input.trim()}
+            <form
+              className="v10-guide-footer"
+              style={{ padding: "0.85rem 1rem" }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendQuestion(input);
+              }}
             >
-              {isTr ? "Sor" : "Ask"}
-            </button>
-          </form>
-        </section>
+              <input
+                type="text"
+                className="v10-guide-input"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                disabled={loading || remaining <= 0}
+                placeholder={
+                  remaining <= 0
+                    ? isTr
+                      ? "Günlük 5 sorgu limitine ulaşıldı"
+                      : "Daily 5-query limit reached"
+                    : isTr
+                    ? "M365 lisansı, SKU veya rakip hakkında sorun..."
+                    : "Ask about an M365 SKU, product, or control..."
+                }
+              />
+              <button
+                type="submit"
+                className="v10-guide-send"
+                disabled={loading || remaining <= 0 || !input.trim()}
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem" }}
+              >
+                <span>{isTr ? "Gönder" : "Send"}</span>
+                <Send size={13} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </form>
+          </aside>
+        </div>
       )}
 
       <button

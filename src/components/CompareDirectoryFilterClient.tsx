@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Search, X } from "lucide-react";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -41,6 +42,7 @@ interface CoverageStat {
 
 export default function CompareDirectoryFilterClient() {
   const { dataLocale, t } = useLocale();
+  const isTr = dataLocale === "tr";
   const [query, setQuery] = useState<string>("");
   const [relFilter, setRelFilter] = useState<"all" | EcosystemRelationship>("all");
   const [catFilter, setCatFilter] = useState<"all" | CapabilityCategory>("all");
@@ -120,15 +122,32 @@ export default function CompareDirectoryFilterClient() {
 
   return (
     <div>
-      <div className="v3-top-intro" style={{ marginBottom: "0.9rem" }}>
+      <div className="v3-top-intro" style={{ marginBottom: "1rem" }}>
         <div>
+          <div
+            style={{
+              fontSize: "0.72rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.07em",
+              color: "var(--accent-primary)",
+              marginBottom: "0.22rem",
+            }}
+          >
+            {isTr ? "Ekosistem & Rakip İstihbaratı" : "Ecosystem & Competitor Intelligence"}
+          </div>
           <h1 style={{ marginBottom: 0 }}>
             {COMPETITOR_PRODUCTS.length} {t.compare.pageTitleSuffix}
           </h1>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-          <Link href="/vs" className="v3-pill" style={{ textDecoration: "none", fontWeight: 600 }}>
-            {dataLocale === "tr" ? "2–3 Ürünü Yan Yana Kıyasla (VS) →" : "Compare 2–3 Products Side-by-Side (VS) →"}
+          <Link
+            href="/vs"
+            className="v3-pill active"
+            style={{ textDecoration: "none", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "0.3rem" }}
+          >
+            <span>{isTr ? "Yan Yana Kıyasla (VS)" : "Open VS Studio"}</span>
+            <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
           </Link>
           <Link href="/" className="v3-pill" style={{ textDecoration: "none" }}>
             {t.common.backToMatrix}
@@ -144,59 +163,81 @@ export default function CompareDirectoryFilterClient() {
           marginBottom: "1.25rem",
         }}
       >
-        <div className="v5-search-wrap">
-          <input
-            type="search"
-            className="v5-search-input"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.compare.searchPlaceholder}
-          />
-          {query && (
-            <button
-              type="button"
-              className="v5-search-clear"
-              onClick={() => setQuery("")}
-              aria-label={t.common.reset}
-            >
-              ✕
-            </button>
-          )}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", width: "100%" }}>
+          <div className="v5-search-wrap" style={{ flex: 1, minWidth: "240px", position: "relative" }}>
+            <Search
+              size={14}
+              strokeWidth={2}
+              style={{ position: "absolute", left: "11px", top: "50%", transform: "translateY(-50%)", color: "var(--ink-muted)", pointerEvents: "none" }}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              className="v5-search-input"
+              style={{ paddingLeft: "2rem" }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.compare.searchPlaceholder}
+            />
+            {query && (
+              <button
+                type="button"
+                className="v5-search-clear"
+                onClick={() => setQuery("")}
+                aria-label={t.common.reset}
+              >
+                <X size={13} strokeWidth={2} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <span
+            className="v12-tabular"
+            style={{
+              fontSize: "0.75rem",
+              fontFamily: "var(--font-mono), monospace",
+              color: "var(--ink-muted)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {isTr
+              ? `${filtered.length} / ${COMPETITOR_PRODUCTS.length} ürün gösteriliyor`
+              : `Showing ${filtered.length} of ${COMPETITOR_PRODUCTS.length} products`}
+          </span>
         </div>
 
         <div className="v5-lens-row">
           <div className="v5-lens-group" role="group" aria-label={t.compare.relAll}>
             <button
               type="button"
-              className={`v5-lens-chip ${relFilter === "all" ? "active" : ""}`}
+              className={`v5-lens-chip v12-tabular ${relFilter === "all" ? "active" : ""}`}
               onClick={() => setRelFilter("all")}
             >
               {t.compare.relAll} ({COMPETITOR_PRODUCTS.length})
             </button>
             <button
               type="button"
-              className={`v5-lens-chip ${relFilter === "replaces" ? "active" : ""}`}
+              className={`v5-lens-chip v12-tabular ${relFilter === "replaces" ? "active" : ""}`}
               onClick={() => setRelFilter("replaces")}
             >
               {t.compare.relReplaces} ({relCounts.replaces})
             </button>
             <button
               type="button"
-              className={`v5-lens-chip ${relFilter === "hybrid_overlap" ? "active" : ""}`}
+              className={`v5-lens-chip v12-tabular ${relFilter === "hybrid_overlap" ? "active" : ""}`}
               onClick={() => setRelFilter("hybrid_overlap")}
             >
               {t.compare.relHybrid} ({relCounts.hybrid_overlap})
             </button>
             <button
               type="button"
-              className={`v5-lens-chip ${relFilter === "fills_native_gap" ? "active" : ""}`}
+              className={`v5-lens-chip v12-tabular ${relFilter === "fills_native_gap" ? "active" : ""}`}
               onClick={() => setRelFilter("fills_native_gap")}
             >
               {t.compare.relGap} ({relCounts.fills_native_gap})
             </button>
             <button
               type="button"
-              className={`v5-lens-chip ${relFilter === "integrates_enhances" ? "active" : ""}`}
+              className={`v5-lens-chip v12-tabular ${relFilter === "integrates_enhances" ? "active" : ""}`}
               onClick={() => setRelFilter("integrates_enhances")}
             >
               {t.compare.relEnhances} ({relCounts.integrates_enhances})
@@ -219,7 +260,7 @@ export default function CompareDirectoryFilterClient() {
               <button
                 key={catKey}
                 type="button"
-                className={`v5-jump-chip ${catFilter === catKey ? "active" : ""}`}
+                className={`v5-jump-chip v12-tabular ${catFilter === catKey ? "active" : ""}`}
                 onClick={() => setCatFilter((prev) => (prev === catKey ? "all" : catKey))}
               >
                 {CATEGORY_LABELS[catKey][dataLocale]} ({cnt})
@@ -250,118 +291,101 @@ export default function CompareDirectoryFilterClient() {
           <section key={catKey} className="panel">
             <div className="panel-header">
               <div>
-                <h2 className="panel-title">
+                <h2 className="panel-title v12-tabular">
                   {CATEGORY_LABELS[catKey][dataLocale]} ({items.length})
                 </h2>
               </div>
               <Link
                 href={`/compare/category/${getCategorySlug(catKey)}`}
                 className="doc-link"
-                style={{ fontWeight: 600, fontSize: "0.82rem" }}
+                style={{ fontWeight: 600, fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
               >
-                {dataLocale === "tr" ? "Kategori Rehberi →" : "Category Hub →"}
+                <span>{isTr ? "Kategori Rehberi" : "Category Hub"}</span>
+                <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="preset-strip" style={{ marginBottom: 0 }}>
+            <div className="v12-dir-grid">
               {items.map((comp) => {
                 const slug = getComparisonSlug(comp);
                 const cov = coverageMap.get(comp.id);
-                const calmTier =
-                  !cov || cov.verifiedCount === 0
-                    ? "restricted"
-                    : cov.pct >= 60
-                      ? "high"
-                      : "mid";
-                const pctText =
-                  cov && cov.verifiedCount === 0
-                    ? cov.isRestricted
-                      ? dataLocale === "tr"
-                        ? "Kısıtlı"
-                        : "Restricted"
-                      : dataLocale === "tr"
-                        ? "Bekliyor"
-                        : "Pending"
-                    : `✓ ${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0}`;
-                const pctTitle =
-                  cov && cov.verifiedCount === 0 && cov.isRestricted
-                    ? dataLocale === "tr"
-                      ? "Yayıncı bot kısıtı (403/robots)"
-                      : "Publisher bot restricted (403/robots)"
-                    : dataLocale === "tr"
-                      ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi resmi dokümanla doğrulandı`
-                      : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
+                const isRestricted = Boolean(cov && cov.verifiedCount === 0 && cov.isRestricted);
+                const pct = cov?.pct ?? 0;
+                const pctLabel = isRestricted
+                  ? isTr
+                    ? "Kısıtlı (403)"
+                    : "Restricted"
+                  : `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} (${pct}%)`;
+                const pctTitle = isRestricted
+                  ? isTr
+                    ? "Yayıncı bot kısıtı (403/robots)"
+                    : "Publisher bot restricted (403/robots)"
+                  : isTr
+                  ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi resmi dokümanla doğrulandı`
+                  : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
 
                 return (
-                  <div
-                    key={comp.id}
-                    className="preset-btn"
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: "0.6rem",
-                    }}
-                  >
+                  <article key={comp.id} className="v12-dir-card">
                     <div>
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: "0.45rem",
-                        }}
-                      >
-                        <span className="preset-tag">
+                      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem" }}>
+                        <Link
+                          href={`/compare/${slug}`}
+                          style={{
+                            textDecoration: "none",
+                            color: "var(--ink-primary)",
+                            fontWeight: 700,
+                            fontSize: "0.9rem",
+                            lineHeight: 1.3,
+                          }}
+                        >
+                          {formatCleanCardTitle(comp)}
+                        </Link>
+                        <span className="preset-tag" style={{ flexShrink: 0 }}>
                           {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
                         </span>
-                        <span
-                          className={`v9-comp-pct tier-${calmTier}`}
-                          title={pctTitle}
-                        >
-                          {pctText}
-                        </span>
                       </div>
-                      <Link
-                        href={`/compare/${slug}`}
-                        className="preset-title"
-                        style={{
-                          textDecoration: "none",
-                          display: "block",
-                          marginTop: "0.3rem",
-                        }}
-                      >
-                        {formatCleanCardTitle(comp)}
-                      </Link>
-                      <details className="v9-disclosure">
-                        <summary className="v9-disclosure-summary is-muted">
-                          {dataLocale === "tr" ? "Kısa Özet" : "Summary"}
-                        </summary>
-                        <div className="v9-disclosure-body">
-                          {comp.summary[dataLocale]}
+
+                      <p className="v12-dir-summary">{comp.summary[dataLocale]}</p>
+                    </div>
+
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem", paddingTop: "0.65rem", borderTop: "1px solid var(--border-subtle)" }}>
+                      <div title={pctTitle} style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.71rem" }}>
+                          <span style={{ color: "var(--ink-muted)", fontWeight: 600 }}>
+                            {isTr ? "Doğrulanmış Kanıt Kapsamı" : "Verified Evidence Coverage"}
+                          </span>
+                          <span
+                            className="v12-tabular"
+                            style={{
+                              fontFamily: "var(--font-mono), monospace",
+                              fontWeight: 700,
+                              color: isRestricted ? "var(--ink-muted)" : "var(--ink-primary)",
+                            }}
+                          >
+                            {pctLabel}
+                          </span>
                         </div>
-                      </details>
+                        <div className="v12-dir-bar-track">
+                          <div
+                            className={`v12-dir-bar-fill ${isRestricted ? "is-restricted" : ""}`}
+                            style={{ width: `${isRestricted ? 100 : Math.max(pct, 4)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap", fontSize: "0.76rem" }}>
+                        <Link href={`/compare/${slug}`} className="doc-link" style={{ fontWeight: 600 }}>
+                          {t.compare.openDetail}
+                        </Link>
+                        <Link href={`/?focus=${comp.id}`} className="doc-link">
+                          {t.nav.matrix} →
+                        </Link>
+                        <Link href={`/planner?focus=${comp.id}`} className="doc-link">
+                          {t.nav.planner} →
+                        </Link>
+                      </div>
                     </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "0.75rem",
-                        flexWrap: "wrap",
-                        paddingTop: "0.35rem",
-                        borderTop: "1px solid var(--border-subtle)",
-                      }}
-                    >
-                      <Link href={`/compare/${slug}`} className="doc-link">
-                        {t.compare.openDetail}
-                      </Link>
-                      <Link href={`/?focus=${comp.id}`} className="doc-link">
-                        {t.nav.matrix} →
-                      </Link>
-                      <Link href={`/planner?focus=${comp.id}`} className="doc-link">
-                        {t.nav.planner} →
-                      </Link>
-                    </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
