@@ -438,16 +438,18 @@ export default function CompareDirectoryFilterClient() {
                         </div>
                       </div>
 
-                      <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap", fontSize: "0.76rem" }}>
+                      <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap", fontSize: "0.76rem", alignItems: "center" }}>
                         <Link href={`/compare/${slug}`} className="doc-link" style={{ fontWeight: 600 }}>
                           {t.compare.openDetail}
                         </Link>
-                        <Link href={`/?focus=${comp.id}`} className="doc-link">
-                          {t.nav.matrix} →
-                        </Link>
-                        <Link href={`/planner?focus=${comp.id}`} className="doc-link">
-                          {t.nav.planner} →
-                        </Link>
+                        <span className="v12-dir-secondary-links">
+                          <Link href={`/?focus=${comp.id}`} className="doc-link">
+                            {t.nav.matrix} →
+                          </Link>
+                          <Link href={`/planner?focus=${comp.id}`} className="doc-link">
+                            {t.nav.planner} →
+                          </Link>
+                        </span>
                       </div>
                     </div>
                   </article>

@@ -1,38 +1,53 @@
-# Capagraph Design System (`DESIGN.md`)
+# Capagraph Design System & Clean Interface Constitution (`DESIGN.md`)
 
-> Derived from Google Stitch (`stitch.google.com`) B2B design sessions and bound to Capagraph's semantic CSS custom properties in [`src/app/globals.css`](src/app/globals.css). Companion to [`AGENTS.md`](AGENTS.md).
+> Derived from Google Stitch (`stitch.google.com`) B2B design sessions and the 5-Module Frontend Clean Interface & Continuity Constitution. Bound to Capagraph's semantic CSS custom properties in [`src/app/globals.css`](src/app/globals.css). Companion to [`AGENTS.md`](AGENTS.md).
 
-## 1. Visual Aesthetic & Principles
-- **Tone:** Calm, high-trust enterprise B2B (Linear / Stripe Docs / Vercel craft).
-- **Surface Clarity:** 1px crisp borders (`--border-subtle`), generous breathing room, `font-variant-numeric: tabular-nums` on every financial, seat, and percentage column.
-- **Zero Slop:** No decorative neon gradients, no continuous spinners on static surfaces, no fabricated vendor prices or unverified claims.
+## Module 1 — Layout & Information Hierarchy
+- **No boxes inside boxes:** Never nest bordered cards inside bordered cards or add redundant divider lines.
+- **No explanatory UI clutter:** Avoid decorative taglines, redundant subtitles, or text that explains how the interface works.
+- **Alignment & spacing over chrome:** Separate levels of hierarchy with whitespace, typographic weight, and grid alignment rather than extra borders.
 
-## 2. Color & Surface Tokens (Light / Dark Parity)
+## Module 2 — Visuals, Color & Whitespace (90 / 10 Discipline)
+- **Overall reference:** Calm, high-trust enterprise B2B minimalism (Apple / Linear / Stripe Docs).
+- **90 / 10 Color Ratio:** 90% of the canvas in neutral surfaces and ink; 10% in one primary accent color (`#004AC6` Light / `#2563EB` Dark) marking the core action or key telemetry.
+- **Zero decorative slop:** No neon gradients, saturated rainbow backgrounds, complex multi-layered drop shadows, or continuous spinners on static data surfaces.
+- **Weight & lightness contrast:** Headings bolder and darker (`700–800`, `--ink-primary`); body copy lighter and calmer (`400–500`, `--ink-secondary` / `--ink-muted`).
+- **Generous whitespace:** Prefer breathing room over dense packing; leave space empty rather than filling every pixel.
+
 | Role | Light Token (`:root`) | Dark Token (`html[data-theme="dark"]`) | Usage |
 | :--- | :--- | :--- | :--- |
-| Canvas | `--bg-canvas` (`#F8FAFC`) | `#0B1120` | Page backdrop |
-| Elevated Card | `--bg-surface` (`#FFFFFF`) | `#111827` | Panels, Bento cards, Directory cards |
-| Subtle Surface | `--bg-subtle` (`#F1F5F9`) | `#1E293B` | Inputs, mini KPI tiles, table headers |
-| Primary Ink | `--ink-primary` (`#0F172A`) | `#F8FAFC` | Headings, primary values |
-| Secondary Ink | `--ink-secondary` (`#334155`) | `#CBD5E1` | Body copy, descriptions |
-| Muted Ink | `--ink-muted` (`#64748B`) | `#94A3B8` | Labels, metadata, footnotes |
-| Primary Accent | `--accent-primary` (`#2563EB`) | `#60A5FA` | Active bars, primary links, focus rings |
+| Canvas | `--bg-canvas` (`#FAF8FF`) | `#11131B` | Page backdrop |
+| Elevated Card | `--bg-surface` (`#FFFFFF`) | `#191B23` | Panels, Bento cards, Directory cards |
+| Subtle Surface | `--bg-subtle` (`#F3F3FE`) | `#1D1F27` | Inputs, mini KPI tiles, table headers |
+| Primary Ink | `--ink-primary` (`#191B23`) | `#E1E2ED` | Headings, primary values |
+| Secondary Ink | `--ink-secondary` (`#434655`) | `#C3C6D7` | Body copy, descriptions |
+| Muted Ink | `--ink-muted` (`#64748B`) | `#8B949E` | Labels, metadata, footnotes |
+| Primary Accent | `--accent-primary` (`#004AC6`) | `#2563EB` | Active bars, primary links, focus rings |
 | Included / Savings | `--emerald-bg` / `--emerald-ink` | Dark emerald layered pair | Included entitlements, TCO reduction badges |
 | Partial / Caution | `--amber-bg` / `--amber-ink` | Dark amber layered pair | Partial coverage, complementary backup |
 
-## 3. Typography Scale
-- **Display / Headline:** Clean sans-serif (`-0.02em` to `-0.03em` tracking, `700–800` weight).
-- **Tabular Metrics:** Always apply `font-variant-numeric: tabular-nums` (`.v12-tabular`) to prices, seat counts, percentages, and counts.
-- **Technical Identifiers:** Monospace (`var(--font-mono)`) strictly for SKU String IDs, percentages, and currency figures — never cluttering primary matrix titles.
+## Module 3 — Typography, 4px Grid & Uniform Icons
+- **Fonts (Capagraph Stitch Stack — Zero Extra Dependencies):**
+  - Display / Headings: `Instrument Sans` (`var(--font-display)`, `-0.02em` tracking, `600–700` weight).
+  - Body / UI: `Red Hat Text` (`var(--font-sans)`, `14px–16px`, `400–500` weight).
+  - Technical Metrics: `Red Hat Mono` (`var(--font-mono)`) + `.v12-tabular` (`font-variant-numeric: tabular-nums`) strictly for SKU IDs, prices, seat counts, and percentages.
+- **4px Spacing Grid:** All new padding, margin, and gap values use whole multiples of `4px` (`4, 8, 12, 16, 24, 32px`).
+- **Concentric Corner Radii:** `8px`–`24px` scaled by component size; nested elements obey `innerRadius = outerRadius - padding` (e.g., `14px` popover − `6px` padding = `8px` item radius).
+- **Icons (`lucide-react` — Zero Extra Dependencies):** Crisp `1.5px–1.9px` stroke inside uniform square frames (`24×24px` or `28×28px`) so rows share one optical centerline.
 
-## 4. Layout Patterns (Standardized Across Capagraph)
-1. **Top Single-Row Pill Nav (`SiteNav`):** Sticky single-row floating pill (`48px` locked on mobile `390×844`, `0px` horizontal overflow), theme toggle + `⌘K` command palette.
-2. **2-Column Bento + Sticky CFO Scorecard (`/stack`, `/planner`):** `7fr / 5fr` desktop grid (`.v12-bento-grid`), right column sticky (`top: 84px`), collapses cleanly to 1 column at `<= 960px`.
-3. **3-Column Vendor Directory (`/compare`):** `3`-col desktop / `2`-col tablet / `1`-col mobile `.v12-dir-grid` with 1px-bordered cards, relationship badge, 2-line summary, and verified M365 coverage progress bar.
-4. **Right-Anchored AI Guide Drawer (`CapagraphGuideWidget`):** Slide-over drawer (`max-width: 440px`, `100dvh`), subtle scrim, dark obsidian header with live catalog telemetry, quick prompt chips, and `Escape` dismissal.
-5. **Accessible Evidence Popover (`EvidencePopover`):** Viewport-clamped dialog popover (`Escape` + outside click), replacing row-jumping inline disclosures.
+## Module 4 — Interaction, Desktop Menus & Continuous Transitions
+- **Controls by intent:** Keep secondary row/card utility actions calm by default and reveal them on `:hover` / `:focus-within` (always accessible on touch `@media (hover: none)`).
+- **Desktop Multi-Level Menus (`SiteNav`):** Implement open-intent delay (`70ms`), close delay (`160ms`), and geometric **Safe Triangle** protection so diagonal movement from a parent tab to its open dropdown never triggers neighboring tabs.
+- **Continuous Motion (GPU `transform` / `opacity` only):**
+  - Curve: `cubic-bezier(0.32, 0.72, 0, 1)` (interruptible CSS transitions & vanilla FLIP; zero layout-property animations).
+  - Timing: Desktop `175–260ms` (keyboard `175ms`), Mobile `360–400ms`, list stagger `25ms`.
+  - Accessibility: Full focus transfer on open & return to trigger on close; `@media (prefers-reduced-motion: reduce)` removes all `transform` movement/scaling and preserves a `150ms` `opacity` fade.
+  - Static exemptions: Window `resize` and responsive breakpoint switches never animate.
 
-## 5. Motion & Interaction Rules
-- **State Change:** `120ms ease-out` (pills, hover borders, toggles).
-- **Panel / Bar / Drawer:** `200ms–220ms` using `--ease-spring` (`cubic-bezier(0.22, 1, 0.36, 1)`), animating `transform`, `opacity`, or bar `width` only.
-- **Feedback:** Every copy/export/PDF action triggers `showToast(...)` via `src/lib/toast.ts`.
+## Module 5 — Browser Render Acceptance
+- **Real rendered output is the standard:** Never sign off on CSS values from code alone.
+- Every visual or interaction change MUST be verified in a real headless browser (Playwright against `node .next/standalone/server.js`) across:
+  - Desktop `1440×900` & Mobile `390×844` (`0px` horizontal overflow, `48px` mobile pill bar)
+  - Light & Dark themes
+  - `prefers-reduced-motion: reduce`
+  - Keyboard focus loops, rapid clicks/interruption, and `0` console/page errors.

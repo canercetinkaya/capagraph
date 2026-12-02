@@ -59,9 +59,33 @@ interface NavGroup {
 }
 
 /**
+ * Safe Triangle geometry test (2D cross-product sign check):
+ * Returns true if point P lies inside triangle (A, B, C).
+ */
+function pointInTriangle(
+  px: number,
+  py: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  cx: number,
+  cy: number
+): boolean {
+  const sign = (x1: number, y1: number, x2: number, y2: number, x3: number, y3: number) =>
+    (x1 - x3) * (y2 - y3) - (x2 - x3) * (y1 - y3);
+  const d1 = sign(px, py, ax, ay, bx, by);
+  const d2 = sign(px, py, bx, by, cx, cy);
+  const d3 = sign(px, py, cx, cy, ax, ay);
+  const hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+  const hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+  return !(hasNeg && hasPos);
+}
+
+/**
  * Capagraph v12 Hover + Click Mega-Dropdown Pill Navigation.
- * Desktop: 4 concise groups (Matrix, Planner, Vendors, Tools) with smooth hover-intent dropdowns.
- * Mobile (<= 900px): Single 48px pill with grouped burger drawer (Escape & outside-click accessible).
+ * Desktop: 4 concise groups (Matrix, Planner, Vendors, Tools) with open/close delays & Safe Triangle.
+ * Mobile (<= 860px): Single 48px pill with grouped burger drawer (Escape & outside-click accessible).
  */
 export default function SiteNav({ active, rightSlot }: SiteNavProps) {
   const { uiLocale, setUiLocale, t } = useLocale();
@@ -75,32 +99,70 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
   const [openGroup, setOpenGroup] = useState<NavGroupId | null>(null);
   const pillRef = useRef<HTMLDivElement | null>(null);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
+  const popoverRefs = useRef<Partial<Record<NavGroupId, HTMLDivElement | null>>>({});
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const cancelScheduledClose = () => {
+  const cancelScheduledTimers = () => {
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
+    if (openTimerRef.current !== null) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
   };
 
-  const handleGroupEnter = (id: NavGroupId) => {
-    cancelScheduledClose();
-    setOpenGroup(id);
+  const handleGroupEnter = (id: NavGroupId, e?: React.MouseEvent) => {
+    cancelScheduledTimers();
+    if (openGroup === id) return;
+
+    // Safe Triangle check when moving diagonally from current tab toward its open submenu
+    if (openGroup && e && lastPointerRef.current) {
+      const pop = popoverRefs.current[openGroup];
+      if (pop) {
+        const rect = pop.getBoundingClientRect();
+        const prev = lastPointerRef.current;
+        const movingTowardSubmenu = pointInTriangle(
+          e.clientX,
+          e.clientY,
+          prev.x,
+          prev.y,
+          rect.left - 12,
+          rect.top,
+          rect.right + 12,
+          rect.top
+        );
+        if (movingTowardSubmenu) {
+          openTimerRef.current = window.setTimeout(() => {
+            setOpenGroup(id);
+          }, 200);
+          return;
+        }
+      }
+      setOpenGroup(id);
+      return;
+    }
+
+    // Calm 70ms open-intent delay when opening from rest so casual cursor brushes don't flash
+    openTimerRef.current = window.setTimeout(() => {
+      setOpenGroup(id);
+    }, 70);
   };
 
   const handleGroupLeave = () => {
-    cancelScheduledClose();
+    cancelScheduledTimers();
     closeTimerRef.current = window.setTimeout(() => {
       setOpenGroup(null);
-    }, 140);
+    }, 160);
   };
 
   useEffect(() => {
     return () => {
-      if (closeTimerRef.current !== null) {
-        window.clearTimeout(closeTimerRef.current);
-      }
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+      if (openTimerRef.current !== null) window.clearTimeout(openTimerRef.current);
     };
   }, []);
 
@@ -331,14 +393,20 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           </Link>
         </div>
 
-        <nav className="v8-pill-links" aria-label={t.nav.mainMenuAria}>
+        <nav
+          className="v8-pill-links"
+          aria-label={t.nav.mainMenuAria}
+          onMouseMove={(e) => {
+            lastPointerRef.current = { x: e.clientX, y: e.clientY };
+          }}
+        >
           {navGroups.map((grp) => {
             const isOpen = openGroup === grp.id;
             return (
               <div
                 key={grp.id}
                 className="v12-tools-wrap"
-                onMouseEnter={() => handleGroupEnter(grp.id)}
+                onMouseEnter={(e) => handleGroupEnter(grp.id, e)}
                 onMouseLeave={handleGroupLeave}
               >
                 {grp.href ? (
@@ -365,7 +433,10 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
                   <button
                     type="button"
                     className={`v8-pill-link v12-tools-trigger ${grp.isActive ? "active" : ""}`}
-                    onClick={() => setOpenGroup((cur) => (cur === grp.id ? null : grp.id))}
+                    onClick={() => {
+                      cancelScheduledTimers();
+                      setOpenGroup((cur) => (cur === grp.id ? null : grp.id));
+                    }}
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
                   >
@@ -383,11 +454,14 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
                 )}
 
                 <div
+                  ref={(node) => {
+                    popoverRefs.current[grp.id] = node;
+                  }}
                   className={`v12-tools-popover ${grp.align === "left" ? "is-left" : ""} ${isOpen ? "is-open" : ""}`}
                   role="menu"
                   aria-hidden={!isOpen}
                   inert={!isOpen || undefined}
-                  onMouseEnter={cancelScheduledClose}
+                  onMouseEnter={cancelScheduledTimers}
                   onMouseLeave={handleGroupLeave}
                 >
                   {grp.items.map((item, idx) => {

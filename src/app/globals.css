@@ -5889,6 +5889,26 @@ html[data-theme="dark"] .v8-regime-seg .v12-seg-pill {
   }
 }
 
+/* Module 4 — Controls by Intent on /compare Directory Cards */
+.v12-dir-secondary-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  opacity: 0.48;
+  transition: opacity 160ms ease-out;
+}
+
+.v12-dir-card:hover .v12-dir-secondary-links,
+.v12-dir-card:focus-within .v12-dir-secondary-links {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .v12-dir-secondary-links {
+    opacity: 1;
+  }
+}
+
 
 
 
