@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import ContactPageClient from "@/components/ContactPageClient";
@@ -17,7 +18,9 @@ export default async function ContactPage() {
   return (
     <div>
       <SiteNav active="updates" />
-      <ContactPageClient />
+      <Suspense fallback={null}>
+        <ContactPageClient />
+      </Suspense>
     </div>
   );
 }

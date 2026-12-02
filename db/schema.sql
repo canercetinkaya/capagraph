@@ -218,3 +218,19 @@ CREATE TABLE IF NOT EXISTS email_delivery_log (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 12. Daily Ecosystem Time-Series Metrics (Feeds Offline TimesFM 2.5 Batch Forecaster)
+CREATE TABLE IF NOT EXISTS daily_ecosystem_metrics (
+    id BIGSERIAL PRIMARY KEY,
+    metric_date DATE NOT NULL,
+    metric_key VARCHAR(64) NOT NULL,
+    category VARCHAR(64) NOT NULL DEFAULT 'all',
+    value_numeric NUMERIC(14, 4) NOT NULL,
+    metadata_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (metric_date, metric_key, category)
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_ecosystem_metrics_key_date
+    ON daily_ecosystem_metrics (metric_key, category, metric_date DESC);
+
+

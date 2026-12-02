@@ -360,6 +360,13 @@ export default function RfpBuilderClient() {
           >
             {isTr ? "RFP Raporu (PDF)" : "RFP Brief (PDF)"}
           </button>
+          <Link
+            href="/contact?topic=licensing&context=rfp"
+            className="v3-pill"
+            style={{ textDecoration: "none" }}
+          >
+            {isTr ? "Partner / Pro Değerlendirmesi" : "Partner / Pro Review"}
+          </Link>
         </div>
       </div>
 

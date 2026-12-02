@@ -55,6 +55,9 @@ jobs:
           AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
         run: python3 scripts/autonomous_orchestrator.py
 
+      - name: Record Daily Ecosystem Time-Series & Refresh Offline TimesFM Status
+        run: python3 scripts/record_daily_timeseries.py && python3 scripts/timesfm_forecast_worker.py
+
       - name: Validate & Sync Verified Graph to PostgreSQL (Dry-Run or Live When DATABASE_URL Is Set)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}

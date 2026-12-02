@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T21:24:00.003794+00:00",
+  "classification": "probabilistic_forecast",
+  "model": "google/timesfm-2.5-200m-pytorch",
+  "license": "Apache-2.0",
+  "minHistoryPoints": 21,
+  "horizonDays": 14,
+  "status": "collecting_history",
+  "disclaimer": "Probabilistic time-series forecasts only (P10/P50/P90). Never represents official Microsoft or vendor pricing, SKU, or roadmap commitments.",
+  "series": {
+    "metrics.verified_facts_total": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 1343.0,
+      "forecast": null
+    },
+    "metrics.discovered_sources_total": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 871.0,
+      "forecast": null
+    },
+    "metrics.roadmap_tracked_total": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 2432.0,
+      "forecast": null
+    },
+    "metrics.watchlist_changes_detected": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 39.0,
+      "forecast": null
+    },
+    "roadmapByWorkload.copilot": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 55.0,
+      "forecast": null
+    },
+    "roadmapByWorkload.purview": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 39.0,
+      "forecast": null
+    },
+    "roadmapByWorkload.defender": {
+      "status": "collecting_history",
+      "classification": "probabilistic_forecast",
+      "observedPoints": 1,
+      "minRequiredPoints": 21,
+      "pointsRemaining": 20,
+      "lastObservedDate": "2026-12-02",
+      "lastObservedValue": 1.0,
+      "forecast": null
+    }
+  }
+}

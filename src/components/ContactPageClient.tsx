@@ -2,18 +2,43 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/LocaleProvider";
 import NewsletterSubscribeStrip from "@/components/NewsletterSubscribeStrip";
+
+const VALID_TOPICS = new Set([
+  "enterprise",
+  "licensing",
+  "partnership",
+  "api",
+  "correction",
+  "general",
+]);
 
 export default function ContactPageClient() {
   const { uiLocale, dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
+  const searchParams = useSearchParams();
+
+  const urlTopic = searchParams.get("topic")?.trim().toLowerCase() ?? "";
+  const urlContext = searchParams.get("context")?.trim().toLowerCase() ?? "";
+  const defaultTopic = VALID_TOPICS.has(urlTopic) ? urlTopic : "enterprise";
+  const defaultMessage =
+    urlContext === "rfp"
+      ? isTr
+        ? "RFP puanlama çıktımız için tarafsız lisans/partner değerlendirmesi veya Capagraph Pro erken erişim bilgisi almak istiyoruz."
+        : "We would like an impartial licensing/partner evaluation for our RFP scorecard or Capagraph Pro early access details."
+      : urlContext === "planner"
+      ? isTr
+        ? "M365 planlayıcı / 3 yıllık TCO senaryomuz için kurumsal değerlendirme veya MSP/Pro erken erişim bilgisi talep ediyoruz."
+        : "We would like an enterprise review for our M365 planner / 3-year TCO scenario or MSP/Pro early access details."
+      : "";
 
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [company, setCompany] = useState<string>("");
-  const [topic, setTopic] = useState<string>("enterprise");
-  const [message, setMessage] = useState<string>("");
+  const [topic, setTopic] = useState<string>(defaultTopic);
+  const [message, setMessage] = useState<string>(defaultMessage);
   const [sending, setSending] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
     null
@@ -162,11 +187,17 @@ export default function ContactPageClient() {
                 <option value="enterprise">
                   {isTr ? "Kurumsal M365 Mimarisi" : "Enterprise M365 Architecture"}
                 </option>
-                <option value="vendor_fact">
-                  {isTr ? "Üretici / Veri Doğrulama" : "Vendor / Fact Correction"}
+                <option value="licensing">
+                  {isTr ? "Partner Değerlendirmesi / Pro Erken Erişim" : "Partner Evaluation / Pro Early Access"}
                 </option>
                 <option value="partnership">
-                  {isTr ? "İş Birliği / Partnerlik" : "Partnership"}
+                  {isTr ? "MSP / İş Birliği & Partnerlik" : "MSP / Partnership"}
+                </option>
+                <option value="api">
+                  {isTr ? "Kurumsal MCP / API Erişimi" : "Enterprise MCP / API Access"}
+                </option>
+                <option value="correction">
+                  {isTr ? "Üretici / Veri Doğrulama" : "Vendor / Fact Correction"}
                 </option>
                 <option value="general">
                   {isTr ? "Genel İletişim" : "General Inquiry"}
