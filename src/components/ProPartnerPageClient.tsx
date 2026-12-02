@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { useLocale } from "@/components/LocaleProvider";
+import PartnerConciergePanel from "@/components/PartnerConciergePanel";
 import { showToast } from "@/lib/toast";
 
 type TrackId = "pro" | "partner" | "api";
@@ -140,6 +141,7 @@ export default function ProPartnerPageClient() {
   const [partnerShareOptIn, setPartnerShareOptIn] = useState<boolean>(false);
   const [sending, setSending] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const formSectionRef = useRef<HTMLElement | null>(null);
 
   const activeTrack = TRACKS.find((item) => item.id === selectedTrack) ?? TRACKS[0];
 
@@ -306,6 +308,16 @@ export default function ProPartnerPageClient() {
         })}
       </div>
 
+      {/* Deterministic Interactive Partner & Collaboration Concierge */}
+      <PartnerConciergePanel
+        isTr={isTr}
+        onApplyBrief={({ track, briefText }) => {
+          setSelectedTrack(track);
+          setNotes(briefText);
+          formSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+
       {/* Intake Form + Impartiality Constitution */}
       <div
         style={{
@@ -315,7 +327,7 @@ export default function ProPartnerPageClient() {
           alignItems: "start",
         }}
       >
-        <section className="panel" style={{ marginBottom: 0 }}>
+        <section ref={formSectionRef} className="panel" style={{ marginBottom: 0 }}>
           <div className="panel-header">
             <div>
               <h2 className="panel-title">
