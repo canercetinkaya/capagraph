@@ -42,7 +42,7 @@ MOBILE_THREAT_DEFENSE = "endpoint_security.edr_xdr_hunting.mobile_threat_defense
 RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
 RETIRED_DEVICE_NODE = "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr"
 ENDPOINT_RESPONSE_SCOPE = 3
-EXTRACTION_VERSION = 5
+EXTRACTION_VERSION = 6
 DOCUMENT_BUDGET = 24000
 
 # These validation rules are run on every successful fetch. The published snapshot is generated.
@@ -290,6 +290,22 @@ PILOTS = {
         ("You must have Sophos EDR, XDR, or MDR", "Live Response"),
         "Sophos Live Response bilgisayarlara uzaktan oturum açabilir. Sophos EDR, XDR veya MDR gerekir.",
         "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
+    ),
+    "https://docs.netskope.com/en/epdlpcontrol": (
+        "netskope-one-sse", "data_security.endpoint_dlp.printer_clipboard_block", "partial",
+        ("Printer Content Control", "format conversion printers", "block users from accessing"),
+        "Netskope Endpoint DLP, yazıcı erişimini ve yazdırılan içeriği denetler. Bu kaynak pano ve ekran görüntüsü engellemeyi doğrulamaz.",
+        "Netskope Endpoint DLP controls printer access and printed content. This source establishes print controls only.",
+    ),
+    (
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/"
+        "48988235562003-Email-Security-API-Choosing-Email-Security-Deployment-Option-MX-Record-Based-or-API-Based-Deployment"
+    ): (
+        "mimecast-email-sec", "email_collab_security.inbound_phish_malware.zero_hour_auto_purge", "partial",
+        ("API-Based Email Security", "Microsoft 365 delivers email to the mailbox first",
+         "scans and remediates threats post-delivery"),
+        "Mimecast, API tabanlı Microsoft 365 dağıtımında posta kutusuna teslim edilen iletileri tarar ve tehditleri teslimden sonra giderir.",
+        "Mimecast scans delivered messages and remediates threats after delivery in its Microsoft 365 API deployment.",
     ),
     CORTEX_ISOLATION_GUIDE: (
         CORTEX_XDR, DEVICE_ISOLATION, "partial",

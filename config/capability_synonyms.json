@@ -60,7 +60,7 @@
     },
     "data_security.endpoint_dlp.printer_clipboard_block": {
       "concept": "Blocking or auditing sensitive content printing, copy-paste clipboard actions, and screen capture",
-      "aliases": ["print DLP", "clipboard restriction", "copy-paste block", "screen capture block", "MFP printer DLP", "prevent downloading printing copying"]
+      "aliases": ["Printer Content Control", "Endpoint Application Channel", "clipboard restriction", "copy-paste block", "screen capture block", "MFP printer DLP"]
     },
     "data_security.endpoint_dlp.browser_upload_restriction": {
       "concept": "Blocking sensitive file uploads, posts, or transfers to unsanctioned web domains, personal cloud drives, or webmail in browsers",
@@ -268,7 +268,7 @@
     },
     "email_collab_security.inbound_phish_malware.zero_hour_auto_purge": {
       "concept": "Automated post-delivery message clawback, pull, or quarantine removing malicious or phishing emails already delivered to inboxes",
-      "aliases": ["TRAP", "Threat Response Auto-Pull", "clawback", "post-delivery remediation", "automated message pull", "retroactive quarantine", "auto-remediate"]
+      "aliases": ["TRAP", "Threat Response Auto-Pull", "clawback", "Remediation 2.0", "post-delivery remediation", "automated message pull", "retroactive quarantine"]
     },
     "email_collab_security.inbound_phish_malware.api_inline_deployment_modes": {
       "concept": "Flexible email security deployment via MX Secure Email Gateway (SEG) and/or agentless native Microsoft 365 Graph API",

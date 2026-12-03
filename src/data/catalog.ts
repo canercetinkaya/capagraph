@@ -1147,7 +1147,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "TAMAMLAYICI PARTNER FIRSATI: Microsoft Ortak Sorumluluk Modeline göre M365 E3/E5/E7 içindeki Purview Retention bir yedekleme DEĞİLDİR! Veeam, M365 lisanslarıyla çakışmaz; aksine M365 E3/E5 mimarisindeki iş sürekliliği boşluğunu doldurur (ve Microsoft 365 Backup Storage API ile entegre çalışır).",
       en: "COMPLEMENTARY ISV SYNERGY: Per Microsoft's Shared Responsibility Model, Purview Retention in E3/E5/E7 is NOT immutable backup. Veeam fills a genuine gap alongside M365 without license waste.",
     },
-    officialUrl: "https://www.veeam.com/products/saas/backup-microsoft-office-365.html",
+    officialUrl: "https://helpcenter.veeam.com/docs/vdc/userguide/m365_dashboard.html",
     lastVerified: "2026-11-24",
     capabilities: {
       "backup-immutable-pitr": {
@@ -1745,7 +1745,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Ayrı uç nokta ajanıyla güçlü denetim sağlar; Teams/Copilot iç yönetişimi için Purview gerekir.",
           en: "Strong dedicated endpoint agent; internal M365 Copilot grounding governance requires Purview.",
         },
-        citationUrl: "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+        citationUrl: "https://help.forcepoint.com/F1E/en-us/v26/ep_install/89395BD2-33B4-438D-A1F1-D3DD25F6BD30.html",
       },
       "dlp-copilot-mip-dspm": {
         level: "none",
@@ -1922,7 +1922,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Ağ ve uç nokta DLP politikalarını tek motorda birleştirir; Purview Endpoint DLP ile kısmen çakışır.",
           en: "Unifies inline web/cloud and endpoint DLP; overlaps Purview Endpoint DLP.",
         },
-        citationUrl: "https://www.netskope.com/products/data-loss-prevention",
+        citationUrl: "https://docs.netskope.com/en/epdlpcontrol",
       },
       "dlp-copilot-mip-dspm": {
         level: "partial",
@@ -1950,7 +1950,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "MDO P2 (Defender Suite / E5) kimlik avı ve sandbox katmanını ikame eder; yalnızca bağımsız e-posta kesinti sürekliliği (Continuity) şartsa korunur.",
       en: "Defender for Office 365 P2 consolidates anti-phishing & sandboxing unless standalone mailbox outage continuity is mandated.",
     },
-    officialUrl: "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
+    officialUrl: "https://mimecastsupport.zendesk.com/hc/en-us/articles/48988235562003-Email-Security-API-Choosing-Email-Security-Deployment-Option-MX-Record-Based-or-API-Based-Deployment",
     lastVerified: "2026-11-24",
     capabilities: {
       "sec-email-phish-sandbox": {

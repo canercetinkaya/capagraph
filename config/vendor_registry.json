@@ -323,6 +323,9 @@
         "www.forcepoint.com",
         "support.forcepoint.com"
       ],
+      "allowedUrls": [
+        "https://help.forcepoint.com/F1E/en-us/v26/ep_install/89395BD2-33B4-438D-A1F1-D3DD25F6BD30.html"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -486,6 +489,9 @@
       "sourceType": "docs_html",
       "allowedHosts": [
         "www.mimecast.com"
+      ],
+      "allowedUrls": [
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/48988235562003-Email-Security-API-Choosing-Email-Security-Deployment-Option-MX-Record-Based-or-API-Based-Deployment"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
