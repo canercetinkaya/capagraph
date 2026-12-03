@@ -373,8 +373,11 @@
       "coverageTier": "A",
       "sourceType": "docs_html",
       "allowedHosts": [
-        "www.sentinelone.com",
-        "aws.amazon.com"
+        "www.sentinelone.com"
+      ],
+      "allowedUrls": [
+        "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
+        "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
@@ -1112,8 +1115,10 @@
       "sourceType": "docs_html",
       "allowedHosts": [
         "www.checkpoint.com",
-        "sc1.checkpoint.com",
-        "aws.amazon.com"
+        "sc1.checkpoint.com"
+      ],
+      "allowedUrls": [
+        "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,

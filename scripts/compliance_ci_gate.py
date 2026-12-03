@@ -4,7 +4,7 @@ Compliance-as-Code CI Gate (scripts/compliance_ci_gate.py)
 Automatically blocks release/deployment if ANY of the following invariants fail:
 1. Missing or incomplete Source Policy Registry record (tosReviewed, contentUsagePolicy, pricingVisibilityClass).
 2. Capability or SKU fact lacking an explicit HTTPS official source URL.
-3. Unapproved host domain not listed in Source Policy Registry allowedHosts.
+3. Unapproved source absent from the Source Policy Registry.
 4. Copyright Guard: Public fact summaries exceeding 600 chars (prevents verbatim doc copying).
 5. Trademark / Neutrality Guard: Banned biased endorsement phrases in catalog strings.
 """
@@ -17,6 +17,7 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+from lib.source_policy import index_source_policies, policy_for_url
 from lib.product_evidence import validate_public_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,7 +43,6 @@ def main() -> int:
     if registry.get("editorialRule") != "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING":
         errors.append("Editorial independence rule tampered or missing in vendor_registry.json.")
 
-    allowed_domains: set[str] = set()
     policies = registry.get("policies", [])
     if not policies:
         errors.append("Source Policy Registry contains zero vendor policies.")
@@ -55,15 +55,16 @@ def main() -> int:
             errors.append(f"Policy '{slug}' has invalid contentUsagePolicy.")
         if pol.get("pricingVisibilityClass") not in {"public_list", "vendor_approved", "quote_only_private"}:
             errors.append(f"Policy '{slug}' has invalid pricingVisibilityClass.")
-        for host in pol.get("allowedHosts", []):
-            allowed_domains.add(host)
 
-    # Also allow Microsoft TechCommunity for official Microsoft Business Premium add-on announcements
-    allowed_domains.add("techcommunity.microsoft.com")
+    try:
+        source_policies = index_source_policies(registry)
+    except ValueError as exc:
+        print(f"[FAIL] {exc}")
+        return 1
 
     catalog_src = CATALOG_PATH.read_text(encoding="utf-8")
 
-    # 1. Verify every URL in catalog.ts is HTTPS and belongs to an approved vendor domain
+    # 1. Verify every URL in catalog.ts is HTTPS and has an approved source policy
     urls = re.findall(r'https?://[^\s"\'`]+', catalog_src)
     if not urls:
         errors.append("Zero official citation URLs found in catalog.ts.")
@@ -72,8 +73,8 @@ def main() -> int:
         parsed = urllib.parse.urlparse(u)
         if parsed.scheme != "https":
             errors.append(f"Non-HTTPS URL detected: {u}")
-        if parsed.netloc not in allowed_domains:
-            errors.append(f"Unregistered source domain '{parsed.netloc}' in URL: {u} (Add to Source Policy Registry first!)")
+        elif policy_for_url(u, source_policies) is None:
+            errors.append(f"Unregistered source URL: {u}")
 
     # 2. Copyright Guard: Ensure no single string literal in catalog.ts copies long prose (> 550 chars)
     long_strings = re.findall(r'"([^"\n]{550,})"', catalog_src)
@@ -93,8 +94,7 @@ def main() -> int:
         onboarded_data = json.loads(onboarded_path.read_text(encoding="utf-8"))
         for item in onboarded_data.get("verifiedDossiers", []):
             ou = item.get("officialUrl", "")
-            parsed_ou = urllib.parse.urlparse(ou)
-            if parsed_ou.scheme != "https" or parsed_ou.netloc not in allowed_domains:
+            if policy_for_url(ou, source_policies) is None:
                 errors.append(
                     f"autonomous_onboarded_vendors.json contains non-HTTPS or unregistered URL: {ou}"
                 )

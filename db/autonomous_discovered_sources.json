@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-02T19:01:50.394278+00:00",
-  "totalDiscoveredSources": 871,
-  "productsCovered": 70,
+  "totalDiscoveredSources": 851,
+  "productsCovered": 68,
   "sources": [
     {
       "productId": "abnormal-email-security",
@@ -763,38 +763,6 @@
       "anchor": "The Active Directory sensor",
       "discoveredFrom": "https://www.bitdefender.com/business/support/en/77209-151142-investigating-incidents.html",
       "discoveredAt": "2026-12-02T19:01:50.387653+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-email",
-      "url": "https://aws.amazon.com/marketplace/search/results",
-      "score": 9,
-      "anchor": "Software as a Service (SaaS)",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
-      "discoveredAt": "2026-12-02T17:43:42.464894+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-email",
-      "url": "https://aws.amazon.com/marketplace/b/786e312c-bcec-47ec-b473-9d435a25f3ab",
-      "score": 7,
-      "anchor": "Fraud Detection",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
-      "discoveredAt": "2026-12-02T17:43:42.464897+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-email",
-      "url": "https://aws.amazon.com/marketplace/b/e13d1819-2dc9-4b5d-a1e7-014cc10f7984",
-      "score": 7,
-      "anchor": "Continuous Integration and Continuous Delivery",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
-      "discoveredAt": "2026-12-02T17:43:42.464899+00:00"
-    },
-    {
-      "productId": "checkpoint-harmony-email",
-      "url": "https://aws.amazon.com/marketplace/b/e9008568-95af-4844-9f19-d88e7588b640",
-      "score": 7,
-      "anchor": "Computer Vision",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
-      "discoveredAt": "2026-12-02T18:08:40.182066+00:00"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -5211,134 +5179,6 @@
       "anchor": "",
       "discoveredFrom": "https://www.sailpoint.com/identity-library/future-identity-access-modeling",
       "discoveredAt": "2026-11-27T23:40:47.914775+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/server-configuration/",
-      "score": 25,
-      "anchor": "Server configuration Lower the time, cost, and risks of secure server configuration while protecting your infrastructure",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T18:36:47.585140+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/machine-learning/",
-      "score": 23,
-      "anchor": "Enhanced security &amp; data privacy Scanned for security vulnerabilities, pre-trained models in AWS Marketplace help yo",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/machine-learning/pre-trained-models",
-      "discoveredAt": "2026-12-02T18:08:40.183444+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "score": 18,
-      "anchor": "Infrastructure Software Deploy your application workloads across the globe in a single click, or build and deploy specif",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/features/what-is-aws-marketplace",
-      "discoveredAt": "2026-12-02T18:08:40.183448+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/backup-recovery/",
-      "score": 17,
-      "anchor": "Backup and recovery storage Protect your data from physical or logical errors, such as system failure, application error",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T18:36:47.585143+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/disaster-recovery/",
-      "score": 17,
-      "anchor": "Disaster recovery storage Manage and replicate your data across multiple regions and locations to maintain and recover e",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T18:36:47.585145+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/office-connectivity/",
-      "score": 17,
-      "anchor": "Branch and office connectivity Establish the proper processes and responsibilities to ensure the quality and security of",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T18:36:47.585148+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/microservices/",
-      "score": 15,
-      "anchor": "Microservices Scale up and accelerate AWS deployment by simplifying the management of microservice-based applications. L",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T19:01:50.389042+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2025/02/amazon-elastic-beanstalk-windows-server-2025-core-environments/",
-      "score": 14,
-      "anchor": "What's New Amazon Elastic Beanstalk now supports Windows Server 2025 AWS Elastic Beanstalk now enables customers to depl",
-      "discoveredFrom": "https://aws.amazon.com/mp/windows",
-      "discoveredAt": "2026-12-02T18:36:47.585175+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/application-delivery-performance/",
-      "score": 14,
-      "anchor": "Application delivery and performance Increase scalability, high availability, and security for optimal performance in yo",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T19:01:50.389043+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/ec2/",
-      "score": 13,
-      "anchor": "Product Amazon EC2 for Microsoft Windows Server Amazon EC2 running Windows Server provides seamless integration with exi",
-      "discoveredFrom": "https://aws.amazon.com/mp/windows",
-      "discoveredAt": "2026-12-02T18:36:47.585177+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/ai/machine-learning-mlops",
-      "score": 11,
-      "anchor": "ML &amp; MLOps",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/machine-learning",
-      "discoveredAt": "2026-12-02T18:08:40.183436+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/infrastructure-software/primary-storage/",
-      "score": 11,
-      "anchor": "Primary storage Provide highly available and resilient data storage to serve your most demanding workloads. Learn more",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/solutions/infrastructure-software",
-      "discoveredAt": "2026-12-02T19:01:50.389045+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/machine-learning",
-      "score": 11,
-      "anchor": "Machine Learning",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
-      "discoveredAt": "2026-12-02T17:43:42.464653+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/solutions/machine-learning/pre-trained-models",
-      "score": 11,
-      "anchor": "Pre-trained Amazon SageMaker Models",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
-      "discoveredAt": "2026-12-02T17:43:42.464655+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/features/software-as-a-service-saas",
-      "score": 10,
-      "anchor": "SaaS Subscriptions",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
-      "discoveredAt": "2026-12-02T18:08:40.181758+00:00"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "url": "https://aws.amazon.com/marketplace/features/what-is-aws-marketplace",
-      "score": 10,
-      "anchor": "What is AWS Marketplace?",
-      "discoveredFrom": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
-      "discoveredAt": "2026-12-02T17:43:42.464659+00:00"
     },
     {
       "productId": "slack-pro",
