@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Capagraph — Automated Migration to Licensed Regular Users (hello@capagraph.com & updates@capagraph.com)
+  Capagraph -- Automated Migration to Licensed Regular Users (hello@capagraph.com & updates@capagraph.com)
   and Full Entra ID + Exchange Online RBAC Verification.
 
 .DESCRIPTION
@@ -73,7 +73,7 @@ if ($Phase -eq "All") {
 
   Remove-Item -Path $MetadataPath -Force -ErrorAction SilentlyContinue
   Write-Host "`nALL DONE! Both $HelloUpn and $UpdatesUpn are live licensed Regular Users with verified Exchange RBAC." -ForegroundColor Green
-  Write-Host "Note: Your existing GitHub/Azure GRAPH_CLIENT_SECRET was preserved — no secret rotation required." -ForegroundColor Green
+  Write-Host "Note: Your existing GitHub/Azure GRAPH_CLIENT_SECRET was preserved -- no secret rotation required." -ForegroundColor Green
   exit 0
 }
 
