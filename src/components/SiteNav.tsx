@@ -4,7 +4,6 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BarChart3,
-  Building2,
   ChevronDown,
   ClipboardCheck,
   Columns3,
@@ -362,13 +361,6 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           icon: ShieldCheck,
           label: isTr ? "Veri Şeffaflığı (Trust)" : "Data Transparency (Trust)",
           sub: isTr ? "Doğrulama & sıfır halüsinasyon" : "Live telemetry & source policy",
-        },
-        {
-          id: "tools-pro",
-          href: "/pro",
-          icon: Building2,
-          label: isTr ? "Pro & Partner Programı" : "Pro & Partner Program",
-          sub: isTr ? "MSP, kurumsal API & erken erişim" : "MSP, enterprise API & early access",
         },
       ],
     },

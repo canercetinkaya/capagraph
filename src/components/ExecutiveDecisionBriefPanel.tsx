@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { CAPABILITIES, Locale, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import type { OptimizationResult } from "@/lib/optimizer";
@@ -300,13 +299,6 @@ export default function ExecutiveDecisionBriefPanel({
           >
             {locale === "tr" ? "Yönetici Özeti (PDF)" : "Executive Brief (PDF)"}
           </button>
-          <Link
-            href="/pro?context=planner"
-            className="v3-pill"
-            style={{ textDecoration: "none" }}
-          >
-            {locale === "tr" ? "Partner / Pro Değerlendirmesi" : "Partner / Pro Review"}
-          </Link>
           <button type="button" className="v3-pill" onClick={onClose}>
             ✕
           </button>

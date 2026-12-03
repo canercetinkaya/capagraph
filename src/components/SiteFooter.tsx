@@ -15,7 +15,6 @@ export default function SiteFooter() {
     { href: "/compare", label: isTr ? `Rakipler (${COMPETITOR_PRODUCTS.length})` : `Vendors (${COMPETITOR_PRODUCTS.length})` },
     { href: "/updates", label: isTr ? "Roadmap & SKU" : "Roadmap & SKUs" },
     { href: "/trust", label: isTr ? "Veri Şeffaflığı" : "Trust Center" },
-    { href: "/pro", label: "Pro & Partner" },
     { href: "/contact", label: isTr ? "İletişim & Bülten" : "Contact" },
   ];
 

@@ -169,7 +169,6 @@ def main() -> int:
 
     for form_file in (
         ROOT / "src" / "components" / "ContactPageClient.tsx",
-        ROOT / "src" / "components" / "ProPartnerPageClient.tsx",
         ROOT / "src" / "components" / "NewsletterSubscribeStrip.tsx",
     ):
         if "/privacy" not in form_file.read_text(encoding="utf-8"):

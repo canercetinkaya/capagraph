@@ -72,7 +72,7 @@ export default function LegalDocumentClient({ kind }: Props) {
             </h2>
             <ul style={{ margin: "0.5rem 0 0", paddingLeft: "1.2rem", display: "grid", gap: "0.45rem", fontSize: "0.84rem" }}>
               <li>
-                <strong>{isTr ? "İletişim & Pro/Partner Formları (/contact, /pro):" : "Contact & Pro/Partner Forms (/contact, /pro):"}</strong>{" "}
+                <strong>{isTr ? "İletişim Formu (/contact):" : "Contact Form (/contact):"}</strong>{" "}
                 {isTr
                   ? "Ad soyad, iş e-postası, şirket adı, konu ve mesaj içeriği yalnızca talebinizi yanıtlamak amacıyla işlenir. Açık onayınız olmadan hiçbir üçüncü taraf iş ortağıyla paylaşılmaz."
                   : "Full name, work email, company name, topic, and message are processed solely to respond to your request. Never shared with third-party partners without your explicit opt-in."}
