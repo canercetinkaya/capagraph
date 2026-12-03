@@ -24,12 +24,7 @@ export function getAllComparisonSlugs(): { slug: string }[] {
   return COMPETITOR_PRODUCTS.map((comp) => ({ slug: getComparisonSlug(comp) }));
 }
 
-export function buildComparisonModelBySlug(slug: string) {
-  const comp = COMPETITOR_PRODUCTS.find((c) => getComparisonSlug(c) === slug);
-  if (!comp) return null;
-
-  const counterpart = M365_SKUS.find((sku) => sku.id === comp.overlapsM365Suite);
-  const counterpartSkuName = counterpart ? counterpart.name + " [" + counterpart.officialStringId + "]" : null;
+export function getComparisonScope(comp: CompetitorProduct) {
   const evidenceNodes = getProductEvidenceNodes(comp.id);
   const evidencedParents = new Set(ALL_SUB_FEATURES
     .filter((row) => row.ontologyId && evidenceNodes.has(row.ontologyId))
@@ -40,6 +35,23 @@ export function buildComparisonModelBySlug(slug: string) {
     || (!hasMappedCapabilities && cap.category === comp.category)
     || evidencedParents.has(cap.id)
   );
+  const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
+  const subFeatures = ALL_SUB_FEATURES.filter(
+    (row) =>
+      relevantCapIds.has(row.parentCapabilityId) &&
+      (isProductFeatureInScope(comp.id, row.ontologyId) ||
+        Boolean(row.ontologyId && evidenceNodes.has(row.ontologyId)))
+  );
+  return { capabilities: relevantCapObjs, subFeatures };
+}
+
+export function buildComparisonModelBySlug(slug: string) {
+  const comp = COMPETITOR_PRODUCTS.find((c) => getComparisonSlug(c) === slug);
+  if (!comp) return null;
+
+  const counterpart = M365_SKUS.find((sku) => sku.id === comp.overlapsM365Suite);
+  const counterpartSkuName = counterpart ? counterpart.name + " [" + counterpart.officialStringId + "]" : null;
+  const { capabilities: relevantCapObjs, subFeatures } = getComparisonScope(comp);
 
   const relevantCapabilities = relevantCapObjs.map((cap) => {
     const entry = comp.capabilities[cap.id];
@@ -64,13 +76,7 @@ export function buildComparisonModelBySlug(slug: string) {
     };
   });
 
-  const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
-  const relevantSubFeatures = ALL_SUB_FEATURES.filter(
-    (row) =>
-      relevantCapIds.has(row.parentCapabilityId) &&
-      (isProductFeatureInScope(comp.id, row.ontologyId) ||
-        Boolean(row.ontologyId && evidenceNodes.has(row.ontologyId)))
-  )
+  const relevantSubFeatures = subFeatures
     .map((row) => {
       const evidence = getProductFeatureEvidence(comp.id, row.ontologyId);
       const addons = row.unlockedByAddons.map((id) => M365_SKUS.find((sku) => sku.id === id)?.shortName)
