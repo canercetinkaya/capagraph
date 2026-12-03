@@ -23,7 +23,7 @@ jobs:
           fi
           HTTP_CODE=$(curl -sS -o /tmp/dispatch_resp.json -w "%{http_code}" \
             -X POST "https://capagraph.com/api/newsletter/dispatch" \
-            -H "Authorization: Bearer ${ADMIN_DISPATCH_SECRET}" \
+            -H "x-capagraph-dispatch-secret: ${ADMIN_DISPATCH_SECRET}" \
             -H "Content-Type: application/json" \
             -d '{"mode":"weekly-digest"}')
           echo "Dispatch HTTP status: $HTTP_CODE"
