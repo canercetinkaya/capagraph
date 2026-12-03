@@ -20176,11 +20176,23 @@
       "vendorSlug": "paloalto",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
       "supportLevel": "partial",
-      "factSummaryTr": "Cortex XDR güvenlik açığı iyileştirme akışında Windows cihazını izole edebilir. Bu akışta ajan yalnızca Cortex XDR ile iletişim kurar.",
-      "factSummaryEn": "The Cortex XDR vulnerability remediation workflow supports Windows device isolation, allowing the agent to communicate only with Cortex XDR.",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment",
-      "sourceSha256": "d9637ff07012acb721085408ec67d7712eec8ff4de92f3e65f8e9f121b304031",
-      "verifiedAt": "2026-12-03T10:12:31.860857+00:00",
+      "factSummaryTr": "Cortex XDR; Windows, macOS ve Linux cihazlarını desteklenen ajanlarla ağdan izole eder. macOS’ta ajandan önce başlatılmış aktif bağlantılar sonlandırılmaz.",
+      "factSummaryEn": "Cortex XDR isolates Windows, macOS and Linux with supported agents. On macOS, active connections that began before agent installation stay open.",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/response-actions/isolate-an-endpoint",
+      "sourceSha256": "eb497d1f1ea9ed43ce4e0576f615277841150621ba739ceb21ff7693c458738c",
+      "verifiedAt": "2026-12-03T10:33:17.536590+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "vendorSlug": "paloalto",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "supportLevel": "full",
+      "factSummaryTr": "Cortex XDR Live Terminal, desteklenen Windows, macOS ve Linux ajanlarında etkileşimli komut satırı ve oturum kaydı sağlar.",
+      "factSummaryEn": "Cortex XDR Live Terminal provides an interactive command line and session logs for supported Windows, macOS and Linux agents.",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/response-actions/initiate-a-live-terminal-session",
+      "sourceSha256": "8ce397148675dbd6c789ead8b40d9379cb82505847939227e0b8fbae5c0b0162",
+      "verifiedAt": "2026-12-03T10:33:18.492042+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -20254,18 +20266,6 @@
       "sourceSha256": "3cc06eed718917fb8798f8f8533e051eff4682ac1b9559b66cc7e1abc56ee96a",
       "verifiedAt": "2026-12-03T10:12:30.839489+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "vendorSlug": "paloalto",
-      "capabilityNodeId": "endpoint_security.vulnerability_exposure.automated_patch_remediation",
-      "supportLevel": "full",
-      "factSummaryTr": "Palo Alto Networks Cortex XDR Pro, sanal yama ve yapay zeka destekli anında tehdit önleme yetenekleri sunan Frontier Virtual Patching özelliğiyle otomatik yama düzeltmesi ve sanal yama (IPS) sağlar.",
-      "factSummaryEn": "Palo Alto Networks Cortex XDR Pro provides automated vulnerability patching and virtual patching (IPS) via its Frontier Virtual Patching capability, which delivers virtual patching and AI-driven real-time threat prevention.",
-      "officialSourceUrl": "https://www.paloaltonetworks.com/network-security/advanced-threat-prevention",
-      "sourceSha256": "31c0ae4d569c468ca46698584ebf3135e5f89d68fe7310f92e599a4da22ee6a5",
-      "verifiedAt": "2026-12-03T10:17:48.984224+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "paloalto-cortex-xdr",

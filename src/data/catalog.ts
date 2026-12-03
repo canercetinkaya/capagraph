@@ -1847,8 +1847,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Palo Alto NGFW yatırımı olan kurumlarda Cortex XDR korunuyorsa M365 E5 yerine modüler E3 + Purview kurgusu mükerrer XDR ödemesini önler.",
       en: "Organizations standardized on Palo Alto NGFW + Cortex XDR avoid duplicate XDR licensing by choosing M365 E3 + Purview Suite over E5.",
     },
-    officialUrl: "https://www.paloaltonetworks.com/",
-    lastVerified: "2026-11-24",
+    officialUrl: "https://cortex-docs.paloaltonetworks.com/cortex-xdr",
+    lastVerified: "2026-12-03",
     capabilities: {
       "sec-edr-xdr": {
         level: "full",
@@ -1856,7 +1856,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Ağ ve uç nokta korelasyonunda çok güçlüdür; Defender Suite ile bütçe çakışması yaratır.",
           en: "Strong network-to-endpoint XDR correlation; overlaps Microsoft Defender Suite.",
         },
-        citationUrl: "https://www.paloaltonetworks.com/",
+        citationUrl: "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan",
       },
     },
   },

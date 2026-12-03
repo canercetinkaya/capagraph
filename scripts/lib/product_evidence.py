@@ -17,6 +17,14 @@ SHARED_CHANNELS = "collaboration_meetings.messaging_channels.external_b2b_shared
 REMOTE = "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote"
 LEVELS = {"full", "partial", "none"}
 DEVICE_ISOLATION = "endpoint_security.edr_xdr_hunting.device_network_isolation"
+CORTEX_XDR = "paloalto-cortex-xdr"
+CORTEX_RESPONSE_GUIDE = (
+    "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/"
+    "investigate-and-respond-to-cases/response-actions/"
+)
+CORTEX_ISOLATION_GUIDE = CORTEX_RESPONSE_GUIDE + "isolate-an-endpoint"
+CORTEX_TERMINAL_GUIDE = CORTEX_RESPONSE_GUIDE + "initiate-a-live-terminal-session"
+
 ADVANCED_HUNTING = "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query"
 FORTIEDR_ISOLATION_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation"
 FORTIEDR_HUNTING_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting"
@@ -25,6 +33,7 @@ FORTIEDR_HUNTING_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/admi
 SCOPED_GUIDES = {
     ("fortinet-fortiedr", DEVICE_ISOLATION): FORTIEDR_ISOLATION_GUIDE,
     ("fortinet-fortiedr", ADVANCED_HUNTING): FORTIEDR_HUNTING_GUIDE,
+    (CORTEX_XDR, DEVICE_ISOLATION): CORTEX_ISOLATION_GUIDE,
 }
 INTERACTIVE_SHELL = "endpoint_security.edr_xdr_hunting.interactive_remote_shell"
 WORKSTATION_EDR = "endpoint_security.edr_xdr_hunting.workstation_edr"
@@ -281,6 +290,21 @@ PILOTS = {
         ("You must have Sophos EDR, XDR, or MDR", "Live Response"),
         "Sophos Live Response bilgisayarlara uzaktan oturum açabilir. Sophos EDR, XDR veya MDR gerekir.",
         "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
+    ),
+    CORTEX_ISOLATION_GUIDE: (
+        CORTEX_XDR, DEVICE_ISOLATION, "partial",
+        ("Network isolation requirements", "macOS Agent 7.3 or later", "Linux iptables and ip6tables",
+         "does not terminate active connections"),
+        "Cortex XDR; Windows, macOS ve Linux cihazlarını desteklenen ajanlarla ağdan izole eder. macOS’ta ajandan önce başlatılmış aktif bağlantılar sonlandırılmaz.",
+        "Cortex XDR isolates Windows, macOS and Linux with supported agents. On macOS, active connections that began before agent installation stay open.",
+    ),
+    CORTEX_TERMINAL_GUIDE: (
+        CORTEX_XDR, INTERACTIVE_SHELL, "full",
+        ("Run operating system commands from a Live Terminal session", "macOS 10.12 or a later release",
+         "Linux Cortex XDR agent 7.0 or a later release", "On Windows endpoints",
+         "save a session report that logs all actions"),
+        "Cortex XDR Live Terminal, desteklenen Windows, macOS ve Linux ajanlarında etkileşimli komut satırı ve oturum kaydı sağlar.",
+        "Cortex XDR Live Terminal provides an interactive command line and session logs for supported Windows, macOS and Linux agents.",
     ),
     FORTIEDR_ISOLATION_GUIDE: (
         "fortinet-fortiedr", DEVICE_ISOLATION, "partial",
@@ -1209,6 +1233,21 @@ def curated_document_bindings(root: Path) -> list[tuple[str, str]]:
     ]
 
 
+def is_product_evidence_source(product_id: str, url: str) -> bool:
+    if product_id != CORTEX_XDR:
+        return True
+    parsed = urllib.parse.urlparse(url)
+    root = {
+        "cortex-docs.paloaltonetworks.com": "/cortex-xdr",
+        "www.paloaltonetworks.com": "/cortex/cortex-xdr",
+    }.get(parsed.netloc)
+    return bool(
+        parsed.scheme == "https"
+        and root
+        and (parsed.path == root or parsed.path.startswith(root + "/"))
+    )
+
+
 def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[str, set[str]]:
     sources = defaultdict(set)
     for product in products.values():
@@ -1231,7 +1270,11 @@ def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[s
         for pid, url in curated_document_bindings(root):
             if pid in products:
                 sources[url].add(pid)
-    return dict(sources)
+    return {
+        url: scoped
+        for url, pids in sources.items()
+        if (scoped := {pid for pid in pids if is_product_evidence_source(pid, url)})
+    }
 
 
 def evidence_record(target: dict, product_id: str, node_id: str, level: str,
