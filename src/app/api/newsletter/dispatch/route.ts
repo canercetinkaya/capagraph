@@ -5,6 +5,10 @@ import { isPostgresConfigured, queryGraphDb } from "@/lib/db";
 import { ensureMailTables, getMailConfig, sendGraphMail } from "@/lib/mail";
 import { buildDigestNewsletterEmail } from "@/lib/email-templates";
 import {
+  generateLocalizedDigestBrief,
+  type DigestAiBrief,
+} from "@/lib/newsletter-digest-ai";
+import {
   checkRateLimit,
   getClientIp,
   verifySecretConstantTime,
@@ -102,20 +106,38 @@ export async function POST(req: NextRequest) {
         url: r.officialUrl || `https://www.microsoft.com/microsoft-365/roadmap?featureid=${r.id}`,
       }));
 
+    // Generate 1 concise Gemini executive brief per unique active subscriber locale
+    const uniqueLocales = Array.from(
+      new Set(subs.rows.map((s) => (s.locale || "en").toLowerCase().slice(0, 2)))
+    );
+    const briefByLocale = new Map<string, DigestAiBrief | null>();
+    await Promise.all(
+      uniqueLocales.map(async (loc) => {
+        const brief = await generateLocalizedDigestBrief({
+          locale: loc,
+          changedSources,
+          roadmapHighlights,
+        });
+        briefByLocale.set(loc, brief);
+      })
+    );
+
     const cfg = getMailConfig();
     let sentCount = 0;
     let queuedCount = 0;
     let errorCount = 0;
 
     for (const sub of subs.rows) {
+      const subLoc = (sub.locale || "en").toLowerCase().slice(0, 2);
       const unsubscribeUrl = `${cfg.siteUrl}/api/newsletter/unsubscribe?token=${encodeURIComponent(
         sub.unsubscribe_token
       )}`;
       const digest = buildDigestNewsletterEmail({
-        locale: sub.locale || "en",
+        locale: subLoc,
         changedSources,
         roadmapHighlights,
         unsubscribeUrl,
+        aiBrief: briefByLocale.get(subLoc) ?? null,
       });
 
       const res = await sendGraphMail({
@@ -132,12 +154,17 @@ export async function POST(req: NextRequest) {
       else errorCount++;
     }
 
+    const aiSummarizedLocales = Array.from(briefByLocale.entries())
+      .filter(([, b]) => Boolean(b))
+      .map(([loc]) => loc);
+
     return NextResponse.json({
       ok: true,
       totalActiveSubscribers: subs.rows.length,
       sent: sentCount,
       queued: queuedCount,
       errors: errorCount,
+      aiSummarizedLocales,
     });
   } catch {
     return NextResponse.json(

@@ -338,73 +338,159 @@ export function buildDigestNewsletterEmail(opts: {
   changedSources: { vendor: string; topic: string; url: string }[];
   roadmapHighlights: { id: number; title: string; status: string; url: string }[];
   unsubscribeUrl: string;
+  aiBrief?: {
+    headline: string;
+    executiveSummary: string;
+    sections: {
+      heading: string;
+      items: { title: string; takeaway: string; badge: string; url: string }[];
+    }[];
+    actionChecklist: string[];
+  } | null;
 }): { subject: string; html: string } {
   const isTr = opts.locale === "tr";
-  const subject = isTr
+  const ai = opts.aiBrief;
+
+  const subject = ai?.headline
+    ? sanitizeHeaderLine(`Capagraph · ${ai.headline}`, 160)
+    : isTr
     ? `Capagraph M365 Resmi Güncelleme Özeti (${opts.changedSources.length} Kaynak · ${opts.roadmapHighlights.length} Roadmap)`
     : `Capagraph Official M365 Update Digest (${opts.changedSources.length} Sources · ${opts.roadmapHighlights.length} Roadmap)`;
 
-  const sourcesHtml = opts.changedSources
-    .slice(0, 8)
-    .map(
-      (s) =>
-        `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
-          <strong style="text-transform:capitalize;color:#0F172A;">${escapeHtml(s.vendor)}</strong> — ${escapeHtml(s.topic)}
-          (<a href="${escapeHtml(safeEmailHref(s.url, "https://capagraph.com/updates"))}" style="color:#2563EB;text-decoration:none;">Docs ↗</a>)
-        </li>`
-    )
-    .join("");
+  let bodyHtml = "";
 
-  const roadmapHtml = opts.roadmapHighlights
-    .slice(0, 6)
-    .map(
-      (r) =>
-        `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
-          <span style="display:inline-block;padding:2px 6px;border-radius:4px;background-color:#EFF6FF;color:#1E40AF;font-size:11px;font-weight:700;margin-right:6px;">${escapeHtml(r.status)}</span>
-          <a href="${escapeHtml(safeEmailHref(r.url, "https://capagraph.com/updates"))}" style="color:#0F172A;font-weight:600;text-decoration:none;">#${Number(r.id) || 0} · ${escapeHtml(r.title)}</a>
-        </li>`
-    )
-    .join("");
+  if (ai && ai.sections.length > 0) {
+    const sectionsHtml = ai.sections
+      .map((sec) => {
+        const cards = sec.items
+          .map(
+            (item) => `
+              <div style="padding:12px 14px;margin-bottom:10px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;">
+                <div style="margin-bottom:4px;">
+                  <span style="display:inline-block;padding:2px 7px;border-radius:4px;background-color:#EFF6FF;color:#1D4ED8;font-size:11px;font-weight:700;margin-right:6px;">${escapeHtml(item.badge)}</span>
+                  <a href="${escapeHtml(safeEmailHref(item.url, "https://capagraph.com/updates"))}" style="color:#0F172A;font-size:14px;font-weight:700;text-decoration:none;">${escapeHtml(item.title)}</a>
+                </div>
+                <p style="margin:4px 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">${escapeHtml(item.takeaway)}</p>
+                <a href="${escapeHtml(safeEmailHref(item.url, "https://capagraph.com/updates"))}" style="font-size:12px;font-weight:600;color:#2563EB;text-decoration:none;">
+                  ${isTr ? "Resmî Kaynağı İncele ↗" : "View Official Source ↗"}
+                </a>
+              </div>`
+          )
+          .join("");
 
-  const bodyHtml = `
-    <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#334155;">
+        return `
+          <div style="margin-bottom:20px;">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;margin-bottom:10px;border-bottom:1px solid #E2E8F0;padding-bottom:6px;">
+              ${escapeHtml(sec.heading)}
+            </div>
+            ${cards}
+          </div>`;
+      })
+      .join("");
+
+    const checklistHtml =
+      ai.actionChecklist.length > 0
+        ? `
+          <div style="margin:0 0 22px 0;padding:14px 16px;background-color:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#166534;margin-bottom:8px;">
+              ${isTr ? "Bu Hafta BT & Güvenlik Ekibi Kontrol Listesi" : "This Week's IT & Security Action Checklist"}
+            </div>
+            <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#14532D;">
+              ${ai.actionChecklist.map((a) => `<li style="margin-bottom:4px;">${escapeHtml(a)}</li>`).join("")}
+            </ul>
+          </div>`
+        : "";
+
+    bodyHtml = `
+      <div style="margin:0 0 20px 0;padding:14px 16px;background-color:#EFF6FF;border-left:4px solid #2563EB;border-radius:6px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#1E40AF;margin-bottom:6px;">
+          ${isTr ? "Haftanın Yönetici Özeti" : "Weekly Executive Summary"}
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#0F172A;">
+          ${escapeHtml(ai.executiveSummary)}
+        </p>
+      </div>
+      ${sectionsHtml}
+      ${checklistHtml}
+      <div style="margin-bottom:14px;">
+        <a href="https://capagraph.com/updates" style="display:inline-block;padding:10px 18px;background-color:#2563EB;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;margin-right:8px;">
+          ${isTr ? "Tüm Değişiklikleri İncele →" : "Explore Full Update Center →"}
+        </a>
+        <a href="https://capagraph.com/rfp" style="display:inline-block;padding:10px 16px;background-color:#F1F5F9;color:#0F172A;text-decoration:none;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #CBD5E1;">
+          ${isTr ? "PoC & RFP Setleri" : "PoC & RFP Kits"}
+        </a>
+      </div>
+      <p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">
+        ${
+          isTr
+            ? "AI Şeffaflık Notu (EU AI Act m. 50): Bu yönetici özeti yalnızca Capagraph’ın doğruladığı resmî dokümanlardan Gemini AI ile derlenmiştir; tüm bağlantılar doğrudan resmî yayıncı kaynaklarına gider."
+            : "AI Transparency Notice (EU AI Act Art. 50): This executive brief was summarized with Gemini AI strictly from Capagraph-verified official sources; all links resolve directly to official publisher documentation."
+        }
+      </p>
+    `;
+  } else {
+    const sourcesHtml = opts.changedSources
+      .slice(0, 8)
+      .map(
+        (s) =>
+          `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
+            <strong style="text-transform:capitalize;color:#0F172A;">${escapeHtml(s.vendor)}</strong> — ${escapeHtml(s.topic)}
+            (<a href="${escapeHtml(safeEmailHref(s.url, "https://capagraph.com/updates"))}" style="color:#2563EB;text-decoration:none;">Docs ↗</a>)
+          </li>`
+      )
+      .join("");
+
+    const roadmapHtml = opts.roadmapHighlights
+      .slice(0, 6)
+      .map(
+        (r) =>
+          `<li style="margin:0 0 8px 0;font-size:13px;color:#334155;">
+            <span style="display:inline-block;padding:2px 6px;border-radius:4px;background-color:#EFF6FF;color:#1E40AF;font-size:11px;font-weight:700;margin-right:6px;">${escapeHtml(r.status)}</span>
+            <a href="${escapeHtml(safeEmailHref(r.url, "https://capagraph.com/updates"))}" style="color:#0F172A;font-weight:600;text-decoration:none;">#${Number(r.id) || 0} · ${escapeHtml(r.title)}</a>
+          </li>`
+      )
+      .join("");
+
+    bodyHtml = `
+      <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#334155;">
+        ${
+          isTr
+            ? "Capagraph otonom doğrulama motorunun resmi Microsoft Learn ve kurumsal yazılım kaynaklarında yakaladığı en güncel değişiklikler:"
+            : "Latest verified updates detected by Capagraph's autonomous official-source watch across Microsoft Learn and enterprise vendor documentation:"
+        }
+      </p>
       ${
-        isTr
-          ? "Capagraph otonom doğrulama motorunun resmi Microsoft Learn ve kurumsal yazılım kaynaklarında yakaladığı en güncel değişiklikler:"
-          : "Latest verified updates detected by Capagraph's autonomous official-source watch across Microsoft Learn and enterprise vendor documentation:"
+        sourcesHtml
+          ? `<div style="margin-bottom:18px;">
+               <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:8px;">
+                 ${isTr ? "Değişiklik Tespit Edilen Resmi Kaynaklar" : "Updated Official Documentation Sources"}
+               </div>
+               <ul style="margin:0;padding-left:18px;">${sourcesHtml}</ul>
+             </div>`
+          : ""
       }
-    </p>
-    ${
-      sourcesHtml
-        ? `<div style="margin-bottom:18px;">
-             <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:8px;">
-               ${isTr ? "Değişiklik Tespit Edilen Resmi Kaynaklar" : "Updated Official Documentation Sources"}
-             </div>
-             <ul style="margin:0;padding-left:18px;">${sourcesHtml}</ul>
-           </div>`
-        : ""
-    }
-    ${
-      roadmapHtml
-        ? `<div style="margin-bottom:20px;">
-             <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:8px;">
-               ${isTr ? "Öne Çıkan M365 Roadmap Maddeleri" : "Highlighted M365 Roadmap Items"}
-             </div>
-             <ul style="margin:0;padding-left:18px;list-style:none;padding-left:0;">${roadmapHtml}</ul>
-           </div>`
-        : ""
-    }
-    <a href="https://capagraph.com/updates" style="display:inline-block;padding:10px 18px;background-color:#2563EB;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
-      ${isTr ? "Tüm Değişiklikleri İncele →" : "Explore Full Update Center →"}
-    </a>
-  `;
+      ${
+        roadmapHtml
+          ? `<div style="margin-bottom:20px;">
+               <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:8px;">
+                 ${isTr ? "Öne Çıkan M365 Roadmap Maddeleri" : "Highlighted M365 Roadmap Items"}
+               </div>
+               <ul style="margin:0;padding-left:0;list-style:none;">${roadmapHtml}</ul>
+             </div>`
+          : ""
+      }
+      <a href="https://capagraph.com/updates" style="display:inline-block;padding:10px 18px;background-color:#2563EB;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">
+        ${isTr ? "Tüm Değişiklikleri İncele →" : "Explore Full Update Center →"}
+      </a>
+    `;
+  }
 
   return {
     subject,
     html: wrapCapagraphEmailLayout({
-      preheader: subject,
-      title: isTr ? "Resmi Microsoft 365 Değişiklik Bülteni" : "Official Microsoft 365 Change Digest",
-      badge: isTr ? "Otomatik Bülten" : "Automated Digest",
+      preheader: ai?.executiveSummary || subject,
+      title: isTr ? "Haftalık M365 & Güvenlik Yönetici Özeti" : "Weekly M365 & Security Executive Brief",
+      badge: isTr ? "Haftalık Özet" : "Weekly Brief",
       bodyHtml,
       footerNote: isTr
         ? "Capagraph resmi kaynak izleme aboneliğiniz kapsamında updates@capagraph.com tarafından gönderilmiştir."
