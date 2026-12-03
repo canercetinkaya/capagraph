@@ -578,6 +578,25 @@ class ProductEvidenceTests(unittest.TestCase):
             },
         )
 
+    def test_long_document_keeps_edition_and_distinct_response_passages(self):
+        from lib.product_evidence import evidence_passages
+
+        broad_copy = "Endpoint device malware detection incident response quarantine. " * 25
+        separator = "Annual financial reporting and corporate accounting policies. " * 30
+        edition = "Acme Cortex Complete includes response features for managed agents."
+        shell = "The live console provides an interactive remote shell for managed endpoint sessions."
+        hunting = "Deep visibility runs indexed historical hunting queries against endpoint telemetry."
+        source = (broad_copy + separator) * 20 + edition + separator + shell + separator + hunting
+        passages = evidence_passages(
+            source, ["Endpoint device malware detection incident response quarantine",
+                     "Interactive remote shell session", "Historical hunting queries telemetry"],
+            "Acme Cortex Complete (EDR)",
+        )
+        self.assertLessEqual(sum(len(text) for _, text in passages), DOCUMENT_BUDGET)
+        for statement in (edition, shell, hunting):
+            self.assertTrue(any(statement in text for _, text in passages), statement)
+        self.assertTrue(all(source[start:start + len(text)] == text for start, text in passages))
+
     def test_vendor_terminology_aliases_drive_discovery_passage_ranking_and_critic(self):
         from lib.doc_discovery import enrich_feature_queries, extract_candidate_links, load_capability_synonyms
 
