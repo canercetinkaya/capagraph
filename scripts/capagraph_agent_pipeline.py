@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from lib.doc_discovery import (  # noqa: E402
-    enrich_feature_queries, extract_candidate_links, load_capability_synonyms,
+    DISCOVERED_FILE_REL, enrich_feature_queries, extract_candidate_links, load_capability_synonyms,
     merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
@@ -414,6 +414,29 @@ def _collect_until_deadline(items, work, budget: RuntimeBudget):
                 pass
 
 
+BLOCKED_SOURCE_STATUSES = {
+    "http_403", "http_429", "robots_disallowed", "redirect_robots_disallowed", "robots_blocked", "js_only",
+}
+
+
+def blocked_sources(sources, results, previous, checked_at):
+    """Retain the latest restriction per bound URL until a completed check supersedes it."""
+    blocked = {
+        entry["url"]: entry for entry in previous
+        if entry["url"] in sources and entry.get("accessStatus") in BLOCKED_SOURCE_STATUSES
+    }
+    for url in sources:
+        if url not in results:
+            continue
+        result = results[url]
+        status = result.get("access_status")
+        if status in BLOCKED_SOURCE_STATUSES:
+            blocked[url] = {"url": url, "accessStatus": status, "checkedAt": result.get("checked_at") or checked_at}
+        elif status == "ok" or status == "source_removed":
+            blocked.pop(url, None)
+    return list(blocked.values())
+
+
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
     budget = RuntimeBudget.from_environment()
     started = time.monotonic()
@@ -426,8 +449,15 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     synonyms = load_capability_synonyms(ROOT)
     products = read_products(ROOT)
-    curated_urls = dict.fromkeys(url for pid, url in curated_document_bindings(ROOT) if pid in products)
     bindings = binding_index(products, ROOT)
+    curated_urls = dict.fromkeys(url for pid, url in curated_document_bindings(ROOT) if pid in products)
+    discovered_file = ROOT / DISCOVERED_FILE_REL
+    if discovered_file.exists():
+        for entry in json.loads(discovered_file.read_text(encoding="utf-8")).get("sources", []):
+            url, pid = entry.get("url"), entry.get("productId")
+            if entry.get("origin") == "verified_seed" and bindings.get(url) == {pid}:
+                curated_urls.setdefault(url)
+
     node_names = {node["id"]: node["name"]["en"] for node in ontology["nodes"]}
     feature_sets = {
         product_id: {
@@ -656,14 +686,19 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     for pid, prod in sorted(products.items()):
         sources = dict.fromkeys([*prod["sources"], *evidence_urls_by_product.get(pid, [])])
         matched = [result_by_url[u] for u in sources if u in result_by_url]
+        restricted = blocked_sources(
+            sources, result_by_url, previous_status.get(pid, {}).get("blockedSources", []),
+            datetime.now(timezone.utc).isoformat(),
+        )
         if not matched and previous_status.get(pid, {}).get("officialUrl") in sources:
-            product_source_status[pid] = previous_status[pid]
+            product_source_status[pid] = {**previous_status[pid], "blockedSources": restricted}
             continue
         ok_res = next((r for r in matched if r.get("access_status") == "ok"), None)
         res = ok_res or (matched[0] if matched else {})
         primary_url = res.get("url") or next(iter(sources), "")
         product_source_status[pid] = {
             "officialUrl": primary_url,
+            "blockedSources": restricted,
             "accessStatus": res.get("access_status", "unknown"),
             "documentType": res.get("document_type", "pdf" if primary_url.lower().endswith(".pdf") else "html"),
             "lastModified": res.get("last_modified", ""),
@@ -680,7 +715,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
                 "restrictedCount": sum(
                     1
                     for s in product_source_status.values()
-                    if s["accessStatus"] in {"robots_disallowed", "http_403", "http_429", "js_only"}
+                    if s["accessStatus"] in BLOCKED_SOURCE_STATUSES
                 ),
                 "products": product_source_status,
             },
@@ -696,7 +731,11 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             {
                 "updatedAt": datetime.now(timezone.utc).isoformat(),
                 "quarantinedCount": len(quarantined_items),
-                "items": quarantined_items,
+                "items": [
+                    {**item, "productSlug": item["productId"],
+                     **({"ontologyId": item["capabilityNodeId"]} if item.get("capabilityNodeId") else {})}
+                    for item in quarantined_items
+                ],
             },
             ensure_ascii=False,
             indent=2,

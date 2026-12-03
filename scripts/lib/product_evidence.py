@@ -5,7 +5,7 @@ import json
 import re
 import urllib.parse
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -454,6 +454,83 @@ PILOTS = {
 
 # Multi-feature official source rules verified on every live fetch without suppressing LLM extraction of remaining features.
 MULTI_PILOTS: dict[str, list[tuple[str, str, str, tuple[str, ...], str, str]]] = {
+    "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf": [
+        ("netskope-one-sse", "data_security.cloud_dlp.adaptive_policy_scopes", "full",
+         ("granular policy control using user", "user group, and OU criteria"),
+         "Netskope One DLP On Demand politikaları kullanıcı, grup ve organizasyon birimine göre kapsam belirleyebilir.",
+         "Netskope One DLP On Demand can scope enforcement to users, groups and organizational units."),
+        ("netskope-one-sse", "data_security.cloud_dlp.cloud_ocr_inspection", "partial",
+         ("Reuse existing Netskope DLP profiles", "EDM, OCR, fingerprinting"),
+         "Netskope One DLP On Demand, OCR içeren mevcut DLP profillerini yeniden kullanabilir.",
+         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include OCR."),
+        ("netskope-one-sse", "data_security.cloud_dlp.document_fingerprinting", "partial",
+         ("Reuse existing Netskope DLP profiles", "OCR, fingerprinting"),
+         "Netskope One DLP On Demand, parmak izi tanımlı mevcut DLP profillerini yeniden kullanabilir.",
+         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include fingerprinting."),
+        ("netskope-one-sse", "data_security.cloud_dlp.exact_data_match_edm", "partial",
+         ("Reuse existing Netskope DLP profiles", "EDM, OCR"),
+         "Netskope One DLP On Demand, EDM özellikli mevcut DLP profillerini yeniden kullanabilir.",
+         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include Exact Data Match."),
+        ("netskope-one-sse", "data_security.cloud_dlp.trainable_classifiers", "related",
+         ("Reuse existing Netskope DLP profiles", "file classifiers"),
+         "Netskope One DLP On Demand, mevcut profillerdeki dosya sınıflandırıcılarını kullanır. Belge model eğitimi göstermiyor.",
+         "Netskope One DLP On Demand can use existing file classifiers. This evidence does not establish classifier training."),
+        ("netskope-one-sse", "data_security.endpoint_dlp.jit_user_justification", "partial",
+         ("user alert (coaching)", "granular policy control"),
+         "Netskope One DLP, ihlal sırasında kullanıcıya yönlendirme gösterir. Bu belge gerekçeli istisna kaydını doğrulamıyor.",
+         "Netskope One DLP provides user coaching. This evidence establishes the notification, without confirming audited overrides."),
+        ("netskope-one-sse", "data_security.endpoint_dlp.network_share_copy_block", "partial",
+         ("network shared devices", "Content Control"),
+         "Netskope One Endpoint DLP, ağ paylaşımlarına aktarılan içeriği Endpoint DLP modülünde denetler.",
+         "Netskope One controls content transfers to network shares through its Endpoint DLP module."),
+        ("netskope-one-sse", "data_security.endpoint_dlp.usb_removable_block", "partial",
+         ("USB storage devices", "Device Control", "Content Control"),
+         "Netskope One Endpoint DLP, USB erişimi ve aktarımı için cihaz ve içerik politikalarını destekler.",
+         "Netskope One Endpoint DLP supports device and content policies for USB access and transfers."),
+    ],
+    "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf": [
+        ("okta-zscaler-stack", "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi", "partial",
+         ("Browser Isolation", "agentless, cloud-rendered browser session"),
+         "Zscaler Zero Trust Browser, ajan gerektirmeyen ve bulutta çalışan izole tarayıcı oturumları sağlar.",
+         "The Zscaler Zero Trust Browser component provides agentless, cloud-rendered isolated browsing sessions."),
+    ],
+    "https://docs.trellix.com/docs/unified-quarantine-and-containment-in-edrf": [
+        ("trellix-endpoint-edr", DEVICE_ISOLATION, "partial",
+         ("EDRF Client version 50.3", "unified network isolation workflow across Windows, Linux, and macOS",
+          "maintaining administrative connectivity"),
+         "Trellix EDR with Forensics 50.3, Windows, Linux ve macOS cihazlarını yönetim bağlantısını koruyarak izole eder.",
+         "Trellix EDR with Forensics client 50.3 isolates Windows, Linux and macOS while preserving administrative connectivity."),
+    ],
+    "https://docs.trellix.com/v1/docs/run-the-real-time-search-query-for-investigation-and-threat-hunting-1": [
+        ("trellix-endpoint-edr", ADVANCED_HUNTING, "full",
+         ("run the real-time search query for investigation and threat hunting", "Search with Trellix EDR QL"),
+         "Trellix EDR Real-time Search, uç nokta incelemesi ve tehdit avcılığı için EDR QL sorgularını çalıştırır.",
+         "Trellix EDR Real-time Search runs EDR QL queries for endpoint investigation and threat hunting."),
+    ],
+    "https://docs.trendmicro.com/en-us/documentation/article/trend-micro-cloud-one-workload-security-network-isolation": [
+        ("trendmicro-vision-one-edr", DEVICE_ISOLATION, "partial",
+         ("version 20.0.0-2593 or later for Windows or Linux", "Register with TrendAI Vision One", "network isolation"),
+         "TrendAI Vision One, kayıtlı Cloud One Workload Security ajanlarında ağ izolasyonu sağlar. Asgari ajan sürümü işletim sistemine bağlıdır.",
+         "TrendAI Vision One network isolation is documented for registered Cloud One Workload Security agents, with OS-specific minimum versions."),
+    ],
+    "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/": [
+        ("atlassian-confluence-jira", "collaboration_meetings.content_storage.realtime_office_coauthoring", "partial",
+         ("the same time and see each other's changes instantly", "live docs"),
+         "Confluence Live Docs aynı belgeyi eş zamanlı düzenletir. Kanıt Confluence belgelerini kapsar.",
+         "Confluence Live Docs supports simultaneous editing in its own document format."),
+    ],
+    "https://help.tableau.com/current/server/en-us/rls_options_overview.htm": [
+        ("tableau-cloud", "bi_lowcode_automation.enterprise_bi.semantic_rls_governance", "partial",
+         ("Tableau Cloud", "row-level security", "data policies on virtual connections"),
+         "Tableau Cloud, sanal bağlantıların veri ilkeleriyle satır bazlı erişim uygulayabilir. Belgelenen kapsam RLS’dir.",
+         "Tableau Cloud can enforce row-level access through data policies on virtual connections. The source establishes RLS."),
+    ],
+    "https://support.safetica.com/en/knowledge-base/create-data-policies": [
+        ("safetica-dlp", "data_security.endpoint_dlp.usb_removable_block", "partial",
+         ("File transfer to removable storage devices", "Activities that violate a policy are completely"),
+         "Safetica veri politikaları çıkarılabilir depolamaya dosya aktarımını engelleyebilir. İşletim sistemi kapsamı ayrıca doğrulanır.",
+         "Safetica data policies can block transfers to removable storage. This guide does not establish OS parity."),
+    ],
     "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html": [
         ("adobe-acrobat-sign", "esign_docs_work_mgmt.esignature_clm.qualified_global_esignature", "full",
          ("Acrobat Sign", "get agreements signed fast"),
@@ -1435,7 +1512,7 @@ def format_vendor_neutral_feature(node_id: str, raw_name: str, synonyms: dict[st
 
 
 def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], call: Callable,
-                           copyright_guard: Callable) -> tuple[list[dict], str | None, dict[str, int], set[str]]:
+                           copyright_guard: Callable) -> tuple[list[dict], str | None, dict[str, Any], set[str]]:
     """Return a completed decision only when providers respond with a valid envelope."""
     if not nodes:
         return [], "not-applicable", {}, set()
@@ -1482,7 +1559,14 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
             "feature": enriched_nodes[fact["nodeId"]],
         })
 
+    valid_by_node = Counter(item["nodeId"] for item in candidates)
+    proposed_by_node = Counter(
+        f["nodeId"] for f in extracted["facts"]
+        if isinstance(f, dict) and isinstance(f.get("nodeId"), str) and f["nodeId"] in nodes
+    )
+    pre_critic_nodes = set(proposed_by_node - valid_by_node)
     counts = {
+        "rejectedOntologyIds": sorted(pre_critic_nodes),
         "extractedClaims": len(extracted["facts"]),
         "preCriticRejected": len(extracted["facts"]) - len(candidates),
         "criticReviewed": len(candidates),
@@ -1502,9 +1586,14 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
     )
     review, _ = call(review_system, json.dumps({"product": product["name"], "candidates": candidates}, ensure_ascii=False))
     if not isinstance(review, dict) or not isinstance(review.get("approved"), list):
-        return [], None, {}, set()
+        counts["candidateOntologyIds"] = sorted(valid_by_node)
+        return [], None, counts, set()
+    approved = {i for i in review["approved"] if type(i) is int and 0 <= i < len(candidates)}
+    counts["rejectedOntologyIds"] = sorted(pre_critic_nodes | {
+        item["nodeId"] for index, item in enumerate(candidates) if index not in approved
+    })
     records = []
-    for index in sorted({i for i in review["approved"] if type(i) is int and 0 <= i < len(candidates)}):
+    for index in sorted(approved):
         f = candidates[index]
         records.append(evidence_record(target, product["id"], f["nodeId"], f["level"], f["noteTr"], f["noteEn"], "extractor-critic"))
     counts["criticRejected"] = len(candidates) - len(records)
@@ -1687,8 +1776,11 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         except RuntimeBudgetExpired:
             break
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
+        rejected_nodes = counts.pop("rejectedOntologyIds", [])
         if provider is None:
-            quarantined.append({"productId": product_id, "officialSourceUrl": url, "reason": "extractor-or-critic-unavailable"})
+            quarantined.append({"productId": product_id, "officialSourceUrl": url,
+                                "reason": "extractor-or-critic-unavailable", "ontologyIds": rejected_nodes,
+                                "candidateOntologyIds": counts.get("candidateOntologyIds", [])})
             continue
         provider_used = provider
         checks[url].update(checkedHash=target["sha256"], checkedAt=now.isoformat(),
@@ -1698,7 +1790,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         rejected = counts.get("preCriticRejected", 0) + counts.get("criticRejected", 0)
         if rejected:
             quarantined.append({"productId": product_id, "officialSourceUrl": url,
-                                "reason": "claim-not-verified", "count": rejected, **counts})
+                                "reason": "claim-not-verified", "count": rejected,
+                                "ontologyIds": rejected_nodes, **counts})
         # The unchanged digest already backs evidence for other features on this URL.
         for node_id in reviewed_nodes:
             if node_id not in rule_nodes:
