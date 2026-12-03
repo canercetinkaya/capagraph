@@ -22,6 +22,7 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response
 from lib.safe_http import redact_secrets
 
 _SAFE_MODEL_SLUG_RE = re.compile(r"^[a-zA-Z0-9._-]+$")
@@ -36,13 +37,15 @@ def detect_active_provider() -> str:
     return "deterministic_extractive_fallback"
 
 
-def _log_provider_error(provider: str, exc: Exception) -> None:
+def _log_provider_error(provider: str, exc: Exception, *, include_body: bool = True) -> None:
     if isinstance(exc, urllib.error.HTTPError):
         body_preview = ""
-        try:
-            body_preview = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ").strip()
-        except Exception:
-            pass
+        if include_body:
+            try:
+                body_preview = exc.read(240).decode("utf-8", errors="replace").replace("\n", " ").strip()
+            except Exception:
+                pass
+        exc.close()
         safe_preview = redact_secrets(body_preview)
         print(f"[llm_router] {provider} HTTP {exc.code}: {safe_preview}", file=sys.stderr)
     else:
@@ -91,27 +94,20 @@ def _is_valid_https_endpoint(raw_url: str) -> bool:
     return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password
 
 
-def call_structured_llm(
-    system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
-    deadline: float | None = None,
-) -> tuple[dict[str, Any] | None, str]:
+def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
+                        budget: RuntimeBudget | None = None) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
     Supports multi-key Gemini round-robin + failover, Azure OpenAI, and OpenAI API.
     Returns (parsed_json_dict_or_None, provider_used).
     """
     global _GEMINI_KEY_CURSOR
+    sleep = budget.sleep if budget is not None else time.sleep
 
-    def request_timeout() -> float:
-        return timeout_sec if deadline is None else min(timeout_sec, deadline - time.monotonic())
-
-    def wait_for_retry(seconds: float) -> bool:
-        if deadline is not None and time.monotonic() + seconds >= deadline:
-            return False
-        time.sleep(seconds)
-        return True
-
-    fallback = (None, "deterministic_extractive_fallback")
+    def read_json(req):
+        timeout = budget.timeout(timeout_sec) if budget is not None else timeout_sec
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(read_response(resp, _MAX_LLM_RESPONSE_BYTES, budget).decode("utf-8"))
 
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
@@ -123,9 +119,6 @@ def call_structured_llm(
         and _is_valid_https_endpoint(az_endpoint)
         and _SAFE_MODEL_SLUG_RE.match(az_deploy)
     ):
-        timeout = request_timeout()
-        if timeout <= 0:
-            return fallback
         url = f"{az_endpoint}/openai/deployments/{az_deploy}/chat/completions?api-version=2024-08-01-preview"
         payload = {
             "messages": [
@@ -142,14 +135,15 @@ def call_structured_llm(
                 headers={"Content-Type": "application/json", "api-key": az_key},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
+            body = read_json(req)
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
             if parsed is not None:
                 return parsed, "azure_openai"
+        except RuntimeBudgetExpired:
+            raise
         except Exception as exc:
-            _log_provider_error("azure_openai", exc)
+            _log_provider_error("azure_openai", exc, include_body=budget is None)
 
     # 2. Google Gemini Flash with multi-key round-robin & automatic 429 failover
     gemini_keys = _collect_gemini_keys()
@@ -185,11 +179,11 @@ def call_structured_llm(
                 for attempt in range(2):
                     last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
                     elapsed = time.monotonic() - last_ts
-                    if last_ts > 0 and elapsed < min_interval and not wait_for_retry(min_interval - elapsed):
-                        break
-                    timeout = request_timeout()
-                    if timeout <= 0:
-                        return fallback
+                    if last_ts > 0 and elapsed < min_interval:
+                        wait = min_interval - elapsed
+                        if budget is not None and budget.remaining() <= wait:
+                            break
+                        sleep(wait)
                     _GEMINI_KEY_LAST_TS[key_idx] = time.monotonic()
                     try:
                         req = urllib.request.Request(
@@ -201,33 +195,36 @@ def call_structured_llm(
                             },
                             method="POST",
                         )
-                        with urllib.request.urlopen(req, timeout=timeout) as resp:
-                            body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
+                        body = read_json(req)
                         content = body["candidates"][0]["content"]["parts"][0]["text"]
                         parsed = _extract_json_object(content)
                         if parsed is not None:
                             return parsed, f"google_{gemini_model.replace('-', '_')}"
                         break
                     except urllib.error.HTTPError as exc:
-                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc)
+                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
+                                            include_body=budget is None)
                         if exc.code == 429:
                             if len(gemini_keys) > 1 and key_idx != key_order[-1]:
                                 break
-                            if attempt == 0 and wait_for_retry(35):
-                                continue
-                        if exc.code == 503 and attempt == 0 and wait_for_retry(4):
+                            if attempt == 0:
+                                if budget is None or budget.remaining() > 35:
+                                    sleep(35)
+                                    continue
+                        if exc.code == 503 and attempt == 0 and (budget is None or budget.remaining() > 4):
+                            sleep(4)
                             continue
                         break
+                    except RuntimeBudgetExpired:
+                        raise
                     except Exception as exc:
-                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc)
+                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
+                                            include_body=budget is None)
                         break
 
     # 3. Direct OpenAI API (optional fallback or dual-provider Critic)
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
-        timeout = request_timeout()
-        if timeout <= 0:
-            return fallback
         raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
         openai_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "gpt-4o-mini"
         payload = {
@@ -249,13 +246,16 @@ def call_structured_llm(
                 },
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
+            body = read_json(req)
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
             if parsed is not None:
                 return parsed, f"openai_{openai_model.replace('-', '_')}"
+        except RuntimeBudgetExpired:
+            raise
         except Exception as exc:
-            _log_provider_error(f"openai({openai_model})", exc)
+            _log_provider_error(f"openai({openai_model})", exc, include_body=budget is None)
 
-    return fallback
+    if budget is not None:
+        budget.timeout(float("inf"))
+    return None, "deterministic_extractive_fallback"

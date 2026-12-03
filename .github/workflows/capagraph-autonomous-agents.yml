@@ -49,15 +49,16 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MIN_INTERVAL_SEC: "2.5"
           CAPAGRAPH_MAX_EXTRACTIONS: "85"
-          CAPAGRAPH_MAX_RUNTIME_SEC: "2100"
+          CAPAGRAPH_MAX_RUNTIME_SEC: ${{ vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
+          PYTHONUTF8: "1"
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
         run: python3 scripts/autonomous_orchestrator.py
 
-      - name: Record Daily Ecosystem Time-Series & Refresh Offline TimesFM Status
-        run: python3 scripts/record_daily_timeseries.py && python3 scripts/timesfm_forecast_worker.py
+      - name: Refresh Offline TimesFM Status
+        run: python3 scripts/timesfm_forecast_worker.py
 
       - name: Validate & Sync Verified Graph to PostgreSQL (Dry-Run or Live When DATABASE_URL Is Set)
         env:
@@ -81,11 +82,13 @@ jobs:
               git fetch origin main
               git rebase origin/main || { git rebase --abort || true; git pull --no-rebase --no-edit -X ours origin main; }
               if git push origin HEAD:main; then
-                break
+                echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+                exit 0
               fi
               sleep 3
             done
-            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "::error::Could not publish the verified knowledge graph after three attempts."
+            exit 1
           fi
 
   deploy-promoted-revision:

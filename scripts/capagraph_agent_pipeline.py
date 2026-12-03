@@ -17,6 +17,7 @@ import html
 import http.client
 import io
 import json
+import os
 import re
 import sys
 import threading
@@ -26,9 +27,9 @@ import urllib.parse
 import urllib.robotparser
 import urllib.request
 from datetime import datetime, timezone
-from functools import partial
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -40,9 +41,8 @@ from lib.doc_discovery import (  # noqa: E402
     merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
-from lib.product_evidence import (  # noqa: E402
-    binding_index, curated_document_bindings, read_products, reconcile_evidence,
-)
+from lib.product_evidence import binding_index, curated_document_bindings, read_products, reconcile_evidence  # noqa: E402
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response  # noqa: E402
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
 
 POLICY_FILE = ROOT / "config" / "vendor_registry.json"
@@ -76,22 +76,27 @@ def extract_all_catalog_urls() -> list[str]:
     return ordered
 
 
-def check_live_robots_txt(url: str, user_agent: str = "CapagraphBot/1.0") -> bool:
+def check_live_robots_txt(url: str, user_agent: str = "CapagraphBot/1.0", *,
+                          budget: RuntimeBudget | None = None) -> bool:
     from lib.safe_http import check_robots_fail_closed
 
-    return check_robots_fail_closed(url, user_agent=user_agent, timeout=6)
+    return check_robots_fail_closed(url, user_agent=user_agent, timeout=6, budget=budget)
 
 
 class OfficialSourceRedirect(urllib.request.HTTPRedirectHandler):
-    def __init__(self, source_policies: dict[str, dict[str, Any]], policy: dict[str, Any]):
+    def __init__(self, source_policies: dict[str, dict[str, Any]], policy: dict[str, Any],
+                 budget: RuntimeBudget | None = None):
         self.source_policies = source_policies
         self.policy = policy
+        self.budget = budget
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if policy_for_url(newurl, self.source_policies) != self.policy:
             raise PolicyViolationError("unregistered_redirect")
-        if not check_live_robots_txt(newurl):
+        if not check_live_robots_txt(newurl, budget=self.budget):
             raise PolicyViolationError("redirect_robots_disallowed")
+        if self.budget is not None:
+            req.timeout = self.budget.timeout(req.timeout)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -199,18 +204,20 @@ _POLITE_HOST_MIN_INTERVAL_SEC = 1.0
 _MAX_RETRY_AFTER_SEC = 15.0
 
 
-def _wait_polite_host_slot(host: str) -> None:
+def _wait_polite_host_slot(host: str, budget: RuntimeBudget) -> None:
     """Enforce polite per-host spacing so parallel workers avoid burst 429 limits."""
     with _HOST_RATE_LOCK:
         now = time.monotonic()
         prev = _HOST_LAST_REQUEST_TS.get(host, 0.0)
         wait = _POLITE_HOST_MIN_INTERVAL_SEC - (now - prev)
         if wait > 0:
+            if budget.remaining() <= wait:
+                raise RuntimeBudgetExpired()
             _HOST_LAST_REQUEST_TS[host] = prev + _POLITE_HOST_MIN_INTERVAL_SEC
         else:
             _HOST_LAST_REQUEST_TS[host] = now
     if wait > 0:
-        time.sleep(wait)
+        budget.sleep(wait)
 
 
 def _parse_retry_after_seconds(header_val: str | None) -> float:
@@ -231,13 +238,13 @@ def _parse_retry_after_seconds(header_val: str | None) -> float:
 
 
 def _fetch_single_official_source(
-    url: str, source_policies: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
+    url: str, source_policies: dict[str, dict[str, Any]], prev_hashes: dict[str, str], budget: RuntimeBudget,
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
     pol = policy_for_url(url, source_policies)
     if pol is None:
         return {"url": url, "ok": False, "access_status": "unregistered_host", "reason": "unregistered_host"}
-    if not check_live_robots_txt(url):
+    if not check_live_robots_txt(url, budget=budget):
         return {"url": url, "ok": False, "access_status": "robots_disallowed", "reason": "robots_disallowed"}
 
     try:
@@ -245,19 +252,19 @@ def _fetch_single_official_source(
             url,
             headers={"User-Agent": "CapagraphBot/1.0 (+https://capagraph.com/bot-policy)"},
         )
-        opener = urllib.request.build_opener(OfficialSourceRedirect(source_policies, pol))
+        opener = urllib.request.build_opener(OfficialSourceRedirect(source_policies, pol, budget))
         resp_data = None
         for attempt in range(2):
-            _wait_polite_host_slot(parsed.netloc)
+            _wait_polite_host_slot(parsed.netloc, budget)
             try:
-                with opener.open(req, timeout=15) as resp:
+                with opener.open(req, timeout=budget.timeout(15)) as resp:
                     ctype = resp.headers.get_content_type()
                     last_modified = resp.headers.get("Last-Modified", "")
                     is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
                     if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
                         return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
                     max_bytes = 6_000_000 if is_pdf else 3_000_000
-                    raw = resp.read(max_bytes + 1)
+                    raw = read_response(resp, max_bytes + 1, budget)
                     if len(raw) > max_bytes:
                         return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
                     if raw[:2] == b"\x1f\x8b":
@@ -268,7 +275,8 @@ def _fetch_single_official_source(
             except urllib.error.HTTPError as http_exc:
                 if http_exc.code in (429, 503) and attempt == 0:
                     delay = _parse_retry_after_seconds(http_exc.headers.get("Retry-After") if http_exc.headers else None)
-                    time.sleep(delay)
+                    http_exc.close()
+                    budget.sleep(delay)
                     continue
                 raise
         assert resp_data is not None
@@ -340,6 +348,8 @@ def _fetch_single_official_source(
     except PolicyViolationError as exc:
         return {"url": url, "ok": False, "access_status": str(exc), "reason": str(exc)}
     except (OSError, ValueError, http.client.HTTPException) as exc:
+        if not budget.remaining():
+            raise RuntimeBudgetExpired() from exc
         status_code = _classify_http_reason(exc)
         if status_code == "source_removed":
             return {"url": url, "ok": False, "access_status": "source_removed", "reason": "source_removed"}
@@ -365,17 +375,52 @@ def _fetch_single_official_source(
         return {"url": url, "ok": False, "access_status": status_code, "reason": str(exc)[:120]}
 
 
-def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
-    import os
+def _collect_until_deadline(items, work, budget: RuntimeBudget):
+    """Keep at most one task per worker pending, and collect jobs already finished."""
+    items = iter(items)
 
+    def run(item):
+        budget.timeout(float("inf"))
+        return work(item)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        active = set()
+        while budget.remaining():
+            while len(active) < 8 and budget.remaining():
+                item = next(items, None)
+                if item is None:
+                    break
+                active.add(pool.submit(run, item))
+            if not active:
+                return
+            finished, active = concurrent.futures.wait(
+                active, timeout=budget.remaining(), return_when=concurrent.futures.FIRST_COMPLETED,
+            )
+            for future in finished:
+                try:
+                    yield future.result()
+                except RuntimeBudgetExpired:
+                    pass
+        for future in concurrent.futures.as_completed(active):
+            try:
+                yield future.result()
+            except RuntimeBudgetExpired:
+                pass
+
+
+def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
+    budget = RuntimeBudget.from_environment()
     started = time.monotonic()
-    deadline = started + max(1, int(os.getenv("CAPAGRAPH_MAX_RUNTIME_SEC", "2100")))
-    discovery_deadline = min(started + 600, deadline)
+    # Reserve at least half the window for extraction and independent criticism.
+    network_window = budget.remaining()
+    watcher_budget = RuntimeBudget(started + network_window / 3)
+    discovery_budget = RuntimeBudget(started + network_window / 2)
     if max_extractions_per_run is None:
         max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "85")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     synonyms = load_capability_synonyms(ROOT)
     products = read_products(ROOT)
+    curated_urls = dict.fromkeys(url for pid, url in curated_document_bindings(ROOT) if pid in products)
     bindings = binding_index(products, ROOT)
     node_names = {node["id"]: node["name"]["en"] for node in ontology["nodes"]}
     feature_sets = {
@@ -392,15 +437,20 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         if "://" not in host and pol.get("contentUsagePolicy") != "metadata_link_only":
             vendor_hosts.setdefault(pol["vendorSlug"], set()).add(host)
     slas = {pol["vendorSlug"]: pol["freshnessSlaDays"] for pol in source_policies.values()}
-    all_urls = list(dict.fromkeys([*extract_all_catalog_urls(), *bindings]))
+    regular_urls = list(dict.fromkeys(u for u in [*extract_all_catalog_urls(), *bindings] if u not in curated_urls))
+    all_urls = [*curated_urls, *regular_urls]
 
     prev_hashes: dict[str, str] = {}
+    old_watchlist: dict[str, dict] = {}
+    watch_cursor = None
     if WATCHLIST_SNAPSHOT_FILE.exists():
         try:
             old_snap = json.loads(WATCHLIST_SNAPSHOT_FILE.read_text(encoding="utf-8"))
+            watch_cursor = old_snap.get("watchCursor")
             for s in old_snap.get("sources", []):
                 if s.get("url") and s.get("sha256"):
                     prev_hashes[s["url"]] = s["sha256"]
+                    old_watchlist[s["url"]] = s
         except Exception:
             pass
 
@@ -410,22 +460,26 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         if f.get("supportLevel") in {"full", "partial", "none"}:
             verified_nodes_by_prod.setdefault(f.get("productId", ""), set()).add(f.get("capabilityNodeId", ""))
 
-    def fetch(url: str) -> dict[str, Any]:
-        if time.monotonic() >= deadline:
-            raise TimeoutError("Watcher could not revalidate all previously bound sources within the run window.")
-        return _fetch_single_official_source(url, source_policies, prev_hashes)
-
-    print(f"[evidence] Watcher started for {len(all_urls)} URLs.", flush=True)
-    # An incomplete Watcher cannot safely replace the published evidence snapshot.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        fetched_results = list(pool.map(fetch, all_urls))
-    print(f"[evidence] Watcher finished after {time.monotonic() - started:.1f}s.", flush=True)
+    # Stage 1 & 2: Concurrent Watcher across all catalog + discovered URLs
+    if watch_cursor in regular_urls:
+        index = regular_urls.index(watch_cursor)
+        regular_urls = regular_urls[index:] + regular_urls[:index]
+    watch_order = [*curated_urls, *regular_urls]
+    print(f"[watcher] Starting {len(watch_order)} URLs ({len(curated_urls)} curated)")
+    fetched_results = list(_collect_until_deadline(
+        watch_order, partial(_fetch_single_official_source, source_policies=source_policies,
+                             prev_hashes=prev_hashes, budget=watcher_budget), watcher_budget,
+    ))
+    fetched_urls = {r["url"] for r in fetched_results}
+    watch_cursor = next((url for url in regular_urls if url not in fetched_urls), None)
+    print(f"[watcher] Finished {len(fetched_results)} URLs in {time.monotonic() - started:.1f}s")
 
     # Stage 2B: Autonomous Official Doc Discovery (1-hop same-publisher feature docs)
+    discovery_started = time.monotonic()
     existing_url_set = set(all_urls)
     discovered_candidates: list[dict[str, Any]] = []
     for res in fetched_results:
-        if time.monotonic() >= discovery_deadline:
+        if not discovery_budget.remaining():
             break
         if not res.get("ok") or not res.get("raw_html") or res.get("content_usage") == "metadata_link_only":
             continue
@@ -475,22 +529,19 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         }
         if publisher_hosts:
             sitemap_hosts[pid] = publisher_hosts
-    if sitemap_hosts and time.monotonic() < discovery_deadline:
-        def read_sitemap(host: str) -> list[tuple[str, str]]:
-            return read_publisher_sitemaps(host) if time.monotonic() < discovery_deadline else []
-
+    if sitemap_hosts and discovery_budget.remaining():
         hosts = sorted(set().union(*sitemap_hosts.values()))
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            sitemap_documents = dict(zip(hosts, pool.map(read_sitemap, hosts)))
+        def read_sitemaps(host):
+            return host, read_publisher_sitemaps(host, budget=discovery_budget)
+
+        sitemap_documents = dict(_collect_until_deadline(hosts, read_sitemaps, discovery_budget))
         for pid, hosts in sorted(sitemap_hosts.items()):
-            if time.monotonic() >= discovery_deadline:
-                break
             verified_set = verified_nodes_by_prod.get(pid, set())
             unverified_nodes = {
                 nid: fname for nid, fname in feature_sets[pid].items() if nid not in verified_set
             } or feature_sets[pid]
             for item in rank_sitemap_documents(
-                [doc for host in sorted(hosts) for doc in sitemap_documents[host]],
+                [doc for host in sorted(hosts) for doc in sitemap_documents.get(host, [])],
                 products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), existing_url_set,
                 limit=8,
             ):
@@ -502,8 +553,9 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     }
     current_evidence_sources = {
         (pid, url) for fact in previous.get("facts", [])
-        if (pid := fact.get("productId")) is not None and (url := fact.get("officialSourceUrl")) in readable_digests
-        and bindings.get(url) == {pid} and fact.get("sourceSha256") == readable_digests[url]
+        if (pid := fact.get("productId")) is not None and (url := fact.get("officialSourceUrl"))
+        and bindings.get(url) == {pid}
+        and (url not in fetched_urls or fact.get("sourceSha256") == readable_digests.get(url))
         and fact.get("capabilityNodeId") in feature_sets.get(pid, {})
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
@@ -513,21 +565,37 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     )
     bindings = binding_index(products, ROOT)
     newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
-    if newly_discovered_urls and time.monotonic() < discovery_deadline:
-        def fetch_discovered(url: str) -> dict[str, Any] | None:
-            if time.monotonic() >= discovery_deadline:
-                return None
-            return _fetch_single_official_source(url, source_policies, prev_hashes)
-
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            for result in pool.map(fetch_discovered, newly_discovered_urls):
-                if result is not None:
-                    all_urls.append(result["url"])
-                    fetched_results.append(result)
+    if newly_discovered_urls:
+        all_urls.extend(newly_discovered_urls)
+        fetched_results.extend(_collect_until_deadline(
+            newly_discovered_urls, partial(_fetch_single_official_source, source_policies=source_policies,
+                                           prev_hashes=prev_hashes, budget=discovery_budget), discovery_budget,
+        ))
+    print(f"[discovery] Finished in {time.monotonic() - discovery_started:.1f}s")
 
     # Sort deterministically by URL order
     url_order = {u: i for i, u in enumerate(all_urls)}
     fetched_results.sort(key=lambda r: url_order.get(r["url"], 9999))
+
+    result_by_url = {r["url"]: r for r in fetched_results}
+    deferred_sources = {
+        url: policy
+        for url in bindings if url not in result_by_url
+        and (policy := policy_for_url(url, source_policies)) is not None
+    }
+    extraction_started = time.monotonic()
+    print(f"[extraction] Starting with {budget.remaining():.1f}s remaining")
+    snapshot, quarantined_items = reconcile_evidence(
+        previous, fetched_results, bindings, products, feature_sets, node_names, slas,
+        datetime.now(timezone.utc), max_extractions_per_run,
+        partial(call_structured_llm, budget=budget), copyright_similarity_guard,
+        budget=budget, curated_urls=curated_urls, deferred_sources=deferred_sources,
+    )
+    staged_facts = VERIFIED_FACTS_FILE.with_suffix(".tmp")
+    staged_facts.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    staged_facts.replace(VERIFIED_FACTS_FILE)
+    print(f"[extraction] Saved {snapshot['totalVerifiedFacts']} verified facts in "
+          f"{time.monotonic() - extraction_started:.1f}s (budget exhausted: {not budget.remaining()})")
 
     watchlist_sources = []
     for res in fetched_results:
@@ -544,6 +612,9 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             }
         )
 
+    retained_watchlist = [
+        old_watchlist[url] for url in all_urls if url not in result_by_url and url in old_watchlist
+    ]
     WATCHLIST_SNAPSHOT_FILE.write_text(
         json.dumps(
             {
@@ -551,7 +622,8 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
                 "total_watched_urls": len(all_urls),
                 "reachable_verified_urls": len(watchlist_sources),
                 "detected_changes_count": sum(1 for r in watchlist_sources if r["changed_since_last_run"]),
-                "sources": watchlist_sources,
+                "sources": watchlist_sources + retained_watchlist,
+                "watchCursor": watch_cursor,
             },
             ensure_ascii=False,
             indent=2,
@@ -559,7 +631,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         encoding="utf-8",
     )
 
-    result_by_url = {r["url"]: r for r in fetched_results}
+    previous_status = json.loads(SOURCE_STATUS_FILE.read_text(encoding="utf-8")).get("products", {}) if SOURCE_STATUS_FILE.exists() else {}
     evidence_urls_by_product: dict[str, list[str]] = {}
     for url, product_ids in bindings.items():
         if len(product_ids) == 1:
@@ -570,6 +642,9 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     for pid, prod in sorted(products.items()):
         sources = dict.fromkeys([*prod["sources"], *evidence_urls_by_product.get(pid, [])])
         matched = [result_by_url[u] for u in sources if u in result_by_url]
+        if not matched and previous_status.get(pid, {}).get("officialUrl") in sources:
+            product_source_status[pid] = previous_status[pid]
+            continue
         ok_res = next((r for r in matched if r.get("access_status") == "ok"), None)
         res = ok_res or (matched[0] if matched else {})
         primary_url = res.get("url") or next(iter(sources), "")
@@ -581,7 +656,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             "pdfModDate": res.get("pdf_mod_date", ""),
             "extractedChars": len(res.get("cleaned_text", "")),
             "reason": res.get("reason", ""),
-            "checkedAt": res.get("checked_at", datetime.now(timezone.utc).isoformat()),
+            "checkedAt": res.get("checked_at", datetime.now(timezone.utc).isoformat() if matched else ""),
         }
     SOURCE_STATUS_FILE.write_text(
         json.dumps(
@@ -601,16 +676,6 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         + "\n",
         encoding="utf-8",
     )
-
-    remaining = max(0, round(deadline - time.monotonic()))
-    print(f"[evidence] Extractor and Critic started with {remaining}s remaining.", flush=True)
-    snapshot, quarantined_items = reconcile_evidence(
-        previous, fetched_results, bindings, products, feature_sets, node_names, slas,
-        datetime.now(timezone.utc), max_extractions_per_run,
-        partial(call_structured_llm, deadline=deadline), copyright_similarity_guard,
-        deadline=deadline, priority_urls={url for _, url in curated_document_bindings(ROOT)},
-    )
-    VERIFIED_FACTS_FILE.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     QUARANTINE_FILE.write_text(
         json.dumps(

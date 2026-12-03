@@ -13,6 +13,7 @@ import urllib.robotparser
 import urllib.error
 import xml.etree.ElementTree as ET
 
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired
 from lib.safe_http import SafeHttpViolationError, safe_urlopen_bytes
 from datetime import datetime, timezone
 from pathlib import Path
@@ -176,14 +177,18 @@ def _sitemap_locations(raw: bytes) -> tuple[str, list[str]]:
     return kind, [entry.text.strip() for entry in root.findall(f"./{{*}}{child}/{{*}}loc") if entry.text]
 
 
-def read_publisher_sitemaps(host: str) -> list[tuple[str, str]]:
+def read_publisher_sitemaps(host: str, budget: RuntimeBudget | None = None) -> list[tuple[str, str]]:
     """Read a bounded set of publisher-declared public sitemaps from a single registered host."""
     robots_url = f"https://{host}/robots.txt"
     headers = {"User-Agent": f"{WATCHER_AGENT} (+https://capagraph.com/bot-policy)"}
 
     def read(url: str, limit: int) -> bytes:
         try:
-            return safe_urlopen_bytes(url, allowed_hosts={host}, headers=headers, timeout=5, max_bytes=limit)
+            return safe_urlopen_bytes(
+                url, allowed_hosts={host}, headers=headers, timeout=5, max_bytes=limit, budget=budget,
+            )
+        except RuntimeBudgetExpired:
+            return b""
         except (SafeHttpViolationError, urllib.error.URLError, OSError, ValueError):
             return b""
 

@@ -6,14 +6,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from capagraph_agent_pipeline import OfficialSourceRedirect, PolicyViolationError  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
     DEVICE_ISOLATION, DOCUMENT_BUDGET, INTERACTIVE_SHELL, MOBILE_THREAT_DEFENSE, PILOTS,
     RETIRED_DEVICE_NODE, RETIRED_RESPONSE_NODE, WORKSTATION_EDR, evidence_record,
-    extract_verified_facts, reconcile_evidence, verify_pilot,
+    curated_document_bindings, extract_verified_facts, reconcile_evidence, verify_pilot,
 )
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired  # noqa: E402
 
 
 class ProductEvidenceTests(unittest.TestCase):
@@ -281,60 +283,94 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
 
-    def test_deadline_publishes_completed_curated_review_and_retries_waiting_docs(self):
-        ordinary = self.url + "/a-ordinary"
-        curated = self.url + "/z-datasheet.pdf"
-        targets = [{**self.target(), "url": url} for url in (ordinary, curated)]
-        products = {self.product_id: {"id": self.product_id, "name": "Product Enterprise"}}
-        bindings = {target["url"]: {self.product_id} for target in targets}
-        nodes = {self.node_id: "External shared channels"}
-        visited = []
+    def test_curated_datasheets_precede_catalog_and_discovered_urls(self):
+        pdfs = [f"{self.url}/z-curated.pdf", f"{self.url}/y-curated.pdf"]
+        catalog = f"{self.url}/a-catalog"
+        discovered = f"{self.url}/b-discovered"
+        targets = [self.target(url=url) for url in [catalog, discovered, *reversed(pdfs)]]
+        products = {self.product_id: {"id": self.product_id, "name": "Product Enterprise", "sources": [catalog]}}
+        selected = []
 
-        def review(_, payload):
-            doc = json.loads(payload)
-            if "url" in doc:
-                visited.append(doc["url"])
-                return {"facts": [self.claim()]}, "model"
-            return {"approved": [0]}, "model"
+        def call(_, payload):
+            selected.append(json.loads(payload)["url"])
+            return {"facts": []}, "model"
 
-        def run(previous, deadline=None):
-            return reconcile_evidence(
-                previous, targets, bindings, products, {self.product_id: nodes}, nodes,
-                {"vendor": 7}, self.now, 2, review, lambda *_: True,
-                deadline=deadline, priority_urls={curated},
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            (root / "config" / "curated_datasheets.json").write_text(
+                json.dumps({"products": {self.product_id: pdfs}}), encoding="utf-8",
             )
+            curated = [url for _, url in curated_document_bindings(root)]
+        reconcile_evidence(
+            {}, targets, {target["url"]: {self.product_id} for target in targets}, products,
+            {self.product_id: {self.node_id: "External shared channels"}}, {},
+            {"vendor": 7}, self.now, 3, call, lambda *_: True, curated_urls=curated,
+        )
+        self.assertEqual(selected, [*pdfs, catalog])
 
-        with patch("lib.product_evidence.time.monotonic", side_effect=[0, 10]):
-            result, quarantine = run({}, deadline=10)
+    def test_budget_expiry_keeps_completed_facts_and_leaves_interrupted_source_unchecked(self):
+        urls = [f"{self.url}/{suffix}" for suffix in ("a", "b", "c")]
+        targets = [self.target(url=url) for url in urls]
+        selected = []
+        clock = 0.0
+        policy = {"vendorSlug": "vendor", "contentUsagePolicy": "verified"}
+        old_fact = self.certified(verifiedAt=(self.now - timedelta(days=1)).isoformat())
+
+        def call(_, payload):
+            nonlocal clock
+            if budget is not None:
+                budget.timeout(45)
+            data = json.loads(payload)
+            if "candidates" in data:
+                selected.append("critic")
+                return {"approved": [0]}, "model"
+            selected.append(data["url"])
+            if budget is not None and data["url"] == urls[1]:
+                clock = budget.deadline
+            return {"facts": [self.claim()]}, "model"
+
+        with patch("lib.runtime_budget.time.monotonic", side_effect=lambda: clock):
+            budget = RuntimeBudget(10)
+            result, quarantine = reconcile_evidence(
+                old_fact, targets, {url: {self.product_id} for url in [self.url, *urls]},
+                {self.product_id: {"id": self.product_id, "name": "Product Enterprise"}},
+                {self.product_id: {self.node_id: "External shared channels"}}, {},
+                {"vendor": 7}, self.now, 3, call, lambda *_: True, budget=budget,
+                deferred_sources={self.url: policy},
+            )
+        self.assertEqual(selected, [urls[0], "critic", urls[1]])
         self.assertEqual(quarantine, [])
-        self.assertEqual(visited, [curated])
-        self.assertEqual(set(result["sourceChecks"]), {curated})
-        self.assertEqual([fact["officialSourceUrl"] for fact in result["facts"]], [curated])
+        self.assertEqual(result["newlyPromotedInLastRun"], 1)
+        self.assertEqual(result["facts"][0], old_fact["facts"][0])
+        self.assertEqual(set(result["sourceChecks"]), {urls[0]})
 
-        resumed, _ = run(result)
-        self.assertEqual(visited, [curated, ordinary])
-        self.assertEqual({fact["officialSourceUrl"] for fact in resumed["facts"]}, {curated, ordinary})
+        budget = None
+        resumed, _ = reconcile_evidence(
+            result, targets, {url: {self.product_id} for url in [self.url, *urls]},
+            {self.product_id: {"id": self.product_id, "name": "Product Enterprise"}},
+            {self.product_id: {self.node_id: "External shared channels"}}, {},
+            {"vendor": 7}, self.now, 3, call, lambda *_: True, deferred_sources={self.url: policy},
+        )
+        self.assertEqual(selected[3:], [urls[1], "critic", urls[2], "critic"])
+        self.assertEqual(set(resumed["sourceChecks"]), set(urls))
 
-    def test_gemini_does_not_back_off_past_the_run_deadline(self):
-        from io import BytesIO
-        from urllib.error import HTTPError
-        from lib import llm_router
+    def test_gemini_rate_limit_does_not_sleep_past_remaining_budget(self):
+        from lib.llm_router import call_structured_llm
 
-        env = {"GEMINI_API_KEY": "fake-test-key", "GEMINI_MODEL": "gemini-test"}
-        throttled = HTTPError("https://example.org", 429, "quota", {}, BytesIO())
-        with (
-            throttled,
-            patch.dict("os.environ", env, clear=True),
-            patch.object(llm_router, "_GEMINI_KEY_LAST_TS", {}),
-            patch.object(llm_router.time, "monotonic", return_value=100),
-            patch.object(llm_router.time, "sleep") as sleep,
-            patch.object(llm_router.urllib.request, "urlopen", side_effect=throttled) as request,
-        ):
-            result, _ = llm_router.call_structured_llm("system", "prompt", deadline=110)
-        self.assertIsNone(result)
-        self.assertEqual(request.call_count, 1)
-        self.assertEqual(request.call_args.kwargs["timeout"], 10)
-        sleep.assert_not_called()
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "test", "GEMINI_MODEL": "example"}, clear=True), \
+                patch("lib.llm_router._GEMINI_KEY_LAST_TS", {}), \
+                patch("lib.runtime_budget.time.monotonic", return_value=100), \
+                patch("lib.runtime_budget.time.sleep") as sleep, \
+                patch("lib.llm_router.urllib.request.urlopen",
+                      side_effect=HTTPError("https://example.com", 429, "limited", {}, None)) as fetch:
+            self.assertIsNone(call_structured_llm("system", "user", budget=RuntimeBudget(120))[0])
+            fetch.assert_called_once()
+            self.assertEqual(fetch.call_args.kwargs["timeout"], 20)
+            sleep.assert_not_called()
+            with self.assertRaises(RuntimeBudgetExpired):
+                call_structured_llm("system", "user", budget=RuntimeBudget(100))
+            fetch.assert_called_once()
 
     def test_discovery_ranking_keeps_current_verified_sources(self):
         from lib.doc_discovery import merge_discovered_sources

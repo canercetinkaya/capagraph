@@ -21,6 +21,8 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response
+
 
 class SafeHttpViolationError(RuntimeError):
     pass
@@ -58,13 +60,18 @@ def assert_public_https_url(url: str, allowed_hosts: set[str] | None = None) -> 
 
 
 class SafeHttpsRedirectHandler(urllib.request.HTTPRedirectHandler):
-    def __init__(self, allowed_hosts: set[str] | None = None):
+    def __init__(self, allowed_hosts: set[str] | None = None, budget: RuntimeBudget | None = None):
         super().__init__()
         self.allowed_hosts = allowed_hosts
+        self.budget = budget
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         resolved = urllib.parse.urljoin(req.full_url, newurl)
+        if self.budget is not None:
+            self.budget.timeout(req.timeout)
         assert_public_https_url(resolved, self.allowed_hosts)
+        if self.budget is not None:
+            req.timeout = self.budget.timeout(req.timeout)
         return super().redirect_request(req, fp, code, msg, headers, resolved)
 
 
@@ -75,12 +82,15 @@ def safe_urlopen_bytes(
     headers: dict[str, str] | None = None,
     timeout: int = 15,
     max_bytes: int = 5_000_000,
+    budget: RuntimeBudget | None = None,
 ) -> bytes:
+    if budget is not None:
+        budget.timeout(timeout)
     assert_public_https_url(url, allowed_hosts)
-    opener = urllib.request.build_opener(SafeHttpsRedirectHandler(allowed_hosts))
+    opener = urllib.request.build_opener(SafeHttpsRedirectHandler(allowed_hosts, budget))
     req = urllib.request.Request(url, headers=headers or {})
-    with opener.open(req, timeout=timeout) as resp:
-        data = resp.read(max_bytes + 1)
+    with opener.open(req, timeout=budget.timeout(timeout) if budget is not None else timeout) as resp:
+        data = read_response(resp, max_bytes + 1, budget)
     if len(data) > max_bytes:
         raise SafeHttpViolationError(f"Response from {url} exceeded {max_bytes} bytes cap")
     return data
@@ -92,7 +102,10 @@ def check_robots_fail_closed(
     allowed_hosts: set[str] | None = None,
     user_agent: str = "CapagraphBot/1.0",
     timeout: int = 8,
+    budget: RuntimeBudget | None = None,
 ) -> bool:
+    if budget is not None:
+        budget.timeout(timeout)
     parsed = assert_public_https_url(url, allowed_hosts)
     robots_url = f"https://{parsed.netloc}/robots.txt"
     rp = urllib.robotparser.RobotFileParser()
@@ -103,12 +116,17 @@ def check_robots_fail_closed(
             headers={"User-Agent": user_agent},
             timeout=timeout,
             max_bytes=512_000,
+            budget=budget,
         )
         rp.parse(raw.decode("utf-8", errors="replace").splitlines())
         return rp.can_fetch(user_agent, url)
     except urllib.error.HTTPError as exc:
         return exc.code in (404, 410)
+    except RuntimeBudgetExpired:
+        raise
     except Exception:
+        if budget is not None:
+            budget.timeout(timeout)
         return False
 
 

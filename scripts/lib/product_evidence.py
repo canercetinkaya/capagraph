@@ -5,11 +5,12 @@ import json
 import re
 import urllib.parse
 import subprocess
-import time
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
+
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired
 
 DISPOSITION = "backup_archiving_ediscovery.archiving_ediscovery_audit.records_disposition_review"
 SHARED_CHANNELS = "collaboration_meetings.messaging_channels.external_b2b_shared_channels"
@@ -1423,21 +1424,31 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
 def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, set[str]],
                        products: dict[str, dict], feature_sets: dict[str, dict[str, str]],
                        node_names: dict[str, str], slas: dict[str, int], now: datetime, limit: int, call: Callable,
-                       copyright_guard: Callable, *, deadline: float | None = None,
-                       priority_urls: set[str] | None = None) -> tuple[dict, list[dict]]:
+                       copyright_guard: Callable, *, budget: RuntimeBudget | None = None,
+                       curated_urls: Iterable[str] = (),
+                       deferred_sources: dict[str, dict] | None = None) -> tuple[dict, list[dict]]:
     """Retain only current evidence and retry unresolved source versions in bounded batches."""
     prior = previous if previous.get("schemaVersion") == 2 else {}
     sources = {target["url"]: target for target in targets}
-    checks = {}
+    deferred_sources = deferred_sources or {}
+    checks = {url: check for url, check in prior.get("sourceChecks", {}).items()
+              if url in deferred_sources and url not in sources and len(bindings.get(url, ())) == 1}
     facts = {}
     quarantined = []
     for f in prior.get("facts", []):
         product_id, url, node_id = (f.get(k) for k in ("productId", "officialSourceUrl", "capabilityNodeId"))
         if node_id in {RETIRED_RESPONSE_NODE, RETIRED_DEVICE_NODE}:
             continue
-        target = sources.get(url, {})
+        target = sources.get(url)
         product_ids = bindings.get(url, set())
-        if product_id not in product_ids or not target.get("ok") or f.get("sourceSha256") != target.get("sha256"):
+        if product_id not in product_ids:
+            continue
+        if target is None:
+            policy = deferred_sources.get(url, {})
+            if not policy:
+                continue
+            target = {"content_usage": policy.get("contentUsagePolicy"), "vendor": policy.get("vendorSlug")}
+        elif not target.get("ok") or f.get("sourceSha256") != target.get("sha256"):
             continue
         if target.get("content_usage") == "metadata_link_only" or (url not in PILOTS and url not in MULTI_PILOTS and len(product_ids) != 1):
             continue
@@ -1500,9 +1511,11 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if target.get("access_status") != "js_only" and target.get("cleaned_text") and needs_review:
             pending.append((old.get("attemptedAt", ""), url, product_id, target))
 
-    priority_urls = priority_urls or set()
-    priority = sorted(item for item in pending if item[1] in priority_urls)
-    ordered = sorted(item for item in pending if item[1] not in priority_urls)
+    curated_rank = {url: rank for rank, url in enumerate(curated_urls)}
+    curated_batch = sorted((item for item in pending if item[1] in curated_rank),
+                           key=lambda item: curated_rank[item[1]])
+    ordered = sorted(item for item in pending if item[1] not in curated_rank)
+    remaining_limit = max(0, limit - len(curated_batch))
     verified_nodes_by_product: dict[str, set[str]] = defaultdict(set)
     for prod_id, nid, _ in facts:
         verified_nodes_by_product[prod_id].add(nid)
@@ -1517,7 +1530,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         current = coverage_candidates.get(product_id)
         if current is None or (url in catalog_sources[product_id] and current[1] not in catalog_sources[product_id]):
             coverage_candidates[product_id] = item
-    coverage_batch = sorted(coverage_candidates.values())[:(limit + 1) // 2]
+    coverage_batch = sorted(coverage_candidates.values())[:(remaining_limit + 1) // 2]
     selected_urls = {item[1] for item in coverage_batch}
 
     # Gap-first round-robin scheduling for remaining pending docs:
@@ -1546,12 +1559,11 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             break
         round_idx += 1
 
-    ordered = priority + coverage_batch + gap_batch
+    ordered = curated_batch + coverage_batch + gap_batch
 
     provider_used = None
     for _, url, product_id, target in ordered[:limit]:
-        if deadline is not None and time.monotonic() >= deadline:
-            print("[evidence] Extraction budget reached. Saving verified claims for this run.", flush=True)
+        if budget is not None and not budget.remaining():
             break
         rule_nodes = {r[1] for r in MULTI_PILOTS.get(url, ()) if r[0] == product_id}
         all_nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
@@ -1566,7 +1578,12 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             nodes = {node_id: node_names[node_id]} if node_id in node_names else {}
         if not nodes:
             continue
-        records, provider, counts, reviewed_nodes = extract_verified_facts(target, products[product_id], nodes, call, copyright_guard)
+        try:
+            records, provider, counts, reviewed_nodes = extract_verified_facts(
+                target, products[product_id], nodes, call, copyright_guard,
+            )
+        except RuntimeBudgetExpired:
+            break
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
         if provider is None:
             quarantined.append({"productId": product_id, "officialSourceUrl": url, "reason": "extractor-or-critic-unavailable"})
