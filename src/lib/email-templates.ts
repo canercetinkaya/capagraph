@@ -55,10 +55,19 @@ function wrapCapagraphEmailLayout(opts: {
             <td style="padding:18px 26px;background-color:#0F172A;color:#FFFFFF;border-radius:10px 10px 0 0;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td style="font-size:18px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;">
-                    Capagraph
+                  <td style="vertical-align:middle;">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="padding-right:10px;vertical-align:middle;">
+                          <img src="https://capagraph.com/logo-email.png" width="28" height="28" alt="Capagraph" style="display:block;border:0;border-radius:6px;" />
+                        </td>
+                        <td style="vertical-align:middle;font-size:18px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;">
+                          Capagraph
+                        </td>
+                      </tr>
+                    </table>
                   </td>
-                  <td align="right" style="font-size:12px;font-weight:600;color:#93C5FD;">
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:600;color:#93C5FD;">
                     ${escapeHtml(badge)}
                   </td>
                 </tr>
@@ -77,9 +86,19 @@ function wrapCapagraphEmailLayout(opts: {
 
           <tr>
             <td style="padding:16px 26px;background-color:#F8FAFC;border-top:1px solid #E2E8F0;font-size:12px;line-height:1.55;color:#475569;border-radius:0 0 10px 10px;">
-              <p style="margin:0 0 6px 0;">${escapeHtml(footerNote)}</p>
-              <p style="margin:0;color:#64748B;">
-                Capagraph · capagraph.com${
+              <p style="margin:0 0 8px 0;">${escapeHtml(footerNote)}</p>
+              <p style="margin:0 0 8px 0;font-size:11px;line-height:1.5;color:#64748B;">
+                ${
+                  isTr
+                    ? "Bağımsız teknik referans platformudur. Microsoft, Microsoft 365 ve anılan tüm ürün/marka adları ilgili hak sahiplerinin tescilli ticari markalarıdır. TCO, RFP ve özet içerikler bilgilendirme amaçlıdır; bağlayıcı fiyat teklifi veya mali/hukuki danışmanlık değildir."
+                    : "Independent technical reference platform. Microsoft, Microsoft 365, and all referenced product/vendor names are trademarks of their respective owners. TCO, RFP, and digest outputs are informational only — not binding quotes or legal/financial advice."
+                }
+              </p>
+              <p style="margin:0;font-size:11px;color:#64748B;">
+                Capagraph · <a href="mailto:hello@capagraph.com" style="color:#475569;text-decoration:none;">hello@capagraph.com</a>
+                &nbsp;|&nbsp; <a href="https://capagraph.com/privacy" style="color:#475569;text-decoration:underline;">${isTr ? "Gizlilik & KVKK" : "Privacy & GDPR"}</a>
+                &nbsp;|&nbsp; <a href="https://capagraph.com/terms" style="color:#475569;text-decoration:underline;">${isTr ? "Kullanım Koşulları" : "Terms"}</a>
+                &nbsp;|&nbsp; <a href="https://capagraph.com/legal" style="color:#475569;text-decoration:underline;">${isTr ? "Marka & Yasal" : "Legal"}</a>${
                   unsubscribeUrl
                     ? ` &nbsp;|&nbsp; <a href="${escapeHtml(
                         safeEmailHref(unsubscribeUrl)
