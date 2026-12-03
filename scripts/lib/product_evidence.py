@@ -42,7 +42,7 @@ MOBILE_THREAT_DEFENSE = "endpoint_security.edr_xdr_hunting.mobile_threat_defense
 RETIRED_RESPONSE_NODE = "endpoint_security.edr_xdr_hunting.live_remote_response_shell"
 RETIRED_DEVICE_NODE = "endpoint_security.edr_xdr_hunting.cross_os_linux_mobile_edr"
 ENDPOINT_RESPONSE_SCOPE = 3
-EXTRACTION_VERSION = 4
+EXTRACTION_VERSION = 5
 DOCUMENT_BUDGET = 24000
 
 # These validation rules are run on every successful fetch. The published snapshot is generated.
@@ -1315,8 +1315,8 @@ def verify_multi_pilots(target: dict, copyright_guard: Callable) -> list[tuple[t
     return out
 
 
-def evidence_passages(source: str, feature_names: list[str]) -> list[tuple[int, str]]:
-    """Select contiguous passages, keeping the introduction and ranking the remaining text."""
+def evidence_passages(source: str, feature_names: list[str], product_name: str) -> list[tuple[int, str]]:
+    """Keep exact source passages covering the edition and different atomic features."""
     if len(source) <= DOCUMENT_BUDGET:
         return [(0, source)]
 
@@ -1324,21 +1324,42 @@ def evidence_passages(source: str, feature_names: list[str]) -> list[tuple[int, 
 
     feature_terms = [_tokenize(name) for name in feature_names]
     lead_terms = _tokenize(source[:2200])
-    lead_hits = max((len(lead_terms & f) for f in feature_terms), default=0)
-    # Trim nav-heavy mega-menus at the top of enterprise sites while staying strictly <= DOCUMENT_BUDGET.
-    lead, max_extra = (2200, 5) if lead_hits >= 2 else (900, 6)
+    lead = 2200 if max((len(lead_terms & terms) for terms in feature_terms), default=0) >= 2 else 900
     size, stride = 1500, 1150
+    max_extra = (DOCUMENT_BUDGET - lead) // size
+
+    # The trailing product words often identify the edition in a multi-product guide.
+    edition_words = re.findall(r"[A-Za-z0-9]+", product_name.split("(", 1)[0])[-2:]
+    edition_pattern = (
+        re.compile(r"\b" + r"\W+".join(map(re.escape, edition_words)) + r"\b", re.I)
+        if edition_words else None
+    )
     candidates = []
-    for start in range(max(0, lead - 250), len(source), stride):
+    for start in range(lead - 250, len(source), stride):
         passage = source[start:start + size]
         terms = _tokenize(passage)
         matches = [len(terms & feature) for feature in feature_terms]
-        score = (max(matches, default=0), sum(match >= 2 for match in matches))
-        candidates.append((score, start, passage))
+        edition_match = bool(edition_pattern and edition_pattern.search(passage))
+        strongest_match = max(matches, default=0)
+        if edition_match or strongest_match >= 2:
+            candidates.append((start, passage, matches, strongest_match, edition_match))
 
     chosen = [(0, source[:lead])]
-    for _, start, passage in sorted(candidates, key=lambda item: (-item[0][0], -item[0][1], item[1]))[:max_extra]:
+    lead_terms = _tokenize(source[:lead])
+    covered = [len(lead_terms & feature) for feature in feature_terms]
+
+    def rank(candidate):
+        # Keep an edition passage first, then favor features missing from earlier windows.
+        start, _, matches, strongest_match, edition_match = candidate
+        gain = sum(max(0, hits - max(1, previous)) for hits, previous in zip(matches, covered))
+        return (len(chosen) == 1 and edition_match, gain, strongest_match, -start)
+
+    while candidates and len(chosen) <= max_extra:
+        candidate = max(candidates, key=rank)
+        candidates.remove(candidate)
+        start, passage, matches, _, _ = candidate
         chosen.append((start, passage))
+        covered = [max(previous, hits) for previous, hits in zip(covered, matches)]
     return sorted(chosen)
 
 
@@ -1404,7 +1425,7 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         return [], "not-applicable", {}, set()
     source = target["cleaned_text"]
     enriched_nodes = {nid: format_vendor_neutral_feature(nid, fname) for nid, fname in nodes.items()}
-    passages = evidence_passages(source, list(enriched_nodes.values()))
+    passages = evidence_passages(source, list(enriched_nodes.values()), product["name"])
     pilot = PILOTS.get(target["url"])
     levels = LEVELS | ({"related"} if pilot else set())
     payload = {"product": product["name"], "url": target["url"], "atomicFeatures": enriched_nodes,
