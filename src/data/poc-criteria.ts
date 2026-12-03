@@ -302,4 +302,339 @@ export const POC_CRITERIA_BY_ONTOLOGY: Record<string, PocCriterionSpec> = {
       en: "Sensitive prompt/file submission to public GenAI tools is blocked while approved corporate AI tools operate per policy.",
     },
   },
+
+  // =========================================================================
+  // Vertical #2: Enterprise EDR / XDR (Defender P2 · CrowdStrike · SentinelOne)
+  // =========================================================================
+  "endpoint_security.epp_prevention.ngav_malware_prevention": {
+    ontologyId: "endpoint_security.epp_prevention.ngav_malware_prevention",
+    scopeAxes: {
+      tr: "OS: Windows, macOS, Linux · Modlar: İmzasız ML tespiti, dosya-dışı (fileless) bellek enjeksiyonu & fidye yazılımı (ransomware) önleme · Çevrimdışı koruma",
+      en: "OS: Windows, macOS, Linux · Modes: Signatureless ML, fileless memory-injection & ransomware prevention · Offline protection",
+    },
+    packageCheck: {
+      tr: "M365 E3 (Defender P1) / E5 (Defender P2) veya 3. parti NGAV/EPP ana modülü — çevrimdışı ML motorunun temel pakette olup olmadığı doğrulanmalıdır",
+      en: "M365 E3 (Defender P1) / E5 (Defender P2) or 3rd-party base NGAV/EPP module — verify offline ML engine inclusion",
+    },
+    pocTest: {
+      tr: "İzole test cihazında zararsız EICAR + davranışsal PowerShell/fidye yazılımı simülatörü (Atomic Red Team) çalıştırıp önleme ve karantina hızını ölç.",
+      en: "Run EICAR plus a safe behavioral PowerShell/ransomware simulator (Atomic Red Team) on an isolated endpoint and measure block/quarantine speed.",
+    },
+    acceptanceMetric: {
+      tr: "Simüle zararlı yürütme şifreleme başlamadan engellenmeli, dosya karantinaya alınmalı ve olay konsolda süreç ağacıyla görünmelidir.",
+      en: "Simulated malicious execution is blocked before encryption begins, quarantined automatically, and logged with full process tree.",
+    },
+  },
+  "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline": {
+    ontologyId: "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+    scopeAxes: {
+      tr: "Telemetri: Süreç ağacı, ağ bağlantıları, kayıt defteri & komut satırı kaydı · Saklama süresi: 30 / 90 / 180 gün · MITRE ATT&CK eşlemesi",
+      en: "Telemetry: Process tree, network sockets, registry & command-line logs · Retention: 30 / 90 / 180 days · MITRE ATT&CK mapping",
+    },
+    packageCheck: {
+      tr: "M365 E5 (Defender for Endpoint P2) veya 3. parti EDR/Insight modülü — varsayılan telemetri saklama gün sayısı lisans kademesine göre değişir",
+      en: "M365 E5 (Defender for Endpoint P2) or 3rd-party EDR/Insight module — verify default telemetry retention days in base SKU",
+    },
+    pocTest: {
+      tr: "Çok adımlı saldırı zinciri (kimlik bilgisi dökümü + yanal hareket testi) simüle et; analistin 5 dk içinde kök nedeni zaman çizelgesinden çıkarabildiğini doğrula.",
+      en: "Simulate a multi-stage chain (credential access + lateral movement test) and verify an analyst can trace root cause in the timeline within 5 min.",
+    },
+    acceptanceMetric: {
+      tr: "Tüm alt süreçler, kullanıcı bağlamı ve MITRE teknik kimlikleri tek zaman çizelgesinde korele edilmeli ve KQL/avcılık sorgusuyla aranabilmelidir.",
+      en: "All child processes, user context, and MITRE technique IDs correlate in one timeline and remain searchable via hunting queries.",
+    },
+  },
+  "endpoint_security.edr_xdr_hunting.device_network_isolation": {
+    ontologyId: "endpoint_security.edr_xdr_hunting.device_network_isolation",
+    scopeAxes: {
+      tr: "Müdahale: Tek tıkla ağ izolasyonu (containment) · İstisna: Yönetim konsolu & seçili SOC erişimi açık kalmalı · Otomatik playbook tetikleme",
+      en: "Response: One-click network containment · Exception: Management console & SOC access stay reachable · Automated playbook trigger",
+    },
+    packageCheck: {
+      tr: "M365 E5 (Defender P2) veya 3. parti EDR müdahale modülü — Windows/macOS/Linux izolasyon desteği ayrı ayrı kontrol edilmelidir",
+      en: "M365 E5 (Defender P2) or 3rd-party EDR response module — verify containment parity across Windows, macOS, and Linux",
+    },
+    pocTest: {
+      tr: "Test cihazını konsoldan ağ izolasyonuna al; dış internet ve yerel SMB/RDP erişiminin kesildiğini, ardından tek tıkla normale döndüğünü doğrula.",
+      en: "Contain a test host from the console; confirm external web and lateral SMB/RDP drop immediately while console access remains, then lift isolation.",
+    },
+    acceptanceMetric: {
+      tr: "İzolasyon 60 saniye içinde uygulanmalı, yalnızca yönetim kanalı açık kalmalı ve izolasyon kaldırıldığında ağ 60 saniyede geri gelmelidir.",
+      en: "Containment enforces within 60 seconds keeping only management traffic alive, and restores cleanly within 60 seconds upon release.",
+    },
+  },
+  "endpoint_security.edr_xdr_hunting.server_edr": {
+    ontologyId: "endpoint_security.edr_xdr_hunting.server_edr",
+    scopeAxes: {
+      tr: "Sunucu OS: Windows Server 2016/2019/2022/2025 & Linux (RHEL, Ubuntu, SLES) · Yeniden başlatmasız kurulum & düşük CPU ayak izi",
+      en: "Server OS: Windows Server 2016–2025 & Linux (RHEL, Ubuntu, SLES) · Rebootless install & low CPU footprint",
+    },
+    packageCheck: {
+      tr: "M365 E5 sunucu kapsamaz — ayrı Microsoft Defender for Servers (P1/P2) gerekir; 3. parti ürünlerde sunucu/workload lisansı ayrı fiyatlanır",
+      en: "M365 E5 does NOT license servers — requires Defender for Servers (P1/P2); 3rd-party suites price server/workload agents separately",
+    },
+    pocTest: {
+      tr: "Bir Windows Server ve bir Linux (Ubuntu/RHEL) test sunucusuna ajanı yeniden başlatmadan kur ve CPU/RAM tüketimini 24 saat izle.",
+      en: "Deploy the agent rebootlessly to a Windows Server and Linux (Ubuntu/RHEL) test host and monitor CPU/RAM overhead over 24 hours.",
+    },
+    acceptanceMetric: {
+      tr: "Ajan yeniden başlatma gerektirmeden bağlanmalı, ortalama CPU tüketimi <%3 kalmalı ve sunucu olayları iş istasyonlarıyla aynı konsolda toplanmalıdır.",
+      en: "Agent connects rebootlessly, averages <3% CPU overhead, and reports into the same console as workstations.",
+    },
+  },
+  "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch": {
+    ontologyId: "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+    scopeAxes: {
+      tr: "7/24 İnsan Analist: Proaktif tehdit avcılığı, eskalasyon SLA’sı (15–30 dk) ve yetkili otomatik/yarı-otomatik müdahale kapsamı",
+      en: "24/7 Human Analysts: Proactive threat hunting, escalation SLA (15–30 min), and authorized containment scope",
+    },
+    packageCheck: {
+      tr: "M365 E5 içinde 7/24 MDR yoktur (ayrı Defender Experts for XDR gerekir); 3. parti ürünlerde MDR/OverWatch ek katmandır",
+      en: "Not included in M365 E5 (requires Defender Experts for XDR add-on); 3rd-party MDR/OverWatch is an add-on tier",
+    },
+    pocTest: {
+      tr: "PoC süresince önceden haber verilmiş bir saldırı simülasyonu başlatıp MDR ekibinin bildirim süresini, rapor kalitesini ve aksiyon önerisini ölç.",
+      en: "Run a coordinated attack simulation during PoC and measure MDR notification latency, triage quality, and containment guidance.",
+    },
+    acceptanceMetric: {
+      tr: "Kritik olay bildirimi sözleşmedeki SLA içinde (örn. <30 dk) net kök neden ve adım adım müdahale planıyla ulaşmalıdır.",
+      en: "Critical alert notification arrives within contracted SLA (e.g., <30 min) with clear root cause and actionable remediation steps.",
+    },
+  },
+  "endpoint_security.vulnerability_exposure.realtime_cve_inventory": {
+    ontologyId: "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+    scopeAxes: {
+      tr: "Kapsam: OS & 3. parti uygulama CVE taraması (tarayıcı, PDF, Java, OpenSSL) · KEV / istismar olasılığı (EPSS) önceliklendirmesi",
+      en: "Scope: OS & 3rd-party app CVE discovery (browsers, PDF, Java, OpenSSL) · CISA KEV / exploit-likelihood prioritization",
+    },
+    packageCheck: {
+      tr: "M365 E5 (Defender Vulnerability Management Core dahil; gelişmiş sertifika/tarayıcı eklentisi için add-on); 3. parti ürünlerde Spotlight/VM modülü",
+      en: "M365 E5 includes Defender Vulnerability Management Core (add-on for advanced features); 3rd-party requires VM/Spotlight module",
+    },
+    pocTest: {
+      tr: "Test cihazına bilinen eski bir uygulama sürümü (örn. eski 7-Zip/Chrome) kur; CVE tespit süresini ve yama sonrası kapanma hızını ölç.",
+      en: "Install a known outdated app version (e.g., older 7-Zip/Chrome) on a test host; measure CVE detection latency and post-patch clearance.",
+    },
+    acceptanceMetric: {
+      tr: "Bilinen CVE 24 saat içinde doğru CVSS/istismar önceliğiyle listelenmeli ve güncelleme sonrası otomatik olarak kapanmalıdır.",
+      en: "Known CVE appears within 24h with accurate exploit priority and clears automatically after remediation.",
+    },
+  },
+
+  // =========================================================================
+  // Vertical #3: Email Security & BEC (Defender O365 P2 · Proofpoint · Mimecast)
+  // =========================================================================
+  "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation": {
+    ontologyId: "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+    scopeAxes: {
+      tr: "Dosya tipleri: Office makrolu, PDF, arşiv (ZIP/ISO/HTML) · Modlar: Dinamik teslimat (Dynamic Delivery) vs. teslimat öncesi bekletme",
+      en: "File types: Macro Office docs, PDF, archives (ZIP/ISO/HTML) · Modes: Dynamic Delivery vs. pre-delivery hold",
+    },
+    packageCheck: {
+      tr: "Defender for Office 365 Plan 1 / Plan 2 (M365 E5 veya BP dahil); 3. parti ürünlerde TAP / Attachment Protect modülü",
+      en: "Defender for Office 365 P1/P2 (in M365 E5/BP); 3rd-party requires TAP / Attachment Protect add-on",
+    },
+    pocTest: {
+      tr: "Test posta kutusuna şifresiz ve iç içe arşivli zararsız test eki gönder; analiz gecikmesini ve dinamik teslimat davranışını ölç.",
+      en: "Send a safe nested-archive test attachment to a pilot mailbox; measure detonation latency and dynamic delivery behavior.",
+    },
+    acceptanceMetric: {
+      tr: "Zararlı ek kullanıcı açmadan karantinaya alınmalı; temiz iş eklerinde teslimat gecikmesi kabul edilebilir eşikte (<2 dk) kalmalıdır.",
+      en: "Malicious attachment is quarantined before user access while clean business attachments deliver within <2 min.",
+    },
+  },
+  "email_collab_security.inbound_phish_malware.time_of_click_url_protection": {
+    ontologyId: "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+    scopeAxes: {
+      tr: "Kanallar: E-posta + Teams/Office içi bağlantılar · Korumalar: URL yeniden yazma (rewriting), yönlendirme zinciri takibi & tıklama anı tarama",
+      en: "Channels: Email + Teams/Office links · Controls: URL rewriting, redirect-chain inspection & time-of-click detonation",
+    },
+    packageCheck: {
+      tr: "Defender for Office 365 Safe Links (M365 E5 / BP) veya 3. parti URL Defense / Targeted Threat Protection",
+      en: "Defender for Office 365 Safe Links (M365 E5 / BP) or 3rd-party URL Defense / TTP module",
+    },
+    pocTest: {
+      tr: "Teslim anında temiz olup sonradan zararlıya yönlenen bir test URL’sine 15 dk sonra tıklayıp tıklama anı engellemesini doğrula.",
+      en: "Click a test URL that turns malicious post-delivery (delayed weaponization) and confirm time-of-click blocking.",
+    },
+    acceptanceMetric: {
+      tr: "Tıklama anında zararlı hedef engellenmeli, kullanıcıya kurumsal uyarı sayfası gösterilmeli ve tıklama loglanmalıdır.",
+      en: "Malicious destination is blocked at click time with a branded warning page and audit log entry.",
+    },
+  },
+  "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation": {
+    ontologyId: "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+    scopeAxes: {
+      tr: "Saldırı tipleri: Yük/link içermeyen CFO/tedarikçi fatura dolandırıcılığı (BEC), benzer alan adı (lookalike) & ele geçirilmiş tedarikçi hesabı",
+      en: "Attack types: Payloadless CFO/vendor invoice fraud (BEC), lookalike domains & compromised supplier account takeover",
+    },
+    packageCheck: {
+      tr: "M365 E5 (Defender O365 P2 kimlik taklidi) vs. API tabanlı davranışsal ML (Abnormal / Proofpoint / Mimecast) farkı PoC’de ölçülmelidir",
+      en: "Compare M365 E5 impersonation rules vs. API-based behavioral ML (Abnormal / Proofpoint / Mimecast) during PoC",
+    },
+    pocTest: {
+      tr: "Bağlantı ve ek içermeyen, yalnızca acil havale/IBAN değişikliği isteyen 5 gerçekçi BEC senaryosunu pilot posta kutularına gönder.",
+      en: "Send 5 realistic payloadless BEC scenarios (urgent wire/IBAN change from lookalike/external sender) to pilot mailboxes.",
+    },
+    acceptanceMetric: {
+      tr: "5 BEC senaryosunun en az 4’ü yüksek güvenle karantina/uyarı almalı; normal yönetici yazışmalarında yanlış pozitif oranı <%1 kalmalıdır.",
+      en: "At least 4 of 5 BEC scenarios are flagged/quarantined with <1% false positives on normal executive mail.",
+    },
+  },
+  "email_collab_security.inbound_phish_malware.qr_code_quishing_detection": {
+    ontologyId: "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+    scopeAxes: {
+      tr: "Yöntem: E-posta gövdesindeki görsel/PDF içindeki QR kodların OCR ile çözülüp hedef URL’nin kimlik avı analizinden geçirilmesi",
+      en: "Method: Decoding QR codes embedded inside inline images/PDFs via OCR and inspecting destination URLs for credential phishing",
+    },
+    packageCheck: {
+      tr: "Güncel OCR + QR kod çözümleme özelliğinin ek ücret olmadan aktif olup olmadığı doğrulanmalıdır",
+      en: "Verify inline image & PDF QR-code decoding is enabled in the quoted tier without separate add-ons",
+    },
+    pocTest: {
+      tr: "Kimlik avı test URL’sine yönlendiren bir QR kodu PNG görsel ve PDF eki içine gömüp pilot kullanıcıya gönder.",
+      en: "Embed a QR code pointing to a simulated phishing URL inside both an inline PNG and a PDF attachment and send to a pilot user.",
+    },
+    acceptanceMetric: {
+      tr: "Her iki formatta da QR kodu çözülüp ileti teslim öncesi engellenmeli veya karantinaya taşınmalıdır.",
+      en: "QR codes in both PNG and PDF formats are decoded and the message is blocked or quarantined pre-delivery.",
+    },
+  },
+  "email_collab_security.email_secops_training.dmarc_dkim_enforcement": {
+    ontologyId: "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+    scopeAxes: {
+      tr: "Protokoller: SPF/DKIM/DMARC (p=reject) doğrulama, ARC zinciri desteği & gelen/giden alan adı sahteciliği (spoofing) raporlaması",
+      en: "Protocols: SPF/DKIM/DMARC (p=reject) enforcement, ARC chain support & inbound/outbound spoofing visibility",
+    },
+    packageCheck: {
+      tr: "Gelen doğrulama çoğu pakette vardır; giden DMARC raporlama/yönetimi (hosted DMARC) çoğunlukla ek modüldür",
+      en: "Inbound enforcement is standard; hosted outbound DMARC reporting/management is often a separate module",
+    },
+    pocTest: {
+      tr: "Kurum alan adını taklit eden yetkisiz bir SMTP kaynağından test e-postası gönderip reddetme/karantina davranışını doğrula.",
+      en: "Send a spoofed test email impersonating your corporate domain from an unauthorized SMTP host and verify rejection/quarantine.",
+    },
+    acceptanceMetric: {
+      tr: "Yetkisiz alan adı taklidi %100 reddedilmeli veya karantinaya alınmalı; yetkili 3. parti göndericiler (ERP/CRM) kesintisiz geçmelidir.",
+      en: "Unauthorized domain spoofing is 100% blocked/quarantined while authorized third-party senders (ERP/CRM) pass cleanly.",
+    },
+  },
+  "email_collab_security.email_secops_training.automated_email_remediation": {
+    ontologyId: "email_collab_security.email_secops_training.automated_email_remediation",
+    scopeAxes: {
+      tr: "Teslim Sonrası Müdahale: ZAP / otomatik geri çekme (clawback) · Tüm etkilenen posta kutularından toplu silme & kullanıcı bildirimi",
+      en: "Post-Delivery Remediation: ZAP / automated clawback · Bulk purge across all affected mailboxes & audit log",
+    },
+    packageCheck: {
+      tr: "Defender for Office 365 P2 (AIR + ZAP) veya 3. parti ürünlerde Microsoft Graph API tabanlı post-delivery clawback lisansı",
+      en: "Defender for Office 365 P2 (AIR + ZAP) or 3rd-party Graph API post-delivery remediation module",
+    },
+    pocTest: {
+      tr: "3 pilot posta kutusuna teslim edilmiş bir test iletisini konsoldan tek aksiyonla geri çek ve silinme süresini ölç.",
+      en: "Deliver a benign test email to 3 pilot mailboxes, trigger a single remediation/purge action, and measure removal time.",
+    },
+    acceptanceMetric: {
+      tr: "İleti 3 posta kutusunun tamamından <2 dk içinde temizlenmeli ve kimin açıp tıkladığı tek raporda görünmelidir.",
+      en: "Email is purged from all 3 mailboxes within <2 min with a unified report of opens/clicks.",
+    },
+  },
+
+  // =========================================================================
+  // Vertical #4: M365 Immutable Backup (Microsoft 365 Backup · Veeam · Rubrik)
+  // =========================================================================
+  "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy": {
+    ontologyId: "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+    scopeAxes: {
+      tr: "Fidye Koruması: Mantıksal hava boşluğu (air-gap), WORM / Object Lock değişmezliği & M365 Global Admin ele geçirilse dahi silinememe",
+      en: "Ransomware Resilience: Logical air-gap, WORM / Object Lock immutability & zero-trust isolation from compromised M365 Global Admin",
+    },
+    packageCheck: {
+      tr: "M365 E5 yedekleme içermez — Microsoft 365 Backup (GB başı PAYG) veya 3. parti SaaS yedekleme (Veeam/Rubrik/AvePoint) gerekir",
+      en: "M365 E5 does NOT include backup — requires Microsoft 365 Backup (PAYG per GB) or 3rd-party SaaS backup (Veeam/Rubrik/AvePoint)",
+    },
+    pocTest: {
+      tr: "Yedekleme yöneticisi veya M365 Global Admin hesabıyla değişmez (immutable) saklama süresindeki bir yedeği silmeyi/kısaltmayı dene.",
+      en: "Attempt deleting or shortening retention on an immutable backup snapshot using both Backup Admin and M365 Global Admin roles.",
+    },
+    acceptanceMetric: {
+      tr: "Değişmezlik süresi dolmadan yedek silinememeli ve silme girişimi yüksek öncelikli güvenlik uyarısı üretmelidir.",
+      en: "Snapshot cannot be deleted or shortened prior to lock expiry, and the attempt triggers a high-severity security alert.",
+    },
+  },
+  "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore": {
+    ontologyId: "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+    scopeAxes: {
+      tr: "Kurtarma Hızı (RTO): Fidye yazılımı sonrası 500+ SharePoint sitesi / OneDrive hesabını belirli zamana (PITR) toplu döndürme hızı",
+      en: "Recovery Speed (RTO): Bulk Point-in-Time Restore (PITR) throughput across 500+ SharePoint sites / OneDrive accounts post-ransomware",
+    },
+    packageCheck: {
+      tr: "Microsoft 365 Backup Storage API entegrasyonu (yüksek hız) vs. klasik Graph API (throttling riski) mimarisi doğrulanmalıdır",
+      en: "Verify whether vendor uses Microsoft 365 Backup Storage API (high throughput) vs. standard Graph API (subject to throttling)",
+    },
+    pocTest: {
+      tr: "Test SharePoint sitesindeki 1.000 dosyayı toplu şifrele/sil ve önceki zaman noktasına (PITR) tam geri dönüş süresini kronometreyle ölç.",
+      en: "Bulk-encrypt/delete 1,000 files in a test SharePoint site and time a full Point-in-Time Restore (PITR).",
+    },
+    acceptanceMetric: {
+      tr: "Tüm dosyalar, sürüm geçmişi ve klasör yapısı eksiksiz geri dönmeli ve ölçülen GB/saat hızı kurum RTO hedefini karşılamalıdır.",
+      en: "All files, version history, and folder hierarchy restore intact at throughput meeting organizational RTO targets.",
+    },
+  },
+  "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore": {
+    ontologyId: "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+    scopeAxes: {
+      tr: "Kapsam: Tekil e-posta, takvim, Teams sohbet/kanal, tek dosya & SharePoint öğe izinleriyle (ACL) geri yükleme · Farklı kullanıcıya aktarım",
+      en: "Scope: Single email, calendar, Teams chat/channel, individual file & SharePoint ACL permission restore · Cross-user restore",
+    },
+    packageCheck: {
+      tr: "Microsoft 365 Backup’ın site/kutu seviyesi vs. tekil öğe kurtarma sınırları ile 3. parti granüler kurtarma farkı kıyaslanmalıdır",
+      en: "Compare Microsoft 365 Backup site/mailbox granularity against 3rd-party item-level & permission restore capabilities",
+    },
+    pocTest: {
+      tr: "Tek bir e-postayı ve özel izinli bir SharePoint dosyasını sil; yalnızca o öğeyi orijinal izinleriyle birlikte geri yükle.",
+      en: "Delete a single email and a SharePoint file with custom ACL permissions; restore only those items with original permissions intact.",
+    },
+    acceptanceMetric: {
+      tr: "Tekil öğe tüm kutuyu/siteyi ezmeden geri yüklenmeli ve özel paylaşım izinleri (ACL) bozulmadan korunmalıdır.",
+      en: "Single items restore without overwriting the mailbox/site, preserving custom ACL sharing permissions.",
+    },
+  },
+  "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup": {
+    ontologyId: "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+    scopeAxes: {
+      tr: "Kimlik & Politika Yedeği: Entra ID kullanıcı/grup/Conditional Access politikaları & Intune cihaz profilleri · Fark (diff) karşılaştırması",
+      en: "Identity & Policy Backup: Entra ID users/groups/Conditional Access policies & Intune device profiles · Drift diff comparison",
+    },
+    packageCheck: {
+      tr: "Entra ID ve Intune yedeklemesi çoğu üründe ayrı lisanslanır; M365 yedekleme paketine dahil olup olmadığı kontrol edilmelidir",
+      en: "Entra ID & Intune configuration backup is frequently licensed separately; verify inclusion in the base M365 backup quote",
+    },
+    pocTest: {
+      tr: "Test amaçlı bir Entra ID güvenlik grubunu ve Conditional Access kuralını sil/değiştir; yedekten önceki haline döndür.",
+      en: "Modify/delete a test Entra ID security group and Conditional Access policy, then restore them from backup.",
+    },
+    acceptanceMetric: {
+      tr: "Grup üyelikleri ve Conditional Access ayarları eksiksiz geri yüklenmeli, değişiklik farkı (diff) konsolda görünmelidir.",
+      en: "Group memberships and Conditional Access settings restore intact with clear before/after diff visibility.",
+    },
+  },
+  "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws": {
+    ontologyId: "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+    scopeAxes: {
+      tr: "Veri Egemenliği: Müşterinin kendi Azure Blob / AWS S3 kovasında (BYO Storage) yedek tutma · Bölge kilidi (AB/TR) & kendi şifreleme anahtarı (BYOK)",
+      en: "Data Sovereignty: Customer-owned Azure Blob / AWS S3 bucket (BYO Storage) · Regional residency (EU/TR) & BYOK encryption",
+    },
+    packageCheck: {
+      tr: "SaaS dahil depolama vs. BYO Azure/AWS depolama seçeneği ve çıkış (egress) maliyeti sözleşmede netleştirilmelidir",
+      en: "Clarify vendor-hosted storage vs. BYO Azure/AWS bucket option and any data-egress fees in the contract",
+    },
+    pocTest: {
+      tr: "Yedek hedefi olarak seçilen bölgedeki (örn. AB) depolama alanını bağla ve veri yerleşiminin başka bölgeye taşmadığını doğrula.",
+      en: "Configure backup storage in the target compliance region (e.g., EU) and verify residency plus encryption key control.",
+    },
+    acceptanceMetric: {
+      tr: "Tüm yedek verisi yalnızca belirlenen coğrafi bölgede şifreli olarak depolanmalı ve çıkış (export) kilidi bulunmamalıdır.",
+      en: "All backup data resides encrypted exclusively in the designated region with documented portability/exit support.",
+    },
+  },
 };
