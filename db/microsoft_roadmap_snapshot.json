@@ -1,7 +1,414 @@
 {
-  "generatedAt": "2026-12-02T18:53:26.202864+00:00",
-  "totalRoadmapFeaturesTracked": 2432,
+  "generatedAt": "2026-12-03T10:11:57.690084+00:00",
+  "totalRoadmapFeaturesTracked": 2441,
   "items": [
+    {
+      "id": 582587,
+      "title": "Microsoft Edge: Energy saver toolbar icon",
+      "description": "Energy saver will have an icon in the toolbar when the feature is active. Users will be able to see when energy saver is active and have an option to temporarily off the feature.",
+      "status": "In development",
+      "gaDate": "April CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Edge"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582587"
+    },
+    {
+      "id": 582574,
+      "title": "Dynamics 365 Customer Insights - Journeys: Understand account engagement in one view",
+      "description": "See how accounts respond to marketing, which people are interacting and where new leads are emerging, all in one account-level view. Spot rising or declining account interest over time, so you know when to engage or adjust your approach. See the latest touchpoints and who interacted, so Sales can follow up with relevant context. Identify ",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582574"
+    },
+    {
+      "id": 582573,
+      "title": "Dynamics 365 Customer Insights - Journeys: Turn your account strategy into a ready-to-engage audience",
+      "description": "Turn an account strategy into a people audience. Select accounts or account criteria and reach the associated contacts or leads in their account context. Start with selected accounts or account attributes, such as industry, size or region. Build a segment of associated contacts or leads. Use account-based templates to exclude accounts wit",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582573"
+    },
+    {
+      "id": 582572,
+      "title": "Dynamics 365 Customer Insights - Journeys: Engage the right people and nurture target accounts with personalized journeys",
+      "description": "Create account-aware journeys that preserve the person-account relationship from targeting to follow-up, enabling personalized engagement and accurate attribution. Create account-aware journeys using segment or triggers that support channels, wait conditions, and attribute-based branching. Carry account context alongside the individual fr",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582572"
+    },
+    {
+      "id": 582571,
+      "title": "Microsoft Copilot (Microsoft 365): Automatically generate a segment of your target groups contacts",
+      "description": "Directly create a static segment of decision-makers for each account. The segmentation skill in Coworks enable you to easily create a segment of key contacts from your target accounts to start engaging them in your next journeys. Add confirmed contacts as members of a static Customer Insights - Journeys segment. Name the segment the way y",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582571"
+    },
+    {
+      "id": 582570,
+      "title": "Microsoft Copilot (Microsoft 365): Identify the group of decision makers to engage in each account",
+      "description": "Reach the right decision-makers across every account. The Target Group skill in&nbsp;Cowork uses your outreach goal and account list to suggest target groups, identifying key stakeholders and their roles in the buying decision. Share your outreach goal and receive suggested target group of contact for each account, based on their role&nbs",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582570"
+    },
+    {
+      "id": 582569,
+      "title": "Microsoft Copilot (Microsoft 365): Find the right accounts based on your outreach goal in Microsoft Copilot",
+      "description": "Turn an outreach prompt into a reviewed account list. The&nbsp;Account Context skill&nbsp;in Cowork checks your Dynamics 365 Customer Insights, Sales and Customer Service data, to suggest the best accounts&nbsp;to engage for your outreach. Describe your outreach goal and the accounts you want to reach in plain language. Get a proposed acc",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Dynamics 365 Customer Insights - Journeys"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582569"
+    },
+    {
+      "id": 582049,
+      "title": "Microsoft Teams: Pause and update your content privately before resuming screen share",
+      "description": "Make changes to your shared content without attendees seeing every step. Presenters can now pause their screen share during a Teams meeting, update their content privately, and resume when they're ready--all without stopping and restarting the share. Attendees see the last frame, allowing them to continue consuming paused content. When yo",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582049"
+    },
+    {
+      "id": 581901,
+      "title": "Dynamics 365 Human Resources: Accelerate talent sourcing with centralized talent pools",
+      "description": "The Talent Pool Management capability in Dynamics 365 Human Resources Recruiting enables recruiters to create and manage centralized collections of potential candidates based on their skills, qualifications, experience, and future hiring requirements. Recruiters can organize candidates into relevant talent pools, including candidates prev",
+      "status": "In development",
+      "gaDate": "April CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Human Resources"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581901"
+    },
+    {
+      "id": 581900,
+      "title": "Dynamics 365 Human Resources: Simplify candidate evaluation with AI-generated interview feedback summaries",
+      "description": "The AI-powered interview feedback summarization capability in Dynamics 365 Human Resources Recruiting helps recruiters and hiring managers efficiently review candidate evaluations by automatically consolidating feedback submitted by multiple interviewers into a comprehensive, structured summary. Using AI, the system analyzes submitted int",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Human Resources"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581900"
+    },
+    {
+      "id": 581899,
+      "title": "Dynamics 365 Human Resources: Accelerate candidate screening with AI-powered profile matching",
+      "description": "The AI-powered applicant profile matching capability in Dynamics 365 Human Resources Recruiting helps recruiters efficiently evaluate applicants by automatically analyzing candidate profiles against job requirements. Using AI, the system evaluates relevant candidate information, including skills, work experience, education, and other job-",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Human Resources"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581899"
+    },
+    {
+      "id": 581765,
+      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Get recommendations for resources to be staffed",
+      "description": "Overview The Resource Recommendations feature provides intelligent, data-driven recommendations by evaluating available resources against project requirements using factors such as relevant past experience, skills, availability, and cost impact. Each resource receives an overall recommendation score out of 10, along with detailed explanat",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581765"
+    },
+    {
+      "id": 581764,
+      "title": "Dynamics 365 Project Operations: Optimize Project Operations - View and add weekly time entry notes",
+      "description": "Overview The Weekly Time Entry Notes feature in Dynamics 365 Project Operations enables team members to view and edit descriptions and external comments for multiple time entries within a week from a single interface. Instead of opening individual time entries to update their notes, users can manage descriptions and external comments acro",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581764"
+    },
+    {
+      "id": 581763,
+      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Enhance experience for project team members",
+      "description": "Overview The Enhanced Team Member experience in Dynamics 365 Project Operations provides team members with a centralized experience to track their project bookings, manage assigned tasks, organize their work, and streamline time entry. Team members can view their project bookings and task assignments across daily, weekly, or monthly perio",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581763"
+    },
+    {
+      "id": 581762,
+      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Delegate time entries during a specified date range",
+      "description": "Supported deployments: Project Operations Core and Project Operations Integrated with ERP. Overview Time Entry Delegation in Dynamics 365 Project Operations allows team members to temporarily delegate time entry responsibilities to another user. Delegates can view, create, edit, submit, recall, and delete time entries on behalf of the ori",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581762"
+    },
+    {
+      "id": 581761,
+      "title": "Dynamics 365 Project Operations: Manage task grid column permissions",
+      "description": "Enable granular control over which task grid columns users can edit in Dynamics 365 Project Operations through reusable privilege templates. Administrators can define editable and read-only standard and custom columns, set an organization-wide default, and assign user-specific templates across projects. Project managers can override these",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581761"
+    },
+    {
+      "id": 581760,
+      "title": "Dynamics 365 Project Operations: Default task grid view",
+      "description": "Configure consistent, project-ready task grid layouts using reusable Grid View Templates in Dynamics 365 Project Operations. Administrators can define which standard and custom columns appear and their display order, then set an organization-wide default for new projects. Project managers can select a different template to suit individual",
+      "status": "In development",
+      "gaDate": "June CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581760"
+    },
+    {
+      "id": 580481,
+      "title": "Dynamics 365 Project Operations: Optimize Project Operations - Invoice Editing Updates",
+      "description": "Enhances the project invoicing experience by allowing billing teams to edit invoice line details and billable transactions directly within the modern invoice form. Users can make individual or bulk updates, review pending charges, and validate adjustments before confirming invoices. This streamlined experience reduces manual effort, minim",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=580481"
+    },
+    {
+      "id": 580886,
+      "title": "Microsoft Teams: Open and collaborate on Pages in Teams",
+      "description": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates. Open a page in your main Teams window or a new window, whichever works best for you.",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=580886"
+    },
+    {
+      "id": 571885,
+      "title": "Word: legal plugin",
+      "description": "Understand, summarize, edit, review and draft legal documents with Copilot in Word.",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Word",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571885"
+    },
+    {
+      "id": 579193,
+      "title": "Microsoft Edge: Top sites in Edge search bar",
+      "description": "Adding easy access to top sites in Edge search bar on desktop. Users can add, edit, remove, or hide top sites. Admins can control available to this feature using the NewTabPageManagedQuickLinks and NewTabPageQuickLinksEnabled policies.",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Edge"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579193"
+    },
+    {
+      "id": 577401,
+      "title": "Microsoft Teams: Facilitator in GCC",
+      "description": "Facilitator is coming to Microsoft Teams meetings in GCC. The Facilitator agent can help capture notes in real time, answers questions about the meeting, and help keep the agenda and discussion on track. A Microsoft 365 Copilot license is required to use Facilitator.",
+      "status": "Rolling out",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577401"
+    },
+    {
+      "id": 574121,
+      "title": "Microsoft Dataverse: Add users without licenses to activity recipient fields",
+      "description": "Enable active Microsoft Entra users without Dataverse or Power Apps licenses as activity recipients. Created user records remain disabled and do not grant Dynamics 365 app access. Availability Field Value Release Channel [Not applicable] Version Train 9.2.26072.00144 Applies to Model-driven apps Feature Scope [Admins or makers / Users (en",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft 365 app",
+        "Dynamics 365 Sales",
+        "Dynamics 365 Customer Service",
+        "Microsoft Dataverse"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=574121"
+    },
+    {
+      "id": 576637,
+      "title": "Dynamics 365 Sales: Seller experiences - Clone and share Sales Development agent configuration across teams",
+      "description": "As a sales leader, you can configure a Sales Development agent once, then share or clone its configuration across your organization. Distribute the agent’s playbook, guidelines, guardrails, and settings to other business units to provide a consistent experience across sales teams. The feature supports these capabilities: Export a configur",
+      "status": "In development",
+      "gaDate": "April CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Dynamics 365 Sales"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=576637"
+    },
+    {
+      "id": 571304,
+      "title": "Dynamics 365 Project Operations: Optimize, discover and manage features from one place",
+      "description": "A single place in Project Operations where administrators and end users can discover the core features relevant to them in lite or resource/non-stocked deployments . **For administrators: ** Browse features by status: New, Available, Enabled, or Coming soon. Filter and search by product area. Review benefits, impact, dependencies, availab",
+      "status": "In development",
+      "gaDate": "May CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571304"
+    },
+    {
+      "id": 80239,
+      "title": "Microsoft Teams: Two presenters can share their screens or windows simultaneously in meetings",
+      "description": "Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously, making it easier to compare and discuss content from different presenters.",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=80239"
+    },
+    {
+      "id": 570069,
+      "title": "Outlook: Offline settings \"Days of email to save\" admin policy",
+      "description": "Tenant admins will be able to define the default value for \"Days of email to save\" in Offline settings and designate whether end users can change the setting. This policy will set and enforce the \"Days of email to save\" setting found under Settings &gt; General &gt; Offline. #newoutlookforwindows",
+      "status": "In development",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-02",
+      "products": [
+        "Outlook"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570069"
+    },
+    {
+      "id": 561490,
+      "title": "Microsoft Teams: Connect Teams meeting to existing Planner Plans",
+      "description": "Teams meetings automatically create a corresponding Planner plan to capture meeting tasks. However, when teams use meetings as their primary collaboration surface for long-running initiatives, tasks from the same project can become scattered across multiple auto-generated plans. With this capability, users can now connect Teams meetings t",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams",
+        "Planner"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=561490"
+    },
+    {
+      "id": 558859,
+      "title": "Microsoft Purview: Data Lifecycle Management - Power Automate integration with records management ",
+      "description": "Initiate a Power Automate workflow when the item reaches the end of its retention period. For example, execute a complex disposition approval process or move the file to an archive.",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Purview"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=558859"
+    },
+    {
+      "id": 498914,
+      "title": "Outlook: New Scheduling and Event Creation Experience",
+      "description": "The Outlook and Teams calendars will receive an update to the scheduling and event creation experience. Additionally, new capabilities will be available in this new experience to help streamline and enhance scheduling using Copilot. #newoutlookforwindows",
+      "status": "Launched",
+      "gaDate": "October CY2025",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Teams",
+        "Outlook",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=498914"
+    },
+    {
+      "id": 483489,
+      "title": "Outlook: Calendar support for copying, cutting, and pasting events and appointments",
+      "description": "Customers can now copy, cut, and paste meetings and appointments on their calendar in the new Outlook using CTRL+C, CTRL+X, and CTRL+V keyboard shortcuts. #newoutlookforwindows",
+      "status": "Launched",
+      "gaDate": "October CY2025",
+      "modified": "2026-12-02",
+      "products": [
+        "Outlook"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=483489"
+    },
+    {
+      "id": 486838,
+      "title": "Outlook: Grid keyboard navigation in calendar month view via arrow keys in new Outlook for Windows and Web",
+      "description": "When focused on the calendar grid, you will be able to navigate the time slots on the calendar via left/right/up/down arrow keys in month view. #newoutlookforwindows",
+      "status": "Launched",
+      "gaDate": "September CY2025",
+      "modified": "2026-12-02",
+      "products": [
+        "Outlook"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=486838"
+    },
+    {
+      "id": 117569,
+      "title": "Microsoft Purview compliance portal: eDiscovery (Premium) - CMK (Customer Managed Keys) encryption support for data at-rest in Review sets",
+      "description": "This release of eDiscovery features the implementation of customer-managed key (CMK) options, allowing users to manage their own encryption keys for the data stored in eDiscovery review sets in addition to the default, strong Microsoft-managed encryption already in place.",
+      "status": "In development",
+      "gaDate": "August CY2027",
+      "modified": "2026-12-02",
+      "products": [
+        "Microsoft Purview"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=117569"
+    },
     {
       "id": 582255,
       "title": "Planner: Custom templates in shared and private channels in Microsoft Teams",
@@ -600,18 +1007,6 @@
         "Dynamics 365 Contact Center"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577395"
-    },
-    {
-      "id": 580886,
-      "title": "Microsoft Teams: Open and collaborate on Pages in Teams",
-      "description": "When someone shares a page in chat or a channel, you can open it in Teams, edit, and discuss with teammates. Open a page in your main Teams window or a new window, whichever works best for you.",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-11-30",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=580886"
     },
     {
       "id": 581719,
@@ -3490,19 +3885,6 @@
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571887"
     },
     {
-      "id": 571885,
-      "title": "Word: legal plugin",
-      "description": "Understand, summarize, edit, review and draft legal documents with Copilot in Word.",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-17",
-      "products": [
-        "Word",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571885"
-    },
-    {
       "id": 571296,
       "title": "Microsoft Teams: Turn meeting discussions into PowerPoint presentations with Facilitator",
       "description": "When it's time to present what your team decided, you can ask Facilitator to create a PowerPoint presentation from what was said, chats, and shared files in the meeting. It turns the conversation into the slides, whether that's a project update, a proposal, or a readout for leadership. Facilitator can already draft documents in Word, so n",
@@ -3888,384 +4270,6 @@
         "Dynamics 365 Project Operations"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579973"
-    },
-    {
-      "id": 578907,
-      "title": "Dynamics 365 Project Operations: Use item requirements from stocked material estimates",
-      "description": "Confirm demand on a stocked material estimate in Dataverse to create an item requirement in finance and operations. This connects material estimates to supply chain processes for procurement and proactive planning, rather than limiting them to materials already on hand. In Dataverse, you can request packing-slip posting or cancellation, c",
-      "status": "In development",
-      "gaDate": "June CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Project Operations"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578907"
-    },
-    {
-      "id": 577854,
-      "title": "Dynamics 365 Finance: Build reports with Project to profit data model",
-      "description": "Project to Profit value chain mainly contains business processes: Govern projects Manage project contracts Manage project resources and schedule Manage project delivery Manage project financials Monitor and analyze project performance",
-      "status": "In development",
-      "gaDate": "December CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Finance"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577854"
-    },
-    {
-      "id": 573157,
-      "title": "Microsoft Teams: Impersonation Protection for Teams meetings",
-      "description": "Impersonation Protection for Teams meetings helps users identify potentially deceptive participants and meeting organizers. When Teams detects a potential impersonation attempt, it surfaces warnings and risk indicators to help users recognize suspicious identities and make more informed decisions when joining or participating in a meeting",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=573157"
-    },
-    {
-      "id": 570846,
-      "title": "Microsoft Teams: Express face enrollment",
-      "description": "Express face enrollment makes it easier for users to create a face profile in Teams by using their camera during eligible meetings, after they opt in. Once enrolled, users can be recognized in supported Teams Rooms experiences, helping identify who is in the room and improving downstream meeting experiences such as Copilot and recap. Admi",
-      "status": "In development",
-      "gaDate": "February CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570846"
-    },
-    {
-      "id": 80239,
-      "title": "Microsoft Teams: Two presenters can share their screens or windows simultaneously in meetings",
-      "description": "Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously, making it easier to compare and discuss content from different presenters.",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=80239"
-    },
-    {
-      "id": 558341,
-      "title": "Microsoft Teams: Facilitator detects and answers questions",
-      "description": "Facilitator now automatically detects open questions raised during a Teams meeting and offers to help answer them using web search. When a participant asks a question (e.g., “What is an LLM?”) and no one answers, Facilitator posts a prompt offering to find an answer. Participants can select “Yes” to have the agent retrieve and share the i",
-      "status": "In development",
-      "gaDate": "February CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Teams",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=558341"
-    },
-    {
-      "id": 508526,
-      "title": "Microsoft Copilot (Microsoft 365): Microsoft 365 Copilot Search Supports SharePoint Online Custom Properties Search",
-      "description": "Discover and find people through Microsoft 365 Copilot Search based on your company's custom profile properties from SharePoint Online.",
-      "status": "In development",
-      "gaDate": "June CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=508526"
-    },
-    {
-      "id": 537269,
-      "title": "Microsoft Teams: Express voice enrollment in Microsoft Teams",
-      "description": "Express voice enrollment makes registering your voice in Teams fast and easy. Your profile enables features like voice isolation, speaker recognition, identification in a meeting room and transcripts, and enhanced meeting recaps and insights from Microsoft 365 Copilot. If you don’t yet have a voice profile, just go to the recognition tab ",
-      "status": "Launched",
-      "gaDate": "June CY2026",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Teams",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=537269"
-    },
-    {
-      "id": 579977,
-      "title": "Microsoft Copilot (Microsoft 365): Discover and act on recommended lead and opportunity actions in Sales agent",
-      "description": "Sellers can discover and act on lead and opportunity recommendations that are already prioritized for them in Sales agent. A single prioritized list helps sellers see what needs attention without monitoring each agent separately or prioritizing the actions themselves. Sellers can review each recommended action, understand its details and ",
-      "status": "In development",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-13",
-      "products": [
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579977"
-    },
-    {
-      "id": 578908,
-      "title": "Dynamics 365 Project Operations: Subcontracting UI Improvement",
-      "description": "Some of the most commonly used business processes that project managers perform during subcontract management include the following tasks: Modify subcontract line Track subcontract usage Monitor billing progress for subcontracts Currently, project managers need to use multiple forms and interfaces to access these business processes. This ",
-      "status": "In development",
-      "gaDate": "August CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Project Operations"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578908"
-    },
-    {
-      "id": 577875,
-      "title": "Dynamics 365 Project Operations: Expense and material budget lines to have project end date as budget line end date during import",
-      "description": "Project managers frequently create budgets by importing material and expense estimates. Currently, the imported budget lines default the end date to the same value as the start date, requiring users to manually update each budget line to reflect the actual project duration. This additional step increases planning effort, introduces the ri",
-      "status": "In development",
-      "gaDate": "August CY2027",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Project Operations"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577875"
-    },
-    {
-      "id": 577749,
-      "title": "Dynamics 365 Commerce: Configure quick operations on the transaction screen",
-      "description": "Applies to : Point of Sale (Store Commerce) Setup : Store admin configures the control in the Commerce headquarters screen layout designer. You can add a new Quick Operations control to the transaction screen layout in the headquarters screen layout designer. Display a configurable set of operations in a purpose-built experience instead o",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Commerce"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577749"
-    },
-    {
-      "id": 577400,
-      "title": "Dynamics 365 Finance: Enable Project and Item Requirement delivery address",
-      "description": "Enable Project and Item Requirement Delivery Address Management This feature extends delivery address capabilities within integrated Project Operations by introducing delivery address support on Project, Project Task, and Material Estimate records. Delivery addresses can be selected from customer addresses, defaulted through the project h",
-      "status": "In development",
-      "gaDate": "January CY2028",
-      "modified": "2026-11-13",
-      "products": [
-        "Dynamics 365 Finance",
-        "Dynamics 365 Project Operations",
-        "Dynamics 365 Finance and Operations cross-app"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577400"
-    },
-    {
-      "id": 576286,
-      "title": "Microsoft 365 app: Inventory - Update Repair",
-      "description": "Update Repair helps admins identify Windows devices with Microsoft 365 Apps that are out of date or experiencing update issues. In the Microsoft 365 Apps admin center, admins can review device status and recommended actions, remotely start Online Repair for eligible devices, and follow manual remediation guidance for devices that need att",
-      "status": "Launched",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft 365",
-        "Microsoft 365 app"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=576286"
-    },
-    {
-      "id": 571687,
-      "title": "Microsoft Teams: Add alternate text to images shared from OneDrive and SharePoint",
-      "description": "Improve accessibility by adding alternate text to images shared in Teams from OneDrive and SharePoint, helping users better understand visual content",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571687"
-    },
-    {
-      "id": 571390,
-      "title": "Microsoft Teams: Events in Meet app in Teams in GCC High and DoD",
-      "description": "Users can now use the Teams Meet app to discover events across their organization, track what important events are upcoming, and plan and organize their own professional events. With this release, Meet app will be renamed to Events app.",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571390"
-    },
-    {
-      "id": 570468,
-      "title": "Microsoft Teams: Automatic recording and transcription choices align with admin policies",
-      "description": "Meeting organizers will only see automatic recording and transcription choices in Meeting Options that are allowed by their organization's existing meeting policies. A new Record only choice lets organizers automatically start recording without starting transcription. Depending on the organizer's policies, available choices can include Re",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=570468"
-    },
-    {
-      "id": 569609,
-      "title": "Microsoft Teams: Report a Message or an External User for Security Concern in Gov Clouds",
-      "description": "Users in Gov clouds can now report suspicious messages and external users within Teams. Reports are surfaced in the Teams admin center, giving admins greater visibility into potentially malicious activity and enabling them to investigate and take appropriate action. By incorporating end-user reports as an additional security signal, this ",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569609"
-    },
-    {
-      "id": 569425,
-      "title": "Microsoft Copilot (Microsoft M365): Delegated prompt publishing for organization prompts ",
-      "description": "This release follows the availability of organization prompts, providing admins the ability to upload custom prompts for their organization in the Copilot app home screen. Now, admins can delegate organization prompt publishing to users, AAD security groups, and distribution groups. These delegated users and groups will be able to create,",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft 365 admin center",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569425"
-    },
-    {
-      "id": 569363,
-      "title": "Microsoft Purview: Permissions audit log improvements",
-      "description": "Improving permission checks when users access the Microsoft Purview portal. Enhanced audit logs will provide clearer visibility into role and scoped-role access decisions, helping administrators troubleshoot access issues and monitor authorization outcomes.",
-      "status": "Launched",
-      "gaDate": "September CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Purview"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569363"
-    },
-    {
-      "id": 569206,
-      "title": "Microsoft Teams: Pop out calls into a new browser window",
-      "description": "Microsoft Teams browser app users will be able to pop out calls into a simplified call window that stays available while they navigate away from, hide, or minimize the tab or progressive web app (PWA) hosting the call. This helps users multitask and collaborate more easily during calls.",
-      "status": "Launched",
-      "gaDate": "October CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569206"
-    },
-    {
-      "id": 579982,
-      "title": "Dynamics 365 Customer Insights - Journeys: Create event experience that match your business structure by supporting leads, contacts, or both​",
-      "description": "Align event registrations with the way your organization manages customer data. By supporting lead-based registration journeys and existing matching rules, you can avoid unnecessary Contact creation, improve data quality, and ensure event attendees follow the same lead management process used across your business.​ Configure event registr",
-      "status": "In development",
-      "gaDate": "June CY2027",
-      "modified": "2026-11-12",
-      "products": [
-        "Dynamics 365 Customer Insights - Journeys"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579982"
-    },
-    {
-      "id": 579975,
-      "title": "Power Automate: Direct triggers for desktop flows",
-      "description": "Desktop flows will support direct triggers, enabling automations to start in response to supported events without requiring an intermediary cloud flow. This simplifies automation design and reduces the effort required to connect desktop flows to business processes.",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-11-12",
-      "products": [
-        "Power Automate"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579975"
-    },
-    {
-      "id": 579974,
-      "title": "Power Automate: Credentials - Integration with Delinea secret server",
-      "description": "Power Automate will support Delinea Secret Server as an external credential provider for desktop flows. Organizations can securely use credentials managed in Delinea for machine sign-in and credential retrieval during attended and unattended automation.",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-11-12",
-      "products": [
-        "Power Automate"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579974"
-    },
-    {
-      "id": 579903,
-      "title": "Dynamics 365 Customer Insights - Journeys: Send each message only once with deduplication for SMS and custom channels",
-      "description": "Deduplicates recipients by contact point, so each phone number or custom channel address gets the message once per send. Eliminates manual post-send clean-up, wasted messaging spend and the customer annoyance of duplicate texts. Brings SMS and custom channels to parity with email's built-in deduplication.",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Dynamics 365 Customer Insights - Journeys"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579903"
-    },
-    {
-      "id": 579897,
-      "title": "Outlook: Copilot Chat Sheet UX Update for Mobile",
-      "description": "Copilot Chat in Outlook on iOS and Android is getting updated! You'll notice smoother animations, improved strings, and some small changes to the header, such as the new/temporary chat button being moved behind the ... button.",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Outlook"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579897"
-    },
-    {
-      "id": 579193,
-      "title": "Microsoft Edge: Top sites in Edge search bar",
-      "description": "Adding easy access to top sites in Edge search bar on desktop. Users can add, edit, remove, or hide top sites. Admins can control available to this feature using the NewTabPageManagedQuickLinks and NewTabPageQuickLinksEnabled policies.",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft Edge"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579193"
-    },
-    {
-      "id": 578880,
-      "title": "Microsoft 365: [Education] Practice presentations with Speaker Coach in Learning Activities",
-      "description": "In learning activities, students can rehearse presentations, receive feedback on their delivery, and practice again with targeted suggestions to improve clarity and confidence. #education",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft 365"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578880"
-    },
-    {
-      "id": 578877,
-      "title": "Dynamics 365 Finance: Submit only validated records to Dynamics 365 Finance",
-      "description": "The write to business rules engine configuration experience introduces an option to submit only records that have successfully passed Account structure validation. When enabled, Business Performance Planning filters the writeback dataset and submits only records marked as valid by account structure validation to the business rules engine ",
-      "status": "In development",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Dynamics 365 Finance"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578877"
-    },
-    {
-      "id": 578863,
-      "title": "Dynamics 365 Customer Insights - Journeys: Build audiences faster with reusable segment templates",
-      "description": "Segment templates help you build audiences without recreating queries for each campaign. Choose a built-in template for common scenarios such as event attendance or email engagement, or save your own segment query as a reusable custom template. Add placeholders with hint text to guide marketers through entering campaign-specific values, r",
-      "status": "In development",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-12",
-      "products": [
-        "Dynamics 365 Customer Insights - Journeys"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578863"
-    },
-    {
-      "id": 577545,
-      "title": "Microsoft 365: [Education] Microsoft Learning Zone - Minecraft connected lessons",
-      "description": "Bring Minecraft Education to every classroom with AI-powered tools that match curriculum goals to Build Challenges, blend lessons with project-based learning, launch directly from Learning Zone, and give you full visibility into participation, completion, and student understanding. #education",
-      "status": "In development",
-      "gaDate": "February CY2027",
-      "modified": "2026-11-12",
-      "products": [
-        "Microsoft 365"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577545"
     }
   ]
 }
