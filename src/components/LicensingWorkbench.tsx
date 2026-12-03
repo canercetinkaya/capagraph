@@ -3123,42 +3123,6 @@ export default function LicensingWorkbench({
         ) : (
           <div {...matrixTabs.panelProps("addons")} />
         )}
-
-        <footer
-          style={{
-            marginTop: "2rem",
-            paddingTop: "1rem",
-            borderTop: "1px solid var(--border-subtle)",
-            display: "flex",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "0.75rem",
-            fontSize: "0.77rem",
-            color: "var(--ink-muted)",
-          }}
-        >
-          <span>
-            {locale === "tr"
-              ? `Capagraph v8.0 · ${totalAtomicCount} Yetenek · 54 Resmi Add-on · 620 Resmi SKU · ${totalCompetitorsCount} Rakip`
-              : `Capagraph v8.0 · ${totalAtomicCount} Capabilities · 54 Add-ons · 620 Official SKUs · ${totalCompetitorsCount} Vendors`}
-          </span>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link href="/planner" className="doc-link">
-              {locale === "tr" ? "Paket Planlayıcı →" : "Plan Builder →"}
-            </Link>
-            <Link href="/updates" className="doc-link">
-              {locale === "tr" ? "Resmi Kaynak & Roadmap →" : "Sources & Roadmap →"}
-            </Link>
-            <Link href="/compare" className="doc-link">
-              {locale === "tr"
-                ? `Rakip Rehberi (${totalCompetitorsCount}) →`
-                : `Competitors (${totalCompetitorsCount}) →`}
-            </Link>
-            <Link href="/contact" className="doc-link">
-              {locale === "tr" ? "İletişim & Bülten →" : "Contact & Newsletter →"}
-            </Link>
-          </div>
-        </footer>
       </main>
     </div>
   );
