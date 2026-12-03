@@ -13,6 +13,7 @@ import {
   type CompetitorProduct,
 } from "@/data/catalog";
 import { ALL_SUB_FEATURES, groupSubFeaturesBySubcategory } from "@/data/subfeatures";
+import { POC_CRITERIA_BY_ONTOLOGY } from "@/data/poc-criteria";
 import {
   getProductEvidenceNodes,
   getProductFeatureEvidence,
@@ -39,6 +40,14 @@ interface VersusPreset {
 }
 
 const VERSUS_PRESETS: VersusPreset[] = [
+  {
+    id: "endpoint-dlp-poc",
+    labelTr: "Endpoint DLP (PoC): Purview vs Netskope vs Forcepoint",
+    labelEn: "Endpoint DLP (PoC): Purview vs Netskope vs Forcepoint",
+    a: "netskope-one-sse",
+    b: "forcepoint-dlp",
+    m365: "m365-e5",
+  },
   {
     id: "edr",
     labelTr: "EDR: CrowdStrike vs SentinelOne vs Cortex XDR",
@@ -780,9 +789,18 @@ export default function VersusStudioClient() {
               ? `Atomik Yetenek Kıyaslama Matrisi (${rows.length} Özellik)`
               : `Atomic Capability Head-to-Head Matrix (${rows.length} Features)`}
           </h2>
-          <Link href="/compare" className="doc-link" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
-            {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length}) →
-          </Link>
+          <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+            <Link
+              href="/rfp?template=rfp-endpoint-dlp-poc"
+              className="v3-pill"
+              style={{ textDecoration: "none", fontSize: "0.76rem", fontWeight: 600 }}
+            >
+              {isTr ? "PoC Değerlendirme Seti (/rfp) →" : "Download PoC Kit (/rfp) →"}
+            </Link>
+            <Link href="/compare" className="doc-link" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
+              {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length}) →
+            </Link>
+          </div>
         </div>
 
         {rows.length === 0 ? (
@@ -837,51 +855,90 @@ export default function VersusStudioClient() {
                         {grp.label} ({grp.items.length})
                       </td>
                     </tr>
-                    {grp.items.map((sf) => (
-                      <tr key={sf.id}>
-                        <td>
-                          <div
-                            style={{ fontWeight: 600, fontSize: "0.84rem" }}
-                            title={
-                              sf.servicePlanCode
-                                ? `Microsoft Service Plan: ${sf.servicePlanCode}`
-                                : undefined
-                            }
-                          >
-                            {sf.name[dataLocale]}
-                          </div>
-                          {sf.provenance === "third_party" && (
-                            <div style={{ marginTop: "0.2rem", fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600 }}>
-                              {isTr ? "★ 3. Parti Farkı" : "★ 3rd-Party Unique"}
+                    {grp.items.map((sf) => {
+                      const poc = sf.ontologyId ? POC_CRITERIA_BY_ONTOLOGY[sf.ontologyId] : undefined;
+                      return (
+                        <tr key={sf.id}>
+                          <td>
+                            <div
+                              style={{ fontWeight: 600, fontSize: "0.84rem" }}
+                              title={
+                                sf.servicePlanCode
+                                  ? `Microsoft Service Plan: ${sf.servicePlanCode}`
+                                  : undefined
+                              }
+                            >
+                              {sf.name[dataLocale]}
                             </div>
-                          )}
-                        </td>
-                        {m365Plan !== "none" && (
-                          <td className="v12-vs-m365-col">
-                            {renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}
+                            {sf.provenance === "third_party" && (
+                              <div style={{ marginTop: "0.2rem", fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600 }}>
+                                {isTr ? "★ 3. Parti Farkı" : "★ 3rd-Party Unique"}
+                              </div>
+                            )}
+                            {poc && (
+                              <details style={{ marginTop: "0.35rem", fontSize: "0.74rem", color: "var(--ink-muted)" }}>
+                                <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--accent-primary)" }}>
+                                  {isTr ? "PoC Testi, Paket & Kapsam Koşulu" : "PoC Test, Package & Scope Criteria"}
+                                </summary>
+                                <div
+                                  style={{
+                                    marginTop: "0.35rem",
+                                    padding: "0.45rem 0.55rem",
+                                    borderRadius: "6px",
+                                    background: "var(--bg-subtle)",
+                                    border: "1px solid var(--border-subtle)",
+                                    display: "grid",
+                                    gap: "0.3rem",
+                                    lineHeight: 1.45,
+                                  }}
+                                >
+                                  <div>
+                                    <strong>{isTr ? "Paket / Önkoşul:" : "Package / Prereq:"}</strong>{" "}
+                                    {poc.packageCheck[dataLocale]}
+                                  </div>
+                                  <div>
+                                    <strong>{isTr ? "Kapsam (OS / Kanal):" : "Scope (OS / Channel):"}</strong>{" "}
+                                    {poc.scopeAxes[dataLocale]}
+                                  </div>
+                                  <div>
+                                    <strong>{isTr ? "PoC Testi:" : "PoC Test:"}</strong>{" "}
+                                    {poc.pocTest[dataLocale]}
+                                  </div>
+                                  <div>
+                                    <strong>{isTr ? "Kabul Ölçütü:" : "Acceptance:"}</strong>{" "}
+                                    {poc.acceptanceMetric[dataLocale]}
+                                  </div>
+                                </div>
+                              </details>
+                            )}
                           </td>
-                        )}
-                        {selectedProducts.map((comp) => {
-                          const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
-                          return (
-                            <td key={comp.id}>
-                              <div>{renderBadge(ev.level, comp.id)}</div>
-                              {ev.fact && (
-                                <EvidencePopover
-                                  triggerLabel={isTr ? "Kanıt" : "Evidence"}
-                                  title={`${shortTitle(comp)} · ${sf.name[dataLocale]}`}
-                                  summary={isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
-                                  sourceUrl={ev.fact.officialSourceUrl}
-                                  sourceLabel={isTr ? "Resmi Kaynak" : "Official Source"}
-                                  verifiedDate={ev.fact.verifiedAt}
-                                  closeLabel={isTr ? "Kapat" : "Close"}
-                                />
-                              )}
+                          {m365Plan !== "none" && (
+                            <td className="v12-vs-m365-col">
+                              {renderBadge(sf.basePlanSupport[m365Plan] ?? "none")}
                             </td>
-                          );
-                        })}
-                      </tr>
-                    ))}
+                          )}
+                          {selectedProducts.map((comp) => {
+                            const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+                            return (
+                              <td key={comp.id}>
+                                <div>{renderBadge(ev.level, comp.id)}</div>
+                                {ev.fact && (
+                                  <EvidencePopover
+                                    triggerLabel={isTr ? "Kanıt" : "Evidence"}
+                                    title={`${shortTitle(comp)} · ${sf.name[dataLocale]}`}
+                                    summary={isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
+                                    sourceUrl={ev.fact.officialSourceUrl}
+                                    sourceLabel={isTr ? "Resmi Kaynak" : "Official Source"}
+                                    verifiedDate={ev.fact.verifiedAt}
+                                    closeLabel={isTr ? "Kapat" : "Close"}
+                                  />
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      );
+                    })}
                   </React.Fragment>
                 ))}
               </tbody>

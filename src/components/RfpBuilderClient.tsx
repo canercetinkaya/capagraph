@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const RfpScoreChart = dynamic(() => import("@/components/RfpScoreChart"), {
@@ -15,6 +16,10 @@ import {
   type CompetitorProduct,
 } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
+import {
+  ENDPOINT_DLP_POC_ONTOLOGY_IDS,
+  POC_CRITERIA_BY_ONTOLOGY,
+} from "@/data/poc-criteria";
 import {
   getProductFeatureEvidence,
   getProductSourceStatus,
@@ -32,6 +37,13 @@ interface RfpTemplate {
 }
 
 const RFP_TEMPLATES: RfpTemplate[] = [
+  {
+    id: "rfp-endpoint-dlp-poc",
+    labelTr: "Endpoint DLP PoC Seti (Purview · Netskope · Forcepoint)",
+    labelEn: "Endpoint DLP PoC Kit (Purview · Netskope · Forcepoint)",
+    category: "purview_data_security",
+    ontologyIds: ENDPOINT_DLP_POC_ONTOLOGY_IDS,
+  },
   {
     id: "rfp-edr",
     labelTr: "Kurumsal EDR / XDR İhalesi",
@@ -101,10 +113,14 @@ function shortTitle(comp: CompetitorProduct): string {
 export default function RfpBuilderClient() {
   const { dataLocale } = useLocale();
   const isTr = dataLocale === "tr";
+  const searchParams = useSearchParams();
+  const urlTemplateId = searchParams.get("template")?.trim() ?? "";
+  const initialTemplate =
+    RFP_TEMPLATES.find((tpl) => tpl.id === urlTemplateId) ?? RFP_TEMPLATES[0];
 
-  const [selectedIds, setSelectedIds] = useState<string[]>(RFP_TEMPLATES[0].ontologyIds);
+  const [selectedIds, setSelectedIds] = useState<string[]>(initialTemplate.ontologyIds);
   const [search, setSearch] = useState<string>("");
-  const [catScope, setCatScope] = useState<"all" | CapabilityCategory>("endpoint_security");
+  const [catScope, setCatScope] = useState<"all" | CapabilityCategory>(initialTemplate.category);
   const [preparedFor, setPreparedFor] = useState<string>("");
   const [preparedBy, setPreparedBy] = useState<string>("");
 
@@ -252,6 +268,109 @@ export default function RfpBuilderClient() {
     downloadCsvReport("capagraph-rfp-scorecard.csv", headers, rows);
   };
 
+  const handleExportPocKit = () => {
+    const netskope = COMPETITOR_PRODUCTS.find((c) => c.id === "netskope-one-sse");
+    const forcepoint = COMPETITOR_PRODUCTS.find((c) => c.id === "forcepoint-dlp");
+    const compareVendors: CompetitorProduct[] =
+      catScope === "purview_data_security" && netskope && forcepoint
+        ? [netskope, forcepoint]
+        : rankedVendors.slice(0, 2).map((v) => v.comp);
+
+    const fmtStatus = (
+      comp: CompetitorProduct | undefined,
+      ontologyId: string | undefined
+    ): string => {
+      if (!comp || !ontologyId) return isTr ? "Doğrulanamadı" : "Unverified";
+      const ev = getProductFeatureEvidence(comp.id, ontologyId);
+      if (!ev.fact) return isTr ? "Doğrulanamadı (Resmi belge bekleniyor)" : "Unverified (Awaiting official doc)";
+      const lvl =
+        ev.level === "full"
+          ? isTr
+            ? "Tam"
+            : "Full"
+          : ev.level === "partial"
+          ? isTr
+            ? "Kısmi"
+            : "Partial"
+          : ev.fact.supportLevel === "related"
+          ? isTr
+            ? "İlişkili"
+            : "Related"
+          : isTr
+          ? "Yok"
+          : "None";
+      return `${lvl} (${ev.fact.verifiedAt?.slice(0, 10) || "2026"}) — ${ev.fact.officialSourceUrl}`;
+    };
+
+    const headers = isTr
+      ? [
+          "Kriter / Atomik Yetenek",
+          "M365 Paket & Eklenti Önkoşulu",
+          "Kapsam & Koşul (OS / Kanal / Mod)",
+          "PoC Test Senaryosu",
+          "Kabul Ölçütü (Pass / Fail)",
+          "Microsoft 365 E5 (Resmi Kaynak)",
+          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Aday 1"} (Durum & Resmi Kaynak)`,
+          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Aday 2"} (Durum & Resmi Kaynak)`,
+          "Kurum Önceliği (Zorunlu / Opsiyonel)",
+          "PoC Test Sonucu (Geçti / Kaldı)",
+          "Kurum İçi PoC Notu (Yerel)",
+        ]
+      : [
+          "Requirement / Atomic Capability",
+          "M365 Edition & Add-on Prereq",
+          "Scope & Conditions (OS / Channel / Mode)",
+          "PoC Test Scenario",
+          "Acceptance Criterion (Pass / Fail)",
+          "Microsoft 365 E5 (Official Source)",
+          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Vendor 1"} (Status & Official Source)`,
+          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Vendor 2"} (Status & Official Source)`,
+          "Org Priority (Must / Optional)",
+          "PoC Result (Pass / Fail)",
+          "Internal PoC Notes (Local)",
+        ];
+
+    const rows = selectedFeatures.map((sf) => {
+      const poc = sf.ontologyId ? POC_CRITERIA_BY_ONTOLOGY[sf.ontologyId] : undefined;
+      const e3Status = sf.basePlanSupport["m365-e3"] ?? "none";
+      const e5Status = sf.basePlanSupport["m365-e5"] ?? "none";
+      const m365Pkg =
+        e3Status === "full"
+          ? "M365 E3 / E5"
+          : e5Status === "full"
+          ? sf.unlockedByAddons?.length
+            ? `M365 E5 (${isTr ? "veya eklenti" : "or add-on"}: ${sf.unlockedByAddons.join(", ")})`
+            : "M365 E5"
+          : isTr
+          ? "3. Parti / Özel Modül"
+          : "3rd-Party / Add-on";
+
+      return [
+        sf.name[dataLocale],
+        poc ? poc.packageCheck[dataLocale] : m365Pkg,
+        poc ? poc.scopeAxes[dataLocale] : sf.servicePlanCode || "—",
+        poc
+          ? poc.pocTest[dataLocale]
+          : isTr
+          ? "Resmi dokümandaki işlevselliği pilot cihazda doğrulayın."
+          : "Validate documented capability on a pilot device.",
+        poc
+          ? poc.acceptanceMetric[dataLocale]
+          : isTr
+          ? "Kriter politika moduna göre hatasız çalışmalı ve log üretmelidir."
+          : "Control enforces per policy and emits audit telemetry.",
+        `${e5Status === "full" ? (isTr ? "Dahil" : "Included") : e5Status === "partial" ? (isTr ? "Kısmi" : "Partial") : (isTr ? "Hariç" : "Excluded")} — ${sf.microsoftDocUrl || "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"}`,
+        fmtStatus(compareVendors[0], sf.ontologyId),
+        fmtStatus(compareVendors[1], sf.ontologyId),
+        "",
+        "",
+        "",
+      ];
+    });
+
+    downloadCsvReport("capagraph-poc-evaluation-kit.csv", headers, rows);
+  };
+
   const handleExportPdf = () => {
     const top10 = rankedVendors.slice(0, 10);
     openPrintableExecutiveBrief({
@@ -350,11 +469,19 @@ export default function RfpBuilderClient() {
           </Link>
           <button
             type="button"
+            className="btn-primary"
+            onClick={handleExportPocKit}
+            style={{ cursor: "pointer", padding: "0.42rem 0.85rem", fontSize: "0.8rem" }}
+          >
+            {isTr ? "PoC Değerlendirme Seti (Excel)" : "PoC Evaluation Kit (Excel)"}
+          </button>
+          <button
+            type="button"
             className="v3-pill"
             onClick={handleExportCsv}
             style={{ cursor: "pointer" }}
           >
-            {isTr ? "Excel / CSV İndir" : "Export Excel / CSV"}
+            {isTr ? "Skor CSV İndir" : "Export Score CSV"}
           </button>
           <button
             type="button"

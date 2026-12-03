@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: `Enterprise RFP & POC Requirements Builder — Score ${COMPETITOR_PRODUCTS.length} Products`,
   description: `Build a custom enterprise security & M365 RFP/POC checklist across ${FEATURE_COUNT} atomic capabilities, automatically score ${COMPETITOR_PRODUCTS.length} vendors and Microsoft 365 E3/E5 with verified official citations, and export to Excel or PDF.`,
   keywords: [
+    "Endpoint DLP PoC checklist Purview Netskope Forcepoint",
     "EDR RFP template",
     "DLP RFP requirements checklist",
     "Email security POC scorecard",
@@ -61,7 +62,9 @@ export default function RfpBuilderPage() {
         }}
       />
       <SiteNav active="rfp" />
-      <RfpBuilderClient />
+      <Suspense fallback={null}>
+        <RfpBuilderClient />
+      </Suspense>
     </div>
   );
 }
