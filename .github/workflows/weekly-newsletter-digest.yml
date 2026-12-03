@@ -2,30 +2,52 @@ name: Capagraph Weekly Change Radar Newsletter Digest
 
 on:
   schedule:
-    # Every Monday at 07:00 UTC
+    # Every Monday at 07:00 UTC (10:00 TRT)
     - cron: "0 7 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   dispatch-weekly-digest:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Capagraph Weekly Newsletter Dispatch
+      - name: Azure OIDC Login
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Trigger Capagraph Weekly Newsletter Dispatch (Direct Azure Container App FQDN)
         env:
           ADMIN_DISPATCH_SECRET: ${{ secrets.ADMIN_DISPATCH_SECRET }}
+          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-capagraph-dev' }}
+          ENV_TYPE: ${{ vars.ENVIRONMENT_TYPE || 'dev' }}
         run: |
           if [ -z "$ADMIN_DISPATCH_SECRET" ]; then
             echo "ADMIN_DISPATCH_SECRET not configured; skipping live dispatch."
             exit 0
           fi
-          HTTP_CODE=$(curl -sS -o /tmp/dispatch_resp.json -w "%{http_code}" \
-            -X POST "https://capagraph.com/api/newsletter/dispatch" \
+          APP_NAME="capagraph-app-${ENV_TYPE}"
+          ACA_FQDN=$(az containerapp show \
+            --name "$APP_NAME" \
+            --resource-group "$RG_NAME" \
+            --query "properties.configuration.ingress.fqdn" \
+            -o tsv)
+          if [ -z "$ACA_FQDN" ]; then
+            echo "Failed to resolve ACA FQDN for ${APP_NAME} in ${RG_NAME}."
+            exit 1
+          fi
+          echo "Dispatching weekly digest to https://${ACA_FQDN}/api/newsletter/dispatch"
+          HTTP_CODE=$(curl -sS --max-time 60 -o /tmp/dispatch_resp.json -w "%{http_code}" \
+            -X POST "https://${ACA_FQDN}/api/newsletter/dispatch" \
             -H "x-capagraph-dispatch-secret: ${ADMIN_DISPATCH_SECRET}" \
             -H "Content-Type: application/json" \
             -d '{"mode":"weekly-digest"}')
           echo "Dispatch HTTP status: $HTTP_CODE"
           cat /tmp/dispatch_resp.json || true
+          echo ""
           test "$HTTP_CODE" -ge 200 -a "$HTTP_CODE" -lt 300
