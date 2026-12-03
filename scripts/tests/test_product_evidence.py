@@ -283,6 +283,49 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
 
+    def test_scoped_fortiedr_guides_supersede_generic_isolation_claims(self):
+        from lib.product_evidence import FORTIEDR_ISOLATION_GUIDE
+
+        product = "fortinet-fortiedr"
+        guide = FORTIEDR_ISOLATION_GUIDE
+        anchors = PILOTS[guide][3]
+        dedicated = {**self.target(cleaned_text=" ".join(anchors)), "url": guide}
+        generic = self.target()
+        prior = {"schemaVersion": 2, "facts": [
+            evidence_record(generic, product, DEVICE_ISOLATION, "full", *self.notes, "extractor-critic"),
+        ]}
+        nodes = {DEVICE_ISOLATION: "Device network isolation"}
+        for target, expected in (
+            (dedicated, ["partial"]),
+            ({**dedicated, "cleaned_text": "Isolate device"}, []),
+        ):
+            result, _ = reconcile_evidence(
+                prior, [generic, target], {self.url: {product}, guide: {product}},
+                {product: {"id": product}}, {product: nodes}, nodes, {"vendor": 7},
+                self.now, 2, lambda *_: self.fail("Generic extraction must not override the scope guide"),
+                lambda *_: True,
+            )
+            self.assertEqual([fact["supportLevel"] for fact in result["facts"]], expected)
+
+    def test_deferred_scoped_guide_retains_only_fresh_verified_decision(self):
+        from lib.product_evidence import FORTIEDR_ISOLATION_GUIDE
+
+        product = "fortinet-fortiedr"
+        guide = FORTIEDR_ISOLATION_GUIDE
+        checked = (self.now - timedelta(days=1)).isoformat()
+        target = {**self.target(), "url": guide, "checked_at": checked}
+        fact = evidence_record(target, product, DEVICE_ISOLATION, "partial", *self.notes, "source-rule")
+        nodes = {DEVICE_ISOLATION: "Device network isolation"}
+        policy = {"vendorSlug": "vendor", "contentUsagePolicy": "facts_only"}
+        for ttl, expected in ((7, [fact]), (1, [])):
+            result, _ = reconcile_evidence(
+                {"schemaVersion": 2, "facts": [fact]}, [], {guide: {product}},
+                {product: {"id": product}}, {product: nodes}, nodes, {"vendor": ttl},
+                self.now, 2, lambda *_: self.fail("Deferred guides must not be sent to a model"),
+                lambda *_: True, deferred_sources={guide: policy},
+            )
+            self.assertEqual(result["facts"], expected)
+
     def test_curated_datasheets_precede_catalog_and_discovered_urls(self):
         pdfs = [f"{self.url}/z-curated.pdf", f"{self.url}/y-curated.pdf"]
         catalog = f"{self.url}/a-catalog"

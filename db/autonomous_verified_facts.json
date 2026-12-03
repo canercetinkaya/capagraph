@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-03T10:21:06.387867+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 1297,
+  "totalVerifiedFacts": 1294,
   "newlyPromotedInLastRun": 102,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -15231,49 +15231,13 @@
       "productId": "fortinet-fortiedr",
       "vendorSlug": "fortinet",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
-      "supportLevel": "full",
-      "factSummaryTr": "FortiEDR 7.2.0 tehdit avcılığı sorgularını kaydedebilir ve sorguları zamanlanmış algılama için kullanabilir.",
-      "factSummaryEn": "FortiEDR 7.2.0 can save threat hunting queries and schedule them for recurring detection.",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters",
-      "sourceSha256": "2bdb025b92deb08c9aabe6136e8bb3ad15d7a8f3e63c7bbe279e564b38cfebe3",
-      "verifiedAt": "2026-12-03T10:12:34.676206+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "vendorSlug": "fortinet",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
-      "supportLevel": "full",
-      "factSummaryTr": "FortiEDR 7.2.0, tehdä istihbarat akışı (Threat Intelligence Feed) konfigürasyonuna dayanarak STIX/TAXII verilerinden Tehdit Avcılıſı (Threat Hunting) sorguları oluşturur.",
-      "factSummaryEn": "FortiEDR 7.2.0 creates Threat Hunting queries based on data fetched from STIX/TAXII feeds when a Threat Intelligence Feed connector is configured.",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/900872/threat-intelligence-feed-integration",
-      "sourceSha256": "605bbeb5ea8a35922653b11b4ea625025878bd82b348b2173c420099014fafd6",
-      "verifiedAt": "2026-12-03T10:15:47.764504+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "vendorSlug": "fortinet",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
-      "supportLevel": "full",
-      "factSummaryTr": "FortiEDR 7.2.5, lisansa bağlı bir eklenti olarak dosya, kayıt defteri, ağ, işlem ve olay günlükleri özniteliklerine göre IOC'leri ve kötü amaçlı yazılımları aramak için Tehdit Avcılığı (Threat Hunting) özelliği sağlar.",
-      "factSummaryEn": "FortiEDR 7.2.5 provides Threat Hunting as a license-dependent add-on to search for IOCs and malware based on file, registry key, network, process, and event log attributes.",
+      "supportLevel": "partial",
+      "factSummaryTr": "FortiEDR Threat Hunting, Windows ve Linux olaylarını sorgular. Threat Hunting lisans eklentisi ve Collector 5.0 veya üzeri gerekir.",
+      "factSummaryEn": "FortiEDR Threat Hunting queries Windows and Linux activity. It requires the Threat Hunting add-on and Collector 5.0 or later.",
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting",
       "sourceSha256": "6dcd1a8fc50971edbfb7998402b46fb43aaf01decdc69d99413d8e87a43f00bb",
-      "verifiedAt": "2026-12-03T10:15:46.723107+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "fortinet-fortiedr",
-      "vendorSlug": "fortinet",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
-      "supportLevel": "full",
-      "factSummaryTr": "FortiEDR çözümü, uç nokta cihazlarındaki şüpheli etkinlikleri tespit etmek, incelemek, yalıtmak ve hafifletmek için tehdit avcılığı yetenekleri sunar.",
-      "factSummaryEn": "The FortiEDR solution provides threat-hunting capabilities focused on detecting, investigating, containing, and mitigating suspicious activities on end-user devices.",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/354083/introducing-fortiedr",
-      "sourceSha256": "c7ed5f70c5fca14ec777e9e7f0b50bfec45ef6a65e44e5f8c6502d8d6340e92b",
-      "verifiedAt": "2026-12-03T10:12:22.831690+00:00",
-      "verificationMethod": "extractor-critic"
+      "verifiedAt": "2026-12-03T10:31:48.184653+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "fortinet-fortiedr",
@@ -15291,12 +15255,12 @@
       "productId": "fortinet-fortiedr",
       "vendorSlug": "fortinet",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
-      "supportLevel": "full",
-      "factSummaryTr": "FortiEDR 7.2.5, FortiEDR Collector yönetiminde ayrı bir cihaz izolasyonu eylemi sunar.",
-      "factSummaryEn": "FortiEDR 7.2.5 provides a dedicated device isolation action for FortiEDR Collectors.",
+      "supportLevel": "partial",
+      "factSummaryTr": "FortiEDR 7.2.5 yeni ağ oturumlarını engeller. Mevcut oturumlar, gelen RDP ve ICMP trafiği izolasyonun dışında kalır.",
+      "factSummaryEn": "FortiEDR 7.2.5 isolates new network sessions. Existing sessions and incoming RDP and ICMP are exempt.",
       "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation",
       "sourceSha256": "4ecd9d2781f5cdda1d4ed98a78604207fae933ac791220c81626b9db20e47b77",
-      "verifiedAt": "2026-12-03T10:12:33.395078+00:00",
+      "verifiedAt": "2026-12-03T10:31:46.923080+00:00",
       "verificationMethod": "source-rule"
     },
     {
