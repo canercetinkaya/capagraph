@@ -26,6 +26,7 @@ import urllib.parse
 import urllib.robotparser
 import urllib.request
 from datetime import datetime, timezone
+from functools import partial
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -39,7 +40,9 @@ from lib.doc_discovery import (  # noqa: E402
     merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
-from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
+from lib.product_evidence import (  # noqa: E402
+    binding_index, curated_document_bindings, read_products, reconcile_evidence,
+)
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
 
 POLICY_FILE = ROOT / "config" / "vendor_registry.json"
@@ -364,6 +367,10 @@ def _fetch_single_official_source(
 
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
     import os
+
+    started = time.monotonic()
+    deadline = started + max(1, int(os.getenv("CAPAGRAPH_MAX_RUNTIME_SEC", "2100")))
+    discovery_deadline = min(started + 600, deadline)
     if max_extractions_per_run is None:
         max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "85")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
@@ -403,20 +410,23 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         if f.get("supportLevel") in {"full", "partial", "none"}:
             verified_nodes_by_prod.setdefault(f.get("productId", ""), set()).add(f.get("capabilityNodeId", ""))
 
-    # Stage 1 & 2: Concurrent Watcher across all catalog + discovered URLs
-    fetched_results: list[dict[str, Any]] = []
+    def fetch(url: str) -> dict[str, Any]:
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Watcher could not revalidate all previously bound sources within the run window.")
+        return _fetch_single_official_source(url, source_policies, prev_hashes)
+
+    print(f"[evidence] Watcher started for {len(all_urls)} URLs.", flush=True)
+    # An incomplete Watcher cannot safely replace the published evidence snapshot.
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [
-            pool.submit(_fetch_single_official_source, u, source_policies, prev_hashes)
-            for u in all_urls
-        ]
-        for fut in concurrent.futures.as_completed(futures):
-            fetched_results.append(fut.result())
+        fetched_results = list(pool.map(fetch, all_urls))
+    print(f"[evidence] Watcher finished after {time.monotonic() - started:.1f}s.", flush=True)
 
     # Stage 2B: Autonomous Official Doc Discovery (1-hop same-publisher feature docs)
     existing_url_set = set(all_urls)
     discovered_candidates: list[dict[str, Any]] = []
     for res in fetched_results:
+        if time.monotonic() >= discovery_deadline:
+            break
         if not res.get("ok") or not res.get("raw_html") or res.get("content_usage") == "metadata_link_only":
             continue
         url = res["url"]
@@ -465,11 +475,16 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         }
         if publisher_hosts:
             sitemap_hosts[pid] = publisher_hosts
-    if sitemap_hosts:
+    if sitemap_hosts and time.monotonic() < discovery_deadline:
+        def read_sitemap(host: str) -> list[tuple[str, str]]:
+            return read_publisher_sitemaps(host) if time.monotonic() < discovery_deadline else []
+
         hosts = sorted(set().union(*sitemap_hosts.values()))
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            sitemap_documents = dict(zip(hosts, pool.map(read_publisher_sitemaps, hosts)))
+            sitemap_documents = dict(zip(hosts, pool.map(read_sitemap, hosts)))
         for pid, hosts in sorted(sitemap_hosts.items()):
+            if time.monotonic() >= discovery_deadline:
+                break
             verified_set = verified_nodes_by_prod.get(pid, set())
             unverified_nodes = {
                 nid: fname for nid, fname in feature_sets[pid].items() if nid not in verified_set
@@ -498,15 +513,17 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     )
     bindings = binding_index(products, ROOT)
     newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
-    if newly_discovered_urls:
-        all_urls.extend(newly_discovered_urls)
+    if newly_discovered_urls and time.monotonic() < discovery_deadline:
+        def fetch_discovered(url: str) -> dict[str, Any] | None:
+            if time.monotonic() >= discovery_deadline:
+                return None
+            return _fetch_single_official_source(url, source_policies, prev_hashes)
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            extra_futures = [
-                pool.submit(_fetch_single_official_source, u, source_policies, prev_hashes)
-                for u in newly_discovered_urls
-            ]
-            for fut in concurrent.futures.as_completed(extra_futures):
-                fetched_results.append(fut.result())
+            for result in pool.map(fetch_discovered, newly_discovered_urls):
+                if result is not None:
+                    all_urls.append(result["url"])
+                    fetched_results.append(result)
 
     # Sort deterministically by URL order
     url_order = {u: i for i, u in enumerate(all_urls)}
@@ -585,9 +602,13 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         encoding="utf-8",
     )
 
+    remaining = max(0, round(deadline - time.monotonic()))
+    print(f"[evidence] Extractor and Critic started with {remaining}s remaining.", flush=True)
     snapshot, quarantined_items = reconcile_evidence(
         previous, fetched_results, bindings, products, feature_sets, node_names, slas,
-        datetime.now(timezone.utc), max_extractions_per_run, call_structured_llm, copyright_similarity_guard,
+        datetime.now(timezone.utc), max_extractions_per_run,
+        partial(call_structured_llm, deadline=deadline), copyright_similarity_guard,
+        deadline=deadline, priority_urls={url for _, url in curated_document_bindings(ROOT)},
     )
     VERIFIED_FACTS_FILE.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

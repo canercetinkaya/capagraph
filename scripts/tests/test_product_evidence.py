@@ -281,6 +281,61 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
 
+    def test_deadline_publishes_completed_curated_review_and_retries_waiting_docs(self):
+        ordinary = self.url + "/a-ordinary"
+        curated = self.url + "/z-datasheet.pdf"
+        targets = [{**self.target(), "url": url} for url in (ordinary, curated)]
+        products = {self.product_id: {"id": self.product_id, "name": "Product Enterprise"}}
+        bindings = {target["url"]: {self.product_id} for target in targets}
+        nodes = {self.node_id: "External shared channels"}
+        visited = []
+
+        def review(_, payload):
+            doc = json.loads(payload)
+            if "url" in doc:
+                visited.append(doc["url"])
+                return {"facts": [self.claim()]}, "model"
+            return {"approved": [0]}, "model"
+
+        def run(previous, deadline=None):
+            return reconcile_evidence(
+                previous, targets, bindings, products, {self.product_id: nodes}, nodes,
+                {"vendor": 7}, self.now, 2, review, lambda *_: True,
+                deadline=deadline, priority_urls={curated},
+            )
+
+        with patch("lib.product_evidence.time.monotonic", side_effect=[0, 10]):
+            result, quarantine = run({}, deadline=10)
+        self.assertEqual(quarantine, [])
+        self.assertEqual(visited, [curated])
+        self.assertEqual(set(result["sourceChecks"]), {curated})
+        self.assertEqual([fact["officialSourceUrl"] for fact in result["facts"]], [curated])
+
+        resumed, _ = run(result)
+        self.assertEqual(visited, [curated, ordinary])
+        self.assertEqual({fact["officialSourceUrl"] for fact in resumed["facts"]}, {curated, ordinary})
+
+    def test_gemini_does_not_back_off_past_the_run_deadline(self):
+        from io import BytesIO
+        from urllib.error import HTTPError
+        from lib import llm_router
+
+        env = {"GEMINI_API_KEY": "fake-test-key", "GEMINI_MODEL": "gemini-test"}
+        throttled = HTTPError("https://example.org", 429, "quota", {}, BytesIO())
+        with (
+            throttled,
+            patch.dict("os.environ", env, clear=True),
+            patch.object(llm_router, "_GEMINI_KEY_LAST_TS", {}),
+            patch.object(llm_router.time, "monotonic", return_value=100),
+            patch.object(llm_router.time, "sleep") as sleep,
+            patch.object(llm_router.urllib.request, "urlopen", side_effect=throttled) as request,
+        ):
+            result, _ = llm_router.call_structured_llm("system", "prompt", deadline=110)
+        self.assertIsNone(result)
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(request.call_args.kwargs["timeout"], 10)
+        sleep.assert_not_called()
+
     def test_discovery_ranking_keeps_current_verified_sources(self):
         from lib.doc_discovery import merge_discovered_sources
 

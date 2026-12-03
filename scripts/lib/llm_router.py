@@ -91,13 +91,27 @@ def _is_valid_https_endpoint(raw_url: str) -> bool:
     return parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password
 
 
-def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45) -> tuple[dict[str, Any] | None, str]:
+def call_structured_llm(
+    system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
+    deadline: float | None = None,
+) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
     Supports multi-key Gemini round-robin + failover, Azure OpenAI, and OpenAI API.
     Returns (parsed_json_dict_or_None, provider_used).
     """
     global _GEMINI_KEY_CURSOR
+
+    def request_timeout() -> float:
+        return timeout_sec if deadline is None else min(timeout_sec, deadline - time.monotonic())
+
+    def wait_for_retry(seconds: float) -> bool:
+        if deadline is not None and time.monotonic() + seconds >= deadline:
+            return False
+        time.sleep(seconds)
+        return True
+
+    fallback = (None, "deterministic_extractive_fallback")
 
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
@@ -109,6 +123,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         and _is_valid_https_endpoint(az_endpoint)
         and _SAFE_MODEL_SLUG_RE.match(az_deploy)
     ):
+        timeout = request_timeout()
+        if timeout <= 0:
+            return fallback
         url = f"{az_endpoint}/openai/deployments/{az_deploy}/chat/completions?api-version=2024-08-01-preview"
         payload = {
             "messages": [
@@ -125,7 +142,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 headers={"Content-Type": "application/json", "api-key": az_key},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
@@ -168,8 +185,11 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 for attempt in range(2):
                     last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
                     elapsed = time.monotonic() - last_ts
-                    if last_ts > 0 and elapsed < min_interval:
-                        time.sleep(min_interval - elapsed)
+                    if last_ts > 0 and elapsed < min_interval and not wait_for_retry(min_interval - elapsed):
+                        break
+                    timeout = request_timeout()
+                    if timeout <= 0:
+                        return fallback
                     _GEMINI_KEY_LAST_TS[key_idx] = time.monotonic()
                     try:
                         req = urllib.request.Request(
@@ -181,7 +201,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                             },
                             method="POST",
                         )
-                        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                        with urllib.request.urlopen(req, timeout=timeout) as resp:
                             body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
                         content = body["candidates"][0]["content"]["parts"][0]["text"]
                         parsed = _extract_json_object(content)
@@ -193,11 +213,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                         if exc.code == 429:
                             if len(gemini_keys) > 1 and key_idx != key_order[-1]:
                                 break
-                            if attempt == 0:
-                                time.sleep(35)
+                            if attempt == 0 and wait_for_retry(35):
                                 continue
-                        if exc.code == 503 and attempt == 0:
-                            time.sleep(4)
+                        if exc.code == 503 and attempt == 0 and wait_for_retry(4):
                             continue
                         break
                     except Exception as exc:
@@ -207,6 +225,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
     # 3. Direct OpenAI API (optional fallback or dual-provider Critic)
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
+        timeout = request_timeout()
+        if timeout <= 0:
+            return fallback
         raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
         openai_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "gpt-4o-mini"
         payload = {
@@ -228,7 +249,7 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 },
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = json.loads(resp.read(_MAX_LLM_RESPONSE_BYTES).decode("utf-8"))
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
@@ -237,4 +258,4 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error(f"openai({openai_model})", exc)
 
-    return None, "deterministic_extractive_fallback"
+    return fallback
