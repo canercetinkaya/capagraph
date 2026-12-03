@@ -1,24 +1,24 @@
 # Capagraph — Complete Project Handoff & Architecture Brief (Codex Edition)
 
 > **Last Updated:** 2026-12-03  
-> **HEAD Commit:** `4b956e3` (`main`)  
+> **HEAD Commit:** `fdea9c2` (`main`)  
 > **Live Production:** https://capagraph.com (Cloudflare Free proxy `Full (Strict)` → Azure Container Apps)  
 > **GitHub Repository:** `canercetinkaya/capagraph` (branch: `main`)  
-> **Current Architecture:** `v12` — Enterprise Capability Graph, Motion Craft, Pro/Partner Hub, Multi-Jurisdiction Compliance & TimesFM 2.5 Time-Series Pipeline  
+> **Current Architecture:** `v12` — 4-Vertical Procurement & PoC Kits (31 Criteria), Multi-Language Gemini Weekly Digest, Typography CI Lock, Multi-Jurisdiction Legal & TimesFM 2.5 Time-Series Pipeline  
 > **Health Endpoint:** `https://capagraph.com/api/health`
 
 ---
 
 ## 1. Executive Summary
 
-**Capagraph** is a zero-hallucination, source-verified **Enterprise Capability Graph & Microsoft 365 Licensing Decision Platform**. It compares Microsoft 365 plans (`16` core plans + `54` official add-on/step-up SKUs across Commercial, EEA, and Education regimes) against **`80` enterprise software products** across **`200+` atomic capabilities** (dynamically derived from `COMPETITOR_PRODUCTS.length` and `ALL_SUB_FEATURES.length` — never hardcode counts), backed by:
+**Capagraph** is a zero-hallucination, source-verified **Enterprise Security Capability Comparison & Microsoft 365 Licensing Platform**. It compares **`80` enterprise software products** alongside Microsoft 365 plans (`16` core plans + `54` official add-on/step-up SKUs across Commercial, EEA, and Education regimes) across **`200+` atomic capabilities** (dynamically derived from `COMPETITOR_PRODUCTS.length` and `ALL_SUB_FEATURES.length` — never hardcode counts), backed by:
 
+- **4 Flagship Procurement & PoC Verticals (`src/data/poc-criteria.ts` — 31 Criteria):** Endpoint DLP (14), Enterprise EDR/XDR (6), Email Security & BEC (6), and M365 Immutable Backup (5) — integrated into `/vs` (collapsible PoC/Package/Scope rows), `/` (homepage showcase strip), and `/rfp` (zero-PII downloadable **PoC Evaluation Kit Excel/CSV**).
 - **Exact MILP License Optimizer** (`src/lib/milp-solver.ts`, `src/lib/optimizer.ts`) — multi-persona seat allocation with EA cliff protection (`25/25` verification suite passing).
 - **Official Microsoft Catalog & Live Roadmap** — `620` official Microsoft SKUs, `796` Service Plans, and `2,432` live Microsoft 365 Roadmap items synced via GitHub Actions.
-- **Zero-Hallucination Evidence Engine** — `1,343` verified claims across `80/80` products (`0` zero-claim products, `871` discovered official docs, `7` curated 2024–2026 official PDF datasheets, 12-month + `current_year - 2` PDF freshness cutoff).
-- **Decision & Export Workbench** — `/planner` (3Y TCO with custom EA/CSP `%` discount, white-label PDF, client-side PII-shielded Tenant CSV Audit), `/vs` (2–3 vendor head-to-head studio + SEO/GEO JSON-LD), `/rfp` (RFP scorecard + white-label PDF/CSV), `/stack` (overlap wizard), `/trust` (live telemetry), `/mcp` (Model Context Protocol endpoint), `/pro` (Early Access, Verified Partner & deterministic Partner Concierge).
-- **Multi-Jurisdiction Compliance & EU AI Act Art. 50** — `config/legal_jurisdictions.json` (`TR`, `EU_EEA`, `UK`, `US`, `JP`, `BR`, `MENA_AE`), `/privacy`, `/terms`, `/legal`, unified global `SiteFooter`, form consent checkboxes, client-side CSV email/UPN PII blocker, and `X-AI-Generated` / `aiDisclosure` API headers.
-- **Offline TimesFM 2.5 (Apache-2.0) Forecasting Pipeline** — Daily time-series collector (`scripts/record_daily_timeseries.py`) + offline CPU batch worker (`scripts/timesfm_forecast_worker.py`) with strict 21-day cold-start guard (`MIN_HISTORY_POINTS = 21`) and `probabilistic_forecast` tagging.
+- **Zero-Hallucination Evidence Engine (35m Bounded Autonomous Pipeline)** — `644 / 1,426` in-scope cells verified (`~45%` on `/trust`, `685` unique `(product, node)` pairs, `859` discovered docs across `69/80` products, `49` PDF-sourced facts, 12-month + `current_year - 2` PDF freshness cutoff, `35m` wall-clock runtime budget in `scripts/lib/runtime_budget.py`).
+- **Branded Multi-Language Mail Engine** — Licensed Regular User mailboxes (`hello@capagraph.com`, `updates@capagraph.com`), Outlook/Gmail-safe PNG logo (`public/logo-email.png`), multi-jurisdiction legal footer, Azure OIDC direct ACA weekly digest (`weekly-newsletter-digest.yml`), and zero-hallucination per-locale Gemini executive briefing (`src/lib/newsletter-digest-ai.ts`).
+- **Multi-Jurisdiction Compliance, Typography Lock & TimesFM 2.5** — `config/legal_jurisdictions.json` (7 jurisdictions), `/privacy`, `/terms`, `/legal`, global `SiteFooter`, versioned DB form consent (`consent_at`/`policy_version`), `/api/disputes` PII redaction, client-side CSV PII shield, EU AI Act Art. 50 headers, CI-enforced Typography Lock (`Instrument Sans` / `Red Hat Text` / `Red Hat Mono`), and offline TimesFM 2.5 batch pipeline.
 
 ---
 
@@ -26,36 +26,33 @@
 
 | Area | Key Commits | What Was Shipped |
 | :--- | :--- | :--- |
-| **UX & Motion Craft (`v12`)** | `38ca2d5`, `d4ed1ea`, `cc39aca`, `fcb47ce` | 4 hover+click Mega-Dropdowns with geometric **Safe Triangle** (`pointInTriangle`), zero-re-render FLIP sliding pill (`src/hooks/useSlidingPill.ts`), 80-card FLIP grid on `/compare`, Controls-by-Intent, swipe-right AI Guide drawer, `⌘K` Command Palette, `DESIGN.md` 5-Module Constitution. |
-| **Browser Render & Link Audit** | `55b3324`, `6e7689e`, `b0e0488`, `4b956e3` | Full Playwright PNG audit across all routes; fixed quote clipping, nested boxes, `/vs` duplicate status icons, `/rfp` Y-axis label collisions, mobile `390×844` overflow (`0px`), 2 broken category links (`20/20` HTTP 200), removed legacy duplicate workbench footer & unified `SiteFooter.tsx`. |
-| **Azure ACR Fix** | `89c1771` | Permanently fixed Docker Hub `toomanyrequests` in `Dockerfile` by switching to `FROM public.ecr.aws/docker/library/node:22-alpine AS base` shared across `deps`, `builder`, and `runner`. |
-| **Evidence Coverage Upgrade (`34% → 46%+`)** | `8beb6b8`, `570a8a8`, `2bf9f6b`, `4d141a5`, `08f9370`, `5accf61` | Raised `DOCUMENT_BUDGET` `10K → 24K`, `EXTRACTION_VERSION` `3 → 4`, gap-first round-robin & unverified-node focus, sitemap discovery `16/product`, upgraded 8 open vendor URLs, added **12-month + `current_year - 2` PDF freshness guard**, added `config/curated_datasheets.json` (7 verified 2024–2026 official PDFs). |
-| **Growth, TimesFM & Pro/Partner Hub** | `eb7f360`, `0429a50`, `60f0e2c`, `e0edebc`, `5f3b777`, `0d376c3`, `6ba6af1` | Added `GROWTH_STRATEGY.md`, `daily_ecosystem_metrics` SQL table, `scripts/record_daily_timeseries.py`, `scripts/timesfm_forecast_worker.py`, `/vs` `ItemList` + `FAQPage` JSON-LD, `/pro` hub + deterministic `PartnerConciergePanel`, custom EA/CSP `%` discount + white-label `preparedFor`/`preparedBy` PDF fields (100% browser-only with local privacy notice), and AI Guide Rule #7 commercial guardrail. |
-| **Multi-Jurisdiction Legal & EU AI Act Art. 50** | `85c584a` | Added `config/legal_jurisdictions.json` (7 jurisdictions), `/privacy`, `/terms`, `/legal`, global `SiteFooter`, client-side email/UPN PII blocker in `TenantCsvAuditPanel.tsx`, KVKK/GDPR consent checkboxes across `/contact`, `/pro`, and Newsletter, `X-AI-Generated: true` + `aiDisclosure` on `/api/guide-chat`, deterministic provenance on `/api/advisor`, non-binding PDF/TCO disclaimers, and automated CI gates in `scripts/compliance_ci_gate.py`. |
+| **UX, Motion & Typography Lock (`v12`)** | `38ca2d5`, `d4ed1ea`, `cc39aca`, `fcb47ce`, `2d8827a`, `f3778bb`, `4b956e3` | Safe Triangle mega-menus, FLIP sliding pills & 80-card `/compare` grid, unified global `SiteFooter`, global `button, input, select, textarea { font-family: inherit; }`, and CI-enforced Typography Constitution (`AGENTS.md`, `DESIGN.md` Module 6, `compliance_ci_gate.py`). |
+| **4-Vertical PoC Kits & Homepage Promise** | `e5f00ef`, `37d570a` | `src/data/poc-criteria.ts` (31 criteria across Endpoint DLP, EDR/XDR, Email/BEC, M365 Backup), `/vs` collapsible PoC/Scope/Package rows, `/rfp` zero-PII PoC Evaluation Kit Excel/CSV, updated homepage promise & 4-vertical strip. |
+| **Autonomous Evidence Engine & 35m Budget** | `2bf9f6b`, `4d141a5`, `08f9370`, `c80d7ea`, `b57b2af` | 24K doc budget, 12-month + `current_year - 2` PDF freshness gate, `config/curated_datasheets.json` (7 official PDFs), 35-minute runtime budget (`runtime_budget.py`) with graceful flush & curated PDF priority (`+102` newly promoted claims, `49` PDF-sourced facts). |
+| **Compliance P0/P1/P2 & Legal Architecture** | `85c584a`, `07f22dd` | `config/legal_jurisdictions.json`, `/privacy`, `/terms`, `/legal`, client-side CSV PII blocker, versioned server-side form consent (`consent_at`, `policy_version`), `/api/disputes` pending-text protection, EU AI Act Art. 50 disclosures & headers. |
+| **Pro/Partner Hub & Branded Gemini Digest** | `e0edebc`, `5f3b777`, `6ba6af1`, `8f042dd`, `b18af88`, `fdea9c2` | `/pro` hub + deterministic `PartnerConciergePanel`, browser-only EA/CSP `%` discount + white-label PDF fields, Azure OIDC direct ACA weekly digest dispatch, per-locale Gemini executive summarizer (`newsletter-digest-ai.ts`), `public/logo-email.png` & legal email footer. |
 
 ---
 
 ## 3. Immediate Codex Priority Queue (Start Here!)
 
-### Priority 1 (Operational Blocker): Fix 60m Timeout in `capagraph-autonomous-agents.yml`
-- **Observed Fact:** Even after lowering `CAPAGRAPH_MAX_EXTRACTIONS` from `140` → `85`, both `#46988954914` (`workflow_dispatch`) and `#47017474416` (`03:15 UTC` schedule) timed out at `1h0m18s` and were cancelled **before** committing `db/autonomous_verified_facts.json` or `db/ecosystem_timeseries.json`.
-- **Why It Matters:** Our 7 newly curated official PDFs (`config/curated_datasheets.json`) and daily time-series snapshots are not landing on `main` when the orchestrator exceeds 60m.
-- **Concrete Fix for Codex:**
-  1. Inspect logs of `#46988954914` / `#47017474416` (`gh run view 47017474416 --log`) to pinpoint which stage is burning the 60m (likely Gemini `429` backoff loops, slow PDF downloads, or sitemap discovery across 80 products).
-  2. Add a **hard wall-clock budget guard** inside `scripts/capagraph_agent_pipeline.py` / `scripts/lib/product_evidence.py` (e.g., `CAPAGRAPH_MAX_RUNTIME_SEC = 2100` — 35 minutes): when elapsed time exceeds the budget, **stop fetching new URLs gracefully, flush all extracted facts to `db/autonomous_verified_facts.json`, run the hard gates, and commit & push**! Never lose 59 minutes of extracted work to a CI timeout.
-  3. Prioritize `config/curated_datasheets.json` URLs at the very top of the extraction queue so newly added official PDFs are always processed first.
+### Priority 1 (Core Research & Engineering Mission): Verified Evidence Coverage (`644 / 1,426 = 45%` → Maximum Honest Coverage / Toward `100%`)
+- **Current Live Telemetry (`/trust` & `db/autonomous_verified_facts.json`):**
+  - Rendered verified coverage: **`644 / 1,426` in-scope cells (`45%`)** (`685` unique `(product, node)` pairs in ledger; `859` discovered docs across `69 / 80` products; `49` PDF-sourced facts).
+  - **Bottom coverage products:** `sentinelone-singularity` (`0`), `atlassian-confluence-jira` (`1`), `cyberark-pam` (`1`), `dropbox-enterprise` (`1`), `miro-enterprise` (`1`), `notion-enterprise` (`1`), `asana-enterprise` (`2`), `box-enterprise` (`2`), `citrix-daas` (`2`), `omnissa-ws1` (`2`), `smartsheet-enterprise` (`2`), `tableau-cloud` (`2`).
+  - **4 Flagship PoC Verticals Priority:** `netskope-one-sse`, `forcepoint-dlp`, `crowdstrike-falcon`, `sentinelone-singularity`, `proofpoint-core-email`, `mimecast-email-sec`, `veeam-m365`, `rubrik-m365-backup`.
+- **Non-Negotiable Rule:** Reaching toward `100%` MUST NEVER violate `AGENTS.md` Zero-Hallucination, `robots.txt`, WAF/CAPTCHA compliance, or the 12-month PDF freshness rule. Any feature genuinely undocumented by a vendor stays `unverified` or is accurately scoped.
+- **5 Concrete Investigation & Execution Levers for Codex:**
+  1. **Gap Root-Cause Telemetry Script:** Audit all `~782` unverified in-scope cells and classify each into: *(A) Over-broad scope in `config/product_scope.json`*, *(B) Bot-restricted / JS-only publisher (`http_403`, `http_429`, `js_only`)*, *(C) Shallow marketing `officialUrl` needing a deep official docs URL*, *(D) Reachable doc with rejected/quarantined claim in `db/autonomous_quarantine_log.json`*, or *(E) Undiscovered official docs (`11` products with `0` discovered docs)*.
+  2. **Scope Hygiene (`config/product_scope.json`):** Tighten any over-broad group/leaf bindings where a product structurally does not compete in that leaf (eliminates false unverified denominators honestly).
+  3. **Official Docs & 2025–2026 PDF Datasheet Rescue (`src/data/catalog.ts` + `config/curated_datasheets.json`):** Replace thin marketing URLs with live, `robots.txt`-allowed official technical docs (`docs.*`, `help.*`, `support.*`) and add live-verified 2025–2026 official PDF datasheets for bot-restricted/low-coverage products — starting with our **4 Flagship PoC Verticals** (Endpoint DLP, EDR/XDR, Email/BEC, M365 Backup).
+  4. **Quarantine & Critic Precision Audit (`db/autonomous_quarantine_log.json` + `scripts/lib/product_evidence.py`):** Analyze top rejection reasons (`claim-not-verified`, passage truncation, alias mismatch, multi-edition ambiguity) and improve retrieval/passage ranking & terminology aliases **without** weakening verbatim-quote verification.
+  5. **Actionable Coverage Roadmap:** Produce a clear ceiling analysis showing realistic target bands (e.g., `45% → 65%` via docs/PDFs/aliases, `65% → 85%+` via scope hygiene + deep sub-docs, and what % truly requires Vendor Portal official attestation to reach `100%`).
 
-### Priority 2 (Evidence Coverage Ceiling — `46% → 65%+`)
-- Once the wall-clock guard is in place and daily runs commit reliably, expand `config/curated_datasheets.json` with additional live, `robots.txt`-allowed 2025–2026 official PDF datasheets for high-gap EDR/DLP/DSPM products (`forcepoint-dlp`, `paloalto-cortex-xdr`, `fortinet-fortiedr`, `varonis-dspm`, `sentinelone-singularity`).
-
-### Priority 3 (Compliance P2 Hardening)
-- Persist `consent_at` and `policy_version` columns in `contact_messages` and `newsletter_subscribers` (`db/schema.sql` + `src/lib/mail.ts` + `/api/contact` + `/api/newsletter/subscribe`), and enforce `consentAccepted: true` server-side.
-- Add moderation/PII-scrubbing guard on `GET /api/disputes` so unmoderated `stagedMemoryQueue` entries are never exposed publicly.
-- Add optional double opt-in confirmation flow for `/api/newsletter/subscribe` (ETK/GDPR best practice).
-
-### Priority 4 (Code Maintainability & Distribution Readiness)
+### Priority 2 (Code Maintainability & Distribution Readiness)
 - Modularize monolithic `src/components/LicensingWorkbench.tsx` (`~134 KB`) into clean sub-components without breaking FLIP sliding pills or mobile `390×844` `0px` overflow.
 - Once `db/ecosystem_timeseries.json` accumulates `>= 21` daily observations, enable CPU `timesfm` batch run in a weekly GitHub Actions workflow and surface P10/P50/P90 velocity charts on `/updates`.
+- Add optional double opt-in confirmation flow for `/api/newsletter/subscribe` (ETK/GDPR best practice).
 
 ---
 
