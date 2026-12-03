@@ -41,7 +41,9 @@ from lib.doc_discovery import (  # noqa: E402
     merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
-from lib.product_evidence import binding_index, curated_document_bindings, read_products, reconcile_evidence  # noqa: E402
+from lib.product_evidence import (  # noqa: E402
+    binding_index, curated_document_bindings, is_product_evidence_source, read_products, reconcile_evidence,
+)
 from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response  # noqa: E402
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
 
@@ -501,6 +503,8 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         for item in extract_candidate_links(
             url, res["raw_html"], allowed_hosts, unverified_queries, existing_url_set, max_per_source=4
         ):
+            if not is_product_evidence_source(pid, item["url"]):
+                continue
             discovered_candidates.append({
                 "productId": pid,
                 "url": item["url"],
@@ -545,7 +549,8 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
                 products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), existing_url_set,
                 limit=8,
             ):
-                discovered_candidates.append({"productId": pid, **item})
+                if is_product_evidence_source(pid, item["url"]):
+                    discovered_candidates.append({"productId": pid, **item})
 
     readable_digests = {
         result["url"]: result["sha256"] for result in fetched_results

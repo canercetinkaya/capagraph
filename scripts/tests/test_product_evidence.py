@@ -283,6 +283,23 @@ class ProductEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(selected, [targets[2]["url"], targets[3]["url"], targets[0]["url"]])
 
+    def test_cortex_xdr_bindings_reject_sources_for_other_vendor_products(self):
+        from lib.product_evidence import CORTEX_XDR, CORTEX_TERMINAL_GUIDE, binding_index
+        from lib.doc_discovery import merge_discovered_sources
+
+        firewall = "https://www.paloaltonetworks.com/network-security/advanced-threat-prevention"
+        products = {CORTEX_XDR: {"id": CORTEX_XDR, "sources": []}}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "db").mkdir()
+            merge_discovered_sources(
+                root, [{"productId": CORTEX_XDR, "url": firewall, "score": 20}], {CORTEX_XDR},
+            )
+            bindings = binding_index(products, root)
+
+        self.assertNotIn(firewall, bindings)
+        self.assertEqual(bindings[CORTEX_TERMINAL_GUIDE], {CORTEX_XDR})
+
     def test_scoped_fortiedr_guides_supersede_generic_isolation_claims(self):
         from lib.product_evidence import FORTIEDR_ISOLATION_GUIDE
 
