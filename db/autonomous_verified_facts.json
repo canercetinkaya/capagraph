@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-03T10:21:06.387867+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 1294,
+  "totalVerifiedFacts": 1251,
   "newlyPromotedInLastRun": 102,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -10754,18 +10754,6 @@
     {
       "productId": "bitdefender-gravityzone",
       "vendorSlug": "bitdefender",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
-      "supportLevel": "full",
-      "factSummaryTr": "Bitdefender GravityZone Business Security Enterprise (XDR) ile birlikte sunulan Bitdefender MDR hizmeti kapsamında 7/24 güvenlik kapsamı ve küresel SOC ağı sağlanmaktadır.",
-      "factSummaryEn": "Bitdefender MDR service included with Bitdefender GravityZone Business Security Enterprise (XDR) provides 24x7 security coverage and a global network of SOCs.",
-      "officialSourceUrl": "https://www.bitdefender.com/content/dam/bitdefender/business/products/managed-detection-and-response/Bitdefender-MDR-Datahseet(1).pdf",
-      "sourceSha256": "3cdfed07f4d03ab09982f7e6cb3b4eda97e92233dac74b41b37589bd2c3ce774",
-      "verifiedAt": "2026-12-03T10:13:28.716018+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "vendorSlug": "bitdefender",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.mobile_threat_defense",
       "supportLevel": "full",
       "factSummaryTr": "Bitdefender GravityZone Business Security Enterprise (XDR), Security for Mobile ve Mobile Security bileşenleri ile mobil tehdit savunması sağlamaktadır.",
@@ -11474,18 +11462,6 @@
     {
       "productId": "checkpoint-harmony-endpoint",
       "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
-      "supportLevel": "full",
-      "factSummaryTr": "Check Point Harmony Endpoint, şirket içi yönetim seçeneğiyle tam olarak şirket içi (on-premise) EDR yönetim konsolu dağıtımı sunar.",
-      "factSummaryEn": "Check Point Harmony Endpoint provides fully on-premises EDR management console deployment with its On-Premise Management option.",
-      "officialSourceUrl": "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint_Data_Sheet.pdf",
-      "sourceSha256": "ad72af8db97ee4cc88c13a9e7d2068c6ca86dcea723924c15842514ea5cf7125",
-      "verifiedAt": "2026-12-03T10:20:28.862293+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "vendorSlug": "checkpoint",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
       "supportLevel": "full",
       "factSummaryTr": "Check Point Harmony Endpoint, Endpoint Security altındaki Forensics yazılım bıçağı ile tam süreç ağacı ve adli bilişim zaman çizelgesi analizi sunar.",
@@ -11505,30 +11481,6 @@
       "officialSourceUrl": "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm",
       "sourceSha256": "a0dc1929be6dca5c9338c9b0d99f4c25e9a66780f340c04aa2467d52a036e46d",
       "verifiedAt": "2026-12-03T10:12:33.517946+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.server_edr",
-      "supportLevel": "full",
-      "factSummaryTr": "Check Point Harmony Endpoint, Windows ve Linux Server EDR (Windows Server 2022/2019/2016/2012/2008 ve çeşitli web/SQL/AD/Exchange sunucu işletim sistemleri) desteği sunar.",
-      "factSummaryEn": "Check Point Harmony Endpoint provides Windows and Linux Server Edr (supporting Windows Server 2022, 2019, 2016, 2012, 2008, and various web/SQL/AD/Exchange server OS variants).",
-      "officialSourceUrl": "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint_Data_Sheet.pdf",
-      "sourceSha256": "ad72af8db97ee4cc88c13a9e7d2068c6ca86dcea723924c15842514ea5cf7125",
-      "verifiedAt": "2026-12-03T10:20:28.862293+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.workstation_edr",
-      "supportLevel": "partial",
-      "factSummaryTr": "Harmony Endpoint Advanced, adli veri toplama ve tehdit avcılığı içerir. Windows ve macOS ajanları belgelenir. EDR işlevlerini işletim sistemine göre doğrulayın.",
-      "factSummaryEn": "Harmony Endpoint Advanced includes forensics and threat hunting. Windows and macOS agents are documented. Confirm individual EDR functions for each operating system.",
-      "officialSourceUrl": "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint-Solution_Brief-2025.pdf",
-      "sourceSha256": "3c25a6b53ed09fad948e2195d70440cfdebc6f3d9e2bba9c0321938cb849e4cf",
-      "verifiedAt": "2026-12-03T10:12:35.426445+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -11614,18 +11566,6 @@
       "sourceSha256": "112d5da25cb614221894c46713cee1405735c2cfe9fd2cef6ca237974f4e6bd7",
       "verifiedAt": "2026-12-03T10:12:34.472812+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "checkpoint-harmony-endpoint",
-      "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.vulnerability_exposure.automated_patch_remediation",
-      "supportLevel": "partial",
-      "factSummaryTr": "Check Point Harmony Endpoint, Posture Management ve Vulnerability Management eklentisi (veya Elite paketi) aracılığıyla otomatik yama düzeltmesi sağlar.",
-      "factSummaryEn": "Check Point Harmony Endpoint provides automated patch remediation via the Posture Management and Vulnerability Management add-on or the Elite package.",
-      "officialSourceUrl": "https://sc1.checkpoint.com/uc/pdf/datasheets/Harmony_Endpoint_Data_Sheet.pdf",
-      "sourceSha256": "ad72af8db97ee4cc88c13a9e7d2068c6ca86dcea723924c15842514ea5cf7125",
-      "verifiedAt": "2026-12-03T10:20:28.862293+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "checkpoint-harmony-endpoint",
@@ -12160,18 +12100,6 @@
       "vendorSlug": "cisco",
       "capabilityNodeId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes",
       "supportLevel": "full",
-      "factSummaryTr": "Cisco Secure Email Threat Defense, API tabanlı tamamlayıcı kontrol veya satır içi (inline) ağ geçidi koruması olarak esnek dağıtım modlarını destekler.",
-      "factSummaryEn": "Cisco Secure Email Threat Defense supports flexible deployment modes as an API-based supplemental control or inline gateway protection.",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/cloud-mailbox-defense/secure-email-threat-defense-aag.pdf",
-      "sourceSha256": "d88b67d963c327d92d3a7afb495322aae03f99e9e9b0576d01984f0b02b56c6e",
-      "verifiedAt": "2026-12-03T10:13:50.803343+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-secure-email",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes",
-      "supportLevel": "full",
       "factSummaryTr": "Cisco Secure Email Threat Defense Advantage sürümü, inline ağ geçidi (SEG) ve API tabanlı dağıtım modlarını tek bir konsolda birleştiren esnek bir platform sunar.",
       "factSummaryEn": "Cisco Secure Email Threat Defense Advantage offers a flexible platform that unifies inline gateway and API-based deployment modes into a single console.",
       "officialSourceUrl": "https://www.cisco.com/c/en/us/products/security/email-threat-defense-free-trial.html",
@@ -12232,35 +12160,11 @@
       "vendorSlug": "cisco",
       "capabilityNodeId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
       "supportLevel": "full",
-      "factSummaryTr": "Cisco Secure Email Threat Defense (ETD), ilişki grafiği analizi ve davranışsal yapay zeka yaklaşımlarıyla Business Email Compromise (BEC) saldırılarını ve gelişmiş taklit girişimlerini tespit eder.",
-      "factSummaryEn": "Cisco Secure Email Threat Defense (ETD) detects Business Email Compromise (BEC) and advanced impersonation attempts using relationship graph analysis and behavioral AI approaches.",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/cloud-email-security/graph-mitigate-email-based-threats-wp.pdf",
-      "sourceSha256": "d6713185482dfdbaa2f07043dad16f8e583ee232269a6bbe6988a629c688189c",
-      "verifiedAt": "2026-12-03T10:13:53.819144+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-secure-email",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
-      "supportLevel": "full",
       "factSummaryTr": "Cisco Secure Email Threat Defense ürünü, Business Email Compromise (BEC) ve kimliğe bürónme saldırılarını engellemek için davranışsal yapay zeka, özel dedektörler ve Büyük Dil Modelleri (LLM) kullanır.",
       "factSummaryEn": "Cisco Secure Email Threat Defense uses behavioral AI, specialized detectors, and Large Language Models (LLMs) to detect and block Business Email Compromise (BEC) and impersonation attacks.",
       "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.html",
       "sourceSha256": "ebc97f41560d8b0daafa1acf1df99899868562e43432f477cc928337395394b0",
       "verifiedAt": "2026-12-03T10:13:54.653825+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-secure-email",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
-      "supportLevel": "full",
-      "factSummaryTr": "Cisco Secure Email Threat Defense, Business Email Compromise (BEC) ve yönetici taklit saldırılarını önlemek için yapay zeka destekli özel dedektörler ve büyük dil modelleri (LLM) kullanır.",
-      "factSummaryEn": "Cisco Secure Email Threat Defense uses specialized AI detectors and large language models (LLMs) to stop Business Email Compromise (BEC) and executive impersonation attacks.",
-      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/secure-email-threat-defense-wp.pdf",
-      "sourceSha256": "2fd5f64751a191528bf535e03c3ac2851e1e2033549d8a30066644486b521b2d",
-      "verifiedAt": "2026-12-03T10:13:52.666072+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -13214,30 +13118,6 @@
     {
       "productId": "crowdstrike-falcon",
       "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
-      "supportLevel": "full",
-      "factSummaryTr": "CrowdStrike Falcon Insight XDR, tek bir konsoldan çapraz etki alanlı tehdit analizi, araştırma ve avcılık (threat hunting) işlemlerini hızlandırmaya olanak tanır.",
-      "factSummaryEn": "CrowdStrike Falcon Insight XDR enables accelerating cross-domain threat analysis, investigation, and hunting from a single console.",
-      "officialSourceUrl": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
-      "sourceSha256": "a054359313bb43e1bd9358449166789495962b84bca02695309b3db600b312b0",
-      "verifiedAt": "2026-12-03T10:20:27.329896+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
-      "supportLevel": "full",
-      "factSummaryTr": "Falcon Insight XDR, Falcon tarafından korunan cihazlar için ağ izolasyonu sağlar.",
-      "factSummaryEn": "Falcon Insight XDR supports network containment for Falcon-protected hosts.",
-      "officialSourceUrl": "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
-      "sourceSha256": "d66aff430c6f817cedea802bb08f1c5ac83942b8ba2e8a8aaa17dd0fed075fbb",
-      "verifiedAt": "2026-12-03T10:12:32.880298+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
       "supportLevel": "full",
       "factSummaryTr": "Falcon Insight XDR, Real Time Response ile korunan uç noktaya doğrudan erişim sunar.",
@@ -13270,42 +13150,6 @@
       "sourceSha256": "94070e82ee6d8b6fd5936a6cc5280fc0e55e5b2b90b017193b2da3147449edf8",
       "verifiedAt": "2026-12-03T10:12:37.548889+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
-      "supportLevel": "full",
-      "factSummaryTr": "CrowdStrike Falcon Insight XDR, CrowdStrike Falcon platformunda uç nokta, kimlik, bulut ve veri koruma telemetrisini birleştiren yerel XDR (Extended Detection and Response) yeteneği sunar.",
-      "factSummaryEn": "CrowdStrike Falcon Insight XDR provides native XDR (Extended Detection and Response) capabilities across the CrowdStrike Falcon platform, correlating endpoint, identity, cloud, and data protection telemetry.",
-      "officialSourceUrl": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
-      "sourceSha256": "a054359313bb43e1bd9358449166789495962b84bca02695309b3db600b312b0",
-      "verifiedAt": "2026-12-03T10:20:27.329896+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.workstation_edr",
-      "supportLevel": "full",
-      "factSummaryTr": "CrowdStrike Falcon Insight XDR, Falcon platformu üzerinden sektör lideri uç nokta algılama ve yanıt (EDR - Endpoint Detection and Response) koruması sağlar.",
-      "factSummaryEn": "CrowdStrike Falcon Insight XDR provides industry-leading endpoint detection and response (EDR) protection through the Falcon platform.",
-      "officialSourceUrl": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/crowdstrike-falcon-insight-xdr-data-sheet.pdf",
-      "sourceSha256": "a054359313bb43e1bd9358449166789495962b84bca02695309b3db600b312b0",
-      "verifiedAt": "2026-12-03T10:20:27.329896+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "crowdstrike-falcon",
-      "vendorSlug": "crowdstrike",
-      "capabilityNodeId": "endpoint_security.epp_prevention.fileless_memory_exploit_guard",
-      "supportLevel": "full",
-      "factSummaryTr": "CrowdStrike Falcon Endpoint Protection Enterprise, dosyasız saldırıları ve bellek tabanlı tehditleri engellemek için yüksek performanslı bellek taraması ve exploit engelleme özellikleri sunar.",
-      "factSummaryEn": "CrowdStrike Falcon Endpoint Protection Enterprise provides high-performance memory scanning and exploit blocking to stop fileless attacks and memory-based threats.",
-      "officialSourceUrl": "https://www.crowdstrike.com/content/dam/crowdstrike/marketing/en-us/documents/pdfs/data-sheets/falcon-endpoint-protection-enterprise-data-sheet.pdf",
-      "sourceSha256": "f5bfa139e86a6a765705364dc0a42a25a6cb72a8966ac2d8c01ff4de9d7381aa",
-      "verifiedAt": "2026-12-03T10:20:28.452671+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "cyberark-pam",
@@ -13888,18 +13732,6 @@
       "vendorSlug": "delinea",
       "capabilityNodeId": "identity_zero_trust.iga_pam.jit_privileged_role_pim",
       "supportLevel": "full",
-      "factSummaryTr": "Delinea Platform Standard tier provides Just-in-Time (JIT) privileged access and time-bound elevation capabilities.",
-      "factSummaryEn": "Delinea Platform Standard tier provides Just-in-Time (JIT) privileged access and time-bound elevation capabilities.",
-      "officialSourceUrl": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
-      "sourceSha256": "cf1cde552e27add0e1c9d6b19b6e27427bfce95430744e6cae6683e67678866c",
-      "verifiedAt": "2026-12-03T10:15:09.885663+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "delinea-secret-server",
-      "vendorSlug": "delinea",
-      "capabilityNodeId": "identity_zero_trust.iga_pam.jit_privileged_role_pim",
-      "supportLevel": "full",
       "factSummaryTr": "Delinea platformu Just in Time & Zero Standing Privilege yetenekleri ile kaleme alınan JIT tabanlı ayrıcalıklı erişim sağlar.",
       "factSummaryEn": "The Delinea platform provides JIT-based privileged access through its Just in Time & Zero Standing Privilege capabilities.",
       "officialSourceUrl": "https://delinea.com/solutions/privileged-access-management-for-financial-institutions",
@@ -14116,18 +13948,6 @@
       "vendorSlug": "delinea",
       "capabilityNodeId": "identity_zero_trust.iga_pam.vaulted_server_session_pam",
       "supportLevel": "full",
-      "factSummaryTr": "Delinea Secret Server, through Continuous Identity Discovery and the Delinea Platform, provides credential vaulting, automated password/SSH key rotation, and recorded RDP/SSH session brokering capabilities.",
-      "factSummaryEn": "Delinea Secret Server, through Continuous Identity Discovery and the Delinea Platform, provides credential vaulting, automated password/SSH key rotation, and recorded RDP/SSH session brokering capabilities.",
-      "officialSourceUrl": "https://delinea.com/hubfs/Delinea/datasheets/delinea-datasheet-continuous-identity-discovery.pdf",
-      "sourceSha256": "cf1cde552e27add0e1c9d6b19b6e27427bfce95430744e6cae6683e67678866c",
-      "verifiedAt": "2026-12-03T10:15:09.885663+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "delinea-secret-server",
-      "vendorSlug": "delinea",
-      "capabilityNodeId": "identity_zero_trust.iga_pam.vaulted_server_session_pam",
-      "supportLevel": "full",
       "factSummaryTr": "Delinea Secret Server, Privilege Manager (PAM) çözümü kapsamında kurumsal şifre kasalama ve oturum yönetimi ile kimlik bilgisi kasalama (credential vaulting) ve oturum kaydı sağlar.",
       "factSummaryEn": "Delinea Secret Server, within the Privilege Manager (PAM) solution, provides credential vaulting and session management with enterprise password vaulting and session recording.",
       "officialSourceUrl": "https://delinea.com/pam-identity-security-federal-agencies",
@@ -14292,30 +14112,6 @@
       "verificationMethod": "extractor-critic"
     },
     {
-      "productId": "digital-guardian-dlp",
-      "vendorSlug": "digitalguardian",
-      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
-      "supportLevel": "full",
-      "factSummaryTr": "Fortra Digital Guardian veri koruma paketi, hassas verilerin sızmasını önleyen uç nokta ve ağ veri kaybı önleme (DLP) modüllerini içerir.",
-      "factSummaryEn": "Fortra Data Protection includes modular Digital Guardian data loss prevention controls to stop sensitive data exfiltration.",
-      "officialSourceUrl": "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
-      "sourceSha256": "1695a4830212935b037d4add8681ecc27ab07f19e4e411ad6ec96fbb6a574c91",
-      "verifiedAt": "2026-12-03T10:12:23.157288+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "digital-guardian-dlp",
-      "vendorSlug": "digitalguardian",
-      "capabilityNodeId": "data_security.information_protection_mpip.manual_sensitivity_labels",
-      "supportLevel": "full",
-      "factSummaryTr": "Fortra Data Protection paketi, verileri etiketlerle sınıflandıran Fortra Data Classification modülünü içerir.",
-      "factSummaryEn": "The Fortra Data Protection suite includes Data Classification to label and categorize sensitive organizational data.",
-      "officialSourceUrl": "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
-      "sourceSha256": "1695a4830212935b037d4add8681ecc27ab07f19e4e411ad6ec96fbb6a574c91",
-      "verifiedAt": "2026-12-03T10:12:23.157288+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
       "productId": "docusign-esign",
       "vendorSlug": "docusign",
       "capabilityNodeId": "esign_docs_work_mgmt.esignature_clm.contract_redlining_clm",
@@ -14397,42 +14193,6 @@
       "officialSourceUrl": "https://help.druva.com/en/articles/9127215-protect-your-sharepoint-online-using-m365-backup-storage",
       "sourceSha256": "7d34cdc2651ffa526f52c243d7e969fadfbe4ae7d0f4734a3c8b64593e7d029c",
       "verifiedAt": "2026-12-03T10:12:40.100050+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "eight-by-eight-voice",
-      "vendorSlug": "8x8",
-      "capabilityNodeId": "voice_contact_center.cloud_pbx.pbx_call_control_ivr",
-      "supportLevel": "full",
-      "factSummaryTr": "Kurumsal düzeyde bulut PBX özellikleri arasında PSTN veya uzantılardan gelen/giden sınırsız aramalar bulunur.",
-      "factSummaryEn": "Enterprise-grade cloud PBX features include unlimited inbound or outbound calls from or to the PSTN or extensions.",
-      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
-      "sourceSha256": "961eab5f13a3135ec0254b9a3c51341316c40b520924298495a9573b9205a168",
-      "verifiedAt": "2026-12-03T10:12:20.873130+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eight-by-eight-voice",
-      "vendorSlug": "8x8",
-      "capabilityNodeId": "voice_contact_center.cloud_pbx.sbc_direct_routing_operator",
-      "supportLevel": "full",
-      "factSummaryTr": "8x8 Voice for Microsoft Teams, 50'den fazla ülkede tam PSTN ikamesiyle Microsoft Teams içine doğrudan küresel ses entegrasyonu sağlar.",
-      "factSummaryEn": "8x8 Voice for Microsoft Teams integrates global PSTN replacement in over 50 countries directly inside Microsoft Teams.",
-      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
-      "sourceSha256": "961eab5f13a3135ec0254b9a3c51341316c40b520924298495a9573b9205a168",
-      "verifiedAt": "2026-12-03T10:12:20.873130+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "eight-by-eight-voice",
-      "vendorSlug": "8x8",
-      "capabilityNodeId": "voice_contact_center.contact_center_cc.omnichannel_acd_routing",
-      "supportLevel": "full",
-      "factSummaryTr": "8x8 XCaaS ve 8x8 Contact Center; ses, video, sohbet ve SMS kanallarını kapsayan tümleşik iletişim merkezi yönlendirmesi sunar.",
-      "factSummaryEn": "8x8 XCaaS and 8x8 Contact Center unify omnichannel voice, video, chat, and SMS engagement with Microsoft Teams.",
-      "officialSourceUrl": "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
-      "sourceSha256": "961eab5f13a3135ec0254b9a3c51341316c40b520924298495a9573b9205a168",
-      "verifiedAt": "2026-12-03T10:12:20.873130+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -18420,6 +18180,18 @@
       "verificationMethod": "extractor-critic"
     },
     {
+      "productId": "mimecast-email-sec",
+      "vendorSlug": "mimecast",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.zero_hour_auto_purge",
+      "supportLevel": "partial",
+      "factSummaryTr": "Mimecast, API tabanlı Microsoft 365 dağıtımında posta kutusuna teslim edilen iletileri tarar ve tehditleri teslimden sonra giderir.",
+      "factSummaryEn": "Mimecast scans delivered messages and remediates threats after delivery in its Microsoft 365 API deployment.",
+      "officialSourceUrl": "https://mimecastsupport.zendesk.com/hc/en-us/articles/48988235562003-Email-Security-API-Choosing-Email-Security-Deployment-Option-MX-Record-Based-or-API-Based-Deployment",
+      "sourceSha256": "2234cfb26518dc15dcea028008ab6cdfd411395332ab01335b077c74dad17ab9",
+      "verifiedAt": "2026-12-03T15:54:18.074632+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
       "productId": "miro-enterprise",
       "vendorSlug": "miro",
       "capabilityNodeId": "collaboration_meetings.content_storage.modular_collaborative_workspaces",
@@ -18506,78 +18278,6 @@
     {
       "productId": "netskope-one-sse",
       "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.adaptive_policy_scopes",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP politikaları, kullanıcı, kullanıcı grubu ve OU kriterleri kullanılarak kapsamlandırılabilir.",
-      "factSummaryEn": "Netskope One DLP policies can be scoped using user, user group, and OU criteria.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.cloud_ocr_inspection",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP On Demand, OCR (Optik Karakter Tanıma) özelliklerini içeren mevcut Netskope DLP profillerinin yeniden kullanımını destekler.",
-      "factSummaryEn": "Netskope One DLP On Demand supports the reuse of existing Netskope DLP profiles including OCR (Optical Character Recognition) capabilities.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.document_fingerprinting",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP On Demand, parmak izi (fingerprinting) özelliklerini içeren mevcut Netskope DLP profillerinin yeniden kullanılabilmesini sağlar.",
-      "factSummaryEn": "Netskope One DLP On Demand enables the reuse of existing Netskope DLP profiles featuring document fingerprinting capabilities.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.email_dlp",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP, SMTP proxy ve web posta aracılığıyla kurumsal e-posta hesaplarından gönderilen giden hassas e-postalar için gerçek zamanlı satır içi e-posta koruması sağlar.",
-      "factSummaryEn": "Netskope One DLP provides real-time inline email protection for outbound sensitive emails sent via corporate email accounts through SMTP proxy and webmail.",
-      "officialSourceUrl": "https://www.netskope.com/it/wp-content/uploads/2022/10/2025-01-DLP-DS-10-14-2.pdf",
-      "sourceSha256": "72f169112bb3654d9995cfd2ff12b7edca5e3efccda79f315583a2982c92dc43",
-      "verifiedAt": "2026-12-03T10:20:51.049973+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.exact_data_match_edm",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP On Demand, Exact Data Match (EDM) desteğini içeren mevcut Netskope DLP profillerinin yeniden kullanımını sağlar.",
-      "factSummaryEn": "Netskope One DLP On Demand enables the reuse of existing Netskope DLP profiles, including Exact Data Match (EDM) support.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.named_entities_builtin",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP, Netskope One SSE platformu üzerinden 3.000'den fazla önceden tanımlanmış veri tanımlayıcısı ve kişisel tanımlayıcı sunar.",
-      "factSummaryEn": "Netskope One DLP delivers over 3,000 predefined data identifiers and personal identifiers via the Netskope One SSE platform.",
-      "officialSourceUrl": "https://www.netskope.com/it/wp-content/uploads/2022/10/2025-01-DLP-DS-10-14-2.pdf",
-      "sourceSha256": "72f169112bb3654d9995cfd2ff12b7edca5e3efccda79f315583a2982c92dc43",
-      "verifiedAt": "2026-12-03T10:20:51.049973+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
       "capabilityNodeId": "data_security.cloud_dlp.teams_chat_channel_dlp",
       "supportLevel": "related",
       "factSummaryTr": "Netskope, Teams için uygulama örneği üzerinden API tabanlı veri taraması belgeliyor. Bu belge gönderim öncesi engellemeyi doğrulamıyor.",
@@ -18590,62 +18290,14 @@
     {
       "productId": "netskope-one-sse",
       "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.cloud_dlp.trainable_classifiers",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP On Demand, dosya sınıflandırıcıları içeren mevcut Netskope DLP profillerinin yeniden kullanımını sunar.",
-      "factSummaryEn": "Netskope One DLP On Demand offers the reuse of existing Netskope DLP profiles including file classifiers.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.endpoint_dlp.jit_user_justification",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP, ayrıntılı politika kontrolü elde etmek için kullanıcı uyarısı (koçluk) işlevselliğini içerir.",
-      "factSummaryEn": "Netskope One DLP includes user alert (coaching) functionality for achieving granular policy control.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.endpoint_dlp.network_share_copy_block",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One, ağ paylaşımları üzerindeki veri hareketini denetlemek ve kontrol etmek için İçerik Kontrolü yeteneğini sunar.",
-      "factSummaryEn": "Netskope One offers Content Control capability to inspect and control data movement involving network shared devices.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One, USB depolama aygıtları ile uç nokta arasındaki veri hareketini denetlemek ve kontrol etmek için Cihaz Kontrolü ve İçerik Kontrolü sağlar.",
-      "factSummaryEn": "Netskope One provides Device Control and Content Control to inspect and control data movement between an endpoint and USB storage devices.",
-      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
-      "sourceSha256": "deb4818b1052a55a8792eda92996d339549545641495896935ab0ed58b53c013",
-      "verifiedAt": "2026-12-03T10:20:29.007681+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "vendorSlug": "netskope",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.saas_security_posture_sspm",
-      "supportLevel": "full",
-      "factSummaryTr": "Netskope One DLP, Netskope One platformunun bir parçası olarak SaaS güvenlik duruş yönetimi, tehdit önleme ve davranışsal analiz gibi yerel kontroller aracılığıyla veri kaybı riskini azaltır.",
-      "factSummaryEn": "Netskope One DLP mitigates the risk of data loss via native controls like SaaS security posture management, threat prevention, and behavioral analysis as part of the Netskope One platform.",
-      "officialSourceUrl": "https://www.netskope.com/it/wp-content/uploads/2022/10/2025-01-DLP-DS-10-14-2.pdf",
-      "sourceSha256": "72f169112bb3654d9995cfd2ff12b7edca5e3efccda79f315583a2982c92dc43",
-      "verifiedAt": "2026-12-03T10:20:51.049973+00:00",
-      "verificationMethod": "extractor-critic"
+      "capabilityNodeId": "data_security.endpoint_dlp.printer_clipboard_block",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope Endpoint DLP, yazıcı erişimini ve yazdırılan içeriği denetler. Bu kaynak pano ve ekran görüntüsü engellemeyi doğrulamaz.",
+      "factSummaryEn": "Netskope Endpoint DLP controls printer access and printed content. This source establishes print controls only.",
+      "officialSourceUrl": "https://docs.netskope.com/en/epdlpcontrol",
+      "sourceSha256": "51b423ae8548b8190dbe43a9e8bba5acf29a64157b2de499a2c8d9708f75fcec",
+      "verifiedAt": "2026-12-03T15:54:18.964109+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "netskope-one-sse",
@@ -19538,18 +19190,6 @@
     {
       "productId": "okta-zscaler-stack",
       "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
-      "supportLevel": "full",
-      "factSummaryTr": "Zscaler Zero Trust Browser platformu, Cloud Browser Isolation yeteneği ile risksiz olmayan web taramaları, üçüncü taraf yükleniciler ve istemcisiz yalıtım gerektiren ortamlar için aracısız, bulutta işlenen tarayıcı oturumları sağlar.",
-      "factSummaryEn": "The Zscaler Zero Trust Browser platform provides agentless, cloud-rendered browser sessions via its Cloud Browser Isolation capability for high-risk web browsing, third-party contractors, and environments requiring clientless isolation.",
-      "officialSourceUrl": "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf",
-      "sourceSha256": "0c84b33d03563370ff0326784b0d05620d83188e32f8c05a27ed34e3bf48e7f9",
-      "verifiedAt": "2026-12-02T18:08:40.995963+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
       "capabilityNodeId": "identity_zero_trust.sse_ztna.saas_security_posture_sspm",
       "supportLevel": "full",
       "factSummaryTr": "Okta Identity Security Posture Management (ISPM) ürünü, SaaS yapılandırmalarını ve riskli ayarları denetlemek için SaaS Security Posture Management (SSPM) yeteneğini sunar.",
@@ -19708,18 +19348,6 @@
       "vendorSlug": "okta-zscaler",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup",
       "supportLevel": "full",
-      "factSummaryTr": "Okta Workforce Identity, oturum, kullanıcı ve çevresel bağlama göre yeniden kimlik doğrulama ve/veya kademeli MFA (step-up MFA) isteyen ayrıntılı kimlik doğrulama bağlamı yükseltme yeteneği sağlar.",
-      "factSummaryEn": "Okta Workforce Identity provides granular auth context step-up MFA capabilities, prompting for re-authentication and/or step-up MFA based on session, user, and environmental context.",
-      "officialSourceUrl": "https://www.okta.com/content/dam/tmp---migration/files_live/2025-11/Identity-Threat-Protection-Datasheet-OCT-2025.pdf",
-      "sourceSha256": "f793bce3bdd430cd4687bd145ee0e53e1ee8b3cb558e3c8cfa59679f01ee4ffd",
-      "verifiedAt": "2026-12-03T10:17:34.693250+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup",
-      "supportLevel": "full",
       "factSummaryTr": "Okta bağlamsal erişim politikaları; ağ, konum ve uygulama hassasiyetine göre kademeli (step-up) kimlik doğrulama uygular.",
       "factSummaryEn": "Okta contextual access policies enforce step-up authentication specifically for sensitive applications and high-risk scenarios.",
       "officialSourceUrl": "https://www.okta.com/products/adaptive-multi-factor-authentication/",
@@ -19814,30 +19442,6 @@
     {
       "productId": "okta-zscaler-stack",
       "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.continuous_access_token_binding",
-      "supportLevel": "full",
-      "factSummaryTr": "Okta Workforce Identity, kullanıcı oturumu boyunca ilkeleri sürekli olarak yeniden değerlendiren ve belirteç koruması sağlayan sürekli erişim değerlendirme yeteneği sunar.",
-      "factSummaryEn": "Okta Workforce Identity provides continuous access evaluation capabilities by continually re-evaluating policies throughout the user session and ensuring token protection.",
-      "officialSourceUrl": "https://www.okta.com/content/dam/tmp---migration/files_live/2025-11/Identity-Threat-Protection-Datasheet-OCT-2025.pdf",
-      "sourceSha256": "f793bce3bdd430cd4687bd145ee0e53e1ee8b3cb558e3c8cfa59679f01ee4ffd",
-      "verifiedAt": "2026-12-03T10:17:34.693250+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access",
-      "supportLevel": "full",
-      "factSummaryTr": "Okta Workforce Identity, Okta Verify yapılandırmaları ve Device Assurance ilkelerini kullanarak oturum boyunca cihaz duruşunu ve IP itibarını takip eden cihaz durumu ve bağlam tabanlı koşullu erişim sunar.",
-      "factSummaryEn": "Okta Workforce Identity offers device-state and context conditional access, tracking device posture and IP reputation throughout the session using Okta Verify configurations and Device Assurance policies.",
-      "officialSourceUrl": "https://www.okta.com/content/dam/tmp---migration/files_live/2025-11/Identity-Threat-Protection-Datasheet-OCT-2025.pdf",
-      "sourceSha256": "f793bce3bdd430cd4687bd145ee0e53e1ee8b3cb558e3c8cfa59679f01ee4ffd",
-      "verifiedAt": "2026-12-03T10:17:34.693250+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access",
       "supportLevel": "full",
       "factSummaryTr": "Okta Adaptive MFA, kimlik doğrulama sırasında gerçek zamanlı cihaz güvenlik durumu denetimi yaparak uyumsuz cihazların erişimini engeller.",
@@ -19893,18 +19497,6 @@
       "officialSourceUrl": "https://www.okta.com/products/single-sign-on/",
       "sourceSha256": "49f731f7bf9ff7434e1b05e5e2061bc02c1ec592244f4688bc006c3c4fae31e5",
       "verifiedAt": "2026-12-03T10:12:48.392673+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
-      "supportLevel": "full",
-      "factSummaryTr": "Okta Workforce Identity, Okta AI ve Identity Threat Protection (ITP) çözümü aracılığıyla imkansız seyahat, ele geçirilmiş kimgiller ve şüpheli IP'ler gibi anormallikleri tespit eden risk tabanlı kimlik koruma yeteneği sunar.",
-      "factSummaryEn": "Okta Workforce Identity provides risk-based identity protection capabilities through Okta AI and Identity Threat Protection (ITP), detecting anomalies such as impossible travel, compromised credentials, and suspicious IPs.",
-      "officialSourceUrl": "https://www.okta.com/content/dam/tmp---migration/files_live/2025-11/Identity-Threat-Protection-Datasheet-OCT-2025.pdf",
-      "sourceSha256": "f793bce3bdd430cd4687bd145ee0e53e1ee8b3cb558e3c8cfa59679f01ee4ffd",
-      "verifiedAt": "2026-12-03T10:17:34.693250+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -19978,30 +19570,6 @@
       "sourceSha256": "49f731f7bf9ff7434e1b05e5e2061bc02c1ec592244f4688bc006c3c4fae31e5",
       "verifiedAt": "2026-12-03T10:12:48.392673+00:00",
       "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "omnissa-ws1",
-      "vendorSlug": "omnissa",
-      "capabilityNodeId": "uem_vdi_remote.remote_epm_vdi.cloud_pki_scep_certificates",
-      "supportLevel": "full",
-      "factSummaryTr": "Omnissa Workspace ONE (UEM), UEM'in her son kullanıcı için sertifika depolayabildiği ve ayrıca istek üzerine bazı sertifika türleri oluşturabildiği elektronik sertifikalar sağlar.",
-      "factSummaryEn": "Omnissa Workspace ONE (UEM) provides Electronic certificates where The UEM can store certificates for each end user and can also generate some types of certificate on demand.",
-      "officialSourceUrl": "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
-      "sourceSha256": "91ef361de0a1eafa7c1a6c7b1949f81c945fd485db2c2f4a83ea4e5022dfa1df",
-      "verifiedAt": "2026-12-03T10:12:17.689442+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "omnissa-ws1",
-      "vendorSlug": "omnissa",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod",
-      "supportLevel": "full",
-      "factSummaryTr": "Omnissa Workspace ONE MAM ve SDK; uygulamalar arası iletişim şifrelemesi, kopyala-yapıştır kısıtlaması ve kurumsal uygulama koruması sağlar.",
-      "factSummaryEn": "Omnissa Workspace ONE MAM and SDK enforce inter-app encryption, cut-copy-paste protection, and enterprise app compliance.",
-      "officialSourceUrl": "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
-      "sourceSha256": "91ef361de0a1eafa7c1a6c7b1949f81c945fd485db2c2f4a83ea4e5022dfa1df",
-      "verifiedAt": "2026-12-03T10:12:17.689442+00:00",
-      "verificationMethod": "source-rule"
     },
     {
       "productId": "openai-chatgpt-ent",
@@ -21789,18 +21357,6 @@
       "officialSourceUrl": "https://safetica.com/solutions/data-discovery-and-classification",
       "sourceSha256": "e07e7c0131ad1a2f2d57c2ffb2b6556fecb29ca5558ba0d1f8d98c3267ae71d9",
       "verifiedAt": "2026-12-03T10:18:27.011993+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "safetica-dlp",
-      "vendorSlug": "safetica",
-      "capabilityNodeId": "data_security.cloud_dlp.sharepoint_onedrive_dlp",
-      "supportLevel": "full",
-      "factSummaryTr": "Safetica Intelligent Data Security, Microsoft 365 dosya operasyonlarını izleme, sınıflandırma ve ilke uygulama yeteneği ile SharePoint ve OneDrive üzerinde dosya paylaşımı ve bulut DLP koruması sağlar.",
-      "factSummaryEn": "Safetica Intelligent Data Security provides SharePoint and OneDrive file sharing and cloud DLP protection through monitoring, classifying files, and enforcing policies on Microsoft 365 file operations.",
-      "officialSourceUrl": "https://safetica.com/hubfs/Marketing/2025%20Data%20Sheets/Safetica-data-sheet-EN-ext-v1.pdf",
-      "sourceSha256": "0a74e8a0b4ed1801c3b3f4df63eb45a4a5e72155e1f5108c721d2f9a0ea3ed08",
-      "verifiedAt": "2026-12-03T10:20:30.153494+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -23954,18 +23510,6 @@
     {
       "productId": "veeam-m365",
       "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
-      "supportLevel": "full",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365 ürünü, service-level immutability (hizmet düzeyinde değişmezlik) özelliğini içerir.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 includes service-level immutability feature.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_product_overview_ds.pdf",
-      "sourceSha256": "36f4fb2133343b99a3e6ce22bbd0519bb4677ff600b788dad8b5d39a2b9550de",
-      "verifiedAt": "2026-12-03T10:20:18.011369+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
       "supportLevel": "full",
       "factSummaryTr": "Veeam Data Cloud, bireyselleştirilmiş anomali tespiti kullanarak yedekleri kötü amaçlı yazılımlara karşı tarar ve Microsoft 365 kiracısına zararlı içeriklerin geri yüklenmesini önler.",
@@ -24086,18 +23630,6 @@
     {
       "productId": "veeam-m365",
       "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
-      "supportLevel": "partial",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365'in Foundation planında Entra ID veri koruması sunulmazken, Advanced ve Premium planlarında Entra ID yedekleme ve kurtarma tam olarak desteklenmektedir.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 Foundation plan does not include Entra ID data protection, whereas Advanced and Premium plans fully support Entra ID backup and recovery.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_comparison_ds.pdf",
-      "sourceSha256": "d2a5dcced3a66ebe16b94e2b3fd1027f6a6873271e9aed15d294adf07a9e057b",
-      "verifiedAt": "2026-12-03T10:20:17.239728+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
       "supportLevel": "full",
       "factSummaryTr": "Veeam Data Cloud for Microsoft 365, e-posta, SharePoint, OneDrive ve Teams verilerini hızlı toplu kurtarma ve nokta-zamanlı geri yükleme (PITR) yeteneği ile tam olarak destekler.",
@@ -24142,30 +23674,6 @@
       "sourceSha256": "9365f5dfe49005a3b7c0a776d7545ad9cb21a8d7ba873c6b80cf4725e6bfe504",
       "verifiedAt": "2026-12-03T10:12:12.657199+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
-      "supportLevel": "full",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365 Premium planı, büyük ölçekte Microsoft 365 toplu geri yüklemeleri ve siber saldırılara karşı artırılmış dayanıklılık sağlar.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 Premium plan provides Microsoft 365 bulk restores at-scale to enable increased resilience to cyberattacks.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_comparison_ds.pdf",
-      "sourceSha256": "d2a5dcced3a66ebe16b94e2b3fd1027f6a6873271e9aed15d294adf07a9e057b",
-      "verifiedAt": "2026-12-03T10:20:17.239728+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
-      "supportLevel": "full",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365 ürünü, ransomware kurtarma için büyük ölçekli toplu geri yükleme (bulk restores at scale) sunar.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 delivers bulk restores at scale for ransomware recovery.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_product_overview_ds.pdf",
-      "sourceSha256": "36f4fb2133343b99a3e6ce22bbd0519bb4677ff600b788dad8b5d39a2b9550de",
-      "verifiedAt": "2026-12-03T10:20:18.011369+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "veeam-m365",
@@ -24225,30 +23733,6 @@
       "officialSourceUrl": "https://www.veeam.com/compare/veeam-vs-m365-vendors",
       "sourceSha256": "cbf62ff90435bb5adf518e9394dc70830672fd9154da0cf8fb517eaa55a44bf8",
       "verifiedAt": "2026-12-03T10:20:15.462283+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
-      "supportLevel": "full",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365, dosya düzeyinde, kullanıcılar arası ve alternatif konumlara geri yükleme seçenekleriyle geniş kapsamlı granüler geri yükleme yetenekleri sunar.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 offers broad granular restore options including file-level, cross-user, and alternate location restores across plans.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_comparison_ds.pdf",
-      "sourceSha256": "d2a5dcced3a66ebe16b94e2b3fd1027f6a6873271e9aed15d294adf07a9e057b",
-      "verifiedAt": "2026-12-03T10:20:17.239728+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "veeam-m365",
-      "vendorSlug": "veeam",
-      "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
-      "supportLevel": "full",
-      "factSummaryTr": "Veeam Data Cloud for Microsoft 365 ürünü, granular file-level recoveries (granular dosya düzeyinde kurtarma) yeteneğini tam olarak sunar.",
-      "factSummaryEn": "Veeam Data Cloud for Microsoft 365 fully provides granular file-level recoveries capability.",
-      "officialSourceUrl": "https://www.veeam.com/veeam_data_cloud_m365_product_overview_ds.pdf",
-      "sourceSha256": "36f4fb2133343b99a3e6ce22bbd0519bb4677ff600b788dad8b5d39a2b9550de",
-      "verifiedAt": "2026-12-03T10:20:18.011369+00:00",
       "verificationMethod": "extractor-critic"
     },
     {

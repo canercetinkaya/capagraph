@@ -634,6 +634,57 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertIn("Threat Response Auto-Pull", payloads[0]["atomicFeatures"][zap_id])
         self.assertIn("Threat Response Auto-Pull", payloads[1]["candidates"][0]["feature"])
 
+    def test_poc_aliases_do_not_substitute_for_literal_quote(self):
+        from lib.product_evidence import _find_verbatim_offset, format_vendor_neutral_feature
+
+        node = "data_security.endpoint_dlp.printer_clipboard_block"
+        self.assertIn("Printer Content Control", format_vendor_neutral_feature(node, "Print controls"))
+        source = "Printer Content Control requires the designated printer driver."
+        self.assertEqual(_find_verbatim_offset(source, [(0, source)], source), 0)
+        invented = "Printer Content Control also blocks clipboard use."
+        self.assertIsNone(_find_verbatim_offset(source, [(0, source)], invented))
+
+    def test_aged_pdf_cannot_reach_the_evidence_pipeline(self):
+        from email.message import Message
+        from io import BytesIO
+        from capagraph_agent_pipeline import _fetch_single_official_source
+        from lib.runtime_budget import RuntimeBudget
+
+        raw = BytesIO(b"%PDF-test")
+        raw.headers = Message()
+        raw.headers["Content-Type"] = "application/pdf"
+        url = "https://official.example/old.pdf"
+        policy = {"official.example": {"vendorSlug": "vendor"}}
+        with (
+            patch("capagraph_agent_pipeline.check_live_robots_txt", return_value=True),
+            patch("capagraph_agent_pipeline._wait_polite_host_slot"),
+            patch("capagraph_agent_pipeline.urllib.request.build_opener") as opener,
+            patch("capagraph_agent_pipeline._extract_pdf_text", return_value=("Document text", "2025-10-04")),
+            patch("capagraph_agent_pipeline._evaluate_pdf_freshness", return_value=("aging", "2025-10-04")),
+        ):
+            opener.return_value.open.return_value = raw
+            result = _fetch_single_official_source(url, policy, {}, RuntimeBudget.from_environment())
+        self.assertEqual(result["access_status"], "stale_pdf_aging")
+        self.assertFalse(result["ok"])
+
+    def test_pdf_network_failure_does_not_reuse_cached_digest(self):
+        from capagraph_agent_pipeline import _fetch_single_official_source
+        from lib.runtime_budget import RuntimeBudget
+
+        url = "https://official.example/document"
+        with (
+            patch("capagraph_agent_pipeline.check_live_robots_txt", return_value=True),
+            patch("capagraph_agent_pipeline._wait_polite_host_slot"),
+            patch("capagraph_agent_pipeline.urllib.request.build_opener") as opener,
+        ):
+            opener.return_value.open.side_effect = OSError("test outage")
+            result = _fetch_single_official_source(
+                url, {"official.example": {"vendorSlug": "vendor"}}, {url: "a" * 64},
+                RuntimeBudget.from_environment(), known_pdfs=frozenset({url}),
+            )
+        self.assertFalse(result["ok"])
+        self.assertNotIn("sha256", result)
+
     def test_pdf_freshness_12_month_and_two_year_cutoff(self):
         from capagraph_agent_pipeline import _evaluate_pdf_freshness
 

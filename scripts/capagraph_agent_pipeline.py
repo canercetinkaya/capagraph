@@ -183,6 +183,8 @@ def _evaluate_pdf_freshness(
     if doc_dt.year < min_allowed_year:
         return "expired", effective_iso
     age_days = (ref_now - doc_dt).days
+    if doc_dt.date() > ref_now.date():
+        return "future_dated", effective_iso
     if age_days > _PDF_FRESH_MAX_DAYS:
         return "aging", effective_iso
     return "fresh", effective_iso
@@ -241,6 +243,7 @@ def _parse_retry_after_seconds(header_val: str | None) -> float:
 
 def _fetch_single_official_source(
     url: str, source_policies: dict[str, dict[str, Any]], prev_hashes: dict[str, str], budget: RuntimeBudget,
+    *, known_pdfs: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
     pol = policy_for_url(url, source_policies)
@@ -294,15 +297,16 @@ def _fetch_single_official_source(
             pdf_freshness, effective_iso = _evaluate_pdf_freshness(pdf_mod_date, last_modified, url)
             if effective_iso and not pdf_mod_date:
                 pdf_mod_date = effective_iso
-            if pdf_freshness == "expired":
+            if pdf_freshness != "fresh":
+                status = f"stale_pdf_{pdf_freshness}"
                 return {
                     "url": url,
                     "ok": False,
-                    "access_status": "stale_pdf_expired",
-                    "reason": "stale_pdf_expired",
+                    "access_status": status,
+                    "reason": status,
                     "document_type": "pdf",
                     "pdf_mod_date": pdf_mod_date,
-                    "pdf_freshness": "expired",
+                    "pdf_freshness": pdf_freshness,
                 }
         else:
             raw_html = raw.decode("utf-8", errors="replace")
@@ -356,7 +360,7 @@ def _fetch_single_official_source(
         if status_code == "source_removed":
             return {"url": url, "ok": False, "access_status": "source_removed", "reason": "source_removed"}
         # An unavailable response can retain the last hash, never a fresh verification timestamp.
-        if url in prev_hashes:
+        if url in prev_hashes and url not in known_pdfs and not parsed.path.lower().endswith(".pdf"):
             return {
                 "url": url,
                 "ok": True,
@@ -456,6 +460,9 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         except Exception:
             pass
 
+    known_pdfs = frozenset(
+        url for url, entry in old_watchlist.items() if entry.get("document_type") == "pdf"
+    )
     previous = json.loads(VERIFIED_FACTS_FILE.read_text(encoding="utf-8")) if VERIFIED_FACTS_FILE.exists() else {}
     verified_nodes_by_prod: dict[str, set[str]] = {}
     for f in previous.get("facts", []):
@@ -470,7 +477,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     print(f"[watcher] Starting {len(watch_order)} URLs ({len(curated_urls)} curated)")
     fetched_results = list(_collect_until_deadline(
         watch_order, partial(_fetch_single_official_source, source_policies=source_policies,
-                             prev_hashes=prev_hashes, budget=watcher_budget), watcher_budget,
+                             prev_hashes=prev_hashes, budget=watcher_budget, known_pdfs=known_pdfs), watcher_budget,
     ))
     fetched_urls = {r["url"] for r in fetched_results}
     watch_cursor = next((url for url in regular_urls if url not in fetched_urls), None)
@@ -574,7 +581,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         all_urls.extend(newly_discovered_urls)
         fetched_results.extend(_collect_until_deadline(
             newly_discovered_urls, partial(_fetch_single_official_source, source_policies=source_policies,
-                                           prev_hashes=prev_hashes, budget=discovery_budget), discovery_budget,
+                                           prev_hashes=prev_hashes, budget=discovery_budget, known_pdfs=known_pdfs), discovery_budget,
         ))
     print(f"[discovery] Finished in {time.monotonic() - discovery_started:.1f}s")
 
@@ -586,6 +593,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     deferred_sources = {
         url: policy
         for url in bindings if url not in result_by_url
+        and url not in known_pdfs and not urllib.parse.urlparse(url).path.lower().endswith(".pdf")
         and (policy := policy_for_url(url, source_policies)) is not None
     }
     extraction_started = time.monotonic()
@@ -611,6 +619,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
                 "vendor": res["vendor"],
                 "topic": res["topic"],
                 "url": res["url"],
+                "document_type": res["document_type"],
                 "sha256": res["sha256"],
                 "changed_since_last_run": res["changed"],
                 "checked_at": res["checked_at"],
