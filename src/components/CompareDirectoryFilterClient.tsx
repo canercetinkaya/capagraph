@@ -4,7 +4,6 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import {
-  CAPABILITIES,
   CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
   CapabilityCategory,
@@ -12,14 +11,11 @@ import {
   EcosystemRelationship,
   RELATIONSHIP_LABELS,
 } from "@/data/catalog";
-import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import {
-  getProductEvidenceNodes,
   getProductFeatureEvidence,
   getProductSourceStatus,
-  isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
-import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { getComparisonScope, getComparisonSlug } from "@/lib/seo-comparisons";
 import { getCategorySlug } from "@/lib/seo-hubs";
 import { useLocale } from "@/components/LocaleProvider";
 
@@ -57,32 +53,11 @@ export default function CompareDirectoryFilterClient() {
   const coverageMap = useMemo(() => {
     const map = new Map<string, CoverageStat>();
     for (const comp of COMPETITOR_PRODUCTS) {
-      const evidenceNodes = getProductEvidenceNodes(comp.id);
-      const evidencedParents = new Set(
-        ALL_SUB_FEATURES.filter(
-          (row) => row.ontologyId && evidenceNodes.has(row.ontologyId)
-        ).map((row) => row.parentCapabilityId)
-      );
-      const hasMappedCapabilities = Object.keys(comp.capabilities).length > 0;
-      const relevantCapIds = new Set(
-        CAPABILITIES.filter(
-          (cap) =>
-            Boolean(comp.capabilities[cap.id]) ||
-            (!hasMappedCapabilities && cap.category === comp.category) ||
-            evidencedParents.has(cap.id)
-        ).map((cap) => cap.id)
-      );
-      const relevant = ALL_SUB_FEATURES.filter(
-        (sf) =>
-          relevantCapIds.has(sf.parentCapabilityId) &&
-          (isProductFeatureInScope(comp.id, sf.ontologyId) ||
-            Boolean(sf.ontologyId && evidenceNodes.has(sf.ontologyId)))
-      );
-      let verifiedCount = 0;
-      for (const sf of relevant) {
-        if (getProductFeatureEvidence(comp.id, sf.ontologyId)) verifiedCount++;
-      }
-      const inScopeCount = relevant.length;
+      const { subFeatures } = getComparisonScope(comp);
+      const verifiedCount = subFeatures.filter(
+        (feature) => getProductFeatureEvidence(comp.id, feature.ontologyId).level !== "unverified"
+      ).length;
+      const inScopeCount = subFeatures.length;
       const status = getProductSourceStatus(comp.id);
       const isRestricted = Boolean(status?.isPublisherRestricted);
       const pct =
@@ -368,13 +343,13 @@ export default function CompareDirectoryFilterClient() {
                 const pct = cov?.pct ?? 0;
                 const pctLabel = isRestricted
                   ? isTr
-                    ? "Kısıtlı (403)"
-                    : "Restricted"
+                    ? "Bot erişimi kısıtlı"
+                    : "Bot access restricted"
                   : `${cov?.verifiedCount ?? 0}/${cov?.inScopeCount ?? 0} (${pct}%)`;
                 const pctTitle = isRestricted
                   ? isTr
-                    ? "Yayıncı bot kısıtı (403/robots)"
-                    : "Publisher bot restricted (403/robots)"
+                    ? "Yayıncı otomatik erişimi kısıtlıyor"
+                    : "Publisher restricts automated access"
                   : isTr
                   ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi resmi dokümanla doğrulandı`
                   : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
