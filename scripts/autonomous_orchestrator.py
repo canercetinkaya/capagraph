@@ -27,19 +27,21 @@ from lib.safe_http import redact_secrets  # noqa: E402
 LEDGER_FILE = ROOT / "db" / "autonomous_sync_ledger.json"
 
 
-def _run_step(name: str, cmd: list[str]) -> dict:
-    t0 = time.time()
-    proc = subprocess.run(
-        cmd,
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-    )
-    elapsed = round(time.time() - t0, 2)
-    ok = proc.returncode == 0
-    raw_lines = proc.stdout.strip().splitlines()
-    if not ok and proc.stderr.strip():
-        raw_lines.extend(proc.stderr.strip().splitlines()[-2:])
+def _run_step(name: str, cmd: list[str], *, timeout: int = 180) -> dict:
+    started = time.monotonic()
+    print(f"[START] {name}", flush=True)
+    try:
+        proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
+        exit_code = proc.returncode
+        raw_lines = proc.stdout.strip().splitlines()
+        if exit_code and proc.stderr.strip():
+            raw_lines.extend(proc.stderr.strip().splitlines()[-2:])
+    except subprocess.TimeoutExpired as exc:
+        exit_code = 124
+        captured = (exc.stdout or b"").decode("utf-8", errors="replace")
+        raw_lines = captured.strip().splitlines() + [f"Stage exceeded its {timeout}s process limit."]
+    elapsed = round(time.monotonic() - started, 2)
+    ok = exit_code == 0
     tail = [redact_secrets(line)[:300] for line in raw_lines[-4:]]
     print(f"[{'PASS' if ok else 'FAIL'}] {name} ({elapsed}s)")
     for line in tail:
@@ -48,7 +50,7 @@ def _run_step(name: str, cmd: list[str]) -> dict:
         "step": name,
         "status": "passed" if ok else "failed",
         "durationSec": elapsed,
-        "exitCode": proc.returncode,
+        "exitCode": exit_code,
         "logTail": tail,
     }
 
@@ -72,6 +74,7 @@ def main() -> int:
     s2 = _run_step(
         "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
         [sys.executable, "scripts/capagraph_agent_pipeline.py"],
+        timeout=2400,
     )
     steps_log.append(s2)
 

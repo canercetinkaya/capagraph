@@ -5,6 +5,7 @@ import json
 import re
 import urllib.parse
 import subprocess
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -1183,6 +1184,20 @@ process.stdout.write(JSON.stringify(COMPETITOR_PRODUCTS.map(product => ({
     return out
 
 
+def curated_document_bindings(root: Path) -> list[tuple[str, str]]:
+    curated_path = root / "config" / "curated_datasheets.json"
+    if not curated_path.exists():
+        return []
+    data = json.loads(curated_path.read_text(encoding="utf-8"))
+    return [
+        (pid, url)
+        for pid, urls in (data.get("products") or {}).items()
+        if isinstance(urls, list)
+        for url in urls
+        if isinstance(url, str) and url.startswith("https://")
+    ]
+
+
 def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[str, set[str]]:
     sources = defaultdict(set)
     for product in products.values():
@@ -1202,14 +1217,9 @@ def binding_index(products: dict[str, dict], root: Path | None = None) -> dict[s
             for pid in pids:
                 if pid in products:
                     sources[url].add(pid)
-        curated_path = root / "config" / "curated_datasheets.json"
-        if curated_path.exists():
-            curated_data = json.loads(curated_path.read_text(encoding="utf-8"))
-            for pid, urls in (curated_data.get("products") or {}).items():
-                if pid in products and isinstance(urls, list):
-                    for url in urls:
-                        if isinstance(url, str) and url.startswith("https://"):
-                            sources[url].add(pid)
+        for pid, url in curated_document_bindings(root):
+            if pid in products:
+                sources[url].add(pid)
     return dict(sources)
 
 
@@ -1413,7 +1423,8 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
 def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, set[str]],
                        products: dict[str, dict], feature_sets: dict[str, dict[str, str]],
                        node_names: dict[str, str], slas: dict[str, int], now: datetime, limit: int, call: Callable,
-                       copyright_guard: Callable) -> tuple[dict, list[dict]]:
+                       copyright_guard: Callable, *, deadline: float | None = None,
+                       priority_urls: set[str] | None = None) -> tuple[dict, list[dict]]:
     """Retain only current evidence and retry unresolved source versions in bounded batches."""
     prior = previous if previous.get("schemaVersion") == 2 else {}
     sources = {target["url"]: target for target in targets}
@@ -1489,7 +1500,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if target.get("access_status") != "js_only" and target.get("cleaned_text") and needs_review:
             pending.append((old.get("attemptedAt", ""), url, product_id, target))
 
-    ordered = sorted(pending)
+    priority_urls = priority_urls or set()
+    priority = sorted(item for item in pending if item[1] in priority_urls)
+    ordered = sorted(item for item in pending if item[1] not in priority_urls)
     verified_nodes_by_product: dict[str, set[str]] = defaultdict(set)
     for prod_id, nid, _ in facts:
         verified_nodes_by_product[prod_id].add(nid)
@@ -1533,10 +1546,13 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             break
         round_idx += 1
 
-    ordered = coverage_batch + gap_batch
+    ordered = priority + coverage_batch + gap_batch
 
     provider_used = None
     for _, url, product_id, target in ordered[:limit]:
+        if deadline is not None and time.monotonic() >= deadline:
+            print("[evidence] Extraction budget reached. Saving verified claims for this run.", flush=True)
+            break
         rule_nodes = {r[1] for r in MULTI_PILOTS.get(url, ()) if r[0] == product_id}
         all_nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
         # Focus LLM extraction on unverified in-scope capabilities when this URL isn't already backing them
