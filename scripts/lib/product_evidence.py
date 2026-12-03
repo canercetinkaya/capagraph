@@ -1438,6 +1438,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             continue
         if (expires <= now and not target.get("cleaned_text")) or (url not in PILOTS and node_id not in feature_sets.get(product_id, {})):
             continue
+        if f.get("vendorSlug") != target.get("vendor"):
+            continue
         if target.get("cleaned_text"):
             f = {**f, "verifiedAt": target["checked_at"]}
         facts[(product_id, node_id, url)] = f
@@ -1598,7 +1600,9 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
         return ["Product evidence count does not match the published facts."]
     products = read_products(root)
     bindings = binding_index(products, root)
-    policies = {host: policy for policy in registry["policies"] for host in policy["allowedHosts"]}
+    from lib.source_policy import index_source_policies, policy_for_url
+
+    policies = index_source_policies(registry)
     keys = set()
     errors = []
     for index, fact in enumerate(snapshot["facts"], 1):
@@ -1610,7 +1614,7 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
             errors.append(f"Missing product, feature, or source at evidence row {index}.")
             continue
         parsed = urllib.parse.urlparse(url)
-        policy = policies.get(parsed.netloc, {})
+        policy = policy_for_url(url, policies) or {}
         product = products.get(product_id, {})
         method = fact.get("verificationMethod")
         level = fact.get("supportLevel")

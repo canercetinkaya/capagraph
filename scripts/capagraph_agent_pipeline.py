@@ -40,6 +40,7 @@ from lib.doc_discovery import (  # noqa: E402
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import binding_index, read_products, reconcile_evidence  # noqa: E402
+from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
 
 POLICY_FILE = ROOT / "config" / "vendor_registry.json"
 ONTOLOGY_FILE = ROOT / "db" / "ontology_v1.json"
@@ -55,16 +56,9 @@ class PolicyViolationError(RuntimeError):
     pass
 
 
-def build_policy_host_map() -> dict[str, dict[str, Any]]:
+def load_source_policies() -> dict[str, dict[str, Any]]:
     registry = json.loads(POLICY_FILE.read_text(encoding="utf-8"))
-    host_map: dict[str, dict[str, Any]] = {}
-    for pol in registry.get("policies", []):
-        if not pol.get("tosReviewed") or not pol.get("robotsTxtAllowed"):
-            continue
-        for host in pol.get("allowedHosts", []):
-            host_map[host] = pol
-    host_map["techcommunity.microsoft.com"] = registry["policies"][0]
-    return host_map
+    return index_source_policies(registry)
 
 
 def extract_all_catalog_urls() -> list[str]:
@@ -86,13 +80,12 @@ def check_live_robots_txt(url: str, user_agent: str = "CapagraphBot/1.0") -> boo
 
 
 class OfficialSourceRedirect(urllib.request.HTTPRedirectHandler):
-    def __init__(self, host_map: dict[str, dict[str, Any]], policy: dict[str, Any]):
-        self.host_map = host_map
+    def __init__(self, source_policies: dict[str, dict[str, Any]], policy: dict[str, Any]):
+        self.source_policies = source_policies
         self.policy = policy
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        target = urllib.parse.urlparse(newurl)
-        if target.scheme != "https" or self.host_map.get(target.netloc) != self.policy:
+        if policy_for_url(newurl, self.source_policies) != self.policy:
             raise PolicyViolationError("unregistered_redirect")
         if not check_live_robots_txt(newurl):
             raise PolicyViolationError("redirect_robots_disallowed")
@@ -235,11 +228,11 @@ def _parse_retry_after_seconds(header_val: str | None) -> float:
 
 
 def _fetch_single_official_source(
-    url: str, host_map: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
+    url: str, source_policies: dict[str, dict[str, Any]], prev_hashes: dict[str, str]
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
-    pol = host_map.get(parsed.netloc)
-    if parsed.scheme != "https" or not pol:
+    pol = policy_for_url(url, source_policies)
+    if pol is None:
         return {"url": url, "ok": False, "access_status": "unregistered_host", "reason": "unregistered_host"}
     if not check_live_robots_txt(url):
         return {"url": url, "ok": False, "access_status": "robots_disallowed", "reason": "robots_disallowed"}
@@ -249,7 +242,7 @@ def _fetch_single_official_source(
             url,
             headers={"User-Agent": "CapagraphBot/1.0 (+https://capagraph.com/bot-policy)"},
         )
-        opener = urllib.request.build_opener(OfficialSourceRedirect(host_map, pol))
+        opener = urllib.request.build_opener(OfficialSourceRedirect(source_policies, pol))
         resp_data = None
         for attempt in range(2):
             _wait_polite_host_slot(parsed.netloc)
@@ -386,12 +379,12 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         }
         for product_id, product in products.items()
     }
-    host_map = build_policy_host_map()
+    source_policies = load_source_policies()
     vendor_hosts: dict[str, set[str]] = {}
-    for host, pol in host_map.items():
-        if pol.get("contentUsagePolicy") != "metadata_link_only":
+    for host, pol in source_policies.items():
+        if "://" not in host and pol.get("contentUsagePolicy") != "metadata_link_only":
             vendor_hosts.setdefault(pol["vendorSlug"], set()).add(host)
-    slas = {pol["vendorSlug"]: pol["freshnessSlaDays"] for pol in host_map.values()}
+    slas = {pol["vendorSlug"]: pol["freshnessSlaDays"] for pol in source_policies.values()}
     all_urls = list(dict.fromkeys([*extract_all_catalog_urls(), *bindings]))
 
     prev_hashes: dict[str, str] = {}
@@ -414,7 +407,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     fetched_results: list[dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         futures = [
-            pool.submit(_fetch_single_official_source, u, host_map, prev_hashes)
+            pool.submit(_fetch_single_official_source, u, source_policies, prev_hashes)
             for u in all_urls
         ]
         for fut in concurrent.futures.as_completed(futures):
@@ -432,7 +425,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             continue
         pid = next(iter(pids))
         allowed_hosts = vendor_hosts.get(res["vendor"], set())
-        if not allowed_hosts:
+        if urllib.parse.urlparse(url).netloc not in allowed_hosts:
             continue
         verified_set = verified_nodes_by_prod.get(pid, set())
         unverified_nodes = {
@@ -465,12 +458,10 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         target_min = max(3, int(len(fset) * 0.65))
         if pid in readable_products and len(verified_nodes_by_prod.get(pid, set()) & set(fset)) >= target_min:
             continue
-        source_hosts = {
-            urllib.parse.urlparse(url).netloc for url in product["sources"]
-        }
         publisher_hosts = {
-            host for src_host in source_hosts if src_host in host_map
-            for host in vendor_hosts.get(host_map[src_host]["vendorSlug"], set())
+            host for url in product["sources"]
+            if (policy := policy_for_url(url, source_policies)) is not None
+            for host in vendor_hosts.get(policy["vendorSlug"], set())
         }
         if publisher_hosts:
             sitemap_hosts[pid] = publisher_hosts
@@ -511,7 +502,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         all_urls.extend(newly_discovered_urls)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             extra_futures = [
-                pool.submit(_fetch_single_official_source, u, host_map, prev_hashes)
+                pool.submit(_fetch_single_official_source, u, source_policies, prev_hashes)
                 for u in newly_discovered_urls
             ]
             for fut in concurrent.futures.as_completed(extra_futures):

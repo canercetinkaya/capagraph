@@ -61,6 +61,33 @@ class ProductEvidenceTests(unittest.TestCase):
         with self.assertRaises(PolicyViolationError):
             redirect.redirect_request(None, None, 302, "", {}, "https://unregistered.example/redirect")
 
+    def test_shared_hosts_use_exact_document_policy(self):
+        from lib.source_policy import index_source_policies, policy_for_url
+
+        root = Path(__file__).resolve().parents[2]
+        registry = json.loads((root / "config" / "vendor_registry.json").read_text(encoding="utf-8"))
+        policies = index_source_policies(registry)
+        sentinelone = "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys"
+        checkpoint = "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi"
+        sec_filing = "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm"
+        generic = "https://aws.amazon.com/marketplace/solutions/machine-learning/"
+        sentinelone_policy = policy_for_url(sentinelone, policies)
+        self.assertEqual(sentinelone_policy["vendorSlug"], "sentinelone")
+        self.assertNotIn("aws.amazon.com", policies)
+        self.assertNotIn("www.sec.gov", policies)
+        self.assertEqual(policy_for_url(checkpoint, policies)["vendorSlug"], "checkpoint")
+        self.assertEqual(policy_for_url(sec_filing, policies), sentinelone_policy)
+        self.assertIsNone(policy_for_url(generic, policies))
+        self.assertIsNone(policy_for_url(sec_filing.replace("1583708", "123"), policies))
+        redirect = OfficialSourceRedirect(policies, sentinelone_policy)
+        for url in (checkpoint, generic):
+            with self.assertRaises(PolicyViolationError):
+                redirect.redirect_request(None, None, 302, "", {}, url)
+
+    def test_fact_from_wrong_publisher_is_not_carried_forward(self):
+        result, _, _ = self.reconcile(previous=self.certified(vendorSlug="wrong-publisher"))
+        self.assertEqual(result["facts"], [])
+
     def test_exact_product_node_uses_extractor_and_critic(self):
         result, quarantine, calls = self.reconcile(answers=[
             ({"facts": [self.claim()]}, "model"), ({"approved": [0]}, "model"),

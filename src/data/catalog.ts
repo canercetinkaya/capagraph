@@ -1827,7 +1827,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
           tr: "Defender for Endpoint P2 ile doğrudan çakışır; bulut bağlantısı olmadan otonom ajan koruması ve rollback sunar.",
           en: "Directly overlaps Defender for Endpoint P2; features autonomous on-agent AI and rollback.",
         },
-        citationUrl: "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
+        citationUrl: "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm",
       },
     },
   },

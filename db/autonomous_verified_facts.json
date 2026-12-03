@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-02T19:02:18.323830+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 1343,
+  "totalVerifiedFacts": 1342,
   "newlyPromotedInLastRun": 95,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -22579,18 +22579,6 @@
       "officialSourceUrl": "https://www.sailpoint.com/products/identity-security-cloud",
       "sourceSha256": "838e369f27006216e82fe284e35b811ebd1dae33d0c4c0a1099da144d7cf5f40",
       "verifiedAt": "2026-12-02T18:53:46.319198+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "sentinelone-singularity",
-      "vendorSlug": "checkpoint",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr",
-      "supportLevel": "full",
-      "factSummaryTr": "SentinelOne Singularity Platform, bulut iş yükleri ve konteyner güvenliği için Singularity Cloud Workload Security (CWPP) aracılığıyla bulut iş yükü koruması sağlar.",
-      "factSummaryEn": "SentinelOne Singularity Platform delivers cloud workload protection via Singularity Cloud Workload Security (CWPP) for cloud workloads and container security.",
-      "officialSourceUrl": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
-      "sourceSha256": "01d85cafcd2e27be6ef9c59cb3a9e962be78fbe892643101a290eb71c57975e8",
-      "verifiedAt": "2026-12-02T18:53:45.299057+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
