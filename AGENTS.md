@@ -26,6 +26,7 @@ Every agent working in this repository MUST enforce the following platform invar
 - **Zero Unnecessary Dependencies:** Keep `package.json` lean; build UI enhancements with semantic CSS custom properties in `src/app/globals.css`.
 - **Dark Mode Parity:** Every new surface, badge, table, or popover MUST use semantic tokens (`--bg-surface`, `--bg-elevated`, `--ink-primary`, `--border-subtle`) and look crisp under both light and `html[data-theme="dark"]`.
 - **Mobile Lock:** Maintain `0px` horizontal overflow at `390×844` viewport and single-row `48px` mobile nav pill.
+- **Typography Lock (CI-Enforced):** Use ONLY the 3 canonical font tokens loaded in `src/app/layout.tsx`: `Instrument Sans` (`--font-sans`) for body & controls, `Red Hat Text` (`--font-display`) for `h1–h6` headings, and `Red Hat Mono` (`--font-mono`) for SKU codes, GUIDs & tabular metrics. Preserve the global `button, input, select, textarea { font-family: inherit; }` reset in `src/app/globals.css` and NEVER hardcode rogue font families (`Arial`, `Inter`, `Roboto`, `Poppins`, `Geist`, `IBM Plex`) inside `src/components/`.
 - **No Raw Developer Clutter:** Do not display raw `servicePlanCode` or `CSV` provenance badges inline on primary matrix titles (use hover tooltips or collapsed disclosures).
 
 ### 4. Motion & Craft Discipline (Emil Kowalski / Impeccable / Taste)

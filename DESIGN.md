@@ -51,3 +51,12 @@
   - Light & Dark themes
   - `prefers-reduced-motion: reduce`
   - Keyboard focus loops, rapid clicks/interruption, and `0` console/page errors.
+
+## Module 6 — Typography Constitution (CI-Enforced)
+- **3 Canonical Font Tokens Only (`src/app/layout.tsx`):**
+  - Body, navigation, buttons, inputs, and cards: **`Instrument Sans`** (`--font-sans`)
+  - Headings (`h1–h6`): **`Red Hat Text`** (`--font-display`)
+  - SKU String IDs, GUIDs, percentages, and tabular numbers: **`Red Hat Mono`** (`--font-mono`)
+- **Mandatory Control Inheritance:** `src/app/globals.css` MUST preserve `button, input, select, textarea { font-family: inherit; }` so interactive cards and form controls never fall back to OS Arial/Helvetica.
+- **Zero Rogue Fonts:** Never hardcode `Arial`, `Helvetica`, `Inter`, `Roboto`, `Poppins`, `Geist`, or `IBM Plex` inside `src/components/*.tsx` (enforced automatically by `scripts/compliance_ci_gate.py`).
+

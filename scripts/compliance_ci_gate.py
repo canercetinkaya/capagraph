@@ -175,6 +175,26 @@ def main() -> int:
         if "/privacy" not in form_file.read_text(encoding="utf-8"):
             errors.append(f"Privacy Consent Gate failed: {form_file.name} must link to /privacy.")
 
+    # 7. Typography Consistency Gate (Single Font System Across All Routes & Controls)
+    globals_css = (ROOT / "src" / "app" / "globals.css").read_text(encoding="utf-8")
+    if not re.search(
+        r"button,\s*input,\s*select,\s*textarea\s*\{\s*font-family:\s*inherit;",
+        globals_css,
+    ):
+        errors.append(
+            "Typography Gate failed: src/app/globals.css must keep global `button, input, select, textarea { font-family: inherit; }`."
+        )
+
+    rogue_font_re = re.compile(
+        r"""fontFamily\s*:\s*["'][^"']*(?:Arial|Helvetica|Inter|Roboto|Poppins|Geist|IBM Plex)""",
+        re.IGNORECASE,
+    )
+    for comp_file in sorted((ROOT / "src" / "components").glob("*.tsx")):
+        if rogue_font_re.search(comp_file.read_text(encoding="utf-8")):
+            errors.append(
+                f"Typography Gate failed: rogue hardcoded fontFamily found in {comp_file.name} (use --font-sans, --font-display, --font-mono, or inherit)."
+            )
+
     if errors:
         print("❌ COMPLIANCE-AS-CODE GATE FAILED:")
         for err in errors:
