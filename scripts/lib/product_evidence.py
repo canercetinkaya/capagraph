@@ -25,6 +25,12 @@ CORTEX_RESPONSE_GUIDE = (
 CORTEX_ISOLATION_GUIDE = CORTEX_RESPONSE_GUIDE + "isolate-an-endpoint"
 CORTEX_TERMINAL_GUIDE = CORTEX_RESPONSE_GUIDE + "initiate-a-live-terminal-session"
 
+TRELLIX_EDR = "trellix-endpoint-edr"
+TRELLIX_ISOLATION_GUIDE = "https://docs.trellix.com/docs/unified-quarantine-and-containment-in-edrf"
+TRELLIX_HUNTING_GUIDE = (
+    "https://docs.trellix.com/v1/docs/run-the-real-time-search-query-for-investigation-and-threat-hunting-1"
+)
+
 ADVANCED_HUNTING = "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query"
 FORTIEDR_ISOLATION_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation"
 FORTIEDR_HUNTING_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting"
@@ -290,6 +296,19 @@ PILOTS = {
         ("You must have Sophos EDR, XDR, or MDR", "Live Response"),
         "Sophos Live Response bilgisayarlara uzaktan oturum açabilir. Sophos EDR, XDR veya MDR gerekir.",
         "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
+    ),
+    TRELLIX_ISOLATION_GUIDE: (
+        TRELLIX_EDR, DEVICE_ISOLATION, "partial",
+        ("EDRF Client version 50.3", "unified network isolation workflow across Windows, Linux, and macOS",
+         "maintaining administrative connectivity"),
+        "Trellix EDR with Forensics istemcisi 50.3, Windows, Linux ve macOS uç noktalarını izole eder. Yönetim bağlantısı devam eder.",
+        "Trellix EDR with Forensics client 50.3 isolates Windows, Linux and macOS endpoints while preserving administrative connectivity.",
+    ),
+    TRELLIX_HUNTING_GUIDE: (
+        TRELLIX_EDR, ADVANCED_HUNTING, "full",
+        ("run the real-time search query for investigation and threat hunting", "Search with Trellix EDR QL"),
+        "Trellix EDR Real-time Search, uç nokta verilerini inceleme ve tehdit avcılığı için Trellix EDR QL sorgularını çalıştırabilir.",
+        "Trellix EDR Real-time Search runs Trellix EDR QL queries on endpoint data for investigation and threat hunting.",
     ),
     CORTEX_ISOLATION_GUIDE: (
         CORTEX_XDR, DEVICE_ISOLATION, "partial",

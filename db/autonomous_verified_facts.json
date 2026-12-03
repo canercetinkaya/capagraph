@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-03T10:21:06.387867+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 1294,
+  "totalVerifiedFacts": 1296,
   "newlyPromotedInLastRun": 102,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -23246,6 +23246,18 @@
     {
       "productId": "trellix-endpoint-edr",
       "vendorSlug": "trellix",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "supportLevel": "full",
+      "factSummaryTr": "Trellix EDR Real-time Search, uç nokta verilerini inceleme ve tehdit avcılığı için Trellix EDR QL sorgularını çalıştırabilir.",
+      "factSummaryEn": "Trellix EDR Real-time Search runs Trellix EDR QL queries on endpoint data for investigation and threat hunting.",
+      "officialSourceUrl": "https://docs.trellix.com/v1/docs/run-the-real-time-search-query-for-investigation-and-threat-hunting-1",
+      "sourceSha256": "b835df5e4621df460d67a19b538cc592dee93385025b0a272fb3fdf78a443f5b",
+      "verifiedAt": "2026-12-03T10:40:50.339940+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "vendorSlug": "trellix",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.automated_investigation_air",
       "supportLevel": "full",
       "factSummaryTr": "Trellix Endpoint Security (HX) xAgent, otomatik triyaj paketlerinin oluşturulmasını başlatan otomatik bir inceleme işlevi sağlar.",
@@ -23266,6 +23278,18 @@
       "sourceSha256": "890777fbe02f64cc3bede0d354f9eb3f0d624327c1ac98acbab0c237727c424d",
       "verifiedAt": "2026-12-03T10:19:26.666047+00:00",
       "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "vendorSlug": "trellix",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "supportLevel": "partial",
+      "factSummaryTr": "Trellix EDR with Forensics istemcisi 50.3, Windows, Linux ve macOS uç noktalarını izole eder. Yönetim bağlantısı devam eder.",
+      "factSummaryEn": "Trellix EDR with Forensics client 50.3 isolates Windows, Linux and macOS endpoints while preserving administrative connectivity.",
+      "officialSourceUrl": "https://docs.trellix.com/docs/unified-quarantine-and-containment-in-edrf",
+      "sourceSha256": "ff313463a61fd4124e0eb2283ce4788a3b1f625c5e3b7bff96697d99eabf8fb1",
+      "verifiedAt": "2026-12-03T10:40:49.260060+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "trellix-endpoint-edr",

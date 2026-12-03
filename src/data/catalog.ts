@@ -3586,8 +3586,8 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Trellix ENS/EDR yenileme dönemlerinde M365 E5 Defender for Endpoint P2 konsolidasyonu yüksek lisans tasarrufu sağlar.",
       en: "Prime consolidation target for Defender for Endpoint P2 during M365 E5/E7 enterprise renewals.",
     },
-    officialUrl: "https://docs.trellix.com/endpoint-security",
-    lastVerified: "2026-12-01",
+    officialUrl: "https://docs.trellix.com/docs/endpoint-detection-and-response-edr",
+    lastVerified: "2026-12-03",
     capabilities: {
       "sec-edr-xdr": {
         level: "full",
