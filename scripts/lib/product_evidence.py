@@ -17,6 +17,15 @@ SHARED_CHANNELS = "collaboration_meetings.messaging_channels.external_b2b_shared
 REMOTE = "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote"
 LEVELS = {"full", "partial", "none"}
 DEVICE_ISOLATION = "endpoint_security.edr_xdr_hunting.device_network_isolation"
+ADVANCED_HUNTING = "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query"
+FORTIEDR_ISOLATION_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation"
+FORTIEDR_HUNTING_GUIDE = "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/177933/threat-hunting"
+
+# Source precedence for decisions whose licensing or runtime exceptions change the level.
+SCOPED_GUIDES = {
+    ("fortinet-fortiedr", DEVICE_ISOLATION): FORTIEDR_ISOLATION_GUIDE,
+    ("fortinet-fortiedr", ADVANCED_HUNTING): FORTIEDR_HUNTING_GUIDE,
+}
 INTERACTIVE_SHELL = "endpoint_security.edr_xdr_hunting.interactive_remote_shell"
 WORKSTATION_EDR = "endpoint_security.edr_xdr_hunting.workstation_edr"
 SERVER_EDR = "endpoint_security.edr_xdr_hunting.server_edr"
@@ -273,11 +282,11 @@ PILOTS = {
         "Sophos Live Response bilgisayarlara uzaktan oturum açabilir. Sophos EDR, XDR veya MDR gerekir.",
         "Sophos Live Response opens a remote session on a computer and requires Sophos EDR, XDR, or MDR.",
     ),
-    "https://docs.fortinet.com/document/fortiedr/7.2.5/administration-guide/790000/device-isolation": (
-        "fortinet-fortiedr", DEVICE_ISOLATION, "full",
-        ("FortiEDR Collector", "Isolate device"),
-        "FortiEDR 7.2.5, FortiEDR Collector yönetiminde ayrı bir cihaz izolasyonu eylemi sunar.",
-        "FortiEDR 7.2.5 provides a dedicated device isolation action for FortiEDR Collectors.",
+    FORTIEDR_ISOLATION_GUIDE: (
+        "fortinet-fortiedr", DEVICE_ISOLATION, "partial",
+        ("FortiEDR Collector", "Isolate device", "remain intact", "incoming RDP connections and ICMP connections"),
+        "FortiEDR 7.2.5 yeni ağ oturumlarını engeller. Mevcut oturumlar, gelen RDP ve ICMP trafiği izolasyonun dışında kalır.",
+        "FortiEDR 7.2.5 isolates new network sessions. Existing sessions and incoming RDP and ICMP are exempt.",
     ),
     "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html": (
         "bitdefender-gravityzone", DEVICE_ISOLATION, "full",
@@ -303,11 +312,12 @@ PILOTS = {
         "Kaspersky, Next EDR Optimum için yönlendirmeli müdahalede cihaz izolasyonu örneği yayımlar. Bu kanıt Optimum paketini kapsar.",
         "Kaspersky documents guided host isolation in a response scenario for its Next EDR Optimum tier.",
     ),
-    "https://docs.fortinet.com/document/fortiedr/7.2.0/administration-guide/302208/filters": (
-        "fortinet-fortiedr", "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query", "full",
-        ("Threat Hunting", "Saving a query", "scheduled query"),
-        "FortiEDR 7.2.0 tehdit avcılığı sorgularını kaydedebilir ve sorguları zamanlanmış algılama için kullanabilir.",
-        "FortiEDR 7.2.0 can save threat hunting queries and schedule them for recurring detection.",
+    FORTIEDR_HUNTING_GUIDE: (
+        "fortinet-fortiedr", ADVANCED_HUNTING, "partial",
+        ("Threat Hunting is a license-dependent add-on", "Collectors that run FortiEDR 5.0 or later",
+         "Windows and Linux operating system activity"),
+        "FortiEDR Threat Hunting, Windows ve Linux olaylarını sorgular. Threat Hunting lisans eklentisi ve Collector 5.0 veya üzeri gerekir.",
+        "FortiEDR Threat Hunting queries Windows and Linux activity. It requires the Threat Hunting add-on and Collector 5.0 or later.",
     ),
     "https://www.bitdefender.com/business/support/en/77212-1442419-getting-started.html": (
         "bitdefender-gravityzone", "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query", "full",
@@ -1439,6 +1449,12 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         product_id, url, node_id = (f.get(k) for k in ("productId", "officialSourceUrl", "capabilityNodeId"))
         if node_id in {RETIRED_RESPONSE_NODE, RETIRED_DEVICE_NODE}:
             continue
+        scoped_guide = SCOPED_GUIDES.get((product_id, node_id))
+        if scoped_guide and (
+            url != scoped_guide or f.get("verificationMethod") != "source-rule"
+            or f.get("supportLevel") != PILOTS[scoped_guide][2]
+        ):
+            continue
         target = sources.get(url)
         product_ids = bindings.get(url, set())
         if product_id not in product_ids:
@@ -1566,7 +1582,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if budget is not None and not budget.remaining():
             break
         rule_nodes = {r[1] for r in MULTI_PILOTS.get(url, ()) if r[0] == product_id}
-        all_nodes = {nid: fname for nid, fname in feature_sets[product_id].items() if nid not in rule_nodes}
+        all_nodes = {
+            nid: fname for nid, fname in feature_sets[product_id].items()
+            if nid not in rule_nodes and (product_id, nid) not in SCOPED_GUIDES
+        }
         # Focus LLM extraction on unverified in-scope capabilities when this URL isn't already backing them
         verified_elsewhere = {
             nid for p, nid, u in facts if p == product_id and u != url
@@ -1575,7 +1594,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         nodes = missing_nodes or all_nodes
         if url in PILOTS:
             node_id = PILOTS[url][1]
-            nodes = {node_id: node_names[node_id]} if node_id in node_names else {}
+            nodes = (
+                {node_id: node_names[node_id]}
+                if node_id in node_names and (product_id, node_id) not in SCOPED_GUIDES else {}
+            )
         if not nodes:
             continue
         try:
@@ -1669,6 +1691,9 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
                     )
                 )
             )
+        scoped_url = SCOPED_GUIDES.get((product_id, node_id))
+        if scoped_url:
+            mapped = mapped and url == scoped_url and method == "source-rule"
         key = product_id, node_id, url
         try:
             timestamp = datetime.fromisoformat(fact.get("verifiedAt", ""))
