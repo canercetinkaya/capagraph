@@ -7,6 +7,7 @@ import {
   sendGraphMail,
 } from "@/lib/mail";
 import { buildContactEmails } from "@/lib/email-templates";
+import { FORM_CONSENT_POLICY_VERSION, getFormConsentError } from "@/lib/form-consent";
 import {
   checkRateLimit,
   getClientIp,
@@ -41,22 +42,28 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = (await req.json()) as {
+    const body = (await req.json().catch(() => null)) as {
       name?: string;
       email?: string;
       company?: string;
       topic?: string;
       message?: string;
       locale?: string;
-    };
+      consentAccepted?: unknown;
+      policyVersion?: unknown;
+    } | null;
 
+    const locale = body?.locale === "tr" ? "tr" : "en";
+    const consentError = getFormConsentError(body, locale);
+    if (body === null || consentError) {
+      return NextResponse.json({ ok: false, error: consentError }, { status: 400 });
+    }
     const name = sanitizeHeaderLine(String(body.name || ""), 160);
     const email = String(body.email || "").trim().toLowerCase();
     const company = sanitizeHeaderLine(String(body.company || ""), 200);
     const rawTopic = sanitizeHeaderLine(String(body.topic || "general"), 64).toLowerCase();
     const topic = ALLOWED_TOPICS.has(rawTopic) ? rawTopic : "general";
     const message = String(body.message || "").trim().slice(0, 4000);
-    const locale = body.locale === "tr" ? "tr" : "en";
 
     if (name.length < 2 || !isValidEmailAddress(email) || message.length < 8) {
       return NextResponse.json(
@@ -68,6 +75,18 @@ export async function POST(req: NextRequest) {
               : "Please enter your name, a valid email address, and a message (at least 8 characters).",
         },
         { status: 400 }
+      );
+    }
+
+    if (!isPostgresConfigured()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: locale === "tr"
+            ? "İletişim formu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+            : "The contact form is temporarily unavailable. Please try again later.",
+        },
+        { status: 503 }
       );
     }
 
@@ -84,6 +103,14 @@ export async function POST(req: NextRequest) {
         { status: 429, headers: { "Retry-After": String(emailLimit.retryAfterSec) } }
       );
     }
+
+    await ensureMailTables();
+    const { rows: [savedMessage] } = await queryGraphDb<{ id: string }>(
+      `INSERT INTO contact_messages (name, email, company, topic, message, locale, consent_at, policy_version)
+       VALUES ($1, $2, $3, $4, $5, $6, NOW(), $7)
+       RETURNING id`,
+      [name, email, company || null, topic, message, locale, FORM_CONSENT_POLICY_VERSION]
+    );
 
     const cfg = getMailConfig();
     const emails = buildContactEmails({
@@ -112,21 +139,13 @@ export async function POST(req: NextRequest) {
       template: "contact_auto_reply",
     });
 
-    if (isPostgresConfigured()) {
-      await ensureMailTables();
+    try {
       await queryGraphDb(
-        `INSERT INTO contact_messages (name, email, company, topic, message, locale, delivery_status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-        [
-          name,
-          email,
-          company || null,
-          topic,
-          message,
-          locale,
-          adminSend.delivered ? "sent" : adminSend.mode,
-        ]
+        "UPDATE contact_messages SET delivery_status = $2 WHERE id = $1",
+        [savedMessage.id, adminSend.delivered ? "sent" : adminSend.mode]
       );
+    } catch {
+      console.error("Contact message saved, but its delivery status could not be updated.");
     }
 
     return NextResponse.json({

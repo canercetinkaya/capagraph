@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/components/LocaleProvider";
 import NewsletterSubscribeStrip from "@/components/NewsletterSubscribeStrip";
+import { FORM_CONSENT_POLICY_VERSION } from "@/lib/form-consent";
 
 const VALID_TOPICS = new Set([
   "enterprise",
@@ -39,6 +40,7 @@ export default function ContactPageClient() {
   const [company, setCompany] = useState<string>("");
   const [topic, setTopic] = useState<string>(defaultTopic);
   const [message, setMessage] = useState<string>(defaultMessage);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [sending, setSending] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
     null
@@ -46,6 +48,7 @@ export default function ContactPageClient() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!consentAccepted) return;
     setSending(true);
     setFeedback(null);
     try {
@@ -59,6 +62,8 @@ export default function ContactPageClient() {
           topic,
           message,
           locale: uiLocale,
+          consentAccepted,
+          policyVersion: FORM_CONSENT_POLICY_VERSION,
         }),
       });
       const data = (await res.json()) as {
@@ -71,6 +76,7 @@ export default function ContactPageClient() {
         setEmail("");
         setCompany("");
         setMessage("");
+        setConsentAccepted(false);
         setFeedback({
           ok: true,
           text:
@@ -230,7 +236,13 @@ export default function ContactPageClient() {
                 cursor: "pointer",
               }}
             >
-              <input type="checkbox" required style={{ marginTop: "0.2rem" }} />
+              <input
+                type="checkbox"
+                required
+                checked={consentAccepted}
+                onChange={(e) => setConsentAccepted(e.target.checked)}
+                style={{ marginTop: "0.2rem" }}
+              />
               <span>
                 {isTr ? (
                   <>
@@ -261,7 +273,7 @@ export default function ContactPageClient() {
 
             <button
               type="submit"
-              disabled={sending}
+              disabled={sending || !consentAccepted}
               className="btn-primary"
               style={{ justifySelf: "start" }}
             >

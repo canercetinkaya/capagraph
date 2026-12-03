@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { COMPETITOR_PRODUCTS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { useLocale } from "@/components/LocaleProvider";
+import { FORM_CONSENT_POLICY_VERSION } from "@/lib/form-consent";
 import PartnerConciergePanel from "@/components/PartnerConciergePanel";
 import { showToast } from "@/lib/toast";
 
@@ -154,7 +155,7 @@ export default function ProPartnerPageClient() {
     const structuredMessage = [
       `[Program]: ${activeTrack.titleEn}`,
       `[Organization Scale]: ${seatBand}`,
-      `[Privacy Notice Accepted]: yes (policy 2026-12-02)`,
+      `[Privacy Notice Accepted]: yes (policy ${FORM_CONSENT_POLICY_VERSION})`,
       `[Partner Evaluation Opt-In]: ${partnerShareOptIn ? "yes" : "no"}`,
       rawContext ? `[Origin Context]: /${rawContext}` : null,
       "",
@@ -174,6 +175,8 @@ export default function ProPartnerPageClient() {
           topic: activeTrack.apiTopic,
           message: structuredMessage,
           locale: uiLocale,
+          consentAccepted: privacyAccepted,
+          policyVersion: FORM_CONSENT_POLICY_VERSION,
         }),
       });
       const data = (await res.json()) as {
@@ -193,6 +196,8 @@ export default function ProPartnerPageClient() {
         setEmail("");
         setCompany("");
         setNotes("");
+        setPrivacyAccepted(false);
+        setPartnerShareOptIn(false);
       } else {
         const errMsg =
           data.error ||

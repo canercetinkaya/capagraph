@@ -8,6 +8,7 @@ import {
   sendGraphMail,
 } from "@/lib/mail";
 import { buildWelcomeEmail } from "@/lib/email-templates";
+import { FORM_CONSENT_POLICY_VERSION, getFormConsentError } from "@/lib/form-consent";
 import { checkRateLimit, getClientIp, isAllowedOrigin } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
@@ -28,14 +29,20 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = (await req.json()) as {
+    const body = (await req.json().catch(() => null)) as {
       email?: string;
       locale?: string;
       topics?: string[];
-    };
+      consentAccepted?: unknown;
+      policyVersion?: unknown;
+    } | null;
 
+    const locale = body?.locale === "tr" ? "tr" : "en";
+    const consentError = getFormConsentError(body, locale);
+    if (body === null || consentError) {
+      return NextResponse.json({ ok: false, error: consentError }, { status: 400 });
+    }
     const email = String(body.email || "").trim().toLowerCase();
-    const locale = body.locale === "tr" ? "tr" : "en";
     const allowedTopics = new Set(["sku_changes", "roadmap", "vendors"]);
     const topics = Array.isArray(body.topics)
       ? body.topics.filter((t): t is string => typeof t === "string" && allowedTopics.has(t))
@@ -55,6 +62,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!isPostgresConfigured()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: locale === "tr"
+            ? "Abonelik formu geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+            : "The subscription form is temporarily unavailable. Please try again later.",
+        },
+        { status: 503 }
+      );
+    }
+
     const emailLimit = checkRateLimit(`newsletter-sub:email:${email}`, 1, 15 * 60 * 1000);
     if (!emailLimit.allowed) {
       return NextResponse.json(
@@ -69,53 +88,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let unsubscribeToken = generateUnsubscribeToken();
-    let alreadyActive = false;
-
-    if (isPostgresConfigured()) {
-      await ensureMailTables();
-      const existing = await queryGraphDb<{
-        status: string;
-        unsubscribe_token: string;
-      }>(
-        `SELECT status, unsubscribe_token
-         FROM newsletter_subscribers
-         WHERE LOWER(email) = $1
-         LIMIT 1`,
-        [email]
-      );
-
-      if (existing.rows[0]?.status === "active") {
-        alreadyActive = true;
-        unsubscribeToken = existing.rows[0].unsubscribe_token;
-        await queryGraphDb(
-          `UPDATE newsletter_subscribers
-           SET locale = $2, topics = $3::jsonb
-           WHERE LOWER(email) = $1`,
-          [email, locale, JSON.stringify(finalTopics)]
-        );
-      } else {
-        const res = await queryGraphDb<{ unsubscribe_token: string }>(
-          `INSERT INTO newsletter_subscribers (email, locale, topics, unsubscribe_token, status, unsubscribed_at)
-           VALUES ($1, $2, $3::jsonb, $4, 'active', NULL)
-           ON CONFLICT (email)
-           DO UPDATE SET
-             locale = EXCLUDED.locale,
-             topics = EXCLUDED.topics,
-             unsubscribe_token = EXCLUDED.unsubscribe_token,
-             status = 'active',
-             unsubscribed_at = NULL
-           RETURNING unsubscribe_token`,
-          [email, locale, JSON.stringify(finalTopics), unsubscribeToken]
-        );
-        if (res.rows[0]?.unsubscribe_token) {
-          unsubscribeToken = res.rows[0].unsubscribe_token;
-        }
-      }
-    }
+    await ensureMailTables();
+    const newToken = generateUnsubscribeToken();
+    const { rows: [{ unsubscribe_token: unsubscribeToken }] } = await queryGraphDb<{ unsubscribe_token: string }>(
+      `INSERT INTO newsletter_subscribers
+         (email, locale, topics, unsubscribe_token, status, consent_at, policy_version)
+       VALUES (
+         COALESCE((SELECT email FROM newsletter_subscribers WHERE LOWER(email) = $1 LIMIT 1), $1),
+         $2, $3::jsonb, $4, 'active', NOW(), $5
+       )
+       ON CONFLICT (email) DO UPDATE SET
+         locale = EXCLUDED.locale,
+         topics = EXCLUDED.topics,
+         unsubscribe_token = CASE WHEN newsletter_subscribers.status = 'active'
+           THEN newsletter_subscribers.unsubscribe_token ELSE EXCLUDED.unsubscribe_token END,
+         status = 'active',
+         unsubscribed_at = NULL,
+         consent_at = EXCLUDED.consent_at,
+         policy_version = EXCLUDED.policy_version
+       RETURNING unsubscribe_token`,
+      [email, locale, JSON.stringify(finalTopics), newToken, FORM_CONSENT_POLICY_VERSION]
+    );
 
     // Avoid sending duplicate welcome emails when an already-active subscriber updates topics
-    if (alreadyActive) {
+    if (unsubscribeToken !== newToken) {
       return NextResponse.json({
         ok: true,
         email,

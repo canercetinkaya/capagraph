@@ -63,8 +63,12 @@ async function readVerifiedSeedQueue(): Promise<DisputeSubmissionRecord[]> {
       path.join(process.cwd(), "db", "disputes_submissions_queue.json"),
       "utf-8"
     );
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return (parsed as (DisputeSubmissionRecord | null)[]).filter(
+        (record): record is DisputeSubmissionRecord => record?.status === "verified_accepted"
+      );
+    }
   } catch {
     // Fall back to static verified seed records
   }
@@ -72,13 +76,26 @@ async function readVerifiedSeedQueue(): Promise<DisputeSubmissionRecord[]> {
 }
 
 export async function GET() {
-  const verifiedItems = await readVerifiedSeedQueue();
-  const combined = [...stagedMemoryQueue, ...verifiedItems].slice(0, 50);
-  return NextResponse.json({
-    governancePolicy: "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING",
-    totalAuditRecords: combined.length,
-    submissions: combined,
-  });
+  const submissions = (await readVerifiedSeedQueue()).slice(0, 50).map((record) => ({
+    id: record.id,
+    submitterRole: record.submitterRole,
+    targetCapabilityTitle: record.targetCapabilityTitle,
+    targetProductOrSku: record.targetProductOrSku,
+    proposedSupportStatus: record.proposedSupportStatus,
+    evidenceUrl: record.evidenceUrl,
+    claimSummary: record.claimSummary,
+    status: record.status,
+    editorialGuarantee: record.editorialGuarantee,
+    submittedAt: record.submittedAt,
+  }));
+  return NextResponse.json(
+    {
+      governancePolicy: "VENDOR_PAYMENTS_NEVER_ALTER_RANKING_OR_CAPABILITY_MAPPING",
+      totalAuditRecords: submissions.length,
+      submissions,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
 
 export async function POST(request: NextRequest) {

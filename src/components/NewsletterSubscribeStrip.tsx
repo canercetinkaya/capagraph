@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
+import { FORM_CONSENT_POLICY_VERSION } from "@/lib/form-consent";
 
 interface Props {
   compact?: boolean;
@@ -13,6 +14,7 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
   const isTr = dataLocale === "tr";
 
   const [email, setEmail] = useState<string>("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [topics, setTopics] = useState<string[]>([
     "sku_changes",
     "roadmap",
@@ -35,13 +37,20 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!consentAccepted) return;
     setSubmitting(true);
     setFeedback(null);
     try {
       const res = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, locale: uiLocale, topics }),
+        body: JSON.stringify({
+          email,
+          locale: uiLocale,
+          topics,
+          consentAccepted,
+          policyVersion: FORM_CONSENT_POLICY_VERSION,
+        }),
       });
       const data = (await res.json()) as {
         ok?: boolean;
@@ -50,6 +59,7 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
       };
       if (res.ok && data.ok) {
         setEmail("");
+        setConsentAccepted(false);
         setFeedback({
           ok: true,
           text:
@@ -136,7 +146,7 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
           />
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !consentAccepted}
             className="btn-primary"
             style={{ whiteSpace: "nowrap" }}
           >
@@ -160,7 +170,13 @@ export default function NewsletterSubscribeStrip({ compact = false }: Props) {
               cursor: "pointer",
             }}
           >
-            <input type="checkbox" required style={{ marginTop: "0.15rem" }} />
+            <input
+              type="checkbox"
+              required
+              checked={consentAccepted}
+              onChange={(e) => setConsentAccepted(e.target.checked)}
+              style={{ marginTop: "0.15rem" }}
+            />
             <span>
               {isTr ? (
                 <>

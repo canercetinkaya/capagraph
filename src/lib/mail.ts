@@ -122,12 +122,23 @@ async function acquireGraphToken(): Promise<string> {
   return payload.access_token;
 }
 
-let mailTablesBootstrapped = false;
+let mailTablesBootstrap: Promise<void> | undefined;
 
 export async function ensureMailTables(): Promise<void> {
-  if (!isPostgresConfigured() || mailTablesBootstrapped) return;
-  try {
-    await queryGraphDb(`
+  if (!isPostgresConfigured()) return;
+  mailTablesBootstrap ??= bootstrapMailTables().catch((error: unknown) => {
+    mailTablesBootstrap = undefined;
+    throw error;
+  });
+  await mailTablesBootstrap;
+}
+
+async function bootstrapMailTables(): Promise<void> {
+  // The deployed application role may have DML privileges only. The deployment
+  // applies schema.sql as the owner, so skip DDL when the consent columns exist.
+  if (await mailConsentColumnsExist()) return;
+
+  await queryGraphDb(`
       CREATE TABLE IF NOT EXISTS newsletter_subscribers (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         email VARCHAR(320) NOT NULL UNIQUE,
@@ -136,10 +147,12 @@ export async function ensureMailTables(): Promise<void> {
         unsubscribe_token VARCHAR(96) NOT NULL UNIQUE,
         status VARCHAR(24) NOT NULL DEFAULT 'active',
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        unsubscribed_at TIMESTAMPTZ
+        unsubscribed_at TIMESTAMPTZ,
+        consent_at TIMESTAMPTZ,
+        policy_version VARCHAR(32)
       );
     `);
-    await queryGraphDb(`
+  await queryGraphDb(`
       CREATE TABLE IF NOT EXISTS contact_messages (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         name VARCHAR(160) NOT NULL,
@@ -149,10 +162,12 @@ export async function ensureMailTables(): Promise<void> {
         message TEXT NOT NULL,
         locale VARCHAR(8) NOT NULL DEFAULT 'en',
         delivery_status VARCHAR(32) NOT NULL DEFAULT 'pending',
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        consent_at TIMESTAMPTZ,
+        policy_version VARCHAR(32)
       );
     `);
-    await queryGraphDb(`
+  await queryGraphDb(`
       CREATE TABLE IF NOT EXISTS email_delivery_log (
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         template VARCHAR(64) NOT NULL,
@@ -165,10 +180,27 @@ export async function ensureMailTables(): Promise<void> {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
     `);
-    mailTablesBootstrapped = true;
-  } catch {
-    // Non-fatal; schema.sql already created tables or runtime role has DML-only privileges
-    mailTablesBootstrapped = true;
+  await queryGraphDb(`
+      ALTER TABLE newsletter_subscribers
+        ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ,
+        ADD COLUMN IF NOT EXISTS policy_version VARCHAR(32);
+      ALTER TABLE contact_messages
+        ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ,
+        ADD COLUMN IF NOT EXISTS policy_version VARCHAR(32);
+    `);
+}
+
+async function mailConsentColumnsExist(): Promise<boolean> {
+  try {
+    await queryGraphDb("SELECT consent_at, policy_version FROM newsletter_subscribers LIMIT 0");
+    await queryGraphDb("SELECT consent_at, policy_version FROM contact_messages LIMIT 0");
+    await queryGraphDb("SELECT id FROM email_delivery_log LIMIT 0");
+    return true;
+  } catch (error) {
+    // undefined_table / undefined_column are the only errors a migration can fix.
+    const code = (error as { code?: string } | null)?.code;
+    if (code === "42P01" || code === "42703") return false;
+    throw error;
   }
 }
 

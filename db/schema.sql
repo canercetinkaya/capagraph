@@ -186,8 +186,14 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
     unsubscribe_token VARCHAR(96) NOT NULL UNIQUE,
     status VARCHAR(24) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'unsubscribed')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    unsubscribed_at TIMESTAMPTZ
+    unsubscribed_at TIMESTAMPTZ,
+    consent_at TIMESTAMPTZ,
+    policy_version VARCHAR(32)
 );
+
+ALTER TABLE newsletter_subscribers
+    ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS policy_version VARCHAR(32);
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_subscribers_email_lower
     ON newsletter_subscribers (LOWER(email));
@@ -202,8 +208,14 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     message TEXT NOT NULL CHECK (char_length(message) <= 10000),
     locale VARCHAR(8) NOT NULL DEFAULT 'en',
     delivery_status VARCHAR(32) NOT NULL DEFAULT 'pending',
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    consent_at TIMESTAMPTZ,
+    policy_version VARCHAR(32)
 );
+
+ALTER TABLE contact_messages
+    ADD COLUMN IF NOT EXISTS consent_at TIMESTAMPTZ,
+    ADD COLUMN IF NOT EXISTS policy_version VARCHAR(32);
 
 -- 11. Auditable Outbound Mail Delivery Log (Microsoft Graph OAuth2 sendMail)
 CREATE TABLE IF NOT EXISTS email_delivery_log (
