@@ -24,6 +24,14 @@ export default function SiteFooter() {
     { href: "/legal", label: isTr ? "Marka & Yasal Uyarı" : "Legal & Trademarks" },
   ];
 
+  const socialLinks = [
+    { href: "https://x.com/capagraph", label: "X" },
+    { href: "https://www.linkedin.com/in/capagraph-enterprise-security-matrix-879367454/", label: "LinkedIn" },
+    { href: "https://www.youtube.com/@Capagraph", label: "YouTube" },
+    { href: "https://www.reddit.com/user/capagraph/", label: "Reddit" },
+    { href: "https://www.instagram.com/capagraph/", label: "Instagram" },
+  ];
+
   return (
     <footer
       style={{
@@ -132,6 +140,18 @@ export default function SiteFooter() {
               >
                 {item.label}
               </Link>
+            ))}
+            <span aria-hidden="true" style={{ color: "var(--border-subtle)" }}>·</span>
+            {socialLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "var(--ink-muted)", textDecoration: "none" }}
+              >
+                {item.label}
+              </a>
             ))}
           </nav>
         </div>

@@ -78,6 +78,11 @@ export const metadata: Metadata = {
     title: "Capagraph — Enterprise Capability Graph & Microsoft 365 Licensing Reference",
     description: `Source-verified Microsoft 365 capability matrix, 54 official Add-on SKUs, and ${PRODUCT_COUNT} enterprise vendor comparisons.`,
   },
+  verification: {
+    other: {
+      "msvalidate.01": "0005B7F2F7DB29CCCB6497DBA5467360",
+    },
+  },
 };
 
 const ORGANIZATION_JSON_LD = {
@@ -94,6 +99,13 @@ const ORGANIZATION_JSON_LD = {
         width: 512,
         height: 512,
       },
+      sameAs: [
+        "https://x.com/capagraph",
+        "https://www.linkedin.com/in/capagraph-enterprise-security-matrix-879367454/",
+        "https://www.youtube.com/@Capagraph",
+        "https://www.reddit.com/user/capagraph/",
+        "https://www.instagram.com/capagraph/",
+      ],
     },
     {
       "@type": "WebSite",
