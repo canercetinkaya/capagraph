@@ -509,17 +509,56 @@ def build_oauth1_header(
     )
 
 
+def _refresh_x_oauth2_token(client_id: str, client_secret: str, refresh_token: str) -> str | None:
+    basic = base64.b64encode(f"{client_id}:{client_secret}".encode("utf-8")).decode("ascii")
+    data = urllib.parse.urlencode(
+        {"grant_type": "refresh_token", "refresh_token": refresh_token}
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.x.com/2/oauth2/token",
+        data=data,
+        headers={
+            "Authorization": f"Basic {basic}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8")).get("access_token")
+
+
 def publish_x(text: str) -> dict[str, Any]:
-    keys = [
-        os.getenv("X_API_KEY", "").strip(),
-        os.getenv("X_API_SECRET", "").strip(),
-        os.getenv("X_ACCESS_TOKEN", "").strip(),
-        os.getenv("X_ACCESS_TOKEN_SECRET", "").strip(),
-    ]
-    if not all(keys):
-        return {"status": "skipped", "reason": "missing_x_secrets"}
     url = "https://api.x.com/2/tweets"
-    auth = build_oauth1_header("POST", url, *keys)
+    # 1. Preferred for X apps created on/after Dec 1, 2026: OAuth 2.0 (Refresh Token or Access Token)
+    client_id = os.getenv("X_CLIENT_ID", "").strip()
+    client_secret = os.getenv("X_CLIENT_SECRET", "").strip()
+    refresh_token = os.getenv("X_REFRESH_TOKEN", "").strip()
+    bearer_token = os.getenv("X_OAUTH2_ACCESS_TOKEN", "").strip()
+
+    auth: str | None = None
+    if client_id and client_secret and refresh_token:
+        try:
+            refreshed = _refresh_x_oauth2_token(client_id, client_secret, refresh_token)
+            if refreshed:
+                auth = f"Bearer {refreshed}"
+        except urllib.error.HTTPError as exc:
+            return {"status": "error", "http_status": exc.code, "detail": exc.read().decode("utf-8", "ignore")[:300]}
+    elif bearer_token:
+        auth = f"Bearer {bearer_token}"
+    else:
+        # 2. Legacy OAuth 1.0a fallback
+        keys = [
+            os.getenv("X_API_KEY", "").strip(),
+            os.getenv("X_API_SECRET", "").strip(),
+            os.getenv("X_ACCESS_TOKEN", "").strip(),
+            os.getenv("X_ACCESS_TOKEN_SECRET", "").strip(),
+        ]
+        if all(keys):
+            auth = build_oauth1_header("POST", url, *keys)
+
+    if not auth:
+        return {"status": "skipped", "reason": "missing_x_secrets"}
+
     req = urllib.request.Request(
         url,
         data=json.dumps({"text": clamp_x_post(text)}).encode("utf-8"),
