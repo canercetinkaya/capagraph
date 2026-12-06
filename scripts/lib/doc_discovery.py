@@ -22,7 +22,10 @@ from typing import Any
 DISCOVERED_FILE_REL = Path("db") / "autonomous_discovered_sources.json"
 SYNONYMS_FILE_REL = Path("config") / "capability_synonyms.json"
 WATCHER_AGENT = "CapagraphBot/1.0"
-SITEMAP_CHILD_HINTS = ("sitemap-pages", "sitemap-doc", "sitemap-resources", "sitemap-help", "sitemap-product")
+SITEMAP_CHILD_HINTS = (
+    "sitemap-pages", "sitemap-doc", "sitemap-resources", "sitemap-help", "sitemap-product",
+    "page-sitemap", "docs-sitemap", "doc", "guide", "kb", "article", "support", "manual",
+)
 
 STOPWORDS = {
     "the", "and", "for", "with", "from", "into", "over", "under", "that", "this",
@@ -210,15 +213,19 @@ def read_publisher_sitemaps(host: str, budget: RuntimeBudget | None = None) -> l
     queue = list(dict.fromkeys(url for url in roots if permitted(url)))[:1]
     visited = set()
     documents = []
-    while queue and len(visited) < 4:
+    while queue and len(visited) < 6:
         url = queue.pop(0)
         if url in visited:
             continue
         visited.add(url)
         kind, locations = _sitemap_locations(read(url, 1_000_000))
         if kind == "sitemapindex":
-            queue.extend(child for child in locations if permitted(child)
-                         and any(hint in urllib.parse.urlparse(child).path.lower() for hint in SITEMAP_CHILD_HINTS))
+            permitted_children = [child for child in locations if permitted(child)]
+            hinted = [
+                child for child in permitted_children
+                if any(hint in urllib.parse.urlparse(child).path.lower() for hint in SITEMAP_CHILD_HINTS)
+            ]
+            queue.extend(hinted or permitted_children[:2])
         elif kind == "urlset":
             documents.extend((loc, url) for loc in locations if permitted(loc))
     return documents
@@ -273,21 +280,54 @@ def load_discovered_bindings(root: Path) -> dict[str, set[str]]:
     return out
 
 
+def load_exhausted_discovered_urls(root: Path, extraction_version: int) -> set[str]:
+    """Return previously evaluated 0-yield or blocked URLs for the current extraction version."""
+    path = root / DISCOVERED_FILE_REL
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    if data.get("exhaustedExtractionVersion") != extraction_version:
+        return set()
+    return {u for u in data.get("exhaustedUrls", []) if isinstance(u, str) and u.startswith("https://")}
+
+
 def merge_discovered_sources(
     root: Path,
     new_entries: list[dict[str, Any]],
     valid_product_ids: set[str],
     max_per_product: int = 4,
     current_evidence_sources: set[tuple[str, str]] | None = None,
+    exhausted_urls: set[str] | None = None,
+    extraction_version: int | None = None,
 ) -> dict[str, Any]:
     """Persist deduplicated, single-product-bound discovered official doc URLs."""
     path = root / DISCOVERED_FILE_REL
+    raw_doc: dict[str, Any] = {}
     existing: list[dict[str, Any]] = []
     if path.exists():
         try:
-            existing = json.loads(path.read_text(encoding="utf-8")).get("sources", [])
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                raw_doc = loaded
+                existing = loaded.get("sources", [])
         except Exception:
+            raw_doc = {}
             existing = []
+
+    current_evidence_sources = current_evidence_sources or set()
+    proved_urls = {url for _, url in current_evidence_sources}
+    if extraction_version is not None:
+        prior_exhausted = (
+            set(raw_doc.get("exhaustedUrls", []))
+            if raw_doc.get("exhaustedExtractionVersion") == extraction_version
+            else set()
+        )
+        all_exhausted = (prior_exhausted | set(exhausted_urls or set())) - proved_urls
+    else:
+        all_exhausted = set(exhausted_urls or set()) - proved_urls
 
     by_url: dict[str, dict[str, Any]] = {}
     url_products: dict[str, set[str]] = {}
@@ -311,11 +351,10 @@ def merge_discovered_sources(
     # Strictly keep single-product URLs and cap per product so queue stays focused & high-signal
     per_product: dict[str, list[dict[str, Any]]] = {}
     for url, entry in by_url.items():
-        if len(url_products.get(url, set())) != 1:
+        if url in all_exhausted or len(url_products.get(url, set())) != 1:
             continue
         per_product.setdefault(entry["productId"], []).append(entry)
 
-    current_evidence_sources = current_evidence_sources or set()
     final_sources: list[dict[str, Any]] = []
     for pid in sorted(per_product):
         # Keep proved sources ahead of discovery heuristics when the Watcher confirms the same content.
@@ -329,6 +368,14 @@ def merge_discovered_sources(
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "totalDiscoveredSources": len(final_sources),
         "productsCovered": len({e["productId"] for e in final_sources}),
+        **(
+            {
+                "exhaustedExtractionVersion": extraction_version or 0,
+                "exhaustedUrls": sorted(all_exhausted)[-2500:],
+            }
+            if extraction_version is not None or all_exhausted
+            else {}
+        ),
         "sources": final_sources,
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

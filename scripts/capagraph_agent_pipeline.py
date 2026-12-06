@@ -38,12 +38,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from lib.doc_discovery import (  # noqa: E402
     DISCOVERED_FILE_REL, enrich_feature_queries, extract_candidate_links, load_capability_synonyms,
-    merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
+    load_exhausted_discovered_urls, merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
-    binding_index, curated_document_bindings, is_product_evidence_source, read_products, reconcile_evidence,
-    sanitize_snapshot_for_publication,
+    EXTRACTION_VERSION, binding_index, curated_document_bindings, is_product_evidence_source, read_products,
+    reconcile_evidence, sanitize_snapshot_for_publication,
 )
 from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response  # noqa: E402
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
@@ -516,7 +516,37 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
 
     # Stage 2B: Autonomous Official Doc Discovery (1-hop same-publisher feature docs)
     discovery_started = time.monotonic()
-    existing_url_set = set(all_urls)
+    watched_url_set = set(all_urls)
+    prior_exhausted = load_exhausted_discovered_urls(ROOT, EXTRACTION_VERSION)
+    prior_fact_urls = {
+        f.get("officialSourceUrl")
+        for f in previous.get("facts", [])
+        if f.get("supportLevel") in {"full", "partial", "none"} and isinstance(f.get("officialSourceUrl"), str)
+    }
+    prior_checks = previous.get("sourceChecks", {})
+    blocked_this_run = {
+        r["url"] for r in fetched_results
+        if r.get("access_status") in {
+            "http_403", "http_429", "robots_disallowed", "redirect_robots_disallowed",
+            "js_only", "source_removed", "pdf_extract_empty", "unsupported_document_type",
+        } or str(r.get("access_status", "")).startswith("stale_pdf_")
+    }
+    readable_digests = {
+        result["url"]: result["sha256"] for result in fetched_results
+        if result.get("access_status") == "ok" and result.get("content_usage") != "metadata_link_only"
+    }
+    exhausted_this_run = (
+        prior_exhausted
+        | blocked_this_run
+        | {
+            url for url, chk in prior_checks.items()
+            if url not in prior_fact_urls
+            and chk.get("extractionVersion") == EXTRACTION_VERSION
+            and (url not in fetched_urls or chk.get("checkedHash") == readable_digests.get(url))
+        }
+    ) - prior_fact_urls
+    discovery_exclude_urls = watched_url_set | exhausted_this_run
+
     discovered_candidates: list[dict[str, Any]] = []
     for res in fetched_results:
         if not discovery_budget.remaining():
@@ -539,7 +569,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             continue
         unverified_queries = enrich_feature_queries(unverified_nodes, synonyms)
         for item in extract_candidate_links(
-            url, res["raw_html"], allowed_hosts, unverified_queries, existing_url_set, max_per_source=4
+            url, res["raw_html"], allowed_hosts, unverified_queries, discovery_exclude_urls, max_per_source=6
         ):
             if not is_product_evidence_source(pid, item["url"]):
                 continue
@@ -561,7 +591,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         fset = feature_sets[pid]
         if not fset:
             continue
-        target_min = max(3, int(len(fset) * 0.65))
+        target_min = len(fset)
         if pid in readable_products and len(verified_nodes_by_prod.get(pid, set()) & set(fset)) >= target_min:
             continue
         publisher_hosts = {
@@ -584,16 +614,12 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             } or feature_sets[pid]
             for item in rank_sitemap_documents(
                 [doc for host in sorted(hosts) for doc in sitemap_documents.get(host, [])],
-                products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), existing_url_set,
-                limit=8,
+                products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), discovery_exclude_urls,
+                limit=12,
             ):
                 if is_product_evidence_source(pid, item["url"]):
                     discovered_candidates.append({"productId": pid, **item})
 
-    readable_digests = {
-        result["url"]: result["sha256"] for result in fetched_results
-        if result.get("access_status") == "ok" and result.get("content_usage") != "metadata_link_only"
-    }
     current_evidence_sources = {
         (pid, url) for fact in previous.get("facts", [])
         if (pid := fact.get("productId")) is not None and (url := fact.get("officialSourceUrl"))
@@ -603,11 +629,13 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
     discovered_meta = merge_discovered_sources(
-        ROOT, discovered_candidates, set(products), max_per_product=16,
+        ROOT, discovered_candidates, set(products), max_per_product=28,
         current_evidence_sources=current_evidence_sources,
+        exhausted_urls=exhausted_this_run,
+        extraction_version=EXTRACTION_VERSION,
     )
     bindings = binding_index(products, ROOT)
-    newly_discovered_urls = [u for u in bindings if u not in existing_url_set]
+    newly_discovered_urls = [u for u in bindings if u not in watched_url_set]
     if newly_discovered_urls:
         all_urls.extend(newly_discovered_urls)
         fetched_results.extend(_collect_until_deadline(

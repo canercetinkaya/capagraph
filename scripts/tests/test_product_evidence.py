@@ -516,6 +516,31 @@ class ProductEvidenceTests(unittest.TestCase):
             result = merge_discovered_sources(root, [candidate], {self.product_id}, max_per_product=1)
             self.assertEqual([entry["url"] for entry in result["sources"]], [candidate["url"]])
 
+    def test_exhausted_zero_yield_urls_are_evicted_and_persisted_for_version(self):
+        from lib.doc_discovery import load_exhausted_discovered_urls, merge_discovered_sources
+
+        dead = {"productId": self.product_id, "url": self.url + "/dead", "score": 99}
+        proved = {"productId": self.product_id, "url": self.url + "/proved", "score": 5}
+        fresh = {"productId": self.product_id, "url": self.url + "/fresh", "score": 3}
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "db").mkdir()
+            merge_discovered_sources(root, [dead, proved], {self.product_id}, max_per_product=2)
+            # Evict dead (0-yield), protect proved even if listed in exhausted_urls
+            result = merge_discovered_sources(
+                root,
+                [fresh],
+                {self.product_id},
+                max_per_product=2,
+                current_evidence_sources={(self.product_id, proved["url"])},
+                exhausted_urls={dead["url"], proved["url"]},
+                extraction_version=6,
+            )
+            urls = [entry["url"] for entry in result["sources"]]
+            self.assertEqual(set(urls), {proved["url"], fresh["url"]})
+            self.assertEqual(load_exhausted_discovered_urls(root, 6), {dead["url"]})
+            self.assertEqual(load_exhausted_discovered_urls(root, 7), set())
+
     def test_sitemap_discovery_requires_publisher_and_robots_permission(self):
         from lib.doc_discovery import rank_sitemap_documents, read_publisher_sitemaps
 
