@@ -5953,6 +5953,48 @@ html[data-theme="dark"] .v8-regime-seg .v12-seg-pill {
   }
 }
 
+/* Global SiteFooter social icon buttons & link hover states */
+.site-footer-social-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 
+.site-footer-social-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated, var(--bg-surface));
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
 
+.site-footer-social-btn:hover,
+.site-footer-social-btn:focus-visible {
+  color: var(--ink-primary);
+  border-color: var(--border-strong, var(--border-subtle));
+  transform: translateY(-1px);
+  outline: none;
+}
 
+.site-footer-link {
+  color: var(--ink-secondary, var(--ink-primary));
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.site-footer-link:hover,
+.site-footer-link:focus-visible {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
