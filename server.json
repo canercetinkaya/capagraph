@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.canercetinkaya/capagraph",
+  "description": "Zero-hallucination enterprise security capability graph (80+ vendors) & exact MILP M365 optimizer.",
+  "repository": {
+    "url": "https://github.com/canercetinkaya/capagraph",
+    "source": "github"
+  },
+  "version": "8.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://capagraph.com/api/mcp"
+    }
+  ]
+}

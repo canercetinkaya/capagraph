@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm ci && pip install --quiet pypdf
 
-      - name: Execute Autonomous Multi-Agent Orchestrator (Gemini Multi-Key / Azure OpenAI / OpenAI)
+      - name: Execute Autonomous Multi-Agent Orchestrator (Anthropic Claude / OpenAI / xAI Grok / Gemini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -51,9 +51,12 @@ jobs:
           CAPAGRAPH_MAX_EXTRACTIONS: "300"
           CAPAGRAPH_MAX_RUNTIME_SEC: ${{ vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
           PYTHONUTF8: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-4-5' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           XAI_MODEL: ${{ vars.XAI_MODEL || 'grok-4-latest' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}

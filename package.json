@@ -1,6 +1,16 @@
 {
   "name": "capagraph",
   "version": "8.0.0",
+  "description": "Zero-hallucination enterprise security capability graph, exact MILP M365 license optimizer, and JSON-RPC 2.0 MCP server.",
+  "license": "Apache-2.0",
+  "homepage": "https://capagraph.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/canercetinkaya/capagraph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/canercetinkaya/capagraph/issues"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",

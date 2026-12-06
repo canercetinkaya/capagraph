@@ -1,0 +1,22 @@
+name: Bug Report / MCP / Solver Issue
+description: Report a bug in the web app, MILP license optimizer, or `/api/mcp` server
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component Area
+      options:
+        - Web UI (`/`, `/vs`, `/planner`, `/rfp`, `/trust`)
+        - MILP License Optimizer (`src/lib/milp-solver.ts`)
+        - MCP JSON-RPC Server (`/api/mcp`)
+        - Autonomous Evidence Engine (`scripts/`)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected vs. Actual Behavior
+    validations:
+      required: true

@@ -256,12 +256,28 @@ const GEMINI_MODELS = [
   "gemini-2.5-flash",
 ];
 
-async function askGeminiFullCatalog(
+interface MultiProviderReply {
+  answer: string;
+  links: GuideLink[];
+  model: string;
+  provider: "google" | "anthropic" | "openai" | "xai";
+}
+
+function hasAnyAiProviderConfigured(geminiKeys: string[]): boolean {
+  return (
+    geminiKeys.length > 0 ||
+    Boolean((process.env.ANTHROPIC_API_KEY ?? "").trim()) ||
+    Boolean((process.env.OPENAI_API_KEY ?? "").trim()) ||
+    Boolean((process.env.XAI_API_KEY ?? "").trim())
+  );
+}
+
+async function askMultiProviderCatalog(
   apiKeys: string[],
   question: string,
   locale: "tr" | "en"
 ): Promise<{
-  reply: { answer: string; links: GuideLink[]; model: string } | null;
+  reply: MultiProviderReply | null;
   lastError: string | null;
 }> {
   const catalogIndex = getFullCapagraphIndex();
@@ -280,16 +296,14 @@ async function askGeminiFullCatalog(
     `7. COMMERCIAL & PARTNERSHIP GUARDRAIL: If asked about MSP/Microsoft Partner collaboration, vendor datasheet verification, or Enterprise MCP API access, state our strict neutrality rule (no payment ever alters rankings or capability scores) and NEVER quote, invent, or commit to commercial pricing, discounts, revenue shares, or SLAs; always direct commercial or partnership inquiries to /contact or hello@capagraph.com.`,
   ].join("\n");
 
+  const userPrompt = `${catalogIndex}\n\nUSER QUESTION:\n${question}`;
+
   const payload = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents: [
       {
         role: "user",
-        parts: [
-          {
-            text: `${catalogIndex}\n\nUSER QUESTION:\n${question}`,
-          },
-        ],
+        parts: [{ text: userPrompt }],
       },
     ],
     generationConfig: {
@@ -336,7 +350,7 @@ async function askGeminiFullCatalog(
         const answer = String(parsed.answer ?? "").trim();
         const links = sanitizeInternalLinks(parsed.links);
         if (answer.length >= 10) {
-          return { reply: { answer, links, model }, lastError: null };
+          return { reply: { answer, links, model, provider: "google" }, lastError: null };
         }
         lastError = `${model}:SHORT_ANSWER`;
       } catch (err) {
@@ -346,21 +360,62 @@ async function askGeminiFullCatalog(
     }
   }
 
-  const xaiKey = (process.env.XAI_API_KEY ?? "").trim();
-  if (xaiKey) {
-    const xaiModel = (process.env.XAI_MODEL ?? "grok-4-latest").trim() || "grok-4-latest";
+  // Anthropic Claude Messages API fallback
+  const anthropicKey = (process.env.ANTHROPIC_API_KEY ?? "").trim();
+  if (anthropicKey) {
+    const anthropicModel = (process.env.ANTHROPIC_MODEL ?? "claude-haiku-4-5").trim() || "claude-haiku-4-5";
     try {
-      const res = await fetch("https://api.x.ai/v1/chat/completions", {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${xaiKey}`,
+          "x-api-key": anthropicKey,
+          "anthropic-version": "2023-06-01",
         },
         body: JSON.stringify({
-          model: xaiModel,
+          model: anthropicModel,
+          max_tokens: 1024,
+          temperature: 0.15,
+          system: systemPrompt,
+          messages: [{ role: "user", content: userPrompt }],
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data?.content?.[0]?.text;
+        if (typeof rawText === "string" && rawText.trim()) {
+          const parsed = extractJsonObject(rawText);
+          const answer = String(parsed?.answer ?? "").trim();
+          const links = sanitizeInternalLinks(parsed?.links);
+          if (answer.length >= 10) {
+            return { reply: { answer, links, model: anthropicModel, provider: "anthropic" }, lastError: null };
+          }
+        }
+      } else {
+        lastError = `${anthropicModel}:HTTP_${res.status}`;
+      }
+    } catch (err) {
+      lastError = `${anthropicModel}:${err instanceof Error ? err.name : "FETCH_ERR"}`;
+    }
+  }
+
+  // OpenAI Chat Completions API fallback
+  const openaiKey = (process.env.OPENAI_API_KEY ?? "").trim();
+  if (openaiKey) {
+    const openaiModel = (process.env.OPENAI_MODEL ?? "gpt-4o-mini").trim() || "gpt-4o-mini";
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${openaiKey}`,
+        },
+        body: JSON.stringify({
+          model: openaiModel,
           messages: [
             { role: "system", content: systemPrompt },
-            { role: "user", content: `${catalogIndex}\n\nUSER QUESTION:\n${question}` },
+            { role: "user", content: userPrompt },
           ],
           temperature: 0.15,
           max_tokens: 1024,
@@ -376,7 +431,49 @@ async function askGeminiFullCatalog(
           const answer = String(parsed?.answer ?? "").trim();
           const links = sanitizeInternalLinks(parsed?.links);
           if (answer.length >= 10) {
-            return { reply: { answer, links, model: xaiModel }, lastError: null };
+            return { reply: { answer, links, model: openaiModel, provider: "openai" }, lastError: null };
+          }
+        }
+      } else {
+        lastError = `${openaiModel}:HTTP_${res.status}`;
+      }
+    } catch (err) {
+      lastError = `${openaiModel}:${err instanceof Error ? err.name : "FETCH_ERR"}`;
+    }
+  }
+
+  // xAI Grok Chat Completions API fallback
+  const xaiKey = (process.env.XAI_API_KEY ?? "").trim();
+  if (xaiKey) {
+    const xaiModel = (process.env.XAI_MODEL ?? "grok-4-latest").trim() || "grok-4-latest";
+    try {
+      const res = await fetch("https://api.x.ai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${xaiKey}`,
+        },
+        body: JSON.stringify({
+          model: xaiModel,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ],
+          temperature: 0.15,
+          max_tokens: 1024,
+          response_format: { type: "json_object" },
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data?.choices?.[0]?.message?.content;
+        if (typeof rawText === "string" && rawText.trim()) {
+          const parsed = extractJsonObject(rawText);
+          const answer = String(parsed?.answer ?? "").trim();
+          const links = sanitizeInternalLinks(parsed?.links);
+          if (answer.length >= 10) {
+            return { reply: { answer, links, model: xaiModel, provider: "xai" }, lastError: null };
           }
         }
       } else {
@@ -396,15 +493,15 @@ export async function GET(req: NextRequest) {
   const cookieCount = parseCookieCount(req, today);
   const { used, storage } = await readDailyQuota(ip, today, cookieCount);
   const globalUsed = await readGlobalDailyCount(today);
-  const geminiKeysCount = getGeminiApiKeys().length;
+  const geminiKeys = getGeminiApiKeys();
   return NextResponse.json({
     limit: MAX_QUERIES_PER_DAY,
     used,
     remaining: Math.max(0, MAX_QUERIES_PER_DAY - used),
     globalLimit: MAX_GLOBAL_QUERIES_PER_DAY,
     globalRemaining: Math.max(0, MAX_GLOBAL_QUERIES_PER_DAY - globalUsed),
-    geminiConfigured: geminiKeysCount > 0,
-    geminiKeysCount,
+    geminiConfigured: hasAnyAiProviderConfigured(geminiKeys),
+    geminiKeysCount: geminiKeys.length,
     quotaStorage: storage,
   });
 }
@@ -483,18 +580,17 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKeys = getGeminiApiKeys();
-    const { reply: geminiReply, lastError } =
-      apiKeys.length > 0
-        ? await askGeminiFullCatalog(apiKeys, question, locale)
-        : { reply: null, lastError: "NO_API_KEY" };
+    const { reply: aiReply, lastError } = hasAnyAiProviderConfigured(apiKeys)
+      ? await askMultiProviderCatalog(apiKeys, question, locale)
+      : { reply: null, lastError: "NO_API_KEY" };
 
-    if (!geminiReply) {
+    if (!aiReply) {
       return NextResponse.json(
         {
           answer:
             locale === "tr"
-              ? "Gemini AI servisi şu an geçici olarak yanıt veremedi (sorgu hakkınızdan düşülmedi). Aşağıdaki Capagraph araçlarını doğrudan kullanabilirsiniz:"
-              : "Gemini AI service is temporarily unavailable (your query quota was not charged). You can use the interactive Capagraph tools directly:",
+              ? "Capagraph AI Rehber şu an geçici olarak yanıt veremedi (sorgu hakkınızdan düşülmedi). Aşağıdaki araçları doğrudan kullanabilirsiniz:"
+              : "Capagraph AI Guide is temporarily unavailable (your query quota was not charged). You can use the interactive tools directly:",
           links: [
             { label: locale === "tr" ? "80 Ürün Karşılaştırma" : "80 Vendor Comparisons", href: "/compare" },
             { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
@@ -521,17 +617,17 @@ export async function POST(req: NextRequest) {
 
     const res = NextResponse.json(
       {
-        answer: geminiReply.answer,
-        links: geminiReply.links.length > 0 ? geminiReply.links : defaultLinks,
+        answer: aiReply.answer,
+        links: aiReply.links.length > 0 ? aiReply.links : defaultLinks,
         limit: MAX_QUERIES_PER_DAY,
         used: nextUsed,
         remaining: Math.max(0, MAX_QUERIES_PER_DAY - nextUsed),
-        source: "gemini",
-        model: geminiReply.model,
+        source: aiReply.provider,
+        model: aiReply.model,
         aiDisclosure: {
           isAiGenerated: true,
-          provider: "google",
-          model: geminiReply.model,
+          provider: aiReply.provider,
+          model: aiReply.model,
           standard: "EU-AI-Act-Art-50",
           nonBinding: true,
         },
@@ -539,7 +635,7 @@ export async function POST(req: NextRequest) {
       {
         headers: {
           "X-AI-Generated": "true",
-          "X-AI-Provider": "google-gemini",
+          "X-AI-Provider": aiReply.provider,
         },
       }
     );

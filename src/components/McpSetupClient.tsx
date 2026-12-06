@@ -3,28 +3,20 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
+import { COMPETITOR_PRODUCTS } from "@/data/catalog";
+import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { SITE_URL } from "@/lib/seo-hubs";
 import { showToast } from "@/lib/toast";
 
-type ClientTab = "grok" | "claude" | "cursor" | "vscode" | "curl";
+type ClientTab = "claude-code" | "claude" | "codex" | "grok" | "cursor" | "vscode" | "curl";
 
 const MCP_ENDPOINT = `${SITE_URL}/api/mcp`;
 
 const CONFIG_SNIPPETS: Record<ClientTab, { label: string; filename: string; code: string }> = {
-  grok: {
-    label: "Grok Build / Grok Bot",
-    filename: ".grok/mcp.json",
-    code: JSON.stringify(
-      {
-        mcpServers: {
-          capagraph: {
-            url: MCP_ENDPOINT,
-          },
-        },
-      },
-      null,
-      2
-    ),
+  "claude-code": {
+    label: "Claude Code",
+    filename: "terminal (claude-code)",
+    code: `claude mcp add --transport http capagraph ${MCP_ENDPOINT}`,
   },
   claude: {
     label: "Claude Desktop",
@@ -35,6 +27,26 @@ const CONFIG_SNIPPETS: Record<ClientTab, { label: string; filename: string; code
           capagraph: {
             command: "npx",
             args: ["-y", "mcp-remote", MCP_ENDPOINT],
+          },
+        },
+      },
+      null,
+      2
+    ),
+  },
+  codex: {
+    label: "OpenAI Codex",
+    filename: "~/.codex/config.toml",
+    code: `[mcp_servers.capagraph]\nurl = "${MCP_ENDPOINT}"`,
+  },
+  grok: {
+    label: "Grok Build / Grok Bot",
+    filename: ".grok/mcp.json",
+    code: JSON.stringify(
+      {
+        mcpServers: {
+          capagraph: {
+            url: MCP_ENDPOINT,
           },
         },
       },
@@ -86,7 +98,7 @@ export default function McpSetupClient() {
   const { dataLocale } = useLocale();
   const isTr = dataLocale === "tr";
 
-  const [tab, setTab] = useState<ClientTab>("cursor");
+  const [tab, setTab] = useState<ClientTab>("claude-code");
   const [copied, setCopied] = useState(false);
   const [testing, setTesting] = useState(false);
   const [liveOutput, setLiveOutput] = useState<string | null>(null);
@@ -144,8 +156,8 @@ export default function McpSetupClient() {
         </h1>
         <p style={{ margin: "0 0 1rem", color: "var(--ink-secondary)", maxWidth: "740px" }}>
           {isTr
-            ? "Claude Desktop, Cursor, VS Code veya kurum içi AI ajanlarınızdan 80 kurumsal ürün, 224 atomik yetenek, 620 resmi Microsoft SKU ve 54 Add-on kuralını sıfır halüsinasyonla doğrudan sorgulayın."
-            : "Query 80 enterprise products, 224 atomic capabilities, 620 official Microsoft SKUs, and 54 Add-on rules directly from Claude Desktop, Cursor, VS Code, or internal AI agents with zero hallucination."}
+            ? `Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor veya VS Code üzerinden ${COMPETITOR_PRODUCTS.length} kurumsal ürün, ${ALL_SUB_FEATURES.length} atomik yetenek, 620 resmi Microsoft SKU ve 54 Add-on kuralını sıfır halüsinasyonla doğrudan sorgulayın.`
+            : `Query ${COMPETITOR_PRODUCTS.length} enterprise products, ${ALL_SUB_FEATURES.length} atomic capabilities, 620 official Microsoft SKUs, and 54 Add-on rules directly from Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor, or VS Code with zero hallucination.`}
         </p>
 
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>

@@ -1,0 +1,46 @@
+name: Vendor Evidence / Capability Correction
+description: Submit or dispute a vendor capability claim using an official HTTPS documentation source
+title: "[Evidence] <Vendor / Product>: <Capability>"
+labels: ["evidence", "triage"]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product ID or Name
+      description: e.g. `crowdstrike-falcon`, `forcepoint-dlp`, `mimecast-email-sec`
+      placeholder: crowdstrike-falcon
+    validations:
+      required: true
+  - type: input
+    id: capability
+    attributes:
+      label: Ontology Node ID or Capability Name
+      description: e.g. `endpoint_security.edr_xdr_hunting.device_network_isolation`
+      placeholder: endpoint_security.edr_xdr_hunting.device_network_isolation
+    validations:
+      required: true
+  - type: dropdown
+    id: proposed_level
+    attributes:
+      label: Documented Support Level
+      options:
+        - full
+        - partial (requires add-on, higher edition, or OS subset)
+        - none (explicitly excluded in official vendor documentation)
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: Official Publisher HTTPS URL
+      description: Must be a publicly accessible, `robots.txt`-permitted official vendor URL (PDFs must be < 12 months old).
+      placeholder: https://docs.vendor.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: verbatim_quote
+    attributes:
+      label: Verbatim Continuous Quote (30–240 chars)
+      description: Exact continuous passage from the official document supporting this decision.
+    validations:
+      required: true

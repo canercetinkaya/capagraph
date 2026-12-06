@@ -35,8 +35,8 @@ Enterprise security, IT architecture, and procurement teams routinely overpay mi
 - **Zero-Hallucination Verbatim Critic Pipeline:** Every vendor capability decision (`full`, `partial`, or explicit `none`) must cite a live, `robots.txt`-compliant official HTTPS vendor document and pass a **verbatim continuous-quote Extractor + independent Critic gate** (`scripts/lib/product_evidence.py`) plus a strict **12-month PDF datasheet freshness cutoff**. Anything undocumented remains transparently `unverified`.
 - **80 Enterprise Products × 220+ Atomic Capabilities:** Side-by-side matrices across Endpoint DLP, Enterprise EDR/XDR, Email Security & BEC, M365 Immutable Backup, Identity/SSE, DSPM, UEM, Collaboration, and Cloud PBX — mapped against **620 official Microsoft SKUs**, **796 Service Plan GUIDs**, **54 Add-on eligibility rules**, and **2,440+ live Microsoft 365 Roadmap items**.
 - **Exact Piecewise-TUM MILP Seat Optimizer (`src/lib/milp-solver.ts`):** Solves multi-persona licensing & EA cliff constraints to provable mathematical optimality (`25/25` exhaustive optimality benchmark passing in CI).
-- **Live Public Model Context Protocol (MCP) Server (`/api/mcp`):** Zero-install JSON-RPC 2.0 MCP endpoint ready for **Grok Build, Grok Bot, Claude Desktop, Cursor, and VS Code**, alongside `/llms.txt`, `/llms-full.txt`, and `/agents.txt`.
-- **Multi-Provider AI Routing (xAI Grok + Gemini + Azure OpenAI):** Built-in structured JSON router (`scripts/lib/llm_router.py` & `/api/guide-chat`) with native **xAI Grok (`api.x.ai/v1`, 500K+ context)** support for long-document technical datasheet extraction, cross-model Critic verification, and grounded licensing Q&A.
+- **Live Public Model Context Protocol (MCP) Server (`/api/mcp` & [`server.json`](./server.json)):** Zero-install JSON-RPC 2.0 MCP endpoint ready for **Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Grok Bot, Cursor, and VS Code**, alongside `/llms.txt`, `/llms-full.txt`, and `/agents.txt`.
+- **Multi-Provider Frontier AI Routing (Anthropic Claude · OpenAI · xAI Grok · Gemini):** Built-in zero-dependency structured JSON router (`scripts/lib/llm_router.py` & `/api/guide-chat`) supporting **Anthropic Claude (`ANTHROPIC_API_KEY`)**, **OpenAI (`OPENAI_API_KEY` / `AZURE_OPENAI_*`)**, **xAI Grok (`XAI_API_KEY`, 500K+ context)**, and **Google Gemini (`GEMINI_API_KEY`)** for technical datasheet extraction, cross-family Critic verification, and grounded licensing Q&A.
 
 ---
 
@@ -52,13 +52,13 @@ flowchart LR
   subgraph Agents["Bounded Multi-Agent Verification Engine (Python 3.12)"]
     W["Concurrent Watcher & SHA-256 Drift Detector"]
     D["1-Hop & Sitemap Doc Discovery (Zero-Yield Eviction)"]
-    EC["Extractor + Verbatim-Quote Critic (xAI Grok / Gemini / Azure OpenAI)"]
+    EC["Extractor + Verbatim-Quote Critic (Claude · OpenAI · Grok · Gemini)"]
     CG["Compliance-as-Code & Snapshot Quarantine Gate"]
   end
 
   subgraph App["Next.js 16 + PostgreSQL 16 + Live MCP"]
     UI["/vs · /planner (MILP) · /rfp (PoC Kits) · /trust"]
-    MCP["JSON-RPC 2.0 MCP Server (/api/mcp) & /llms.txt"]
+    MCP["JSON-RPC 2.0 MCP Server (/api/mcp) & server.json"]
   end
 
   MS --> W
@@ -71,8 +71,20 @@ flowchart LR
 
 ## Connect to Capagraph via MCP (`10 Seconds`)
 
-Point **Grok Build**, **Grok Bot**, **Cursor**, or **Claude Desktop** directly at Capagraph's live read-only MCP endpoint (`https://capagraph.com/api/mcp`):
+Capagraph exposes a live, stateless JSON-RPC 2.0 MCP server at `https://capagraph.com/api/mcp` (with an official registry manifest in [`server.json`](./server.json)).
 
+**Claude Code (1-liner):**
+```bash
+claude mcp add --transport http capagraph https://capagraph.com/api/mcp
+```
+
+**OpenAI Codex (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.capagraph]
+url = "https://capagraph.com/api/mcp"
+```
+
+**Grok Build / Cursor / Claude Desktop (`.grok/mcp.json` or `.cursor/mcp.json`):**
 ```json
 {
   "mcpServers": {
@@ -83,8 +95,7 @@ Point **Grok Build**, **Grok Bot**, **Cursor**, or **Claude Desktop** directly a
 }
 ```
 
-Test live from your terminal:
-
+**Test live via HTTP JSON-RPC (`curl`):**
 ```bash
 curl -s -X POST https://capagraph.com/api/mcp \
   -H "Content-Type: application/json" \
@@ -93,20 +104,20 @@ curl -s -X POST https://capagraph.com/api/mcp \
 
 ---
 
-## xAI Grok Integration (`XAI_API_KEY`)
+## Multi-Provider AI & Agentic Coding Integration
 
-Capagraph natively supports **xAI Grok** (`https://api.x.ai/v1/chat/completions`, default `grok-4-latest`) across both the **Autonomous Multi-Agent Evidence Extractor/Critic** (`scripts/lib/llm_router.py`) and the **Grounded Platform Guide API** (`src/app/api/guide-chat/route.ts`):
+Capagraph is architected for cross-family verification and first-class agentic maintenance across **Anthropic Claude**, **OpenAI Codex / GPT**, and **xAI Grok** (`scripts/lib/llm_router.py` & `src/app/api/guide-chat/route.ts`):
 
-```bash
-export XAI_API_KEY="xai-..."
-export XAI_MODEL="grok-4-latest"   # Optional override
-export XAI_PRIMARY="1"             # Set to 1 to make xAI Grok primary in scripts/lib/llm_router.py
-```
+| Ecosystem | Native Integration & Repository Guides | Environment Variables |
+| :--- | :--- | :--- |
+| **Anthropic Claude** | Messages API (`api.anthropic.com/v1/messages`) for Verbatim-Quote Critic & grounded Q&A, plus [`CLAUDE.md`](./CLAUDE.md) for Claude Code contributors and `/api/mcp` HTTP server. | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (`claude-sonnet-4-5`), `ANTHROPIC_PRIMARY=1` |
+| **OpenAI Codex & GPT** | Structured JSON Chat Completions (`api.openai.com/v1/chat/completions` & Azure OpenAI), [`AGENTS.md`](./AGENTS.md) constitution for Codex PRs & security reviews, and Codex MCP support. | `OPENAI_API_KEY`, `OPENAI_MODEL` (`gpt-4o-mini`), `OPENAI_PRIMARY=1` |
+| **xAI Grok** | 500K+ context long-document technical datasheet extraction (`api.x.ai/v1/chat/completions`), cross-family Critic failover, and Grok Build / Grok Bot MCP support. | `XAI_API_KEY`, `XAI_MODEL` (`grok-4-latest`), `XAI_PRIMARY=1` |
 
-Why long-context Grok matters for Capagraph:
-1. **Full-Manual Technical Extraction:** Enterprise administration guides and SEC/compliance filings routinely exceed 50K–200K tokens; Grok's 500K+ context window reduces passage-window misses while preserving strict verbatim-quote verification.
-2. **Cross-Family Adversarial Critic:** Running extraction and independent Critic verification across distinct model families eliminates correlated single-model blind spots.
-3. **Agentic MCP Tool-Use Benchmarks:** Stress-testing multi-step licensing and TCO queries through `/api/mcp` in Grok Build and Grok Bot.
+Why multi-family routing matters for zero-hallucination security engineering:
+1. **Cross-Family Adversarial Critic:** Running capability extraction and independent Critic verification across distinct model families eliminates correlated single-model blind spots.
+2. **Full-Manual Technical Extraction:** Long-context frontier models ingest 100+ page administration guides without passage-window truncation while still enforcing continuous 30–240 char verbatim quote verification (`scripts/lib/product_evidence.py`).
+3. **Deterministic Offline Fallback:** In air-gapped CI or when no API keys are present, `llm_router.py` degrades gracefully to deterministic rule-based extraction (`0` external network assumptions in CI).
 
 ---
 
@@ -128,7 +139,7 @@ Every commit and pull request is gated by five deterministic checks:
 # 1. Compliance-as-Code Gate (73 vendor policies, 230+ HTTPS citations, 100% scope/ontology, EU AI Act Art. 50)
 npm run check:compliance
 
-# 2. Python Evidence, Discovery, Social & Time-Series Unit Tests (50+ tests)
+# 2. Python Evidence, Discovery, LLM Router, Social & Time-Series Unit Tests (55+ tests)
 python3 -m unittest discover -s scripts/tests -v
 
 # 3. 115-Question Microsoft 365 Licensing Ground-Truth Benchmark (100% pass gate)
@@ -151,10 +162,11 @@ npx tsc --noEmit && npm run lint && npm run build
 | `src/lib/milp-solver.ts` | Exact branch-and-bound / piecewise-TUM Mixed-Integer Linear Programming seat optimizer |
 | `src/data/` | Typed M365 SKUs, Add-on rules, 80 enterprise products (`catalog.ts`), atomic sub-features, and 4-vertical PoC Evaluation Kits (`poc-criteria.ts`) |
 | `scripts/capagraph_agent_pipeline.py` | Bounded SHA-256 Watcher, 1-hop + Sitemap Discovery, Extractor, Verbatim Critic & Per-Row Snapshot Guard |
-| `scripts/lib/llm_router.py` | Zero-dependency multi-provider structured JSON router (**xAI Grok**, Azure OpenAI, Gemini, OpenAI + deterministic fallback) |
+| `scripts/lib/llm_router.py` | Zero-dependency structured JSON router (**Anthropic Claude**, **OpenAI**, **xAI Grok**, Azure OpenAI, Gemini + deterministic fallback) |
 | `scripts/compliance_ci_gate.py` | Automated policy, copyright (`<= 550` chars), neutrality, ontology, EU AI Act Art. 50 & typography gate |
 | `config/` | `vendor_registry.json` (`73` vendor policies), `product_scope.json`, `curated_datasheets.json`, `capability_synonyms.json`, `legal_jurisdictions.json` |
 | `db/` | Canonical `ontology_v1.json`, verified facts ledger (`autonomous_verified_facts.json`), official M365 SKU & Roadmap snapshots, PostgreSQL 16 `schema.sql` |
+| `AGENTS.md` / `CLAUDE.md` / `server.json` | Engineering & zero-hallucination constitution for OpenAI Codex, Claude Code, and MCP registries |
 
 ---
 

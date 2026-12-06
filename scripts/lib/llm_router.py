@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Capagraph Best Price-Performance Multi-Provider LLM Router (scripts/lib/llm_router.py)
+Capagraph Multi-Provider Structured LLM Router (scripts/lib/llm_router.py)
 
-Provider Priority (Zero-Cost / Highest ROI First):
-  1. xAI Grok API (https://api.x.ai/v1/chat/completions -> grok-4-latest) via XAI_API_KEY
-     when XAI_PRIMARY=1, or automatic high-context fallback after Azure/Gemini.
-  2. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY.
-  3. Google Gemini API (generativelanguage.googleapis.com) via GEMINI_API_KEY header.
-  4. Direct OpenAI API via OPENAI_API_KEY.
-  5. Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI).
+Supports zero-dependency structured JSON routing and cross-family Critic verification across:
+  - Anthropic Claude Messages API (https://api.anthropic.com/v1/messages) via ANTHROPIC_API_KEY
+  - OpenAI Chat Completions API (https://api.openai.com/v1/chat/completions) via OPENAI_API_KEY
+  - xAI Grok API (https://api.x.ai/v1/chat/completions) via XAI_API_KEY
+  - Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY
+  - Google Gemini API (generativelanguage.googleapis.com) via GEMINI_API_KEY
+  - Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI)
 """
 
 from __future__ import annotations
@@ -31,12 +31,20 @@ _MAX_LLM_RESPONSE_BYTES = 2_000_000
 
 
 def detect_active_provider() -> str:
+    if os.getenv("ANTHROPIC_API_KEY") and os.getenv("ANTHROPIC_PRIMARY") == "1":
+        return "anthropic_claude"
+    if os.getenv("OPENAI_API_KEY") and os.getenv("OPENAI_PRIMARY") == "1":
+        return "openai"
     if os.getenv("XAI_API_KEY") and os.getenv("XAI_PRIMARY") == "1":
         return "xai_grok"
     if os.getenv("AZURE_OPENAI_ENDPOINT") and os.getenv("AZURE_OPENAI_API_KEY"):
         return "azure_openai"
     if os.getenv("GEMINI_API_KEY"):
         return "google_gemini_flash"
+    if os.getenv("ANTHROPIC_API_KEY"):
+        return "anthropic_claude"
+    if os.getenv("OPENAI_API_KEY"):
+        return "openai"
     if os.getenv("XAI_API_KEY"):
         return "xai_grok"
     return "deterministic_extractive_fallback"
@@ -102,8 +110,8 @@ def _is_valid_https_endpoint(raw_url: str) -> bool:
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
                         budget: RuntimeBudget | None = None) -> tuple[dict[str, Any] | None, str]:
     """
-    Calls the highest-ROI available LLM with temperature=0.0 and strict JSON output.
-    Supports multi-key Gemini round-robin + failover, Azure OpenAI, and OpenAI API.
+    Calls the active structured LLM with temperature=0.0 and strict JSON output.
+    Supports Anthropic Claude, OpenAI, xAI Grok, Azure OpenAI, and multi-key Gemini failover.
     Returns (parsed_json_dict_or_None, provider_used).
     """
     global _GEMINI_KEY_CURSOR
@@ -113,6 +121,81 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         timeout = budget.timeout(timeout_sec) if budget is not None else timeout_sec
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(read_response(resp, _MAX_LLM_RESPONSE_BYTES, budget).decode("utf-8"))
+
+    def _try_anthropic_claude() -> tuple[dict[str, Any] | None, str] | None:
+        anthropic_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+        if not anthropic_key:
+            return None
+        raw_model = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-5").strip() or "claude-sonnet-4-5"
+        anthropic_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "claude-sonnet-4-5"
+        payload = {
+            "model": anthropic_model,
+            "max_tokens": 2048,
+            "temperature": 0.0,
+            "system": f"{system_prompt}\n\nReturn STRICT valid JSON object only without markdown prose.",
+            "messages": [{"role": "user", "content": user_prompt}],
+        }
+        try:
+            req = urllib.request.Request(
+                "https://api.anthropic.com/v1/messages",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "x-api-key": anthropic_key,
+                    "anthropic-version": "2023-06-01",
+                    "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
+                },
+                method="POST",
+            )
+            body = read_json(req)
+            blocks = body.get("content") or []
+            text_parts = [b.get("text", "") for b in blocks if isinstance(b, dict) and b.get("type") == "text"]
+            content = "\n".join(text_parts) if text_parts else str(blocks[0].get("text", "") if blocks else "")
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, f"anthropic_{anthropic_model.replace('-', '_')}"
+        except RuntimeBudgetExpired:
+            raise
+        except Exception as exc:
+            _log_provider_error(f"anthropic_claude({anthropic_model})", exc, include_body=budget is None)
+        return None
+
+    def _try_openai_direct() -> tuple[dict[str, Any] | None, str] | None:
+        openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if not openai_key:
+            return None
+        raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        openai_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "gpt-4o-mini"
+        payload = {
+            "model": openai_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            req = urllib.request.Request(
+                "https://api.openai.com/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {openai_key}",
+                    "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
+                },
+                method="POST",
+            )
+            body = read_json(req)
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, f"openai_{openai_model.replace('-', '_')}"
+        except RuntimeBudgetExpired:
+            raise
+        except Exception as exc:
+            _log_provider_error(f"openai({openai_model})", exc, include_body=budget is None)
+        return None
 
     def _try_xai_grok() -> tuple[dict[str, Any] | None, str] | None:
         xai_key = os.getenv("XAI_API_KEY", "").strip()
@@ -150,6 +233,16 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error(f"xai_grok({xai_model})", exc, include_body=budget is None)
         return None
+
+    if os.getenv("ANTHROPIC_PRIMARY") == "1":
+        ant_res = _try_anthropic_claude()
+        if ant_res is not None:
+            return ant_res
+
+    if os.getenv("OPENAI_PRIMARY") == "1":
+        oai_res = _try_openai_direct()
+        if oai_res is not None:
+            return oai_res
 
     if os.getenv("XAI_PRIMARY") == "1":
         xai_res = _try_xai_grok()
@@ -269,45 +362,23 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                                             include_body=budget is None)
                         break
 
-    # 3. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & multi-provider failover)
+    # 3. Anthropic Claude Messages API (high-precision Extractor/Critic & automatic failover)
+    if os.getenv("ANTHROPIC_PRIMARY") != "1":
+        ant_res = _try_anthropic_claude()
+        if ant_res is not None:
+            return ant_res
+
+    # 4. OpenAI Chat Completions API (structured JSON Extractor/Critic & automatic failover)
+    if os.getenv("OPENAI_PRIMARY") != "1":
+        oai_res = _try_openai_direct()
+        if oai_res is not None:
+            return oai_res
+
+    # 5. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & automatic failover)
     if os.getenv("XAI_PRIMARY") != "1":
         xai_res = _try_xai_grok()
         if xai_res is not None:
             return xai_res
-
-    # 4. Direct OpenAI API (optional fallback or dual-provider Critic)
-    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if openai_key:
-        raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
-        openai_model = raw_model if _SAFE_MODEL_SLUG_RE.match(raw_model) else "gpt-4o-mini"
-        payload = {
-            "model": openai_model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-        }
-        try:
-            req = urllib.request.Request(
-                "https://api.openai.com/v1/chat/completions",
-                data=json.dumps(payload).encode("utf-8"),
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {openai_key}",
-                },
-                method="POST",
-            )
-            body = read_json(req)
-            content = body["choices"][0]["message"]["content"]
-            parsed = _extract_json_object(content)
-            if parsed is not None:
-                return parsed, f"openai_{openai_model.replace('-', '_')}"
-        except RuntimeBudgetExpired:
-            raise
-        except Exception as exc:
-            _log_provider_error(f"openai({openai_model})", exc, include_body=budget is None)
 
     if budget is not None:
         budget.timeout(float("inf"))
