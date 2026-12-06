@@ -3587,7 +3587,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       en: "Prime consolidation target for Defender for Endpoint P2 during M365 E5/E7 enterprise renewals.",
     },
     officialUrl: "https://docs.trellix.com/docs/endpoint-detection-and-response-edr",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-03",
     capabilities: {
       "sec-edr-xdr": {
         level: "full",

@@ -359,6 +359,38 @@ class ProductEvidenceTests(unittest.TestCase):
             )
             self.assertEqual([fact["supportLevel"] for fact in result["facts"]], expected)
 
+    def test_superseded_pilot_url_is_skipped_when_scoped_guide_exists(self):
+        from lib.product_evidence import CORTEX_ISOLATION_GUIDE, CORTEX_XDR
+
+        superseded_url = (
+            "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/"
+            "install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment"
+        )
+        superseded_target = {
+            **self.target(cleaned_text=" ".join(PILOTS[superseded_url][3])),
+            "url": superseded_url,
+        }
+        scoped_target = {
+            **self.target(cleaned_text=" ".join(PILOTS[CORTEX_ISOLATION_GUIDE][3])),
+            "url": CORTEX_ISOLATION_GUIDE,
+        }
+        nodes = {DEVICE_ISOLATION: "Device network isolation"}
+        result, _ = reconcile_evidence(
+            {},
+            [superseded_target, scoped_target],
+            {superseded_url: {CORTEX_XDR}, CORTEX_ISOLATION_GUIDE: {CORTEX_XDR}},
+            {CORTEX_XDR: {"id": CORTEX_XDR}},
+            {CORTEX_XDR: nodes},
+            nodes,
+            {"vendor": 7},
+            self.now,
+            2,
+            lambda *_: self.fail("Superseded pilot URL must not fall through to extractor"),
+            lambda *_: True,
+        )
+        self.assertEqual([f["officialSourceUrl"] for f in result["facts"]], [CORTEX_ISOLATION_GUIDE])
+        self.assertEqual([f["supportLevel"] for f in result["facts"]], ["partial"])
+
     def test_deferred_scoped_guide_retains_only_fresh_verified_decision(self):
         from lib.product_evidence import FORTIEDR_ISOLATION_GUIDE
 

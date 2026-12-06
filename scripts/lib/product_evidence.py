@@ -1639,6 +1639,13 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             continue
         if f.get("verificationMethod") not in {"source-rule", "extractor-critic"}:
             continue
+        if url in PILOTS and (
+            (f.get("verificationMethod") == "source-rule"
+             and (product_id, node_id, f.get("supportLevel")) != PILOTS[url][:3])
+            or (f.get("verificationMethod") == "extractor-critic"
+                and (product_id, node_id) != PILOTS[url][:2])
+        ):
+            continue
         try:
             expires = datetime.fromisoformat(f["verifiedAt"]) + timedelta(days=slas.get(f["vendorSlug"], 7))
         except (KeyError, ValueError, TypeError):
@@ -1659,6 +1666,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             continue
         if url in MULTI_PILOTS and target.get("cleaned_text") and target.get("content_usage") != "metadata_link_only":
             for key, fact in verify_multi_pilots(target, copyright_guard):
+                scoped_guide = SCOPED_GUIDES.get((key[0], key[1]))
+                if scoped_guide and url != scoped_guide:
+                    continue
                 if fact:
                     facts[key] = fact
                 else:
@@ -1669,6 +1679,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             if not target.get("cleaned_text") or target.get("content_usage") == "metadata_link_only":
                 continue
             product_id, node_id, *_ = PILOTS[url]
+            scoped_guide = SCOPED_GUIDES.get((product_id, node_id))
+            if scoped_guide and url != scoped_guide:
+                continue
             key = product_id, node_id, url
             fact = verify_pilot(target, copyright_guard)
             if fact:
