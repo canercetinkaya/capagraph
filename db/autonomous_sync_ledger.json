@@ -2,8 +2,8 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-06T12:58:11.952616+00:00",
-  "completedAt": "2026-12-06T13:20:46.933488+00:00",
+  "startedAt": "2026-12-06T13:57:45.647915+00:00",
+  "completedAt": "2026-12-06T14:32:48.896468+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
@@ -13,8 +13,8 @@
   "microsoftRoadmapTracked": 2444,
   "extractorCritic": {
     "activeProvider": "google_gemini_flash_lite_latest",
-    "totalVerifiedFacts": 1185,
-    "newlyPromotedInLastRun": 97
+    "totalVerifiedFacts": 1216,
+    "newlyPromotedInLastRun": 58
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,7 +24,7 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 2.61,
+      "durationSec": 2.11,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
@@ -34,7 +34,7 @@
     {
       "step": "Project Microsoft Service Plan evidence onto atomic features",
       "status": "passed",
-      "durationSec": 0.08,
+      "durationSec": 0.05,
       "exitCode": 0,
       "logTail": [
         "Wrote src/data/subfeatures.generated.ts · 223 atomic capabilities · provenance {'csv': 121, 'rule': 27, 'third_party': 38, 'separate_sku': 37}"
@@ -43,37 +43,37 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 1350.56,
+      "durationSec": 2100.44,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] google_gemini(gemini-flash-latest,k2) HTTP 503:",
-        "[llm_router] google_gemini(gemini-flash-latest,k2) HTTP 503:",
-        "[extraction] Saved 1185 verified facts in 792.2s (budget exhausted: False)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1179, \"discoveredFeatureDocs\": 951, \"reachableUrlsVerified\": 1066, \"changedDocsDetected\": 28, \"totalAutoVerifiedFacts\": 1185, \"newlyPromotedFacts\": 97, \"quarantinedClaims\": 52, \"activeLlmProvider\": \"google_gem"
+        "[llm_router] google_gemini(gemini-flash-latest,k2) TimeoutError: The read operation timed out",
+        "[llm_router] google_gemini(gemini-flash-latest,k1) TimeoutError: The read operation timed out",
+        "[extraction] Saved 1216 verified facts in 1189.6s (budget exhausted: True)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1730, \"discoveredFeatureDocs\": 1056, \"reachableUrlsVerified\": 1572, \"changedDocsDetected\": 32, \"totalAutoVerifiedFacts\": 1216, \"newlyPromotedFacts\": 58, \"quarantinedClaims\": 11, \"activeLlmProvider\": \"google_ge"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
-      "status": "passed",
-      "durationSec": 0.8,
-      "exitCode": 0,
+      "status": "deferred",
+      "durationSec": 0,
+      "exitCode": null,
       "logTail": [
-        "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
+        "Enrichment time budget exhausted."
       ]
     },
     {
       "step": "Record Daily Ecosystem Time-Series",
       "status": "passed",
-      "durationSec": 0.05,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-06 (total days=3, verified_facts=1185, discovered_sources=951, roadmap_items=2444, watchlist_changes=28)"
+        "[timeseries] Recorded 2026-12-06 (total days=3, verified_facts=1216, discovered_sources=1056, roadmap_items=2444, watchlist_changes=32)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.64,
+      "durationSec": 0.45,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 73 vendor policies verified, 230 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -82,7 +82,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.06,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -91,7 +91,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.16,
+      "durationSec": 0.1,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."
