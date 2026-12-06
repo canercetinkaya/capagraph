@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-06T14:32:48.133019+00:00",
-  "quarantinedCount": 11,
+  "updatedAt": "2026-12-06T17:14:30.215634+00:00",
+  "quarantinedCount": 8,
   "items": [
     {
       "productId": "mimecast-email-sec",
@@ -11,118 +11,62 @@
       "ontologyId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes"
     },
     {
-      "productId": "mimecast-email-sec",
-      "officialSourceUrl": "https://www.mimecast.com/products/email-security-with-targeted-threat-protection/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [],
-      "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0,
-      "productSlug": "mimecast-email-sec"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/features/artifacts",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "anthropic-claude-ent"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "officialSourceUrl": "https://duo.com/learn",
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/identity-threat-module-itdr",
       "reason": "extractor-or-critic-unavailable",
       "ontologyIds": [],
       "candidateOntologyIds": [],
-      "productSlug": "cisco-duo-umbrella"
+      "productSlug": "paloalto-cortex-xdr"
     },
     {
-      "productId": "eight-by-eight-voice",
-      "officialSourceUrl": "https://help.8x8.com/docs/8x8-integration-for-salesforce-8x8-work-and-contact-center",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "voice_contact_center.contact_center_cc.crm_screenpop_integration"
+      "productId": "netskope-one-sse",
+      "officialSourceUrl": "https://www.netskope.com/tw/security-defined/what-is-zero-trust-network-access",
+      "reason": "extractor-or-critic-unavailable",
+      "ontologyIds": [],
+      "candidateOntologyIds": [
+        "identity_zero_trust.sse_ztna.vpnless_private_app_ztna"
       ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "eight-by-eight-voice"
+      "productSlug": "netskope-one-sse"
     },
     {
-      "productId": "barracuda-email-protection",
-      "officialSourceUrl": "https://www.barracuda.com/products/email-protection/cloud-to-cloud-backup/schedule-a-demo",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/accounts/answer/13548313?hl=en",
       "reason": "extractor-or-critic-unavailable",
       "ontologyIds": [],
       "candidateOntologyIds": [],
-      "productSlug": "barracuda-email-protection"
+      "productSlug": "google-workspace-ent"
     },
     {
-      "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://docs.beyondtrust.com/bips/docs/bi-cloud-config-access",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.remote_epm_vdi.rbac_helpdesk_remote_control"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "beyondtrust-epm-pra"
-    },
-    {
-      "productId": "delinea-secret-server",
-      "officialSourceUrl": "https://delinea.com/delinea-vs-one-identity",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/chat/answer/14763931?hl=en",
       "reason": "extractor-or-critic-unavailable",
       "ontologyIds": [],
       "candidateOntologyIds": [],
-      "productSlug": "delinea-secret-server"
+      "productSlug": "google-workspace-ent"
     },
     {
-      "productId": "crowdstrike-falcon",
-      "officialSourceUrl": "https://developer.crowdstrike.com/cac/terraform/provider/host-setup-and-management/resources/network-containment-allowlist-rule/",
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/docs/answer/13584759?hl=en",
       "reason": "extractor-or-critic-unavailable",
       "ontologyIds": [],
       "candidateOntologyIds": [],
-      "productSlug": "crowdstrike-falcon"
+      "productSlug": "google-workspace-ent"
     },
     {
-      "productId": "kaspersky-next-edr",
-      "officialSourceUrl": "https://www.kaspersky.com/android-antivirus",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.mobile_threat_defense"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "kaspersky-next-edr"
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/docs/answer/6388102?hl=en",
+      "reason": "extractor-or-critic-unavailable",
+      "ontologyIds": [],
+      "candidateOntologyIds": [],
+      "productSlug": "google-workspace-ent"
     },
     {
-      "productId": "safetica-dlp",
-      "officialSourceUrl": "https://support.safetica.com/en/knowledge-base/policies-dynamic-action",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "data_security.endpoint_dlp.jit_user_justification"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "safetica-dlp"
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/meet/answer/14754931?hl=en",
+      "reason": "extractor-or-critic-unavailable",
+      "ontologyIds": [],
+      "candidateOntologyIds": [],
+      "productSlug": "google-workspace-ent"
     }
   ]
 }

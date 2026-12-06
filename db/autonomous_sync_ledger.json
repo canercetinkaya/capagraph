@@ -2,8 +2,8 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-06T13:57:45.647915+00:00",
-  "completedAt": "2026-12-06T14:32:48.896468+00:00",
+  "startedAt": "2026-12-06T16:39:27.367679+00:00",
+  "completedAt": "2026-12-06T17:14:31.090993+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
@@ -13,8 +13,8 @@
   "microsoftRoadmapTracked": 2444,
   "extractorCritic": {
     "activeProvider": "google_gemini_flash_lite_latest",
-    "totalVerifiedFacts": 1216,
-    "newlyPromotedInLastRun": 58
+    "totalVerifiedFacts": 1189,
+    "newlyPromotedInLastRun": 28
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,7 +24,7 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 2.11,
+      "durationSec": 2.58,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
@@ -43,13 +43,13 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 2100.44,
+      "durationSec": 2100.38,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] google_gemini(gemini-flash-latest,k2) TimeoutError: The read operation timed out",
-        "[llm_router] google_gemini(gemini-flash-latest,k1) TimeoutError: The read operation timed out",
-        "[extraction] Saved 1216 verified facts in 1189.6s (budget exhausted: True)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1730, \"discoveredFeatureDocs\": 1056, \"reachableUrlsVerified\": 1572, \"changedDocsDetected\": 32, \"totalAutoVerifiedFacts\": 1216, \"newlyPromotedFacts\": 58, \"quarantinedClaims\": 11, \"activeLlmProvider\": \"google_ge"
+        "[llm_router] google_gemini(gemini-3.8-flash,k2) HTTP 429:",
+        "[llm_router] google_gemini(gemini-3.8-flash,k1) TimeoutError: The read operation timed out",
+        "[extraction] Saved 1189 verified facts in 1169.5s (budget exhausted: True)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1649, \"discoveredFeatureDocs\": 1158, \"reachableUrlsVerified\": 1539, \"changedDocsDetected\": 56, \"totalAutoVerifiedFacts\": 1189, \"newlyPromotedFacts\": 28, \"quarantinedClaims\": 8, \"activeLlmProvider\": \"google_gem"
       ]
     },
     {
@@ -64,16 +64,16 @@
     {
       "step": "Record Daily Ecosystem Time-Series",
       "status": "passed",
-      "durationSec": 0.04,
+      "durationSec": 0.05,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-06 (total days=3, verified_facts=1216, discovered_sources=1056, roadmap_items=2444, watchlist_changes=32)"
+        "[timeseries] Recorded 2026-12-06 (total days=3, verified_facts=1189, discovered_sources=1158, roadmap_items=2444, watchlist_changes=56)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.45,
+      "durationSec": 0.48,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 73 vendor policies verified, 230 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -82,7 +82,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.04,
+      "durationSec": 0.05,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -91,7 +91,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.1,
+      "durationSec": 0.13,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."
