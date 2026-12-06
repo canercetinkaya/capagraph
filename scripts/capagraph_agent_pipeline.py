@@ -43,6 +43,7 @@ from lib.doc_discovery import (  # noqa: E402
 from lib.llm_router import call_structured_llm  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
     binding_index, curated_document_bindings, is_product_evidence_source, read_products, reconcile_evidence,
+    sanitize_snapshot_for_publication,
 )
 from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response  # noqa: E402
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
@@ -445,7 +446,7 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     watcher_budget = RuntimeBudget(started + network_window / 3)
     discovery_budget = RuntimeBudget(started + network_window / 2)
     if max_extractions_per_run is None:
-        max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "85")))
+        max_extractions_per_run = max(0, int(os.getenv("CAPAGRAPH_MAX_EXTRACTIONS", "300")))
     ontology = json.loads(ONTOLOGY_FILE.read_text(encoding="utf-8"))
     synonyms = load_capability_synonyms(ROOT)
     products = read_products(ROOT)
@@ -634,6 +635,12 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
         partial(call_structured_llm, budget=budget), copyright_similarity_guard,
         budget=budget, curated_urls=curated_urls, deferred_sources=deferred_sources,
     )
+    snapshot, dropped_by_guard = sanitize_snapshot_for_publication(
+        snapshot, products, bindings, source_policies,
+    )
+    if dropped_by_guard:
+        print(f"[snapshot-guard] Quarantined {len(dropped_by_guard)} anomalous row(s) to preserve valid batch")
+        quarantined_items.extend(dropped_by_guard)
     staged_facts = VERIFIED_FACTS_FILE.with_suffix(".tmp")
     staged_facts.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     staged_facts.replace(VERIFIED_FACTS_FILE)

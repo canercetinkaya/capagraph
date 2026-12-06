@@ -1731,6 +1731,18 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     coverage_batch = sorted(coverage_candidates.values())[:(remaining_limit + 1) // 2]
     selected_urls = {item[1] for item in coverage_batch}
 
+    # Protect existing coverage against HTML drift: re-verify changed URLs that previously held facts first.
+    prior_fact_urls = {
+        f.get("officialSourceUrl")
+        for f in prior.get("facts", [])
+        if isinstance(f.get("officialSourceUrl"), str)
+    }
+    reverify_batch = [
+        item for item in ordered
+        if item[1] not in selected_urls and item[1] in prior_fact_urls
+    ]
+    selected_urls.update(item[1] for item in reverify_batch)
+
     # Gap-first round-robin scheduling for remaining pending docs:
     # products with the most unverified in-scope capabilities go first, interleaved fairly.
     remaining_by_product: dict[str, list[tuple[str, str, str, dict[str, Any]]]] = defaultdict(list)
@@ -1757,7 +1769,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             break
         round_idx += 1
 
-    ordered = curated_batch + coverage_batch + gap_batch
+    ordered = curated_batch + coverage_batch + reverify_batch + gap_batch
 
     provider_used = None
     for _, url, product_id, target in ordered[:limit]:
@@ -1833,6 +1845,94 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     }, quarantined
 
 
+def _is_valid_public_fact(
+    fact: Any,
+    products: dict[str, dict],
+    bindings: dict[str, set[str]],
+    policies: dict[str, dict],
+    seen_keys: set[tuple[str, str, str]],
+) -> tuple[bool, str]:
+    from lib.source_policy import policy_for_url
+
+    if not isinstance(fact, dict):
+        return False, "invalid-dict"
+    product_id, node_id, url = (fact.get(k) for k in ("productId", "capabilityNodeId", "officialSourceUrl"))
+    if not all(isinstance(value, str) for value in (product_id, node_id, url)):
+        return False, "missing-core-fields"
+    parsed = urllib.parse.urlparse(url)
+    policy = policy_for_url(url, policies) or {}
+    product = products.get(product_id, {})
+    method = fact.get("verificationMethod")
+    level = fact.get("supportLevel")
+    if method == "source-rule":
+        pilot = PILOTS.get(url)
+        multi = MULTI_PILOTS.get(url, ())
+        mapped = (
+            (pilot is not None and (product_id, node_id, level) == pilot[:3])
+            or any((product_id, node_id, level) == r[:3] for r in multi)
+        )
+    else:
+        pilot = PILOTS.get(url)
+        in_scope = product.get("inScopeNodes")
+        mapped = method == "extractor-critic" and bindings.get(url) == {product_id} and (
+            ((product_id, node_id) == pilot[:2] and level in LEVELS | {"related"}) if pilot else (
+                level in LEVELS and (
+                    node_id in in_scope if in_scope is not None
+                    else product.get("atomicParents", {}).get(node_id) in product.get("capabilities", [])
+                )
+            )
+        )
+    scoped_url = SCOPED_GUIDES.get((product_id, node_id))
+    if scoped_url:
+        mapped = mapped and url == scoped_url and method == "source-rule"
+    key = (product_id, node_id, url)
+    try:
+        timestamp = datetime.fromisoformat(fact.get("verifiedAt", ""))
+        dated = timestamp.tzinfo is not None
+    except (ValueError, TypeError):
+        dated = False
+    if (not mapped or node_id not in product.get("atomicParents", {}) or key in seen_keys
+            or parsed.scheme != "https" or not policy.get("tosReviewed") or not policy.get("robotsTxtAllowed")
+            or policy.get("contentUsagePolicy") == "metadata_link_only"
+            or fact.get("vendorSlug") != policy.get("vendorSlug")
+            or not isinstance(fact.get("sourceSha256"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", fact["sourceSha256"])
+            or not dated or not all(isinstance(fact.get(field), str) and 15 <= len(fact[field]) <= 260
+                                    for field in ("factSummaryTr", "factSummaryEn"))):
+        return False, "malformed-or-unbound"
+    seen_keys.add(key)
+    return True, "ok"
+
+
+def sanitize_snapshot_for_publication(
+    snapshot: dict[str, Any],
+    products: dict[str, dict],
+    bindings: dict[str, set[str]],
+    policies: dict[str, dict],
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Quarantine any individual row that fails public snapshot invariants instead of poisoning the whole batch."""
+    seen_keys: set[tuple[str, str, str]] = set()
+    clean_facts: list[dict[str, Any]] = []
+    dropped: list[dict[str, Any]] = []
+    for fact in snapshot.get("facts", []):
+        ok, reason = _is_valid_public_fact(fact, products, bindings, policies, seen_keys)
+        if ok:
+            clean_facts.append(fact)
+        else:
+            dropped.append({
+                "productId": fact.get("productId", "") if isinstance(fact, dict) else "",
+                "capabilityNodeId": fact.get("capabilityNodeId", "") if isinstance(fact, dict) else "",
+                "officialSourceUrl": fact.get("officialSourceUrl", "") if isinstance(fact, dict) else "",
+                "reason": f"snapshot-guard:{reason}",
+            })
+    updated = {
+        **snapshot,
+        "totalVerifiedFacts": len(clean_facts),
+        "facts": clean_facts,
+    }
+    return updated, dropped
+
+
 def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
     snapshot = json.loads((root / "db" / "autonomous_verified_facts.json").read_text(encoding="utf-8"))
     if snapshot.get("schemaVersion") != 2 or not isinstance(snapshot.get("facts"), list):
@@ -1841,59 +1941,19 @@ def validate_public_snapshot(root: Path, registry: dict) -> list[str]:
         return ["Product evidence count does not match the published facts."]
     products = read_products(root)
     bindings = binding_index(products, root)
-    from lib.source_policy import index_source_policies, policy_for_url
+    from lib.source_policy import index_source_policies
 
     policies = index_source_policies(registry)
-    keys = set()
+    keys: set[tuple[str, str, str]] = set()
     errors = []
     for index, fact in enumerate(snapshot["facts"], 1):
-        if not isinstance(fact, dict):
-            errors.append(f"Invalid product evidence at row {index}.")
-            continue
-        product_id, node_id, url = (fact.get(k) for k in ("productId", "capabilityNodeId", "officialSourceUrl"))
-        if not all(isinstance(value, str) for value in (product_id, node_id, url)):
-            errors.append(f"Missing product, feature, or source at evidence row {index}.")
-            continue
-        parsed = urllib.parse.urlparse(url)
-        policy = policy_for_url(url, policies) or {}
-        product = products.get(product_id, {})
-        method = fact.get("verificationMethod")
-        level = fact.get("supportLevel")
-        if method == "source-rule":
-            pilot = PILOTS.get(url)
-            multi = MULTI_PILOTS.get(url, ())
-            mapped = (
-                (pilot is not None and (product_id, node_id, level) == pilot[:3])
-                or any((product_id, node_id, level) == r[:3] for r in multi)
-            )
-        else:
-            pilot = PILOTS.get(url)
-            in_scope = product.get("inScopeNodes")
-            mapped = method == "extractor-critic" and bindings.get(url) == {product_id} and (
-                ((product_id, node_id) == pilot[:2] and level in LEVELS | {"related"}) if pilot else (
-                    level in LEVELS and (
-                        node_id in in_scope if in_scope is not None
-                        else product.get("atomicParents", {}).get(node_id) in product.get("capabilities", [])
-                    )
-                )
-            )
-        scoped_url = SCOPED_GUIDES.get((product_id, node_id))
-        if scoped_url:
-            mapped = mapped and url == scoped_url and method == "source-rule"
-        key = product_id, node_id, url
-        try:
-            timestamp = datetime.fromisoformat(fact.get("verifiedAt", ""))
-            dated = timestamp.tzinfo is not None
-        except (ValueError, TypeError):
-            dated = False
-        if (not mapped or node_id not in product.get("atomicParents", {}) or key in keys
-                or parsed.scheme != "https" or not policy.get("tosReviewed") or not policy.get("robotsTxtAllowed")
-                or policy.get("contentUsagePolicy") == "metadata_link_only"
-                or fact.get("vendorSlug") != policy.get("vendorSlug")
-                or not isinstance(fact.get("sourceSha256"), str)
-                or not re.fullmatch(r"[a-f0-9]{64}", fact["sourceSha256"])
-                or not dated or not all(isinstance(fact.get(field), str) and 15 <= len(fact[field]) <= 260
-                                        for field in ("factSummaryTr", "factSummaryEn"))):
-            errors.append(f"Malformed or unbound product evidence at row {index}.")
-        keys.add(key)
+        ok, reason = _is_valid_public_fact(fact, products, bindings, policies, keys)
+        if not ok:
+            if reason == "invalid-dict":
+                errors.append(f"Invalid product evidence at row {index}.")
+            elif reason == "missing-core-fields":
+                errors.append(f"Missing product, feature, or source at evidence row {index}.")
+            else:
+                errors.append(f"Malformed or unbound product evidence at row {index}.")
     return errors
+

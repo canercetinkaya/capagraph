@@ -48,7 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MIN_INTERVAL_SEC: "2.5"
-          CAPAGRAPH_MAX_EXTRACTIONS: "85"
+          CAPAGRAPH_MAX_EXTRACTIONS: "300"
           CAPAGRAPH_MAX_RUNTIME_SEC: ${{ vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
           PYTHONUTF8: "1"
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -90,6 +90,62 @@ jobs:
             echo "::error::Could not publish the verified knowledge graph after three attempts."
             exit 1
           fi
+
+      - name: Alert hello@capagraph.com immediately on autonomous pipeline failure
+        if: failure()
+        env:
+          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
+          GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
+          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          tenant = os.getenv("GRAPH_TENANT_ID", "").strip()
+          cid = os.getenv("GRAPH_CLIENT_ID", "").strip()
+          csec = os.getenv("GRAPH_CLIENT_SECRET", "").strip()
+          run_url = os.getenv("RUN_URL", "")
+          sha = os.getenv("HEAD_SHA", "")[:7]
+          if not (tenant and cid and csec):
+              raise SystemExit(0)
+          tok_req = urllib.request.Request(
+              f"https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+              data=urllib.parse.urlencode({
+                  "client_id": cid,
+                  "client_secret": csec,
+                  "scope": "https://graph.microsoft.com/.default",
+                  "grant_type": "client_credentials",
+              }).encode("utf-8"),
+              method="POST",
+          )
+          with urllib.request.urlopen(tok_req, timeout=20) as r:
+              token = json.loads(r.read().decode("utf-8")).get("access_token")
+          if not token:
+              raise SystemExit(0)
+          payload = {
+              "message": {
+                  "subject": f"[ALERT] Capagraph Autonomous Evidence Sync Failed ({sha})",
+                  "body": {
+                      "contentType": "HTML",
+                      "content": (
+                          f"<p><strong>Capagraph Autonomous Multi-Agent Sync</strong> encountered an error on commit <code>{sha}</code>.</p>"
+                          f"<p>Inspect the GitHub Actions run logs immediately:<br><a href='{run_url}'>{run_url}</a></p>"
+                      ),
+                  },
+                  "toRecipients": [{"emailAddress": {"address": "hello@capagraph.com"}}],
+              },
+              "saveToSentItems": True,
+          }
+          mail_req = urllib.request.Request(
+              "https://graph.microsoft.com/v1.0/users/updates%40capagraph.com/sendMail",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+              method="POST",
+          )
+          urllib.request.urlopen(mail_req, timeout=20).read()
+          print("[alert] Sent failure notification to hello@capagraph.com")
+          PY
 
   deploy-promoted-revision:
     needs: autonomous-intelligence-cycle

@@ -773,6 +773,39 @@ class ProductEvidenceTests(unittest.TestCase):
             ("expired", "2020-01-01"),
         )
 
+    def test_sanitize_snapshot_quarantines_only_anomalous_row(self):
+        from lib.product_evidence import sanitize_snapshot_for_publication
+
+        good = evidence_record(self.target(), self.product_id, self.node_id, "full", *self.notes, "extractor-critic")
+        bad = {**good, "capabilityNodeId": "unknown.node.id"}
+        products = {
+            self.product_id: {
+                "id": self.product_id,
+                "capabilities": ["collab-teams-chat"],
+                "atomicParents": {self.node_id: "collab-teams-chat"},
+                "inScopeNodes": {self.node_id},
+            }
+        }
+        policies = {
+            "official.example": {
+                "vendorSlug": "vendor",
+                "tosReviewed": True,
+                "robotsTxtAllowed": True,
+                "contentUsagePolicy": "facts_only",
+            }
+        }
+        cleaned, dropped = sanitize_snapshot_for_publication(
+            {"schemaVersion": 2, "totalVerifiedFacts": 2, "facts": [good, bad]},
+            products,
+            {self.url: {self.product_id}},
+            policies,
+        )
+        self.assertEqual(cleaned["totalVerifiedFacts"], 1)
+        self.assertEqual(cleaned["facts"], [good])
+        self.assertEqual(len(dropped), 1)
+        self.assertTrue(dropped[0]["reason"].startswith("snapshot-guard:"))
+
 
 if __name__ == "__main__":
     unittest.main()
+
