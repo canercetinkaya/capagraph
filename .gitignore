@@ -46,8 +46,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Capagraph private internal evidence archive (copyright-safe audit vault)
+# Capagraph private internal evidence archive & internal strategy/handoff scratch
 /.internal_evidence_vault/
+/.agents/
+/GROWTH_STRATEGY.md
+/HANDOFF.md
 
 # python bytecode
 __pycache__/

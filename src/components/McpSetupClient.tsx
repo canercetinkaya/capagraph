@@ -6,11 +6,26 @@ import { useLocale } from "@/components/LocaleProvider";
 import { SITE_URL } from "@/lib/seo-hubs";
 import { showToast } from "@/lib/toast";
 
-type ClientTab = "claude" | "cursor" | "vscode" | "curl";
+type ClientTab = "grok" | "claude" | "cursor" | "vscode" | "curl";
 
 const MCP_ENDPOINT = `${SITE_URL}/api/mcp`;
 
 const CONFIG_SNIPPETS: Record<ClientTab, { label: string; filename: string; code: string }> = {
+  grok: {
+    label: "Grok Build / Grok Bot",
+    filename: ".grok/mcp.json",
+    code: JSON.stringify(
+      {
+        mcpServers: {
+          capagraph: {
+            url: MCP_ENDPOINT,
+          },
+        },
+      },
+      null,
+      2
+    ),
+  },
   claude: {
     label: "Claude Desktop",
     filename: "claude_desktop_config.json",

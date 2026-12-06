@@ -51,6 +51,8 @@ jobs:
           CAPAGRAPH_MAX_EXTRACTIONS: "300"
           CAPAGRAPH_MAX_RUNTIME_SEC: ${{ vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
           PYTHONUTF8: "1"
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL || 'grok-4-latest' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}

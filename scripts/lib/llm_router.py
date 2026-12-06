@@ -3,11 +3,12 @@
 Capagraph Best Price-Performance Multi-Provider LLM Router (scripts/lib/llm_router.py)
 
 Provider Priority (Zero-Cost / Highest ROI First):
-  1. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY (MCT credit).
-  2. Google Gemini API (generativelanguage.googleapis.com -> gemini-2.5-flash) via
-     GEMINI_API_KEY sent via x-goog-api-key header (never in URL query string).
-  3. Direct OpenAI API via OPENAI_API_KEY.
-  4. Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI).
+  1. xAI Grok API (https://api.x.ai/v1/chat/completions -> grok-4-latest) via XAI_API_KEY
+     when XAI_PRIMARY=1, or automatic high-context fallback after Azure/Gemini.
+  2. Azure OpenAI Service via AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY.
+  3. Google Gemini API (generativelanguage.googleapis.com) via GEMINI_API_KEY header.
+  4. Direct OpenAI API via OPENAI_API_KEY.
+  5. Deterministic Rule-Based Fallback (never crashes when offline or in air-gapped CI).
 """
 
 from __future__ import annotations
@@ -30,10 +31,14 @@ _MAX_LLM_RESPONSE_BYTES = 2_000_000
 
 
 def detect_active_provider() -> str:
+    if os.getenv("XAI_API_KEY") and os.getenv("XAI_PRIMARY") == "1":
+        return "xai_grok"
     if os.getenv("AZURE_OPENAI_ENDPOINT") and os.getenv("AZURE_OPENAI_API_KEY"):
         return "azure_openai"
     if os.getenv("GEMINI_API_KEY"):
         return "google_gemini_flash"
+    if os.getenv("XAI_API_KEY"):
+        return "xai_grok"
     return "deterministic_extractive_fallback"
 
 
@@ -108,6 +113,48 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         timeout = budget.timeout(timeout_sec) if budget is not None else timeout_sec
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(read_response(resp, _MAX_LLM_RESPONSE_BYTES, budget).decode("utf-8"))
+
+    def _try_xai_grok() -> tuple[dict[str, Any] | None, str] | None:
+        xai_key = os.getenv("XAI_API_KEY", "").strip()
+        if not xai_key:
+            return None
+        raw_xai_model = os.getenv("XAI_MODEL", "grok-4-latest").strip() or "grok-4-latest"
+        xai_model = raw_xai_model if _SAFE_MODEL_SLUG_RE.match(raw_xai_model) else "grok-4-latest"
+        payload = {
+            "model": xai_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "response_format": {"type": "json_object"},
+        }
+        try:
+            req = urllib.request.Request(
+                "https://api.x.ai/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {xai_key}",
+                    "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
+                },
+                method="POST",
+            )
+            body = read_json(req)
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, f"xai_{xai_model.replace('-', '_')}"
+        except RuntimeBudgetExpired:
+            raise
+        except Exception as exc:
+            _log_provider_error(f"xai_grok({xai_model})", exc, include_body=budget is None)
+        return None
+
+    if os.getenv("XAI_PRIMARY") == "1":
+        xai_res = _try_xai_grok()
+        if xai_res is not None:
+            return xai_res
 
     # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
@@ -222,7 +269,13 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                                             include_body=budget is None)
                         break
 
-    # 3. Direct OpenAI API (optional fallback or dual-provider Critic)
+    # 3. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & multi-provider failover)
+    if os.getenv("XAI_PRIMARY") != "1":
+        xai_res = _try_xai_grok()
+        if xai_res is not None:
+            return xai_res
+
+    # 4. Direct OpenAI API (optional fallback or dual-provider Critic)
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
     if openai_key:
         raw_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"

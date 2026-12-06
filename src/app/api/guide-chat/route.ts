@@ -345,6 +345,48 @@ async function askGeminiFullCatalog(
       }
     }
   }
+
+  const xaiKey = (process.env.XAI_API_KEY ?? "").trim();
+  if (xaiKey) {
+    const xaiModel = (process.env.XAI_MODEL ?? "grok-4-latest").trim() || "grok-4-latest";
+    try {
+      const res = await fetch("https://api.x.ai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${xaiKey}`,
+        },
+        body: JSON.stringify({
+          model: xaiModel,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: `${catalogIndex}\n\nUSER QUESTION:\n${question}` },
+          ],
+          temperature: 0.15,
+          max_tokens: 1024,
+          response_format: { type: "json_object" },
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data?.choices?.[0]?.message?.content;
+        if (typeof rawText === "string" && rawText.trim()) {
+          const parsed = extractJsonObject(rawText);
+          const answer = String(parsed?.answer ?? "").trim();
+          const links = sanitizeInternalLinks(parsed?.links);
+          if (answer.length >= 10) {
+            return { reply: { answer, links, model: xaiModel }, lastError: null };
+          }
+        }
+      } else {
+        lastError = `${xaiModel}:HTTP_${res.status}`;
+      }
+    } catch (err) {
+      lastError = `${xaiModel}:${err instanceof Error ? err.name : "FETCH_ERR"}`;
+    }
+  }
+
   return { reply: null, lastError };
 }
 
