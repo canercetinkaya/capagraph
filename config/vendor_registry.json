@@ -233,6 +233,9 @@
         "www.adobe.com",
         "helpx.adobe.com"
       ],
+      "allowedUrls": [
+        "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/webhookapis"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -360,6 +363,9 @@
       "sourceType": "docs_html",
       "allowedHosts": [
         "www.crowdstrike.com"
+      ],
+      "allowedUrls": [
+        "https://developer.crowdstrike.com/api-reference/collections/real-time-response/"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
@@ -749,6 +755,10 @@
         "www.8x8.com",
         "cdn.8x8.com"
       ],
+      "allowedUrls": [
+        "https://help.8x8.com/documentation/docs/configure-and-enable-your-services-in-the-admin-portal",
+        "https://help.8x8.com/documentation/docs/set-up-your-voice-for-teams-service"
+      ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
       "contentUsagePolicy": "facts_only",
@@ -908,6 +918,9 @@
       "sourceType": "docs_html",
       "allowedHosts": [
         "asana.com"
+      ],
+      "allowedUrls": [
+        "https://developers.asana.com/reference/getauditlogevents"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
@@ -1267,6 +1280,9 @@
       "allowedHosts": [
         "safetica.com",
         "www.safetica.com"
+      ],
+      "allowedUrls": [
+        "https://support.safetica.com/en/knowledge-base/create-data-policies"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,

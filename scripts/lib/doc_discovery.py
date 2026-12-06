@@ -305,6 +305,7 @@ def merge_discovered_sources(
                 "anchor": str(entry.get("anchor", ""))[:120],
                 "discoveredFrom": str(entry.get("discoveredFrom", "")),
                 "discoveredAt": str(entry.get("discoveredAt") or datetime.now(timezone.utc).isoformat()),
+                **({"origin": entry["origin"]} if entry.get("origin") in {"verified_seed", "previous_catalog"} else {}),
             }
 
     # Strictly keep single-product URLs and cap per product so queue stays focused & high-signal

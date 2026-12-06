@@ -6,7 +6,7 @@
 
 `python3 scripts/audit_evidence_coverage.py --format markdown` ürün tablosunu, `--format json` makinece okunabilir çıktıyı verir. Betik pay ve paydayı `/trust` ile aynı TypeScript kapsam ve kanıt seçicileriyle hesaplar. `full`, `partial` ve açıkça belgelenmiş `none` birer karardır. Kaynakların çeliştiği ve yalnızca ilgili bilgi bulunduğu satırlar doğrulanmamış sayılır.
 
-Başlangıç **644/1.426 (%45,2)**, değişikliklerle yerel sonuç **617/1.424 (%43,3)**. İki yeni kısmî karar eklendi. Kapsamdan iki SharePoint yönetim hücresi çıkarıldı. PDF yeniden taramasında 21 URL’ye bağlı 49 kanıt kaydından 27’si 12 ayı geçmiş belgeye, 9’u denetim sırasında otomatik erişimi engellenen kaynağa ve 9’u tekst özeti değişmiş belgeye bağlıydı. Bu 45 kayıt çıkarıldı. Aynı karar için farklı kaynak bulunabildiğinden net etki 27 karar kaybı.
+Başlangıç **644/1.426 (%45,2)**, değişikliklerle yerel sonuç **617/1.424 (%43,3)**. İki yeni kısmî karar eklendi. Kapsamdan iki SharePoint yönetim hücresi çıkarıldı. PDF yeniden taramasında 21 URL’ye bağlı 49 kanıt kaydından 27’si 12 ayı geçmiş belgeye, 9’u denetim sırasında otomatik erişimi engellenen kaynağa ve 9’u metin özeti değişmiş belgeye bağlıydı. Bu 45 kayıt çıkarıldı. Aynı karar için farklı kaynak bulunabildiğinden net etki 27 karar kaybı.
 
 ## 782 başlangıç boşluğunun dağılımı
 
@@ -43,6 +43,67 @@ Birden çok sinyal varsa öncelik A, D, B, C, E, U. Başlangıç keşif kaydınd
 3. **Faz 3 · %30–40 koşullu kalan dilim.** Bu dilimdeki portal zorunluluğu şu anda sayısallaştırılamıyor. Kapalı ürün/paket belgeleri için üreticinin doğrulanabilir, güncel ve paylaşımına izin verilmiş beyanı gerekir. Çelişki ve yokluğu kanıtlanmamış destek durumu açık kalır. %100 tavanını ancak tüm kapsam içi hücreler için destek veya açık dışlama kanıtı belirleyebilir.
 
 Bu bantlar karar sayısı senaryolarıdır. Kaynak tükenmesi, güncel doküman erişimi ve Critic kabul oranı ölçülmeden tahmin doğrulanmış sayılmaz. Bir sonraki gerçek ajan koşusunda yaşlanan kaynakların yenilenme oranı, yeni kararlar ve kaybedilen kararlar aynı paydada ölçülür.
+
+## İkinci dalga · 3 Aralık 2026
+
+Ölçüm `70af6e9` ana dalını ikinci dalga çalışma kopyasıyla karşılaştırır. Payda **1.424** hücrede sabit kaldı.
+
+| Ölçüm | Önce | Sonra |
+| --- | ---: | ---: |
+| Doğrulanmış karar | 617 | 627 |
+| Doğrulanmış kapsam | %43,3 | %44,0 |
+| A · Belgelenmiş kapsam hatası | 0 | 0 |
+| B · En az bir kaynağında gerçek bot kısıtı gözlenen ürünlerin doğrulanmamış hücreleri | 0 | 93 |
+| C · Pazarlama girişinin yanında teknik aday bulunan hücreler | 228 | 110 |
+| D · Özellik kimliğine bağlanabilen karantina | 0 | 0 |
+| E · Keşif kaydı olmayan ürün hücreleri | 86 | 0 |
+| U · Eldeki sinyallerle açıklanamayan hücreler | 493 | 594 |
+| Keşif kaydı sıfır ürün | 11 | 0 |
+
+B sütunu ürün düzeyinde bir erişim sinyalidir. Bir ürünün engellenen bir URL’sinin olması, her açık hücrenin o kaynakla kapanacağı anlamına gelmez. Kod, taranması ertelenen adresin son ölçümünü korur ve erişim düzeldiğinde engeli kaldırır. D sütunu yeni koşularda yalnızca geçerli özellik kimliği ile bağlanan gerçek reddi sayar. Eski karantina dosyasında modelin aday kimlikleri saklanmadığı için ikinci dalgada da D sıfırdır. Critic erişim hatası, bir iddia reddi olarak sayılmaz.
+
+Watcher **62** resmî URL üzerinde çalıştırıldı. **44** adres okunabildi. **40** adres **27** ürünün keşif kuyruğuna doğrulanmış başlangıç kaynağı olarak eklendi. Taze Check Point Email ve Zscaler PDF’leri öncelikli belge listesine alındı. SentinelOne Complete 429 döndürdü. Cisco’nun denenen teknik girişleri robots.txt nedeniyle kapalı kaldı. CyberArk’ın PAM kaynak merkezi 403 döndürdü ve yalnızca erişilebilen PSM destek makalesi bağlandı. Omnissa ve Adobe için okunabilen resmî geliştirici belgeleri bulundu. [Omnissa geliştirici portalı](https://developer.omnissa.com/workspace-one-uem-apis/) · [Adobe Acrobat Sign API kılavuzu](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/webhookapis) · [CrowdStrike Real Time Response](https://developer.crowdstrike.com/api-reference/collections/real-time-response/)
+
+PR #23’te değişmiş özete bağlanan **dokuz kanıt kaydı iki PDF’den** geliyordu. Watcher her iki PDF’i tekrar okudu ve güncel SHA-256 özetlerini çıkardı. Kapsamı doğrudan destekleyen sekiz karar güncel belgeyle yeniden yayıma hazırlandı. Netskope dosya sınıflandırıcıları için belge, mevcut sınıflandırıcıların yeniden kullanımını gösteriyor. Model eğitimi iddiası ilgili bilgi olarak kalıyor. [Netskope DLP On Demand PDF](https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf) · [Zscaler Zero Trust Browser PDF](https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf)
+
+### Öncelikli ürünlerde önce ve sonra
+
+| Ürün | Önce | Sonra | Keşif önce → sonra | Gözlenen engel |
+| --- | ---: | ---: | ---: | --- |
+| netskope-one-sse | 2/39 | 9/39 | 16 → 16 | — |
+| checkpoint-harmony-endpoint | 18/50 | 18/50 | 16 → 16 | — |
+| forcepoint-dlp | 13/44 | 13/44 | 16 → 16 | — |
+| sentinelone-singularity | 0/31 | 0/31 | 8 → 8 | http_429 |
+| crowdstrike-falcon | 3/31 | 3/31 | 16 → 16 | — |
+| digital-guardian-dlp | 4/32 | 4/32 | 0 → 1 | — |
+| trendmicro-vision-one-edr | 5/31 | 6/31 | 16 → 16 | — |
+| trellix-endpoint-edr | 6/31 | 8/31 | 16 → 16 | — |
+| fortinet-fortiedr | 7/31 | 7/31 | 16 → 16 | robots_disallowed |
+| paloalto-prisma-access | 4/28 | 4/28 | 16 → 16 | — |
+| cisco-secure-endpoint | 9/31 | 9/31 | 16 → 16 | robots_disallowed |
+| kaspersky-next-edr | 9/31 | 9/31 | 15 → 16 | — |
+| symantec-dlp | 6/28 | 6/28 | 2 → 3 | — |
+| paloalto-cortex-xdr | 10/31 | 10/31 | 15 → 16 | — |
+| safetica-dlp | 10/31 | 9/31 | 4 → 5 | — |
+| checkpoint-harmony-email | 8/19 | 8/19 | 0 → 2 | — |
+| box-enterprise | 2/12 | 2/12 | 0 → 2 | — |
+| eight-by-eight-voice | 0/9 | 0/9 | 0 → 2 | — |
+| omnissa-ws1 | 0/9 | 0/9 | 0 → 1 | robots_disallowed |
+| cyberark-pam | 1/8 | 1/8 | 2 → 3 | robots_disallowed |
+| okta-zscaler-stack | 19/26 | 18/26 | 16 → 16 | — |
+| atlassian-confluence-jira | 1/5 | 2/5 | 0 → 3 | — |
+| cohesity-dataprotect-m365 | 4/8 | 4/8 | 0 → 1 | — |
+| dropbox-enterprise | 1/5 | 1/5 | 11 → 13 | — |
+| miro-enterprise | 1/5 | 1/5 | 0 → 2 | — |
+| notion-enterprise | 1/5 | 1/5 | 0 → 3 | — |
+| asana-enterprise | 2/5 | 2/5 | 0 → 1 | — |
+| tableau-cloud | 2/5 | 3/5 | 7 → 9 | — |
+| adobe-acrobat-sign | 5/5 | 5/5 | 0 → 1 | robots_disallowed |
+| citrix-daas | 2/2 | 2/2 | 4 → 5 | — |
+
+### %60 eşiği
+
+Mevcut paydada %60 için **855 karar** gerekiyor. Bu dalgadaki **627** karardan sonra **228 net karar** daha gerekli. Kaynak kuyruğuna giriş, hücre kanıtı olarak sayılmadı. Bu çalışma kopyası, canlı Watcher kontrolleri ve açık belgeye bağlı deterministik kaynak kurallarıyla ölçüldü. Model tabanlı tam tarama sonucu henüz oluşmadı. Bir sonraki otonom taramanın etkisi, kazanılan ve geri çekilen kararların net farkıyla ölçülmelidir.
 
 ## Başlangıç ürün tablosu
 

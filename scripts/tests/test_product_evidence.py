@@ -123,6 +123,41 @@ class ProductEvidenceTests(unittest.TestCase):
         self.assertEqual(quarantine[0]["preCriticRejected"], 0)
         self.assertEqual(quarantine[0]["criticRejected"], 1)
 
+    def test_quarantine_links_identified_candidates_to_ontology_cells(self):
+        _, quarantine, _ = self.reconcile(answers=[
+            ({"facts": [
+                self.claim(quote="Fabricated quote which is not in source"),
+                self.claim(nodeId="invented-node"),
+                self.claim(),
+            ]}, "model"),
+            ({"approved": []}, "model"),
+        ])
+        event = quarantine[0]
+        self.assertEqual(event["ontologyIds"], [self.node_id])
+        self.assertEqual(event["preCriticRejected"], 2)
+        self.assertEqual(event["criticRejected"], 1)
+        self.assertNotIn("quote", event)
+
+    def test_critic_outage_does_not_label_candidates_as_rejected(self):
+        _, quarantine, _ = self.reconcile(answers=[
+            ({"facts": [self.claim()]}, "model"), (None, "unavailable"),
+        ])
+        self.assertEqual(quarantine[0]["ontologyIds"], [])
+        self.assertEqual(quarantine[0]["candidateOntologyIds"], [self.node_id])
+
+    def test_secondary_source_restriction_survives_readable_primary_and_deferral(self):
+        from capagraph_agent_pipeline import blocked_sources
+
+        urls = [self.url, self.url + "/secondary"]
+        observed = {urls[0]: {"access_status": "ok"}, urls[1]: {"access_status": "http_429"}}
+        first = blocked_sources(urls, observed, [], "first-check")
+        self.assertEqual(first, [
+            {"url": urls[1], "accessStatus": "http_429", "checkedAt": "first-check"},
+        ])
+        self.assertEqual(blocked_sources(urls, {urls[0]: observed[urls[0]]}, first, "deferred"), first)
+        self.assertEqual(blocked_sources(urls, {urls[1]: {"access_status": "ok"}}, first, "recovered"), [])
+        self.assertEqual(blocked_sources(urls[:1], {}, first, "unbound"), [])
+
     def test_changed_or_expired_source_removes_previous_certificate(self):
         for target, previous in [
             (self.target(sha256="b" * 64), self.certified()),

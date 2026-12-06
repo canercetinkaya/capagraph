@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-03T10:21:06.387867+00:00",
   "activeProvider": "google_gemini_flash_lite_latest",
-  "totalVerifiedFacts": 1251,
+  "totalVerifiedFacts": 1266,
   "newlyPromotedInLastRun": 102,
   "sourceChecks": {
     "https://slack.com/pricing": {
@@ -9540,6 +9540,18 @@
       "verificationMethod": "source-rule"
     },
     {
+      "productId": "atlassian-confluence-jira",
+      "vendorSlug": "atlassian",
+      "capabilityNodeId": "collaboration_meetings.content_storage.realtime_office_coauthoring",
+      "supportLevel": "partial",
+      "factSummaryTr": "Confluence Live Docs aynı belgeyi eş zamanlı düzenletir. Kanıt Confluence belgelerini kapsar.",
+      "factSummaryEn": "Confluence Live Docs supports simultaneous editing in its own document format.",
+      "officialSourceUrl": "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/",
+      "sourceSha256": "eee025979d26ea5965857a87265d6601e61c3c71c684c3e20fb3ed38dfeecb92",
+      "verifiedAt": "2026-12-03T16:10:51.771540+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
       "productId": "avepoint-cloud-backup",
       "vendorSlug": "avepoint",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
@@ -18278,6 +18290,54 @@
     {
       "productId": "netskope-one-sse",
       "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.cloud_dlp.adaptive_policy_scopes",
+      "supportLevel": "full",
+      "factSummaryTr": "Netskope One DLP On Demand politikaları kullanıcı, grup ve organizasyon birimine göre kapsam belirleyebilir.",
+      "factSummaryEn": "Netskope One DLP On Demand can scope enforcement to users, groups and organizational units.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.cloud_dlp.cloud_ocr_inspection",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One DLP On Demand, OCR içeren mevcut DLP profillerini yeniden kullanabilir.",
+      "factSummaryEn": "The Netskope One DLP On Demand service can reuse existing DLP profiles that include OCR.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.cloud_dlp.document_fingerprinting",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One DLP On Demand, parmak izi tanımlı mevcut DLP profillerini yeniden kullanabilir.",
+      "factSummaryEn": "The Netskope One DLP On Demand service can reuse existing DLP profiles that include fingerprinting.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.cloud_dlp.exact_data_match_edm",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One DLP On Demand, EDM özellikli mevcut DLP profillerini yeniden kullanabilir.",
+      "factSummaryEn": "The Netskope One DLP On Demand service can reuse existing DLP profiles that include Exact Data Match.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
       "capabilityNodeId": "data_security.cloud_dlp.teams_chat_channel_dlp",
       "supportLevel": "related",
       "factSummaryTr": "Netskope, Teams için uygulama örneği üzerinden API tabanlı veri taraması belgeliyor. Bu belge gönderim öncesi engellemeyi doğrulamıyor.",
@@ -18290,6 +18350,42 @@
     {
       "productId": "netskope-one-sse",
       "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.cloud_dlp.trainable_classifiers",
+      "supportLevel": "related",
+      "factSummaryTr": "Netskope One DLP On Demand, mevcut profillerdeki dosya sınıflandırıcılarını kullanır. Belge model eğitimi göstermiyor.",
+      "factSummaryEn": "Netskope One DLP On Demand can use existing file classifiers. This evidence does not establish classifier training.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.endpoint_dlp.jit_user_justification",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One DLP, ihlal sırasında kullanıcıya yönlendirme gösterir. Bu belge gerekçeli istisna kaydını doğrulamıyor.",
+      "factSummaryEn": "Netskope One DLP provides user coaching. This evidence establishes the notification, without confirming audited overrides.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.endpoint_dlp.network_share_copy_block",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One Endpoint DLP, ağ paylaşımlarına aktarılan içeriği Endpoint DLP modülünde denetler.",
+      "factSummaryEn": "Netskope One controls content transfers to network shares through its Endpoint DLP module.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
       "capabilityNodeId": "data_security.endpoint_dlp.printer_clipboard_block",
       "supportLevel": "partial",
       "factSummaryTr": "Netskope Endpoint DLP, yazıcı erişimini ve yazdırılan içeriği denetler. Bu kaynak pano ve ekran görüntüsü engellemeyi doğrulamaz.",
@@ -18297,6 +18393,18 @@
       "officialSourceUrl": "https://docs.netskope.com/en/epdlpcontrol",
       "sourceSha256": "51b423ae8548b8190dbe43a9e8bba5acf29a64157b2de499a2c8d9708f75fcec",
       "verifiedAt": "2026-12-03T15:54:18.964109+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "netskope-one-sse",
+      "vendorSlug": "netskope",
+      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
+      "supportLevel": "partial",
+      "factSummaryTr": "Netskope One Endpoint DLP, USB erişimi ve aktarımı için cihaz ve içerik politikalarını destekler.",
+      "factSummaryEn": "Netskope One Endpoint DLP supports device and content policies for USB access and transfers.",
+      "officialSourceUrl": "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf",
+      "sourceSha256": "f88294d840b5791efeb02c3eaa2f576329f55ceb34ca3a1c5a934d822ff10a81",
+      "verifiedAt": "2026-12-03T16:10:44.568522+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -19186,6 +19294,18 @@
       "sourceSha256": "64c79a63c8058789bd9dfcb3fdbf5f373d4e8b6cf62f0b8f16ca3b55df5ac409",
       "verifiedAt": "2026-12-03T10:17:31.881042+00:00",
       "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "okta-zscaler-stack",
+      "vendorSlug": "okta-zscaler",
+      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
+      "supportLevel": "partial",
+      "factSummaryTr": "Zscaler Zero Trust Browser, ajan gerektirmeyen ve bulutta çalışan izole tarayıcı oturumları sağlar.",
+      "factSummaryEn": "The Zscaler Zero Trust Browser component provides agentless, cloud-rendered isolated browsing sessions.",
+      "officialSourceUrl": "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf",
+      "sourceSha256": "00551c95674b50ed64e8981b99945597443e1e61dd286a74ab110922ae75bfeb",
+      "verifiedAt": "2026-12-03T16:10:54.944600+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "okta-zscaler-stack",
@@ -21386,6 +21506,18 @@
     {
       "productId": "safetica-dlp",
       "vendorSlug": "safetica",
+      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
+      "supportLevel": "partial",
+      "factSummaryTr": "Safetica veri politikaları çıkarılabilir depolamaya dosya aktarımını engelleyebilir. İşletim sistemi kapsamı ayrıca doğrulanır.",
+      "factSummaryEn": "Safetica data policies can block transfers to removable storage. This guide does not establish OS parity.",
+      "officialSourceUrl": "https://support.safetica.com/en/knowledge-base/create-data-policies",
+      "sourceSha256": "ebb29e5a022e90de34024754c19a9f5c075302765fea455fd805aa9cc2577057",
+      "verifiedAt": "2026-12-03T16:11:44.661110+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "safetica-dlp",
+      "vendorSlug": "safetica",
       "capabilityNodeId": "data_security.insider_risk_dspm.adaptive_protection_dlp",
       "supportLevel": "full",
       "factSummaryTr": "Safetica Intelligent Data Security (DLP & Insider Risk), Insider Risk Management bütünleştirmesiyle veri korumasını kullanıcı ve etkinlik bağlamıyla birleştirerek risk odaklı uyarlamalı koruma sağlar.",
@@ -22256,7 +22388,7 @@
       "factSummaryEn": "Symantec DLP 26.1 includes Form Recognition to detect sensitive data in structured enterprise forms.",
       "officialSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       "sourceSha256": "15c2803d56087d9d5cf3a5e1ee0a78fcb78d14ecfa00759e56c1a4da77742909",
-      "verifiedAt": "2026-12-03T10:12:22.630193+00:00",
+      "verifiedAt": "2026-12-03T16:10:48.323928+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -22268,7 +22400,7 @@
       "factSummaryEn": "Symantec DLP 26.1 provides inline cloud email DLP through Data Loss Prevention Cloud Prevent for Microsoft Office 365.",
       "officialSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       "sourceSha256": "15c2803d56087d9d5cf3a5e1ee0a78fcb78d14ecfa00759e56c1a4da77742909",
-      "verifiedAt": "2026-12-03T10:12:22.630193+00:00",
+      "verifiedAt": "2026-12-03T16:10:48.323928+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -22304,7 +22436,7 @@
       "factSummaryEn": "Symantec DLP 26.1 enforces endpoint prevention with agent-based Structured Data Identifier (SDI) detection without indexing.",
       "officialSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       "sourceSha256": "15c2803d56087d9d5cf3a5e1ee0a78fcb78d14ecfa00759e56c1a4da77742909",
-      "verifiedAt": "2026-12-03T10:12:22.630193+00:00",
+      "verifiedAt": "2026-12-03T16:10:48.323928+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -22316,7 +22448,7 @@
       "factSummaryEn": "Symantec DLP 26.1 supports ICAP proxy and web network inspection via Cloud Detection Service for ICAP and Network Prevent for Web.",
       "officialSourceUrl": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
       "sourceSha256": "15c2803d56087d9d5cf3a5e1ee0a78fcb78d14ecfa00759e56c1a4da77742909",
-      "verifiedAt": "2026-12-03T10:12:22.630193+00:00",
+      "verifiedAt": "2026-12-03T16:10:48.323928+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -22328,7 +22460,7 @@
       "factSummaryEn": "Tableau Cloud+ supports interactive analytics publishing with role-based Creators/Explorers/Viewers or Capacity-based Viewer Blocks.",
       "officialSourceUrl": "https://help.tableau.com/current/online/en-us/to_tab_cloud_plus_features.htm",
       "sourceSha256": "6a6d27256931c89c594d25ac79be17ab81c27302b7ed931b926801e2f4d4554c",
-      "verifiedAt": "2026-12-03T10:12:13.666325+00:00",
+      "verifiedAt": "2026-12-03T16:10:52.342513+00:00",
       "verificationMethod": "source-rule"
     },
     {
@@ -22402,6 +22534,18 @@
       "sourceSha256": "f9caa16347e7d7a11b5cdefe035d7b9e8cb777516460a74d25c77f831fc77f63",
       "verifiedAt": "2026-12-03T10:19:01.901431+00:00",
       "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "tableau-cloud",
+      "vendorSlug": "tableau",
+      "capabilityNodeId": "bi_lowcode_automation.enterprise_bi.semantic_rls_governance",
+      "supportLevel": "partial",
+      "factSummaryTr": "Tableau Cloud, sanal bağlantıların veri ilkeleriyle satır bazlı erişim uygulayabilir. Belgelenen kapsam RLS’dir.",
+      "factSummaryEn": "Tableau Cloud can enforce row-level access through data policies on virtual connections. The source establishes RLS.",
+      "officialSourceUrl": "https://help.tableau.com/current/server/en-us/rls_options_overview.htm",
+      "sourceSha256": "27d2086c67da69b4be2a9d5966ac42b5d5579bd7af949fb96cd22c5d0175c134",
+      "verifiedAt": "2026-12-03T16:11:45.543088+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "teamviewer-tensor",
@@ -22802,6 +22946,18 @@
     {
       "productId": "trellix-endpoint-edr",
       "vendorSlug": "trellix",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "supportLevel": "full",
+      "factSummaryTr": "Trellix EDR Real-time Search, uç nokta incelemesi ve tehdit avcılığı için EDR QL sorgularını çalıştırır.",
+      "factSummaryEn": "Trellix EDR Real-time Search runs EDR QL queries for endpoint investigation and threat hunting.",
+      "officialSourceUrl": "https://docs.trellix.com/v1/docs/run-the-real-time-search-query-for-investigation-and-threat-hunting-1",
+      "sourceSha256": "b835df5e4621df460d67a19b538cc592dee93385025b0a272fb3fdf78a443f5b",
+      "verifiedAt": "2026-12-03T16:10:48.686779+00:00",
+      "verificationMethod": "source-rule"
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "vendorSlug": "trellix",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.automated_investigation_air",
       "supportLevel": "full",
       "factSummaryTr": "Trellix Endpoint Security (HX) xAgent, otomatik triyaj paketlerinin oluşturulmasını başlatan otomatik bir inceleme işlevi sağlar.",
@@ -22822,6 +22978,18 @@
       "sourceSha256": "890777fbe02f64cc3bede0d354f9eb3f0d624327c1ac98acbab0c237727c424d",
       "verifiedAt": "2026-12-03T10:19:26.666047+00:00",
       "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "vendorSlug": "trellix",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "supportLevel": "partial",
+      "factSummaryTr": "Trellix EDR with Forensics 50.3, Windows, Linux ve macOS cihazlarını yönetim bağlantısını koruyarak izole eder.",
+      "factSummaryEn": "Trellix EDR with Forensics client 50.3 isolates Windows, Linux and macOS while preserving administrative connectivity.",
+      "officialSourceUrl": "https://docs.trellix.com/docs/unified-quarantine-and-containment-in-edrf",
+      "sourceSha256": "ff313463a61fd4124e0eb2283ce4788a3b1f625c5e3b7bff96697d99eabf8fb1",
+      "verifiedAt": "2026-12-03T16:10:48.294726+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "trellix-endpoint-edr",
@@ -23086,6 +23254,18 @@
       "sourceSha256": "85d1648a19c4c2ab4c493f3d3c8155ae6f24a0e0b222f831a69a54172104d6ea",
       "verifiedAt": "2026-12-03T10:19:49.098431+00:00",
       "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "vendorSlug": "trendmicro",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "supportLevel": "partial",
+      "factSummaryTr": "TrendAI Vision One, kayıtlı Cloud One Workload Security ajanlarında ağ izolasyonu sağlar. Asgari ajan sürümü işletim sistemine bağlıdır.",
+      "factSummaryEn": "TrendAI Vision One network isolation is documented for registered Cloud One Workload Security agents, with OS-specific minimum versions.",
+      "officialSourceUrl": "https://docs.trendmicro.com/en-us/documentation/article/trend-micro-cloud-one-workload-security-network-isolation",
+      "sourceSha256": "baf941db15ea12384a5905420b349515e1de32a1e35aadf66af721cd0859052d",
+      "verifiedAt": "2026-12-03T16:10:45.445422+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "trendmicro-vision-one-edr",

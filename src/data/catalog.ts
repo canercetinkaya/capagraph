@@ -1345,7 +1345,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "CrowdStrike korunacaksa M365 E5/E7 almak yerine M365 E3 + sadece ihtiyaç duyulan eklentiler (ör. Purview Suite) seçilmeli; CrowdStrike sözleşmesi biterse E5 konsolidasyonu değerlendirilmelidir.",
       en: "If retaining CrowdStrike, avoid E5/E7 Defender overlap via modular E3 + Purview Suite; alternatively evaluate E5 consolidation at Falcon renewal.",
     },
-    officialUrl: "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+    officialUrl: "https://developer.crowdstrike.com/api-reference/collections/real-time-response/",
     lastVerified: "2026-11-24",
     capabilities: {
       "sec-edr-xdr": {
@@ -1517,7 +1517,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 lisanslarındaki kullanıcı başı 1 TB – 5 TB OneDrive + SharePoint depolaması standart departmanlarda Dropbox (~$18/u) maliyetini ikame eder.",
       en: "Bundled 1 TB–5 TB OneDrive & SharePoint storage in M365 plans directly replaces standalone file-sync subscriptions for general staff.",
     },
-    officialUrl: "https://www.dropbox.com/business",
+    officialUrl: "https://help.dropbox.com/account-access/enterprise-console",
     lastVerified: "2026-11-24",
     capabilities: {
       "core-exchange-mailbox": {
@@ -1612,7 +1612,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Standart Windows ve iOS/Android ofis cihazlarında M365 E3/BP/F3 içindeki Intune P1 ile doğrudan örtüşür; ancak özel depo el terminalleri (rugged Android) varsa geçiş öncesi test edilmelidir.",
       en: "Overlaps bundled Intune P1 for corporate Windows/mobile fleets; verify rugged warehouse handheld requirements before migrating.",
     },
-    officialUrl: "https://developer.omnissa.com/ws1-sdk-for-android/guides/MobileApplicationManagement.pdf",
+    officialUrl: "https://developer.omnissa.com/workspace-one-uem-apis/",
     lastVerified: "2026-11-27",
     capabilities: {
       "core-intune-mdm": {
@@ -1649,7 +1649,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "STRATEJİK ENTEGRASYON: M365 paketleri gelişmiş PDF düzenleme ve küresel nitelikli e-imza zarfları içermez; Adobe Acrobat masaüstünde Purview MPIP şifreli etiketleri yerel olarak destekler.",
       en: "STRATEGIC INTEGRATION: M365 excludes pro PDF redaction and global eSignature envelopes; Adobe natively honors Purview MPIP labels.",
     },
-    officialUrl: "https://www.adobe.com/acrobat/business/integrations/microsoft-office-365.html",
+    officialUrl: "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/webhookapis",
     lastVerified: "2026-11-24",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -1736,7 +1736,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 içi bulut, Teams ve uç nokta DLP ihtiyaçları Purview Suite ile tek konsolda birleştirilebilir; ancak donanımsal ağ ICAP/Proxy politikaları geçiş öncesi incelenmelidir.",
       en: "M365 cloud, Teams, and endpoint DLP consolidate into Purview Suite, while legacy network ICAP/Proxy dependencies require review.",
     },
-    officialUrl: "https://www.forcepoint.com/product/dlp-data-loss-prevention",
+    officialUrl: "https://help.forcepoint.com/F1E/en-us/v26/ep_install/89395BD2-33B4-438D-A1F1-D3DD25F6BD30.html",
     lastVerified: "2026-11-24",
     capabilities: {
       "dlp-teams-endpoint": {
@@ -1905,7 +1905,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Netskope harici SaaS ve genel GenAI trafiğinde derin CASB/DLP sağlar; M365 Copilot içindeki Graph duyarlılık etiketleri için Purview MPIP ile entegre çalıştırılır.",
       en: "Netskope excels at multi-SaaS inline CASB/DLP, while Purview MPIP governs internal M365 Graph & Copilot label inheritance.",
     },
-    officialUrl: "https://www.netskope.com/products/security-service-edge",
+    officialUrl: "https://docs.netskope.com/en/real-time-protection",
     lastVerified: "2026-11-24",
     capabilities: {
       "iam-ztna-sse-governance": {
@@ -1979,7 +1979,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Entra ID P2 PIM yalnızca bulut/Entra rollerinde tam zamanında (JIT) yetki verir; sunucu/SSH/veritabanı parola kasası ve oturum kaydı için CyberArk yerel boşluğu doldurur.",
       en: "Entra PIM covers Entra/Azure RBAC JIT roles, NOT SSH/RDP server password vaulting or session recording—CyberArk fills this native gap.",
     },
-    officialUrl: "https://www.cyberark.com/products/privileged-access-manager/",
+    officialUrl: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000001ZTbCAM&lang=en_US",
     lastVerified: "2026-11-27",
     capabilities: {
       "iam-ztna-sse-governance": {
@@ -2190,7 +2190,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Genel kurumsal dokümanlarda SharePoint/Loop kullanılsa da yazılım ekiplerinde Jira/Confluence standarttır; M365 Copilot Graph Connector ve Entra ID SSO ile entegre korunması önerilir.",
       en: "Coexists with Teams & SharePoint in engineering orgs via official M365 Copilot Graph Connectors and Entra ID SSO.",
     },
-    officialUrl: "https://www.atlassian.com/trust/security/security-practices",
+    officialUrl: "https://support.atlassian.com/confluence-cloud/docs/create-and-collaborate-in-real-time-with-live-docs/",
     lastVerified: "2026-11-24",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2256,7 +2256,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Her M365 E3/E5/BP kullanıcısına zaten 1–5 TB OneDrive ve SharePoint depolama verilir; özel regülasyon iş akışı yoksa Box dosyalarını SharePoint/OneDrive'a taşımak ciddi tasarruf sağlar.",
       en: "M365 plans bundle 1–5 TB OneDrive and SharePoint per user; migrating standard file shares from Box eliminates duplicate cloud storage spend.",
     },
-    officialUrl: "https://support.box.com/hc/en-us/articles/36705044805267-Introducing-the-Box-Enterprise-Advanced-Plan",
+    officialUrl: "https://support.box.com/hc/en-us/articles/360043695714-Admin-Console-Guide",
     lastVerified: "2026-11-25",
     capabilities: {
       "core-exchange-mailbox": {
@@ -2293,7 +2293,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Microsoft Loop ve SharePoint sayfaları temel ekip wiki ihtiyacını M365 içinde ücretsiz karşılar; ürün ekipleri Notion'u koruyorsa Entra ID SAML SSO ile entegre edilir.",
       en: "Microsoft Loop and SharePoint cover internal team wikis at $0 extra; product teams keeping Notion integrate via Entra ID SAML SSO.",
     },
-    officialUrl: "https://www.notion.com/pricing",
+    officialUrl: "https://www.notion.com/help/organization-level-controls",
     lastVerified: "2026-11-25",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2322,7 +2322,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Genel kullanıcılar için M365 içindeki Microsoft Whiteboard yeterlidir; sadece Ar-Ge/UX ekiplerinde Miro korunup geri kalan koltuklar Microsoft Whiteboard'a sadeleştirilmelidir.",
       en: "Standard users can rely on bundled Microsoft Whiteboard while retaining Miro seats selectively for UX and engineering teams.",
     },
-    officialUrl: "https://miro.com/pricing/",
+    officialUrl: "https://help.miro.com/hc/en-us/articles/35405180333202-Talktrack",
     lastVerified: "2026-11-25",
     capabilities: {
       "collab-chat-meetings-webinars": {
@@ -2380,7 +2380,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5 alan kurumlarda Teams Phone PBX lisansı zaten ücretsiz gelir; ayrı bir 8x8 uygulama arayüzü yerine sadece PSTN operatör dakika paketi (Operator Connect) bırakılarak konsolide edilir.",
       en: "M365 E5 already bundles Teams Phone Standard; consolidate standalone 8x8 UC apps onto native Teams Phone.",
     },
-    officialUrl: "https://cdn.8x8.com/files/mfagl40e/production/a9eb57be8f58d1e472876f40a4a3b069b7af1053.pdf",
+    officialUrl: "https://help.8x8.com/documentation/docs/set-up-your-voice-for-teams-service",
     lastVerified: "2026-11-27",
     capabilities: {
       "voice-cloud-pbx": {
@@ -2657,7 +2657,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Basit görev panoları kullanan ekipler M365 içindeki ücretsiz Microsoft Planner + Loop'a geçirilebilir; karmaşık portföy otomasyonu kullanan birimler Teams + Entra SSO entegrasyonuyla korunabilir.",
       en: "Casual task users can consolidate onto bundled Microsoft Planner, retaining Asana licenses only for complex cross-org portfolio teams.",
     },
-    officialUrl: "https://asana.com/pricing",
+    officialUrl: "https://developers.asana.com/reference/getauditlogevents",
     lastVerified: "2026-11-25",
     capabilities: {
       "bi-enterprise-analytics": {
@@ -2789,7 +2789,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E5 veya Purview Suite kullanan kurumlar uç nokta, Exchange, SharePoint, Teams ve Copilot DLP'yi Microsoft Purview'a taşıyarak yüksek Symantec yenileme maliyetlerini düşürebilir (yalnızca donanım SPAN ağ DLP gerekiyorsa dikkat edilmelidir).",
       en: "Organizations on M365 E5/Purview Suite can migrate Endpoint, Cloud, Teams, and Copilot DLP off Symantec, watching out only for legacy hardware SPAN/ICAP network taps.",
     },
-    officialUrl: "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
+    officialUrl: "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/Symantec-Data-Loss-Prevention-26-1-Available/37427",
     lastVerified: "2026-11-25",
     capabilities: {
       "dlp-teams-endpoint": {
@@ -2834,7 +2834,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Standart ofis çalışanlarında Purview Endpoint DLP yeterlidir; ancak ağır Linux Ar-Ge iş istasyonlarında içerik bazlı DLP zorunluysa Digital Guardian o alt grupta korunabilir.",
       en: "Standard Windows/macOS knowledge workers consolidate onto Purview Suite, while specialized Linux CAD workstations may retain Digital Guardian.",
     },
-    officialUrl: "https://static.fortra.com/digital-guardian/pdfs/datasheets/fta-dgsc-fortra-data-protection-ds.pdf",
+    officialUrl: "https://static.fortra.com/digital-guardian/pdfs/brochure/fta-dg-br.pdf",
     lastVerified: "2026-11-27",
     capabilities: {
       "dlp-teams-endpoint": {
@@ -2929,7 +2929,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 Business Premium (300 koltuk) ve M365 E5 / Defender Suite içinde Windows çekirdeğine gömülü Defender for Endpoint EDR zaten gelir; çift ajan ve çift lisans maliyeti sadeleştirilebilir.",
       en: "M365 Business Premium and E5 / Defender Suite include OS-native Defender for Endpoint EDR, enabling single-agent consolidation.",
     },
-    officialUrl: "https://www.kaspersky.com/Next",
+    officialUrl: "https://www.kaspersky.com/next-edr-optimum",
     lastVerified: "2026-11-25",
     capabilities: {
       "sec-edr-xdr": {
@@ -3045,7 +3045,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Check Point Infinity anlaşması korunacaksa M365 E3 modüler pakette kalınır; yenileme döneminde ise Microsoft Defender XDR'a geçişle tek konsol avantajı kazanılır.",
       en: "Avoid paying for both Check Point Harmony and M365 Defender Suite; choose either modular E3 + Harmony or consolidated M365 E5.",
     },
-    officialUrl: "https://www.checkpoint.com/harmony/endpoint-security/",
+    officialUrl: "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/Important_Information/Revision%20History.html",
     lastVerified: "2026-11-25",
     capabilities: {
       "sec-edr-xdr": {
@@ -3346,7 +3346,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Hızlı kurulumlu uç nokta DLP ve içeriden tehdit denetimi sunar; M365 E5/Purview Suite geçişinde çift lisans çakışması değerlendirilmelidir.",
       en: "Provides fast-deployment endpoint DLP and insider risk visibility; evaluate consolidation overlap when adopting M365 E5 or Purview Suite.",
     },
-    officialUrl: "https://safetica.com/solutions/data-loss-prevention",
+    officialUrl: "https://support.safetica.com/en/knowledge-base/create-data-policies",
     lastVerified: "2026-12-01",
     capabilities: {
       "dlp-teams-endpoint": {
@@ -3470,7 +3470,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "MX kaydı değiştirmeden API üzerinden teslimat öncesi kimlik avı ve Teams/OneDrive taraması yapar; M365 E5 Defender for Office 365 P2 ile doğrudan rekabet eder.",
       en: "Prevents phishing before the inbox via inline M365 API without MX changes; directly overlaps Defender for Office 365 P2.",
     },
-    officialUrl: "https://aws.amazon.com/marketplace/pp/prodview-5v23pwcdewapi",
+    officialUrl: "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/dlp-policy-outgoing-emails-part2/dlp-workflows-for-outgoing-emails.html",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-email-phish-sandbox": {
@@ -3528,7 +3528,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "TrendAI Vision One uç nokta koruması aktifse M365 E5 içindeki Defender for Endpoint P2 ile doğrudan bütçe çakışması yaratır.",
       en: "Directly overlaps Defender for Endpoint P2 inside M365 E5/E7 when retained across enterprise endpoints.",
     },
-    officialUrl: "https://www.trendmicro.com/en_us/business/products/detection-response/xdr.html",
+    officialUrl: "https://docs.trendmicro.com/en-us/documentation/article/trend-micro-cloud-one-workload-security-network-isolation",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-edr-xdr": {
@@ -3586,7 +3586,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Trellix ENS/EDR yenileme dönemlerinde M365 E5 Defender for Endpoint P2 konsolidasyonu yüksek lisans tasarrufu sağlar.",
       en: "Prime consolidation target for Defender for Endpoint P2 during M365 E5/E7 enterprise renewals.",
     },
-    officialUrl: "https://docs.trellix.com/endpoint-security",
+    officialUrl: "https://docs.trellix.com/docs/endpoint-detection-and-response-edr",
     lastVerified: "2026-12-01",
     capabilities: {
       "sec-edr-xdr": {
@@ -3615,7 +3615,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "Prisma Access yatırımı süren kurumlarda M365 E7 içindeki Entra Suite (Global Secure Access) ile ağ erişimi tarafında çakışma oluşur; modüler E3/E5 kurgusu önerilir.",
       en: "Overlaps Microsoft Entra Global Secure Access (SSE/ZTNA) bundled in M365 E7; pair with modular E3/E5 when retaining Prisma Access.",
     },
-    officialUrl: "https://www.paloaltonetworks.com/sase/access",
+    officialUrl: "https://docs.paloaltonetworks.com/prisma-access/administration/prisma-access-overview",
     lastVerified: "2026-12-01",
     capabilities: {
       "iam-ztna-sse-governance": {
