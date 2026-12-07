@@ -20,13 +20,37 @@ import {
 import { promises as fs } from "fs";
 import path from "path";
 
+const SUPPORTED_PROTOCOL_VERSIONS = [
+  "2025-11-25",
+  "2025-06-18",
+  "2025-03-26",
+] as const;
+
 const MCP_SERVER_INFO = {
   name: "capagraph-mcp-server",
-  version: "1.3.0",
-  protocolVersion: "2025-03-26",
+  version: "8.0.0",
+  protocolVersion: "2025-11-25",
   description:
     "Capagraph (capagraph.com) — Independent enterprise capability graph, MILP integer license solver, neuro-symbolic advisor, and Microsoft Graph subscribedSkus audit MCP server.",
 };
+
+const MCP_CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers":
+    "Content-Type, Accept, Authorization, Mcp-Session-Id, MCP-Protocol-Version",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id, MCP-Protocol-Version",
+};
+
+function mcpJson(body: unknown, init?: { status?: number; headers?: Record<string, string> }) {
+  return NextResponse.json(body, {
+    status: init?.status ?? 200,
+    headers: {
+      ...MCP_CORS_HEADERS,
+      ...(init?.headers ?? {}),
+    },
+  });
+}
 
 const MCP_TOOLS = [
   {
@@ -125,8 +149,16 @@ const MCP_TOOLS = [
   },
 ];
 
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: MCP_CORS_HEADERS });
+}
+
+export async function DELETE() {
+  return new NextResponse(null, { status: 204, headers: MCP_CORS_HEADERS });
+}
+
 export async function GET() {
-  return NextResponse.json({
+  return mcpJson({
     server: MCP_SERVER_INFO,
     transport: "Streamable HTTP JSON-RPC 2.0",
     tools: MCP_TOOLS,
@@ -137,7 +169,7 @@ export async function POST(request: NextRequest) {
   const clientIp = getClientIp(request);
   const ipLimit = checkRateLimit(`mcp:ip:${clientIp}`, 60, 5 * 60 * 1000);
   if (!ipLimit.allowed) {
-    return NextResponse.json(
+    return mcpJson(
       {
         jsonrpc: "2.0",
         id: null,
@@ -147,7 +179,7 @@ export async function POST(request: NextRequest) {
     );
   }
   if (isPayloadTooLarge(request, 262_144)) {
-    return NextResponse.json(
+    return mcpJson(
       {
         jsonrpc: "2.0",
         id: null,
@@ -159,24 +191,52 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { id = 1, method, params = {} } = body;
+    const { id, method, params = {} } = body;
+
+    // Streamable HTTP MCP notifications (no id) must return 202 Accepted with empty body
+    if (
+      typeof method === "string" &&
+      (method.startsWith("notifications/") || (id === undefined && method === "initialized"))
+    ) {
+      return new NextResponse(null, { status: 202, headers: MCP_CORS_HEADERS });
+    }
+
+    const rpcId = id ?? 1;
+
+    if (method === "ping") {
+      return mcpJson({ jsonrpc: "2.0", id: rpcId, result: {} });
+    }
 
     if (method === "initialize") {
-      return NextResponse.json({
-        jsonrpc: "2.0",
-        id,
-        result: {
-          protocolVersion: MCP_SERVER_INFO.protocolVersion,
-          serverInfo: MCP_SERVER_INFO,
-          capabilities: { tools: {} },
+      const requestedVersion =
+        typeof params?.protocolVersion === "string" ? params.protocolVersion : "";
+      const negotiatedVersion = (SUPPORTED_PROTOCOL_VERSIONS as readonly string[]).includes(
+        requestedVersion
+      )
+        ? requestedVersion
+        : MCP_SERVER_INFO.protocolVersion;
+
+      return mcpJson(
+        {
+          jsonrpc: "2.0",
+          id: rpcId,
+          result: {
+            protocolVersion: negotiatedVersion,
+            serverInfo: {
+              name: MCP_SERVER_INFO.name,
+              version: MCP_SERVER_INFO.version,
+            },
+            capabilities: { tools: { listChanged: false } },
+          },
         },
-      });
+        { headers: { "MCP-Protocol-Version": negotiatedVersion } }
+      );
     }
 
     if (method === "tools/list") {
-      return NextResponse.json({
+      return mcpJson({
         jsonrpc: "2.0",
-        id,
+        id: rpcId,
         result: { tools: MCP_TOOLS },
       });
     }
@@ -186,9 +246,9 @@ export async function POST(request: NextRequest) {
       const args = params?.arguments || {};
 
       if (toolName === "list_m365_2026_skus") {
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [{ type: "text", text: JSON.stringify(M365_SKUS, null, 2) }],
           },
@@ -198,9 +258,9 @@ export async function POST(request: NextRequest) {
       if (toolName === "compare_competitor_with_m365") {
         const comp = COMPETITOR_PRODUCTS.find((c) => c.id === args.competitorId);
         if (!comp) {
-          return NextResponse.json({
+          return mcpJson({
             jsonrpc: "2.0",
-            id,
+            id: rpcId,
             error: { code: -32602, message: `Unknown competitorId: ${args.competitorId}` },
           });
         }
@@ -228,9 +288,9 @@ export async function POST(request: NextRequest) {
             "",
         }));
 
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [
               {
@@ -267,9 +327,9 @@ export async function POST(request: NextRequest) {
           agreementMode: mode,
         });
 
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
           },
@@ -295,9 +355,9 @@ export async function POST(request: NextRequest) {
             : [],
         });
 
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [{ type: "text", text: JSON.stringify(milpOut, null, 2) }],
           },
@@ -307,9 +367,9 @@ export async function POST(request: NextRequest) {
       if (toolName === "ask_capagraph_advisor") {
         const prompt = String(args.prompt || "").trim();
         if (!prompt || prompt.length > 4000) {
-          return NextResponse.json({
+          return mcpJson({
             jsonrpc: "2.0",
-            id,
+            id: rpcId,
             error: {
               code: -32602,
               message: "Argument 'prompt' is required and must be <= 4000 characters",
@@ -320,9 +380,9 @@ export async function POST(request: NextRequest) {
           prompt,
           args.locale === "tr" ? "tr" : "en"
         );
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [{ type: "text", text: JSON.stringify(adv, null, 2) }],
           },
@@ -332,9 +392,9 @@ export async function POST(request: NextRequest) {
       if (toolName === "audit_graph_subscribed_skus") {
         const rawPayload = args.payload ?? SAMPLE_GRAPH_TENANTS[0].payload;
         if (typeof rawPayload === "string" && rawPayload.length > 262_144) {
-          return NextResponse.json({
+          return mcpJson({
             jsonrpc: "2.0",
-            id,
+            id: rpcId,
             error: { code: -32602, message: "Payload exceeds maximum size (256 KB)" },
           });
         }
@@ -352,29 +412,29 @@ export async function POST(request: NextRequest) {
           normalizedSkus,
           officialCatalog,
         });
-        return NextResponse.json({
+        return mcpJson({
           jsonrpc: "2.0",
-          id,
+          id: rpcId,
           result: {
             content: [{ type: "text", text: JSON.stringify(report, null, 2) }],
           },
         });
       }
 
-      return NextResponse.json({
+      return mcpJson({
         jsonrpc: "2.0",
-        id,
+        id: rpcId,
         error: { code: -32601, message: `Unknown tool: ${String(toolName).slice(0, 64)}` },
       });
     }
 
-    return NextResponse.json({
+    return mcpJson({
       jsonrpc: "2.0",
-      id,
+      id: rpcId,
       error: { code: -32601, message: `Unsupported JSON-RPC method: ${String(method).slice(0, 64)}` },
     });
   } catch {
-    return NextResponse.json(
+    return mcpJson(
       {
         jsonrpc: "2.0",
         id: null,
