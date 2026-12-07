@@ -179,8 +179,8 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
                 </h2>
                 <p className="panel-subtitle">
                   {locale === "tr"
-                    ? "GitHub Models (gpt-4o-mini, $0 ek maliyet) + Gemini / Azure OpenAI yönlendiricisi, birebir kaynak alıntı doğrulayıcı Critic kapısı ve kendi kendini doğrulayan 115 soruluk CI yayını."
-                    : "Powered by GitHub Models (gpt-4o-mini, $0 extra cost) + Gemini / Azure OpenAI router, literal source-quote Critic gate, and unattended auto-deploy."}
+                    ? "Çoklu sağlayıcılı yapay zekâ yönlendiricisi, birebir kaynak alıntı doğrulayıcı Critic kapısı ve kendi kendini doğrulayan 115 soruluk CI yayını."
+                    : "Powered by a multi-provider AI router, literal source-quote Critic gate, and unattended auto-deploy."}
                 </p>
               </div>
               <span className={`status-tag ${autoStatus.ledger.autoDeployApproved ? "full" : "partial"}`}>
@@ -201,8 +201,8 @@ export default function OfficialSyncAndMcpView({ locale, mode }: Props) {
                   {autoStatus.ledger.extractorCritic?.totalVerifiedFacts ?? 0}
                 </span>
                 <span className="kpi-note">
-                  {locale === "tr" ? "Aktif Sağlayıcı:" : "Active Provider:"}{" "}
-                  {autoStatus.ledger.extractorCritic?.activeProvider || "multi-provider"}
+                  {locale === "tr" ? "Doğrulama Motoru:" : "Verification Engine:"}{" "}
+                  {locale === "tr" ? "Çoklu Yapay Zekâ + Critic" : "Multi-Provider AI + Critic"}
                 </span>
               </div>
               <div className="kpi-box">

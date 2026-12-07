@@ -92,8 +92,8 @@ export default function LegalDocumentClient({ kind }: Props) {
               <li>
                 <strong>{isTr ? "Capagraph AI Rehber (Üretken Yapay Zekâ):" : "Capagraph AI Guide (Generative AI):"}</strong>{" "}
                 {isTr
-                  ? "Sohbet penceresine yazdığınız sorular yanıt üretmek için Google Gemini API’ye iletilir. Lütfen sohbet alanına gizli kurumsal veri veya kişisel veri (PII) girmeyin."
-                  : "Questions typed into the AI Guide are sent to the Google Gemini API to generate responses. Do not enter confidential business data or personal data (PII) into the chat."}
+                  ? "Sohbet penceresine yazdığınız sorular yanıt üretmek için harici üretken yapay zekâ API sağlayıcılarına iletilir. Lütfen sohbet alanına gizli kurumsal veri veya kişisel veri (PII) girmeyin."
+                  : "Questions typed into the AI Guide are sent to external generative AI API providers to generate responses. Do not enter confidential business data or personal data (PII) into the chat."}
               </li>
             </ul>
           </section>
@@ -104,8 +104,8 @@ export default function LegalDocumentClient({ kind }: Props) {
             </h2>
             <p className="rationale-text" style={{ marginTop: "0.45rem" }}>
               {isTr
-                ? "Altyapı servis sağlayıcılarımız: Microsoft Azure (Container Apps & PostgreSQL), Cloudflare (DNS/WAF/CDN), Microsoft Graph (e-posta gönderimi) ve Google Gemini API (yalnızca AI Rehber kullanıldığında). İletişim talepleri talebin kapanmasından itibaren en fazla 12 ay, bülten kayıtları abonelikten çıkılana kadar saklanır. Haklarınızı kullanmak veya verilerinizin silinmesini istemek için hello@capagraph.com adresine yazabilirsiniz."
-                : "Infrastructure sub-processors: Microsoft Azure (Container Apps & PostgreSQL), Cloudflare (DNS/WAF/CDN), Microsoft Graph (transactional mail), and Google Gemini API (only when using AI Guide). Contact inquiries are retained up to 12 months after resolution; newsletter emails until unsubscribed. To exercise access, correction, or deletion rights, contact hello@capagraph.com."}
+                ? "Altyapı servis sağlayıcılarımız: Microsoft Azure (Container Apps & PostgreSQL), Cloudflare (DNS/WAF/CDN), Microsoft Graph (e-posta gönderimi) ve üretken yapay zekâ API sağlayıcıları (yalnızca AI Rehber kullanıldığında). İletişim talepleri talebin kapanmasından itibaren en fazla 12 ay, bülten kayıtları abonelikten çıkılana kadar saklanır. Haklarınızı kullanmak veya verilerinizin silinmesini istemek için hello@capagraph.com adresine yazabilirsiniz."
+                : "Infrastructure sub-processors: Microsoft Azure (Container Apps & PostgreSQL), Cloudflare (DNS/WAF/CDN), Microsoft Graph (transactional mail), and generative AI API providers (only when using AI Guide). Contact inquiries are retained up to 12 months after resolution; newsletter emails until unsubscribed. To exercise access, correction, or deletion rights, contact hello@capagraph.com."}
             </p>
           </section>
 
@@ -163,8 +163,8 @@ export default function LegalDocumentClient({ kind }: Props) {
             </h2>
             <p className="rationale-text" style={{ marginTop: "0.45rem" }}>
               {isTr
-                ? "Capagraph AI Rehber üretken yapay zekâ (Google Gemini) kullanır ve çıktılarında hata bulunabilir; karar öncesi bağlantılı resmi kaynaklardan doğrulama yapılmalıdır. TimesFM tabanlı gelecek öngörüleri (P10/P50/P90) olasılıksal istatistiksel modellerdir; duyurulmamış üretici fiyat zamlarını veya ürün değişikliklerini garanti etmez."
-                : "Capagraph AI Guide uses generative AI (Google Gemini) and may produce errors; always verify against linked official sources before making purchasing decisions. TimesFM-based forecasts (P10/P50/P90) are probabilistic statistical models and do not guarantee unannounced vendor price changes or roadmap commitments."}
+                ? "Capagraph AI Rehber üretken yapay zekâ kullanır ve çıktılarında hata bulunabilir; karar öncesi bağlantılı resmi kaynaklardan doğrulama yapılmalıdır. Zaman serisi tabanlı gelecek öngörüleri (P10/P50/P90) olasılıksal istatistiksel modellerdir; duyurulmamış üretici fiyat zamlarını veya ürün değişikliklerini garanti etmez."
+                : "Capagraph AI Guide uses generative AI and may produce errors; always verify against linked official sources before making purchasing decisions. Time-series forecasts (P10/P50/P90) are probabilistic statistical models and do not guarantee unannounced vendor price changes or roadmap commitments."}
             </p>
           </section>
 

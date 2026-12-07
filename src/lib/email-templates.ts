@@ -442,8 +442,8 @@ export function buildDigestNewsletterEmail(opts: {
       <p style="margin:0;font-size:11px;line-height:1.5;color:#64748B;">
         ${
           isTr
-            ? "AI Şeffaflık Notu (EU AI Act m. 50): Bu yönetici özeti yalnızca Capagraph’ın doğruladığı resmî dokümanlardan Gemini AI ile derlenmiştir; tüm bağlantılar doğrudan resmî yayıncı kaynaklarına gider."
-            : "AI Transparency Notice (EU AI Act Art. 50): This executive brief was summarized with Gemini AI strictly from Capagraph-verified official sources; all links resolve directly to official publisher documentation."
+            ? "AI Şeffaflık Notu (EU AI Act m. 50): Bu yönetici özeti yalnızca Capagraph’ın doğruladığı resmî dokümanlardan yapay zekâ ile derlenmiştir; tüm bağlantılar doğrudan resmî yayıncı kaynaklarına gider."
+            : "AI Transparency Notice (EU AI Act Art. 50): This executive brief was summarized with generative AI strictly from Capagraph-verified official sources; all links resolve directly to official publisher documentation."
         }
       </p>
     `;

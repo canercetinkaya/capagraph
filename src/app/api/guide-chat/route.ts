@@ -128,7 +128,7 @@ interface GuideLink {
   href: string;
 }
 
-// Build a compact, complete catalog index (~3.5k tokens) once in memory so Gemini 2.5 Flash
+// Build a compact, complete catalog index (~3.5k tokens) once in memory so the AI Guide
 // has 100% visibility into ALL 80 products, 10 category hubs, 15 capabilities, and M365 SKUs.
 let cachedFullCatalogIndex: string | null = null;
 
@@ -622,12 +622,10 @@ export async function POST(req: NextRequest) {
         limit: MAX_QUERIES_PER_DAY,
         used: nextUsed,
         remaining: Math.max(0, MAX_QUERIES_PER_DAY - nextUsed),
-        source: aiReply.provider,
-        model: aiReply.model,
+        source: "ai",
         aiDisclosure: {
           isAiGenerated: true,
-          provider: aiReply.provider,
-          model: aiReply.model,
+          provider: "capagraph-ai",
           standard: "EU-AI-Act-Art-50",
           nonBinding: true,
         },
@@ -635,7 +633,7 @@ export async function POST(req: NextRequest) {
       {
         headers: {
           "X-AI-Generated": "true",
-          "X-AI-Provider": aiReply.provider,
+          "X-AI-Provider": "capagraph-ai",
         },
       }
     );

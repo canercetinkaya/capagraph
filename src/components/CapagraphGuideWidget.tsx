@@ -298,8 +298,8 @@ export default function CapagraphGuideWidget() {
                     }}
                   >
                     {isTr
-                      ? "Yapay Zekâ Bildirimi (EU AI Act m. 50): Bu asistan Google Gemini üretken yapay zekâsı ile çalışır. Yazdığınız sorular yanıt üretmek için harici API’ye iletilir; lütfen kişisel veri (PII) veya gizli kurumsal bilgi girmeyin. Yanıtlar bilgilendirme amaçlıdır ve bağlayıcı değildir."
-                      : "AI Disclosure (EU AI Act Art. 50): This assistant is powered by Google Gemini generative AI. Your prompts are transmitted externally to generate replies; do not enter personal data (PII) or confidential information. Responses are informational and non-binding."}
+                      ? "Yapay Zekâ Bildirimi (EU AI Act m. 50): Bu asistan üretken yapay zekâ (Capagraph AI) ile çalışır. Yazdığınız sorular yanıt üretmek için harici yapay zekâ API’sine iletilir; lütfen kişisel veri (PII) veya gizli kurumsal bilgi girmeyin. Yanıtlar bilgilendirme amaçlıdır ve bağlayıcı değildir."
+                      : "AI Disclosure (EU AI Act Art. 50): This assistant is powered by generative AI (Capagraph AI). Your prompts are transmitted externally to generate replies; do not enter personal data (PII) or confidential information. Responses are informational and non-binding."}
                   </p>
                 </div>
               ) : (
