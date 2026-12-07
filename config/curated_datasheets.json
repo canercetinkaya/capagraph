@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Curated publisher PDFs admitted after live robots.txt, text extraction and 12-month freshness checks.",
+  "description": "Curated publisher PDFs and official technical documentation pages admitted after live robots.txt, text extraction, and freshness checks.",
   "products": {
     "forcepoint-dlp": [
       "https://www.forcepoint.com/sites/default/files/2026-05/datasheet-fp-dlp-on-prem-en.pdf"
@@ -16,6 +16,34 @@
     ],
     "okta-zscaler-stack": [
       "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf"
+    ],
+    "adobe-acrobat-sign": [
+      "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/",
+      "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/apiusage",
+      "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/samples",
+      "https://developer.adobe.com/acrobat-sign/docs/overview/releasenotes/acrobatsignreleasenotes",
+      "https://developer.adobe.com/acrobat-sign/docs/overview/acrobat_sign_events/webhookeventsmegasign"
+    ],
+    "sentinelone-singularity": [
+      "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm"
+    ],
+    "miro-enterprise": [
+      "https://miro.com/features/security/",
+      "https://miro.com/enterprise/account-administration/",
+      "https://miro.com/products/enterprise-guard/",
+      "https://miro.com/features/"
+    ],
+    "genesys-cloud-cx": [
+      "https://help.genesys.cloud/articles/about-genesys-cloud-voice/",
+      "https://help.genesys.cloud/articles/about-byoc-cloud/",
+      "https://help.genesys.cloud/articles/about-recording/",
+      "https://help.genesys.cloud/articles/about-workforce-management/",
+      "https://help.genesys.cloud/articles/sip-diagnostics/",
+      "https://help.genesys.cloud/articles/webrtc-media-helper-overview/"
+    ],
+    "cohesity-dataprotect-m365": [
+      "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v168283334-173916348",
+      "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167349351-173916348"
     ]
   }
 }
