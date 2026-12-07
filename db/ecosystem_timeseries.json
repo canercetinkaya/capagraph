@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T17:14:30.417466+00:00",
-  "totalObservations": 3,
+  "updatedAt": "2026-12-07T13:50:39.740858+00:00",
+  "totalObservations": 4,
   "observations": [
     {
       "date": "2026-12-02",
@@ -80,6 +80,35 @@
         "watchlist_urls_total": 1649,
         "watchlist_urls_reachable": 1539,
         "watchlist_changes_detected": 56
+      },
+      "roadmapByWorkload": {
+        "copilot": 57,
+        "purview": 37,
+        "defender": 1,
+        "entra": 0,
+        "intune": 0,
+        "teams": 64
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "recordedAt": "2026-12-07T13:50:39.740150+00:00",
+      "metrics": {
+        "verified_facts_total": 1296,
+        "verified_facts_newly_promoted": 191,
+        "verified_products_count": 80,
+        "verified_support_full": 1090,
+        "verified_support_partial": 104,
+        "verified_support_none": 95,
+        "discovered_sources_total": 1186,
+        "discovered_products_covered": 75,
+        "roadmap_tracked_total": 2439,
+        "roadmap_in_development": 243,
+        "roadmap_rolling_out": 30,
+        "roadmap_launched": 72,
+        "watchlist_urls_total": 1567,
+        "watchlist_urls_reachable": 1346,
+        "watchlist_changes_detected": 180
       },
       "roadmapByWorkload": {
         "copilot": 57,
