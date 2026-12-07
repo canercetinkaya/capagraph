@@ -1,7 +1,32 @@
 {
-  "generatedAt": "2026-12-07T13:17:59.634494+00:00",
+  "generatedAt": "2026-12-07T19:13:06.971120+00:00",
   "totalRoadmapFeaturesTracked": 2439,
   "items": [
+    {
+      "id": 581987,
+      "title": "Dynamics 365 Customer Service: Trigger quality evaluations when a support case is resolved",
+      "description": "Quality evaluation plans can now run automatically when a support case is resolved. This helps organizations evaluate customer interactions at the right point in the service lifecycle, without relying only on scheduled or manual review processes. By triggering evaluations from the case resolution event, teams can reduce unnecessary re-eva",
+      "status": "Launched",
+      "gaDate": "October CY2026",
+      "modified": "2026-12-07",
+      "products": [
+        "Dynamics 365 Customer Service"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581987"
+    },
+    {
+      "id": 581993,
+      "title": "Dynamics 365 Contact Center: Sampling bulk records for quality evaluation equally by representatives",
+      "description": "Quality evaluaton allows quality managers to create bulk record samples with equal distribution across representatives. This helps ensure sampling is balanced and avoids over- or under-representing any individual representative in review sets. When generating a bulk sample via evaluation plans, the sampling process can distribute selected",
+      "status": "Launched",
+      "gaDate": "September CY2026",
+      "modified": "2026-12-07",
+      "products": [
+        "Dynamics 365 Contact Center",
+        "Dynamics 365 Customer Service"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581993"
+    },
     {
       "id": 570156,
       "title": "Work IQ: Introducing SharePoint Tool in Work IQ",
@@ -3072,31 +3097,6 @@
         "Dynamics 365 Customer Service"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581992"
-    },
-    {
-      "id": 581987,
-      "title": "Trigger quality evaluations when a support case is resolved",
-      "description": "Quality evaluation plans can now run automatically when a support case is resolved. This helps organizations evaluate customer interactions at the right point in the service lifecycle, without relying only on scheduled or manual review processes. By triggering evaluations from the case resolution event, teams can reduce unnecessary re-eva",
-      "status": "Launched",
-      "gaDate": "October CY2026",
-      "modified": "2026-11-21",
-      "products": [
-        "Dynamics 365 Customer Service"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581987"
-    },
-    {
-      "id": 581993,
-      "title": "Sampling bulk records for quality evaluation equally by representatives",
-      "description": "Quality evaluaton allows quality managers to create bulk record samples with equal distribution across representatives. This helps ensure sampling is balanced and avoids over- or under-representing any individual representative in review sets. When generating a bulk sample via evaluation plans, the sampling process can distribute selected",
-      "status": "Launched",
-      "gaDate": "September CY2026",
-      "modified": "2026-11-21",
-      "products": [
-        "Dynamics 365 Contact Center",
-        "Dynamics 365 Customer Service"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581993"
     },
     {
       "id": 566870,
