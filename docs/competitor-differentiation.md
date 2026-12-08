@@ -28,3 +28,10 @@ For each category, use customer prerequisites and source-access/coverage gaps to
 The public pilot is allowlisted to Veeam Data Cloud for Microsoft 365, Rubrik Microsoft 365 Backup, and Acronis Cyber Protect Cloud. Other categories and other Backup vendors stay off the public review during this release; their prepared evidence layer remains available for later rollout.
 
 In the Planner Decision Brief, users explicitly mark mandatory checks and enter observed Microsoft/incumbent results for restore fidelity, retention-window shortening, and backup deletion. Results are client state, not a claim of Capagraph test execution, and are included only in a user's deliberate Markdown export. No price, score, Share URL, email, or PDF behavior changes in this release. The decision stays pending on material untested criteria. If both options fail the same mandatory test, report an unmet requirement instead of recommending retention or migration. A coexistence candidate still needs its combined design validated.
+
+### Email Security / BEC pilot
+
+- Cohort: Proofpoint Core Email Protection and Mimecast Email Security against Microsoft Defender for Office 365. No EDR/XDR or Endpoint DLP cohort is enabled by this change.
+- Separate payloadless BEC / impersonation from click-time URL protection and post-delivery response. Use synthetic fixtures and capture the legitimate controls; avoid real recipients and live malicious links.
+- Record the actual gateway/MX or API deployment, policy, supported mail clients and package. Mimecast's service description limits click-time URL rewriting to MX deployments; this is not a claim that API mode does no URL inspection. A delivery-time verdict or rewritten URL alone is not click-time evidence.
+- Compare post-delivery action, recovery (when required) and audit evidence separately. Coverage and workflow equivalence are not implied by documenting a related feature. The decision does not cover continuity, archiving or non-Microsoft mailboxes unless these are separately validated.
