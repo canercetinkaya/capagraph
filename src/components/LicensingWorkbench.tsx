@@ -1422,6 +1422,7 @@ export default function LicensingWorkbench({
             <ExecutiveDecisionBriefPanel
               locale={locale}
               result={result}
+              competitorSelections={competitorSelections}
               requiredCapabilities={
                 requiredCapabilities.length > 0
                   ? requiredCapabilities

@@ -1,14 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { CAPABILITIES, Locale, M365_SKUS } from "@/data/catalog";
+import { CAPABILITIES, type CompetitorAction, Locale, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import type { OptimizationResult } from "@/lib/optimizer";
+import { MigrationReviewContent, microsoftFitLabels, migrationTitle } from "@/components/MigrationDifferences";
+import { getSelectedMigrationReviews } from "@/lib/migration-differences";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 
 interface Props {
   locale: Locale;
   result: OptimizationResult;
+  competitorSelections: Record<string, CompetitorAction>;
   requiredCapabilities: string[];
   dateStr: string;
   onClose: () => void;
@@ -17,6 +20,7 @@ interface Props {
 export default function ExecutiveDecisionBriefPanel({
   locale,
   result,
+  competitorSelections,
   requiredCapabilities,
   dateStr,
   onClose,
@@ -65,6 +69,8 @@ export default function ExecutiveDecisionBriefPanel({
       }
     }
   }
+
+  const migrationReviews = getSelectedMigrationReviews(competitorSelections);
 
   const bomLines = Array.from(bomMap.values());
   const selectedCapObjects = CAPABILITIES.filter((c) =>
@@ -153,6 +159,20 @@ export default function ExecutiveDecisionBriefPanel({
             f.action === "keep" ? "Korunuyor" : "M365'e Konsolide"
           }): ${f.partnerPitchBrief[locale]} (${f.officialUrl})`
         );
+      }
+    }
+
+    if (migrationReviews.length > 0) {
+      lines.push("", `## ${migrationTitle[locale]}`);
+      for (const { product, review } of migrationReviews) {
+        lines.push("", `### ${product.productName}`);
+        for (const item of review.cases) {
+          lines.push(`- **${item.title[locale]}**: ${item.vendorDetail[locale]} (${item.vendorUrl}) ${microsoftFitLabels[item.microsoftFit][locale]}: ${item.microsoftDetail[locale]} (${item.microsoftUrl}). PoC: ${item.test[locale]}`);
+        }
+        for (const item of review.documented) {
+          lines.push(`- **${item.title[locale]}**: ${item.detail[locale]} (${item.vendorUrl}). ${microsoftFitLabels.unverified[locale]}.`);
+        }
+        for (const item of review.checklist) lines.push(`- PoC: ${item[locale]}`);
       }
     }
 
@@ -390,6 +410,22 @@ export default function ExecutiveDecisionBriefPanel({
             : "Processed locally in your browser only — client/MSP headers are never sent to or stored on our servers."}
         </span>
       </div>
+
+      {migrationReviews.length > 0 && (
+        <section className="migration-review" aria-labelledby="brief-migration-differences">
+          <h3 id="brief-migration-differences">{migrationTitle[locale]}</h3>
+          {migrationReviews.map(({ product, action, review }) => (
+            <details className="migration-review-disclosure" key={product.id}>
+              <summary>
+                {product.productName} · {action === "keep"
+                  ? (locale === "tr" ? "Senaryoda koru" : "Keep in this scenario")
+                  : (locale === "tr" ? "Senaryoda geçiş adayı" : "Migration candidate in this scenario")}
+              </summary>
+              <MigrationReviewContent review={review} locale={locale} />
+            </details>
+          ))}
+        </section>
+      )}
 
       {/* 1. Official SKU Bill of Materials */}
       <div className="v3-matrix-scroll" style={{ marginBottom: "0.9rem" }}>
