@@ -15,7 +15,7 @@ load.extensions[".ts"] = (module, filename) => {
 };
 
 const { COMPETITOR_PRODUCTS, CATEGORY_LABELS } = load("../../src/data/catalog.ts");
-const { MIGRATION_CASES, MIGRATION_CHECKLIST } = load("../../src/data/migration-checklist.ts");
+const { DLP_PILOT_CHECKS, MIGRATION_CASES, MIGRATION_CHECKLIST } = load("../../src/data/migration-checklist.ts");
 const { getMigrationReview, getSelectedMigrationReviews, getPublishedMigrationReview } = load("../../src/lib/migration-differences.ts");
 const { getProductFeatureEvidence, isProductFeatureInScope } = load("../../src/lib/product-feature-evidence.ts");
 const { policies } = load("../../config/vendor_registry.json");
@@ -70,11 +70,11 @@ test("curated comparisons have scoped exact products and registered, distinct of
 test("only selected products reach the Decision Brief, with no invented selection or evidence", () => {
   assert.deepEqual(getSelectedMigrationReviews({}), []);
   const selected = getSelectedMigrationReviews({
-    "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "crowdstrike-falcon": "migrate",
+    "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "netskope-one-sse": "migrate", "crowdstrike-falcon": "migrate",
     "proofpoint-core-email": "none", unknown: "migrate",
   });
   assert.deepEqual(Object.fromEntries(selected.map(({ product, action }) => [product.id, action])),
-    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep" });
+    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "netskope-one-sse": "migrate" });
   const blank = getMigrationReview({ ...COMPETITOR_PRODUCTS[0], id: "__unreviewed__" });
   assert.deepEqual(blank.cases, []);
   assert.deepEqual(blank.documented, []);
@@ -83,9 +83,9 @@ test("only selected products reach the Decision Brief, with no invented selectio
 
 const { decideBackupPilot } = load("../../src/lib/backup-pilot.ts");
 
-test("only the three initial Backup products publish a migration review", () => {
+test("only Backup and the two Endpoint DLP pilot vendors are exposed", () => {
   const live = COMPETITOR_PRODUCTS.filter((p) => getPublishedMigrationReview(p)).map((p) => p.id).sort();
-  assert.deepEqual(live, ["acronis-cyber-protect", "rubrik-m365-backup", "veeam-m365"]);
+  assert.deepEqual(live, ["acronis-cyber-protect", "forcepoint-dlp", "netskope-one-sse", "rubrik-m365-backup", "veeam-m365"]);
 });
 
 test("different PoC requirements change the decision, without treating unknown as pass", () => {
@@ -99,4 +99,11 @@ test("different PoC requirements change the decision, without treating unknown a
   assert.equal(decideBackupPilot([r("fail", "pass", false), retention]), "migrate");
   assert.equal(decideBackupPilot([restore, retention]), "coexist");
   assert.equal(decideBackupPilot([r("fail", "fail")]), "unmet");
+});
+
+test("DLP separates USB, printing and browser results, and does not equate PDF with physical output", () => {
+  assert.deepEqual(DLP_PILOT_CHECKS.map((check) => check.id), ["usb-content-control", "physical-printing", "pdf-printing", "browser-upload"]);
+  assert.match(DLP_PILOT_CHECKS[2].criterion.en, /untested or only audited/);
+  assert.match(MIGRATION_CASES["forcepoint-dlp"][0].vendorDetail.en, /10\.1.*physical.*file or PDF/);
+  assert.match(MIGRATION_CASES["netskope-one-sse"][1].vendorDetail.en, /do not apply to Microsoft Print to PDF/);
 });

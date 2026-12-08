@@ -83,6 +83,27 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
     test: q("Aynı sentetik hassas dosyayı ve bir kontrol dosyasını USB’ye kopyalayın; zorunlu işletim sistemlerinde engeli ve olayı doğrulayın.", "Copy the same synthetic sensitive file and a control file to USB; verify the block and evidence on required OSs."),
     reviewedOn: "2026-12-08",
+  }, {
+    id: "netskope-printer-policy-boundary",
+    title: q("Yazdırmada fiziksel hedef ve dosya dönüştürme", "Physical printer versus format conversion"),
+    vendorDetail: q("Netskope, Endpoint DLP Device ve Content Control ilkelerinin Microsoft Print to PDF ve diğer biçim dönüştürme yazıcılarına uygulanmadığını belgeliyor.", "Netskope documents that Endpoint DLP Device and Content Control policies do not apply to Microsoft Print to PDF or other format-conversion printers."),
+    vendorUrl: "https://docs.netskope.com/en/epdlpcontrol",
+    microsoftFit: "native",
+    microsoftDetail: q("Purview Endpoint DLP Windows yazıcı gruplarında dosyaya yazdırma ölçütü sunar. Kullanılan sürücü ve politikada aynı engelleme davranışı PoC’de doğrulanmalıdır.", "Purview Endpoint DLP documents a Windows printer-group print-to-file criterion. Equivalent enforcement for the specific driver and policy still requires a PoC."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+    test: q("Fiziksel yazdırma ile PDF’ye yazdırmayı ayrı test edin. Tarayıcıya yükleme veya PDF kaydetmeyi yazdırma testi yerine kullanmayın.", "Test physical printing and PDF printing separately. Do not substitute a browser upload or file save for a print test."),
+    reviewedOn: "2026-12-08",
+  }],
+  "forcepoint-dlp": [{
+    id: "forcepoint-physical-print-scope",
+    title: q("Fiziksel yazdırma ile PDF’ye yazdırmanın kapsamı", "Physical-print versus PDF-print coverage"),
+    vendorDetail: q("Forcepoint DLP 10.1 Endpoint Printing kanalı yerel veya ağdaki fiziksel yazıcı sürücülerini destekler. Dosyaya veya PDF’ye yazdıran sürücüler bu kanalın belgelenen kapsamı dışındadır.", "The Forcepoint DLP 10.1 Endpoint Printing channel supports local or network drivers that print to physical devices. Drivers that print to a file or PDF are outside that documented channel scope."),
+    vendorUrl: "https://help.forcepoint.com/dlp/10.1.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+    microsoftFit: "native",
+    microsoftDetail: q("Purview Endpoint DLP korunan dosyayı yazdırmada engelleme, uyarı ve denetim seçeneklerini ve Windows yazıcı gruplarında dosyaya yazdırma ölçütünü belgeler. Her PDF sürücüsü veya macOS için aynı kapsamı varsaymayın.", "Purview Endpoint DLP documents block, warn and audit for printing protected files and a print-to-file criterion in Windows printer groups. Do not infer parity for every PDF driver or for macOS."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+    test: q("Aynı sentetik dosyayı fiziksel yazıcı ve PDF hedefiyle ayrı ayrı değerlendirin. Kapsamı sürücü, işletim sistemi, ürün sürümü ve politika eylemiyle kaydedin.", "Evaluate the same synthetic file against physical and PDF print targets separately. Record driver, OS, product version and policy action."),
+    reviewedOn: "2026-12-08",
   }],
   "crowdstrike-falcon": [{
     id: "remote-evidence-collection",
@@ -131,6 +152,8 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
 };
 
 /** Intentionally leave other categories and Backup vendors off the initial public pilot. */
+export const DLP_PILOT_IDS = new Set(["forcepoint-dlp", "netskope-one-sse"]);
+
 export const BACKUP_PILOT_IDS = new Set(["veeam-m365", "rubrik-m365-backup", "acronis-cyber-protect"]);
 
 export const BACKUP_PILOT_CHECKS = [{
@@ -145,4 +168,22 @@ export const BACKUP_PILOT_CHECKS = [{
   id: "backup-deletion",
   name: q("Yedek silme koruması", "Backup deletion protection"),
   criterion: q("İzole test ortamında yetkili rollerle bir test kurtarma noktasını silme veya korumadan çıkarma davranışını karşılaştırın. Engelleme, kurtarma süresi ve denetim izi ayrı kanıtlardır.", "In an isolated test environment, compare deleting or offboarding a test restore point with authorized roles. A hard block, recoverability window and audit trail are distinct evidence."),
+}] as const;
+
+export const DLP_PILOT_CHECKS = [{
+  id: "usb-content-control",
+  name: q("USB içerik denetimi", "USB content enforcement"),
+  criterion: q("Pilot cihazda onaylı USB’ye sentetik hassas dosya ve hassas olmayan kontrol dosyası kopyalayın. İçerik engelini aygıtın tamamen engellenmesinden ayırın; eylem ve kaydı doğrulayın.", "On a pilot device, copy a synthetic sensitive file and a non-sensitive control file to approved USB media. Confirm the action and record, and distinguish content enforcement from blocking the entire device."),
+}, {
+  id: "physical-printing",
+  name: q("Fiziksel yazdırma", "Physical printing"),
+  criterion: q("Pilot yazıcıda hassas ve kontrol dosyasıyla test edin. İşletim sistemi ve sürücüyü kaydedin. Yalnız denetim yapılıyorsa gereken engelleme için geçti saymayın.", "Test a synthetic sensitive file and a control file on a pilot printer. Record OS and driver. Audit-only behavior does not pass a blocking requirement."),
+}, {
+  id: "pdf-printing",
+  name: q("PDF’ye yazdırma", "Printing to PDF"),
+  criterion: q("PDF sürücüsünü fiziksel yazıcıdan ayrı test edin. Zorunlu hedef test edilmediyse veya engelleme beklenirken yalnız denetlendiyse geçti saymayın.", "Test the PDF driver separately from a physical printer. Do not pass a required target that is untested or only audited when blocking is required."),
+}, {
+  id: "browser-upload",
+  name: q("Tarayıcıda dosya yükleme", "Browser file uploads"),
+  criterion: q("Onaylı bir pilot hedefe sentetik hassas dosya ve kontrol dosyası yükleyin. Yönetim durumu, tarayıcı ve eklenti önkoşullarını, politika eylemini ve olay kaydını not edin; yapıştırmayı ayrı test sayın.", "Upload synthetic sensitive and control files to an approved pilot destination. Record device management, browser and extension prerequisites, policy action and event evidence; treat clipboard paste as a separate test."),
 }] as const;

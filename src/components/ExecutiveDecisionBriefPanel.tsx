@@ -176,7 +176,7 @@ export default function ExecutiveDecisionBriefPanel({
           lines.push(`- **${item.title[locale]}**: ${item.detail[locale]} (${item.vendorUrl}). ${microsoftFitLabels.unverified[locale]}.`);
         }
         for (const item of review.checklist) lines.push(`- PoC: ${item[locale]}`);
-        lines.push(...backupPilotBriefLines(backupResults[product.id] ?? {}, locale).map((line) => `- ${line}`));
+        lines.push(...backupPilotBriefLines(backupResults[product.id] ?? {}, locale, review.pilotKind).map((line) => `- ${line}`));
       }
     }
 
@@ -426,7 +426,7 @@ export default function ExecutiveDecisionBriefPanel({
                   : (locale === "tr" ? "Senaryoda geçiş adayı" : "Migration candidate in this scenario")}
               </summary>
               <MigrationReviewContent review={review} locale={locale} />
-              <BackupPilotChecklist locale={locale} results={backupResults[product.id] ?? {}}
+              <BackupPilotChecklist locale={locale} kind={review.pilotKind} results={backupResults[product.id] ?? {}}
                 onChange={(checkId, value) => setBackupResults((prior) => ({
                   ...prior, [product.id]: { ...prior[product.id], [checkId]: value },
                 }))} />
