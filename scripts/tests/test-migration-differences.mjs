@@ -74,7 +74,7 @@ test("only selected products reach the Decision Brief, with no invented selectio
     "proofpoint-core-email": "none", unknown: "migrate",
   });
   assert.deepEqual(Object.fromEntries(selected.map(({ product, action }) => [product.id, action])),
-    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep" });
+    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "crowdstrike-falcon": "migrate" });
   const blank = getMigrationReview({ ...COMPETITOR_PRODUCTS[0], id: "__unreviewed__" });
   assert.deepEqual(blank.cases, []);
   assert.deepEqual(blank.documented, []);
@@ -83,9 +83,15 @@ test("only selected products reach the Decision Brief, with no invented selectio
 
 const { decideBackupPilot } = load("../../src/lib/backup-pilot.ts");
 
-test("only the three initial Backup products publish a migration review", () => {
-  const live = COMPETITOR_PRODUCTS.filter((p) => getPublishedMigrationReview(p)).map((p) => p.id).sort();
-  assert.deepEqual(live, ["acronis-cyber-protect", "rubrik-m365-backup", "veeam-m365"]);
+test("only the approved pilot product IDs are exposed by this build", () => {
+  const live = Object.fromEntries(COMPETITOR_PRODUCTS.flatMap((p) => {
+    const review = getPublishedMigrationReview(p);
+    return review ? [[p.id, review.pilotKind]] : [];
+  }));
+  assert.deepEqual(live, {
+    "veeam-m365": "backup", "rubrik-m365-backup": "backup", "acronis-cyber-protect": "backup",
+    "crowdstrike-falcon": "edr", "sentinelone-singularity": "edr",
+  });
 });
 
 test("different PoC requirements change the decision, without treating unknown as pass", () => {
