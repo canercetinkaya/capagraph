@@ -28,3 +28,8 @@ For each category, use customer prerequisites and source-access/coverage gaps to
 The public pilot is allowlisted to Veeam Data Cloud for Microsoft 365, Rubrik Microsoft 365 Backup, and Acronis Cyber Protect Cloud. Other categories and other Backup vendors stay off the public review during this release; their prepared evidence layer remains available for later rollout.
 
 In the Planner Decision Brief, users explicitly mark mandatory checks and enter observed Microsoft/incumbent results for restore fidelity, retention-window shortening, and backup deletion. Results are client state, not a claim of Capagraph test execution, and are included only in a user's deliberate Markdown export. No price, score, Share URL, email, or PDF behavior changes in this release. The decision stays pending on material untested criteria. If both options fail the same mandatory test, report an unmet requirement instead of recommending retention or migration. A coexistence candidate still needs its combined design validated.
+
+
+## Endpoint DLP release candidate
+
+The Endpoint DLP pilot compares Netskope Endpoint DLP (the optional Netskope Client add-on) and Forcepoint DLP with Microsoft Purview Endpoint DLP. Keep USB content enforcement, physical printing, PDF printing, and browser uploads as separately selectable mandatory checks. Record OS, channel, licensed edition, test expectation, actual audit/warn/block outcome and event evidence. A required block cannot pass on audit alone. Browser protection on unmanaged devices is not assumed from this Endpoint DLP comparison. No EDR rollout is included in this candidate.
