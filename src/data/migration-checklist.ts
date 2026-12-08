@@ -106,6 +106,17 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     test: q("Temsili istemcilerde zararsız test bağlantısı için teslim ile tıklama anındaki kanıtı ayrı kaydedin.", "Record delivery and click-time evidence separately for a harmless test URL across representative clients."),
     reviewedOn: "2026-12-08",
   }],
+  "sentinelone-singularity": [{
+    id: "sentinelone-storyline-investigation",
+    title: q("Storyline ile olay bağlamını birleştirme", "Connecting investigation context with Storyline"),
+    vendorDetail: q("SentinelOne Storyline, ilgili süreç, dosya, ağ ve kimlik olaylarını görsel bir inceleme akışında birleştirir. Teklifteki kapsamı ve saklama süresini ayrıca doğrulayın.", "SentinelOne Storyline correlates related process, file, network and identity events into a visual investigation narrative. Confirm coverage and retention in the quoted package."),
+    vendorUrl: "https://www.sentinelone.com/platform/endpoint-protection-platform/",
+    microsoftFit: "native",
+    microsoftDetail: q("Defender for Endpoint olay zaman çizelgesi ve süreç ağacını belgeler. Storyline ile aynı olayların ve ilişkilerin aynı ayrıntıyla görünmesi doğrulanmış değildir.", "Defender for Endpoint documents an alert timeline and process tree. Equivalent event coverage and relationship detail to Storyline have not been established."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-endpoint/investigate-alerts",
+    test: q("Zararsız sentetik bir olay kaydında her iki üründe süreç ilişkilerini ve analistin görebildiği bağlamı karşılaştırın.", "Compare process relationships and the context available to an analyst for the same harmless synthetic event."),
+    reviewedOn: "2026-12-08",
+  }],
   "rubrik-m365-backup": [{
     id: "retention-lock",
     title: q("Saklama kilidi altında erken silme", "Early deletion under retention lock"),
@@ -131,6 +142,8 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
 };
 
 /** Intentionally leave other categories and Backup vendors off the initial public pilot. */
+export const EDR_PILOT_IDS = new Set(["crowdstrike-falcon", "sentinelone-singularity"]);
+
 export const BACKUP_PILOT_IDS = new Set(["veeam-m365", "rubrik-m365-backup", "acronis-cyber-protect"]);
 
 export const BACKUP_PILOT_CHECKS = [{
@@ -145,4 +158,18 @@ export const BACKUP_PILOT_CHECKS = [{
   id: "backup-deletion",
   name: q("Yedek silme koruması", "Backup deletion protection"),
   criterion: q("İzole test ortamında yetkili rollerle bir test kurtarma noktasını silme veya korumadan çıkarma davranışını karşılaştırın. Engelleme, kurtarma süresi ve denetim izi ayrı kanıtlardır.", "In an isolated test environment, compare deleting or offboarding a test restore point with authorized roles. A hard block, recoverability window and audit trail are distinct evidence."),
+}] as const;
+
+export const EDR_PILOT_CHECKS = [{
+  id: "event-context",
+  name: q("Olay bağlamı ve süreç ağacı", "Investigation context and process tree"),
+  criterion: q("Aynı zararsız sentetik olay için zorunlu işletim sistemlerinde üst/alt süreçleri, zaman damgalarını ve iş akışı için gerekli olay ilişkilerini karşılaştırın.", "For the same harmless synthetic event on your required operating systems, compare parent/child processes, timestamps and relationships needed by the analyst."),
+}, {
+  id: "retention-export",
+  name: q("Telemetri saklama ve dışa aktarma", "Telemetry retention and export"),
+  criterion: q("Kuruluşunuzun gerekli saklama penceresinde örnek olayı bulun, onaylı rapora aktarın ve zaman damgası ile cihaz kimliğinin korunduğunu doğrulayın.", "Find an example event within your required retention window, export it to the approved report and verify that its timestamp and device identifier are preserved."),
+}, {
+  id: "analyst-audit",
+  name: q("Analist yetkisi ve denetim kanıtı", "Analyst role and audit evidence"),
+  criterion: q("Pilot ortamında okuma yetkili analistin kanıta erişimini ve işlem yapamadığını doğrulayın; ayrı bir yetkili test hesabının zararsız işleminin kaydını inceleyin.", "In the pilot, verify that a read-only analyst can access evidence but cannot initiate actions; inspect the audit record for a harmless action by a separate authorized test account."),
 }] as const;
