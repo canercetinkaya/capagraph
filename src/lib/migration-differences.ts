@@ -1,6 +1,6 @@
 import { COMPETITOR_PRODUCTS, type CompetitorAction, type CompetitorProduct } from "../data/catalog";
 import { ALL_SUB_FEATURES } from "../data/subfeatures";
-import { BACKUP_PILOT_IDS, MIGRATION_CASES, MIGRATION_CHECKLIST } from "../data/migration-checklist";
+import { BACKUP_PILOT_IDS, EMAIL_PILOT_IDS, MIGRATION_CASES, MIGRATION_CHECKLIST } from "../data/migration-checklist";
 import { POC_CRITERIA_BY_ONTOLOGY } from "../data/poc-criteria";
 import { getProductFeatureEvidence, isProductFeatureInScope } from "./product-feature-evidence";
 
@@ -31,7 +31,8 @@ export function getMigrationReview(product: CompetitorProduct) {
 }
 
 export function getPublishedMigrationReview(product: CompetitorProduct) {
-  return BACKUP_PILOT_IDS.has(product.id) ? getMigrationReview(product) : null;
+  const pilotKind = BACKUP_PILOT_IDS.has(product.id) ? "backup" : EMAIL_PILOT_IDS.has(product.id) ? "email" : null;
+  return pilotKind ? { ...getMigrationReview(product), pilotKind } as const : null;
 }
 
 export function getSelectedMigrationReviews(selections: Record<string, CompetitorAction>) {

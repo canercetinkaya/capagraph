@@ -15,7 +15,7 @@ load.extensions[".ts"] = (module, filename) => {
 };
 
 const { COMPETITOR_PRODUCTS, CATEGORY_LABELS } = load("../../src/data/catalog.ts");
-const { MIGRATION_CASES, MIGRATION_CHECKLIST } = load("../../src/data/migration-checklist.ts");
+const { EMAIL_PILOT_CHECKS, MIGRATION_CASES, MIGRATION_CHECKLIST } = load("../../src/data/migration-checklist.ts");
 const { getMigrationReview, getSelectedMigrationReviews, getPublishedMigrationReview } = load("../../src/lib/migration-differences.ts");
 const { getProductFeatureEvidence, isProductFeatureInScope } = load("../../src/lib/product-feature-evidence.ts");
 const { policies } = load("../../config/vendor_registry.json");
@@ -45,7 +45,10 @@ test("every catalog product has a localized review and capped, traceable evidenc
 });
 
 test("curated comparisons have scoped exact products and registered, distinct official sources", () => {
-  const allowedHosts = (slug) => policies.find((p) => p.vendorSlug === slug && p.robotsTxtAllowed && p.tosReviewed)?.allowedHosts ?? [];
+  const allowedSource = (slug, url) => {
+    const policy = policies.find((p) => p.vendorSlug === slug && p.robotsTxtAllowed && p.tosReviewed);
+    return policy?.allowedHosts.includes(url.hostname) || policy?.allowedUrls?.includes(url.href);
+  };
   for (const [id, cases] of Object.entries(MIGRATION_CASES)) {
     const product = COMPETITOR_PRODUCTS.find((p) => p.id === id);
     assert.ok(product, id);
@@ -55,8 +58,8 @@ test("curated comparisons have scoped exact products and registered, distinct of
       const vendor = new URL(row.vendorUrl), microsoft = new URL(row.microsoftUrl);
       assert.equal(vendor.protocol, "https:");
       assert.equal(microsoft.protocol, "https:");
-      assert.ok(allowedHosts(product.vendor.toLowerCase()).includes(vendor.hostname));
-      assert.ok(allowedHosts("microsoft").includes(microsoft.hostname));
+      assert.ok(allowedSource(product.vendor.toLowerCase(), vendor), vendor.href);
+      assert.ok(allowedSource("microsoft", microsoft), microsoft.href);
       assert.notEqual(vendor.hostname, microsoft.hostname);
       assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(row.reviewedOn) && Number.isFinite(Date.parse(row.reviewedOn)));
       for (const field of [row.title, row.vendorDetail, row.microsoftDetail, row.test]) assert.ok(field.tr && field.en);
@@ -71,10 +74,10 @@ test("only selected products reach the Decision Brief, with no invented selectio
   assert.deepEqual(getSelectedMigrationReviews({}), []);
   const selected = getSelectedMigrationReviews({
     "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "crowdstrike-falcon": "migrate",
-    "proofpoint-core-email": "none", unknown: "migrate",
+    "proofpoint-core-email": "none", "mimecast-email-sec": "keep", unknown: "migrate",
   });
   assert.deepEqual(Object.fromEntries(selected.map(({ product, action }) => [product.id, action])),
-    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep" });
+    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "mimecast-email-sec": "keep" });
   const blank = getMigrationReview({ ...COMPETITOR_PRODUCTS[0], id: "__unreviewed__" });
   assert.deepEqual(blank.cases, []);
   assert.deepEqual(blank.documented, []);
@@ -83,9 +86,9 @@ test("only selected products reach the Decision Brief, with no invented selectio
 
 const { decideBackupPilot } = load("../../src/lib/backup-pilot.ts");
 
-test("only the three initial Backup products publish a migration review", () => {
+test("only the three Backup and two Email Security products publish a migration review", () => {
   const live = COMPETITOR_PRODUCTS.filter((p) => getPublishedMigrationReview(p)).map((p) => p.id).sort();
-  assert.deepEqual(live, ["acronis-cyber-protect", "rubrik-m365-backup", "veeam-m365"]);
+  assert.deepEqual(live, ["acronis-cyber-protect", "mimecast-email-sec", "proofpoint-core-email", "rubrik-m365-backup", "veeam-m365"]);
 });
 
 test("different PoC requirements change the decision, without treating unknown as pass", () => {
@@ -99,4 +102,20 @@ test("different PoC requirements change the decision, without treating unknown a
   assert.equal(decideBackupPilot([r("fail", "pass", false), retention]), "migrate");
   assert.equal(decideBackupPilot([restore, retention]), "coexist");
   assert.equal(decideBackupPilot([r("fail", "fail")]), "unmet");
+});
+
+
+test("Email Security isolates BEC, click-time and post-delivery decisions", () => {
+  assert.deepEqual(EMAIL_PILOT_CHECKS.map(({ id }) => id), ["payloadless-bec", "time-of-click", "post-delivery"]);
+  for (const id of ["mimecast-email-sec", "proofpoint-core-email"]) {
+    const product = COMPETITOR_PRODUCTS.find((row) => row.id === id);
+    const review = getPublishedMigrationReview(product);
+    assert.equal(review.pilotKind, "email");
+    assert.equal(review.cases.length, 2);
+  }
+  assert.match(MIGRATION_CASES["mimecast-email-sec"][0].vendorDetail.en, /MX-based deployments/);
+  const result = (microsoft, incumbent) => ({ required: true, microsoft, incumbent });
+  assert.equal(decideBackupPilot([result("fail", "pass"), result("pass", "pass"), result("untested", "pass")]), "pending");
+  assert.equal(decideBackupPilot([result("fail", "pass"), result("pass", "pass"), result("pass", "pass")]), "keep");
+  assert.equal(decideBackupPilot([result("pass", "pass"), result("pass", "pass")]), "migrate");
 });

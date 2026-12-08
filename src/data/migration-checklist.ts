@@ -38,7 +38,8 @@ export const MIGRATION_CHECKLIST = {
   ],
   email_collab_security: [
     q("Zararsız bir test URL’sini kullanarak teslim ve tıklama anındaki karar ile olay kaydını ayrı kontrol edin.", "Using a benign test URL, verify decisions and evidence at delivery and click time separately."),
-    q("Teslim sonrası alınan bir e-postada karantina, geri alma ve yönetici denetim izini karşılaştırın.", "Compare quarantine, recovery and admin audit records for a post-delivery email action."),
+    q("Bağlantı veya ek içermeyen, önceden etiketlenmiş sentetik BEC olayını ve meşru kontrolü ayrı değerlendirin.", "Assess a prelabeled synthetic BEC event without links or attachments separately from a legitimate control."),
+    q("Teslim sonrası müdahalede posta kutusundan kaldırma, geri alma ve denetim izini ayrı kaydedin.", "Record mailbox removal, recovery and audit evidence separately for post-delivery response."),
   ],
   identity_zero_trust: [
     q("Bir eski uygulama, bir SaaS uygulaması ve bir yüklenici hesabı için erişim ve erişim iptalini doğrulayın.", "Verify access and revocation for one legacy app, one SaaS app and one contractor account."),
@@ -105,6 +106,37 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
     test: q("Temsili istemcilerde zararsız test bağlantısı için teslim ile tıklama anındaki kanıtı ayrı kaydedin.", "Record delivery and click-time evidence separately for a harmless test URL across representative clients."),
     reviewedOn: "2026-12-08",
+  }, {
+    id: "mailbox-post-delivery-response",
+    title: q("Teslim sonrası posta kutusu müdahalesi", "Post-delivery mailbox response"),
+    vendorDetail: q("Proofpoint Core Email Protection, API ve ağ geçidi dağıtımları için teslim sonrası koruma sunar; teklifte hangi müdahale ve denetim işlevlerinin açık olduğunu doğrulayın.", "Proofpoint Core Email Protection documents post-delivery protection across API and secure email gateway deployments; verify which response and audit capabilities are available in the quoted package."),
+    vendorUrl: "https://www.proofpoint.com/us/products/email-protection",
+    microsoftFit: "partial",
+    microsoftDetail: q("Microsoft Zero-hour Auto Purge (ZAP), Exchange Online’da teslim edilmiş iletilere sonradan işlem uygulayabilir. Eylem, tespit türüne ve ilkeye göre değişir; bu, her geri alma iş akışının eşdeğerliği değildir.", "Microsoft Zero-hour Auto Purge (ZAP) can act on messages already delivered to Exchange Online. Its action depends on detection and policy; this does not establish equivalent recovery workflows."),
+    microsoftUrl: "https://learn.microsoft.com/microsoft-365/security/office-365-security/zero-hour-auto-purge",
+    test: q("İzole posta kutusunda sentetik test iletisi için teslim sonrası işlemi ve yetkili geri almayı ayrı doğrulayın; zaman ve olay kaydını saklayın.", "In an isolated mailbox, verify the post-delivery action and authorized recovery separately for a synthetic test message; retain the timestamps and event evidence."),
+    reviewedOn: "2026-12-08",
+  }],
+  "mimecast-email-sec": [{
+    id: "mx-url-rewriting",
+    title: q("Tıklama anı için URL yeniden yazmanın dağıtım kapsamı", "Deployment scope for click-time URL rewriting"),
+    vendorDetail: q("Mimecast hizmet tanımı, tıklama anı incelemesi için URL yeniden yazmayı MX tabanlı dağıtımla sınırlar. Bu, API dağıtımında hiç URL incelemesi olmadığı anlamına gelmez.", "Mimecast’s service description limits URL rewriting for click-time inspection to MX-based deployments. This does not imply that API deployments lack all URL inspection."),
+    vendorUrl: "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+    microsoftFit: "add-on",
+    microsoftDetail: q("Defender for Office 365 Plan 1 ve Plan 2 Safe Links, kapsamdaki e-postalarda tıklama anında kontrol sağlar. Yeniden yazma kapalıysa tıklama anı API kontrolü desteklenen Outlook istemcilerine bağlıdır.", "Defender for Office 365 Plans 1 and 2 provide Safe Links time-of-click checks for in-scope email. Without rewriting, click-time API checks depend on supported Outlook clients."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+    test: q("Zararsız test bağlantısını, kullanılacak MX veya API dağıtımı ve gerekli Outlook istemcileriyle doğrulayın. Teslim taramasını tıklama anı kontrolü saymayın.", "Use a harmless test link in the intended MX or API deployment and required Outlook clients. Do not count delivery scanning as a click-time check."),
+    reviewedOn: "2026-12-08",
+  }, {
+    id: "payloadless-bec",
+    title: q("Bağlantısız ve eksiz BEC tespiti", "Payloadless BEC detection"),
+    vendorDetail: q("Mimecast Advanced BEC Protection, zararlı bağlantı veya ek içermeyen olaylar için mesaj dili, iletişim ilişkileri ve kimliğe bürünme sinyallerini birlikte değerlendirir.", "Mimecast Advanced BEC Protection combines message language, communication relationships and impersonation signals for cases without malicious URLs or attachments."),
+    vendorUrl: "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+    microsoftFit: "partial",
+    microsoftDetail: q("Defender for Office 365, kullanıcı ve etki alanı taklidi ile posta kutusu zekâsı için ilkeler sunar. Aynı tespit kapsamı veya aynı yanlış pozitif oranı belgelerden çıkarılamaz.", "Defender for Office 365 offers user and domain impersonation policies and mailbox intelligence. The documentation does not establish identical detection coverage or false-positive rates."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+    test: q("Bağlantı veya ek içermeyen sentetik BEC sonuçlarını meşru bir kontrolle karşılaştırın; kararın nedenini ve uygulanan eylemi kaydedin.", "Compare a synthetic payloadless BEC result with a legitimate control; record the decision rationale and resulting action."),
+    reviewedOn: "2026-12-08",
   }],
   "rubrik-m365-backup": [{
     id: "retention-lock",
@@ -130,7 +162,7 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
   }],
 };
 
-/** Intentionally leave other categories and Backup vendors off the initial public pilot. */
+/** Explicit product allowlists for the categories in this release. */
 export const BACKUP_PILOT_IDS = new Set(["veeam-m365", "rubrik-m365-backup", "acronis-cyber-protect"]);
 
 export const BACKUP_PILOT_CHECKS = [{
@@ -145,4 +177,20 @@ export const BACKUP_PILOT_CHECKS = [{
   id: "backup-deletion",
   name: q("Yedek silme koruması", "Backup deletion protection"),
   criterion: q("İzole test ortamında yetkili rollerle bir test kurtarma noktasını silme veya korumadan çıkarma davranışını karşılaştırın. Engelleme, kurtarma süresi ve denetim izi ayrı kanıtlardır.", "In an isolated test environment, compare deleting or offboarding a test restore point with authorized roles. A hard block, recoverability window and audit trail are distinct evidence."),
+}] as const;
+
+export const EMAIL_PILOT_IDS = new Set(["proofpoint-core-email", "mimecast-email-sec"]);
+
+export const EMAIL_PILOT_CHECKS = [{
+  id: "payloadless-bec",
+  name: q("Bağlantısız ve eksiz BEC / kimliğe bürünme", "Payloadless BEC / impersonation"),
+  criterion: q("İzole testte önceden etiketlenmiş, bağlantı ve ek içermeyen sentetik BEC örneğinde beklenen uyarı, bekletme veya karantinayı doğrulayın. Meşru kontrolün yanlış engellenmemesi de kabul ölçütüdür.", "In an isolated test, verify the required warning, hold or quarantine for a prelabeled synthetic BEC fixture containing no links or attachments. A legitimate control must not be incorrectly blocked."),
+}, {
+  id: "time-of-click",
+  name: q("Tıklama anında URL koruması", "Time-of-click URL protection"),
+  criterion: q("Zararsız test bağlantısı için dağıtım tipi ve gerekli istemcilerde tıklama anı kararını ve olay kaydını doğrulayın. Sadece teslimde kontrol veya sadece URL yeniden yazma yeterli değildir.", "For a harmless test link, verify the click-time verdict and event record in the intended deployment and required clients. Delivery-only scanning or rewriting alone does not pass."),
+}, {
+  id: "post-delivery",
+  name: q("Teslim sonrası müdahale ve denetim", "Post-delivery response and audit"),
+  criterion: q("İzole posta kutusunda sentetik iletinin teslimden sonraki işlemini, varsa yetkili geri almayı ve denetim kaydını doğrulayın. Sadece uyarı, posta kutusundan kaldırma şartını karşılamaz.", "In an isolated mailbox, verify the actual post-delivery action, authorized recovery if needed and an audit record for a synthetic message. An alert alone does not meet a removal requirement."),
 }] as const;
