@@ -2,19 +2,19 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-07T19:13:04.232246+00:00",
-  "completedAt": "2026-12-07T19:48:07.992846+00:00",
+  "startedAt": "2026-12-08T13:52:27.229687+00:00",
+  "completedAt": "2026-12-08T14:27:32.022869+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2439,
+  "microsoftRoadmapTracked": 2448,
   "extractorCritic": {
     "activeProvider": "google_gemini_flash_lite_latest",
-    "totalVerifiedFacts": 1330,
-    "newlyPromotedInLastRun": 148
+    "totalVerifiedFacts": 1349,
+    "newlyPromotedInLastRun": 142
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,11 +24,11 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 2.76,
+      "durationSec": 3.81,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2439 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2448 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
@@ -43,13 +43,13 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 2100.31,
+      "durationSec": 2100.28,
       "exitCode": 0,
       "logTail": [
         "[llm_router] google_gemini(gemini-flash-lite-latest,k1) HTTP 503:",
         "[llm_router] google_gemini(gemini-flash-lite-latest,k1) TimeoutError: The read operation timed out",
-        "[extraction] Saved 1330 verified facts in 1292.1s (budget exhausted: True)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1614, \"discoveredFeatureDocs\": 1121, \"reachableUrlsVerified\": 1328, \"changedDocsDetected\": 199, \"totalAutoVerifiedFacts\": 1330, \"newlyPromotedFacts\": 148, \"quarantinedClaims\": 45, \"activeLlmProvider\": \"google_"
+        "[extraction] Saved 1349 verified facts in 1308.8s (budget exhausted: True)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1503, \"discoveredFeatureDocs\": 1122, \"reachableUrlsVerified\": 1307, \"changedDocsDetected\": 189, \"totalAutoVerifiedFacts\": 1349, \"newlyPromotedFacts\": 142, \"quarantinedClaims\": 32, \"activeLlmProvider\": \"google_"
       ]
     },
     {
@@ -67,13 +67,13 @@
       "durationSec": 0.05,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-07 (total days=4, verified_facts=1330, discovered_sources=1121, roadmap_items=2439, watchlist_changes=199)"
+        "[timeseries] Recorded 2026-12-08 (total days=5, verified_facts=1349, discovered_sources=1122, roadmap_items=2448, watchlist_changes=189)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.42,
+      "durationSec": 0.43,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 73 vendor policies verified, 230 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
