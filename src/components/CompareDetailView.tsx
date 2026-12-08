@@ -152,12 +152,15 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </div>
       )}
 
-      <section className="panel migration-review" aria-labelledby="migration-differences">
+      {model.migrationReview && <section className="panel migration-review" aria-labelledby="migration-differences">
         <div className="panel-header">
           <h2 className="panel-title" id="migration-differences">{migrationTitle[dataLocale]}</h2>
         </div>
         <MigrationReviewContent review={model.migrationReview} locale={dataLocale} />
-      </section>
+        <Link className="doc-link" href={`/planner?focus=${encodeURIComponent(competitor.id)}&tool=brief`}>
+          {isTr ? "Zorunlu Backup PoC ölçütlerini seç →" : "Select mandatory Backup PoC checks →"}
+        </Link>
+      </section>}
 
       {model.relevantSubFeatures.length > 0 && (
         <section className="panel">

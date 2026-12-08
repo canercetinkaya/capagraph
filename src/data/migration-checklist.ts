@@ -106,4 +106,43 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     test: q("Temsili istemcilerde zararsız test bağlantısı için teslim ile tıklama anındaki kanıtı ayrı kaydedin.", "Record delivery and click-time evidence separately for a harmless test URL across representative clients."),
     reviewedOn: "2026-12-08",
   }],
+  "rubrik-m365-backup": [{
+    id: "retention-lock",
+    title: q("Saklama kilidi altında erken silme", "Early deletion under retention lock"),
+    vendorDetail: q("Rubrik’in Microsoft 365 için saklama kilitli SLA Domain’i korunan anlık görüntülerin saklama süresi dolmadan silinmesini engeller.", "Rubrik documents that its retention-locked SLA Domain for Microsoft 365 prevents deletion of protected snapshots during the retention period."),
+    vendorUrl: "https://docs.rubrik.com/en-us/saas/saas/sla_retention_lock_m365.html",
+    microsoftFit: "partial",
+    microsoftDetail: q("Microsoft 365 Backup, kurtarma noktalarının üzerine yazılmasını engeller, ancak tüm silmeleri engellemez. Koruma kapsamından çıkarma ile saklama süresi değişikliğini ayrı değerlendirin.", "Microsoft 365 Backup prevents overwrites of restore-point data but does not block all deletion. Evaluate offboarding and retention changes separately."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+    test: q("İzole bir test yedeğinde, ilgili rollerle saklama dolmadan silme davranışını ayrı doğrulayın.", "Use an isolated test backup to verify the pre-expiration deletion behavior for each required role."),
+    reviewedOn: "2026-12-08",
+  }],
+  "acronis-cyber-protect": [{
+    id: "acronis-channel-html",
+    title: q("Kanal konuşmalarını HTML olarak kurtarma", "Recovering channel conversations as HTML"),
+    vendorDetail: q("Acronis Cyber Protect Cloud, kanal kurtarmada konuşmaları Dosyalar sekmesinde tek HTML dosyası olarak kurtarır. Tekil konuşmayı özgün biçimde geri yüklemez.", "Acronis Cyber Protect Cloud recovers channel conversations as one HTML file in the Files tab during channel recovery. It does not restore individual conversations as native posts."),
+    vendorUrl: "https://www.acronis.com/en/support/documentation/CyberProtectionService/recovering-team-channels-or-files-in-team-channels.html",
+    microsoftFit: "documented-gap",
+    microsoftDetail: q("Microsoft 365 Backup’ın yayımlanan içerik kapsamı Exchange Online, SharePoint ve OneDrive’dır; Teams konuşmaları listelenmez.", "The documented Microsoft 365 Backup content scope covers Exchange Online, SharePoint and OneDrive, not Teams conversations."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+    test: q("Kanalı sentetik konuşmayla kurtarın; HTML kurtarmayı ve özgün gönderiyi ayrı kabul ölçütü olarak kaydedin.", "Recover a channel with a synthetic conversation; record HTML recovery and native posts as separate acceptance criteria."),
+    reviewedOn: "2026-12-08",
+  }],
 };
+
+/** Intentionally leave other categories and Backup vendors off the initial public pilot. */
+export const BACKUP_PILOT_IDS = new Set(["veeam-m365", "rubrik-m365-backup", "acronis-cyber-protect"]);
+
+export const BACKUP_PILOT_CHECKS = [{
+  id: "restore-format",
+  name: q("Geri yükleme biçimi", "Restore fidelity"),
+  criterion: q("Sentetik bir Teams kanal gönderisini kurtarın. Özgün gönderi zorunluysa HTML sekmesi veya HTML dosyası yeterli değildir.", "Recover a synthetic Teams channel post. If a native post is required, an HTML tab or file does not pass."),
+}, {
+  id: "retention-window",
+  name: q("Saklama süresini kısaltma", "Shortening the retention window"),
+  criterion: q("Test yedeğinde saklama süresini kısaltmayı deneyin. Kuruluşunuzun gerekli onayını, bekleme süresini ve kurtarma noktalarının durumunu doğrulayın.", "Attempt to shorten retention on test backup data. Verify your required approval, waiting period and restore-point availability."),
+}, {
+  id: "backup-deletion",
+  name: q("Yedek silme koruması", "Backup deletion protection"),
+  criterion: q("İzole test ortamında yetkili rollerle bir test kurtarma noktasını silme veya korumadan çıkarma davranışını karşılaştırın. Engelleme, kurtarma süresi ve denetim izi ayrı kanıtlardır.", "In an isolated test environment, compare deleting or offboarding a test restore point with authorized roles. A hard block, recoverability window and audit trail are distinct evidence."),
+}] as const;

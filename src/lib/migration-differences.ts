@@ -1,6 +1,6 @@
 import { COMPETITOR_PRODUCTS, type CompetitorAction, type CompetitorProduct } from "../data/catalog";
 import { ALL_SUB_FEATURES } from "../data/subfeatures";
-import { MIGRATION_CASES, MIGRATION_CHECKLIST } from "../data/migration-checklist";
+import { BACKUP_PILOT_IDS, MIGRATION_CASES, MIGRATION_CHECKLIST } from "../data/migration-checklist";
 import { POC_CRITERIA_BY_ONTOLOGY } from "../data/poc-criteria";
 import { getProductFeatureEvidence, isProductFeatureInScope } from "./product-feature-evidence";
 
@@ -30,11 +30,16 @@ export function getMigrationReview(product: CompetitorProduct) {
   return { cases, documented, checklist: MIGRATION_CHECKLIST[product.category] };
 }
 
+export function getPublishedMigrationReview(product: CompetitorProduct) {
+  return BACKUP_PILOT_IDS.has(product.id) ? getMigrationReview(product) : null;
+}
+
 export function getSelectedMigrationReviews(selections: Record<string, CompetitorAction>) {
   return COMPETITOR_PRODUCTS.flatMap((product) => {
     const action = selections[product.id];
     if (action !== "keep" && action !== "migrate") return [];
-    return [{ product, action, review: getMigrationReview(product) }];
+    const review = getPublishedMigrationReview(product);
+    return review ? [{ product, action, review }] : [];
   });
 }
 

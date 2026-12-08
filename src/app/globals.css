@@ -6028,3 +6028,27 @@ html[data-theme="dark"] .v8-regime-seg .v12-seg-pill {
   cursor: pointer;
   font-weight: 600;
 }
+
+.backup-pilot-checklist fieldset {
+  min-width: 0;
+  margin-block: .65rem;
+  padding: .55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.backup-pilot-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block-start: .55rem;
+}
+.backup-pilot-inputs label {
+  display: grid;
+  gap: .25rem;
+}
+.backup-pilot-inputs select {
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: .3rem;
+}

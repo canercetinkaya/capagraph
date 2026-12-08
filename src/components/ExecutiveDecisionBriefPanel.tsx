@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { CAPABILITIES, type CompetitorAction, Locale, M365_SKUS } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import type { OptimizationResult } from "@/lib/optimizer";
+import BackupPilotChecklist, { backupPilotBriefLines } from "@/components/BackupPilotChecklist";
+import type { PilotResult } from "@/lib/backup-pilot";
 import { MigrationReviewContent, microsoftFitLabels, migrationTitle } from "@/components/MigrationDifferences";
 import { getSelectedMigrationReviews } from "@/lib/migration-differences";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
@@ -70,6 +72,7 @@ export default function ExecutiveDecisionBriefPanel({
     }
   }
 
+  const [backupResults, setBackupResults] = useState<Record<string, Record<string, PilotResult>>>({});
   const migrationReviews = getSelectedMigrationReviews(competitorSelections);
 
   const bomLines = Array.from(bomMap.values());
@@ -173,6 +176,7 @@ export default function ExecutiveDecisionBriefPanel({
           lines.push(`- **${item.title[locale]}**: ${item.detail[locale]} (${item.vendorUrl}). ${microsoftFitLabels.unverified[locale]}.`);
         }
         for (const item of review.checklist) lines.push(`- PoC: ${item[locale]}`);
+        lines.push(...backupPilotBriefLines(backupResults[product.id] ?? {}, locale).map((line) => `- ${line}`));
       }
     }
 
@@ -422,6 +426,10 @@ export default function ExecutiveDecisionBriefPanel({
                   : (locale === "tr" ? "Senaryoda geçiş adayı" : "Migration candidate in this scenario")}
               </summary>
               <MigrationReviewContent review={review} locale={locale} />
+              <BackupPilotChecklist locale={locale} results={backupResults[product.id] ?? {}}
+                onChange={(checkId, value) => setBackupResults((prior) => ({
+                  ...prior, [product.id]: { ...prior[product.id], [checkId]: value },
+                }))} />
             </details>
           ))}
         </section>

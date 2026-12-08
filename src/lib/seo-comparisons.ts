@@ -1,4 +1,4 @@
-import { getMigrationReview } from "@/lib/migration-differences";
+import { getPublishedMigrationReview } from "@/lib/migration-differences";
 import {
   CAPABILITIES,
   CATEGORY_LABELS,
@@ -171,7 +171,7 @@ export function buildComparisonModelBySlug(slug: string) {
   return {
     slug,
     competitor: comp,
-    migrationReview: getMigrationReview(comp),
+    migrationReview: getPublishedMigrationReview(comp),
     categoryLabelEn: CATEGORY_LABELS[comp.category].en,
     categoryLabelTr: CATEGORY_LABELS[comp.category].tr,
     relationshipLabelEn: RELATIONSHIP_LABELS[comp.relationship].en,

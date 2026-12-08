@@ -16,7 +16,7 @@ load.extensions[".ts"] = (module, filename) => {
 
 const { COMPETITOR_PRODUCTS, CATEGORY_LABELS } = load("../../src/data/catalog.ts");
 const { MIGRATION_CASES, MIGRATION_CHECKLIST } = load("../../src/data/migration-checklist.ts");
-const { getMigrationReview, getSelectedMigrationReviews } = load("../../src/lib/migration-differences.ts");
+const { getMigrationReview, getSelectedMigrationReviews, getPublishedMigrationReview } = load("../../src/lib/migration-differences.ts");
 const { getProductFeatureEvidence, isProductFeatureInScope } = load("../../src/lib/product-feature-evidence.ts");
 const { policies } = load("../../config/vendor_registry.json");
 
@@ -70,13 +70,33 @@ test("curated comparisons have scoped exact products and registered, distinct of
 test("only selected products reach the Decision Brief, with no invented selection or evidence", () => {
   assert.deepEqual(getSelectedMigrationReviews({}), []);
   const selected = getSelectedMigrationReviews({
-    "veeam-m365": "migrate", "crowdstrike-falcon": "keep",
+    "veeam-m365": "migrate", "rubrik-m365-backup": "keep", "crowdstrike-falcon": "migrate",
     "proofpoint-core-email": "none", unknown: "migrate",
   });
   assert.deepEqual(Object.fromEntries(selected.map(({ product, action }) => [product.id, action])),
-    { "veeam-m365": "migrate", "crowdstrike-falcon": "keep" });
+    { "veeam-m365": "migrate", "rubrik-m365-backup": "keep" });
   const blank = getMigrationReview({ ...COMPETITOR_PRODUCTS[0], id: "__unreviewed__" });
   assert.deepEqual(blank.cases, []);
   assert.deepEqual(blank.documented, []);
   assert.ok(blank.checklist.length > 0);
+});
+
+const { decideBackupPilot } = load("../../src/lib/backup-pilot.ts");
+
+test("only the three initial Backup products publish a migration review", () => {
+  const live = COMPETITOR_PRODUCTS.filter((p) => getPublishedMigrationReview(p)).map((p) => p.id).sort();
+  assert.deepEqual(live, ["acronis-cyber-protect", "rubrik-m365-backup", "veeam-m365"]);
+});
+
+test("different PoC requirements change the decision, without treating unknown as pass", () => {
+  const r = (microsoft, incumbent, required = true) => ({ microsoft, incumbent, required });
+  const restore = r("fail", "pass");
+  const retention = r("pass", "fail");
+  assert.equal(decideBackupPilot([]), "pending");
+  assert.equal(decideBackupPilot([r("untested", "pass")]), "pending");
+  assert.equal(decideBackupPilot([r("fail", "untested")]), "pending");
+  assert.equal(decideBackupPilot([restore, r("pass", "fail", false)]), "keep");
+  assert.equal(decideBackupPilot([r("fail", "pass", false), retention]), "migrate");
+  assert.equal(decideBackupPilot([restore, retention]), "coexist");
+  assert.equal(decideBackupPilot([r("fail", "fail")]), "unmet");
 });
