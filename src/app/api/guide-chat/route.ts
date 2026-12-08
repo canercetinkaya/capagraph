@@ -140,7 +140,7 @@ function getFullCapagraphIndex(): string {
     `- / : Interactive M365 Capability Matrix (${ALL_SUB_FEATURES.length} atomic features, BP/E3/E5/Add-ons vs ${COMPETITOR_PRODUCTS.length} products)`,
     `- /compare : Full Directory of ${COMPETITOR_PRODUCTS.length} Enterprise Products (Security-First order)`,
     "- /vs?a=<idA>&b=<idB>&m365=m365-e5 : Side-by-Side Head-to-Head Comparison Studio (2-3 products + M365)",
-    "- /rfp : RFP / POC Requirements Builder & Live 80-Vendor Scorecard",
+    `- /rfp : RFP / POC Requirements Builder & Live ${COMPETITOR_PRODUCTS.length}-Vendor Scorecard`,
     "- /planner : MILP M365 License Planner, Department Personas & 1Y/3Y CFO TCO Simulator",
     "- /updates : Live Change Radar, 620 Official Microsoft SKUs & M365 Roadmap",
     "",
@@ -592,7 +592,7 @@ export async function POST(req: NextRequest) {
               ? "Capagraph AI Rehber şu an geçici olarak yanıt veremedi (sorgu hakkınızdan düşülmedi). Aşağıdaki araçları doğrudan kullanabilirsiniz:"
               : "Capagraph AI Guide is temporarily unavailable (your query quota was not charged). You can use the interactive tools directly:",
           links: [
-            { label: locale === "tr" ? "80 Ürün Karşılaştırma" : "80 Vendor Comparisons", href: "/compare" },
+            { label: locale === "tr" ? `${COMPETITOR_PRODUCTS.length} Ürün Karşılaştırma` : `${COMPETITOR_PRODUCTS.length} Vendor Comparisons`, href: "/compare" },
             { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
             { label: locale === "tr" ? "RFP Skorlayıcı" : "RFP Builder", href: "/rfp" },
             { label: locale === "tr" ? "Lisans Planlayıcı & TCO" : "Planner & TCO", href: "/planner" },
@@ -611,7 +611,7 @@ export async function POST(req: NextRequest) {
     await recordDailyQuota(ip, today, nextUsed);
 
     const defaultLinks: GuideLink[] = [
-      { label: locale === "tr" ? "80 Ürün Karşılaştırma" : "80 Comparisons", href: "/compare" },
+      { label: locale === "tr" ? `${COMPETITOR_PRODUCTS.length} Ürün Karşılaştırma` : `${COMPETITOR_PRODUCTS.length} Comparisons`, href: "/compare" },
       { label: locale === "tr" ? "Yan Yana Stüdyo (VS)" : "VS Studio", href: "/vs" },
     ];
 

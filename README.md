@@ -33,7 +33,7 @@ Enterprise security, IT architecture, and procurement teams routinely overpay mi
 **Capagraph** is an open-source, strictly source-verified **Enterprise Capability Graph** and **Exact Mixed-Integer Linear Programming (MILP) Licensing Engine**:
 
 - **Zero-Hallucination Verbatim Critic Pipeline:** Every vendor capability decision (`full`, `partial`, or explicit `none`) must cite a live, `robots.txt`-compliant official HTTPS vendor document and pass a **verbatim continuous-quote Extractor + independent Critic gate** (`scripts/lib/product_evidence.py`) plus a strict **12-month PDF datasheet freshness cutoff**. Anything undocumented remains transparently `unverified`.
-- **80 Enterprise Products × 220+ Atomic Capabilities:** Side-by-side matrices across Endpoint DLP, Enterprise EDR/XDR, Email Security & BEC, M365 Immutable Backup, Identity/SSE, DSPM, UEM, Collaboration, and Cloud PBX — mapped against **620 official Microsoft SKUs**, **796 Service Plan GUIDs**, **54 Add-on eligibility rules**, and **2,440+ live Microsoft 365 Roadmap items**.
+- **97 Enterprise Products × 220+ Atomic Capabilities:** Side-by-side matrices across Endpoint DLP, Enterprise EDR/XDR, Email Security & BEC (100% 2026 Gartner Magic Quadrant vendor coverage), M365 Immutable Backup, Identity/SSE/IGA, DSPM, UEM, Collaboration, Cloud PBX, and BI — mapped against **620 official Microsoft SKUs**, **796 Service Plan GUIDs**, **54 Add-on eligibility rules**, and **2,440+ live Microsoft 365 Roadmap items**.
 - **Exact Piecewise-TUM MILP Seat Optimizer (`src/lib/milp-solver.ts`):** Solves multi-persona licensing & EA cliff constraints to provable mathematical optimality (`25/25` exhaustive optimality benchmark passing in CI).
 - **Live Public Model Context Protocol (MCP) Server (`/api/mcp` & [`server.json`](./server.json)):** Zero-install JSON-RPC 2.0 MCP endpoint ready for **Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Grok Bot, Cursor, and VS Code**, alongside `/llms.txt`, `/llms-full.txt`, and `/agents.txt`.
 - **Multi-Provider Frontier AI Routing (Anthropic Claude · OpenAI · xAI Grok · Configurable LLMs):** Built-in zero-dependency structured JSON router (`scripts/lib/llm_router.py` & `/api/guide-chat`) supporting **Anthropic Claude (`ANTHROPIC_API_KEY`)**, **OpenAI (`OPENAI_API_KEY` / `AZURE_OPENAI_*`)**, **xAI Grok (`XAI_API_KEY`, 500K+ context)**, and configurable AI APIs for technical datasheet extraction, cross-family Critic verification, and grounded licensing Q&A.
@@ -46,7 +46,7 @@ Enterprise security, IT architecture, and procurement teams routinely overpay mi
 flowchart LR
   subgraph Sources["Official Publisher Sources (HTTPS + robots.txt)"]
     MS["Microsoft Official SKU CSV & Live Roadmap API"]
-    VD["73 Vendor Registries · Docs, Sitemaps & Fresh PDFs"]
+    VD["85 Vendor Registries · Docs, Sitemaps & Fresh PDFs"]
   end
 
   subgraph Agents["Bounded Multi-Agent Verification Engine (Python 3.12)"]
@@ -136,10 +136,10 @@ npm run dev
 Every commit and pull request is gated by five deterministic checks:
 
 ```bash
-# 1. Compliance-as-Code Gate (73 vendor policies, 230+ HTTPS citations, 100% scope/ontology, EU AI Act Art. 50)
+# 1. Compliance-as-Code Gate (85 vendor policies, 260+ HTTPS citations, 100% scope/ontology, EU AI Act Art. 50)
 npm run check:compliance
 
-# 2. Python Evidence, Discovery, LLM Router, Social & Time-Series Unit Tests (55+ tests)
+# 2. Python Evidence, Discovery, LLM Router, Social & Time-Series Unit Tests (54 tests)
 python3 -m unittest discover -s scripts/tests -v
 
 # 3. 115-Question Microsoft 365 Licensing Ground-Truth Benchmark (100% pass gate)
@@ -148,7 +148,7 @@ npm run test:accuracy
 # 4. 25-Scenario Piecewise-TUM MILP Global Optimality Proof (100% exact match)
 npm run test:milp
 
-# 5. TypeScript, ESLint & Next.js 16 Production Build (153 routes)
+# 5. TypeScript, ESLint & Next.js 16 Production Build (170 routes)
 npx tsc --noEmit && npm run lint && npm run build
 ```
 
@@ -158,13 +158,13 @@ npx tsc --noEmit && npm run lint && npm run build
 
 | Path | Responsibility |
 | :--- | :--- |
-| `src/app/` | Next.js 16 App Router (`153` static/dynamic routes including `/vs`, `/planner`, `/rfp`, `/trust`, `/mcp`, `/api/mcp`, `/llms.txt`) |
+| `src/app/` | Next.js 16 App Router (`170` static/dynamic routes including `/vs`, `/planner`, `/rfp`, `/trust`, `/mcp`, `/api/mcp`, `/llms.txt`) |
 | `src/lib/milp-solver.ts` | Exact branch-and-bound / piecewise-TUM Mixed-Integer Linear Programming seat optimizer |
-| `src/data/` | Typed M365 SKUs, Add-on rules, 80 enterprise products (`catalog.ts`), atomic sub-features, and 4-vertical PoC Evaluation Kits (`poc-criteria.ts`) |
+| `src/data/` | Typed M365 SKUs, Add-on rules, 97 enterprise products (`catalog.ts`), atomic sub-features, and 4-vertical PoC Evaluation Kits (`poc-criteria.ts`) |
 | `scripts/capagraph_agent_pipeline.py` | Bounded SHA-256 Watcher, 1-hop + Sitemap Discovery, Extractor, Verbatim Critic & Per-Row Snapshot Guard |
 | `scripts/lib/llm_router.py` | Zero-dependency structured JSON router (**Anthropic Claude**, **OpenAI**, **xAI Grok**, Azure OpenAI, configurable AI APIs + deterministic fallback) |
 | `scripts/compliance_ci_gate.py` | Automated policy, copyright (`<= 550` chars), neutrality, ontology, EU AI Act Art. 50 & typography gate |
-| `config/` | `vendor_registry.json` (`73` vendor policies), `product_scope.json`, `curated_datasheets.json`, `capability_synonyms.json`, `legal_jurisdictions.json` |
+| `config/` | `vendor_registry.json` (`85` vendor policies), `product_scope.json`, `curated_datasheets.json`, `capability_synonyms.json`, `legal_jurisdictions.json` |
 | `db/` | Canonical `ontology_v1.json`, verified facts ledger (`autonomous_verified_facts.json`), official M365 SKU & Roadmap snapshots, PostgreSQL 16 `schema.sql` |
 | `AGENTS.md` / `CLAUDE.md` / `server.json` | Engineering & zero-hallucination constitution for OpenAI Codex, Claude Code, and MCP registries |
 

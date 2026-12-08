@@ -70,7 +70,9 @@
       "allowedHosts": [
         "workspace.google.com",
         "support.google.com",
-        "knowledge.workspace.google.com"
+        "knowledge.workspace.google.com",
+        "cloud.google.com",
+        "docs.cloud.google.com"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
@@ -998,7 +1000,8 @@
       "sourceType": "docs_html",
       "allowedHosts": [
         "www.digitalguardian.com",
-        "static.fortra.com"
+        "static.fortra.com",
+        "www.fortra.com"
       ],
       "robotsTxtAllowed": true,
       "tosReviewed": true,
@@ -1331,6 +1334,224 @@
       "freshnessSlaDays": 14,
       "responsibleEditor": "MCT-Core-Board",
       "lastPolicyReview": "2026-12-01"
+    },
+    {
+      "vendorSlug": "ironscales",
+      "legalName": "IRONSCALES Ltd.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "ironscales.com",
+        "www.ironscales.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "sublime-security",
+      "legalName": "Sublime Security, Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "sublime.security",
+        "docs.sublime.security"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "libracyber",
+      "legalName": "LibraCyber S.r.l. (Libraesva)",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.libracyber.com",
+        "libracyber.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "rpost",
+      "legalName": "RPost Communications Limited",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "rpost.com",
+        "www.rpost.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "public_list",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "retarus",
+      "legalName": "retarus GmbH",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.retarus.com",
+        "docs.retarus.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "tanium",
+      "legalName": "Tanium Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.tanium.com",
+        "help.tanium.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "hcl-software",
+      "legalName": "HCLSoftware (HCL Technologies Ltd.)",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.hcl-software.com",
+        "help.hcl-software.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "adaptiva",
+      "legalName": "Adaptiva",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "adaptiva.com",
+        "www.adaptiva.com",
+        "docs.adaptiva.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "saviynt",
+      "legalName": "Saviynt Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "saviynt.com",
+        "www.saviynt.com",
+        "docs.saviynt.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "quote_only_private",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "dialpad",
+      "legalName": "Dialpad, Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.dialpad.com",
+        "dialpad.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "public_list",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "goto",
+      "legalName": "GoTo Group, Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.goto.com",
+        "support.goto.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "public_list",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
+    },
+    {
+      "vendorSlug": "thoughtspot",
+      "legalName": "ThoughtSpot Inc.",
+      "coverageTier": "A",
+      "sourceType": "docs_html",
+      "allowedHosts": [
+        "www.thoughtspot.com",
+        "docs.thoughtspot.com"
+      ],
+      "robotsTxtAllowed": true,
+      "tosReviewed": true,
+      "contentUsagePolicy": "facts_only",
+      "pricingVisibilityClass": "public_list",
+      "trademarkLogoPermission": false,
+      "freshnessSlaDays": 30,
+      "responsibleEditor": "MCT-Core-Board",
+      "lastPolicyReview": "2026-12-08"
     }
   ]
 }

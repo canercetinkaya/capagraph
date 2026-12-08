@@ -2,49 +2,301 @@
   "schemaVersion": 1,
   "description": "Domain-exact ontology subcategory (group) and leaf scope per specialist product when mapped to shared M365 umbrella capabilities.",
   "products": {
-    "tableau-cloud": { "groups": ["enterprise_bi"] },
-    "qlik-sense-enterprise": { "groups": ["enterprise_bi"] },
-    "uipath-automation": { "groups": ["lowcode_rpa"] },
-    "docusign-esign": { "groups": ["esignature_clm"] },
-    "adobe-acrobat-sign": { "groups": ["esignature_clm"] },
-    "asana-enterprise": { "groups": ["project_work_mgmt"] },
-    "monday-work-os": { "groups": ["project_work_mgmt"] },
-    "smartsheet-enterprise": { "groups": ["project_work_mgmt"] },
-    "openai-chatgpt-ent": { "groups": ["enterprise_ai_assistants", "ai_security_compliance"] },
-    "anthropic-claude-ent": { "groups": ["enterprise_ai_assistants", "ai_security_compliance"] },
-    "glean-work-ai": { "groups": ["enterprise_ai_assistants", "ai_security_compliance"] },
-    "symantec-dlp": { "groups": ["cloud_dlp", "endpoint_dlp", "network_onprem_dlp"] },
-    "trellix-dlp": { "groups": ["cloud_dlp", "endpoint_dlp", "network_onprem_dlp"] },
-    "gtb-dlp": { "groups": ["cloud_dlp", "endpoint_dlp", "network_onprem_dlp"] },
-    "digital-guardian-dlp": { "groups": ["cloud_dlp", "endpoint_dlp", "information_protection_mpip"] },
-    "forcepoint-dlp": { "groups": ["cloud_dlp", "endpoint_dlp", "network_onprem_dlp", "insider_risk_dspm"], "leaves": ["inline_prompt_dlp_block", "ai_label_inheritance_block", "oversharing_dspm_ai", "shadow_ai_browser_discovery", "ai_prompt_audit_ediscovery", "prompt_injection_shield", "ai_hallucination_groundedness", "agent_identity_governance"] },
-    "varonis-dspm": { "groups": ["network_onprem_dlp", "information_protection_mpip", "insider_risk_dspm", "ai_security_compliance"] },
-    "spirion-data-classification": { "groups": ["information_protection_mpip", "network_onprem_dlp", "insider_risk_dspm"] },
-    "netwrix-endpoint-protector": { "groups": ["endpoint_dlp", "cloud_dlp"] },
-    "safetica-dlp": { "groups": ["endpoint_dlp", "cloud_dlp", "insider_risk_dspm"] },
-    "cyera-dspm": { "groups": ["insider_risk_dspm", "information_protection_mpip", "ai_security_compliance"] },
-    "paloalto-prisma-access": { "groups": ["sse_ztna", "cloud_dlp", "ai_security_compliance"] },
-    "netskope-one-sse": { "groups": ["sse_ztna", "cloud_dlp", "endpoint_dlp"], "leaves": ["inline_prompt_dlp_block", "ai_label_inheritance_block", "oversharing_dspm_ai", "shadow_ai_browser_discovery", "ai_prompt_audit_ediscovery", "prompt_injection_shield", "ai_hallucination_groundedness", "agent_identity_governance"] },
-    "cloudflare-zero-trust": { "groups": ["sse_ztna"] },
-    "sailpoint-iga": { "groups": ["iga_pam"] },
-    "cyberark-pam": { "groups": ["iga_pam"] },
-    "ping-identity-workforce": { "groups": ["workforce_iam_ca", "iga_pam"] },
-    "cisco-duo-umbrella": { "groups": ["workforce_iam_ca", "sse_ztna"] },
-    "box-enterprise": { "groups": ["content_storage", "archiving_ediscovery_audit"] },
-    "dropbox-enterprise": { "groups": ["content_storage"] },
-    "miro-enterprise": { "groups": ["content_storage"] },
-    "notion-enterprise": { "groups": ["content_storage"] },
-    "atlassian-confluence-jira": { "groups": ["content_storage"] },
-    "zoom-workplace-phone": { "groups": ["messaging_channels", "video_events", "cloud_pbx", "contact_center_cc"] },
-    "cisco-webex-suite": { "groups": ["messaging_channels", "video_events", "cloud_pbx", "contact_center_cc"] },
-    "citrix-daas": { "leaves": ["persistent_cloud_pc_vdi", "multisession_pooled_vdi"] },
-    "teamviewer-tensor": { "leaves": ["rbac_helpdesk_remote_control", "unattended_server_ot_remote", "external_unmanaged_customer_support"] },
-    "anydesk-enterprise": { "leaves": ["rbac_helpdesk_remote_control", "unattended_server_ot_remote", "external_unmanaged_customer_support"] },
-    "beyondtrust-epm-pra": { "leaves": ["endpoint_privilege_elevation", "rbac_helpdesk_remote_control", "unattended_server_ot_remote", "external_unmanaged_customer_support"] },
-    "jamf-pro": { "leaves": ["deep_apple_macos_declarative", "zero_touch_autopilot_provisioning", "mam_app_protection_byod", "rbac_helpdesk_remote_control", "endpoint_privilege_elevation", "cloud_pki_scep_certificates"] },
-    "ninjaone-rmm": { "leaves": ["thirdparty_app_patch_catalog", "windows_driver_firmware_autopatch", "rbac_helpdesk_remote_control", "unattended_server_ot_remote"] },
-    "okta-zscaler-stack": { "groups": ["workforce_iam_ca", "iga_pam", "sse_ztna"] },
-    "omnissa-ws1": { "groups": ["unified_endpoint_mgmt"], "leaves": ["deep_apple_macos_declarative", "rbac_helpdesk_remote_control", "cloud_pki_scep_certificates"] },
+    "tableau-cloud": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "qlik-sense-enterprise": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "uipath-automation": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "docusign-esign": {
+      "groups": [
+        "esignature_clm"
+      ]
+    },
+    "adobe-acrobat-sign": {
+      "groups": [
+        "esignature_clm"
+      ]
+    },
+    "asana-enterprise": {
+      "groups": [
+        "project_work_mgmt"
+      ]
+    },
+    "monday-work-os": {
+      "groups": [
+        "project_work_mgmt"
+      ]
+    },
+    "smartsheet-enterprise": {
+      "groups": [
+        "project_work_mgmt"
+      ]
+    },
+    "openai-chatgpt-ent": {
+      "groups": [
+        "enterprise_ai_assistants",
+        "ai_security_compliance"
+      ]
+    },
+    "anthropic-claude-ent": {
+      "groups": [
+        "enterprise_ai_assistants",
+        "ai_security_compliance"
+      ]
+    },
+    "glean-work-ai": {
+      "groups": [
+        "enterprise_ai_assistants",
+        "ai_security_compliance"
+      ]
+    },
+    "symantec-dlp": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "network_onprem_dlp"
+      ]
+    },
+    "trellix-dlp": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "network_onprem_dlp"
+      ]
+    },
+    "gtb-dlp": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "network_onprem_dlp"
+      ]
+    },
+    "digital-guardian-dlp": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "information_protection_mpip"
+      ]
+    },
+    "forcepoint-dlp": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "network_onprem_dlp",
+        "insider_risk_dspm"
+      ],
+      "leaves": [
+        "inline_prompt_dlp_block",
+        "ai_label_inheritance_block",
+        "oversharing_dspm_ai",
+        "shadow_ai_browser_discovery",
+        "ai_prompt_audit_ediscovery",
+        "prompt_injection_shield",
+        "ai_hallucination_groundedness",
+        "agent_identity_governance"
+      ]
+    },
+    "varonis-dspm": {
+      "groups": [
+        "network_onprem_dlp",
+        "information_protection_mpip",
+        "insider_risk_dspm",
+        "ai_security_compliance"
+      ]
+    },
+    "spirion-data-classification": {
+      "groups": [
+        "information_protection_mpip",
+        "network_onprem_dlp",
+        "insider_risk_dspm"
+      ]
+    },
+    "netwrix-endpoint-protector": {
+      "groups": [
+        "endpoint_dlp",
+        "cloud_dlp"
+      ]
+    },
+    "safetica-dlp": {
+      "groups": [
+        "endpoint_dlp",
+        "cloud_dlp",
+        "insider_risk_dspm"
+      ]
+    },
+    "cyera-dspm": {
+      "groups": [
+        "insider_risk_dspm",
+        "information_protection_mpip",
+        "ai_security_compliance"
+      ]
+    },
+    "paloalto-prisma-access": {
+      "groups": [
+        "sse_ztna",
+        "cloud_dlp",
+        "ai_security_compliance"
+      ]
+    },
+    "netskope-one-sse": {
+      "groups": [
+        "sse_ztna",
+        "cloud_dlp",
+        "endpoint_dlp"
+      ],
+      "leaves": [
+        "inline_prompt_dlp_block",
+        "ai_label_inheritance_block",
+        "oversharing_dspm_ai",
+        "shadow_ai_browser_discovery",
+        "ai_prompt_audit_ediscovery",
+        "prompt_injection_shield",
+        "ai_hallucination_groundedness",
+        "agent_identity_governance"
+      ]
+    },
+    "cloudflare-zero-trust": {
+      "groups": [
+        "sse_ztna"
+      ]
+    },
+    "sailpoint-iga": {
+      "groups": [
+        "iga_pam"
+      ]
+    },
+    "cyberark-pam": {
+      "groups": [
+        "iga_pam"
+      ]
+    },
+    "ping-identity-workforce": {
+      "groups": [
+        "workforce_iam_ca",
+        "iga_pam"
+      ]
+    },
+    "cisco-duo-umbrella": {
+      "groups": [
+        "workforce_iam_ca",
+        "sse_ztna"
+      ]
+    },
+    "box-enterprise": {
+      "groups": [
+        "content_storage",
+        "archiving_ediscovery_audit"
+      ]
+    },
+    "dropbox-enterprise": {
+      "groups": [
+        "content_storage"
+      ]
+    },
+    "miro-enterprise": {
+      "groups": [
+        "content_storage"
+      ]
+    },
+    "notion-enterprise": {
+      "groups": [
+        "content_storage"
+      ]
+    },
+    "atlassian-confluence-jira": {
+      "groups": [
+        "content_storage"
+      ]
+    },
+    "zoom-workplace-phone": {
+      "groups": [
+        "messaging_channels",
+        "video_events",
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "cisco-webex-suite": {
+      "groups": [
+        "messaging_channels",
+        "video_events",
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "citrix-daas": {
+      "leaves": [
+        "persistent_cloud_pc_vdi",
+        "multisession_pooled_vdi"
+      ]
+    },
+    "teamviewer-tensor": {
+      "leaves": [
+        "rbac_helpdesk_remote_control",
+        "unattended_server_ot_remote",
+        "external_unmanaged_customer_support"
+      ]
+    },
+    "anydesk-enterprise": {
+      "leaves": [
+        "rbac_helpdesk_remote_control",
+        "unattended_server_ot_remote",
+        "external_unmanaged_customer_support"
+      ]
+    },
+    "beyondtrust-epm-pra": {
+      "leaves": [
+        "endpoint_privilege_elevation",
+        "rbac_helpdesk_remote_control",
+        "unattended_server_ot_remote",
+        "external_unmanaged_customer_support"
+      ]
+    },
+    "jamf-pro": {
+      "leaves": [
+        "deep_apple_macos_declarative",
+        "zero_touch_autopilot_provisioning",
+        "mam_app_protection_byod",
+        "rbac_helpdesk_remote_control",
+        "endpoint_privilege_elevation",
+        "cloud_pki_scep_certificates"
+      ]
+    },
+    "ninjaone-rmm": {
+      "leaves": [
+        "thirdparty_app_patch_catalog",
+        "windows_driver_firmware_autopatch",
+        "rbac_helpdesk_remote_control",
+        "unattended_server_ot_remote"
+      ]
+    },
+    "okta-zscaler-stack": {
+      "groups": [
+        "workforce_iam_ca",
+        "iga_pam",
+        "sse_ztna"
+      ]
+    },
+    "omnissa-ws1": {
+      "groups": [
+        "unified_endpoint_mgmt"
+      ],
+      "leaves": [
+        "deep_apple_macos_declarative",
+        "rbac_helpdesk_remote_control",
+        "cloud_pki_scep_certificates"
+      ]
+    },
     "google-workspace-ent": {
       "leaves": [
         "desktop_install_5_devices",
@@ -98,41 +350,335 @@
         "double_key_byok"
       ]
     },
-    "crowdstrike-falcon": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "sentinelone-singularity": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "paloalto-cortex-xdr": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "sophos-intercept-x": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "kaspersky-next-edr": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "bitdefender-gravityzone": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "fortinet-fortiedr": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "eset-protect-enterprise": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "checkpoint-harmony-endpoint": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure", "inbound_phish_malware", "email_secops_training"] },
-    "trendmicro-vision-one-edr": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "cisco-secure-endpoint": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "trellix-endpoint-edr": { "groups": ["epp_prevention", "edr_xdr_hunting", "vulnerability_exposure"] },
-    "proofpoint-core-email": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "mimecast-email-sec": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "trendmicro-email": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "abnormal-email-security": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "barracuda-email-protection": { "groups": ["inbound_phish_malware", "email_secops_training", "immutable_saas_backup"] },
-    "fortinet-fortimail": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "cisco-secure-email": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "checkpoint-harmony-email": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "darktrace-email": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "knowbe4-security-awareness": { "groups": ["inbound_phish_malware", "email_secops_training"] },
-    "veeam-m365": { "groups": ["immutable_saas_backup"] },
-    "avepoint-cloud-backup": { "groups": ["immutable_saas_backup"] },
-    "rubrik-m365-backup": { "groups": ["immutable_saas_backup"] },
-    "druva-m365-backup": { "groups": ["immutable_saas_backup"] },
-    "commvault-cloud-m365": { "groups": ["immutable_saas_backup"] },
-    "cohesity-dataprotect-m365": { "groups": ["immutable_saas_backup"] },
-    "acronis-cyber-protect": { "groups": ["immutable_saas_backup", "epp_prevention"] },
-    "ringcentral-ex": { "groups": ["cloud_pbx", "contact_center_cc"] },
-    "genesys-cloud-cx": { "groups": ["cloud_pbx", "contact_center_cc"] },
-    "eight-by-eight-voice": { "groups": ["cloud_pbx", "contact_center_cc"] },
-    "slack-pro": { "groups": ["messaging_channels", "video_events"], "leaves": ["modular_collaborative_workspaces", "records_disposition_review"] },
-    "manageengine-endpoint-central": { "groups": ["unified_endpoint_mgmt", "remote_epm_vdi"] },
-    "ivanti-neurons-uem": { "groups": ["unified_endpoint_mgmt", "remote_epm_vdi"] },
-    "delinea-secret-server": { "groups": ["iga_pam"], "leaves": ["vpnless_private_app_ztna"] }
+    "crowdstrike-falcon": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "sentinelone-singularity": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "paloalto-cortex-xdr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "sophos-intercept-x": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "kaspersky-next-edr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "bitdefender-gravityzone": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "fortinet-fortiedr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "eset-protect-enterprise": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "checkpoint-harmony-endpoint": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure",
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "trendmicro-vision-one-edr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "cisco-secure-endpoint": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "trellix-endpoint-edr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "proofpoint-core-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "mimecast-email-sec": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "trendmicro-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "abnormal-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "barracuda-email-protection": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training",
+        "immutable_saas_backup"
+      ]
+    },
+    "fortinet-fortimail": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "cisco-secure-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "checkpoint-harmony-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "darktrace-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "knowbe4-security-awareness": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "veeam-m365": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "avepoint-cloud-backup": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "rubrik-m365-backup": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "druva-m365-backup": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "commvault-cloud-m365": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "cohesity-dataprotect-m365": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "acronis-cyber-protect": {
+      "groups": [
+        "immutable_saas_backup",
+        "epp_prevention"
+      ]
+    },
+    "ringcentral-ex": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "genesys-cloud-cx": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "eight-by-eight-voice": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "slack-pro": {
+      "groups": [
+        "messaging_channels",
+        "video_events"
+      ],
+      "leaves": [
+        "modular_collaborative_workspaces",
+        "records_disposition_review"
+      ]
+    },
+    "manageengine-endpoint-central": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "remote_epm_vdi"
+      ]
+    },
+    "ivanti-neurons-uem": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "remote_epm_vdi"
+      ]
+    },
+    "delinea-secret-server": {
+      "groups": [
+        "iga_pam"
+      ],
+      "leaves": [
+        "vpnless_private_app_ztna"
+      ]
+    },
+    "ironscales-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "sublime-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "sophos-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "cloudflare-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "libracyber-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "fortra-cloud-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "rpost-rmail": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "varonis-interceptor-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "retarus-email-security": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "tanium-aem": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "vulnerability_exposure"
+      ]
+    },
+    "hcl-bigfix-workspace": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "vulnerability_exposure"
+      ]
+    },
+    "adaptiva-onesite": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "vulnerability_exposure"
+      ]
+    },
+    "saviynt-identity-cloud": {
+      "groups": [
+        "iga_pam"
+      ]
+    },
+    "dialpad-connect": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "goto-connect": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "google-looker": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "thoughtspot-analytics": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    }
   }
 }

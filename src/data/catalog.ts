@@ -3665,6 +3665,499 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       },
     },
   },
+  {
+    id: "ironscales-email",
+    vendor: "IRONSCALES",
+    productName: "IRONSCALES Agentic AI Email Security & SAT",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Microsoft 365 ve Teams için API tabanlı uyarlanabilir yapay zekâ kimlik avı, BEC, hesap ele geçirme koruması ve entegre oltalama simülasyonu.",
+      en: "API-native adaptive AI email security stopping phishing, BEC, and account takeover across Microsoft 365 and Teams with built-in phishing simulation.",
+    },
+    partnerPitchBrief: {
+      tr: "MX kaydı değiştirmeden posta kutusu seviyesinde çalışır; M365 E5 içindeki Defender for Office 365 P2 ve Attack Simulation Training ile doğrudan çakışır.",
+      en: "Operates at the mailbox level via Graph API without MX changes, directly overlapping Defender for Office 365 P2 and Attack Simulation Training.",
+    },
+    officialUrl: "https://ironscales.com/platform",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Posta kutusu düzeyi otomatik olay müdahalesi, kitle kaynaklı tehdit istihbaratı, Teams koruması ve oltalama simülasyonu sunar.",
+          en: "Delivers mailbox-level automated remediation, crowdsourced threat intelligence, Teams protection, and integrated phishing simulations.",
+        },
+        citationUrl: "https://ironscales.com/platform",
+      },
+    },
+  },
+  {
+    id: "sublime-email-security",
+    vendor: "Sublime Security",
+    productName: "Sublime Security Programmable Email Security",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 4.8,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Kod olarak tespit (Message Query Language) ve otonom yapay zekâ analist ajanlarıyla çalışan API tabanlı bulut e-posta güvenlik platformu.",
+      en: "API-connected cloud email security built on programmable detection-as-code (MQL) and autonomous AI triage agents for Microsoft 365.",
+    },
+    partnerPitchBrief: {
+      tr: "Tespit mühendisliği ekipleri için şeffaf MQL kuralları ve otomatik kötüye kullanım kutusu (abuse mailbox) triyajı sunar; Defender for Office 365 P2 ile örtüşür.",
+      en: "Provides transparent MQL detection rules and autonomous abuse-mailbox triage alongside or replacing Defender for Office 365 P2.",
+    },
+    officialUrl: "https://docs.sublime.security/docs/overview",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "MQL tespit kuralları, QR/OCR derin içerik analizi, VIP taklit koruması ve otonom kullanıcı bildirimi triyajı sağlar.",
+          en: "Combines programmable MQL rules, QR/OCR inspection, M365 VIP impersonation sync, and autonomous user-report triage.",
+        },
+        citationUrl: "https://docs.sublime.security/docs/overview",
+      },
+    },
+  },
+  {
+    id: "sophos-email-security",
+    vendor: "Sophos",
+    productName: "Sophos Email Security (Mailflow & Gateway)",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 3.8,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Microsoft 365 Mailflow API veya MX ağ geçidi üzerinden çalışan kimlik avı, zararlı yazılım, BEC ve teslimat sonrası geri çekme çözümü.",
+      en: "Cloud email security protecting Microsoft 365 via native Exchange Mailflow API or MX gateway against phishing, BEC, and malware.",
+    },
+    partnerPitchBrief: {
+      tr: "Sophos Central/MDR kullanan kurumlarda sık görülür; M365 E5 veya Defender for Office 365 eklentisi ile aynı gelen kutusu koruma bütçesini paylaşır.",
+      en: "Integrates with Sophos Central XDR/MDR and M365 Quarantine, overlapping Defender for Office 365 P1/P2.",
+    },
+    officialUrl: "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "DNS/MX değiştirmeden M365 Mailflow entegrasyonu, birleşik M365 karantina yönetimi ve kimlik avı engelleme sunar.",
+          en: "Supports MX-less M365 Mailflow deployment, unified M365 quarantine management, and anti-phishing inspection.",
+        },
+        citationUrl: "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      },
+    },
+  },
+  {
+    id: "cloudflare-email-security",
+    vendor: "Cloudflare",
+    productName: "Cloudflare Email Security (formerly Area 1)",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 4.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Saldırgan altyapısını önceden tarayarak kimlik avı, BEC ve tedarik zinciri e-posta saldırılarını MX/satır içi veya M365 API üzerinden durduran bulut koruması.",
+      en: "Pre-emptive cloud email security stopping phishing, BEC, and supply-chain spoofing via inline MX, journaling, or Microsoft 365 Graph API.",
+    },
+    partnerPitchBrief: {
+      tr: "Cloudflare One Zero Trust ile tek panelde birleşir; M365 E5 yenilemelerinde Defender for Office 365 ile çift ödeme yaratıp yaratmadığı kontrol edilmelidir.",
+      en: "Unifies with Cloudflare One SSE and deploys inline or via M365 post-delivery API, overlapping Defender for Office 365.",
+    },
+    officialUrl: "https://developers.cloudflare.com/cloudflare-one/email-security/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "MX/Inline teslimat öncesi engelleme ve M365 API teslimat sonrası otomatik geri çekme modlarını destekler.",
+          en: "Supports both pre-delivery MX/Inline interception and post-delivery Microsoft 365 API threat retraction.",
+        },
+        citationUrl: "https://developers.cloudflare.com/cloudflare-one/email-security/",
+      },
+    },
+  },
+  {
+    id: "libracyber-email-security",
+    vendor: "LibraCyber",
+    productName: "LibraCyber Email Security (Libraesva)",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 3.9,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Gelişmiş kimlik avı/BEC engelleme, uyarlanabilir akıllı uyarı bantları, DMARC, e-posta arşivleme ve farkındalık eğitimini birleştiren Avrupa merkezli platform.",
+      en: "European email security suite combining SEG/API threat defense, BEC detection, Smart Banners, DMARC, archiving, and awareness training.",
+    },
+    partnerPitchBrief: {
+      tr: "AB veri egemenliği arayan kurumlarda tercih edilir; M365 E5 içindeki Defender for Office 365 P2 ve Attack Simulation yetenekleriyle doğrudan çakışır.",
+      en: "Favored for European data sovereignty while directly overlapping Defender for Office 365 P2 and phishing simulation.",
+    },
+    officialUrl: "https://www.libracyber.com/platform/email-security/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Sıfırıncı gün zararlı yazılım koruması, BEC niyet analizi, dinamik Smart Banners ve oltalama simülasyonu içerir.",
+          en: "Combines zero-day sandboxing, AI intent analysis for BEC, contextual Smart Banners, and phishing simulations.",
+        },
+        citationUrl: "https://www.libracyber.com/platform/email-security/",
+      },
+    },
+  },
+  {
+    id: "fortra-cloud-email",
+    vendor: "Fortra",
+    productName: "Fortra Email Security (Cloud Email Protection & Agari DMARC)",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Agari kimlik/BEC koruması, kurumsal DMARC otomasyonu, Clearswift içerik temizleme ve PhishLabs tehdit triyajını birleştiren e-posta güvenliği ailesi.",
+      en: "Unified email security portfolio combining Cloud Email Protection (Agari BEC defense), automated DMARC enforcement, and suspicious email triage.",
+    },
+    partnerPitchBrief: {
+      tr: "Gelen kutusu BEC koruması Defender for Office 365 P2 ile çakışırken, harici alan adı DMARC otomasyonu M365'i tamamlayıcı katman olarak kalabilir.",
+      en: "Inbox BEC detection overlaps Defender for Office 365 P2, whereas hosted DMARC enforcement complements Exchange Online.",
+    },
+    officialUrl: "https://www.fortra.com/platform/cloud-email-protection",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "M365 API tabanlı BEC/kimlik taklidi tespiti, teslimat sonrası otomatik temizleme ve DMARC kimlik doğrulaması sunar.",
+          en: "Provides API-based BEC and executive impersonation defense, post-delivery remediation, and DMARC automation.",
+        },
+        citationUrl: "https://www.fortra.com/platform/cloud-email-protection",
+      },
+    },
+  },
+  {
+    id: "rpost-rmail",
+    vendor: "RPost",
+    productName: "RPost RMail Email Security & Registered Encryption",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 5.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Outlook entegreli uçtan uca e-posta şifreleme, mahkemede geçerli teslimat kanıtı (Registered Email), dinleme tespiti ve giden DLP koruması.",
+      en: "Outlook-integrated email encryption, court-admissible Registered Receipt delivery proof, AI eavesdropping detection, and outbound DLP.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart şifreleme ihtiyacı Purview Message Encryption (OME) ile karşılanabilir; ancak hukuki tebligat ispatı (Registered Receipt) gereken sektörlerde M365'i tamamlar.",
+      en: "Overlaps Purview Message Encryption for routine encrypted mail while filling legal certified-delivery proof requirements.",
+    },
+    officialUrl: "https://rpost.com/rpostone-platform",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "partial",
+        architectureNote: {
+          tr: "PRE-Crime/RAPTOR AI ile hesap ele geçirme, dinleme (eavesdropping) ve yanlış alıcı hatalarını Outlook içinden engeller.",
+          en: "Focuses on outbound human-error prevention, eavesdropping detection, and BEC reconnaissance alerts alongside inbound gateways.",
+        },
+        citationUrl: "https://rpost.com/rpostone-platform",
+      },
+    },
+  },
+  {
+    id: "varonis-interceptor-email",
+    vendor: "Varonis",
+    productName: "Varonis Interceptor (AI-Native Email Security)",
+    category: "email_collab_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 5.2,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "SlashNext teknolojisi üzerine kurulu, çok kanallı sosyal mühendislik, QR/bağlantı oltalama ve BEC saldırılarını durduran yapay zekâ tabanlı e-posta koruması.",
+      en: "AI-native email and messaging security (built on SlashNext) detecting multi-stage phishing, BEC, and social engineering attacks.",
+    },
+    partnerPitchBrief: {
+      tr: "Varonis DSPM/MDDR müşterilerinde veri güvenliğiyle birleştirilir; e-posta katmanında M365 E5 Defender for Office 365 P2 ile çakışma analizi yapılmalıdır.",
+      en: "Extends Varonis DSPM/MDDR to the inbox, overlapping Microsoft Defender for Office 365 P2 anti-phishing controls.",
+    },
+    officialUrl: "https://www.varonis.com/blog/varonis-interceptor",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Yapay zekâ tabanlı kimlik avı, BEC, kimlik taklidi tespiti ve posta kutusundan otomatik tehdit temizleme sağlar.",
+          en: "Delivers AI phishing, BEC, and impersonation detection with automated mailbox threat removal.",
+        },
+        citationUrl: "https://www.varonis.com/blog/varonis-interceptor",
+      },
+    },
+  },
+  {
+    id: "retarus-email-security",
+    vendor: "Retarus",
+    productName: "Retarus Secure Email Platform (ATP & M365 API/SEG)",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 4.2,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Avrupa veri merkezleri üzerinden hem MX ağ geçidi (SEG) hem de M365 API dağıtımı sunan çoklu antivirüs, kum havuzu ve Patient Zero Detection çözümü.",
+      en: "Sovereign European cloud email security supporting both MX Secure Email Gateway and Microsoft 365 API deployment with sandboxing and Patient Zero Detection.",
+    },
+    partnerPitchBrief: {
+      tr: "Karma E1/E3/E5 ortamlarında veya sıkı Avrupa regülasyonlarında kullanılır; tam E5 geçişinde Defender for Office 365 P2 ile bütçe çakışması oluşturur.",
+      en: "Provides multi-engine ATP, CxO fraud detection, and post-delivery retraction overlapping Defender for Office 365 P2.",
+    },
+    officialUrl: "https://docs.retarus.com/seg/microsoft-365-configuration-administrator-manual",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Dörtlü tarama motoru, yapay zekâ kum havuzu, tıklama anı URL koruması ve teslimat sonrası otomatik geri çekme içerir.",
+          en: "Includes multi-engine malware scanning, sandboxing, Time-of-Click URL rewriting, and patented post-delivery retraction.",
+        },
+        citationUrl: "https://www.retarus.com/products/email-security/",
+      },
+    },
+  },
+  {
+    id: "tanium-aem",
+    vendor: "Tanium",
+    productName: "Tanium Autonomous Endpoint Management (AEM)",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 9.5,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Yüz binlerce uç noktada gerçek zamanlı sorgulama, otonom işletim sistemi/üçüncü parti yama dağıtımı ve risk bazlı zafiyet giderme platformu.",
+      en: "Real-time autonomous endpoint management, staged OS and third-party patching, and vulnerability remediation at massive enterprise scale.",
+    },
+    partnerPitchBrief: {
+      tr: "Microsoft Intune + Windows Autopatch temel MDM ihtiyacını karşılarken; Tanium büyük ölçekli sunucu/iş istasyonu gerçek zamanlı yama ve telemetri katmanında konumlanır.",
+      en: "Complements Microsoft Intune with real-time linear-chain endpoint querying and autonomous cross-OS patch orchestration, overlapping Intune Suite patching.",
+    },
+    officialUrl: "https://www.tanium.com/solutions/autonomous-patch-management",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Windows, macOS ve Linux üzerinde gerçek zamanlı otonom yama, yazılım dağıtımı ve uyumluluk doğrulaması sağlar.",
+          en: "Delivers real-time cross-OS patching, software deployment, and staged ring rollouts at enterprise scale.",
+        },
+        citationUrl: "https://help.tanium.com/bundle/ug_patch_cloud/page/patch/overview.html",
+      },
+    },
+  },
+  {
+    id: "hcl-bigfix-workspace",
+    vendor: "HCLSoftware",
+    productName: "HCL BigFix Workspace+ & Enterprise Patch",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 7.0,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "100'den fazla işletim sistemi varyantı (Windows, macOS, Linux, UNIX) ve üçüncü parti uygulamalar için yüksek ilk-sefer başarı oranlı kurumsal yama ve uç nokta yönetimi.",
+      en: "Heterogeneous endpoint management and automated Fixlet patching across Windows, macOS, Linux, UNIX, and third-party applications.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart Windows/macOS istemcileri Intune'a konsolide edilebilir; BigFix özellikle heterojen Linux/UNIX sunucu ve sıkı SLA yama raporlaması gereken yerlerde korunur.",
+      en: "Overlaps Intune and Intune Suite on Windows/macOS workstations while extending continuous Fixlet patch compliance to Linux/UNIX servers.",
+    },
+    officialUrl: "https://help.hcl-software.com/bigfix/11.0/patch/Patch/Patch_Dashboard/c_patch_compliance_report.html",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "full",
+        architectureNote: {
+          tr: "Politika tabanlı sürekli yama otomasyonu, MDM yaşam döngüsü ve denetime hazır yama uyumluluk raporlaması sunar.",
+          en: "Provides continuous Fixlet patch policies, MDM lifecycle management, and audit-ready patch compliance reporting.",
+        },
+        citationUrl: "https://help.hcl-software.com/bigfix/11.0/patch/Patch/Patch_Dashboard/c_patch_compliance_report.html",
+      },
+    },
+  },
+  {
+    id: "adaptiva-onesite",
+    vendor: "Adaptiva",
+    productName: "Adaptiva OneSite Autonomous Endpoint Management & Patch",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 6.0,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Sunucu altyapısı gerektirmeyen eşler arası (P2P) bant genişliği optimizasyonu, Windows/BIOS/1.700+ üçüncü parti uygulama için otonom yama ve AirGap desteği.",
+      en: "Peer-to-peer autonomous endpoint management and zero-infrastructure patching across Windows, drivers, BIOS, and 1,700+ third-party applications.",
+    },
+    partnerPitchBrief: {
+      tr: "Intune ve Microsoft Defender zafiyet sinyalleriyle entegre çalışır; üçüncü parti uygulama yamalamada Intune Enterprise App Management ile çakışır.",
+      en: "Integrates with Microsoft Intune and Defender vulnerability signals while overlapping Intune Enterprise App Management for third-party patching.",
+    },
+    officialUrl: "https://docs.adaptiva.com/platform/user-guide",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "WAN dar boğazı yaratmayan P2P içerik dağıtımı, dalga bazlı otonom yama ve gerçek zamanlı geri alma (rollback) kontrolleri sunar.",
+          en: "Combines WAN-aware peer-to-peer distribution, risk-prioritized deployment waves, and real-time patch pause/rollback.",
+        },
+        citationUrl: "https://adaptiva.com/products/onesite-patch",
+      },
+    },
+  },
+  {
+    id: "saviynt-identity-cloud",
+    vendor: "Saviynt",
+    productName: "Saviynt Enterprise Identity Cloud (IGA & PAM)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 9.0,
+    overlapsM365Suite: "entra-id-governance",
+    summary: {
+      tr: "Kimlik yönetişimi (IGA), görevler ayrılığı (SoD) denetimi, üçüncü parti yaşam döngüsü ve bulut ayrıcalıklı erişim yönetimini (PAM) birleştiren SaaS platformu.",
+      en: "Converged SaaS Identity Governance and Administration (IGA), fine-grained application SoD controls, third-party lifecycle, and cloud PAM.",
+    },
+    partnerPitchBrief: {
+      tr: "Temel erişim incelemeleri ve yaşam döngüsü iş akışlarında Entra ID Governance ile çakışır; SAP/ERP derin görevler ayrılığı (SoD) gereken kurumlarda Entra'yı tamamlar.",
+      en: "Overlaps Microsoft Entra ID Governance on access reviews and lifecycle workflows while extending deep SoD governance to SAP/ERP ecosystems.",
+    },
+    officialUrl: "https://saviynt.com/products/identity-governance-and-administration",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Entra ID ve Microsoft Teams onay akışlarıyla entegre IGA, erişim sertifikasyonu, dış kimlik yönetimi ve bulut PAM sunar.",
+          en: "Provides converged IGA, access certifications, Teams-integrated approvals, and just-in-time privileged access.",
+        },
+        citationUrl: "https://saviynt.com/products/identity-governance-and-administration",
+      },
+    },
+  },
+  {
+    id: "dialpad-connect",
+    vendor: "Dialpad",
+    productName: "Dialpad Connect & AI Contact Center",
+    category: "voice_telephony",
+    relationship: "replaces",
+    indicativePriceUsd: 15.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Gerçek zamanlı yapay zekâ çağrı transkripsiyonu, bulut santral (Cloud PBX), iş mesajlaşması ve Microsoft Teams Direct Routing entegrasyonlu UCaaS platformu.",
+      en: "AI-powered Cloud PBX, business messaging, and contact center platform supporting native Microsoft Teams Direct Routing and embedded calling.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart kurumsal ses ihtiyacı M365 E5 içindeki Teams Phone Standard ile konsolide edilebilir; Dialpad korunacaksa Direct Routing kurgulanmalıdır.",
+      en: "Overlaps Teams Phone Standard inside M365 E5 for enterprise telephony, or integrates into Teams via Direct Routing.",
+    },
+    officialUrl: "https://www.dialpad.com/microsoft-teams-integration/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Bulut PBX çağrı yönlendirme, canlı yapay zekâ transkripsiyonu, IVR ve Microsoft Teams içi telefon entegrasyonu sağlar.",
+          en: "Delivers cloud PBX call control, live AI transcription, auto-attendants, and embedded Microsoft Teams calling.",
+        },
+        citationUrl: "https://www.dialpad.com/microsoft-teams-integration/",
+      },
+    },
+  },
+  {
+    id: "goto-connect",
+    vendor: "GoTo",
+    productName: "GoTo Connect Cloud PBX & Contact Center",
+    category: "voice_telephony",
+    relationship: "replaces",
+    indicativePriceUsd: 16.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Görsel çağrı akışı editörü, bulut santral, yapay zekâ resepsiyonist ve sertifikalı Microsoft Teams Connector sunan birleşik iletişim (UCaaS) çözümü.",
+      en: "Cloud PBX phone system, visual dial-plan editor, and contact center platform with native GoTo Connect Teams Connector integration.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E5 planına geçen kurumlarda Teams Phone Standard ile doğrudan lisans çakışması yaratır; konsolidasyonla koltuk başı iletişim maliyeti düşürülür.",
+      en: "Directly overlaps Microsoft Teams Phone Standard in M365 E5 while supporting Teams dial-pad integration via Teams Connector.",
+    },
+    officialUrl: "https://www.goto.com/connect/solutions/cloud-pbx-phone-system",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Bulut santral, otomatik karşılama (IVR), kuyruk yönetimi ve Microsoft Teams tuş takımı entegrasyonu içerir.",
+          en: "Provides cloud PBX extensions, IVR call queues, attendant console, and native Microsoft Teams dial-pad integration.",
+        },
+        citationUrl: "https://www.goto.com/integrations/teamsconnector",
+      },
+    },
+  },
+  {
+    id: "google-looker",
+    vendor: "Google Cloud",
+    productName: "Google Cloud Looker (Semantic BI & Analytics)",
+    category: "workflow_esign_bi",
+    relationship: "replaces",
+    indicativePriceUsd: 30.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "LookML merkezi anlamsal veri modelleme dili, canlı veritabanı sorgulama, gömülü analitik ve konuşma tabanlı veri ajanları sunan kurumsal BI platformu.",
+      en: "Enterprise business intelligence and embedded analytics platform powered by the LookML semantic modeling layer and conversational data agents.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E5 her kullanıcıya Power BI Pro lisansı içerir; BigQuery dışındaki genel kurumsal raporlamaları Power BI'a taşımak yüksek BI lisans tekrarını önler.",
+      en: "Overlaps Power BI Pro bundled at $0 incremental cost inside M365 E5 for enterprise dashboards and governed semantic models.",
+    },
+    officialUrl: "https://docs.cloud.google.com/looker/docs/dashboards",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "full",
+        architectureNote: {
+          tr: "LookML merkezi semantik katmanı, canlı SQL panoları ve doğal dilde konuşma tabanlı analitik ajanları sunar.",
+          en: "Delivers governed LookML semantic models, live database dashboards, and conversational analytics agents.",
+        },
+        citationUrl: "https://docs.cloud.google.com/looker/docs/conversational-analytics-overview",
+      },
+    },
+  },
+  {
+    id: "thoughtspot-analytics",
+    vendor: "ThoughtSpot",
+    productName: "ThoughtSpot Agentic Analytics & Liveboards",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 25.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Bulut veri ambarları üzerinde arama ve yapay zekâ ajanı (Spotter) tabanlı self-servis iş zekâsı, etkileşimli Liveboards ve gömülü analitik platformu.",
+      en: "AI-native conversational analytics (Spotter) and interactive Liveboards running directly on cloud data warehouses.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart yönetici panoları ve self-servis rapor paylaşımı M365 E5 içindeki Power BI Pro + Copilot ile konsolide edilerek koltuk başı maliyet azaltılabilir.",
+      en: "Overlaps Power BI Pro bundled in M365 E5 for interactive enterprise dashboards and natural-language data exploration.",
+    },
+    officialUrl: "https://docs.thoughtspot.com/cloud/latest/business-user",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "full",
+        architectureNote: {
+          tr: "Spotter konuşma tabanlı analitik, etkileşimli Liveboards ve yapay zekâ destekli anomali/içgörü keşfi sağlar.",
+          en: "Provides Spotter conversational BI search, interactive Liveboards, and AI-guided Answer Explorer drill-downs.",
+        },
+        citationUrl: "https://docs.thoughtspot.com/cloud/latest/spotter-viz",
+      },
+    },
+  },
 ];
 
 export const SCENARIO_PRESETS: ScenarioPreset[] = [
