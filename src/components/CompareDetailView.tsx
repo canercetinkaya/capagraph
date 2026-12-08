@@ -7,6 +7,7 @@ import { useLocale } from "@/components/LocaleProvider";
 import EmbedCodeButton from "@/components/EmbedCodeButton";
 import CopyMarkdownButton from "@/components/CopyMarkdownButton";
 import EvidencePopover from "@/components/EvidencePopover";
+import { MigrationReviewContent, migrationTitle } from "@/components/MigrationDifferences";
 import {
   getProductSourceStatus,
   getUnverifiedReason,
@@ -150,6 +151,16 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           </Link>
         </div>
       )}
+
+      {model.migrationReview && <section className="panel migration-review" aria-labelledby="migration-differences">
+        <div className="panel-header">
+          <h2 className="panel-title" id="migration-differences">{migrationTitle[dataLocale]}</h2>
+        </div>
+        <MigrationReviewContent review={model.migrationReview} locale={dataLocale} />
+        <Link className="doc-link" href={`/planner?focus=${encodeURIComponent(competitor.id)}&tool=brief`}>
+          {isTr ? "Zorunlu Backup PoC ölçütlerini seç →" : "Select mandatory Backup PoC checks →"}
+        </Link>
+      </section>}
 
       {model.relevantSubFeatures.length > 0 && (
         <section className="panel">

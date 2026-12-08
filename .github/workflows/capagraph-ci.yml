@@ -38,6 +38,9 @@ jobs:
           npm run check:compliance
           python3 -m unittest discover -s scripts/tests -p 'test_product_evidence.py'
 
+      - name: Check migration differences and source provenance
+        run: node --test scripts/tests/test-migration-differences.mjs
+
       - name: Run 105-Question Licensing & Ecosystem Accuracy Benchmark (>=95% Gate)
         run: npm run test:accuracy
 

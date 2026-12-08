@@ -1,0 +1,58 @@
+import type { Locale } from "@/data/catalog";
+import { BACKUP_PILOT_CHECKS } from "@/data/migration-checklist";
+import { decideBackupPilot, EMPTY_PILOT_RESULT, type BackupDecision, type PilotResult, type TestResult } from "@/lib/backup-pilot";
+
+const labels: Record<TestResult, Record<Locale, string>> = {
+  untested: { tr: "Test edilmedi", en: "Not tested" },
+  pass: { tr: "Geçti", en: "Passed" },
+  fail: { tr: "Kaldı", en: "Failed" },
+};
+
+const decisions: Record<BackupDecision, Record<Locale, string>> = {
+  pending: { tr: "Karar bekliyor: zorunlu ölçütleri seçip eksik PoC sonuçlarını girin.", en: "Decision pending: select mandatory checks and enter the missing PoC results." },
+  migrate: { tr: "Geçiş adayı: Microsoft seçilen zorunlu testlerin tamamını geçti.", en: "Migration candidate: Microsoft passed all selected mandatory checks." },
+  keep: { tr: "Mevcut ürünü koru: zorunlu testlerin tamamını mevcut ürün geçti, Microsoft en az birini karşılamadı.", en: "Keep the incumbent: it passed all mandatory checks and Microsoft failed at least one." },
+  coexist: { tr: "Birlikte kullanım adayı: her ürün farklı bir zorunlu testi karşılıyor. Birleşik tasarımı ayrıca doğrulayın.", en: "Coexistence candidate: each product covers a different mandatory check. Validate the combined design separately." },
+  unmet: { tr: "Zorunlu gereksinim açık: iki ürün de en az bir aynı zorunlu testte kaldı.", en: "Mandatory requirement unmet: both products failed at least one common mandatory check." },
+};
+
+type Results = Record<string, PilotResult>;
+
+export function backupPilotBriefLines(results: Results, locale: Locale) {
+  return [
+    decisions[decideBackupPilot(Object.values(results))][locale],
+    ...BACKUP_PILOT_CHECKS.flatMap((check) => {
+      const result = results[check.id];
+      return result?.required ? [`${check.name[locale]}: Microsoft ${labels[result.microsoft][locale]} · ${locale === "tr" ? "Mevcut ürün" : "Incumbent"} ${labels[result.incumbent][locale]}. ${check.criterion[locale]}`] : [];
+    }),
+  ];
+}
+
+export default function BackupPilotChecklist({ results, onChange, locale }: {
+  results: Results;
+  onChange: (checkId: string, result: PilotResult) => void;
+  locale: Locale;
+}) {
+  const tr = locale === "tr";
+  return <div className="backup-pilot-checklist">
+    <h4>{tr ? "Backup PoC kararı" : "Backup PoC decision"}</h4>
+    <p>{tr ? "Sonuçlar bu oturumda kalır. Yalnızca kendi pilotunuzda gözlemlediğiniz sonucu girin." : "Results stay in this session. Enter only outcomes you observed in your own pilot."}</p>
+    {BACKUP_PILOT_CHECKS.map((check) => {
+      const result = results[check.id] ?? EMPTY_PILOT_RESULT;
+      return <fieldset key={check.id}>
+        <legend>{check.name[locale]}</legend>
+        <p>{check.criterion[locale]}</p>
+        <label><input type="checkbox" checked={result.required} onChange={(e) => onChange(check.id, { ...result, required: e.target.checked })} /> {tr ? "Bizim için zorunlu" : "Mandatory for us"}</label>
+        {result.required && <div className="backup-pilot-inputs">
+          {(["microsoft", "incumbent"] as const).map((side) => <label key={side}>
+            {side === "microsoft" ? "Microsoft 365 Backup" : (tr ? "Mevcut ürün" : "Incumbent")}
+            <select value={result[side]} onChange={(e) => onChange(check.id, { ...result, [side]: e.target.value as TestResult })}>
+              {(Object.keys(labels) as TestResult[]).map((value) => <option key={value} value={value}>{labels[value][locale]}</option>)}
+            </select>
+          </label>)}
+        </div>}
+      </fieldset>;
+    })}
+    <p aria-live="polite"><strong>{decisions[decideBackupPilot(Object.values(results))][locale]}</strong></p>
+  </div>;
+}
