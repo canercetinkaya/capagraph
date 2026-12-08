@@ -31,7 +31,7 @@ In the Planner Decision Brief, users explicitly mark mandatory checks and enter 
 
 ## Documentation-first release standard
 
-Compare claim-level official vendor documentation with Microsoft documentation. Record edition, version, deployment conditions and review date where applicable. Silence or conflicting evidence is unverified, not absent; an explicit scope exclusion is different. Capagraph does not claim lab verification. Users can optionally record observations in their own Planner PoC; those results are not a publication gate.
+Publish editorially paired vendor and Microsoft documentation for each migration claim. Keep unpaired ledger candidates out of the public migration review; this does not change matrix coverage. Record edition, version, deployment conditions and review date where applicable. Silence or conflicting evidence is unverified, not absent; an explicit scope exclusion is different. Capagraph does not claim lab verification. Users can optionally record observations in their own Planner PoC; those results are not a publication gate.
 
 ### Email Security / BEC pilot
 

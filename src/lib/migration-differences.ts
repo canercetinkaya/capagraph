@@ -36,7 +36,11 @@ export function getPublishedMigrationReview(product: CompetitorProduct) {
     : DLP_PILOT_IDS.has(product.id) ? "dlp"
     : EMAIL_PILOT_IDS.has(product.id) ? "email"
     : null;
-  return pilotKind ? { ...getMigrationReview(product), pilotKind } as const : null;
+  if (!pilotKind) return null;
+  const review = getMigrationReview(product);
+  // Public migration decisions use paired, editorially reviewed sources only.
+  // Ledger candidates remain available for research and in the existing matrix.
+  return { ...review, documented: [] as MigrationReview["documented"], pilotKind } as const;
 }
 
 export function getSelectedMigrationReviews(selections: Record<string, CompetitorAction>) {

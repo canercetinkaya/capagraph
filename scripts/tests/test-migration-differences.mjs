@@ -97,6 +97,7 @@ test("exactly nine pilot products publish the correct category and curated evide
     const review = getPublishedMigrationReview(product);
     if (!review) return [];
     assert.ok(review.cases.length > 0, product.id);
+    assert.equal(review.documented.length, 0, product.id);
     return [[product.id, review.pilotKind]];
   });
   assert.deepEqual(Object.fromEntries(visible), expected);
