@@ -38,7 +38,8 @@ export const MIGRATION_CHECKLIST = {
   ],
   email_collab_security: [
     q("Zararsız bir test URL’sini kullanarak teslim ve tıklama anındaki karar ile olay kaydını ayrı kontrol edin.", "Using a benign test URL, verify decisions and evidence at delivery and click time separately."),
-    q("Teslim sonrası alınan bir e-postada karantina, geri alma ve yönetici denetim izini karşılaştırın.", "Compare quarantine, recovery and admin audit records for a post-delivery email action."),
+    q("Bağlantı veya ek içermeyen, önceden etiketlenmiş sentetik BEC olayını ve meşru kontrolü ayrı değerlendirin.", "Assess a prelabeled synthetic BEC event without links or attachments separately from a legitimate control."),
+    q("Teslim sonrası müdahalede posta kutusundan kaldırma, geri alma ve denetim izini ayrı kaydedin.", "Record mailbox removal, recovery and audit evidence separately for post-delivery response."),
   ],
   identity_zero_trust: [
     q("Bir eski uygulama, bir SaaS uygulaması ve bir yüklenici hesabı için erişim ve erişim iptalini doğrulayın.", "Verify access and revocation for one legacy app, one SaaS app and one contractor account."),
@@ -83,6 +84,16 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
     test: q("Aynı sentetik hassas dosyayı ve bir kontrol dosyasını USB’ye kopyalayın; zorunlu işletim sistemlerinde engeli ve olayı doğrulayın.", "Copy the same synthetic sensitive file and a control file to USB; verify the block and evidence on required OSs."),
     reviewedOn: "2026-12-08",
+  }, {
+    id: "netskope-printer-policy-boundary",
+    title: q("Yazdırmada fiziksel hedef ve dosya dönüştürme", "Physical printer versus format conversion"),
+    vendorDetail: q("Netskope, Endpoint DLP Device ve Content Control ilkelerinin Microsoft Print to PDF ve diğer biçim dönüştürme yazıcılarına uygulanmadığını belgeliyor.", "Netskope documents that Endpoint DLP Device and Content Control policies do not apply to Microsoft Print to PDF or other format-conversion printers."),
+    vendorUrl: "https://docs.netskope.com/en/epdlpcontrol",
+    microsoftFit: "native",
+    microsoftDetail: q("Purview Endpoint DLP Windows yazıcı gruplarında dosyaya yazdırma ölçütü sunar. Kullanılan sürücü ve politikada aynı engelleme davranışı PoC’de doğrulanmalıdır.", "Purview Endpoint DLP documents a Windows printer-group print-to-file criterion. Equivalent enforcement for the specific driver and policy still requires a PoC."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+    test: q("Fiziksel yazdırma ile PDF’ye yazdırmayı ayrı test edin. Tarayıcıya yükleme veya PDF kaydetmeyi yazdırma testi yerine kullanmayın.", "Test physical printing and PDF printing separately. Do not substitute a browser upload or file save for a print test."),
+    reviewedOn: "2026-12-08",
   }],
   "crowdstrike-falcon": [{
     id: "remote-evidence-collection",
@@ -104,6 +115,59 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
     microsoftDetail: q("Defender for Office 365 Plan 1 ve Plan 2 Safe Links, e-postada tıklama anı denetimi sağlar; bağlantı yeniden yazma ve desteklenen istemci koşullarını doğrulayın.", "Defender for Office 365 Plan 1 and Plan 2 Safe Links provides email time-of-click checks; validate URL rewriting and supported client requirements."),
     microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
     test: q("Temsili istemcilerde zararsız test bağlantısı için teslim ile tıklama anındaki kanıtı ayrı kaydedin.", "Record delivery and click-time evidence separately for a harmless test URL across representative clients."),
+    reviewedOn: "2026-12-08",
+  }, {
+    id: "mailbox-post-delivery-response",
+    title: q("Teslim sonrası posta kutusu müdahalesi", "Post-delivery mailbox response"),
+    vendorDetail: q("Proofpoint Core Email Protection, API ve ağ geçidi dağıtımları için teslim sonrası koruma sunar; teklifte hangi müdahale ve denetim işlevlerinin açık olduğunu doğrulayın.", "Proofpoint Core Email Protection documents post-delivery protection across API and secure email gateway deployments; verify which response and audit capabilities are available in the quoted package."),
+    vendorUrl: "https://www.proofpoint.com/us/products/email-protection",
+    microsoftFit: "partial",
+    microsoftDetail: q("Microsoft Zero-hour Auto Purge (ZAP), Exchange Online’da teslim edilmiş iletilere sonradan işlem uygulayabilir. Eylem, tespit türüne ve ilkeye göre değişir; bu, her geri alma iş akışının eşdeğerliği değildir.", "Microsoft Zero-hour Auto Purge (ZAP) can act on messages already delivered to Exchange Online. Its action depends on detection and policy; this does not establish equivalent recovery workflows."),
+    microsoftUrl: "https://learn.microsoft.com/microsoft-365/security/office-365-security/zero-hour-auto-purge",
+    test: q("İzole posta kutusunda sentetik test iletisi için teslim sonrası işlemi ve yetkili geri almayı ayrı doğrulayın; zaman ve olay kaydını saklayın.", "In an isolated mailbox, verify the post-delivery action and authorized recovery separately for a synthetic test message; retain the timestamps and event evidence."),
+    reviewedOn: "2026-12-08",
+  }],
+  "mimecast-email-sec": [{
+    id: "mx-url-rewriting",
+    title: q("Tıklama anı için URL yeniden yazmanın dağıtım kapsamı", "Deployment scope for click-time URL rewriting"),
+    vendorDetail: q("Mimecast hizmet tanımı, tıklama anı incelemesi için URL yeniden yazmayı MX tabanlı dağıtımla sınırlar. Bu, API dağıtımında hiç URL incelemesi olmadığı anlamına gelmez.", "Mimecast’s service description limits URL rewriting for click-time inspection to MX-based deployments. This does not imply that API deployments lack all URL inspection."),
+    vendorUrl: "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+    microsoftFit: "add-on",
+    microsoftDetail: q("Defender for Office 365 Plan 1 ve Plan 2 Safe Links, kapsamdaki e-postalarda tıklama anında kontrol sağlar. Yeniden yazma kapalıysa tıklama anı API kontrolü desteklenen Outlook istemcilerine bağlıdır.", "Defender for Office 365 Plans 1 and 2 provide Safe Links time-of-click checks for in-scope email. Without rewriting, click-time API checks depend on supported Outlook clients."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+    test: q("Zararsız test bağlantısını, kullanılacak MX veya API dağıtımı ve gerekli Outlook istemcileriyle doğrulayın. Teslim taramasını tıklama anı kontrolü saymayın.", "Use a harmless test link in the intended MX or API deployment and required Outlook clients. Do not count delivery scanning as a click-time check."),
+    reviewedOn: "2026-12-08",
+  }, {
+    id: "payloadless-bec",
+    title: q("Bağlantısız ve eksiz BEC tespiti", "Payloadless BEC detection"),
+    vendorDetail: q("Mimecast Advanced BEC Protection, zararlı bağlantı veya ek içermeyen olaylar için mesaj dili, iletişim ilişkileri ve kimliğe bürünme sinyallerini birlikte değerlendirir.", "Mimecast Advanced BEC Protection combines message language, communication relationships and impersonation signals for cases without malicious URLs or attachments."),
+    vendorUrl: "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+    microsoftFit: "partial",
+    microsoftDetail: q("Defender for Office 365, kullanıcı ve etki alanı taklidi ile posta kutusu zekâsı için ilkeler sunar. Aynı tespit kapsamı veya aynı yanlış pozitif oranı belgelerden çıkarılamaz.", "Defender for Office 365 offers user and domain impersonation policies and mailbox intelligence. The documentation does not establish identical detection coverage or false-positive rates."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+    test: q("Bağlantı veya ek içermeyen sentetik BEC sonuçlarını meşru bir kontrolle karşılaştırın; kararın nedenini ve uygulanan eylemi kaydedin.", "Compare a synthetic payloadless BEC result with a legitimate control; record the decision rationale and resulting action."),
+    reviewedOn: "2026-12-08",
+  }],
+  "sentinelone-singularity": [{
+    id: "sentinelone-storyline-investigation",
+    title: q("Storyline ile olay bağlamını birleştirme", "Connecting investigation context with Storyline"),
+    vendorDetail: q("SentinelOne Storyline, ilgili süreç, dosya, ağ ve kimlik olaylarını görsel bir inceleme akışında birleştirir. Teklifteki kapsamı ve saklama süresini ayrıca doğrulayın.", "SentinelOne Storyline correlates related process, file, network and identity events into a visual investigation narrative. Confirm coverage and retention in the quoted package."),
+    vendorUrl: "https://www.sentinelone.com/platform/endpoint-protection-platform/",
+    microsoftFit: "native",
+    microsoftDetail: q("Defender for Endpoint olay zaman çizelgesi ve süreç ağacını belgeler. Storyline ile aynı olayların ve ilişkilerin aynı ayrıntıyla görünmesi doğrulanmış değildir.", "Defender for Endpoint documents an alert timeline and process tree. Equivalent event coverage and relationship detail to Storyline have not been established."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/defender-endpoint/investigate-alerts",
+    test: q("Zararsız sentetik bir olay kaydında her iki üründe süreç ilişkilerini ve analistin görebildiği bağlamı karşılaştırın.", "Compare process relationships and the context available to an analyst for the same harmless synthetic event."),
+    reviewedOn: "2026-12-08",
+  }],
+  "forcepoint-dlp": [{
+    id: "forcepoint-physical-print-scope",
+    title: q("Fiziksel yazdırma ile PDF’ye yazdırmanın kapsamı", "Physical-print versus PDF-print coverage"),
+    vendorDetail: q("Forcepoint DLP 10.1 Endpoint Printing kanalı yerel veya ağdaki fiziksel yazıcı sürücülerini destekler. Dosyaya veya PDF’ye yazdıran sürücüler bu kanalın belgelenen kapsamı dışındadır.", "The Forcepoint DLP 10.1 Endpoint Printing channel supports local or network drivers that print to physical devices. Drivers that print to a file or PDF are outside that documented channel scope."),
+    vendorUrl: "https://help.forcepoint.com/dlp/10.1.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+    microsoftFit: "native",
+    microsoftDetail: q("Purview Endpoint DLP korunan dosyayı yazdırmada engelleme, uyarı ve denetim seçeneklerini ve Windows yazıcı gruplarında dosyaya yazdırma ölçütünü belgeler. Her PDF sürücüsü veya macOS için aynı kapsamı varsaymayın.", "Purview Endpoint DLP documents block, warn and audit for printing protected files and a print-to-file criterion in Windows printer groups. Do not infer parity for every PDF driver or for macOS."),
+    microsoftUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+    test: q("Aynı sentetik dosyayı fiziksel yazıcı ve PDF hedefiyle ayrı ayrı değerlendirin. Kapsamı sürücü, işletim sistemi, ürün sürümü ve politika eylemiyle kaydedin.", "Evaluate the same synthetic file against physical and PDF print targets separately. Record driver, OS, product version and policy action."),
     reviewedOn: "2026-12-08",
   }],
   "rubrik-m365-backup": [{
@@ -130,7 +194,7 @@ export const MIGRATION_CASES: Readonly<Record<string, readonly MigrationCase[]>>
   }],
 };
 
-/** Intentionally leave other categories and Backup vendors off the initial public pilot. */
+/** Explicit product allowlists for the categories in this release. */
 export const BACKUP_PILOT_IDS = new Set(["veeam-m365", "rubrik-m365-backup", "acronis-cyber-protect"]);
 
 export const BACKUP_PILOT_CHECKS = [{
@@ -145,4 +209,56 @@ export const BACKUP_PILOT_CHECKS = [{
   id: "backup-deletion",
   name: q("Yedek silme koruması", "Backup deletion protection"),
   criterion: q("İzole test ortamında yetkili rollerle bir test kurtarma noktasını silme veya korumadan çıkarma davranışını karşılaştırın. Engelleme, kurtarma süresi ve denetim izi ayrı kanıtlardır.", "In an isolated test environment, compare deleting or offboarding a test restore point with authorized roles. A hard block, recoverability window and audit trail are distinct evidence."),
+}] as const;
+
+export const EMAIL_PILOT_IDS = new Set(["proofpoint-core-email", "mimecast-email-sec"]);
+
+export const EMAIL_PILOT_CHECKS = [{
+  id: "payloadless-bec",
+  name: q("Bağlantısız ve eksiz BEC / kimliğe bürünme", "Payloadless BEC / impersonation"),
+  criterion: q("İzole testte önceden etiketlenmiş, bağlantı ve ek içermeyen sentetik BEC örneğinde beklenen uyarı, bekletme veya karantinayı doğrulayın. Meşru kontrolün yanlış engellenmemesi de kabul ölçütüdür.", "In an isolated test, verify the required warning, hold or quarantine for a prelabeled synthetic BEC fixture containing no links or attachments. A legitimate control must not be incorrectly blocked."),
+}, {
+  id: "time-of-click",
+  name: q("Tıklama anında URL koruması", "Time-of-click URL protection"),
+  criterion: q("Zararsız test bağlantısı için dağıtım tipi ve gerekli istemcilerde tıklama anı kararını ve olay kaydını doğrulayın. Sadece teslimde kontrol veya sadece URL yeniden yazma yeterli değildir.", "For a harmless test link, verify the click-time verdict and event record in the intended deployment and required clients. Delivery-only scanning or rewriting alone does not pass."),
+}, {
+  id: "post-delivery",
+  name: q("Teslim sonrası müdahale ve denetim", "Post-delivery response and audit"),
+  criterion: q("İzole posta kutusunda sentetik iletinin teslimden sonraki işlemini, varsa yetkili geri almayı ve denetim kaydını doğrulayın. Sadece uyarı, posta kutusundan kaldırma şartını karşılamaz.", "In an isolated mailbox, verify the actual post-delivery action, authorized recovery if needed and an audit record for a synthetic message. An alert alone does not meet a removal requirement."),
+}] as const;
+
+export const EDR_PILOT_IDS = new Set(["crowdstrike-falcon", "sentinelone-singularity"]);
+
+export const EDR_PILOT_CHECKS = [{
+  id: "event-context",
+  name: q("Olay bağlamı ve süreç ağacı", "Investigation context and process tree"),
+  criterion: q("Aynı zararsız sentetik olay için zorunlu işletim sistemlerinde üst/alt süreçleri, zaman damgalarını ve iş akışı için gerekli olay ilişkilerini karşılaştırın.", "For the same harmless synthetic event on your required operating systems, compare parent/child processes, timestamps and relationships needed by the analyst."),
+}, {
+  id: "retention-export",
+  name: q("Telemetri saklama ve dışa aktarma", "Telemetry retention and export"),
+  criterion: q("Kuruluşunuzun gerekli saklama penceresinde örnek olayı bulun, onaylı rapora aktarın ve zaman damgası ile cihaz kimliğinin korunduğunu doğrulayın.", "Find an example event within your required retention window, export it to the approved report and verify that its timestamp and device identifier are preserved."),
+}, {
+  id: "analyst-audit",
+  name: q("Analist yetkisi ve denetim kanıtı", "Analyst role and audit evidence"),
+  criterion: q("Pilot ortamında okuma yetkili analistin kanıta erişimini ve işlem yapamadığını doğrulayın; ayrı bir yetkili test hesabının zararsız işleminin kaydını inceleyin.", "In the pilot, verify that a read-only analyst can access evidence but cannot initiate actions; inspect the audit record for a harmless action by a separate authorized test account."),
+}] as const;
+
+export const DLP_PILOT_IDS = new Set(["forcepoint-dlp", "netskope-one-sse"]);
+
+export const DLP_PILOT_CHECKS = [{
+  id: "usb-content-control",
+  name: q("USB içerik denetimi", "USB content enforcement"),
+  criterion: q("Pilot cihazda onaylı USB’ye sentetik hassas dosya ve hassas olmayan kontrol dosyası kopyalayın. İçerik engelini aygıtın tamamen engellenmesinden ayırın; eylem ve kaydı doğrulayın.", "On a pilot device, copy a synthetic sensitive file and a non-sensitive control file to approved USB media. Confirm the action and record, and distinguish content enforcement from blocking the entire device."),
+}, {
+  id: "physical-printing",
+  name: q("Fiziksel yazdırma", "Physical printing"),
+  criterion: q("Pilot yazıcıda hassas ve kontrol dosyasıyla test edin. İşletim sistemi ve sürücüyü kaydedin. Yalnız denetim yapılıyorsa gereken engelleme için geçti saymayın.", "Test a synthetic sensitive file and a control file on a pilot printer. Record OS and driver. Audit-only behavior does not pass a blocking requirement."),
+}, {
+  id: "pdf-printing",
+  name: q("PDF’ye yazdırma", "Printing to PDF"),
+  criterion: q("PDF sürücüsünü fiziksel yazıcıdan ayrı test edin. Zorunlu hedef test edilmediyse veya engelleme beklenirken yalnız denetlendiyse geçti saymayın.", "Test the PDF driver separately from a physical printer. Do not pass a required target that is untested or only audited when blocking is required."),
+}, {
+  id: "browser-upload",
+  name: q("Tarayıcıda dosya yükleme", "Browser file uploads"),
+  criterion: q("Onaylı bir pilot hedefe sentetik hassas dosya ve kontrol dosyası yükleyin. Yönetim durumu, tarayıcı ve eklenti önkoşullarını, politika eylemini ve olay kaydını not edin; yapıştırmayı ayrı test sayın.", "Upload synthetic sensitive and control files to an approved pilot destination. Record device management, browser and extension prerequisites, policy action and event evidence; treat clipboard paste as a separate test."),
 }] as const;

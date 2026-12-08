@@ -25,6 +25,25 @@ For each category, use customer prerequisites and source-access/coverage gaps to
 
 ## First production release: Backup only
 
-The public pilot is allowlisted to Veeam Data Cloud for Microsoft 365, Rubrik Microsoft 365 Backup, and Acronis Cyber Protect Cloud. Other categories and other Backup vendors stay off the public review during this release; their prepared evidence layer remains available for later rollout.
+The original public pilot was allowlisted to Veeam Data Cloud for Microsoft 365, Rubrik Microsoft 365 Backup, and Acronis Cyber Protect Cloud. The initial release excluded the other categories and Backup vendors.
 
 In the Planner Decision Brief, users explicitly mark mandatory checks and enter observed Microsoft/incumbent results for restore fidelity, retention-window shortening, and backup deletion. Results are client state, not a claim of Capagraph test execution, and are included only in a user's deliberate Markdown export. No price, score, Share URL, email, or PDF behavior changes in this release. The decision stays pending on material untested criteria. If both options fail the same mandatory test, report an unmet requirement instead of recommending retention or migration. A coexistence candidate still needs its combined design validated.
+
+## Documentation-first release standard
+
+Publish editorially paired vendor and Microsoft documentation for each migration claim. Keep unpaired ledger candidates out of the public migration review; this does not change matrix coverage. Record edition, version, deployment conditions and review date where applicable. Silence or conflicting evidence is unverified, not absent; an explicit scope exclusion is different. Capagraph does not claim lab verification. Users can optionally record observations in their own Planner PoC; those results are not a publication gate.
+
+### Email Security / BEC pilot
+
+- Cohort: Proofpoint Core Email Protection and Mimecast Email Security against Microsoft Defender for Office 365.
+- Separate payloadless BEC / impersonation from click-time URL protection and post-delivery response. Use synthetic fixtures and capture the legitimate controls; avoid real recipients and live malicious links.
+- Record the actual gateway/MX or API deployment, policy, supported mail clients and package. Mimecast's service description limits click-time URL rewriting to MX deployments; this is not a claim that API mode does no URL inspection. A delivery-time verdict or rewritten URL alone is not click-time evidence.
+- Compare post-delivery action, recovery (when required) and audit evidence separately. Coverage and workflow equivalence are not implied by documenting a related feature. The decision does not cover continuity, archiving or non-Microsoft mailboxes unless these are separately validated.
+
+### EDR/XDR pilot
+
+The EDR pilot adds CrowdStrike Falcon Insight XDR and SentinelOne Singularity Endpoint alongside Microsoft Defender for Endpoint. It reuses the conditional Decision Brief logic with EDR-only checkpoints: analyst context, telemetry retention/export, and role/audit evidence. Official product docs support the stated features but not feature-for-feature equivalence. Test only in a permitted pilot with harmless synthetic events. Keep documented scope separate from user-entered test results. The three Backup pages and the licensing calculations remain unchanged.
+
+### Endpoint DLP pilot
+
+The Endpoint DLP pilot compares Netskope Endpoint DLP (the optional Netskope Client add-on) and Forcepoint DLP with Microsoft Purview Endpoint DLP. Keep USB content enforcement, physical printing, PDF printing, and browser uploads as separately selectable mandatory checks. Record OS, channel, licensed edition, test expectation, actual audit/warn/block outcome and event evidence. A required block cannot pass on audit alone. Browser protection on unmanaged devices is not assumed from this Endpoint DLP comparison.
