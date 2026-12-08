@@ -2,8 +2,10 @@ name: Capagraph Zero-Touch Autonomous Multi-Agent Sync
 
 on:
   schedule:
-    # Runs automatically every day at 03:15 UTC (06:15 TRT) — zero manual intervention required
-    - cron: "15 3 * * *"
+    # Primary off-peak odd-minute slot: 04:37 UTC (07:37 TRT)
+    - cron: "37 4 * * *"
+    # Automatic same-day failover slot: 11:23 UTC (14:23 TRT) — skips in 3s if primary already succeeded today
+    - cron: "23 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,21 +31,47 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Check same-day schedule idempotency guard
+        id: daily_guard
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+
+          event_name = os.getenv("GITHUB_EVENT_NAME", "")
+          should_run = True
+          if event_name == "schedule":
+              ledger_path = Path("db/autonomous_sync_ledger.json")
+              if ledger_path.exists():
+                  data = json.loads(ledger_path.read_text(encoding="utf-8"))
+                  today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+                  completed_at = str(data.get("completedAt", ""))
+                  if completed_at.startswith(today_utc) and data.get("autoDeployApproved") is True:
+                      print(f"[guard] Daily sync already succeeded today ({completed_at}); skipping redundant backup cron.")
+                      should_run = False
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"should_run={'true' if should_run else 'false'}\n")
+          PY
+
       - name: Set up Python 3.12
+        if: steps.daily_guard.outputs.should_run == 'true'
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
       - name: Set up Node.js 22
+        if: steps.daily_guard.outputs.should_run == 'true'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: npm ci && pip install --quiet pypdf
 
       - name: Execute Autonomous Multi-Agent Orchestrator (Anthropic Claude / OpenAI / xAI Grok / Gemini)
+        if: steps.daily_guard.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -63,18 +91,22 @@ jobs:
         run: python3 scripts/autonomous_orchestrator.py
 
       - name: Refresh Offline TimesFM Status
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: python3 scripts/timesfm_forecast_worker.py
 
       - name: Validate & Sync Verified Graph to PostgreSQL (Dry-Run or Live When DATABASE_URL Is Set)
+        if: steps.daily_guard.outputs.should_run == 'true'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run seed:postgres
 
       - name: Pre-Promotion Production Build Gate (Next.js 16 + TypeScript + ESLint)
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: npx tsc --noEmit && npm run lint && npm run build
 
       - name: Publish verified knowledge graph updates
         id: publish
+        if: steps.daily_guard.outputs.should_run == 'true'
         run: |
           git config user.name "capagraph-autonomous-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
