@@ -158,7 +158,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </div>
         <MigrationReviewContent review={model.migrationReview} locale={dataLocale} />
         <Link className="doc-link" href={`/planner?focus=${encodeURIComponent(competitor.id)}&tool=brief`}>
-          {isTr ? "Zorunlu Backup PoC ölçütlerini seç →" : "Select mandatory Backup PoC checks →"}
+          {isTr ? "İsteğe bağlı PoC ölçütlerini aç →" : "Open optional PoC checks →"}
         </Link>
       </section>}
 

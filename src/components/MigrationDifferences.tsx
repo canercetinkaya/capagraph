@@ -15,9 +15,13 @@ export const microsoftFitLabels: Record<MicrosoftFit, Record<Locale, string>> = 
   unverified: { tr: "Eşdeğerlik doğrulanamadı", en: "Parity unverified" },
 };
 
+const evidenceNote = {
+  tr: "Bu karşılaştırma resmî dokümanlara dayanır; Capagraph tarafından laboratuvarda test edildiği anlamına gelmez.",
+  en: "This comparison is based on official documentation, not Capagraph lab testing.",
+};
 const verdict = {
-  tr: "Geç: tüm zorunlu iş akışları pilotu geçerse. Birlikte kullan: kritik iş akışının yalnız bir kısmı taşınabiliyorsa. Koru: zorunlu iş akışı karşılanmıyor veya henüz doğrulanmadıysa.",
-  en: "Migrate if all required workflows pass the pilot. Use both if only part of a critical workflow can move. Keep the incumbent if a required workflow fails or remains unverified.",
+  tr: "İsterseniz Planner’da kendi zorunlu gereksinimlerinizi seçip gözlemlerinizi kaydedin. Test edilmemiş ölçüt, eşdeğerlik kanıtı değildir.",
+  en: "Optionally select your mandatory requirements in Planner and record your own observations. An untested requirement does not establish parity.",
 };
 
 function Source({ href, children }: { href: string; children: string }) {
@@ -27,6 +31,7 @@ function Source({ href, children }: { href: string; children: string }) {
 export function MigrationReviewContent({ review, locale }: { review: MigrationReview; locale: Locale }) {
   const tr = locale === "tr";
   return <>
+    <p>{evidenceNote[locale]}</p>
     {review.cases.length > 0 && <ul className="migration-review-list">
       {review.cases.map((item) => <li key={item.id}>
         <strong>{item.title[locale]}</strong>
