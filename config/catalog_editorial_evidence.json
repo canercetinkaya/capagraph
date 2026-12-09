@@ -33,6 +33,33 @@
     },
     {
       "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "explicitly_unsupported",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Public Falcon SaaS offering documented in the trial FAQ; no claim about separately contracted deployments.",
+        "tr": "Deneme SSS’sinde belgelenen genel Falcon SaaS teklifi; ayrı sözleşmeli dağıtımlar hakkında hüküm verilmedi."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/products/trials/try-falcon/",
+        "locator": "FAQ: Is the Falcon platform cloud-based or on-premises?",
+        "note": {
+          "en": "The cited Falcon offering explicitly describes its platform as SaaS-only. Offline endpoint protection is not a fully on-premises or air-gapped management console.",
+          "tr": "İncelenen Falcon teklifi platformu açıkça sadece SaaS olarak tanımlıyor. Uç noktada çevrimdışı koruma, tamamen yerinde veya ağdan yalıtılmış yönetim konsolu değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/configure-environment?view=o365-worldwide",
+        "locator": "Enable access to Microsoft Defender for Endpoint service URLs",
+        "note": {
+          "en": "Defender for Endpoint onboarding and service connectivity require access to cloud service URLs, directly or through a proxy; proxying is not an air-gapped console.",
+          "tr": "Defender for Endpoint'e ekleme ve hizmet bağlantısı, bulut hizmeti adreslerine doğrudan veya proxy üzerinden erişim gerektirir. Proxy, ağdan tamamen yalıtılmış konsol değildir."
+        }
+      },
+      "explicitExclusion": true
+    },
+    {
+      "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr",
       "decision": "unverified_after_review",
       "reviewedOn": "2026-12-09",
@@ -58,6 +85,32 @@
         "note": {
           "en": "Microsoft documents container and Kubernetes protection under Defender for Containers in Defender for Cloud.",
           "tr": "Microsoft, konteyner ve Kubernetes korumasını Defender for Cloud içindeki Defender for Containers altında belgeler."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Manual response on a Falcon-managed device; not a claim about automatic isolation or every OS.",
+        "tr": "Falcon ile yönetilen cihazda manuel müdahale; otomatik izolasyon veya tüm işletim sistemleri için destek iddiası değil."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/falcon-insight-xdr-walkthrough/",
+        "locator": "Host actions in Falcon Insight XDR",
+        "note": {
+          "en": "The official Insight XDR walkthrough documents containment of a managed host as a response action.",
+          "tr": "Resmî Insight XDR rehberi, yönetilen bir cihazın ağdan izolasyonunu müdahale eylemi olarak belgeliyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "en": "Defender for Endpoint documents device isolation; platform support and permissions constrain where the action can be used.",
+          "tr": "Defender for Endpoint cihaz izolasyonunu belgeler; eylemin uygulanabileceği yerler işletim sistemi desteğine ve yetkilere bağlıdır."
         }
       }
     },
@@ -110,6 +163,92 @@
         "note": {
           "en": "Defender for Endpoint documents mobile threat defense for Android and iOS under Plans 1 and 2.",
           "tr": "Defender for Endpoint, Plan 1 ve Plan 2 kapsamında Android ve iOS mobil tehdit korumasını belgeler."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Falcon Insight XDR ve bağlı telemetri kaynakları; e-posta veya kimlik ürünü lisansının dahil olduğu anlamına gelmez.",
+        "en": "Falcon Insight XDR with connected telemetry sources; not proof that email or identity products are included."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/falcon-insight-xdr-walkthrough/",
+        "locator": "Detections and XDR events",
+        "note": {
+          "tr": "Rehber, e-posta ve ağ ürünlerinden gelen olayların Insight XDR içinde ilişkilendirildiğini gösteriyor. Örnekteki e-posta bağlamı üçüncü taraf kaynaktan geliyor.",
+          "en": "The walkthrough documents correlation of email and networking events inside Insight XDR. The example email context comes from a third-party source."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts from Defender for Office 365",
+        "note": {
+          "tr": "Defender XDR, Office 365 uyarılarını diğer Microsoft Defender ürünlerinin uyarılarıyla bir olayda ilişkilendirebilir. İlgili ürün ve sinyallerin mevcut olması gerekir.",
+          "en": "Defender XDR can correlate Office 365 alerts with alerts from other Defender products in an incident. Relevant products and signals must be available."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.ot_iot_network_sensor",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Insight XDR entitlement only; Falcon for XIoT functionality is related context.",
+        "tr": "Yalnız Insight XDR yetkisi; Falcon for XIoT işlevleri ilgili ürün bağlamıdır."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+        "locator": "Falcon Insight XDR platform scope",
+        "note": {
+          "en": "Insight XDR can correlate cross-domain telemetry. CrowdStrike documents OT monitoring under Falcon for XIoT; this does not establish a native industrial sensor or its entitlement in Insight XDR.",
+          "tr": "Insight XDR farklı alanlardaki telemetriyi ilişkilendirebilir. CrowdStrike, OT izlemeyi Falcon for XIoT altında belgeliyor; bu, Insight XDR’ın yerleşik bir endüstriyel sensörü veya lisans hakkı olduğunu doğrulamaz."
+        },
+        "related": {
+          "url": "https://www.crowdstrike.com/en-us/platform/falcon-for-xiot/ot-security/",
+          "locator": "Falcon for XIoT OT Security"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/how-to-manage-subscriptions",
+        "locator": "OT monitoring plans and site-based licensing",
+        "note": {
+          "en": "Microsoft documents OT network sensors under Defender for IoT with separate site-based licensing, not the Defender for Endpoint client.",
+          "tr": "Microsoft, OT ağ sensörlerini Defender for Endpoint istemcisi altında değil, ayrı konum bazlı lisanslanan Defender for IoT altında belgeler."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.epp_prevention.firmware_bios_kernel_integrity",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Exact endpoint/firmware enforcement in Insight XDR remains unverified.",
+        "tr": "Insight XDR’da uç nokta/donanım yazılımı düzeyindeki uygulama doğrulanamadı."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+        "locator": "Falcon Insight XDR capability overview",
+        "note": {
+          "en": "The reviewed product and bundle pages do not establish runtime BIOS/UEFI or kernel integrity protection for Insight XDR. Device inventory or vulnerability discovery would not prove that control.",
+          "tr": "İncelenen ürün ve paket sayfaları Insight XDR için çalışma zamanında BIOS/UEFI veya çekirdek bütünlüğü korumasını doğrulamıyor. Cihaz envanteri ya da zafiyet keşfi bu denetimin kanıtı değildir."
+        },
+        "related": {
+          "url": "https://www.crowdstrike.com/en-gb/pricing/falcon-enterprise/",
+          "locator": "What's included"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/uefi-scanning-in-defender-for-endpoint",
+        "locator": "UEFI scanner",
+        "note": {
+          "en": "Microsoft documents a UEFI firmware scanner in Defender for Endpoint. This documents firmware scanning, not every BIOS or kernel integrity control.",
+          "tr": "Microsoft, Defender for Endpoint’te UEFI donanım yazılımı tarayıcısını belgeler. Bu, donanım yazılımı taramasını doğrular; tüm BIOS veya çekirdek bütünlüğü kontrollerini değil."
         }
       }
     },
@@ -219,6 +358,36 @@
     },
     {
       "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Eligible on-premises deployment; confirm Complete bundle entitlements and feature parity separately.",
+        "tr": "Uygun yerinde dağıtım; Complete paketinin yetkilerini ve işlev eşdeğerliğini ayrı doğrulayın."
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/resources/datasheets/singularity-endpoint/",
+        "locator": "Deployment models",
+        "note": {
+          "en": "Singularity Endpoint explicitly documents on-premises and air-gapped deployment options. SentinelOne's FAQ identifies a separate on-premises management appliance option.",
+          "tr": "Singularity Endpoint, yerinde ve ağdan tamamen yalıtılmış dağıtımı açıkça belgeliyor. SentinelOne SSS’si yerinde yönetim için ayrı bir sanal cihaz seçeneği de belirtiyor."
+        },
+        "related": {
+          "url": "https://www.sentinelone.com/faq/",
+          "locator": "Is SentinelOne cloud-based or on-premises?"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/configure-environment?view=o365-worldwide",
+        "locator": "Enable access to Microsoft Defender for Endpoint service URLs",
+        "note": {
+          "en": "Defender for Endpoint onboarding and service connectivity require access to cloud service URLs, directly or through a proxy; proxying is not an air-gapped console.",
+          "tr": "Defender for Endpoint'e ekleme ve hizmet bağlantısı, bulut hizmeti adreslerine doğrudan veya proxy üzerinden erişim gerektirir. Proxy, ağdan tamamen yalıtılmış konsol değildir."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
       "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -240,6 +409,35 @@
         "note": {
           "en": "Microsoft documents process-tree views and device timeline events. Timeline retention follows the configured policy and workspace settings.",
           "tr": "Microsoft, süreç ağacı görünümünü ve cihaz zaman çizelgesini belgeler. Saklama süresi yapılandırılan ilkeye ve çalışma alanı ayarlarına bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.deception_honeypot_traps",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Singularity Complete paketindeki yerleşik uç nokta ve AD aldatma kapsamı; ayrı Singularity Identity modülü dahil sayılmadı.",
+        "en": "Built-in endpoint and AD deception in the Complete package; the related Identity module is not assumed included."
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/platform/singularity-complete/",
+        "locator": "Singularity Complete product scope",
+        "note": {
+          "tr": "SentinelOne aldatma yeteneklerini Singularity Identity altında belgeliyor. İncelenen Complete belgesi, birleşik uç nokta ve AD aldatma kapsamının pakete dahil olduğunu doğrulamıyor.",
+          "en": "SentinelOne documents deception in Singularity Identity. The reviewed Complete product page does not establish entitlement to combined endpoint and AD deception."
+        },
+        "related": {
+          "url": "https://www.sentinelone.com/platform/identity/",
+          "locator": "Identity Deception"
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "tr": "Microsoft’un geçmiş eğitim içeriği aldatmayı anlatıyor; güncel paket ve iki senaryonun kapsamı bu karşılaştırmada doğrulanmadı.",
+          "en": "Older Microsoft training covers deception; current entitlements and both scenarios are not verified in this comparison."
         }
       }
     },

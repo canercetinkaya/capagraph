@@ -5,6 +5,8 @@ on:
     paths:
       - "src/components/**"
       - "src/app/**"
+      - "config/catalog_editorial_evidence.json"
+      - ".github/workflows/capagraph-ui-qa.yml"
       - "scripts/verify_ui_playwright.py"
   workflow_dispatch:
   schedule:
