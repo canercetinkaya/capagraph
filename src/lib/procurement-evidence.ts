@@ -61,3 +61,18 @@ export function summarizeProcurement(entries: ProcurementEvidence[]) {
   const score = total ? Math.round((full + partial * 0.5) / total * 100) : 0;
   return { full, partial, missing, unverified, reviewed, total, score };
 }
+
+type RankedCandidate = { comp: { id: string }; full: number; partial: number };
+
+// The input is already ranked. Only positive documented evidence can nominate a candidate.
+export function getShortlistCandidates<T extends RankedCandidate>(vendors: T[]) {
+  return vendors.filter((vendor) => vendor.full + vendor.partial > 0);
+}
+
+export function getShortlistVsHref<T extends RankedCandidate>(candidates: T[]) {
+  if (candidates.length < 2) return null;
+  const [first, second, third] = candidates;
+  const params = new URLSearchParams({ a: first.comp.id, b: second.comp.id, m365: "m365-e5" });
+  if (third) params.set("c", third.comp.id);
+  return `/vs?${params}`;
+}

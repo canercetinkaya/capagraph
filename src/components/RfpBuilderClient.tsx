@@ -20,7 +20,7 @@ import {
   ENDPOINT_DLP_POC_ONTOLOGY_IDS,
   POC_CRITERIA_BY_ONTOLOGY,
 } from "@/data/poc-criteria";
-import { getProcurementEvidence, procurementExportCell, procurementStatus, procurementDescription, summarizeProcurement } from "@/lib/procurement-evidence";
+import { getProcurementEvidence, getShortlistCandidates, getShortlistVsHref, procurementExportCell, procurementStatus, procurementDescription, summarizeProcurement } from "@/lib/procurement-evidence";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 import { useLocale } from "@/components/LocaleProvider";
@@ -193,19 +193,15 @@ export default function RfpBuilderClient() {
       .sort((a, b) => b.full - a.full || b.score - a.score || b.reviewed - a.reviewed || a.unverified - b.unverified);
   }, [catScope, selectedFeatures]);
 
-  const top3VsHref = useMemo(() => {
-    const top = rankedVendors.filter((vendor) => vendor.reviewed > 0).slice(0, 3);
-    if (top.length < 2) return "/vs";
-    const params = new URLSearchParams();
-    params.set("a", top[0].comp.id);
-    params.set("b", top[1].comp.id);
-    if (top[2]) params.set("c", top[2].comp.id);
-    params.set("m365", "m365-e5");
-    return `/vs?${params.toString()}`;
-  }, [rankedVendors]);
+  const shortlist = getShortlistCandidates(rankedVendors);
+  const top3VsHref = getShortlistVsHref(shortlist);
+  const ranks = new Map(shortlist.map((vendor, idx) => [vendor.comp.id, idx + 1]));
+  const insufficientEvidence = isTr
+    ? "Yan yana kıyas için en az iki aday hakkında destek gösteren resmî belge gerekiyor."
+    : "Side-by-side comparison needs at least two candidates with official documentation showing support.";
 
   const scoreText = (v: (typeof rankedVendors)[number]) =>
-    v.reviewed > 0 ? `${v.score}%` : (isTr ? "Puanlanmadı" : "Not scored");
+    v.full + v.partial + v.missing > 0 ? `${v.score}%` : (isTr ? "Puanlanmadı" : "Not scored");
 
   const criteriaText = (v: (typeof rankedVendors)[number]) => v.criteria
     .map(({ feature, evidence }) => `${feature.name[dataLocale]}: ${procurementExportCell(evidence, dataLocale)}`)
@@ -222,7 +218,7 @@ export default function RfpBuilderClient() {
       isTr ? "Doğrulanmadı" : "Unverified",
       isTr ? "İlişki" : "Relationship",
       isTr ? "Ürün bağlantısı" : "Product link",
-      isTr ? "Zorunlu kriter: karşılanan / toplam" : "Mandatory criteria: met / total",
+      isTr ? "Zorunlu kriter: kapsamıyla belgelenen / toplam" : "Mandatory criteria: documented within scope / total",
       isTr ? "Kriter bazında kapsam ve kaynak" : "Criterion scope and source",
     ];
     const rows = [
@@ -250,8 +246,8 @@ export default function RfpBuilderClient() {
         "—",
         "—",
       ],
-      ...top10.map((v, idx) => [
-        idx + 1,
+      ...top10.map((v) => [
+        ranks.get(v.comp.id) ?? "—",
         shortTitle(v.comp),
         scoreText(v),
         v.full,
@@ -272,7 +268,7 @@ export default function RfpBuilderClient() {
     const compareVendors: CompetitorProduct[] =
       catScope === "purview_data_security" && netskope && forcepoint
         ? [netskope, forcepoint]
-        : rankedVendors.slice(0, 2).map((v) => v.comp);
+        : shortlist.slice(0, 2).map((v) => v.comp);
 
     const fmtStatus = (
       comp: CompetitorProduct | undefined,
@@ -289,8 +285,7 @@ export default function RfpBuilderClient() {
           "PoC Test Senaryosu",
           "Kabul Ölçütü (Pass / Fail)",
           "Microsoft 365 E5 (Resmi Kaynak)",
-          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Aday 1"} (Durum & Resmi Kaynak)`,
-          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Aday 2"} (Durum & Resmi Kaynak)`,
+          ...compareVendors.map((v) => `${shortTitle(v)} (Durum & Resmi Kaynak)`),
           "Kurum Önceliği (Zorunlu / Opsiyonel)",
           "PoC Test Sonucu (Geçti / Kaldı)",
           "Kurum İçi PoC Notu (Yerel)",
@@ -302,8 +297,7 @@ export default function RfpBuilderClient() {
           "PoC Test Scenario",
           "Acceptance Criterion (Pass / Fail)",
           "Microsoft 365 E5 (Official Source)",
-          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Vendor 1"} (Status & Official Source)`,
-          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Vendor 2"} (Status & Official Source)`,
+          ...compareVendors.map((v) => `${shortTitle(v)} (Status & Official Source)`),
           "Org Priority (Must / Optional)",
           "PoC Result (Pass / Fail)",
           "Internal PoC Notes (Local)",
@@ -339,8 +333,7 @@ export default function RfpBuilderClient() {
           ? "Kriter politika moduna göre hatasız çalışmalı ve log üretmelidir."
           : "Control enforces per policy and emits audit telemetry.",
         `${e5Status === "full" ? (isTr ? "Dahil" : "Included") : e5Status === "partial" ? (isTr ? "Kısmi" : "Partial") : (isTr ? "Hariç" : "Excluded")} — ${sf.microsoftDocUrl || "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"}`,
-        fmtStatus(compareVendors[0], sf.ontologyId),
-        fmtStatus(compareVendors[1], sf.ontologyId),
+        ...compareVendors.map((v) => fmtStatus(v, sf.ontologyId)),
         "",
         "",
         "",
@@ -377,10 +370,13 @@ export default function RfpBuilderClient() {
           value: `${m365Scores.e3.score}%`,
           sub: `✓ ${m365Scores.e3.full} · ◐ ${m365Scores.e3.partial}`,
         },
-        {
-          label: isTr ? "1. Sıra Aday" : "Top Ranked Vendor",
-          value: top10[0] ? `${shortTitle(top10[0].comp)} (${scoreText(top10[0])})` : "—",
-        },
+        ...(shortlist[0] ? [{
+          label: isTr ? "En çok belgelenen aday" : "Leading documented candidate",
+          value: `${shortTitle(shortlist[0].comp)} (${scoreText(shortlist[0])})`,
+        }] : [{
+          label: isTr ? "Aday değerlendirmesi" : "Candidate screening",
+          value: isTr ? "Destek belgelenmedi" : "No documented support",
+        }]),
       ],
       tables: [
         {
@@ -406,12 +402,12 @@ export default function RfpBuilderClient() {
             "#",
             isTr ? "Ürün" : "Product",
             isTr ? "Skor" : "Score",
-            isTr ? "Karşılanan / toplam" : "Met / total",
+            isTr ? "Kapsamıyla belgelenen / toplam" : "Documented within scope / total",
             isTr ? "Kısmi" : "Partial",
             isTr ? "Doğrulanmadı" : "Unverified",
           ],
-          rows: top10.map((v, idx) => [
-            String(idx + 1),
+          rows: top10.map((v) => [
+            String(ranks.get(v.comp.id) ?? "—"),
             shortTitle(v.comp),
             scoreText(v),
             `${v.full}/${v.total}`,
@@ -446,13 +442,13 @@ export default function RfpBuilderClient() {
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-          <Link
-            href={top3VsHref}
-            className="v3-pill"
-            style={{ textDecoration: "none", fontWeight: 600 }}
-          >
-            {isTr ? "İlk Adayları VS'de Kıyasla →" : "Compare Leading Candidates in VS →"}
-          </Link>
+          {top3VsHref ? (
+            <Link href={top3VsHref} className="v3-pill" style={{ textDecoration: "none", fontWeight: 600 }}>
+              {isTr ? "Adayların tüm ürün kapsamını VS’de kıyasla →" : "Compare candidates’ full product scope in VS →"}
+            </Link>
+          ) : (
+            <span className="muted" role="status" style={{ fontSize: "0.82rem" }}>{insufficientEvidence}</span>
+          )}
           <button
             type="button"
             className="btn-primary"
@@ -657,8 +653,8 @@ export default function RfpBuilderClient() {
 
           <p className="muted" style={{ fontSize: "0.82rem", marginBottom: "0.85rem" }}>
             {isTr
-              ? "Ön skor, resmî belgelerin kapsadığı kısmı gösterir; PoC sonucu değildir. Yalnızca belgelenmiş kriterler karşılanmış sayılır. Kısmi destek ön skora yarım puan ekler."
-              : "Screening scores reflect the scope of official documentation, not PoC results. Only documented criteria count as met. Partial support adds half credit to the screening score."}
+              ? "Ön skor, resmî belgelerin kapsadığı kısmı gösterir; PoC sonucu değildir. Belgelenen kriterler yalnızca belirtilen paket ve koşullar için geçerlidir. Kısmi destek ön skora yarım puan ekler."
+              : "Screening scores reflect the scope of official documentation, not PoC results. Documented criteria apply only within the stated edition and conditions. Partial support adds half credit to the screening score."}
           </p>
 
           {/* M365 Baseline Reference Strip */}
@@ -727,7 +723,7 @@ export default function RfpBuilderClient() {
                     partial: m365Scores.e5.partial,
                     pct: m365Scores.e5.score,
                   },
-                  ...rankedVendors.slice(0, 5).map((v) => ({
+                  ...shortlist.slice(0, 5).map((v) => ({
                     name: shortTitle(v.comp),
                     full: v.full,
                     partial: v.partial,
@@ -736,7 +732,7 @@ export default function RfpBuilderClient() {
                 ]}
               />
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                {rankedVendors.slice(0, 15).map((v, idx) => (
+                {rankedVendors.slice(0, 15).map((v) => (
                 <div
                   key={v.comp.id}
                   style={{
@@ -753,7 +749,7 @@ export default function RfpBuilderClient() {
                   <div>
                     <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
                       <span style={{ color: "var(--ink-muted)", marginRight: "0.4rem" }}>
-                        #{idx + 1}
+                        {ranks.has(v.comp.id) ? `#${ranks.get(v.comp.id)}` : "—"}
                       </span>
                       <Link
                         href={`/compare/${getComparisonSlug(v.comp)}`}
@@ -763,7 +759,7 @@ export default function RfpBuilderClient() {
                       </Link>
                     </div>
                     <div style={{ fontSize: "0.74rem", color: "var(--ink-secondary)", marginTop: "0.15rem" }}>
-                      ✓ {v.full}/{v.total} {isTr ? "zorunlu kriter karşılandı" : "mandatory criteria met"} · ◐ {v.partial}{" "}
+                      ✓ {v.full}/{v.total} {isTr ? "zorunlu kriter kapsamıyla belgelendi" : "mandatory criteria documented within scope"} · ◐ {v.partial}{" "}
                       {isTr ? "Kısmi" : "Partial"} · ? {v.unverified}{" "}
                       {isTr ? "Doğrulanmadı" : "Unverified"}
                     </div>

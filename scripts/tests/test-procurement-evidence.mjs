@@ -62,3 +62,17 @@ test("not reviewed, reviewed but unresolved, and outside scope are distinct and 
   assert.equal(summarizeProcurement(set).reviewed, 1);
   assert.equal(summarizeProcurement(set).score, 0);
 });
+
+test("empty and single-candidate shortlists never hand off to unrelated defaults", () => {
+  const { getShortlistCandidates, getShortlistVsHref } = load("../../src/lib/procurement-evidence.ts");
+  const pending = { comp: { id: "unreviewed" }, full: 0, partial: 0 };
+  const first = { comp: { id: "proofpoint-core-email" }, full: 1, partial: 0 };
+  const second = { comp: { id: "mimecast-email-sec" }, full: 0, partial: 1 };
+  assert.equal(getShortlistVsHref(getShortlistCandidates([pending])), null);
+  assert.equal(getShortlistVsHref(getShortlistCandidates([first, pending])), null);
+  const url = new URL(getShortlistVsHref(getShortlistCandidates([first, second, pending])), "https://capagraph.com");
+  assert.equal(url.pathname, "/vs");
+  assert.equal(url.searchParams.get("a"), first.comp.id);
+  assert.equal(url.searchParams.get("b"), second.comp.id);
+  assert.equal(url.searchParams.has("c"), false);
+});
