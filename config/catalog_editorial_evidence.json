@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Falcon-protected hosts with RTR permissions; confirm package entitlement.",
+        "tr": "RTR yetkisi olan Falcon korumalı cihazlar; paket kapsamı ayrıca doğrulanmalı."
+      },
+      "vendor": {
+        "url": "https://developer.crowdstrike.com/api-reference/collections/real-time-response/",
+        "locator": "Real Time Response overview",
+        "note": {
+          "en": "Falcon Real Time Response documents remote responder sessions on a single protected host or a batch of hosts. Available actions depend on permissions.",
+          "tr": "Falcon Real Time Response, korunan tek bir uç noktada veya bir cihaz grubunda uzaktan müdahale oturumlarını belgeler. Yapılabilen işlemler yetkilere bağlıdır."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview and requirements",
+        "note": {
+          "en": "Microsoft documents interactive Live Response for Defender for Endpoint Plan 2. Equivalent batch behavior is not established by this comparison.",
+          "tr": "Microsoft, Defender for Endpoint Plan 2 için etkileşimli Live Response özelliğini belgeler. Toplu oturum davranışının eşdeğerliği bu karşılaştırmada doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.printer_clipboard_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP 10.1; only Endpoint Printing is evaluated here.",
+        "tr": "Forcepoint DLP 10.1; burada yalnızca Endpoint Printing kanalı değerlendiriliyor."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.1.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Endpoint printing",
+        "note": {
+          "en": "Endpoint Printing covers physical printers using local or network drivers. The documented channel excludes print-to-file drivers such as PDF; it does not settle clipboard support.",
+          "tr": "Endpoint Printing, yerel veya ağ sürücülü fiziksel yazıcıları kapsar. Belgelenen kanal PDF gibi dosyaya yazdırma sürücülerini dışlar; pano desteğini açıklamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Print and Copy to clipboard in the endpoint activities table",
+        "note": {
+          "en": "Purview documents printing and copying to clipboard as separate activities. Controls depend on supported devices and policy.",
+          "tr": "Purview, yazdırmayı ve panoya kopyalamayı ayrı etkinlikler olarak belgeler. Denetimler desteklenen cihazlara ve ilkeye bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Service description v1.1; MX deployment and subscription entitlement.",
+        "tr": "Hizmet tanımı v1.1; MX dağıtımı ve abonelik yetkisi."
+      },
+      "vendor": {
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+        "locator": "Version 1.1, §2.1 and §3.2",
+        "note": {
+          "en": "URL rewriting for click-time inspection is documented for MX-based deployments only. The service also documents post-delivery inspection in API mode.",
+          "tr": "Tıklama anı incelemesi için URL yeniden yazma yalnızca MX tabanlı dağıtımda belgeleniyor. API dağıtımı için teslim sonrası inceleme ayrıca belgeleniyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+        "locator": "Safe Links policy settings for email",
+        "note": {
+          "en": "Safe Links supports time-of-click checks. With rewriting disabled, click-time API checks require a supported Outlook client.",
+          "tr": "Safe Links tıklama anı denetimini destekler. Yeniden yazma kapalıysa tıklama anı API kontrolü için desteklenen Outlook istemcisi gerekir."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.usb_removable_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Optional Netskope Client Endpoint DLP add-on on supported Windows or macOS.",
+        "tr": "Desteklenen Windows veya macOS üzerinde isteğe bağlı Netskope Client Endpoint DLP eklentisi."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/endpoint-data-loss-prevention",
+        "locator": "Overview and Requirements",
+        "note": {
+          "en": "Endpoint DLP Content Control can inspect and block sensitive files copied to a USB mass-storage device.",
+          "tr": "Endpoint DLP Content Control, USB depolama aygıtına kopyalanan hassas dosyaları inceleyip engelleyebilir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Copy to a removable USB device",
+        "note": {
+          "en": "Purview Endpoint DLP documents auditing or blocking protected files copied to removable USB storage on supported, onboarded devices.",
+          "tr": "Purview Endpoint DLP, desteklenen ve eklenmiş cihazlarda korunan dosyaların USB depolamaya kopyalanmasını denetleyebilir veya engelleyebilir."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Core Email Protection API or SEG; verify purchased entitlement and policy.",
+        "tr": "Core Email Protection API veya SEG; teklif kapsamı ve ilke doğrulanmalı."
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/us/products/email-protection",
+        "locator": "Continuous protection / AI Email Security",
+        "note": {
+          "en": "Proofpoint documents click-time protection for Core Email Protection in API and gateway deployments. The page does not establish the exact client, rewriting or package behavior.",
+          "tr": "Proofpoint, Core Email Protection için hem API hem ağ geçidi dağıtımında tıklama anı korumasını belgeler. Sayfa istemci, yeniden yazma veya paket davranışını ayrıntılandırmıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+        "locator": "Safe Links policy settings for email",
+        "note": {
+          "en": "Safe Links provides time-of-click checks; API-only checks with rewriting off require a supported Outlook client.",
+          "tr": "Safe Links tıklama anı denetimi sunar; yeniden yazma kapalıyken API denetimi desteklenen Outlook istemcisi gerektirir."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Singularity Endpoint with Storyline; establish the contracted retention window separately.",
+        "tr": "Storyline kullanan Singularity Endpoint; sözleşmedeki saklama süresi ayrıca doğrulanmalı."
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/platform/endpoint-protection-platform/",
+        "locator": "FAQ: What is Storyline correlation?",
+        "note": {
+          "en": "Storyline links related endpoint events in an investigation timeline. This source does not guarantee a six-month window for every package.",
+          "tr": "Storyline, ilişkili uç nokta olaylarını inceleme zaman çizelgesinde birleştirir. Bu kaynak her paket için altı aylık saklamayı garanti etmiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "en": "Microsoft documents process-tree views and device timeline events. Timeline retention follows the configured policy and workspace settings.",
+          "tr": "Microsoft, süreç ağacı görünümünü ve cihaz zaman çizelgesini belgeler. Saklama süresi yapılandırılan ilkeye ve çalışma alanı ayarlarına bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud Flex-based policy, with Teams posts backup enabled.",
+        "tr": "Veeam Data Cloud Flex tabanlı ilke; Teams gönderi yedeklemesi etkin olmalı."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore_teams_posts.html",
+        "locator": "Restoring All Posts / Restoring Specific Posts",
+        "note": {
+          "en": "Flex Restore can attach all channel posts as HTML in a new tab in the original channel. Individual posts can be downloaded, not restored as native posts. This does not establish permission fidelity.",
+          "tr": "Flex Restore, tüm kanal gönderilerini özgün kanalda yeni bir sekmeye HTML dosyası olarak ekleyebilir. Tekil gönderiler indirilebilir; özgün Teams gönderisi olarak geri yüklenmez. Bu, izinlerin korunduğunu kanıtlamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Feature summary / Restore granularity",
+        "note": {
+          "en": "Microsoft 365 Backup documents granular Exchange mailbox item restore. Teams channel posts are not listed among the protected content workloads.",
+          "tr": "Microsoft 365 Backup, Exchange posta kutusu öğelerini tek tek geri yüklemeyi belgeler. Teams kanal gönderileri korunan içerik iş yükleri arasında listelenmiyor."
+        }
+      }
+    }
+  ]
+}

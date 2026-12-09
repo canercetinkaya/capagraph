@@ -10,12 +10,8 @@ import {
   type LocalizedText,
 } from "@/data/catalog";
 import { ALL_SUB_FEATURES } from "@/data/subfeatures";
-import {
-  getProductEvidenceNodes,
-  getProductFeatureEvidence,
-  getProductSourceStatus,
-  isProductFeatureInScope,
-} from "@/lib/product-feature-evidence";
+import { getProductSourceStatus } from "@/lib/product-feature-evidence";
+import { getCatalogEditorialEvidence, getScopedCatalogFeatures } from "@/lib/catalog-editorial-evidence";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 
 export const SITE_URL = "https://capagraph.com";
@@ -258,31 +254,8 @@ export interface ProductCoverageSummary {
 }
 
 export function computeProductCoverage(comp: CompetitorProduct): ProductCoverageSummary {
-  const evidenceNodes = getProductEvidenceNodes(comp.id);
-  const evidencedParents = new Set(
-    ALL_SUB_FEATURES.filter(
-      (row) => row.ontologyId && evidenceNodes.has(row.ontologyId)
-    ).map((row) => row.parentCapabilityId)
-  );
-  const hasMappedCapabilities = Object.keys(comp.capabilities).length > 0;
-  const relevantCapIds = new Set(
-    CAPABILITIES.filter(
-      (cap) =>
-        Boolean(comp.capabilities[cap.id]) ||
-        (!hasMappedCapabilities && cap.category === comp.category) ||
-        evidencedParents.has(cap.id)
-    ).map((cap) => cap.id)
-  );
-  const relevant = ALL_SUB_FEATURES.filter(
-    (sf) =>
-      relevantCapIds.has(sf.parentCapabilityId) &&
-      (isProductFeatureInScope(comp.id, sf.ontologyId) ||
-        Boolean(sf.ontologyId && evidenceNodes.has(sf.ontologyId)))
-  );
-  let verifiedCount = 0;
-  for (const sf of relevant) {
-    if (getProductFeatureEvidence(comp.id, sf.ontologyId)) verifiedCount++;
-  }
+  const relevant = getScopedCatalogFeatures(comp.id);
+  const verifiedCount = relevant.filter(sf => getCatalogEditorialEvidence(comp.id, sf.ontologyId)).length;
   const inScopeCount = relevant.length;
   const status = getProductSourceStatus(comp.id);
   const isRestricted = Boolean(status?.isPublisherRestricted);

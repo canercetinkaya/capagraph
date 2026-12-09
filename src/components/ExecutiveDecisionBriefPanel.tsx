@@ -16,6 +16,7 @@ interface Props {
   competitorSelections: Record<string, CompetitorAction>;
   requiredCapabilities: string[];
   dateStr: string;
+  reviewProductId?: string;
   onClose: () => void;
 }
 
@@ -25,6 +26,7 @@ export default function ExecutiveDecisionBriefPanel({
   competitorSelections,
   requiredCapabilities,
   dateStr,
+  reviewProductId,
   onClose,
 }: Props) {
   const [copiedMd, setCopiedMd] = useState<boolean>(false);
@@ -73,7 +75,7 @@ export default function ExecutiveDecisionBriefPanel({
   }
 
   const [backupResults, setBackupResults] = useState<Record<string, Record<string, PilotResult>>>({});
-  const migrationReviews = getSelectedMigrationReviews(competitorSelections);
+  const migrationReviews = getSelectedMigrationReviews(competitorSelections, reviewProductId);
 
   const bomLines = Array.from(bomMap.values());
   const selectedCapObjects = CAPABILITIES.filter((c) =>
@@ -419,11 +421,13 @@ export default function ExecutiveDecisionBriefPanel({
         <section className="migration-review" aria-labelledby="brief-migration-differences">
           <h3 id="brief-migration-differences">{migrationTitle[locale]}</h3>
           {migrationReviews.map(({ product, action, review }) => (
-            <details className="migration-review-disclosure" key={product.id}>
+            <details className="migration-review-disclosure" key={product.id} open={product.id === reviewProductId || undefined}>
               <summary>
-                {product.productName} · {action === "keep"
-                  ? (locale === "tr" ? "Senaryoda koru" : "Keep in this scenario")
-                  : (locale === "tr" ? "Senaryoda geçiş adayı" : "Migration candidate in this scenario")}
+                {product.productName}{action === "none"
+                  ? (locale === "tr" ? " · İnceleme, senaryo değişmedi" : " · Review only, scenario unchanged")
+                  : action === "keep"
+                    ? (locale === "tr" ? " · Senaryo girdisi: koru" : " · Scenario input: keep")
+                    : (locale === "tr" ? " · Senaryo girdisi: geçişi değerlendir" : " · Scenario input: consider migration")}
               </summary>
               <MigrationReviewContent review={review} locale={locale} />
               <BackupPilotChecklist locale={locale} kind={review.pilotKind} results={backupResults[product.id] ?? {}}

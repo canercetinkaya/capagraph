@@ -1,3 +1,4 @@
+import { getCatalogEditorialEvidence, getScopedCatalogFeatures } from "@/lib/catalog-editorial-evidence";
 import { getPublishedMigrationReview } from "@/lib/migration-differences";
 import {
   CAPABILITIES,
@@ -12,7 +13,6 @@ import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import {
   getProductEvidenceNodes,
   getProductFeatureEvidence,
-  isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
 
 export type ComparisonPageModel = NonNullable<ReturnType<typeof buildComparisonModelBySlug>>;
@@ -36,13 +36,7 @@ export function getComparisonScope(comp: CompetitorProduct) {
     || (!hasMappedCapabilities && cap.category === comp.category)
     || evidencedParents.has(cap.id)
   );
-  const relevantCapIds = new Set(relevantCapObjs.map((cap) => cap.id));
-  const subFeatures = ALL_SUB_FEATURES.filter(
-    (row) =>
-      relevantCapIds.has(row.parentCapabilityId) &&
-      (isProductFeatureInScope(comp.id, row.ontologyId) ||
-        Boolean(row.ontologyId && evidenceNodes.has(row.ontologyId)))
-  );
+  const subFeatures = getScopedCatalogFeatures(comp.id);
   return { capabilities: relevantCapObjs, subFeatures };
 }
 
@@ -80,10 +74,13 @@ export function buildComparisonModelBySlug(slug: string) {
   const relevantSubFeatures = subFeatures
     .map((row) => {
       const evidence = getProductFeatureEvidence(comp.id, row.ontologyId);
+      const editorial = getCatalogEditorialEvidence(comp.id, row.ontologyId);
       const addons = row.unlockedByAddons.map((id) => M365_SKUS.find((sku) => sku.id === id)?.shortName)
         .filter(Boolean);
       return {
         id: row.id,
+        ontologyId: row.ontologyId,
+        editorial,
         nameTr: row.name.tr,
         nameEn: row.name.en,
         servicePlanCode: row.servicePlanCode,
@@ -101,9 +98,8 @@ export function buildComparisonModelBySlug(slug: string) {
       };
     });
 
-  const featured = relevantSubFeatures.find((row) => row.competitorFact && row.competitorLevel !== "unverified")
-    ?? relevantSubFeatures.find((row) => row.competitorFact);
-  const fact = featured?.competitorFact;
+  const featured = relevantSubFeatures.find((row) => row.editorial);
+  const fact = featured?.editorial;
   const spCodes = [
     ...new Set(
       relevantSubFeatures
@@ -121,10 +117,10 @@ export function buildComparisonModelBySlug(slug: string) {
           : comp.productName + " karşılaştırması neyi kapsıyor?",
       },
       answer: fact && featured ? {
-        en: fact.factSummaryEn + (featured.competitorLevel === "unverified" ? " Support for this exact feature remains unverified." : ""),
-        tr: fact.factSummaryTr + (featured.competitorLevel === "unverified" ? " Bu özelliğe özgü destek doğrulanmış değil." : ""),
+        en: fact.vendor.note.en + " " + fact.scope.en,
+        tr: fact.vendor.note.tr + " " + fact.scope.tr,
       } : comp.summary,
-      source: fact?.officialSourceUrl ?? comp.officialUrl,
+      source: fact?.vendor.url ?? comp.officialUrl,
     },
     {
       question: {

@@ -47,3 +47,9 @@ The EDR pilot adds CrowdStrike Falcon Insight XDR and SentinelOne Singularity En
 ### Endpoint DLP pilot
 
 The Endpoint DLP pilot compares Netskope Endpoint DLP (the optional Netskope Client add-on) and Forcepoint DLP with Microsoft Purview Endpoint DLP. Keep USB content enforcement, physical printing, PDF printing, and browser uploads as separately selectable mandatory checks. Record OS, channel, licensed edition, test expectation, actual audit/warn/block outcome and event evidence. A required block cannot pass on audit alone. Browser protection on unmanaged devices is not assumed from this Endpoint DLP comparison.
+
+## Catalog-wide source coverage
+
+A product comparison enumerates all configured in-scope ontology leaves, independent of catalog parent mappings and whether evidence exists. It never promotes the automated matrix ledger into editorial feature evidence. Unreviewed rows are visible as Unverified; the main licensing matrix, pricing and optimizer are not changed by this rule. Public feature notes are backed by `config/catalog_editorial_evidence.json`, including the exact product/leaf, both source passages or an explicit unknown Microsoft mapping, bilingual scope and review date.
+
+Run `node scripts/catalog-evidence-report.mjs --check` for a deterministic, offline summary, or add `--format csv` for a per-row queue. JSON includes all rows and category totals. The report separates legacy matrix labels and candidate links from editorial decisions. Update `config/catalog_scope_baseline.json` with `--format baseline` in a reviewed change when intentionally growing or correcting scope. Do not rebaseline to conceal a drop. CI checks schema and registered HTTPS provenance; it does not determine whether a technical passage actually entails a claim. Reopen both sources and review the claim at the exact edition/deployment level before adding a row.

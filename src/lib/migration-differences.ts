@@ -43,10 +43,10 @@ export function getPublishedMigrationReview(product: CompetitorProduct) {
   return { ...review, documented: [] as MigrationReview["documented"], pilotKind } as const;
 }
 
-export function getSelectedMigrationReviews(selections: Record<string, CompetitorAction>) {
+export function getSelectedMigrationReviews(selections: Record<string, CompetitorAction>, reviewProductId?: string) {
   return COMPETITOR_PRODUCTS.flatMap((product) => {
-    const action = selections[product.id];
-    if (action !== "keep" && action !== "migrate") return [];
+    const action = selections[product.id] ?? "none";
+    if (action !== "keep" && action !== "migrate" && product.id !== reviewProductId) return [];
     const review = getPublishedMigrationReview(product);
     return review ? [{ product, action, review }] : [];
   });

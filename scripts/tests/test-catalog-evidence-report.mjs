@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { reviewIssues, scopeRegressionIssues } from "../catalog-evidence-report.mjs";
+
+const product = { vendor: "Example" };
+const products = new Map([["example", product]]);
+const keys = new Set(["example|feature"]);
+const policy = [
+  { vendorSlug: "example", allowedHosts: ["docs.example.org"], robotsTxtAllowed: true, tosReviewed: true },
+  { vendorSlug: "microsoft", allowedHosts: ["learn.microsoft.com"], robotsTxtAllowed: true, tosReviewed: true },
+];
+const trEn = { en: "Scope from technical documentation", tr: "Teknik dokümanda belirtilen kapsam" };
+const row = {
+  productId: "example", featureId: "feature", decision: "partial", reviewedOn: "2026-12-09",
+  scope: trEn,
+  vendor: { url: "https://docs.example.org/exact", locator: "Overview", note: trEn },
+  microsoft: { url: "https://learn.microsoft.com/exact", locator: "Requirements", note: trEn },
+};
+const inspect = (...records) => reviewIssues({ schemaVersion: 1, records }, products, keys, policy);
+
+test("requires both languages, an actual calendar date and an authorized source for each side", () => {
+  assert.deepEqual(inspect(row), []);
+  assert.match(inspect({ ...row, scope: { en: "English only" }, reviewedOn: "2026-02-30" }).join(), /date or bilingual/);
+  assert.match(inspect({ ...row, vendor: { ...row.vendor, url: "https://learn.microsoft.com/wrong-publisher" } }).join(), /vendor citation/);
+  assert.match(inspect({ ...row, microsoft: { ...row.microsoft, url: "http://learn.microsoft.com/not-https" } }).join(), /Microsoft citation/);
+  assert.match(inspect({ ...row, microsoft: { status: "unverified", reason: trEn, url: row.microsoft.url } }).join(), /not a purported proof/);
+  assert.deepEqual(inspect({ ...row, microsoft: { status: "unverified", reason: trEn } }), []);
+});
+
+test("absence, duplicates, out-of-scope data and unsupported without explicit exclusion cannot pass", () => {
+  assert.match(inspect({ ...row, decision: "unverified" }).join(), /invalid editorial decision/);
+  assert.match(inspect(row, row).join(), /duplicate/);
+  assert.match(inspect({ ...row, featureId: "other" }).join(), /outside catalog scope/);
+  assert.match(inspect({ ...row, decision: "explicitly_unsupported" }).join(), /explicit exclusion/);
+  assert.deepEqual(inspect({ ...row, decision: "explicitly_unsupported", explicitExclusion: true }), []);
+});
+
+test("scope baseline tolerates additions but rejects missing rows and duplicate or empty baselines", () => {
+  assert.deepEqual(scopeRegressionIssues({ schemaVersion: 1, keys: ["a"] }, new Set(["a","b"])), []);
+  assert.match(scopeRegressionIssues({ schemaVersion: 1, keys: ["a"] }, new Set(["b"])).join(), /disappeared: a/);
+  for (const keys of [[], ["a","a"]]) assert.match(scopeRegressionIssues({ schemaVersion: 1, keys }, new Set(["a"])).join(), /invalid/i);
+});
+
+test("report is deterministic and unreviewed rows do not inherit legacy negative or positive status", () => {
+  const run = () => execFileSync(process.execPath, ["scripts/catalog-evidence-report.mjs", "--check", "--format", "json"], { encoding: "utf8", maxBuffer: 10_000_000 });
+  const first = run(), second = run();
+  assert.equal(first, second);
+  const data = JSON.parse(first);
+  assert.equal(data.rows.length, data.totals.rows);
+  assert.equal(new Set(data.rows.map(r => `${r.productId}|${r.featureId}`)).size, data.rows.length);
+  assert.equal(data.totals.editorial + data.totals.awaitingEditorial, data.rows.length);
+  assert.ok(data.rows.some(r => r.legacyMatrixStatus === "none" && r.publicationStatus === "unverified"));
+  for (const r of data.rows.filter(r => r.publicationStatus === "unverified")) {
+    assert.equal(r.reviewedOn, "");
+    assert.equal(r.vendorCitation, "");
+    assert.ok(r.reason);
+  }
+});

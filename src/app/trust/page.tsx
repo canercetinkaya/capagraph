@@ -10,6 +10,7 @@ import {
   getProductSourceStatus,
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
+import { getCatalogEditorialEvidence } from "@/lib/catalog-editorial-evidence";
 import { SITE_URL } from "@/lib/seo-hubs";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 
 export default function TrustPage() {
   let inScopeCells = 0;
+  let editorialTotal = 0;
   let fullCount = 0;
   let partialCount = 0;
   let noneCount = 0;
@@ -42,8 +44,9 @@ export default function TrustPage() {
 
     for (const sf of ALL_SUB_FEATURES) {
       const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
-      if (isProductFeatureInScope(comp.id, sf.ontologyId) || ev.level !== "unverified") {
+      if (isProductFeatureInScope(comp.id, sf.ontologyId)) {
         inScopeCells++;
+        if (getCatalogEditorialEvidence(comp.id, sf.ontologyId)) editorialTotal++;
         if (ev.level === "full") {
           fullCount++;
           bucket.verified++;
@@ -80,6 +83,7 @@ export default function TrustPage() {
     <div>
       <SiteNav active="updates" />
       <TrustCenterClient
+        editorialTotal={editorialTotal}
         productCount={COMPETITOR_PRODUCTS.length}
         subFeatureCount={ALL_SUB_FEATURES.length}
         verifiedTotal={verifiedTotal}

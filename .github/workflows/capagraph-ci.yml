@@ -41,6 +41,11 @@ jobs:
       - name: Check migration differences and source provenance
         run: node --test scripts/tests/test-migration-differences.mjs
 
+      - name: Check catalog publication scope and editorial evidence
+        run: |
+          node --test scripts/tests/test-catalog-evidence-report.mjs
+          node scripts/catalog-evidence-report.mjs --check
+
       - name: Run 105-Question Licensing & Ecosystem Accuracy Benchmark (>=95% Gate)
         run: npm run test:accuracy
 
