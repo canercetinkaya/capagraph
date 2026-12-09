@@ -85,3 +85,18 @@ test("TrendAI brand alias cannot use a competing publisher’s host", () => {
   assert.deepEqual(check("https://docs.trendmicro.com/en-us/example"), []);
   assert.match(check("https://docs.example.org/not-trend").join(), /vendor citation/);
 });
+
+test("AvePoint first-party editorial guide namespace does not authorize other publishers or URL paths", () => {
+  const registered = [...policy, { vendorSlug: "avepoint", allowedHosts: ["www.avepoint.com"], robotsTxtAllowed: true, tosReviewed: true }];
+  const check = (url, vendor = "AvePoint", rules = registered) =>
+    reviewIssues({ schemaVersion: 1, records: [{ ...row, vendor: { ...row.vendor, url } }] },
+      new Map([["example", { vendor }]]), keys, rules);
+  const guide = "https://learn.avepoint.com/m365/about-avepoint-cloud-backup-for-microsoft-365.html";
+  assert.deepEqual(check(guide), []);
+  assert.match(check(guide, "Example").join(), /vendor citation/);
+  assert.match(check(guide, "AvePoint", policy).join(), /vendor citation/);
+  for (const url of ["https://learn.avepoint.com/other/page.html", "https://learn.avepoint.com.evil.test/m365/page.html",
+    "https://x@learn.avepoint.com/m365/page.html", `${guide}?redirect=elsewhere`, "https://learn.avepoint.com/m365/../other/page.html"]) {
+    assert.match(check(url).join(), /vendor citation/);
+  }
+});

@@ -198,6 +198,148 @@
       }
     },
     {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Full AvePoint Cloud Backup storage choices; Express uses Microsoft 365 Backup Storage.",
+        "tr": "Tam AvePoint Cloud Backup depolama seçenekleri; Express Microsoft 365 Backup Storage kullanır."
+      },
+      "vendor": {
+        "url": "https://www.avepoint.com/blog/backup/complete-data-resilience-strategy-for-microsoft-365",
+        "locator": "Independent copy and storage flexibility",
+        "note": {
+          "en": "AvePoint documents a separate storage copy for full Cloud Backup. Storage separation and choice alone do not establish an offline air gap or immutable retention on every chosen repository.",
+          "tr": "AvePoint, tam Cloud Backup için ayrı depolama kopyası belgeliyor. Deponun ayrı ve seçilebilir olması her hedefte çevrimdışı ağ yalıtımını veya değiştirilemez saklamayı göstermez."
+        },
+        "related": {
+          "url": "https://learn.avepoint.com/m365/about-avepoint-cloud-backup-for-microsoft-365.html",
+          "locator": "Distinct Cloud Backup and Express protection paths"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Full AvePoint Cloud Backup for Microsoft 365, not Express backed by Microsoft 365 Backup Storage.",
+        "tr": "Microsoft 365 Backup Storage’a dayanan Express değil, tam AvePoint Cloud Backup for Microsoft 365."
+      },
+      "vendor": {
+        "url": "https://www.avepoint.com/products/cloud-backup/microsoft-365-backup",
+        "locator": "Flexible storage / BYOS",
+        "note": {
+          "en": "AvePoint describes customer-owned storage for full Cloud Backup with choices that include Azure Blob and Amazon S3. Bringing an encryption key is a separate capability.",
+          "tr": "AvePoint, tam Cloud Backup için Azure Blob ve Amazon S3 dahil müşteriye ait depolama seçeneklerini açıklıyor. Müşterinin şifreleme anahtarını kullanması ayrı bir özelliktir."
+        },
+        "related": {
+          "url": "https://www.avepoint.com/blog/backup/complete-data-resilience-strategy-for-microsoft-365",
+          "locator": "Independent copy and storage flexibility"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Separate AvePoint Cloud Backup for IaaS + PaaS Entra ID workload.",
+        "tr": "Ayrı AvePoint Cloud Backup for IaaS + PaaS Entra ID iş yükü."
+      },
+      "vendor": {
+        "url": "https://learn.avepoint.com/iaas-paas/about-avepoint-cloud-backup-for-iaas-paas.html",
+        "locator": "Microsoft Entra ID / Backup scope",
+        "note": {
+          "en": "The IaaS + PaaS guide documents Entra ID protection with one tenant per backup scope. This does not establish that Microsoft 365 content backup includes Entra recovery or whole-tenant Intune policy recovery.",
+          "tr": "IaaS + PaaS kılavuzu yedekleme kapsamı başına tek kiracıyla Entra ID korumasını belgeliyor. Microsoft 365 içerik yedeğine Entra kurtarmasının veya tüm kiracının Intune ilke kurtarmasının dahil olduğunu göstermiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "AvePoint Cloud Backup Express using Microsoft 365 Backup Storage; separate from full backup.",
+        "tr": "Tam yedeklemeden ayrı, Microsoft 365 Backup Storage kullanan AvePoint Cloud Backup Express."
+      },
+      "vendor": {
+        "url": "https://learn.avepoint.com/m365/about-avepoint-cloud-backup-for-microsoft-365.html",
+        "locator": "Cloud Backup Express / recovery points",
+        "note": {
+          "en": "Microsoft maintains the Express recovery points. The AvePoint guide’s six-hour sync describes when they appear in its UI, not how frequently Microsoft takes a backup or a measured recovery time. Teams-related recovery should not be read as chat restore.",
+          "tr": "Express kurtarma noktalarını Microsoft yönetir. AvePoint kılavuzundaki altı saatlik eşitleme, noktaların arayüzde görünmesiyle ilgilidir; Microsoft’un yedek alma sıklığı veya ölçülmüş kurtarma süresi değildir. Teams ile ilişkili kurtarma sohbet geri yükleme olarak yorumlanmamalı."
+        },
+        "related": {
+          "url": "https://www.avepoint.com/blog/backup/complete-data-resilience-strategy-for-microsoft-365",
+          "locator": "Team-connected SharePoint sites in Express"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Full AvePoint Cloud Backup for Microsoft 365, with separate workloads for Teams and Teams Chat.",
+        "tr": "Teams ve Teams Chat ayrı iş yükleri olan tam AvePoint Cloud Backup for Microsoft 365."
+      },
+      "vendor": {
+        "url": "https://learn.avepoint.com/m365/about-avepoint-cloud-backup-for-microsoft-365.html",
+        "locator": "Protected objects and independent restores",
+        "note": {
+          "en": "The guide lists Teams Chat separately and states that supported object types are backed up and restored independently. That does not prove identical restore destinations, original authorship, or permission fidelity for every object type.",
+          "tr": "Kılavuz Teams Chat’i ayrı listeler; desteklenen nesne türleri ayrı yedeklenip geri yüklenir. Bu, her nesne türünde aynı hedefi, özgün göndereni veya izinlerin aynen korunmasını göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
       "productId": "bitdefender-gravityzone",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",
@@ -849,6 +991,320 @@
       }
     },
     {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection 3.16.1 paid Extra Data Backup, not generic DataProtect entitlement.",
+        "tr": "Cohesity Alta SaaS Protection 3.16.1 ücretli Extra Data Backup; genel DataProtect lisansı değil."
+      },
+      "vendor": {
+        "url": "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346457-173916348",
+        "locator": "Features / Extra Data Backup and Compliance EDB",
+        "note": {
+          "en": "An optional geographically separate, air-gapped copy is documented. Compliance EDB is limited to on-premises S3 in this guide; this does not establish immutable retention for every secondary destination.",
+          "tr": "İsteğe bağlı, coğrafi olarak ayrı ve ağdan yalıtılmış kopya belgeleniyor. Bu kılavuzda Compliance EDB yerel S3 ile sınırlı; her ikincil hedefte değiştirilemez saklamayı doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection 3.16.1 secondary copy, not general primary Microsoft 365 storage selection.",
+        "tr": "Cohesity Alta SaaS Protection 3.16.1 ikincil kopya; genel birincil Microsoft 365 depo seçimi değil."
+      },
+      "vendor": {
+        "url": "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346457-173916348",
+        "locator": "Disaster recovery / Compliance EDB",
+        "note": {
+          "en": "The guide documents secondary replication to Azure regions, Amazon S3, and on-premises compliance copies. A secondary destination does not establish a replaceable, customer-owned primary Microsoft 365 backup repository.",
+          "tr": "Kılavuz Azure bölgeleri, Amazon S3 ve yerel uyumluluk kopyalarına ikincil çoğaltmayı belgeliyor. İkincil hedef, müşteriye ait değiştirilebilir birincil Microsoft 365 deposunu doğrulamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection service-description scope for supported Microsoft 365 content.",
+        "tr": "Desteklenen Microsoft 365 içeriğinde Cohesity Alta SaaS Protection hizmet tanımı kapsamı."
+      },
+      "vendor": {
+        "url": "https://www.cohesity.com/content/dam/cohesity/agreements-docs/alta-saas-protection.pdf#page=1",
+        "locator": "Restore options",
+        "note": {
+          "en": "The service description lists cross-tenant and external recovery destinations. It does not establish PST export for every mailbox type or the same cross-tenant operation for all Microsoft 365 workloads.",
+          "tr": "Hizmet tanımı kiracılar arası ve dış hedeflere kurtarmayı listeliyor. Her posta kutusu türünde PST dışa aktarmayı veya tüm Microsoft 365 iş yüklerinde aynı kiracılar arası işlemi doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection 3.6.1 Microsoft Entra ID object recovery.",
+        "tr": "Cohesity Alta SaaS Protection 3.6.1 Microsoft Entra ID nesne kurtarma."
+      },
+      "vendor": {
+        "url": "https://docs.cohesity.com/docs/altasaasprotection/3.6.1/170187601-170951817-0/v163683525-170951817",
+        "locator": "About Entra ID objects and records restore",
+        "note": {
+          "en": "The versioned guide documents Entra ID object and record recovery. It does not establish Intune policy backup and recovery or entitlement in every Microsoft 365 package.",
+          "tr": "Sürümlü kılavuz Entra ID nesne ve kayıt kurtarmayı belgeliyor. Intune ilkelerinin yedeklenip kurtarılmasını veya her Microsoft 365 paketine dahil olmayı doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection 3.9.1 TeamsChat restore with the documented Export service prerequisite.",
+        "tr": "Belgede belirtilen Export hizmeti ön koşuluyla Cohesity Alta SaaS Protection 3.9.1 TeamsChat kurtarma."
+      },
+      "vendor": {
+        "url": "https://docs.cohesity.com/docs/altasaasprotection/3.9.1/170187601-172152873-0/v156790432-172152873",
+        "locator": "Restore to Teams chat location",
+        "note": {
+          "en": "The versioned guide documents restore to a Teams chat location when the tenant has Export service configured. It does not establish full permission, sender, or message-type fidelity for all DataProtect products.",
+          "tr": "Sürümlü kılavuz, kiracıda Export hizmeti yapılandırılmışsa Teams sohbet konumuna kurtarmayı belgeliyor. Tüm DataProtect ürünlerinde eksiksiz izin, gönderen veya ileti türü korunmasını doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection supported connectors; not every DataProtect license.",
+        "tr": "Cohesity Alta SaaS Protection desteklenen bağlayıcıları; her DataProtect lisansı değil."
+      },
+      "vendor": {
+        "url": "https://www.cohesity.com/content/dam/cohesity/agreements-docs/alta-saas-protection.pdf#page=4",
+        "locator": "Supported SaaS workloads",
+        "note": {
+          "en": "The service definition lists Microsoft 365, Salesforce, Google Workspace, and Entra ID. Supported objects and connectors differ, and the list does not establish Jira or Dynamics 365 coverage in this scope.",
+          "tr": "Hizmet tanımı Microsoft 365, Salesforce, Google Workspace ve Entra ID’yi listeliyor. Desteklenen nesneler ve bağlayıcılar değişir; bu kapsamda Jira veya Dynamics 365 doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS Microsoft 365 with a supported customer Azure storage region.",
+        "tr": "Desteklenen müşteri Azure depolama bölgesinde Commvault Cloud SaaS Microsoft 365."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/saas/office_365.html",
+        "locator": "Bring your own storage",
+        "note": {
+          "en": "The SaaS Microsoft 365 guide documents a customer Azure storage account. It does not establish S3 as an equivalent option for this SaaS deployment.",
+          "tr": "SaaS Microsoft 365 kılavuzu müşteriye ait Azure depolama hesabını belgeliyor. Bu SaaS dağıtımı için S3’ün eşdeğer bir seçenek olduğunu göstermiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS Exchange Online restore/export supported destinations.",
+        "tr": "Commvault Cloud SaaS Exchange Online desteklenen kurtarma ve dışa aktarma hedefleri."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/saas/exchange_online.html",
+        "locator": "Restore destinations / CAB or PST",
+        "note": {
+          "en": "The Exchange guide lists CAB or PST file restore/export. This row does not establish that all Microsoft 365 workloads can restore natively into a different tenant.",
+          "tr": "Exchange kılavuzu CAB veya PST dosyasına geri yükleme/dışa aktarmayı listeliyor. Bu satır tüm Microsoft 365 iş yüklerinin başka kiracıya yerel olarak döndürülebildiğini doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Entra ID recovery with supported Intune policy types, under the separately documented recovery scope.",
+        "tr": "Ayrı belgelenen kurtarma kapsamında desteklenen Intune ilke türleriyle Commvault Entra ID kurtarma."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/v11/software/restore_behavior_in_azure_active_directory.html",
+        "locator": "Restore behavior / Intune policy limitations",
+        "note": {
+          "en": "The Entra restore guide lists supported policy recovery with explicit exclusions, including the Windows 10/11 Settings Catalog configuration policy. This does not establish tenant-wide Intune recovery or inclusion with all Microsoft 365 SaaS plans.",
+          "tr": "Entra kurtarma kılavuzu ilke geri yüklemeyi, Windows 10/11 Ayarlar Kataloğu yapılandırma ilkesi gibi açık istisnalarla belgeliyor. Bu tüm Intune kiracısının kurtarılmasını veya tüm Microsoft 365 SaaS planlarına dahil olmayı kanıtlamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS Microsoft 365 on supported workloads, not a measured RTO.",
+        "tr": "Desteklenen iş yüklerinde Commvault Cloud SaaS Microsoft 365; ölçülmüş bir RTO değil."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/saas/office_365.html",
+        "locator": "Point-in-time restore",
+        "note": {
+          "en": "Point-in-time folder or mailbox restore is documented. The guide does not establish the same speed or a single bulk recovery mode across Exchange, OneDrive, SharePoint, and Teams.",
+          "tr": "Klasör veya posta kutusunu belirli bir zamana döndürme belgeleniyor. Kılavuz Exchange, OneDrive, SharePoint ve Teams’te aynı hızı veya tek toplu kurtarma modunu doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS Teams backup and restore; message coverage depends on enabling Microsoft Export APIs and assigning appropriate backup content.",
+        "tr": "Commvault Cloud SaaS Teams yedekleme ve kurtarma; ileti kapsamı Microsoft Export API’lerinin etkinleştirilmesine ve yedekleme kapsamına bağlı."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/saas/restores_for_teams.html",
+        "locator": "Restores for Teams / recovery conditions",
+        "note": {
+          "en": "Teams file and conversation restore depend on backup settings and destination. Chat backup uses a separate setup for user and channel messages; this does not establish unrestricted preservation of original authorship or permissions.",
+          "tr": "Teams dosyaları ve konuşma kurtarma yedekleme ayarlarına ve hedefe bağlı. Kullanıcı ve kanal iletileri için ayrı sohbet yedekleme kurulumu gerekiyor; özgün gönderenin veya izinlerin sınırsız korunması doğrulanmadı."
+        },
+        "related": {
+          "url": "https://documentation.commvault.com/saas/configuring_personal_chat_and_channel_chat_backups.html",
+          "locator": "Custom application and Export APIs"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS regional workload availability, subject to workload entitlements.",
+        "tr": "İş yükü lisanslarına bağlı Commvault Cloud SaaS bölgesel kullanılabilirliği."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/saas/regions_supported_for_saas_app_workloads.html",
+        "locator": "Regions by SaaS app workload",
+        "note": {
+          "en": "The regional matrix lists Microsoft 365, Entra ID, Dynamics 365, Salesforce, and Google Workspace. Workloads and regions are not interchangeable and a Microsoft 365 plan alone does not establish their entitlement.",
+          "tr": "Bölge tablosu Microsoft 365, Entra ID, Dynamics 365, Salesforce ve Google Workspace’i listeliyor. İş yükü ve bölgeler birbirinin yerine geçmez; Microsoft 365 planı tek başına bunların lisansını doğrulamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
+        }
+      }
+    },
+    {
       "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
       "decision": "explicitly_unsupported",
@@ -1091,6 +1547,168 @@
         "note": {
           "en": "Microsoft documents a UEFI firmware scanner in Defender for Endpoint. This documents firmware scanning, not every BIOS or kernel integrity control.",
           "tr": "Microsoft, Defender for Endpoint’te UEFI donanım yazılımı tarayıcısını belgeler. Bu, donanım yazılımı taramasını doğrular; tüm BIOS veya çekirdek bütünlüğü kontrollerini değil."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva inSync Microsoft 365 protection with Data Lock enabled where supported.",
+        "tr": "Desteklenen yerde Data Lock etkin Druva inSync Microsoft 365 koruması."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8540169-quick-configuration-guide-to-protect-microsoft-365-data",
+        "locator": "Data Lock",
+        "note": {
+          "en": "Druva documents Data Lock for restricting backup modification and deletion. Encrypted transfer and storage architecture do not on their own establish a physically disconnected copy or cover every admin action.",
+          "tr": "Druva, yedek değişikliklerini ve silmeyi sınırlandırmak için Data Lock özelliğini belgeliyor. Şifreli aktarım ve depolama mimarisi tek başına fiziksel bağlantısız kopyayı veya tüm yönetici eylemlerine karşı korumayı doğrulamaz."
+        },
+        "related": {
+          "url": "https://help.druva.com/en/articles/8367741-saas-apps-architecture",
+          "locator": "SaaS backup architecture"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva Ransomware Recovery Curated Snapshots for Microsoft 365 OneDrive and SharePoint.",
+        "tr": "Microsoft 365 OneDrive ve SharePoint için Druva Ransomware Recovery Curated Snapshots."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8513291-curated-snapshot-for-m365",
+        "locator": "Curated Snapshot for Microsoft 365 / supported workloads",
+        "note": {
+          "en": "A curated snapshot is built after scanning file versions and selecting versions that pass the scan. This scope does not establish an isolated clean room for all Microsoft 365 workloads or guarantee malware-free restores.",
+          "tr": "Seçili anlık görüntü, dosya sürümleri taranıp taramadan geçen sürümler seçilerek oluşturulur. Bu kapsam tüm Microsoft 365 iş yükleri için yalıtılmış temiz ortam veya zararlı yazılımsız kurtarma garantisi vermez."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva inSync Exchange Online downloads in supported commercial plans, separate from GovCloud.",
+        "tr": "GovCloud’dan ayrı, desteklenen ticari planlarda Druva inSync Exchange Online indirme."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8367769-download-exchange-online-data",
+        "locator": "PST download constraints",
+        "note": {
+          "en": "The admin console supports Exchange mailbox PST exports with customer-managed AWS KMS and a designated right. PST and MBOX downloads are not offered in GovCloud under this guide. An export does not prove native restore to another tenant.",
+          "tr": "Yönetim konsolu, müşterinin yönettiği AWS KMS ve ilgili yetkiyle Exchange posta kutusunu PST olarak dışa aktarabilir. Bu kılavuza göre PST ve MBOX indirme GovCloud’da yok. Dışa aktarma başka kiracıya doğrudan kurtarmayı göstermez."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva Microsoft Entra ID recovery and supported directory entities.",
+        "tr": "Druva Microsoft Entra ID kurtarması ve desteklenen dizin nesneleri."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/9473923-restore-your-microsoft-entra-id-data",
+        "locator": "Restore settings and granular Entra data",
+        "note": {
+          "en": "The guide covers granular restore of supported Entra ID entities and settings. It does not establish that the Microsoft 365 subscription includes Entra coverage or that Intune policy types are recoverable.",
+          "tr": "Kılavuz, desteklenen Entra ID nesneleri ve ayarları için öğe düzeyinde kurtarmayı kapsar. Microsoft 365 aboneliğinde Entra kapsamı veya Intune ilke türlerinin geri yüklenebildiği doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva Microsoft 365 Teams restore, with per-channel and membership selection rules.",
+        "tr": "Kanal ve üyelik seçim kurallarıyla Druva Microsoft 365 Teams geri yükleme."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8367781-restore-microsoft-365-teams",
+        "locator": "In-place restore / restore to a new team",
+        "note": {
+          "en": "Druva documents Teams channel, file, conversation, and settings restore choices. Selecting only settings or membership does not restore private/shared channel membership; permission fidelity depends on the selected items.",
+          "tr": "Druva Teams kanalı, dosyası, konuşması ve ayarları için geri yükleme seçeneklerini belgeliyor. Yalnızca ayarları veya üyeleri seçmek özel/paylaşılan kanal üyeliğini geri yüklemez; izinlerin korunması seçilen öğelere bağlıdır."
+        },
+        "related": {
+          "url": "https://help.druva.com/en/articles/8367786-troubleshoot-microsoft-365-teams-issues",
+          "locator": "Private and shared channel membership"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva inSync SaaS Apps profile, eligible Microsoft 365 and Google Workspace data.",
+        "tr": "Druva inSync SaaS Apps profili; uygun Microsoft 365 ve Google Workspace verileri."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8998101-create-a-profile",
+        "locator": "SaaS Apps / Microsoft 365 and Google Workspace",
+        "note": {
+          "en": "The profile guide documents configuration for Microsoft 365 and Google Workspace in the same SaaS area. Scope and entitlements vary, and the guide does not establish support for every other SaaS application in this criterion.",
+          "tr": "Profil kılavuzu Microsoft 365 ve Google Workspace’i aynı SaaS bölümünde yapılandırmayı belgeliyor. Kapsam ve lisanslar değişebilir; bu ölçütteki diğer tüm SaaS uygulamaları doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
         }
       }
     },
