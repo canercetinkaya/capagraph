@@ -1322,11 +1322,11 @@
       "decision": "documented",
       "reviewedOn": "2026-12-09",
       "scope": {
-        "en": "FortiEDR 7.2.3 Collector for listed Windows Server and supported Linux versions.",
-        "tr": "Listelenen Windows Server ve desteklenen Linux sürümleri için FortiEDR 7.2.3 Collector."
+        "en": "FortiEDR 7.0 Collector for listed Windows Server and supported Linux versions.",
+        "tr": "Listelenen Windows Server ve desteklenen Linux sürümleri için FortiEDR 7.0 Collector."
       },
       "vendor": {
-        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/collector-system-requirements/633631/supported-operating-systems",
+        "url": "https://docs.fortinet.com/document/fortiedr/7.0.0/collector-system-requirements/633631/supported-operating-systems",
         "locator": "Windows Server / Linux platform requirements",
         "note": {
           "en": "The matrix includes Windows Server and Linux; kernel, distribution, and build constraints apply. A supported server operating system does not imply container-native EDR or equal response coverage.",
@@ -1348,11 +1348,11 @@
       "decision": "documented",
       "reviewedOn": "2026-12-09",
       "scope": {
-        "en": "FortiEDR 7.2.3 supported Collector builds for listed desktop operating systems.",
-        "tr": "Listelenen masaüstü sistemleri için desteklenen FortiEDR 7.2.3 Collector yapıları."
+        "en": "FortiEDR 7.0 supported Collector builds for listed desktop operating systems.",
+        "tr": "Listelenen masaüstü sistemleri için desteklenen FortiEDR 7.0 Collector yapıları."
       },
       "vendor": {
-        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/collector-system-requirements/633631/supported-operating-systems",
+        "url": "https://docs.fortinet.com/document/fortiedr/7.0.0/collector-system-requirements/633631/supported-operating-systems",
         "locator": "Windows desktop / macOS / Linux requirements",
         "note": {
           "en": "Windows desktop, macOS, and supported Linux builds are listed for Collector installation. The documentation warns that some Collector functions are Windows-only.",
