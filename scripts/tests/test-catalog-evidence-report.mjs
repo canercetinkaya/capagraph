@@ -36,6 +36,15 @@ test("absence, duplicates, out-of-scope data and unsupported without explicit ex
   assert.deepEqual(inspect({ ...row, decision: "explicitly_unsupported", explicitExclusion: true }), []);
 });
 
+test("a completed review can preserve an unknown result and link adjacent documentation without treating it as proof", () => {
+  const uncertain = { ...row, decision: "unverified_after_review", vendor: { ...row.vendor,
+    related: { url: "https://docs.example.org/other-product", locator: "Product scope" } } };
+  assert.deepEqual(inspect(uncertain), []);
+  assert.match(inspect({ ...uncertain, vendor: { ...uncertain.vendor,
+    related: { ...uncertain.vendor.related, url: "https://learn.microsoft.com/not-vendor" }
+  } }).join(), /invalid related vendor citation/);
+});
+
 test("scope baseline tolerates additions but rejects missing rows and duplicate or empty baselines", () => {
   assert.deepEqual(scopeRegressionIssues({ schemaVersion: 1, keys: ["a"] }, new Set(["a","b"])), []);
   assert.match(scopeRegressionIssues({ schemaVersion: 1, keys: ["a"] }, new Set(["b"])).join(), /disappeared: a/);
@@ -51,6 +60,9 @@ test("report is deterministic and unreviewed rows do not inherit legacy negative
   assert.equal(new Set(data.rows.map(r => `${r.productId}|${r.featureId}`)).size, data.rows.length);
   assert.equal(data.totals.editorial + data.totals.awaitingEditorial, data.rows.length);
   assert.ok(data.rows.some(r => r.legacyMatrixStatus === "none" && r.publicationStatus === "unverified"));
+  const reviewedUnknown = data.rows.filter(r => r.publicationStatus === "unverified_after_review");
+  assert.equal(reviewedUnknown.length, data.totals.reviewedUnverified);
+  assert.ok(reviewedUnknown.every(r => r.reviewedOn && r.vendorCitation && r.reason));
   for (const r of data.rows.filter(r => r.publicationStatus === "unverified")) {
     assert.equal(r.reviewedOn, "");
     assert.equal(r.vendorCitation, "");

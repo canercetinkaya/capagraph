@@ -54,6 +54,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
     if (decision === "documented") return isTr ? "Belgelenmiş" : "Documented";
     if (decision === "partial") return isTr ? "Kısmi / koşullu" : "Partial / conditional";
     if (decision === "explicitly_unsupported") return isTr ? "Açıkça desteklenmiyor" : "Explicitly unsupported";
+    if (decision === "unverified_after_review") return isTr ? "İncelendi, doğrulanamadı" : "Reviewed, unverified";
     return isTr ? "Doğrulanamadı" : "Unverified";
   };
   const safeCell = (value: string) => value.replaceAll("|", "\\|").replace(/[\r\n]+/g, " ");
@@ -355,8 +356,13 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                                 <p>{sf.editorial.vendor.note[dataLocale]}</p>
                                 <p>{sf.editorial.scope[dataLocale]}</p>
                                 <p><a href={sf.editorial.vendor.url} target="_blank" rel="noopener noreferrer" className="doc-link">
-                                  {isTr ? "Üretici kaynağı" : "Vendor source"}
+                                  {sf.editorial.decision === "unverified_after_review"
+                                    ? (isTr ? "İncelenen üretici kaynağı" : "Vendor source reviewed")
+                                    : (isTr ? "Üretici kaynağı" : "Vendor source")}
                                 </a> · {sf.editorial.vendor.locator}</p>
+                                {sf.editorial.vendor.related && <p><a href={sf.editorial.vendor.related.url} target="_blank" rel="noopener noreferrer" className="doc-link">
+                                  {isTr ? "İlgili ürün belgesi · eşdeğerlik kanıtı değil" : "Related product documentation · not proof of parity"}
+                                </a> · {sf.editorial.vendor.related.locator}</p>}
                                 {sf.editorial.microsoft.status === "unverified"
                                   ? <p>{isTr ? "Microsoft karşılığı doğrulanamadı: " : "Microsoft counterpart unverified: "}{sf.editorial.microsoft.reason[dataLocale]}</p>
                                   : <p>{sf.editorial.microsoft.note[dataLocale]} <a href={sf.editorial.microsoft.url} target="_blank" rel="noopener noreferrer" className="doc-link">

@@ -9,11 +9,11 @@ type UnknownMicrosoft = { status: "unverified"; reason: LocalizedText; url?: nev
 export type CatalogEditorialRecord = {
   productId: string;
   featureId: string;
-  decision: "documented" | "partial" | "explicitly_unsupported";
+  decision: "documented" | "partial" | "explicitly_unsupported" | "unverified_after_review";
   reviewedOn: string;
   scope: LocalizedText;
   explicitExclusion?: true;
-  vendor: Citation;
+  vendor: Citation & { related?: { url: string; locator: string } };
   microsoft: Citation | UnknownMicrosoft;
 };
 

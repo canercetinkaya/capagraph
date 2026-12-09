@@ -2,6 +2,66 @@
   "schemaVersion": 1,
   "records": [
     {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.mobile_threat_defense",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Harmony Endpoint & Email catalog entry; no bundle inclusion or exclusion inferred from adjacent product documentation.",
+        "tr": "Katalogdaki Harmony Endpoint & Email kaydı; yakın ürüne ait belgeden pakete dahil veya kapsam dışı sonucu çıkarılmadı."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/Important_Information/Revision%20History.html",
+        "locator": "Revision history",
+        "note": {
+          "en": "The Endpoint guide revision history does not establish iOS/Android protection for the compared bundle. Check Point separately documents Mobile Security, formerly Harmony Mobile.",
+          "tr": "Endpoint kılavuzunun değişiklik geçmişi karşılaştırılan pakette iOS/Android koruması olduğunu doğrulamaz. Check Point, eski adı Harmony Mobile olan Mobile Security’yi ayrıca belgeler."
+        },
+        "related": {
+          "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Mobile-Admin-Guide/Mobile_Security/Admin_Guide/Topics/introduction-to-harmony-mobile.html",
+          "locator": "Introduction to Check Point Mobile Security"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/mtd",
+        "locator": "Applicability and overview",
+        "note": {
+          "en": "Defender for Endpoint documents mobile threat defense for Android and iOS under Plans 1 and 2.",
+          "tr": "Defender for Endpoint, Plan 1 ve Plan 2 kapsamında Android ve iOS mobil tehdit korumasını belgeler."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Falcon Insight XDR / Enterprise scope only. Do not infer an exclusion or Cloud Security entitlement.",
+        "tr": "Yalnız Falcon Insight XDR / Enterprise kapsamı. Kapsam dışı olduğu veya Cloud Security yetkisi bulunduğu sonucuna varmayın."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-gb/pricing/falcon-enterprise/",
+        "locator": "What's included / Falcon Insight XDR",
+        "note": {
+          "en": "The Enterprise bundle page lists Insight XDR. The vendor documents container protection under Falcon Cloud Security, but the two sources do not establish this entitlement for the compared product.",
+          "tr": "Enterprise paket sayfası Insight XDR’ı listeler. Üretici konteyner korumasını Falcon Cloud Security altında belgeler; bu iki kaynak, karşılaştırılan ürünün söz konusu yetkiye sahip olduğunu doğrulamaz."
+        },
+        "related": {
+          "url": "https://www.crowdstrike.com/en-us/platform/cloud-security/",
+          "locator": "Container security"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction",
+        "locator": "Introduction and platform coverage",
+        "note": {
+          "en": "Microsoft documents container and Kubernetes protection under Defender for Containers in Defender for Cloud.",
+          "tr": "Microsoft, konteyner ve Kubernetes korumasını Defender for Cloud içindeki Defender for Containers altında belgeler."
+        }
+      }
+    },
+    {
       "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
       "decision": "partial",
@@ -24,6 +84,32 @@
         "note": {
           "en": "Microsoft documents interactive Live Response for Defender for Endpoint Plan 2. Equivalent batch behavior is not established by this comparison.",
           "tr": "Microsoft, Defender for Endpoint Plan 2 için etkileşimli Live Response özelliğini belgeler. Toplu oturum davranışının eşdeğerliği bu karşılaştırmada doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.mobile_threat_defense",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "UK Enterprise bundle including Falcon for Mobile; not a claim about standalone Insight XDR or other markets.",
+        "tr": "Falcon for Mobile içeren Birleşik Krallık Enterprise paketi; bağımsız Insight XDR veya diğer pazarlar için geçerli sayılmaz."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-gb/pricing/falcon-enterprise/",
+        "locator": "What's included / Mobile Device Protection",
+        "note": {
+          "en": "The UK Falcon Enterprise bundle lists Falcon for Mobile for Android and iOS separately from Insight XDR.",
+          "tr": "Birleşik Krallık Falcon Enterprise paketi, Android ve iOS için Falcon for Mobile’ı Insight XDR’dan ayrı bir bileşen olarak listeler."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/mtd",
+        "locator": "Applicability and overview",
+        "note": {
+          "en": "Defender for Endpoint documents mobile threat defense for Android and iOS under Plans 1 and 2.",
+          "tr": "Defender for Endpoint, Plan 1 ve Plan 2 kapsamında Android ve iOS mobil tehdit korumasını belgeler."
         }
       }
     },
