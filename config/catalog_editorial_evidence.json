@@ -2442,6 +2442,114 @@
     },
     {
       "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.browser_upload_restriction",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP 10.5 Endpoint browser upload channel.",
+        "tr": "Forcepoint DLP 10.5 uç nokta tarayıcı yükleme kanalı."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Endpoint HTTP/HTTPS / certified browsers",
+        "note": {
+          "en": "The endpoint browser channel can inspect outgoing HTTP(S) posts, even outside the corporate network, for supported browsers. Download requests are not monitored by this channel. This is distinct from application clipboard and file operations.",
+          "tr": "Uç nokta tarayıcı kanalı, desteklenen tarayıcılarda kurum ağı dışında da giden HTTP(S) gönderilerini inceleyebilir. Bu kanal indirme isteklerini izlemez; uygulamanın pano ve dosya işlemleri ayrı kapsamdır."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+        "locator": "Upload to a restricted cloud service domain or access from an unallowed browser",
+        "note": {
+          "en": "Purview documents restricted service domains and supported browser enforcement with the required onboarding or extension. Paste to a web form is a separate activity.",
+          "tr": "Purview, kısıtlı hizmet alan adlarını ve gerekli cihaz ekleme ya da uzantıyla desteklenen tarayıcı denetimini belgeliyor. Web formuna yapıştırma ayrı bir etkinlik."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.endpoint_evidence_collection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP Manager 10.5 endpoint incidents with forensics capture configured.",
+        "tr": "Adli kanıt toplaması yapılandırılmış Forcepoint DLP Manager 10.5 uç nokta olayları."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/restapi/E4B4392E-D012-469F-9115-05C7CB586817.html",
+        "locator": "Get Forensics File by Incident ID",
+        "note": {
+          "en": "DLP Manager 10.5 documents retrieving the captured original file or message for eligible endpoint incidents. Capture must exist first; incident metadata alone is not the file.",
+          "tr": "DLP Manager 10.5, uygun uç nokta olaylarında yakalanan özgün dosya veya iletinin alınmasını belgeliyor. Önce kanıtın kaydedilmiş olması gerekir; olay meta verisi dosyanın kendisi değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn",
+        "locator": "Matched-item evidence / applicable activities",
+        "note": {
+          "en": "Purview can copy matched files for supported activities when both the feature and a policy are configured. The file copy is distinct from alert metadata.",
+          "tr": "Özellik ve ilke birlikte ayarlandığında Purview, desteklenen etkinliklerde eşleşen dosyaların kopyasını alabilir. Dosya kopyası, uyarı meta verisinden farklıdır."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.macos_endpoint_dlp",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP Endpoint on supported macOS, not Forcepoint Dynamic Data Protection.",
+        "tr": "Desteklenen macOS’ta Forcepoint DLP Endpoint; Forcepoint Dynamic Data Protection değil."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Destination channels by operating system",
+        "note": {
+          "en": "The 10.5 guide lists endpoint HTTP(S), print, removable media and LAN on macOS, and distinguishes clipboard and cloud app limitations. Check the F1E compatibility guide for OS and browser versions.",
+          "tr": "10.5 kılavuzu macOS için uç nokta HTTP(S), yazdırma, çıkarılabilir ortam ve LAN kanallarını listeliyor; pano ve bulut uygulaması sınırlarını ayrı belirtiyor. İşletim sistemi ve tarayıcı sürümü için F1E uyumluluk kılavuzu esas alınmalı."
+        },
+        "related": {
+          "url": "https://help.forcepoint.com/F1E/en-us/v26/ep_install/8BB9190D-9A3E-4647-AE3C-50000BD30ACA.html",
+          "locator": "Forcepoint DLP Endpoint agent for Windows and Mac"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview",
+        "locator": "Onboarding requirements",
+        "note": {
+          "en": "Purview Endpoint DLP requires an onboarded macOS device, and support depends on the specific activity and OS version.",
+          "tr": "Purview Endpoint DLP için macOS cihazının sisteme eklenmesi gerekir; destek, etkinliğe ve işletim sistemi sürümüne bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.network_share_copy_block",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP 10.5 Endpoint LAN Microsoft sharing.",
+        "tr": "Forcepoint DLP 10.5 Endpoint LAN, Microsoft dosya paylaşımı."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Endpoint LAN / size and share limits",
+        "note": {
+          "en": "Endpoint LAN can prevent transfers to Microsoft file sharing. When credentials are required, files larger than 10 MB are checked using size, name and binary fingerprint rather than full content analysis.",
+          "tr": "Endpoint LAN, Microsoft dosya paylaşımına aktarımları engelleyebilir. Kimlik bilgileri gerekiyorsa 10 MB üzerindeki dosyalarda tam içerik analizi yerine boyut, ad ve ikili parmak izi kontrol edilir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Copy to a network share",
+        "note": {
+          "en": "Purview can block, warn, or audit copies and moves of protected files to network shares on supported devices. Share coverage and exclusions are separate settings.",
+          "tr": "Purview, desteklenen cihazlarda korunan dosyaların ağ paylaşımına kopyalanmasını veya taşınmasını engelleyebilir, uyarabilir ya da denetleyebilir. Paylaşım kapsamı ve hariç tutmalar ayrı ayarlardır."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
       "featureId": "data_security.endpoint_dlp.printer_clipboard_block",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -2465,6 +2573,85 @@
           "tr": "Purview, yazdırmayı ve panoya kopyalamayı ayrı etkinlikler olarak belgeler. Denetimler desteklenen cihazlara ve ilkeye bağlıdır."
         }
       }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.unallowed_app_file_access",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP Endpoint application channel.",
+        "tr": "Forcepoint DLP Endpoint uygulama kanalı."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Endpoint application destination",
+        "note": {
+          "en": "Policy can monitor or prevent selected sensitive-data operations in configured endpoint applications; vendor examples and custom application definitions do not mean every unknown application is denied by default.",
+          "tr": "İlke, yapılandırılan uç nokta uygulamalarında seçili hassas veri işlemlerini izleyebilir veya engelleyebilir. Örnekler ve özel uygulama tanımları, bilinmeyen her uygulamanın varsayılan olarak engellendiğini göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Restricted apps and app groups",
+        "note": {
+          "en": "Purview documents protected-file access controls for named restricted apps or app groups. The block for apps outside the restricted list is Windows-specific.",
+          "tr": "Purview, adı belirtilen kısıtlı uygulamalar veya gruplar için korunan dosyaya erişim denetimini belgeliyor. Liste dışında kalan uygulamaları engelleme Windows’a özgü."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.usb_removable_block",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP 10.5 with Forcepoint DLP Endpoint.",
+        "tr": "Forcepoint DLP Endpoint ile Forcepoint DLP 10.5."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/dlp/10.5.0/dlphelp/D4D53F72-6D36-4D3A-8219-8D8F761E6685.html",
+        "locator": "Endpoint removable media",
+        "note": {
+          "en": "Endpoint policies can monitor or stop sensitive transfers to supported removable media. Non-native Windows CD/DVD applications can be allowed or blocked without content classification.",
+          "tr": "Uç nokta ilkeleri, desteklenen çıkarılabilir ortama hassas veri aktarımını izleyebilir veya engelleyebilir. Yerleşik olmayan Windows CD/DVD uygulamalarında içerik sınıflandırması olmadan izin ya da engel uygulanabilir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint activities / copy to removable media",
+        "note": {
+          "en": "Purview Endpoint DLP can audit, warn, or block copying protected files to removable USB storage; this is distinct from generic device access control.",
+          "tr": "Purview Endpoint DLP, korunan dosyaların çıkarılabilir USB depolamaya kopyalanmasını denetleyebilir, uyarabilir veya engelleyebilir; bu, genel cihaz erişim kontrolünden farklıdır."
+        }
+      }
+    },
+    {
+      "productId": "forcepoint-dlp",
+      "featureId": "data_security.endpoint_dlp.windows_agentless_dlp",
+      "decision": "explicitly_unsupported",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Forcepoint DLP Endpoint for Windows; does not assess separate gateway channels.",
+        "tr": "Windows için Forcepoint DLP Endpoint; ayrı ağ geçidi kanalları değerlendirilmez."
+      },
+      "vendor": {
+        "url": "https://help.forcepoint.com/F1E/en-us/v26/ep_install/8BB9190D-9A3E-4647-AE3C-50000BD30ACA.html",
+        "locator": "Forcepoint DLP Endpoint standard agent",
+        "note": {
+          "en": "The Windows Endpoint DLP implementation uses the Forcepoint F1E agent. Browser, email, or network inspection is not an agentless implementation of this Windows endpoint product.",
+          "tr": "Windows Endpoint DLP uygulaması Forcepoint F1E ajanını kullanır. Tarayıcı, e-posta veya ağ denetimi, bu Windows uç nokta ürününün ajansız sürümü değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint devices and scoping",
+        "note": {
+          "en": "Purview can enforce Endpoint DLP on supported onboarded Windows devices. Built-in platform integration does not mean a device without onboarding is covered.",
+          "tr": "Purview, sisteme eklenmiş desteklenen Windows cihazlarında Endpoint DLP uygulayabilir. Yerleşik platform entegrasyonu, sisteme eklenmemiş cihazların kapsamda olduğu anlamına gelmez."
+        }
+      },
+      "explicitExclusion": true
     },
     {
       "productId": "fortinet-fortiedr",
@@ -2934,6 +3121,167 @@
     },
     {
       "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.browser_upload_restriction",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Endpoint DLP Browser App destination on eligible Windows clients.",
+        "tr": "Uygun Windows istemcilerinde Netskope Endpoint DLP Browser App hedefi."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/epdlpcontrol",
+        "locator": "Content Control / Browser App destination",
+        "note": {
+          "en": "The Endpoint DLP Content Control policy lists a Windows Browser App destination starting at Netskope Client R130. This is not all browsers or the separate Netskope Enterprise Browser policy surface.",
+          "tr": "Endpoint DLP Content Control ilkesi, Netskope Client R130’dan itibaren Windows Browser App hedefini listeliyor. Bu, tüm tarayıcılar veya ayrı Netskope Enterprise Browser ilke kapsamı değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+        "locator": "Upload to a restricted cloud service domain or access from an unallowed browser",
+        "note": {
+          "en": "Purview documents restricted service domains and supported browser enforcement with the required onboarding or extension. Paste to a web form is a separate activity.",
+          "tr": "Purview, kısıtlı hizmet alan adlarını ve gerekli cihaz ekleme ya da uzantıyla desteklenen tarayıcı denetimini belgeliyor. Web formuna yapıştırma ayrı bir etkinlik."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.endpoint_evidence_collection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Endpoint DLP content-scan incident with forensics enabled.",
+        "tr": "Adli kanıt ayarı etkin Netskope Endpoint DLP içerik taraması olayı."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/endpoint-data-loss-prevention",
+        "locator": "Original File Access",
+        "note": {
+          "en": "The original file is downloadable for Endpoint DLP content-scan incidents when forensics is enabled. A device-only event is not proof that a file was collected.",
+          "tr": "Adli kanıt ayarı etkinse Endpoint DLP içerik taraması olayında özgün dosya indirilebilir. Yalnızca cihaz olayı, dosya toplandığını göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn",
+        "locator": "Matched-item evidence / applicable activities",
+        "note": {
+          "en": "Purview can copy matched files for supported activities when both the feature and a policy are configured. The file copy is distinct from alert metadata.",
+          "tr": "Özellik ve ilke birlikte ayarlandığında Purview, desteklenen etkinliklerde eşleşen dosyaların kopyasını alabilir. Dosya kopyası, uyarı meta verisinden farklıdır."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.linux_endpoint_dlp",
+      "decision": "explicitly_unsupported",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Endpoint DLP enforcement on Linux workstations.",
+        "tr": "Linux iş istasyonlarında Netskope Endpoint DLP denetimi."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/endpoint-data-loss-prevention",
+        "locator": "Endpoint DLP prerequisites",
+        "note": {
+          "en": "The published Endpoint DLP prerequisites cover Windows and macOS. Linux support for the general Netskope Client is not documentation of Linux endpoint content enforcement.",
+          "tr": "Yayımlanan Endpoint DLP önkoşulları Windows ve macOS’u kapsıyor. Genel Netskope Client’ın Linux desteği, Linux uç nokta içerik denetimini belgelemiyor."
+        },
+        "related": {
+          "url": "https://docs.netskope.com/en/netskope-client-configuration",
+          "locator": "Client configuration by feature and OS"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint devices and supported activities",
+        "note": {
+          "en": "Purview lists supported Windows and macOS endpoints, not Linux workstation enforcement in this Endpoint DLP matrix.",
+          "tr": "Purview, bu Endpoint DLP tablosunda desteklenen Windows ve macOS uç noktalarını listeliyor; Linux iş istasyonunda uygulama kapsamı göstermiyor."
+        }
+      },
+      "explicitExclusion": true
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.macos_endpoint_dlp",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Client with Endpoint DLP enabled.",
+        "tr": "Endpoint DLP etkin Netskope Client."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/endpoint-data-loss-prevention",
+        "locator": "Requirements / Enabling Endpoint DLP on the Client for macOS",
+        "note": {
+          "en": "The published requirements list macOS 14, 15 and 26, Intel or Apple Silicon, plus Full Disk Access. This is not Windows feature parity.",
+          "tr": "Yayımlanan gereksinimler macOS 14, 15 ve 26’yı, Intel veya Apple Silicon’u ve Tam Disk Erişimi’ni listeliyor. Bu, Windows ile aynı özellik kapsamı demek değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview",
+        "locator": "Onboarding requirements",
+        "note": {
+          "en": "Purview Endpoint DLP requires an onboarded macOS device, and support depends on the specific activity and OS version.",
+          "tr": "Purview Endpoint DLP için macOS cihazının sisteme eklenmesi gerekir; destek, etkinliğe ve işletim sistemi sürümüne bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.network_share_copy_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Windows Network File Share destination in Netskope Endpoint DLP Content Control.",
+        "tr": "Windows’ta Netskope Endpoint DLP Content Control ağ dosya paylaşımı hedefi."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/epdlpcontrol",
+        "locator": "Content Control / Network File Share (Windows)",
+        "note": {
+          "en": "Windows Content Control accepts Network File Share as a destination, distinct from device-based share access rules. Do not infer equivalent macOS enforcement.",
+          "tr": "Windows Content Control, ağ dosya paylaşımını hedef olarak kabul ediyor; bu, cihaz temelli paylaşım erişimi kurallarından farklı. Aynı denetim macOS için varsayılmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Copy to a network share",
+        "note": {
+          "en": "Purview can block, warn, or audit copies and moves of protected files to network shares on supported devices. Share coverage and exclusions are separate settings.",
+          "tr": "Purview, desteklenen cihazlarda korunan dosyaların ağ paylaşımına kopyalanmasını veya taşınmasını engelleyebilir, uyarabilir ya da denetleyebilir. Paylaşım kapsamı ve hariç tutmalar ayrı ayarlardır."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.printer_clipboard_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Endpoint DLP printer policies, Content Control on supported Windows setups.",
+        "tr": "Netskope Endpoint DLP yazıcı ilkeleri; desteklenen Windows kurulumlarında Content Control."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/epdlpcontrol",
+        "locator": "Device Constraints / Printer Content Control",
+        "note": {
+          "en": "The policy can inspect physical printer output. It excludes Microsoft Print to PDF and other format converters as destinations, even though the Windows evaluation path uses a PDF driver internally. Clipboard and screen capture are not established by this policy.",
+          "tr": "İlke fiziksel yazıcıya gönderilen içeriği inceleyebilir. Windows değerlendirmesi içeride PDF sürücüsü kullansa da Microsoft Print to PDF ve diğer biçim dönüştürücüleri hedef olarak desteklemez. Pano veya ekran yakalama bu ilkeyle doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Print and copy to clipboard / supported settings",
+        "note": {
+          "en": "Purview lists print and clipboard as separate activities. Print-to-file grouping is Windows-only; these controls do not establish blanket screen capture blocking.",
+          "tr": "Purview, yazdırma ve panoya kopyalamayı ayrı etkinlikler olarak listeliyor. Dosyaya yazdırma grubu Windows’a özgü; bu denetimler genel ekran yakalama engelini göstermez."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
       "featureId": "data_security.endpoint_dlp.usb_removable_block",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -2955,6 +3303,32 @@
         "note": {
           "en": "Purview Endpoint DLP documents auditing or blocking protected files copied to removable USB storage on supported, onboarded devices.",
           "tr": "Purview Endpoint DLP, desteklenen ve eklenmiş cihazlarda korunan dosyaların USB depolamaya kopyalanmasını denetleyebilir veya engelleyebilir."
+        }
+      }
+    },
+    {
+      "productId": "netskope-one-sse",
+      "featureId": "data_security.endpoint_dlp.windows_agentless_dlp",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netskope Client add-on for supported Windows endpoints.",
+        "tr": "Desteklenen Windows uç noktalarında Netskope Client eklentisi."
+      },
+      "vendor": {
+        "url": "https://docs.netskope.com/en/endpoint-data-loss-prevention",
+        "locator": "Endpoint DLP / Requirements",
+        "note": {
+          "en": "Endpoint DLP runs as an optional feature of the installed Netskope Client. It requires no second standalone agent, but is not OS-native DLP without the Netskope Client.",
+          "tr": "Endpoint DLP, kurulu Netskope Client’ın isteğe bağlı özelliği olarak çalışır. İkinci bağımsız ajan gerekmez, ancak Netskope Client olmadan çalışan işletim sistemi yerleşik DLP değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint devices and scoping",
+        "note": {
+          "en": "Purview can enforce Endpoint DLP on supported onboarded Windows devices. Built-in platform integration does not mean a device without onboarding is covered.",
+          "tr": "Purview, sisteme eklenmiş desteklenen Windows cihazlarında Endpoint DLP uygulayabilir. Yerleşik platform entegrasyonu, sisteme eklenmemiş cihazların kapsamda olduğu anlamına gelmez."
         }
       }
     },
