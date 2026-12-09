@@ -117,6 +117,36 @@
     },
     {
       "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Platform Entra ID backup; Intune integration is evaluated separately.",
+        "tr": "Acronis Cyber Platform Entra ID yedekleme; Intune entegrasyonu ayrı değerlendirildi."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/resource-center/resource/microsoft-entra-id-backup-and-recovery/",
+        "locator": "Microsoft Entra ID backup and recovery",
+        "note": {
+          "en": "Acronis documents backup and recovery of directory objects. Its Intune integration is documented for agent and protection-plan deployment, not for backing up or restoring all Intune policies.",
+          "tr": "Acronis dizin nesnelerini yedekleme ve kurtarmayı belgeliyor. Intune entegrasyonu ajan ve koruma planı dağıtımı için belgeleniyor; tüm Intune ilkelerini yedeklemek veya geri yüklemek için değil."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/integrations/microsoft-intune/",
+          "locator": "Intune deployment integration"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -198,6 +228,260 @@
       }
     },
     {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.attack_surface_reduction",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Agent-based Acronis Cyber Protect Cloud protection plans, not SaaS content backup.",
+        "tr": "Ajan tabanlı Acronis Cyber Protect Cloud koruma planları; SaaS içerik yedeği değil."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/protection-plans-and-modules.html",
+        "locator": "Protection plan modules",
+        "note": {
+          "en": "Separate firewall, exploit prevention, and device controls can reduce exposure when entitled. The documentation does not establish a catalogue equivalent to Microsoft Defender ASR rules.",
+          "tr": "Lisans varsa ayrı güvenlik duvarı, istismar önleme ve cihaz denetimleri risk yüzeyini azaltabilir. Belge Microsoft Defender ASR kurallarıyla eşdeğer bir katalog göstermiyor."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/built-in-protection-plans.html",
+          "locator": "Built-in plan settings"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/overview-attack-surface-reduction",
+        "locator": "ASR capabilities",
+        "note": {
+          "en": "Defender ASR rules constrain specified application behaviors. Similar intent is not rule-level equivalence.",
+          "tr": "Defender ASR kuralları belirli uygulama davranışlarını sınırlar. Benzer amaç aynı kural kapsamı demek değildir."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Active Protection on a supported agent-managed machine with cache reversion enabled.",
+        "tr": "Önbellekten geri alma etkin olan, ajanla yönetilen destekli makinede Acronis Active Protection."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/active-protection-antivirus-and-antimalware-protection.html",
+        "locator": "Revert using cache",
+        "note": {
+          "en": "Active Protection can revert affected file changes using a service cache under its detection policy. This is not whole-system rollback or Microsoft 365 mailbox, site, or chat restoration.",
+          "tr": "Active Protection, tespit ilkesi kapsamında etkilenen dosya değişikliklerini hizmet önbelleğiyle geri alabilir. Bu, tüm sistemi geri alma veya Microsoft 365 posta kutusu, site ya da sohbet kurtarması değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview",
+        "locator": "Controlled folder access",
+        "note": {
+          "en": "Controlled folder access blocks untrusted writes. That is not equivalent to restoring previously modified files from a cache.",
+          "tr": "Denetimli klasör erişimi güvenilmeyen yazma işlemlerini engeller. Önceden değiştirilmiş dosyaları önbellekten geri getirmekle aynı işlev değildir."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.fileless_memory_exploit_guard",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud exploit prevention on supported Windows agents.",
+        "tr": "Desteklenen Windows ajanlarında Acronis Cyber Protect Cloud Exploit Prevention."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/exploit-prevention.html",
+        "locator": "Exploit prevention / agent requirements",
+        "note": {
+          "en": "Exploit prevention is documented for supported Windows agents. It does not establish coverage of every fileless chain or parity across other operating systems.",
+          "tr": "Desteklenen Windows ajanlarında istismar önleme belgeleniyor. Bu, her dosyasız tehdit zincirinin kapsamını veya diğer işletim sistemlerinde aynı korumayı doğrulamıyor."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-platforms-antivirus-antimalware-protection.html",
+          "locator": "Exploit prevention by operating system"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference",
+        "locator": "Supported rules and platforms",
+        "note": {
+          "en": "Microsoft documents rules for risky script and application behavior on specified Windows platforms; no coverage equivalence is assumed.",
+          "tr": "Microsoft, belirtilen Windows platformlarında riskli betik ve uygulama davranışlarına yönelik kuralları belgeliyor; kapsam eşdeğerliği varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.firmware_bios_kernel_integrity",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud endpoint protection matrix; firmware/BIOS/root-of-trust claims reviewed separately.",
+        "tr": "Acronis Cyber Protect Cloud uç nokta koruma matrisi; donanım yazılımı/BIOS/güven kökü ayrı değerlendirildi."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-platforms-antivirus-antimalware-protection.html",
+        "locator": "Supported endpoint protection features",
+        "note": {
+          "en": "The guide describes antivirus, software self-defense and exploit prevention. Those features are not evidence of UEFI scanning or secure boot attestation.",
+          "tr": "Kılavuz antivirüs, yazılım öz koruması ve istismar önlemeyi açıklıyor. Bu özellikler UEFI taraması veya güvenli önyükleme doğrulaması kanıtı değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/uefi-scanning-in-defender-for-endpoint",
+        "locator": "UEFI scanner",
+        "note": {
+          "en": "Microsoft documents firmware-level scanning on supported devices, not blanket firmware, boot or kernel integrity across all platforms.",
+          "tr": "Microsoft, desteklenen cihazlarda donanım yazılımı taramasını belgeliyor; tüm platformlarda eksiksiz donanım yazılımı, önyükleme veya çekirdek bütünlüğünü değil."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.network_web_content_filtering",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud URL filtering in supported agent protection plans.",
+        "tr": "Desteklenen ajan koruma planlarında Acronis Cyber Protect Cloud URL filtreleme."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/built-in-protection-plans.html",
+        "locator": "URL filtering categories / protection levels",
+        "note": {
+          "en": "URL filtering and categories are configurable plan features; not all presets enable the filter. This does not establish full DNS or network gateway controls.",
+          "tr": "URL filtreleme ve kategoriler yapılandırılabilir plan özellikleridir; filtre bütün hazır planlarda açık değil. Bu, tam DNS veya ağ geçidi denetimini doğrulamaz."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-cyber-protect-features-by-operating-system.html",
+          "locator": "Supported OS features"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/web-content-filtering",
+        "locator": "Web content filtering",
+        "note": {
+          "en": "Defender documents category-based web content filtering with browser and endpoint requirements.",
+          "tr": "Defender, tarayıcı ve uç nokta koşullarına bağlı kategori temelli web filtrelemeyi belgeliyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.ngav_malware_prevention",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis endpoint Antivirus and Antimalware protection; offering and platform depend on enabled modules.",
+        "tr": "Acronis uç nokta Antivirüs ve Zararlı Yazılım Koruması; kapsam etkin modül ve platforma bağlı."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/AcronisCyberCloud/advanced-protection-packs.html",
+        "locator": "Antivirus, protection editions and behavior engine",
+        "note": {
+          "en": "The offering distinguishes scheduled cloud-signature detection from advanced local real-time and behavioral features. A backup-only license or agentless workload is not equivalent.",
+          "tr": "Seçenekler, zamanlanmış bulut imza tespiti ile gelişmiş yerel gerçek zamanlı ve davranış tabanlı korumayı ayırıyor. Yalnızca yedekleme lisansı veya ajansız iş yükü eşdeğer değil."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-platforms-antivirus-antimalware-protection.html",
+          "locator": "Supported antivirus platforms"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection",
+        "locator": "Next-generation protection",
+        "note": {
+          "en": "Defender documents local antivirus capabilities and cloud-delivered protection for emerging threats.",
+          "tr": "Defender, yerel antivirüs özelliklerini ve yeni tehditlere yönelik bulut destekli korumayı belgeliyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.offline_ondevice_ai_autonomy",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud local analysis and cloud-backed features; disconnected prevention and isolation reviewed.",
+        "tr": "Acronis Cyber Protect Cloud yerel analiz ve bulut destekli özellikleri; bağlantısız önleme ve izolasyon incelendi."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/AcronisCyberCloud/advanced-protection-packs.html",
+        "locator": "Local protection and cloud signature-dependent offerings",
+        "note": {
+          "en": "A local detection engine does not prove that the complete prevention, response and isolation path operates indefinitely without cloud connectivity. The reviewed guide does not establish that scope.",
+          "tr": "Yerel tespit motoru, önleme, müdahale ve izolasyonun tümünün bulut bağlantısı olmadan kesintisiz çalıştığını göstermez. İncelenen kılavuz bu kapsamı doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection",
+        "locator": "Local and cloud-delivered protection",
+        "note": {
+          "en": "The Defender overview separates local antivirus from cloud-delivered capabilities. It does not establish full offline behavior for all detection and response features.",
+          "tr": "Defender genel bakışı yerel antivirüsü bulut destekli özelliklerden ayırıyor. Tüm tespit ve müdahale işlevlerinin çevrimdışı çalıştığını göstermiyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.tamper_protection_anti_uninstall",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis protection component self-defense on supported platforms.",
+        "tr": "Desteklenen platformlarda Acronis koruma bileşenlerinin öz koruması."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/supported-platforms-antivirus-antimalware-protection.html",
+        "locator": "Self-defense and Protected Process Light",
+        "note": {
+          "en": "The matrix documents software self-defense and Windows process protection with platform limits. This is not proof of an anti-uninstall guarantee on all platforms.",
+          "tr": "Matris, platform sınırlarıyla yazılım öz koruması ve Windows süreç korumasını belgeliyor. Her platformda kaldırmayı engelleme garantisi değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/tamper-resiliency",
+        "locator": "Tamper resiliency",
+        "note": {
+          "en": "Microsoft documents guardrails for security settings and clients, subject to platform and management requirements.",
+          "tr": "Microsoft, platform ve yönetim koşullarına bağlı olarak güvenlik ayarları ve istemci için koruma önlemlerini belgeliyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "endpoint_security.epp_prevention.usb_device_control_allowlist",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud Device Control on eligible managed endpoints.",
+        "tr": "Uygun yönetilen uç noktalarda Acronis Cyber Protect Cloud Device Control."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/dc-ht-exclude-usb.html",
+        "locator": "Allow individual USB devices or models",
+        "note": {
+          "en": "The plan can allow specific USB devices or entire models as exceptions. A device-access exception does not itself enforce content-aware DLP.",
+          "tr": "Plan, belirli USB cihazlarını veya bütün modelleri istisna olarak izinli kılabilir. Cihaz erişim istisnası tek başına içerik duyarlı DLP uygulamaz."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/dc-device-control.html",
+          "locator": "Device control / supported agent"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview",
+        "locator": "Device control policies",
+        "note": {
+          "en": "Microsoft documents peripheral allow/block rules and exceptions; these are distinct from file-content DLP.",
+          "tr": "Microsoft, çevre birimleri için izin, engelleme ve istisna kurallarını belgeliyor; bunlar dosya içeriğini inceleyen DLP’den ayrıdır."
+        }
+      }
+    },
+    {
       "productId": "avepoint-cloud-backup",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
       "decision": "partial",
@@ -254,6 +538,60 @@
         "note": {
           "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
           "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "AvePoint Cloud Backup ransomware detection for eligible Microsoft 365 workloads.",
+        "tr": "Uygun Microsoft 365 iş yüklerinde AvePoint Cloud Backup fidye yazılımı tespiti."
+      },
+      "vendor": {
+        "url": "https://www.avepoint.com/products/cloud-backup/ransomware-protection",
+        "locator": "Ransomware detection and recovery points",
+        "note": {
+          "en": "AvePoint documents detection of suspicious changes and recovery-point selection. These capabilities do not establish a malware-scanned isolated clean room for all Microsoft 365 workloads.",
+          "tr": "AvePoint, şüpheli değişiklik tespiti ve kurtarma noktası seçimini belgeliyor. Bu işlevler tüm Microsoft 365 iş yükleri için zararlı yazılım taramalı yalıtılmış temiz ortamı doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Full AvePoint Cloud Backup Microsoft 365 out-of-place recovery; detailed format and destination coverage depend on workload.",
+        "tr": "Tam AvePoint Cloud Backup Microsoft 365 alternatif hedefe kurtarma; ayrıntılı biçim ve hedef kapsamı iş yüküne bağlı."
+      },
+      "vendor": {
+        "url": "https://www.avepoint.com/products/cloud-backup/microsoft-365-backup",
+        "locator": "Flexible Microsoft 365 Restore / out-of-place restore",
+        "note": {
+          "en": "AvePoint lists alternate cloud, site, or mailbox destinations. That description is not evidence of unrestricted cross-tenant restore and PST export for all backed-up mailbox types.",
+          "tr": "AvePoint alternatif bulut, site veya posta kutusu hedeflerini listeliyor. Bu açıklama tüm yedeklenen posta kutusu türleri için sınırsız kiracılar arası kurtarma ve PST dışa aktarma kanıtı değildir."
+        },
+        "related": {
+          "url": "https://learn.avepoint.com/m365/about-avepoint-cloud-backup-for-microsoft-365.html",
+          "locator": "Backup workloads are handled independently"
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
         }
       }
     },
@@ -336,6 +674,32 @@
         "note": {
           "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
           "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "avepoint-cloud-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "AvePoint Cloud Backup product family, not the Microsoft 365 Express entitlement.",
+        "tr": "Microsoft 365 Express lisansı değil, AvePoint Cloud Backup ürün ailesi."
+      },
+      "vendor": {
+        "url": "https://www.avepoint.com/products/cloud-backup",
+        "locator": "Supported environments",
+        "note": {
+          "en": "AvePoint lists Microsoft 365, Google Workspace, and Salesforce in the backup family. The required workload subscriptions and settings are separate; this does not establish every SaaS connector in one Microsoft 365 license.",
+          "tr": "AvePoint yedekleme ailesinde Microsoft 365, Google Workspace ve Salesforce’u listeliyor. İş yükü abonelikleri ve ayarları ayrıdır; tek Microsoft 365 lisansında her SaaS bağlayıcısının bulunduğunu göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
         }
       }
     },
@@ -1044,6 +1408,31 @@
     },
     {
       "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity Alta SaaS Protection specifically for Microsoft 365 data, not other Cohesity recovery products.",
+        "tr": "Diğer Cohesity kurtarma ürünleri değil, Microsoft 365 verileri için Cohesity Alta SaaS Protection."
+      },
+      "vendor": {
+        "url": "https://docs.cohesity.com/docs/altasaasprotection/3.16.1/170187601-173916348-0/v167346457-173916348",
+        "locator": "Features / Extra Data Backup and recovery",
+        "note": {
+          "en": "An isolated additional backup copy is documented, but the reviewed guide does not establish malware scanning within Microsoft 365 snapshots and an isolated clean-room restore path for the same workload.",
+          "tr": "Yalıtılmış ek yedek kopyası belgeleniyor; incelenen kılavuz aynı Microsoft 365 iş yükü için anlık görüntü içi zararlı yazılım taraması ve temiz ortamda kurtarma akışını doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -1090,6 +1479,32 @@
         "note": {
           "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
           "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "cohesity-dataprotect-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cohesity/Veritas Alta SaaS Protection integration with Microsoft 365 Backup Storage as published by the vendor.",
+        "tr": "Cohesity/Veritas Alta SaaS Protection için üreticinin yayımladığı Microsoft 365 Backup Storage entegrasyonu."
+      },
+      "vendor": {
+        "url": "https://www.cohesity.com/blogs/veritas-offers-enhanced-cyber-resiliency-for-microsoft-365-workloads/",
+        "locator": "Microsoft 365 Backup Storage integration",
+        "note": {
+          "en": "The vendor describes bulk recovery through the Microsoft 365 Backup Storage layer for eligible workloads. The integration note is not a benchmark or proof of identical throughput for Teams chats or standalone Alta backups.",
+          "tr": "Üretici uygun iş yükleri için Microsoft 365 Backup Storage katmanı üzerinden toplu kurtarmayı açıklıyor. Entegrasyon notu Teams sohbetleri veya bağımsız Alta yedekleri için ölçüm ya da aynı hız kanıtı değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
         }
       }
     },
@@ -1147,6 +1562,36 @@
     },
     {
       "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Cloud SaaS Microsoft 365 with a qualifying bundled-storage compliance-lock configuration.",
+        "tr": "Uygun paket içi depolama ve uyumluluk kilidi yapılandırmasıyla Commvault Cloud SaaS Microsoft 365."
+      },
+      "vendor": {
+        "url": "https://documentation.commvault.com/11.42/software/newsletter_for_new_features_11_42.html",
+        "locator": "Compliance Lock for SaaS workloads",
+        "note": {
+          "en": "Commvault documents software compliance lock for eligible SaaS bundled storage including Microsoft 365. This is distinct from object-store WORM and does not establish a physically disconnected copy.",
+          "tr": "Commvault, Microsoft 365 dahil uygun paket içi SaaS depolamada yazılımsal uyumluluk kilidini belgeliyor. Bu, nesne deposu WORM özelliğinden ayrıdır ve fiziksel bağlantısız kopyayı kanıtlamaz."
+        },
+        "related": {
+          "url": "https://documentation.commvault.com/saas/worm_storage_and_retention_for_cloud_storage.html",
+          "locator": "Software Compliance Lock vs storage-level WORM"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -1168,6 +1613,35 @@
         "note": {
           "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
           "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "commvault-cloud-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Commvault Threat Scan for Microsoft 365 with separate entitlement.",
+        "tr": "Ayrı lisans hakkıyla Commvault Threat Scan for Microsoft 365."
+      },
+      "vendor": {
+        "url": "https://www.commvault.com/en-ca/capabilities/microsoft-365-threatscan",
+        "locator": "Threat Scan for Microsoft 365 / covered app types",
+        "note": {
+          "en": "Threat Scan analyzes backup data for malware, anomalies, and encryption activity across the listed workloads before recovery. This does not establish an isolated clean-room restore workflow for all listed content.",
+          "tr": "Threat Scan, kurtarma öncesi listelenen iş yükü yedeklerinde zararlı yazılım, anomali ve şifreleme etkinliği arar. Bu, listelenen tüm içerik için yalıtılmış temiz ortamda kurtarmayı göstermiyor."
+        },
+        "related": {
+          "url": "https://documentation.commvault.com/11.42/software/configuring_threat_scan_from_service_catalog.html",
+          "locator": "Threat Scan for Microsoft 365 license requirement"
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
         }
       }
     },
@@ -1582,6 +2056,36 @@
     },
     {
       "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva Microsoft 365 backup storage, not a separate Azure VM or SQL protection product.",
+        "tr": "Ayrı Azure VM veya SQL koruması değil, Druva Microsoft 365 yedek deposu."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/8581929-release-notes-druva-for-microsoft-365",
+        "locator": "Microsoft 365 storage region selection",
+        "note": {
+          "en": "Druva documents storing Microsoft 365 backups in supported Azure regions. Selecting the region, or using a customer-managed encryption key, does not establish a customer-owned Azure or S3 repository for the service.",
+          "tr": "Druva, Microsoft 365 yedeklerini desteklenen Azure bölgelerinde saklamayı belgeliyor. Bölge seçmek veya müşteri yönetimli anahtar kullanmak, müşteriye ait Azure ya da S3 deposu kullanıldığını göstermiyor."
+        },
+        "related": {
+          "url": "https://help.druva.com/en/articles/8367741-saas-apps-architecture",
+          "locator": "SaaS backup architecture"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -1653,6 +2157,32 @@
         "note": {
           "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
           "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "druva-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Druva integration with Microsoft 365 Backup Express, scoped to supported workload recovery.",
+        "tr": "Desteklenen iş yükü kurtarması kapsamında Druva Microsoft 365 Backup Express entegrasyonu."
+      },
+      "vendor": {
+        "url": "https://help.druva.com/en/articles/9127215-protect-sharepoint-online-using-microsoft-365-backup-express",
+        "locator": "Bulk restore of SharePoint sites",
+        "note": {
+          "en": "The Express guide documents bulk SharePoint restore from a chosen recovery point, in place or to a new site, subject to batch constraints. This does not establish the same speed or functionality for Teams and other apps.",
+          "tr": "Express kılavuzu seçili kurtarma noktasından aynı siteye veya yeni siteye, toplu işlem sınırlarıyla SharePoint kurtarmayı belgeliyor. Teams ve diğer uygulamalar için aynı hız veya işlevi kanıtlamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
         }
       }
     },
@@ -2623,6 +3153,31 @@
     },
     {
       "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Security Cloud Microsoft 365 out-of-place recovery; source and destination subscriptions onboarded.",
+        "tr": "Kaynak ve hedef abonelikleri eklenmiş Rubrik Security Cloud Microsoft 365 alternatif hedefe kurtarma."
+      },
+      "vendor": {
+        "url": "https://www.rubrik.com/content/dam/rubrik/en/resources/white-paper/rwp-how-it-works-microsoft-365-protection.pdf#page=30",
+        "locator": "Alternate Microsoft 365 subscription recovery",
+        "note": {
+          "en": "The guide describes alternate-subscription recovery for specified content and requires both subscriptions be onboarded. It does not establish PST export for every mailbox type or portable recovery for all Microsoft 365 workloads.",
+          "tr": "Kılavuz, belirli içerik için alternatif aboneliğe kurtarmayı açıklıyor ve her iki aboneliğin de eklenmesini istiyor. Bütün posta kutusu türleri için PST dışa aktarmayı veya tüm Microsoft 365 iş yüklerinde taşınabilir kurtarmayı doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -2708,6 +3263,32 @@
         "note": {
           "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
           "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Security Cloud supported SaaS workloads, licensing and regions assessed separately.",
+        "tr": "Rubrik Security Cloud desteklenen SaaS iş yükleri; lisanslar ve bölgeler ayrı değerlendirilir."
+      },
+      "vendor": {
+        "url": "https://docs.rubrik.com/en-us/saas/rubrik/supported_workloads.html",
+        "locator": "Rubrik Security Cloud supported workloads",
+        "note": {
+          "en": "Rubrik lists multiple separately supported workloads, including Microsoft 365 and GitHub. Platform coverage is not proof that Microsoft 365 licensing includes all other connectors or that all SaaS apps have the same recoverable objects.",
+          "tr": "Rubrik, Microsoft 365 ve GitHub dahil ayrı desteklenen iş yüklerini listeliyor. Platform kapsamı, Microsoft 365 lisansının bütün bağlayıcıları içerdiğini veya tüm SaaS uygulamalarında aynı nesnelerin kurtarılabildiğini göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
         }
       }
     },
