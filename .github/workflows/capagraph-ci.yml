@@ -43,7 +43,7 @@ jobs:
 
       - name: Check catalog publication scope and editorial evidence
         run: |
-          node --test scripts/tests/test-catalog-evidence-report.mjs
+          node --test scripts/tests/test-catalog-evidence-report.mjs scripts/tests/test-procurement-evidence.mjs
           node scripts/catalog-evidence-report.mjs --check
 
       - name: Run 105-Question Licensing & Ecosystem Accuracy Benchmark (>=95% Gate)
