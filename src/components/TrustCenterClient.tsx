@@ -19,6 +19,7 @@ export interface TrustCenterClientProps {
   productCount: number;
   subFeatureCount: number;
   verifiedTotal: number;
+  editorialTotal: number;
   verifiedPct: number;
   inScopeCells: number;
   openSources: number;
@@ -30,6 +31,7 @@ export default function TrustCenterClient({
   productCount,
   subFeatureCount,
   verifiedTotal,
+  editorialTotal,
   verifiedPct,
   inScopeCells,
   openSources,
@@ -51,11 +53,16 @@ export default function TrustCenterClient({
       sub: isTr ? "%100 ontoloji bağlı" : "100% ontology-bound",
     },
     {
-      label: isTr ? "Doğrulanmış Resmi Kanıt" : "Verified Official Claims",
+      label: isTr ? "Otomatik matris kanıtı" : "Automated matrix evidence",
       value: String(verifiedTotal),
       sub: isTr
         ? `${inScopeCells} kapsam içi hücrede %${verifiedPct}`
         : `${verifiedPct}% of ${inScopeCells} in-scope cells`,
+    },
+    {
+      label: isTr ? "Editoryal kaynak incelemesi" : "Editorial source review",
+      value: `${editorialTotal}/${inScopeCells}`,
+      sub: isTr ? "Ürün–alt özellik; laboratuvar testi değil" : "Product-feature rows; not lab tests",
     },
     {
       label: isTr ? "Açık Yayıncı Kaynağı" : "Open Publisher Sources",

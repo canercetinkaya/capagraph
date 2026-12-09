@@ -11,12 +11,8 @@ import {
   EcosystemRelationship,
   RELATIONSHIP_LABELS,
 } from "@/data/catalog";
-import {
-  getProductFeatureEvidence,
-  getProductSourceStatus,
-} from "@/lib/product-feature-evidence";
-import { getComparisonScope, getComparisonSlug } from "@/lib/seo-comparisons";
-import { getCategorySlug } from "@/lib/seo-hubs";
+import { getComparisonSlug } from "@/lib/seo-comparisons";
+import { computeProductCoverage, getCategorySlug } from "@/lib/seo-hubs";
 import { useLocale } from "@/components/LocaleProvider";
 
 function formatCleanCardTitle(comp: CompetitorProduct): string {
@@ -26,14 +22,6 @@ function formatCleanCardTitle(comp: CompetitorProduct): string {
     return shortProduct;
   }
   return `${vendor} — ${shortProduct}`;
-}
-
-interface CoverageStat {
-  verifiedCount: number;
-  inScopeCount: number;
-  pct: number;
-  tier: "high" | "mid" | "low" | "restricted";
-  isRestricted: boolean;
 }
 
 export default function CompareDirectoryFilterClient() {
@@ -50,32 +38,9 @@ export default function CompareDirectoryFilterClient() {
   const categories = Object.keys(CATEGORY_LABELS) as CapabilityCategory[];
   const q = query.trim().toLowerCase();
 
-  const coverageMap = useMemo(() => {
-    const map = new Map<string, CoverageStat>();
-    for (const comp of COMPETITOR_PRODUCTS) {
-      const { subFeatures } = getComparisonScope(comp);
-      const verifiedCount = subFeatures.filter(
-        (feature) => getProductFeatureEvidence(comp.id, feature.ontologyId).level !== "unverified"
-      ).length;
-      const inScopeCount = subFeatures.length;
-      const status = getProductSourceStatus(comp.id);
-      const isRestricted = Boolean(status?.isPublisherRestricted);
-      const pct =
-        inScopeCount > 0 ? Math.round((verifiedCount / inScopeCount) * 100) : 0;
-      let tier: CoverageStat["tier"] = "restricted";
-      if (verifiedCount === 0 && isRestricted) {
-        tier = "restricted";
-      } else if (pct >= 75) {
-        tier = "high";
-      } else if (pct >= 40) {
-        tier = "mid";
-      } else if (pct > 0) {
-        tier = "low";
-      }
-      map.set(comp.id, { verifiedCount, inScopeCount, pct, tier, isRestricted });
-    }
-    return map;
-  }, []);
+  const coverageMap = useMemo(() => new Map(
+    COMPETITOR_PRODUCTS.map(comp => [comp.id, computeProductCoverage(comp)]),
+  ), []);
 
   const filtered = useMemo(() => {
     return COMPETITOR_PRODUCTS.filter((c) => {
@@ -351,8 +316,8 @@ export default function CompareDirectoryFilterClient() {
                     ? "Yayıncı otomatik erişimi kısıtlıyor"
                     : "Publisher restricts automated access"
                   : isTr
-                  ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi resmi dokümanla doğrulandı`
-                  : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features verified via official docs`;
+                  ? `Kapsam içi ${cov?.inScopeCount ?? 0} özellikten ${cov?.verifiedCount ?? 0} tanesi editoryal kaynak incelemesinden geçti`
+                  : `${cov?.verifiedCount ?? 0} of ${cov?.inScopeCount ?? 0} in-scope features passed editorial source review`;
 
                 return (
                   <article

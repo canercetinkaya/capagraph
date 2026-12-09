@@ -720,6 +720,7 @@ export default function LicensingWorkbench({
   const [focusedPlanInRow, setFocusedPlanInRow] = useState<string>("m365-e3");
 
   const [showTenantAudit, setShowTenantAudit] = useState<boolean>(false);
+  const [reviewProductId, setReviewProductId] = useState<string>();
   const [showDecisionBrief, setShowDecisionBrief] = useState<boolean>(false);
   const [activeMatrixView, setActiveMatrixView] = useState<"capabilities" | "addons">(
     "capabilities"
@@ -787,6 +788,10 @@ export default function LicensingWorkbench({
       setPrintDateStr(new Date().toISOString().slice(0, 10));
       const params = new URLSearchParams(window.location.search);
       const focusComp = params.get("focus");
+      const reviewParam = params.get("review");
+      if (isPlanner && reviewParam && COMPETITOR_PRODUCTS.some(product => product.id === reviewParam)) {
+        setReviewProductId(reviewParam);
+      }
       const encodedScenario = params.get("scenario");
       const capsParam = params.get("caps");
       const toolParam = params.get("tool");
@@ -1420,6 +1425,7 @@ export default function LicensingWorkbench({
         {isPlanner && showDecisionBrief && (
           <div className="v12-panel-unfold">
             <ExecutiveDecisionBriefPanel
+              reviewProductId={reviewProductId}
               locale={locale}
               result={result}
               competitorSelections={competitorSelections}

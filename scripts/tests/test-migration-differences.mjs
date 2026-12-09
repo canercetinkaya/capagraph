@@ -141,3 +141,12 @@ test("DLP separates USB, printing and browser results, and does not equate PDF w
   assert.match(MIGRATION_CASES["forcepoint-dlp"][0].vendorDetail.en, /10\.1.*physical.*file or PDF/);
   assert.match(MIGRATION_CASES["netskope-one-sse"][1].vendorDetail.en, /do not apply to Microsoft Print to PDF/);
 });
+
+
+test("opening a product review does not implicitly select scenario migration", () => {
+  const [preview] = getSelectedMigrationReviews({}, "crowdstrike-falcon");
+  assert.equal(preview.product.id, "crowdstrike-falcon");
+  assert.equal(preview.action, "none");
+  assert.deepEqual(getSelectedMigrationReviews({}, "unknown"), []);
+  assert.equal(getSelectedMigrationReviews({ "crowdstrike-falcon": "keep" }, "crowdstrike-falcon")[0].action, "keep");
+});

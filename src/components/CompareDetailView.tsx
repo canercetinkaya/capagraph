@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
 import { useLocale } from "@/components/LocaleProvider";
 import EmbedCodeButton from "@/components/EmbedCodeButton";
 import CopyMarkdownButton from "@/components/CopyMarkdownButton";
-import EvidencePopover from "@/components/EvidencePopover";
 import { MigrationReviewContent, migrationTitle } from "@/components/MigrationDifferences";
 import {
   getProductSourceStatus,
@@ -23,13 +22,19 @@ interface Props {
 export default function CompareDetailView({ model, totalCount }: Props) {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
+  const [onlyReviewed, setOnlyReviewed] = useState(false);
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLocaleLowerCase(dataLocale);
+  const visibleFeatures = model.relevantSubFeatures.filter(row =>
+    (!onlyReviewed || row.editorial) && (!needle ||
+      `${row.nameTr} ${row.nameEn}`.toLocaleLowerCase(dataLocale).includes(needle)));
   const { competitor } = model;
   const categorySlug = getCategorySlug(competitor.category);
   const relatedPeers = getRelatedCompetitors(competitor, 6);
   const sourceStatus = getProductSourceStatus(competitor.id);
   const unverifiedReason = getUnverifiedReason(competitor.id);
   const verifiedSubCount = model.relevantSubFeatures.filter(
-    (sf) => sf.competitorLevel !== "unverified"
+    (sf) => sf.editorial !== null
   ).length;
 
   const formatBadge = (level: ProductFeatureLevel, isCompetitor = false) => {
@@ -44,6 +49,14 @@ export default function CompareDetailView({ model, totalCount }: Props) {
     if (level === "partial") return t.common.partial;
     return t.common.missing;
   };
+
+  const editorialLabel = (decision: string | undefined) => {
+    if (decision === "documented") return isTr ? "Belgelenmiş" : "Documented";
+    if (decision === "partial") return isTr ? "Kısmi / koşullu" : "Partial / conditional";
+    if (decision === "explicitly_unsupported") return isTr ? "Açıkça desteklenmiyor" : "Explicitly unsupported";
+    return isTr ? "Doğrulanamadı" : "Unverified";
+  };
+  const safeCell = (value: string) => value.replaceAll("|", "\\|").replace(/[\r\n]+/g, " ");
 
   return (
     <main className="main-shell">
@@ -83,6 +96,11 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           >
             {t.compare.detailOpenMatrix}
           </Link>
+          {model.relevantSubFeatures.length > 0 && <p>
+            <a href="#catalog-feature-evidence" className="doc-link">
+              {isTr ? "Ürünün tüm alt özelliklerine git ↓" : "Jump to all scoped features ↓"}
+            </a>
+          </p>}
         </div>
       </div>
 
@@ -157,19 +175,21 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           <h2 className="panel-title" id="migration-differences">{migrationTitle[dataLocale]}</h2>
         </div>
         <MigrationReviewContent review={model.migrationReview} locale={dataLocale} />
-        <Link className="doc-link" href={`/planner?focus=${encodeURIComponent(competitor.id)}&tool=brief`}>
+        <Link className="doc-link" href={`/planner?review=${encodeURIComponent(competitor.id)}&tool=brief`}>
           {isTr ? "İsteğe bağlı PoC ölçütlerini aç →" : "Open optional PoC checks →"}
         </Link>
       </section>}
 
       {model.relevantSubFeatures.length > 0 && (
-        <section className="panel">
+        <section className="panel" aria-labelledby="catalog-feature-evidence">
           <div className="panel-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem", flexWrap: "wrap" }}>
             <div>
-              <h2 className="panel-title">
+              <h2 className="panel-title" id="catalog-feature-evidence">
                 {model.relevantSubFeatures.length} · {t.compare.detailFeatureTable}
               </h2>
-              <p className="panel-subtitle">{t.compare.evidenceExplanation}</p>
+              <p className="panel-subtitle">{isTr
+                ? "Tüm kapsam içi alt özellikler listelenir. Doğrulanamadı, destek yok demek değildir. Belgelenmiş satırlar laboratuvar sonucu değildir."
+                : "All scoped features are listed. Unverified does not mean unsupported. Documented rows are not lab results."}</p>
             </div>
             <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
               <CopyMarkdownButton
@@ -178,17 +198,15 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                   const lines: string[] = [
                     `# ${competitor.productName} vs Microsoft 365`,
                     `Source: https://capagraph.com/compare/${model.slug}`,
-                    `Verified in-scope capabilities: ${verifiedSubCount}/${model.relevantSubFeatures.length}`,
+                    `Editorial source review: ${verifiedSubCount}/${model.relevantSubFeatures.length}`,
                     "",
-                    `| Capability | ${competitor.vendor} | M365 E3 | M365 E5 |`,
-                    "| :--- | :---: | :---: | :---: |",
-                    ...model.relevantSubFeatures
-                      .filter((sf) => sf.competitorLevel !== "unverified")
-                      .slice(0, 40)
-                      .map(
-                        (sf) =>
-                          `| ${isTr ? sf.nameTr : sf.nameEn} | ${sf.competitorLevel} | ${sf.e3Level} | ${sf.e5Level} |`
-                      ),
+                    "| Capability | Editorial status | Scope | Vendor source | Microsoft source | Reviewed |",
+                    "| :--- | :--- | :--- | :--- | :--- | :--- |",
+                    ...model.relevantSubFeatures.map((sf) => {
+                      const e = sf.editorial;
+                      return [isTr ? sf.nameTr : sf.nameEn, editorialLabel(e?.decision), e?.scope[dataLocale] ?? "",
+                        e?.vendor.url ?? "", e?.microsoft.url ?? "", e?.reviewedOn ?? ""].map(safeCell).join(" | ").replace(/^/, "| ") + " |";
+                    }),
                     "",
                     `Official vendor source: ${competitor.officialUrl}`,
                   ];
@@ -262,6 +280,17 @@ export default function CompareDetailView({ model, totalCount }: Props) {
             </div>
           )}
 
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.8rem", marginBottom: "0.75rem" }}>
+            <label>
+              {isTr ? "Alt özellik ara" : "Find a feature"}{" "}
+              <input type="search" value={query} onChange={event => setQuery(event.target.value)} />
+            </label>
+            <label><input type="checkbox" checked={onlyReviewed} onChange={event => setOnlyReviewed(event.target.checked)} />{" "}
+              {isTr ? "Sadece kaynağı incelenenler" : "Only source-reviewed"}
+            </label>
+            <span role="status">{visibleFeatures.length}/{model.relevantSubFeatures.length}</span>
+          </div>
+          {visibleFeatures.length === 0 && <p>{isTr ? "Bu filtreyle eşleşen özellik yok." : "No features match these filters."}</p>}
           <div className="matrix-scroll">
             <table className="matrix-table">
               <thead>
@@ -275,7 +304,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                     <div>{competitor.vendor}</div>
                     <div style={{ fontSize: "0.7rem", fontWeight: 500, opacity: 0.78 }}>
                       {verifiedSubCount}/{model.relevantSubFeatures.length}{" "}
-                      {isTr ? "Doğrulandı" : "Verified"}
+                      {isTr ? "kaynak incelemesi tamamlandı" : "source-reviewed"}
                     </div>
                   </th>
                   <th>Business Premium</th>
@@ -286,13 +315,13 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {model.relevantSubFeatures.map((sf, idx) => {
+                {visibleFeatures.map((sf, idx) => {
                   const subcat = isTr ? sf.subcategoryTr : sf.subcategoryEn;
                   const prevSubcat =
                     idx > 0
                       ? isTr
-                        ? model.relevantSubFeatures[idx - 1].subcategoryTr
-                        : model.relevantSubFeatures[idx - 1].subcategoryEn
+                        ? visibleFeatures[idx - 1].subcategoryTr
+                        : visibleFeatures[idx - 1].subcategoryEn
                       : null;
                   return (
                     <React.Fragment key={sf.id}>
@@ -301,7 +330,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           <td colSpan={7}>{subcat}</td>
                         </tr>
                       )}
-                      <tr>
+                      <tr data-catalog-feature={sf.ontologyId}>
                         <td>
                           <strong
                             title={
@@ -314,46 +343,29 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                           </strong>
                         </td>
                         <td style={{ background: "var(--bg-subtle)" }}>
-                          <div>
-                            <span
-                              className={`status-tag ${sf.competitorLevel}`}
-                              title={
-                                sf.competitorLevel === "unverified"
-                                  ? isTr
-                                    ? unverifiedReason.detailTr
-                                    : unverifiedReason.detailEn
-                                  : undefined
-                              }
-                            >
-                              {formatBadge(sf.competitorLevel, true)}
-                            </span>
-                          </div>
-                          {!sf.competitorFact && sf.competitorLevel === "unverified" && (
-                            <EvidencePopover
-                              triggerLabel={isTr ? "Neden?" : "Why?"}
-                              title={isTr ? "Doğrulama Durumu" : "Verification Status"}
-                              summary={isTr ? unverifiedReason.detailTr : unverifiedReason.detailEn}
-                              sourceUrl={competitor.officialUrl}
-                              sourceLabel={competitor.vendor}
-                              muted
-                              closeLabel={isTr ? "Kapat" : "Close"}
-                            />
-                          )}
-                          {sf.competitorFact && (
-                            <EvidencePopover
-                              triggerLabel={isTr ? "Kanıt & Kaynak" : "Evidence"}
-                              title={`${competitor.vendor} · ${isTr ? sf.nameTr : sf.nameEn}`}
-                              summary={
-                                isTr
-                                  ? sf.competitorFact.factSummaryTr
-                                  : sf.competitorFact.factSummaryEn
-                              }
-                              sourceUrl={sf.competitorFact.officialSourceUrl}
-                              sourceLabel={t.compare.evidenceSource}
-                              verifiedDate={sf.competitorFact.verifiedAt}
-                              closeLabel={isTr ? "Kapat" : "Close"}
-                            />
-                          )}
+                          <span className={`status-tag ${sf.editorial?.decision === "documented" ? "full"
+                            : sf.editorial?.decision === "partial" ? "partial"
+                            : sf.editorial?.decision === "explicitly_unsupported" ? "none" : "unverified"}`}>
+                            {editorialLabel(sf.editorial?.decision)}
+                          </span>
+                          {sf.editorial ? (
+                            <details className="v9-disclosure">
+                              <summary className="v9-disclosure-summary">{isTr ? "Kaynak ve kapsam" : "Source and scope"}</summary>
+                              <div className="v9-disclosure-body">
+                                <p>{sf.editorial.vendor.note[dataLocale]}</p>
+                                <p>{sf.editorial.scope[dataLocale]}</p>
+                                <p><a href={sf.editorial.vendor.url} target="_blank" rel="noopener noreferrer" className="doc-link">
+                                  {isTr ? "Üretici kaynağı" : "Vendor source"}
+                                </a> · {sf.editorial.vendor.locator}</p>
+                                {sf.editorial.microsoft.status === "unverified"
+                                  ? <p>{isTr ? "Microsoft karşılığı doğrulanamadı: " : "Microsoft counterpart unverified: "}{sf.editorial.microsoft.reason[dataLocale]}</p>
+                                  : <p>{sf.editorial.microsoft.note[dataLocale]} <a href={sf.editorial.microsoft.url} target="_blank" rel="noopener noreferrer" className="doc-link">
+                                    Microsoft Learn
+                                  </a> · {sf.editorial.microsoft.locator}</p>}
+                                <p>{isTr ? "İnceleme:" : "Reviewed:"} <time dateTime={sf.editorial.reviewedOn}>{sf.editorial.reviewedOn}</time></p>
+                              </div>
+                            </details>
+                          ) : <p>{isTr ? "Bu ürün ve alt özellik için resmî kanıt henüz onaylanmadı." : "Official evidence for this exact product and feature has not been approved yet."}</p>}
                         </td>
                         <td>
                           <span className={`status-tag ${sf.bpLevel}`}>
@@ -560,12 +572,12 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                 style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
               >
                 <span>{peer.competitor.productName.split("(")[0].trim()}</span>
-                <span className={`v9-comp-pct tier-${peer.tier}`}>
+                <span className={`v9-comp-pct tier-${peer.tier}`} title={isTr ? "Editoryal kaynak incelemesi / kapsam" : "Editorial source review / scoped features"}>
                   {peer.verifiedCount === 0 && peer.isRestricted
                     ? isTr
                       ? "Kısıtlı"
                       : "Restricted"
-                    : `${peer.pct}%`}
+                    : `${peer.verifiedCount}/${peer.inScopeCount}`}
                 </span>
               </Link>
             ))}
