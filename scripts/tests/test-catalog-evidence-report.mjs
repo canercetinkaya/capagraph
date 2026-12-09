@@ -69,3 +69,11 @@ test("report is deterministic and unreviewed rows do not inherit legacy negative
     assert.ok(r.reason);
   }
 });
+
+test("Palo Alto Networks catalog alias still requires its own registered publisher host", () => {
+  const map = new Map([["example", { vendor: "Palo Alto Networks" }]]);
+  const registered = [...policy, { vendorSlug: "paloalto", allowedHosts: ["cortex-docs.paloaltonetworks.com"], robotsTxtAllowed: true, tosReviewed: true }];
+  const check = url => reviewIssues({ schemaVersion: 1, records: [{ ...row, vendor: { ...row.vendor, url } }] }, map, keys, registered);
+  assert.deepEqual(check("https://cortex-docs.paloaltonetworks.com/cortex-xdr/example"), []);
+  assert.match(check("https://docs.example.org/not-palo").join(), /vendor citation/);
+});

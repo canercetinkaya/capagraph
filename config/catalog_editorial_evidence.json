@@ -3,6 +3,191 @@
   "records": [
     {
       "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "İstemci en az E84.10; Forensics, Behavioral Guard ve Anti-Ransomware etkin olmalı.",
+        "en": "Minimum client E84.10; Forensics, Behavioral Guard and Anti-Ransomware must be enabled."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/threat-hunting/threat-hunting-overview.html",
+        "locator": "Prerequisites, Supported Regions and Supported Versions",
+        "note": {
+          "tr": "Threat Hunting, uç noktadan toplanan adli olaylarda sorgu çalıştırır. Rehber bunu yalnız bulut web yönetiminde ve desteklenen kiracı bölgelerinde belgeliyor.",
+          "en": "Threat Hunting queries endpoint forensic events. The guide limits it to cloud web management and supported tenant regions."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Yerinde yönetim belgeli; tamamen yalıtılmış işletim ve bulut işlevlerinin eşdeğerliği doğrulanmadı.",
+        "en": "On-premises management documented; disconnected operation and cloud feature parity not established."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf#page=86",
+        "locator": "Migrating an On-premises Security Management Server to Endpoint Security / Use Case",
+        "note": {
+          "tr": "Kılavuz, istemcileri yerinde Security Management Server ile yönetmeyi belgeliyor. Aynı özelliklerin tamamen yalıtılmış ağda ve bulutta çalıştığını garanti etmiyor.",
+          "en": "The guide documents managing endpoint clients from an on-premises Security Management Server. It does not establish feature parity in an air-gapped network."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.automated_investigation_air",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Windows Endpoint Security; Forensics ve Behavioral Guard. Tüm olaylarda otomatik müdahale varsayılmadı.",
+        "en": "Windows Endpoint Security; Forensics and Behavioral Guard. Automatic remediation is not assumed for every incident."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/far-forensics/forensics.html",
+        "locator": "Forensics analysis and report",
+        "note": {
+          "tr": "Windows istemci rehberi uygun bir olay tespit edilince Forensics analizinin otomatik başlayabildiğini belgeliyor. Behavioral Guard’ın otomatik ya da manuel müdahalesi ayrı ilke ayarıdır.",
+          "en": "The Windows client guide documents automatically triggered forensic analysis on detection. Automatic or manual Behavioral Guard remediation is governed by a separate policy."
+        },
+        "related": {
+          "url": "https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/windows-arw-bg-for-introduction/anti-ransomware-behavioral-guard-and-forensics.html",
+          "locator": "Behavioral Guard and configured remediation"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/security/defender/m365d-configure-auto-investigation-response?view=o365-worldwide",
+        "locator": "Automated investigation and response prerequisites",
+        "note": {
+          "tr": "Defender XDR, otomatik araştırma ve müdahaleyi uygun ürün ve ilke önkoşullarıyla belgeliyor.",
+          "en": "Defender XDR documents automated investigation and response with applicable product and policy prerequisites."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Forensics bileşeni ve olay düzeyi görünüm; genel telemetri saklama süresi ayrı.",
+        "en": "Forensics component and incident-level display; overall telemetry retention is separate."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/R82.10/WebAdminGuides/EN/CP_R82.10_HarmonyEndpointWebManagement_AdminGuide/Endpoint-Security/Web-Management-Guides/Topics/downloading-forensics-reports/about-forensics-reports.html",
+        "locator": "Forensics reports / Incident Details",
+        "note": {
+          "tr": "R82.10 Forensics raporu olay sırasının görsel analizini sunuyor. Bu belge altı ay sorgulanabilir uç nokta telemetrisi olduğunu göstermiyor.",
+          "en": "R82.10 Forensics reports document a visual reconstruction of an incident. This source does not establish six months of searchable endpoint telemetry."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.deception_honeypot_traps",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Check Point Windows Anti-Ransomware bileşeni; AD kapsamı doğrulanmadı.",
+        "en": "Check Point Windows Anti-Ransomware component; AD coverage is unverified."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/windows-arw-bg-for-introduction/anti-ransomware-behavioral-guard-and-forensics.html",
+        "locator": "Anti-Ransomware Files",
+        "note": {
+          "tr": "Windows istemci kılavuzu fidye yazılımı tespiti için tuzak dosyalarını belgeliyor. Bu, Active Directory kimlik aldatması veya genel honeypot kapsamı değildir.",
+          "en": "The Windows client guide documents decoy files for ransomware detection. This does not establish Active Directory identity deception or general-purpose honeypot coverage."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "tr": "Microsoft’ta bu Windows tuzak dosyası davranışının güncel paket eşdeğerliği doğrulanmadı.",
+          "en": "Current Microsoft package parity for this specific Windows decoy-file behavior is unverified."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "R81.10 Isolate Computer işlemi; diğer sürümlere genellenmedi.",
+        "en": "R81.10 Isolate Computer action only; not generalized to every release."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm",
+        "locator": "Isolate Computer / Supported operations",
+        "note": {
+          "tr": "R81.10 işlem tablosunda Isolate Computer Windows ve macOS için listelenir, Linux için listelenmez. İstemcide Firewall bileşeni gerekir.",
+          "en": "The R81.10 table lists Isolate Computer for Windows and macOS, not Linux. The client Firewall component is required."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Check Point R81.10 Push Operations; uzaktan betik ve etkileşimli kabuk ayrı değerlendirildi.",
+        "en": "Check Point R81.10 Push Operations; remote scripting and an interactive shell are evaluated separately."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/R81.10/SmartEndpoint_OLH/EN/Topics-Common-for-HEP/Push-Operations.htm",
+        "locator": "Remote Command push operation",
+        "note": {
+          "tr": "Yönetim kılavuzu iki faktör doğrulamalı uzaktan betik çalıştırmayı belgeliyor. Bu, etkileşimli oturum veya canlı kabuk kanıtı değil.",
+          "en": "The guide documents remote script execution with two-factor authentication. It does not establish an interactive session or live shell."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
       "featureId": "endpoint_security.edr_xdr_hunting.mobile_threat_defense",
       "decision": "unverified_after_review",
       "reviewedOn": "2026-12-09",
@@ -28,6 +213,58 @@
         "note": {
           "en": "Defender for Endpoint documents mobile threat defense for Android and iOS under Plans 1 and 2.",
           "tr": "Defender for Endpoint, Plan 1 ve Plan 2 kapsamında Android ve iOS mobil tehdit korumasını belgeler."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Check Point Endpoint & Email paket yetkisi araştırıldı; ayrı XDR yetkisi varsayılmadı.",
+        "en": "Check Point Endpoint & Email entitlement checked; separate XDR entitlement is not assumed."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/XDR-XPR-Admin-Guide/XDR/Admin_Guide/Topics/incidents_attack_tree/incidents_forensics_trees.html",
+        "locator": "Incidents – Forensics Trees",
+        "note": {
+          "tr": "Check Point XDR, Endpoint Security’nin adli raporlarını olaylarda gösterebiliyor. Ayrı XDR yönetim rehberi, uç nokta, kimlik ve e-postanın bu Endpoint & Email paketinde tek olay kuyruğuna dahil olduğunu kanıtlamıyor.",
+          "en": "Check Point XDR can surface Endpoint Security forensic reports in incidents. Its separate XDR guide does not establish a unified endpoint, identity and email queue in the compared Endpoint & Email package."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts for multiple Microsoft Defender products",
+        "note": {
+          "tr": "Microsoft, Office 365 uyarılarının uygun Defender bileşenleriyle aynı olayda ilişkilendirilmesini belgeliyor.",
+          "en": "Microsoft documents correlating Office 365 alerts with signals from applicable Defender components in the same incident."
+        }
+      }
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Yalnız belgelenen Windows Server sürümleri ve istemci bileşenleri doğrulandı.",
+        "en": "Only the documented Windows Server versions and client features are established."
+      },
+      "vendor": {
+        "url": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/_COMMON/Topics/EPS_client_requirements/microsoft-windows-server.html",
+        "locator": "Supported Windows Server platforms and features",
+        "note": {
+          "tr": "Windows Server uyumluluk tablosu, uygun sunucu sürümlerinde ve istemcilerde Behavioral Guard ve Forensics’i listeliyor. Linux sunucuda aynı bileşen kapsamı bu tablodan çıkarılamaz.",
+          "en": "The Windows Server compatibility table lists Behavioral Guard and Forensics for eligible server and client versions. It does not establish equivalent Linux server coverage."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Onboard Windows servers",
+        "note": {
+          "tr": "Microsoft, Windows Server için ayrı ekleme ve lisans gereksinimlerini belgeliyor. Windows rehberi, Linux’ta aynı EDR işlevlerinin bulunduğunu göstermez.",
+          "en": "Microsoft documents separate Windows Server onboarding and licensing requirements. The Windows guide does not establish identical EDR coverage on Linux."
         }
       }
     },
@@ -85,6 +322,31 @@
         "note": {
           "en": "Microsoft documents container and Kubernetes protection under Defender for Containers in Defender for Cloud.",
           "tr": "Microsoft, konteyner ve Kubernetes korumasını Defender for Cloud içindeki Defender for Containers altında belgeler."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.deception_honeypot_traps",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Yalnız Insight XDR’ın yerleşik yetenekleri; başka modüller veya iş ortakları dahil sayılmadı.",
+        "en": "Built-in Insight XDR capabilities only; adjacent modules and partners are not assumed included."
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/",
+        "locator": "Falcon Insight XDR capability overview",
+        "note": {
+          "tr": "Insight XDR yetenekleri ve incelenen Enterprise paket listesi, yerleşik uç nokta ve AD aldatmasını açıkça doğrulamıyor. Bu, özelliğin bulunmadığını kanıtlamaz.",
+          "en": "The Insight XDR overview and reviewed Enterprise entitlement list do not establish built-in endpoint and AD deception. This is not evidence of absence."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "tr": "Güncel Microsoft lisansı ve birleşik uç nokta/AD aldatma kapsamı bu satırda doğrulanmadı.",
+          "en": "Current Microsoft entitlement and combined endpoint/AD deception scope are not verified for this row."
         }
       }
     },
@@ -327,6 +589,84 @@
         "note": {
           "en": "Purview Endpoint DLP documents auditing or blocking protected files copied to removable USB storage on supported, onboarded devices.",
           "tr": "Purview Endpoint DLP, desteklenen ve eklenmiş cihazlarda korunan dosyaların USB depolamaya kopyalanmasını denetleyebilir veya engelleyebilir."
+        }
+      }
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Cortex XDR Pro ve erişilebilen veri kümeleri; saklama ve sorgu limitleri doğrulanmadan eşdeğer sayılmadı.",
+        "en": "Cortex XDR Pro and available datasets; retention and query quotas are not assumed equivalent."
+      },
+      "vendor": {
+        "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/threat-management/detection-rules/whats-a-correlation-rule/create-a-correlation-rule",
+        "locator": "XQL Search and Cortex XDR Pro licensing",
+        "note": {
+          "tr": "Rehber XQL Search’te sorgu kullanımını ve bu sorgulardan kural oluşturmayı belgeliyor. Korelasyon kuralı için Cortex XDR Pro gerekiyor.",
+          "en": "The guide documents XQL Search queries and building rules from queries. Correlation rules require Cortex XDR Pro."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Windows Host Insights zafiyet inceleme görünümü; diğer yanıt yolları ve işletim sistemleri ayrı.",
+        "en": "Windows Host Insights vulnerability view; other response paths and operating systems are separate."
+      },
+      "vendor": {
+        "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment.md",
+        "locator": "Endpoint Analysis / Isolate an endpoint",
+        "note": {
+          "tr": "Cortex XDR Host Insights iş akışı Windows cihazda manuel ağ izolasyonu belgeliyor. Bu bölüm diğer işletim sistemlerindeki genel izolasyon kapsamını belirlemiyor.",
+          "en": "The Cortex XDR Host Insights workflow documents manual network isolation on Windows. This section does not determine the general isolation coverage on other platforms."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "featureId": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Cortex XDR Host Insights, Enhanced Vulnerability Assessment, ajan 8.3+; gerçek zamanlı envanter garantisi yok.",
+        "en": "Cortex XDR Host Insights, Enhanced Vulnerability Assessment and agent 8.3+; no real-time inventory guarantee."
+      },
+      "vendor": {
+        "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/install-and-manage-endpoints/harden-endpoint-security/vulnerability-assessment.md",
+        "locator": "Prerequisite / Application Analysis",
+        "note": {
+          "tr": "Host Insights ile Cortex XDR, uygun Windows ve macOS cihazlarında uygulama envanteri ve CVE değerlendirmesi sunuyor. Yeni uygulamanın görünmesi 24 saate kadar sürebilir.",
+          "en": "With Host Insights, Cortex XDR documents application inventory and CVE assessment for eligible Windows and macOS devices. New applications can take up to 24 hours to appear."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory",
+        "locator": "Software inventory overview",
+        "note": {
+          "tr": "Defender Vulnerability Management yazılım envanterini belgeliyor. Aynı tarama sıklığı veya platform kapsamı varsayılmadı.",
+          "en": "Defender Vulnerability Management documents software inventory; equivalent refresh frequency or platform coverage is not assumed."
         }
       }
     },

@@ -36,7 +36,11 @@ export function reviewIssues(data, productsById, featureKeys, policies) {
   const isText = (x) => typeof x === "string" && x.trim().length > 0;
   const bilingual = (x) => x && isText(x.tr) && isText(x.en);
   const date = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
-  const canonicalPublisher = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const catalogPublisherAliases = new Map([["paloaltonetworks", "paloalto"]]);
+  const canonicalPublisher = (value) => {
+    const normalized = String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    return catalogPublisherAliases.get(normalized) ?? normalized;
+  };
   function allowedSource(raw, slug) {
     try {
       const u = new URL(raw);
