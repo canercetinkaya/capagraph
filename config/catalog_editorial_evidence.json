@@ -2,6 +2,202 @@
   "schemaVersion": 1,
   "records": [
     {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud on supported cloud storage; Governance, Compliance, and Microsoft-native storage are distinct.",
+        "tr": "Desteklenen bulut depolamasında Acronis Cyber Protect Cloud; Governance, Compliance ve Microsoft’un yerel yedek deposu birbirinden farklı."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/immutable-storage.html",
+        "locator": "Immutable storage modes and supported storage",
+        "note": {
+          "en": "Current cloud documentation says Governance retention can change and disabling it requires Support. Compliance is irreversible and locks retention changes. The Microsoft 365 cloud-to-cloud option and Microsoft Backup Storage option have different backup locations; neither statement alone proves physical air-gap.",
+          "tr": "Güncel bulut kılavuzuna göre Governance saklama süresi değiştirilebilir, kapatmak için destek gerekir. Compliance geri alınamaz ve saklama süresini kilitler. Microsoft 365 buluttan buluta ve Microsoft Backup Storage seçenekleri farklı konumlar kullanır; bu bilgiler tek başına fiziksel ağ yalıtımını kanıtlamaz."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/comparison-backup-solutions-microsoft-365.html",
+          "locator": "Backup locations and resiliency"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Microsoft 365 Business – Backup or Direct Backup to Microsoft 365 Backup Storage; separate Backup Gateway features are not assumed.",
+        "tr": "Acronis Microsoft 365 Business – Backup veya Direct Backup to Microsoft 365 Backup Storage; ayrı Backup Gateway özellikleri varsayılmadı."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/comparison-backup-solutions-microsoft-365.html",
+        "locator": "Microsoft 365 backup locations by solution",
+        "note": {
+          "en": "Acronis lists cloud or partner-hosted storage for its cloud agent and Microsoft Backup Storage for the direct Microsoft option. The guide explicitly excludes Direct Backup to Public Cloud. General Backup Gateway Azure/S3 support does not establish a customer-owned repo for this SaaS workload.",
+          "tr": "Acronis, bulut ajanı için bulut veya iş ortağı deposunu; doğrudan Microsoft seçeneği için Microsoft Backup Storage’ı listeliyor. Kılavuz, doğrudan genel buluta yedeklemeyi kapsam dışı bırakıyor. Backup Gateway’in Azure/S3 desteği bu SaaS iş yükünde müşteriye ait depoyu doğrulamıyor."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/immutable-storage.html",
+          "locator": "Supported storages and agents / Backup Gateway"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud mailbox backup malware scanning, when enabled and available under the service quota.",
+        "tr": "Hizmet kotası izin veriyor ve etkinleştirilmişse Acronis Cyber Protect Cloud posta kutusu yedek taraması."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/selecting-mailboxes.html",
+        "locator": "Mailbox backup plan / Backup scan for malware",
+        "note": {
+          "en": "The Microsoft 365 mailbox plan can enable malware scanning subject to entitlement. Acronis documents full-machine Safe Recovery separately; that process is excluded from the evidence for a Microsoft 365 cloud-to-cloud clean room.",
+          "tr": "Microsoft 365 posta kutusu planında lisans hakkına bağlı zararlı yazılım taraması açılabilir. Acronis tüm makine için Safe Recovery’yi ayrı belgeliyor; bu süreç Microsoft 365 buluttan buluta temiz ortam kanıtı sayılmadı."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/antimalware-scan-of-backups.html",
+          "locator": "Antimalware scan of backups / cloud-to-cloud exclusion"
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Microsoft 365 Business – Backup, same backup solution and same customer tenant boundary described in the comparison.",
+        "tr": "Karşılaştırmadaki aynı yedekleme çözümü ve aynı müşteri kiracısı sınırında Acronis Microsoft 365 Business – Backup."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/comparison-backup-solutions-microsoft-365.html",
+        "locator": "Recovery to another Microsoft 365 organization",
+        "note": {
+          "en": "Acronis documents recovery to another Microsoft 365 organization within the same tenant for its Business – Backup path, not for its direct Microsoft Backup Storage path. This comparison does not establish unrestricted cross-tenant recovery or PST portability.",
+          "tr": "Acronis, Business – Backup akışında aynı kiracı içindeki başka bir Microsoft 365 kuruluşuna kurtarmayı belgeliyor; doğrudan Microsoft Backup Storage akışında değil. Bu karşılaştırma sınırsız kiracılar arası kurtarmayı veya PST taşınabilirliğini doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud Direct Backup to Microsoft 365 Backup Storage, distinct from Microsoft 365 Business – Backup.",
+        "tr": "Microsoft 365 Business – Backup’tan ayrı Acronis Cyber Protect Cloud Direct Backup to Microsoft 365 Backup Storage."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/comparison-backup-solutions-microsoft-365.html",
+        "locator": "Data items, backup schedule and granular recovery",
+        "note": {
+          "en": "The direct option lists Exchange user mailboxes, OneDrive and SharePoint; Teams is in the separate cloud-to-cloud plan. The guide excludes recovery from different points at the same time. Ten-minute backup cadence is not a measured restore time.",
+          "tr": "Doğrudan seçenek Exchange kullanıcı posta kutularını, OneDrive ve SharePoint’i listeler; Teams ayrı buluttan buluta plandadır. Kılavuz, farklı noktalardan aynı anda kurtarmayı kapsam dışı bırakıyor. On dakikalık yedek sıklığı ölçülmüş geri yükleme süresi değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protect Cloud Teams backup; channel files, conversations and private/group chats evaluated separately.",
+        "tr": "Acronis Cyber Protect Cloud Teams yedeği; kanal dosyaları, kanal konuşmaları ve özel/grup sohbetleri ayrı değerlendirildi."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-microsoft-365-teams.html",
+        "locator": "What items can be recovered? / Limitations",
+        "note": {
+          "en": "Teams channels and files can be recovered. Channel conversations are available as HTML rather than restored as native channel messages. Private one-to-one and group chats are listed as not backed up. Permission fidelity is not established.",
+          "tr": "Teams kanalları ve dosyalar kurtarılabilir. Kanal konuşmaları özgün kanal iletisi olarak geri gelmez; HTML olarak alınabilir. Bire bir ve grup sohbetleri yedeklenmeyen öğeler arasında. İzinlerin aynen korunduğu doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
+      "productId": "acronis-cyber-protect",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Acronis Cyber Protection service cloud-to-cloud backup for supported Microsoft 365 and Google Workspace services.",
+        "tr": "Desteklenen Microsoft 365 ve Google Workspace hizmetleri için Acronis Cyber Protection buluttan buluta yedekleme."
+      },
+      "vendor": {
+        "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-google-workspace-data.html",
+        "locator": "Cloud-to-cloud backup and recovery",
+        "note": {
+          "en": "Google Workspace recovery is documented in the same service as Microsoft 365, with separate setup and limits. The documents do not establish Salesforce, Jira, or Dynamics 365 protection in that console.",
+          "tr": "Google Workspace kurtarma, Microsoft 365 ile aynı hizmette ayrı kurulum ve sınırlarla belgeleniyor. Belgeler aynı konsolda Salesforce, Jira veya Dynamics 365 korumasını doğrulamıyor."
+        },
+        "related": {
+          "url": "https://www.acronis.com/en/support/documentation/CyberProtectionService/protecting-microsoft-365-data.html",
+          "locator": "Microsoft 365 backup solutions"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
+        }
+      }
+    },
+    {
       "productId": "bitdefender-gravityzone",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",
@@ -1719,6 +1915,185 @@
       }
     },
     {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik-hosted Microsoft 365 protection in Rubrik Security Cloud, not every instance of the Microsoft Backup Storage integration.",
+        "tr": "Rubrik Security Cloud’da Rubrik tarafından barındırılan Microsoft 365 koruması; tüm Microsoft Backup Storage entegrasyonları değil."
+      },
+      "vendor": {
+        "url": "https://docs.rubrik.com/en-us/saas/saas/m365_gated_overview.html",
+        "locator": "Microsoft 365 protection / Immutable backups",
+        "note": {
+          "en": "The Microsoft 365 guide documents immutable backups; the hosted offering is described as logically air-gapped. This does not establish a physically offline copy or that all retention changes require the same approval.",
+          "tr": "Microsoft 365 kılavuzu değiştirilemez yedekleri belgeliyor; barındırılan ürün mantıksal olarak yalıtılmış olarak tanımlanıyor. Bu, fiziksel olarak çevrimdışı kopyayı veya tüm saklama değişikliklerinin aynı onaya tabi olduğunu göstermez."
+        },
+        "related": {
+          "url": "https://www.rubrik.com/solutions/microsoft-365",
+          "locator": "Rubrik-hosted data protection"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik-hosted Microsoft 365 protection; customer storage controls for Azure workloads are a separate scope.",
+        "tr": "Rubrik tarafından barındırılan Microsoft 365 koruması; Azure iş yüklerindeki müşteri depolama seçenekleri ayrı kapsam."
+      },
+      "vendor": {
+        "url": "https://www.rubrik.com/content/dam/rubrik/en/resources/white-paper/rwp-how-it-works-microsoft-365-protection.pdf#page=6",
+        "locator": "Microsoft 365 hosted architecture",
+        "note": {
+          "en": "Rubrik documents Microsoft 365 as a hosted service. The Azure cloud storage guide is for a different product/workload and does not establish customer-owned Azure Blob or S3 repositories for Microsoft 365 backups.",
+          "tr": "Rubrik, Microsoft 365 için barındırılan hizmeti belgeliyor. Azure bulut deposu kılavuzu farklı ürün/iş yükü içindir ve Microsoft 365 yedeklerinde müşteriye ait Azure Blob veya S3 deposu kullanımını kanıtlamaz."
+        },
+        "related": {
+          "url": "https://docs.rubrik.com/en-us/saas/common/azure_storage_settings.html",
+          "locator": "Azure Cloud Cluster Elastic Storage scope"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Data Threat Analytics for Microsoft 365; separate Identity Recovery clean-room guidance excluded from content recovery proof.",
+        "tr": "Microsoft 365 için Rubrik Data Threat Analytics; ayrı Identity Recovery temiz ortam kılavuzu içerik kurtarma kanıtı değil."
+      },
+      "vendor": {
+        "url": "https://www.rubrik.com/blog/technology/25/6/unlocking-m365-cyber-resilience-rubriks-data-threat-analytics-and-advanced-recovery-options",
+        "locator": "Microsoft 365 Data Threat Analytics and recovery",
+        "note": {
+          "en": "Rubrik documents anomaly and threat analysis for eligible Microsoft 365 backups. Its identity clean-room documentation is not proof that Exchange, OneDrive, SharePoint, and Teams content uses the same isolated recovery workflow.",
+          "tr": "Rubrik uygun Microsoft 365 yedekleri için anomali ve tehdit analizini belgeliyor. Kimlik temiz ortam belgesi, Exchange, OneDrive, SharePoint ve Teams içeriğinin aynı yalıtılmış akışla kurtarıldığını kanıtlamıyor."
+        },
+        "related": {
+          "url": "https://docs.rubrik.com/en-us/saas/identity_recovery/identity_recovery.html",
+          "locator": "Identity Recovery / clean-room scope"
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Security Cloud Identity Recovery with Microsoft Entra ID snapshots; selected Intune policies.",
+        "tr": "Microsoft Entra ID anlık görüntüleri ile Rubrik Security Cloud Identity Recovery; seçili Intune ilkeleri."
+      },
+      "vendor": {
+        "url": "https://docs.rubrik.com/en-us/saas/identity_recovery/irec_entra_id_selective_recovery.html",
+        "locator": "Selective recovery / Intune policies",
+        "note": {
+          "en": "Selective recovery includes specific Intune policies from a directory snapshot. Directory objects and relationships are documented separately. This does not establish whole-tenant Intune recovery or the same entitlement as Microsoft 365 content backup.",
+          "tr": "Seçmeli kurtarma, dizin anlık görüntüsünden belirli Intune ilkelerini kapsar. Dizin nesneleri ve ilişkiler ayrı belgeleniyor. Bu, tüm kiracının Intune kurtarmasını veya Microsoft 365 içerik yedeğiyle aynı lisansı doğrulamaz."
+        },
+        "related": {
+          "url": "https://docs.rubrik.com/en-us/saas/saas/ms_entra_id_gated_overview.html",
+          "locator": "Microsoft Entra ID protection"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Security Cloud prioritization and mass recovery for supported Microsoft 365 objects.",
+        "tr": "Desteklenen Microsoft 365 nesneleri için Rubrik Security Cloud öncelikli ve toplu kurtarma."
+      },
+      "vendor": {
+        "url": "https://docs.rubrik.com/en-us/saas/saas/m365_gated_overview.html",
+        "locator": "Large-scale and prioritized recovery",
+        "note": {
+          "en": "The guide documents recovering multiple users and sites and prioritizing business-critical data. It does not qualify all Teams content for the same bulk restore path or establish a measured recovery time.",
+          "tr": "Kılavuz birden fazla kullanıcı ve siteyi kurtarmayı, kritik içeriğe öncelik vermeyi belgeliyor. Tüm Teams içeriği için aynı toplu akışı veya ölçülmüş kurtarma süresini doğrulamıyor."
+        },
+        "related": {
+          "url": "https://www.rubrik.com/blog/technology/25/6/unlocking-m365-cyber-resilience-rubriks-data-threat-analytics-and-advanced-recovery-options",
+          "locator": "Microsoft 365 Mass Recovery"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "rubrik-m365-backup",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Rubrik Security Cloud granular Microsoft 365 restore; SharePoint permissions depend on the target subscription.",
+        "tr": "Rubrik Security Cloud Microsoft 365 öğe geri yükleme; SharePoint izinleri hedef aboneliğe bağlı."
+      },
+      "vendor": {
+        "url": "https://www.rubrik.com/content/dam/rubrik/en/resources/white-paper/rwp-how-it-works-microsoft-365-protection.pdf#page=30",
+        "locator": "SharePoint restore / original and alternate subscription",
+        "note": {
+          "en": "Individual emails, files, channels and sites are documented. SharePoint permissions are recovered to the original subscription, but the paper excludes them for an alternate subscription. Individual private or group chat fidelity does not follow from channel recovery.",
+          "tr": "Tekil e-postalar, dosyalar, kanallar ve siteler belgeleniyor. SharePoint izinleri özgün abonelikte geri yükleniyor; belge alternatif abonelikte izinleri kapsam dışı bırakıyor. Kanal kurtarma, özel veya grup sohbetinin olduğu gibi geri geldiğini göstermez."
+        },
+        "related": {
+          "url": "https://docs.rubrik.com/en-us/saas/saas/m365_gated_overview.html",
+          "locator": "Granular and full recovery"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Granular file and folder restore",
+        "note": {
+          "en": "Native granular SharePoint and OneDrive file/folder recovery is restricted to points within the latest 14 days; IRM libraries and locked SharePoint sites have limitations. No native Teams chat restore is established here.",
+          "tr": "Yerel SharePoint ve OneDrive dosya/klasör geri yükleme son 14 gündeki noktalara bağlı; IRM kitaplıkları ve kilitli SharePoint sitelerinde sınırlamalar var. Kaynak yerel Teams sohbeti geri yüklemeyi doğrulamıyor."
+        }
+      }
+    },
+    {
       "productId": "sentinelone-singularity",
       "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
       "decision": "partial",
@@ -2333,6 +2708,164 @@
     },
     {
       "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud for Microsoft 365 Flex versus Express.",
+        "tr": "Veeam Data Cloud for Microsoft 365: Flex ve Express ayrımı."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_security.html",
+        "locator": "Isolated Environment / Immutability",
+        "note": {
+          "en": "Flex is Veeam-hosted in Azure, logically isolated from the source tenant. Express uses Microsoft 365 Backup Storage and stays in the Microsoft tenant as an isolated copy. Service-level immutability is distinct from physical disconnection or resistance to every administrative action.",
+          "tr": "Flex, Azure’da Veeam tarafından barındırılır ve kaynak kiracıdan mantıksal olarak ayrıdır. Express, Microsoft 365 Backup Storage kullanır ve yalıtılmış bir kopya olarak Microsoft kiracısında kalır. Hizmet düzeyinde değiştirilemezlik, fiziksel yalıtım veya her yönetici eylemine direnç anlamına gelmez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Immutability / architecture",
+        "note": {
+          "en": "Microsoft 365 Backup documents append-only backups inside Microsoft’s service boundary. Offboarding grace and policy reduction procedures are distinct; the architecture is not evidence of a separately hosted air-gapped copy.",
+          "tr": "Microsoft 365 Backup, Microsoft hizmet sınırında yalnızca ekleme yapılabilen yedekleri belgeliyor. Hizmetten çıkış ve saklama süresini kısaltma ayrı süreçler; bu mimari ayrı konumda bağlantısız kopyayı doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud for Microsoft 365 SaaS, not self-managed Veeam Backup for Microsoft 365.",
+        "tr": "Kendi yönettiğiniz Veeam Backup for Microsoft 365 değil, Veeam Data Cloud for Microsoft 365 SaaS."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_security.html",
+        "locator": "Dedicated storage accounts / isolated environment",
+        "note": {
+          "en": "Flex allows selection of the region of its Veeam-hosted Azure storage; Express uses Microsoft’s native backup storage. Neither option in this source establishes a repository in the customer’s own Azure or AWS account.",
+          "tr": "Flex, Veeam’in barındırdığı Azure deposunun bölgesini seçtirir; Express Microsoft’un yerel yedek deposunu kullanır. Bu seçenekler müşterinin kendi Azure veya AWS hesabında depo kullanıldığını doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Microsoft 365 Backup Storage architecture",
+        "note": {
+          "en": "Native Microsoft 365 Backup uses Microsoft-managed storage tied to the protected workloads, not a customer-selected S3 or Azure Blob repository.",
+          "tr": "Yerel Microsoft 365 Backup, korunan iş yüklerine bağlı Microsoft yönetimli depolama kullanır; müşterinin seçtiği S3 veya Azure Blob deposu değil."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud for Microsoft 365 advanced threat detection for eligible plans, with AI consent configured.",
+        "tr": "Uygun paketlerde ve yapay zekâ onayı yapılandırıldığında Veeam Data Cloud for Microsoft 365 gelişmiş tehdit algılama."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/provider/m365_threats.html",
+        "locator": "Threat detection / analysis scope",
+        "note": {
+          "en": "OneDrive, SharePoint, and Teams backup threat analysis uses metadata and behavioral signals; the guide says it does not directly scan file contents. Detection does not establish an isolated clean-room restore workflow.",
+          "tr": "OneDrive, SharePoint ve Teams yedeklerindeki tehdit analizi meta veri ve davranış sinyallerini kullanır; kılavuz dosya içeriğinin doğrudan taranmadığını belirtiyor. Bu algılama, yalıtılmış temiz ortamda geri yüklemeyi doğrulamaz."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "The Microsoft 365 Backup restoration guidance describes recovery points and restore operations; an isolated Microsoft 365 restore workspace with malware-scanned snapshots was not established.",
+          "tr": "Microsoft 365 Backup kılavuzu kurtarma noktalarını ve geri yüklemeyi açıklıyor; zararlı yazılım taramasından geçmiş anlık görüntülerle yalıtılmış bir Microsoft 365 geri yükleme ortamı doğrulanmadı."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud Microsoft 365 Flex restore for Outlook mailboxes.",
+        "tr": "Outlook posta kutuları için Veeam Data Cloud Microsoft 365 Flex Restore."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore_outlook_mailbox.html",
+        "locator": "Flex Restore / Download mailbox as .pst",
+        "note": {
+          "en": "Flex can export a mailbox as PST; large exports are split into multiple PSTs in a ZIP. Alternate-mailbox restore is documented separately; it does not by itself establish a supported direct restore into a different tenant.",
+          "tr": "Flex, posta kutusunu PST olarak dışa aktarabilir; büyük dışa aktarımlar ZIP içinde birden çok PST’ye bölünür. Alternatif posta kutusuna dönüş ayrı belgeleniyor; bu farklı bir kiracıya doğrudan geri yüklemeyi tek başına doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "status": "unverified",
+        "reason": {
+          "en": "Microsoft 365 Backup restore guidance does not establish both direct cross-tenant content restore and portable PST/EML export from those backups. A migration or eDiscovery export tool is not equivalent.",
+          "tr": "Microsoft 365 Backup geri yükleme kılavuzu, bu yedeklerden hem doğrudan kiracılar arası içerik geri yüklemeyi hem de taşınabilir PST/EML dışa aktarmayı doğrulamıyor. Geçiş veya eDiscovery dışa aktarımı eşdeğer değil."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.entra_id_intune_config_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud for Microsoft Entra ID with additional backup scope enabled; not implied by Microsoft 365 content backup alone.",
+        "tr": "Ek yedekleme kapsamı etkin Veeam Data Cloud for Microsoft Entra ID; Microsoft 365 içerik yedeği tek başına yeterli değil."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/entra_id_settings.html",
+        "locator": "Enabling backup of additional objects",
+        "note": {
+          "en": "Conditional Access, supported Intune policies and Intune RBAC roles can be recovered or compared only after protection is enabled and an Entra backup completes with that selection. This does not cover all Intune objects.",
+          "tr": "Koşullu Erişim, desteklenen Intune ilkeleri ve Intune RBAC rolleri ancak koruma etkinleştirilip bu seçimle Entra yedeği tamamlandıktan sonra geri yüklenebilir veya karşılaştırılabilir. Bu tüm Intune nesnelerini kapsamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/entra/backup/backup-recovery-plans",
+        "locator": "Standard and Premium / supported directory objects",
+        "note": {
+          "en": "Microsoft lists Standard daily directory backups for Entra P1/P2, retained for up to seven days, and a rolling 30-day Premium plan in preview. This is not documentation of full Intune policy backup.",
+          "tr": "Microsoft, Entra P1/P2 için en çok yedi gün saklanan günlük Standard dizin yedeklerini ve önizlemede olan kayan 30 günlük Premium planı listeliyor. Bu kaynak tam Intune ilke yedeklemesini belgelemiyor."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud Microsoft 365 Premium bulk restore; Teams uses a separate Flex path.",
+        "tr": "Veeam Data Cloud Microsoft 365 Premium toplu kurtarma; Teams ayrı Flex akışını kullanır."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore_bulk.html",
+        "locator": "Performing Bulk Restore / Express restore",
+        "note": {
+          "en": "The guide documents bulk Express recovery of selected Exchange mailboxes, OneDrive accounts and SharePoint sites. Teams restore follows Flex; no performance guarantee across workloads is established.",
+          "tr": "Kılavuz seçili Exchange posta kutuları, OneDrive hesapları ve SharePoint siteleri için toplu Express kurtarmayı belgeliyor. Teams geri yükleme Flex ile yapılır; iş yükleri arasında hız garantisi doğrulanmadı."
+        },
+        "related": {
+          "url": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore.html",
+          "locator": "Restore methods and workloads"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-restore-data",
+        "locator": "Restore points / workload restore",
+        "note": {
+          "en": "Microsoft documents point-in-time recovery for SharePoint, OneDrive and Exchange. Recovery-point frequency and restore scope vary by workload; Teams messages and typical recovery speed are not inferred.",
+          "tr": "Microsoft, SharePoint, OneDrive ve Exchange için belirli bir zamana dönüşü belgeliyor. Kurtarma noktası sıklığı ve geri yükleme kapsamı iş yüküne göre değişir; Teams iletileri veya tipik kurtarma hızı varsayılmadı."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -2354,6 +2887,32 @@
         "note": {
           "en": "Microsoft 365 Backup documents granular Exchange mailbox item restore. Teams channel posts are not listed among the protected content workloads.",
           "tr": "Microsoft 365 Backup, Exchange posta kutusu öğelerini tek tek geri yüklemeyi belgeler. Teams kanal gönderileri korunan içerik iş yükleri arasında listelenmiyor."
+        }
+      }
+    },
+    {
+      "productId": "veeam-m365",
+      "featureId": "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Veeam Data Cloud portal with separate Microsoft 365 and Salesforce workloads and subscriptions as applicable.",
+        "tr": "Varsa ayrı Microsoft 365 ve Salesforce iş yükleri ve abonelikleriyle Veeam Data Cloud portalı."
+      },
+      "vendor": {
+        "url": "https://helpcenter.veeam.com/docs/vdc/userguide/welcome.html",
+        "locator": "Supported workloads in the shared web portal",
+        "note": {
+          "en": "The shared portal lists Microsoft 365 and Salesforce protection, alongside AWS, Azure, and Entra ID. This does not prove Google Workspace or Jira protection under the same package.",
+          "tr": "Ortak portal Microsoft 365 ve Salesforce korumasını, AWS, Azure ve Entra ID ile birlikte listeliyor. Bu, aynı pakette Google Workspace veya Jira korumasını doğrulamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview",
+        "locator": "Supported workloads",
+        "note": {
+          "en": "Microsoft lists protected Microsoft workloads. The guide does not establish a single native backup console for non-Microsoft SaaS applications.",
+          "tr": "Microsoft, korunan Microsoft iş yüklerini listeliyor. Kılavuz Microsoft dışı SaaS uygulamaları için tek yerel yedek konsolu doğrulamıyor."
         }
       }
     }
