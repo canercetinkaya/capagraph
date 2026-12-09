@@ -459,6 +459,200 @@
       }
     },
     {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint Advantage or Premier with Orbital enabled on supported online devices.",
+        "tr": "Desteklenen çevrimiçi cihazlarda Orbital etkin Cisco Secure Endpoint Advantage veya Premier."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/licensing.html",
+        "locator": "License comparison / Orbital Advanced Search",
+        "note": {
+          "en": "Orbital provides real-time queries against managed devices. It is not included in Essentials and does not by itself establish the same centrally retained event queries as Defender Advanced Hunting.",
+          "tr": "Orbital, yönetilen cihazlarda gerçek zamanlı sorgu sunar. Essentials’a dahil değildir ve tek başına Defender gelişmiş avcılıkla aynı merkezi olay arşivi sorgularını kanıtlamaz."
+        },
+        "related": {
+          "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+          "locator": "Secure Endpoint Orbital / real-time investigation"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint Private Cloud appliance, not Secure Endpoint Public Cloud; purchase and support depend on the exact model.",
+        "tr": "Secure Endpoint Public Cloud değil, Cisco Secure Endpoint Private Cloud cihazı; satın alma ve destek tam modele bağlı."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+        "locator": "Appendix A / Secure Endpoint Private Cloud modes",
+        "note": {
+          "en": "Cisco documents a cloud-disconnected appliance mode but deprecates it for virtual deployments. The physical M6 reached end of sale on December 18, 2025; Cisco lists a virtual replacement with feature differences. Do not assume equivalent air-gap support on that replacement.",
+          "tr": "Cisco, bulut bağlantısı olmayan cihaz modunu belgeliyor ancak sanal dağıtımlarda bu modu kullanımdan kaldırıyor. Fiziksel M6’nın satışı 18 Aralık 2025’te sona erdi; Cisco, özellik farkları olan sanal bir alternatif listeliyor. Alternatifte aynı bağlantısız çalışma desteği varsayılmamalı."
+        },
+        "related": {
+          "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-private-cloud-virtual-appliance/secure-endpoint-private-cloud-m6-eol.html",
+          "locator": "End-of-sale dates / replacement product"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint console Device Trajectory, with telemetry collected by a supported connector.",
+        "tr": "Desteklenen bağlayıcının topladığı telemetri ile Cisco Secure Endpoint konsolunda Device Trajectory."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+        "locator": "Threat Hunting / Device Trajectory",
+        "note": {
+          "en": "Device Trajectory shows endpoint activity and investigation context. Orbital forensic snapshots are separate and only appear when the applicable collection is available.",
+          "tr": "Device Trajectory, uç nokta etkinliğini ve inceleme bağlamını gösterir. Orbital adli inceleme anlık görüntüleri ayrıdır ve yalnızca ilgili veri toplama işlemi yapılabiliyorsa görüntülenir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint with Device Isolation enabled in the endpoint policy and a supported connector.",
+        "tr": "Uç nokta ilkesinde Device Isolation etkin, desteklenen bağlayıcıya sahip Cisco Secure Endpoint."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+        "locator": "Policy setting / Endpoint Isolation",
+        "note": {
+          "en": "Network isolation is documented for managed endpoints when enabled by policy. A separate Cisco XDR integration workflow is not required for the manual action and is not assumed.",
+          "tr": "İlkede etkin olduğunda yönetilen cihazlar için ağ izolasyonu belgeleniyor. Elle uygulamada ayrı Cisco XDR iş akışı gerekmiyor ve bu karşılaştırma onu varsaymıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint Advantage/Premier Remote Scripts and Orbital documentation; interactive session not established.",
+        "tr": "Cisco Secure Endpoint Advantage/Premier Remote Scripts ve Orbital belgeleri; etkileşimli oturum doğrulanmadı."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/site/us/en/products/security/endpoint-security/secure-endpoint/licensing.html",
+        "locator": "Remote Scripts powered by Orbital",
+        "note": {
+          "en": "Cisco documents executing remote scripts and querying endpoints. This is not evidence of an interactive terminal session; the reviewed sources did not establish one for this offering.",
+          "tr": "Cisco, uzaktan betik çalıştırmayı ve uç nokta sorgulamayı belgeliyor. Bunlar etkileşimli terminal oturumu kanıtı değil; incelenen kaynaklarda bu paket için böyle bir oturum doğrulanmadı."
+        },
+        "related": {
+          "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+          "locator": "Secure Endpoint Orbital / remote scripts"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure MDR for Endpoint; distinguished from base Secure Endpoint licensing and Premier threat hunting.",
+        "tr": "Cisco Secure MDR for Endpoint; temel Secure Endpoint lisansı ve Premier tehdit avcılığından ayrı değerlendirilir."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/datasheet-c78-733181.html",
+        "locator": "Cisco Secure MDR for Endpoint",
+        "note": {
+          "en": "Cisco describes a managed endpoint detection and response service. Base endpoint protection and inclusion of Talos threat hunting are not alone proof of the same managed response arrangement.",
+          "tr": "Cisco, yönetilen uç nokta tespit ve müdahale hizmetini belgeliyor. Temel uç nokta koruması veya Talos tehdit avcılığının dahil olması tek başına aynı yönetilen müdahale kapsamını kanıtlamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "tr": "Microsoft Defender Experts MDR, Defender uç nokta lisansından ayrı bir yönetilen hizmettir. Hizmet kapsamı için uygun Defender ürün lisansı gerekir.",
+          "en": "Microsoft Defender Experts MDR is a separate managed service from the Defender endpoint license. Its service coverage requires eligible Defender products."
+        }
+      }
+    },
+    {
+      "productId": "cisco-secure-endpoint",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Cisco Secure Endpoint Cloud with configured Cisco XDR integration; not standalone or Private Cloud feature parity.",
+        "tr": "Cisco XDR entegrasyonu yapılandırılmış Cisco Secure Endpoint Cloud; tek başına veya Private Cloud’da aynı kapsam varsayılmadı."
+      },
+      "vendor": {
+        "url": "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-endpoints/secure-endpoint-og.html",
+        "locator": "Secure Endpoint Cloud / Cisco XDR integration and incident promotion",
+        "note": {
+          "en": "Secure Endpoint can supply telemetry, events, and incidents to Cisco XDR. Secure Endpoint incidents generated locally in its console are distinct from incidents correlated by the integrated Cisco XDR service.",
+          "tr": "Secure Endpoint, Cisco XDR’a telemetri, olay verisi ve güvenlik vakası aktarabilir. Secure Endpoint konsolunda oluşturulan vakalar, Cisco XDR hizmetinde ilişkilendirilen vakalardan farklıdır."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts for multiple Microsoft Defender products",
+        "note": {
+          "tr": "Microsoft, Office 365 uyarılarının uygun Defender bileşenleriyle aynı olayda ilişkilendirilmesini belgeliyor.",
+          "en": "Microsoft documents correlating Office 365 alerts with signals from applicable Defender components in the same incident."
+        }
+      }
+    },
+    {
       "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
       "decision": "explicitly_unsupported",
@@ -701,6 +895,204 @@
         "note": {
           "en": "Microsoft documents a UEFI firmware scanner in Defender for Endpoint. This documents firmware scanning, not every BIOS or kernel integrity control.",
           "tr": "Microsoft, Defender for Endpoint’te UEFI donanım yazılımı tarayıcısını belgeler. Bu, donanım yazılımı taramasını doğrular; tüm BIOS veya çekirdek bütünlüğü kontrollerini değil."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET PROTECT cloud; Open XDR data requires Management Agent 13.0+ and Inspect Connector 3.0+.",
+        "tr": "ESET PROTECT bulut; Open XDR verisi için Management Agent 13.0+ ve Inspect Connector 3.0+ gerekir."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/protect_cloud/en-US/advanced_search.html",
+        "locator": "Search data / Open XDR Data",
+        "note": {
+          "en": "The consolidated console separates Indicator searches from Telemetry Events. The published retention table lists 30 days for Indicators in Advanced Search, 90 days in Indicator Archive, and seven days for Telemetry Events; these are different data sets.",
+          "tr": "Birleşik konsol gösterge aramasını Telemetry Events’ten ayırır. Saklama tablosu Advanced Search göstergeleri için 30 gün, Indicator Archive için 90 gün ve Telemetry Events için yedi gün gösterir; bunlar farklı veri kümeleridir."
+        },
+        "related": {
+          "url": "https://help.eset.com/protect_cloud/en-US/settings.html",
+          "locator": "Cleanup / Data retention by data type"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET Inspect On-Prem 3.2 with ESET PROTECT On-Prem; scope is local deployment, not end-to-end disconnected EDR assurance.",
+        "tr": "ESET PROTECT On-Prem ile ESET Inspect On-Prem 3.2; kapsam yerel dağıtım, uçtan uca bağlantısız EDR doğrulaması değil."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/ei_navigate/3.2/en-US/supported_products.html",
+        "locator": "Supported ESET products / PROTECT On-Prem compatibility",
+        "note": {
+          "en": "Inspect remains a standalone local EDR product. The separate offline PROTECT deployment guide does not by itself establish which Inspect investigation, reputation, update, and licensing functions work without external connectivity.",
+          "tr": "Inspect bağımsız yerel EDR ürünü olarak devam ediyor. Ayrı PROTECT çevrimdışı kurulum kılavuzu, Inspect’in hangi inceleme, itibar, güncelleme ve lisans işlevlerinin dış bağlantı olmadan çalıştığını tek başına göstermiyor."
+        },
+        "related": {
+          "url": "https://help.eset.com/protect_install/13.0/en-US/offline_installation_scenario.html",
+          "locator": "Offline installation scenario for ESET PROTECT On-Prem"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET PROTECT cloud incidents; indicator and process detail is release- and data-dependent.",
+        "tr": "ESET PROTECT bulut olayları; gösterge ve süreç ayrıntısı sürüme ve veriye bağlı."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/protect_cloud/en-US/incident_details.html",
+        "locator": "Process tree / Incident Timeline",
+        "note": {
+          "en": "The event-to-closure incident timeline and the process tree are separate views. Indicator and process details are available for incidents created after the documented PROTECT 6.4 update, subject to data availability.",
+          "tr": "Tetikleyiciden kapanışa uzanan olay zaman çizelgesi ve süreç ağacı ayrı görünümlerdir. Gösterge ve süreç ayrıntısı, belgelenen PROTECT 6.4 güncellemesinden sonra oluşturulan olaylarda ve veri varsa kullanılabilir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET Inspect On-Prem 3.2; Windows endpoints and the File Security baseline in the vendor documentation.",
+        "tr": "ESET Inspect On-Prem 3.2; Windows uç noktaları ve üreticinin belgelediği File Security sürüm koşulu."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/ei_navigate/3.2/en-US/computer_details.html",
+        "locator": "Actions / Network Isolation",
+        "note": {
+          "en": "Manual network isolation retains communication between ESET security applications. The guide lists Windows-only availability and File Security 7.2.12003.0 or later for the documented action.",
+          "tr": "Elle ağ izolasyonu ESET güvenlik uygulamaları arasındaki iletişimi korur. Kılavuz, belgelenen eylem için Windows kapsamı ve File Security 7.2.12003.0 veya sonrası koşulunu listeliyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET PROTECT Enterprise or higher in cloud, eligible online host and Management Agent 13.3+; Inspect On-Prem 3.2 has a separate terminal.",
+        "tr": "Bulutta ESET PROTECT Enterprise veya üzeri, uygun çevrimiçi cihaz ve Management Agent 13.3+; Inspect On-Prem 3.2 ayrı terminal kullanır."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/protect_cloud/en-US/terminal.html",
+        "locator": "Terminal / supported systems and requirements",
+        "note": {
+          "en": "The integrated cloud terminal supports Windows, Linux, and macOS under documented permissions and 2FA. The distinct Inspect On-Prem 3.2 terminal is Windows-only. Do not apply the old cloud Inspect terminal scope to the new PROTECT cloud terminal.",
+          "tr": "Birleşik bulut terminali belgelenen izinler ve iki faktörlü doğrulama ile Windows, Linux ve macOS’u destekler. Ayrı Inspect On-Prem 3.2 terminali yalnızca Windows içindir. Eski bulut Inspect terminalinin kapsamı yeni PROTECT bulut terminaline uygulanmamalı."
+        },
+        "related": {
+          "url": "https://help.eset.com/ei_navigate/3.2/en-US/terminal.html",
+          "locator": "Windows-only terminal and permissions"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET PROTECT cloud after consolidation; current Indicators and incident correlation, not migration of legacy Inspect detections.",
+        "tr": "Birleşme sonrası ESET PROTECT bulut; güncel göstergeler ve olay korelasyonu, eski Inspect tespitlerinin taşınması değil."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/ei_cloud/en-US/consolidation_faq.html",
+        "locator": "Detections and Indicators / connector versions",
+        "note": {
+          "en": "The cloud product consolidates investigation in PROTECT Incidents. Connector 2.8 and earlier do not support the new Indicators and incident correlation; legacy Inspect detections are not migrated. The local Inspect product is unaffected by this consolidation.",
+          "tr": "Bulut ürününde incelemeler PROTECT Incidents’ta toplanıyor. Connector 2.8 ve öncesi yeni göstergeleri ve olay korelasyonunu desteklemez; eski Inspect tespitleri taşınmaz. Yerel Inspect bu birleşmeden etkilenmez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts for multiple Microsoft Defender products",
+        "note": {
+          "tr": "Microsoft, Office 365 uyarılarının uygun Defender bileşenleriyle aynı olayda ilişkilendirilmesini belgeliyor.",
+          "en": "Microsoft documents correlating Office 365 alerts with signals from applicable Defender components in the same incident."
+        }
+      }
+    },
+    {
+      "productId": "eset-protect-enterprise",
+      "featureId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "ESET Endpoint Security 13 managed by ESET PROTECT cloud or PROTECT On-Prem 12.0+; supported Windows files.",
+        "tr": "ESET PROTECT bulut veya PROTECT On-Prem 12.0+ ile yönetilen ESET Endpoint Security 13; desteklenen Windows dosyaları."
+      },
+      "vendor": {
+        "url": "https://help.eset.com/ees/13/en-US/ransomware_remediation.html",
+        "locator": "Ransomware Remediation / limitations",
+        "note": {
+          "en": "Ransomware Remediation works with Ransomware Shield to back up and recover affected files in its documented scope. The separate Windows restore task is for available remediation backups, not whole-device recovery.",
+          "tr": "Ransomware Remediation, Ransomware Shield ile birlikte belgelenen kapsamda etkilenen dosyaları yedekler ve kurtarır. Ayrı Windows geri yükleme görevi mevcut iyileştirme yedekleri içindir; tüm cihazı geri yüklemez."
+        },
+        "related": {
+          "url": "https://help.eset.com/protect_cloud/en-US/ransomware_rollback.html",
+          "locator": "Restore Ransomware Remediation Backup / Windows only"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview",
+        "locator": "Controlled folder access overview",
+        "note": {
+          "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
+          "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
         }
       }
     },
