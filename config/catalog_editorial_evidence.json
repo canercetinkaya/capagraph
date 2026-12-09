@@ -2,6 +2,196 @@
   "schemaVersion": 1,
   "records": [
     {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone Business Security Enterprise; Live Search queries online devices. Historical storage depends on the type of data and license.",
+        "tr": "GravityZone Business Security Enterprise; Live Search çevrimiçi cihazları sorgular. Geçmiş veri saklama süresi veri türüne ve lisansa bağlıdır."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77209-151423-retention-policies.html",
+        "locator": "GravityZone incidents and alerts / EDR Raw Events",
+        "note": {
+          "en": "Incidents and alerts are retained for 90 days by default; raw EDR events are not retained by default. Separately licensed raw-event retention is available for 90 days, 180 days, or one year.",
+          "tr": "Olay ve uyarılar varsayılan olarak 90 gün saklanır; ham EDR olayları varsayılan olarak saklanmaz. Ayrı lisansla ham veri 90 gün, 180 gün veya bir yıl saklanabilir."
+        },
+        "related": {
+          "url": "https://www.bitdefender.com/business/support/en/77209-262793-gravityzone-business-security-enterprise.html",
+          "locator": "Live Search"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone On-premises console and an eligible EDR edition; end-to-end disconnected operation not established.",
+        "tr": "GravityZone On-premises konsolu ve uygun bir EDR paketi; uçtan uca bağlantısız çalışma doğrulanmadı."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77212-1460237-security-features.html",
+        "locator": "Standard features / On-premises product editions",
+        "note": {
+          "en": "The vendor lists EDR features in its on-premises console. That edition matrix does not establish that historical hunting, activation, updates, and optional features all operate without external connectivity.",
+          "tr": "Üretici, yerel konsolunda EDR özelliklerini listeliyor. Paket matrisi geçmiş avcılığın, aktivasyonun, güncellemelerin ve isteğe bağlı özelliklerin tümünün dış bağlantı olmadan çalıştığını kanıtlamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone endpoint incidents with EDR event collection enabled; event availability depends on the license.",
+        "tr": "EDR olayı toplama etkin olan GravityZone uç nokta olayları; olayların görünürlüğü lisansa bağlıdır."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77209-151142-investigating-incidents.html",
+        "locator": "Investigating an endpoint incident / Events",
+        "note": {
+          "en": "The incident Events view shows the sequence of correlated detections; individual details include process activity and affected files. That timeline is not a guarantee of historical raw-event retention.",
+          "tr": "Olayın Events görünümü ilişkili tespitlerin sırasını gösterir; ayrıntılarda süreç etkinliği ve etkilenen dosyalar yer alır. Bu zaman çizelgesi ham olayların saklandığını göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone Control Center response for a supported, managed endpoint.",
+        "tr": "Desteklenen, yönetilen uç noktalar için GravityZone Control Center müdahalesi."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77211-151142-investigating-incidents.html",
+        "locator": "Incident response actions / Isolate",
+        "note": {
+          "en": "An analyst can isolate a device while allowing it to communicate with GravityZone. This is a manual response action, not evidence of automatic cross-product attack disruption.",
+          "tr": "Analist, cihazın GravityZone ile bağlantısını koruyarak cihazı ağdan yalıtabilir. Bu elle uygulanan bir eylemdir; ürünler arası otomatik saldırı engelleme kanıtı değildir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone on supported Windows, Linux, or macOS; qualifying EDR/XDR and Remote Shell add-on, or a listed managed service.",
+        "tr": "Desteklenen Windows, Linux veya macOS cihazları; uygun EDR/XDR ile Remote Shell eklentisi ya da belgede listelenen yönetilen hizmet."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77209-111689-remote-shell.html",
+        "locator": "Remote shell / Prerequisites",
+        "note": {
+          "en": "The interactive shell is documented, but a base EDR or XDR license alone is not sufficient. The vendor also distinguishes Remote Connection from the licensed Remote Shell.",
+          "tr": "Etkileşimli kabuk belgeleniyor; tek başına temel EDR veya XDR lisansı yeterli değil. Üretici ayrıca Remote Connection ile lisanslı Remote Shell’i ayırıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone organization incidents; scope depends on configured sensors and their entitlements.",
+        "tr": "GravityZone kuruluş olayları; kapsam yapılandırılan sensörlere ve bunların lisanslarına bağlıdır."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77211-89881-control-center-at-a-glance.html",
+        "locator": "Incidents / Organization incidents",
+        "note": {
+          "en": "GravityZone groups related signals across entities and sources into organization incidents. Coverage of identity or other sources depends on the sensors in use; an endpoint incident alone does not establish XDR correlation.",
+          "tr": "GravityZone, farklı varlık ve kaynaklardaki ilişkili sinyalleri kuruluş olayında toplar. Kimlik ve diğer kaynakların kapsamı kullanılan sensörlere bağlıdır; uç nokta olayı tek başına XDR korelasyonunu kanıtlamaz."
+        },
+        "related": {
+          "url": "https://www.bitdefender.com/business/support/en/77211-429724-extended-detection-and-response--xdr-.html",
+          "locator": "XDR sensor licenses"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts for multiple Microsoft Defender products",
+        "note": {
+          "tr": "Microsoft, Office 365 uyarılarının uygun Defender bileşenleriyle aynı olayda ilişkilendirilmesini belgeliyor.",
+          "en": "Microsoft documents correlating Office 365 alerts with signals from applicable Defender components in the same incident."
+        }
+      }
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "featureId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "GravityZone Ransomware Mitigation on supported Windows endpoints or servers; Automatic recovery selected.",
+        "tr": "Desteklenen Windows uç noktaları veya sunucularında GravityZone Ransomware Mitigation; otomatik kurtarma seçili olmalı."
+      },
+      "vendor": {
+        "url": "https://www.bitdefender.com/business/support/en/77211-533523-ransomware-prevention-and-mitigation.html",
+        "locator": "Prerequisites / Local Ransomware Mitigation / Recovery types",
+        "note": {
+          "en": "Automatic recovery is documented for files backed up by the mitigation module after a detection. It is not full-system rollback or a substitute for backups.",
+          "tr": "Tespitten sonra modülün yedeklediği dosyalar için otomatik kurtarma belgeleniyor. Bu, tam sistem geri alma veya yedeklerin yerini tutan bir çözüm değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview",
+        "locator": "Controlled folder access overview",
+        "note": {
+          "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
+          "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
+        }
+      }
+    },
+    {
       "productId": "checkpoint-harmony-endpoint",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",
@@ -964,6 +1154,192 @@
         "note": {
           "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
           "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF On-prem Console and its EDR Private Cloud Event Processing Node.",
+        "tr": "Trellix EDRF On-prem Console ve EDR Private Cloud Event Processing Node."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/historical-search",
+        "locator": "Historical Search / Query historical events using OCSF",
+        "note": {
+          "en": "Analysts can query indexed endpoint and operating system events by time and OCSF fields on the local data store. This is a local search surface, not Defender KQL or a claim of equal data coverage.",
+          "tr": "Analistler, yerel depoda indekslenen uç nokta ve işletim sistemi olaylarını zamana ve OCSF alanlarına göre sorgulayabilir. Bu yerel arama, Defender KQL veya eşdeğer veri kapsamı anlamına gelmez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDR with Forensics (EDRF) On-prem deployment, not classic EDR with an ePO On-prem console bridged to EDR Cloud.",
+        "tr": "Trellix EDR with Forensics (EDRF) On-prem dağıtımı; ePO On-prem konsolunu EDR Cloud’a bağlayan klasik EDR dağıtımı değil."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/edrf-on-prem-overview",
+        "locator": "EDRF On-prem overview / Local investigation infrastructure",
+        "note": {
+          "en": "Trellix explicitly documents cloud-independent endpoint visibility and investigation for air-gapped environments in the EDRF On-prem architecture. A local ePO console alone is not proof of this architecture or entitlement.",
+          "tr": "Trellix, EDRF On-prem mimarisinde ağdan yalıtılmış ortamlar için buluttan bağımsız uç nokta görünürlüğü ve incelemeyi açıkça belgeliyor. Yerel ePO konsolu tek başına bu mimariyi veya lisans hakkını kanıtlamaz."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/docs/edrf-on-prem-system-requirements",
+          "locator": "Trellix EDR with Forensics On-Prem add-on package"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.automated_investigation_air",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF guided investigation; analyst approval and automatic remediation are not inferred.",
+        "tr": "Trellix EDRF rehberli inceleme; analist onayı ve otomatik müdahale davranışı varsayılmadı."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/respond-to-threats",
+        "locator": "Trellix EDRF guided investigation",
+        "note": {
+          "en": "The guide describes automatic evidence gathering, summaries, and visualization as an investigation evolves. It does not establish the same automatic remediation and approval model as Defender AIR.",
+          "tr": "Kılavuz, inceleme ilerledikçe otomatik kanıt toplama, özetleme ve görselleştirme özelliklerini açıklıyor. Defender AIR ile aynı otomatik düzeltme ve onay modelini doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/automated-investigations",
+        "locator": "Automated investigation and remediation overview",
+        "note": {
+          "en": "Microsoft says that since September 1, 2026, AIR no longer runs as a separate investigation or starts manually; detection and response capabilities run automatically in the default Defender antivirus stack.",
+          "tr": "Microsoft’a göre 1 Eylül 2026’dan beri AIR ayrı bir inceleme olarak çalışmıyor veya elle başlatılmıyor; tespit ve müdahale varsayılan Defender antivirüs bileşenlerinde otomatik çalışıyor."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF investigation with Trellix Wise; scope reflects the described Knowledge Graph.",
+        "tr": "Trellix Wise ile Trellix EDRF incelemesi; kapsam belgelenen Knowledge Graph görünümüyle sınırlı."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/v1/docs/investigation-use-case",
+        "locator": "Investigation use case / Knowledge Graph",
+        "note": {
+          "en": "The documented graph shows the order of events and processes in a threat investigation. It is not evidence of identical timelines across cloud and local editions.",
+          "tr": "Belgelenen grafik, tehdit incelemesindeki olay ve süreçlerin sırasını gösteriyor. Bulut ve yerel sürümlerde aynı zaman çizelgesinin sunulduğu doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF On-prem Console with a supported sensor and endpoint.",
+        "tr": "Desteklenen sensör ve uç nokta ile Trellix EDRF On-prem Console."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/investigate-and-remediate-threats-in-real-time-with-live-and-response",
+        "locator": "Remediate threats with Response / Quarantine Device",
+        "note": {
+          "en": "An analyst can request isolation with the EDRF sensor while retaining management connectivity to ePO and the EDRF console. This does not establish automated disruption of an incident.",
+          "tr": "Analist, ePO ve EDRF konsoluyla yönetim bağlantısını koruyarak EDRF sensörü üzerinden cihazı yalıtabilir. Bu eylem olayın otomatik olarak durdurulduğunu göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF Client on Windows Server models listed in the 2026 compatibility matrix.",
+        "tr": "2026 uyumluluk matrisinde listelenen Windows Server sürümlerinde Trellix EDRF istemcisi."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/compatibility-results-for-windows-operating-systems",
+        "locator": "Microsoft operating systems / EDRF Client",
+        "note": {
+          "en": "Trellix lists Windows Server 2016, 2019, 2022, and 2025 with the tested EDRF Client versions. This comparison does not extend that result to Linux versions or containers.",
+          "tr": "Trellix, test edilen EDRF istemci sürümleriyle Windows Server 2016, 2019, 2022 ve 2025’i listeliyor. Bu sonuç Linux sürümlerine veya konteynerlere genellenmedi."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Onboard Windows servers",
+        "note": {
+          "tr": "Microsoft, Windows Server için ayrı ekleme ve lisans gereksinimlerini belgeliyor. Windows rehberi, Linux’ta aynı EDR işlevlerinin bulunduğunu göstermez.",
+          "en": "Microsoft documents separate Windows Server onboarding and licensing requirements. The Windows guide does not establish identical EDR coverage on Linux."
+        }
+      }
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.workstation_edr",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix EDRF Client versions in the 2026 compatibility matrix for listed Windows 10 and 11 builds.",
+        "tr": "2026 uyumluluk matrisinde listelenen Windows 10 ve 11 yapıları için belirtilen Trellix EDRF istemci sürümleri."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/docs/compatibility-results-for-windows-operating-systems",
+        "locator": "Microsoft operating systems / EDRF Client",
+        "note": {
+          "en": "The compatibility matrix lists specific Windows 10 and 11 builds with tested EDRF Client versions. It does not demonstrate equivalent coverage for other platforms.",
+          "tr": "Uyumluluk matrisi, ilgili EDRF istemci sürümleriyle belirli Windows 10 ve 11 yapılarını listeliyor. Diğer platformlarda aynı kapsamı göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint#defender-for-endpoint-capabilities",
+        "locator": "Supported capabilities by operating system",
+        "note": {
+          "tr": "Defender for Endpoint, Windows, macOS ve Linux yeteneklerini platforma göre listeliyor; işletim sistemleri aynı işlevleri sunmayabilir.",
+          "en": "Defender for Endpoint lists Windows, macOS and Linux capabilities by platform; capabilities can differ across operating systems."
         }
       }
     },
