@@ -77,3 +77,11 @@ test("Palo Alto Networks catalog alias still requires its own registered publish
   assert.deepEqual(check("https://cortex-docs.paloaltonetworks.com/cortex-xdr/example"), []);
   assert.match(check("https://docs.example.org/not-palo").join(), /vendor citation/);
 });
+
+test("TrendAI brand alias cannot use a competing publisher’s host", () => {
+  const map = new Map([["example", { vendor: "Trend Micro (TrendAI)" }]]);
+  const registered = [...policy, { vendorSlug: "trendmicro", allowedHosts: ["docs.trendmicro.com"], robotsTxtAllowed: true, tosReviewed: true }];
+  const check = url => reviewIssues({ schemaVersion: 1, records: [{ ...row, vendor: { ...row.vendor, url } }] }, map, keys, registered);
+  assert.deepEqual(check("https://docs.trendmicro.com/en-us/example"), []);
+  assert.match(check("https://docs.example.org/not-trend").join(), /vendor citation/);
+});
