@@ -46,8 +46,11 @@ export function reviewIssues(data, productsById, featureKeys, policies) {
       const u = new URL(raw);
       if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
       const canonical = new URL(u); canonical.hash = "";
+      // Editorial citations only: AvePoint's first-party guides, not a crawler or registry grant.
+      const avePointDocs = canonicalPublisher(slug) === "avepoint" && u.hostname === "learn.avepoint.com" && !u.search &&
+        /^\/(m365|iaas-paas)\/[a-z0-9/-]+\.html$/.test(u.pathname);
       return policies.some(p => canonicalPublisher(p.vendorSlug) === canonicalPublisher(slug) && p.robotsTxtAllowed && p.tosReviewed &&
-        (p.allowedHosts?.includes(u.hostname) || p.allowedUrls?.includes(u.href) || p.allowedUrls?.includes(canonical.href)));
+        (avePointDocs || p.allowedHosts?.includes(u.hostname) || p.allowedUrls?.includes(u.href) || p.allowedUrls?.includes(canonical.href)));
     } catch { return false; }
   }
   if (data.schemaVersion !== 1 || !Array.isArray(data.records)) return ["Invalid editorial file schema"];
