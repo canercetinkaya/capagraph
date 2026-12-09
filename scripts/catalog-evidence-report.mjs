@@ -32,16 +32,17 @@ const order = (lhs, rhs) => lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
 
 export function reviewIssues(data, productsById, featureKeys, policies) {
   const errors = [];
-  const seen = new Set(), validDecisions = new Set(["documented", "partial", "explicitly_unsupported"]);
+  const seen = new Set(), validDecisions = new Set(["documented", "partial", "explicitly_unsupported", "unverified_after_review"]);
   const isText = (x) => typeof x === "string" && x.trim().length > 0;
   const bilingual = (x) => x && isText(x.tr) && isText(x.en);
   const date = (x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) && Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x);
+  const canonicalPublisher = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
   function allowedSource(raw, slug) {
     try {
       const u = new URL(raw);
       if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
       const canonical = new URL(u); canonical.hash = "";
-      return policies.some(p => p.vendorSlug === slug && p.robotsTxtAllowed && p.tosReviewed &&
+      return policies.some(p => canonicalPublisher(p.vendorSlug) === canonicalPublisher(slug) && p.robotsTxtAllowed && p.tosReviewed &&
         (p.allowedHosts?.includes(u.hostname) || p.allowedUrls?.includes(u.href) || p.allowedUrls?.includes(canonical.href)));
     } catch { return false; }
   }
@@ -59,6 +60,8 @@ export function reviewIssues(data, productsById, featureKeys, policies) {
     if (!date(entry.reviewedOn) || !bilingual(entry.scope)) errors.push(`${key}: review date or bilingual scope missing`);
     if (!isText(entry.vendor?.locator) || !bilingual(entry.vendor?.note) ||
         !allowedSource(entry.vendor?.url, product?.vendor?.toLowerCase())) errors.push(`${key}: invalid or incomplete vendor citation`);
+    if (entry.vendor?.related && (!isText(entry.vendor.related.locator) ||
+        !allowedSource(entry.vendor.related.url, product?.vendor?.toLowerCase()))) errors.push(`${key}: invalid related vendor citation`);
     if (entry.microsoft?.status === "unverified") {
       if (!bilingual(entry.microsoft.reason) || entry.microsoft.url) errors.push(`${key}: unverified Microsoft mapping needs a reason, not a purported proof URL`);
     } else if (!isText(entry.microsoft?.locator) || !bilingual(entry.microsoft?.note) ||
@@ -82,14 +85,14 @@ function inventory() {
   if (products.size !== COMPETITOR_PRODUCTS.length || unique.size !== ALL_SUB_FEATURES.length || unique.has(undefined) || unique.has(""))
     errors.push("Duplicate product/ontology or missing ontology key");
   if (getAllComparisonSlugs().length !== products.size) errors.push("Comparison route count mismatch");
-  const totals = { rows: 0, editorial: 0, awaitingEditorial: 0, legacyUnverified: 0, legacyNegative: 0 };
+  const totals = { rows: 0, editorial: 0, awaitingEditorial: 0, legacyUnverified: 0, legacyNegative: 0, reviewedUnverified: 0 };
   const rows = [];
   for (const p of [...products.values()].sort((a, b) => order(a.id, b.id))) {
     const scoped = getScopedCatalogFeatures(p.id).sort((a,b) => order(a.ontologyId,b.ontologyId));
     if (!scope[p.id] || !scoped.length) errors.push(`${p.id}: empty or missing configured scope`);
     const comparisonScope = new Set(getComparisonScope(p).subFeatures.map(f => f.ontologyId));
     if (comparisonScope.size !== scoped.length || scoped.some(f => !comparisonScope.has(f.ontologyId))) errors.push(`${p.id}: comparison scope differs from catalog`);
-    const c = categories[p.category] ??= { rows: 0, editorial: 0, awaitingEditorial: 0, legacyUnverified: 0, legacyNegative: 0 };
+    const c = categories[p.category] ??= { rows: 0, editorial: 0, awaitingEditorial: 0, legacyUnverified: 0, legacyNegative: 0, reviewedUnverified: 0 };
     for (const f of scoped) {
       const key = catalogEvidenceKey(p.id, f.ontologyId);
       if (keys.has(key)) errors.push(`Duplicate product/feature: ${key}`);
@@ -97,19 +100,20 @@ function inventory() {
       const review = getCatalogEditorialEvidence(p.id, f.ontologyId);
       const ledger = getProductFeatureEvidence(p.id, f.ontologyId);
       const sourceState = getProductSourceStatus(p.id);
-      const reason = review ? "" : ledger.fact?.supportLevel === "related" ? "related_only"
+      const reason = review?.decision === "unverified_after_review" ? "official_sources_reviewed_no_exact_decision" : review ? "" : ledger.fact?.supportLevel === "related" ? "related_only"
         : ledger.level !== "unverified" ? "legacy_candidate_needs_editorial_review"
         : sourceState?.isPublisherRestricted ? "publisher_restriction_reported" : "no_exact_editorial_evidence";
       rows.push({
         productId: p.id, featureId: f.ontologyId, category: p.category, featureTr: f.name.tr, featureEn: f.name.en,
         publicationStatus: review?.decision ?? "unverified", reason,
         scopeTr: review?.scope.tr ?? "", scopeEn: review?.scope.en ?? "",
-        reviewedOn: review?.reviewedOn ?? "", vendorCitation: review?.vendor.url ?? "",
+        reviewedOn: review?.reviewedOn ?? "", vendorCitation: review?.vendor.url ?? "", relatedVendorReference: review?.vendor.related?.url ?? "",
         microsoftCitation: review?.microsoft.url ?? "", microsoftReferenceOnly: f.microsoftDocUrl,
         legacyMatrixStatus: ledger.level, legacyVendorCandidate: ledger.fact?.officialSourceUrl ?? "",
       });
       for (const bucket of [totals,c]) {
         bucket.rows++; bucket[review ? "editorial" : "awaitingEditorial"]++;
+        if (review?.decision === "unverified_after_review") bucket.reviewedUnverified++;
         if (ledger.level === "unverified") bucket.legacyUnverified++;
         if (ledger.level === "none") bucket.legacyNegative++;
       }
