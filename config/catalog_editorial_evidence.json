@@ -782,6 +782,348 @@
       }
     },
     {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Etkin Sophos EDR, XDR veya MDR. Veri kaynağı ve ürün lisansı sorgu kapsamını değiştirir.",
+        "en": "Active Sophos EDR, XDR or MDR. Data source and product entitlement affect query scope."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/threatanalysiscenter/LiveDiscover/index.html",
+        "locator": "Live Discover prerequisites and query types",
+        "note": {
+          "tr": "Live Discover, bağlı uç noktaları veya daha önce Data Lake’e yüklenen veriyi sorgular. Sophos Email verisini Data Lake’te sorgulamak için XDR veya MDR gerekir.",
+          "en": "Live Discover queries connected endpoints or previously uploaded Data Lake data. Querying Sophos Email data in the Data Lake requires XDR or MDR."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender gelişmiş avcılık ham Defender verisinde varsayılan olarak 30 güne kadar sorgu sunar. Uygun ISOC lisansında desteklenen veriler için süre 90 güne kadar çıkabilir.",
+          "en": "Defender advanced hunting queries up to 30 days of raw Defender data by default, or up to 90 days of supported data under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.automated_investigation_air",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Sophos tehdit grafiği ve uygun lisans; müdahale otomasyonu ayrı değerlendirilir.",
+        "en": "Sophos threat graphs and applicable license; remediation automation is evaluated separately."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/ThreatAnalysisCenter/ThreatGraphs/index.html",
+        "locator": "How threat graphs are created",
+        "note": {
+          "tr": "Sophos, ek inceleme gereken algılamalar için tehdit grafiği oluşturabiliyor. Bir grafiğin kendiliğinden oluşması, tüm olayların otomatik giderildiği anlamına gelmez.",
+          "en": "Sophos can generate threat graphs for detections that need further investigation. Automatic graph creation does not establish automatic remediation of every incident."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response",
+        "locator": "Automated investigation and response prerequisites",
+        "note": {
+          "tr": "Microsoft, uygun Defender bileşenlerinde otomatik araştırma ve müdahaleyi önkoşullarıyla belgeliyor.",
+          "en": "Microsoft documents automated investigation and response with prerequisites for eligible Defender components."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "XDR olay görünümü. Varsayılan Data Lake saklaması ve satın alınan uzatma ayrı koşullar.",
+        "en": "XDR event view. Default Data Lake retention and any purchased extension are separate."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/XDRSecOps/Events/ProcessEventLineage/index.html",
+        "locator": "Event lineage and process tree",
+        "note": {
+          "tr": "Sophos’un olay görünümü süreç ilişkilerini gösterir. Ayrı Data Lake belgesi XDR için 90, EDR için 30 güne kadar saklama belirtir; süreç ağacının altı ay boyunca erişilebilir olduğu sonucu çıkmaz.",
+          "en": "The event view shows process lineage. Separate Data Lake documentation states up to 90 days for XDR and 30 days for EDR; it does not establish six months of process-tree availability."
+        },
+        "related": {
+          "url": "https://docs.sophos.com/fusion/customer/help/en-us/index.html?contextId=LiveDiscoverDataLakeLimits",
+          "locator": "Data Lake storage limits"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Microsoft, cihaz olay zaman çizelgesini ve süreç ağacını belgeliyor. Zaman çizelgesi saklaması ilgili ilke ve çalışma alanına bağlıdır.",
+          "en": "Microsoft documents a device timeline and process tree. Timeline retention depends on the relevant policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Bilgisayar görünümü; Sophos EDR, XDR veya MDR lisansı gerekir. Otomatik sunucu izolasyonu bu satırın kapsamı değil.",
+        "en": "Computer view; Sophos EDR, XDR or MDR is required. Automatic server isolation is outside this row."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/Customer/help/en-us/PeopleAndDevices/Devices/Computers/DeviceDetailsComputers/index.html",
+        "locator": "Isolate or remove from isolation",
+        "note": {
+          "tr": "Sophos Fusion, yönetilen bilgisayar için manuel izolasyon ve izolasyonu kaldırma işlemlerini belgeliyor.",
+          "en": "Sophos Fusion documents manually isolating and releasing a managed computer."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Defender for Endpoint, yetkili kullanıcının desteklenen cihazı ağdan yalıtmasını belgeler. İşletim sistemi ve ağ koşulları uygulanır.",
+          "en": "Defender for Endpoint documents isolation of a supported device by an authorized user. Platform and network conditions apply."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "İncelenen XDR/MDR senaryosu; rol ve MFA gereksinimleri var. Bilgisayar ve sunucu için ayrı etkinleştirilir.",
+        "en": "Reviewed XDR/MDR scenario; role and MFA requirements apply. Computers and servers are enabled separately."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/ThreatAnalysisCenter/LiveResponse/index.html",
+        "locator": "Live Response prerequisites and limitations",
+        "note": {
+          "tr": "Live Response etkileşimli cihaz oturumu sunar. Oturumdan dosya kopyalanamaz; tanılama verisi için ayrı bir araç, örneğin Forensic Snapshot gerekir.",
+          "en": "Live Response provides an interactive device session. The session cannot copy files from the device; diagnostic collection requires a separate tool such as Forensic Snapshot."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview and requirements",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkilendirilmiş analist için etkileşimli Live Response oturumu ve dosya alma işlevini belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response and file retrieval for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Sophos MDR hizmet katmanı; satın alınan müdahale yetkileri ve kapsam karşılaştırılmalı.",
+        "en": "Sophos MDR service tier; compare the purchased response authorizations and coverage."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/MDR/MDRServiceTiers/MDREssentials/index.html",
+        "locator": "Sophos MDR service tiers",
+        "note": {
+          "tr": "Sophos MDR, 7/24 yönetilen tespit ve müdahale hizmeti sunar. XDR aboneliğinin tek başına yönetilen hizmeti içerdiği anlamına gelmez.",
+          "en": "Sophos MDR documents 24/7 managed detection and response. This does not make managed response part of an XDR-only subscription."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "tr": "Microsoft Defender Experts MDR, Defender uç nokta lisansından ayrı bir yönetilen hizmettir. Hizmet kapsamı için uygun Defender ürün lisansı gerekir.",
+          "en": "Microsoft Defender Experts MDR is a separate managed service from the Defender endpoint license. Its service coverage requires eligible Defender products."
+        }
+      }
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "featureId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "CryptoGuard’ın tespit ettiği olay ve etkilenen dosyalar; tüm işletim sistemi veya VSS geri yüklemesi değil.",
+        "en": "CryptoGuard-detected event and affected files; not a full operating-system or VSS restoration claim."
+      },
+      "vendor": {
+        "url": "https://www.sophos.com/en-gb/blog/sophos-endpoint-industry-leading-protection-against-remote-ransomware-attacks",
+        "locator": "CryptoGuard and included subscriptions",
+        "note": {
+          "tr": "Sophos, CryptoGuard’ın tespit ettiği şifrelemeyi engelleyip etkilenen dosyaları geri alabildiğini ve Intercept X Advanced, XDR ve MDR aboneliklerini kapsadığını belgeliyor.",
+          "en": "Sophos documents CryptoGuard blocking detected malicious encryption and restoring affected files, with coverage in Intercept X Advanced, XDR and MDR."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview",
+        "locator": "Controlled folder access overview",
+        "note": {
+          "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
+          "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "XDR for Endpoints ve bağlı veriler; sorgu dili ve saklama Microsoft ile eşdeğer varsayılmadı.",
+        "en": "XDR for Endpoints and connected data; query language and retention are not assumed equivalent to Microsoft."
+      },
+      "vendor": {
+        "url": "https://www.trendmicro.com/content/dam/trendmicro/global/en/core/docs/datasheets/ds-xdr-for-endpoints.pdf#page=2",
+        "locator": "Search app",
+        "note": {
+          "tr": "XDR for Endpoints teknik föyü Search uygulamasında toplanan güvenlik verisine sorgu göndermeyi belgeliyor. Görünür veri, bağlı kaynaklara ve ilgili tutma süresine bağlı.",
+          "en": "The XDR for Endpoints datasheet documents querying collected security data in Search. Available data depends on connected sources and their retention."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender gelişmiş avcılık ham Defender verisinde varsayılan olarak 30 güne kadar sorgu sunar. Uygun ISOC lisansında desteklenen veriler için süre 90 güne kadar çıkabilir.",
+          "en": "Defender advanced hunting queries up to 30 days of raw Defender data by default, or up to 90 days of supported data under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Trend Cloud One Endpoint & Workload Security bağlantısı; tüm ajan ve dağıtımlara genellenmedi.",
+        "en": "Trend Cloud One Endpoint & Workload Security integration; not generalized to every agent or deployment."
+      },
+      "vendor": {
+        "url": "https://docs.trendmicro.com/en-us/documentation/article/trend-micro-cloud-one-workload-security-network-isolation",
+        "locator": "Network isolation prerequisites",
+        "note": {
+          "tr": "Workload Security rehberi, etkinlik izlemesi ve XDR bağlantısı olan uygun ajanlar için Vision One üzerinden ağ izolasyonunu belgeliyor.",
+          "en": "The Workload Security guide documents Vision One network isolation for eligible agents with Activity Monitoring and XDR connectivity."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Defender for Endpoint, yetkili kullanıcının desteklenen cihazı ağdan yalıtmasını belgeler. İşletim sistemi ve ağ koşulları uygulanır.",
+          "en": "Defender for Endpoint documents isolation of a supported device by an authorized user. Platform and network conditions apply."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Workload Security entegrasyonu: Windows/Linux 20.0.0-2009+, macOS 20.0.0-173+; diğer modlar doğrulanmadı.",
+        "en": "Workload Security integration: Windows/Linux 20.0.0-2009+, macOS 20.0.0-173+; other modes were not established."
+      },
+      "vendor": {
+        "url": "https://docs.trendmicro.com/en-us/documentation/article/trend-micro-cloud-one-workload-security-remote-shell",
+        "locator": "Remote shell requirements",
+        "note": {
+          "tr": "Workload Security rehberi XDR üzerinden etkileşimli Remote Shell oturumunu belgeliyor. Windows/Linux ve macOS için ayrı asgari ajan sürümü ve etkinlik izleme şartı var.",
+          "en": "The Workload Security guide documents interactive Remote Shell through XDR. Minimum agent versions differ for Windows/Linux and macOS, and Activity Monitoring is required."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview and requirements",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkilendirilmiş analist için etkileşimli Live Response oturumu ve dosya alma işlevini belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response and file retrieval for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Bağlı ve yetkili ürün kaynakları; bağımsız Endpoint Security paketine bütün veri kaynakları dahil sayılmadı.",
+        "en": "Connected and entitled product sources; standalone Endpoint Security is not assumed to include every data source."
+      },
+      "vendor": {
+        "url": "https://www.trendmicro.com/content/dam/trendmicro/global/en/core/docs/datasheets/ds-xdr-for-endpoints.pdf#page=2",
+        "locator": "Cross-vector correlation and Workbench",
+        "note": {
+          "tr": "Teknik föy Workbench’te e-posta ve uç nokta dahil bağlı güvenlik katmanlarından olayların ilişkilendirilmesini belgeliyor. Bağımsız uç nokta lisansının tüm kimlik ve e-posta kaynaklarını içerdiğini doğrulamıyor.",
+          "en": "The datasheet documents Workbench correlation across connected security layers, including email and endpoints. It does not establish that standalone endpoint licensing includes all identity and email sources."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts",
+        "note": {
+          "tr": "Microsoft, Office 365 ve uygun Defender bileşenleri arasındaki uyarıları bir olayda ilişkilendirebilir.",
+          "en": "Microsoft documents incident correlation across Office 365 and applicable Defender components."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "Server & Workload Protection ve uygun ajan; standart uç nokta paketiyle eşdeğer sayılmadı.",
+        "en": "Server & Workload Protection with an eligible agent; not treated as equivalent to the standard endpoint package."
+      },
+      "vendor": {
+        "url": "https://docs.trendmicro.com/en-us/documentation/article/trend-vision-one-protection-feature-support-platform",
+        "locator": "Server & Workload Protection and sensor platform tables",
+        "note": {
+          "tr": "Windows ve Linux için Server & Workload Protection seçenekleri belgeleniyor; Linux Standard Endpoint Protection kapsama girmiyor. Ajan ve platform şartları ayrıdır.",
+          "en": "The guide documents Server & Workload Protection options for Windows and Linux; Linux is outside Standard Endpoint Protection. Agent and platform requirements are separate."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint#defender-for-endpoint-capabilities",
+        "locator": "Supported capabilities by operating system",
+        "note": {
+          "tr": "Defender for Endpoint, Windows, macOS ve Linux yeteneklerini platforma göre listeliyor; işletim sistemleri aynı işlevleri sunmayabilir.",
+          "en": "Defender for Endpoint lists Windows, macOS and Linux capabilities by platform; capabilities can differ across operating systems."
+        }
+      }
+    },
+    {
+      "productId": "trendmicro-vision-one-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.workstation_edr",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "tr": "TrendAI Vision One Endpoint Security; Windows/macOS ajanı ve ilgili politika profili.",
+        "en": "TrendAI Vision One Endpoint Security; Windows/macOS agent and applicable policy profile."
+      },
+      "vendor": {
+        "url": "https://docs.trendmicro.com/en-us/documentation/article/trend-vision-one-protection-feature-support-platform",
+        "locator": "Feature support for policies managed by Protection Managers",
+        "note": {
+          "tr": "Windows ve macOS için Endpoint Sensor ve Standard Endpoint Protection seçenekleri listeleniyor. Uç nokta işlevleri işletim sistemi ve ilke yönetim biçimine göre değişir.",
+          "en": "The guide lists Endpoint Sensor and Standard Endpoint Protection for Windows and macOS. Endpoint features vary by platform and policy management mode."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint#defender-for-endpoint-capabilities",
+        "locator": "Supported capabilities by operating system",
+        "note": {
+          "tr": "Defender for Endpoint, Windows, macOS ve Linux yeteneklerini platforma göre listeliyor; işletim sistemleri aynı işlevleri sunmayabilir.",
+          "en": "Defender for Endpoint lists Windows, macOS and Linux capabilities by platform; capabilities can differ across operating systems."
+        }
+      }
+    },
+    {
       "productId": "veeam-m365",
       "featureId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
       "decision": "partial",
