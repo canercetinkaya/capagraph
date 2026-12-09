@@ -1123,6 +1123,446 @@
       }
     },
     {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 Threat Hunting add-on; Collectors on 5.0 or later.",
+        "tr": "FortiEDR 7.2.3 Threat Hunting eklentisi; Collector 5.0 veya sonrası."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/177933/threat-hunting",
+        "locator": "Threat Hunting / license and Collector requirements",
+        "note": {
+          "en": "Threat Hunting queries collected events under a separate entitlement. The air-gapped deployment documents a local Threat Hunting Repository if licensed; neither document establishes equivalent retention or KQL compatibility.",
+          "tr": "Threat Hunting, ayrı lisans hakkıyla toplanan olayları sorgular. Bağlantısız dağıtımda lisans varsa yerel Threat Hunting Repository belgeleniyor; bu belgeler aynı saklama süresini veya KQL uyumunu göstermiyor."
+        },
+        "related": {
+          "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/859888/setting-up-the-fortiedr-threat-hunting-repository",
+          "locator": "Prerequisites / licensed local repository"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 GA dedicated air-gapped architecture; not a generic on-premises Core.",
+        "tr": "FortiEDR 7.2.3 GA bağlantısız dağıtım mimarisi; yalnızca yerel Core kurulumu değil."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/release-notes/172759/whats-new",
+        "locator": "On-premise deployment in air-gapped environments",
+        "note": {
+          "en": "The 7.2.3 release documents air-gapped deployment with a local Central Manager and controlled offline transfer of installation files. The air-gapped manager setup disables FortiEDR Cloud Service; cloud-assisted features are not assumed.",
+          "tr": "7.2.3 sürümü yerel Central Manager ve kurulum dosyalarının kontrollü çevrimdışı aktarımıyla bağlantısız dağıtımı belgeliyor. Bu modda FortiEDR Cloud Service devre dışı; bulut destekli özellikler varsayılmadı."
+        },
+        "related": {
+          "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/867713/setting-up-a-vm-to-be-the-fortiedr-central-manager",
+          "locator": "Air-gapped Central Manager / FCS disabled"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 Forensics viewer and supported endpoint incidents.",
+        "tr": "FortiEDR 7.2.3 Forensics görünümü ve desteklenen uç nokta olayları."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/843095/forensics",
+        "locator": "Forensic Viewer / event aggregation",
+        "note": {
+          "en": "Forensics shows process flows and related activity in a graphical investigation. It is unavailable for mobile and secure-browser incidents; it is not proof of equal telemetry retention.",
+          "tr": "Forensics, süreç akışını ve ilişkili etkinlikleri grafik üzerinde gösterir. Mobil ve güvenli tarayıcı olaylarında kullanılamaz; aynı telemetri saklama kapsamını kanıtlamaz."
+        },
+        "related": {
+          "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/589132/other-options-in-the-incidents-viewer",
+          "locator": "Forensics add-on / investigation view"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 managed devices with the supported Collector and response permissions.",
+        "tr": "Desteklenen Collector ve müdahale yetkileri olan FortiEDR 7.2.3 yönetilen cihazları."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/463021/isolating-a-device",
+        "locator": "Isolating a device",
+        "note": {
+          "en": "The console documents manual isolation. The 7.2.3 guide cautions that already established sessions are not terminated; do not treat the action as a complete disconnect.",
+          "tr": "Konsolda elle izolasyon belgeleniyor. 7.2.3 kılavuzu önceden kurulmuş oturumların kesilmediğini belirtiyor; bu eylem tam bağlantı kesintisi olarak değerlendirilmemeli."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR Connect in the 7.2.3 manual; documented Windows Collector 5.2 scope.",
+        "tr": "7.2.3 kılavuzundaki FortiEDR Connect; belgelenen Windows Collector 5.2 kapsamı."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/112293/fortiedr-connect",
+        "locator": "FortiEDR Connect / Windows Collector",
+        "note": {
+          "en": "FortiEDR Connect provides a remote shell on eligible Windows endpoints. Collector installation on Linux or macOS does not establish availability of this shell there.",
+          "tr": "FortiEDR Connect uygun Windows uç noktalarında uzak kabuk sağlar. Linux veya macOS’a Collector kurulabilmesi bu kabuğun orada da kullanılabildiğini göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiGuard MDR service for FortiEDR/FortiXDR, not self-managed FortiEDR licensing.",
+        "tr": "FortiEDR/FortiXDR için FortiGuard MDR hizmeti; kendi yönettiğiniz FortiEDR lisansı değil."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/solutions/enterprise-midsize-business/mdr",
+        "locator": "FortiGuard Managed Detection and Response",
+        "note": {
+          "en": "Fortinet documents 24×7 monitoring for customers of the managed service. Base EDR deployment does not prove this service is licensed or contracted.",
+          "tr": "Fortinet, yönetilen hizmet müşterileri için 7/24 izlemeyi belgeliyor. Temel EDR dağıtımı bu hizmetin lisanslı veya sözleşmeye dahil olduğunu göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "tr": "Microsoft Defender Experts MDR, Defender uç nokta lisansından ayrı bir yönetilen hizmettir. Hizmet kapsamı için uygun Defender ürün lisansı gerekir.",
+          "en": "Microsoft Defender Experts MDR is a separate managed service from the Defender endpoint license. Its service coverage requires eligible Defender products."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiXDR with additional entitlement and supported integrations; no standalone FortiEDR parity assumed.",
+        "tr": "Ek lisanslı FortiXDR ve desteklenen entegrasyonlar; tek başına FortiEDR’da eşdeğerlik varsayılmadı."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/fortiedr.pdf",
+        "locator": "FortiEDR integrations / FortiXDR license",
+        "note": {
+          "en": "Fortinet distinguishes the supported FortiEDR integrations from FortiXDR, which adds the XDR capability with another license. A supported endpoint integration does not prove cross-source correlation in the base package.",
+          "tr": "Fortinet, FortiEDR entegrasyonlarını ek lisansla XDR yeteneği sunan FortiXDR’dan ayırıyor. Bir uç nokta entegrasyonu temel pakette kaynaklar arası korelasyonu tek başına kanıtlamaz."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+        "locator": "Incidents and alerts for multiple Microsoft Defender products",
+        "note": {
+          "tr": "Microsoft, Office 365 uyarılarının uygun Defender bileşenleriyle aynı olayda ilişkilendirilmesini belgeliyor.",
+          "en": "Microsoft documents correlating Office 365 alerts with signals from applicable Defender components in the same incident."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 Collector for listed Windows Server and supported Linux versions.",
+        "tr": "Listelenen Windows Server ve desteklenen Linux sürümleri için FortiEDR 7.2.3 Collector."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/collector-system-requirements/633631/supported-operating-systems",
+        "locator": "Windows Server / Linux platform requirements",
+        "note": {
+          "en": "The matrix includes Windows Server and Linux; kernel, distribution, and build constraints apply. A supported server operating system does not imply container-native EDR or equal response coverage.",
+          "tr": "Matriste Windows Server ve Linux yer alır; çekirdek, dağıtım ve yapı koşulları uygulanır. Sunucu işletim sistemi desteği yerel konteyner EDR veya aynı müdahale kapsamı anlamına gelmez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Onboard Windows servers",
+        "note": {
+          "tr": "Microsoft, Windows Server için ayrı ekleme ve lisans gereksinimlerini belgeliyor. Windows rehberi, Linux’ta aynı EDR işlevlerinin bulunduğunu göstermez.",
+          "en": "Microsoft documents separate Windows Server onboarding and licensing requirements. The Windows guide does not establish identical EDR coverage on Linux."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.edr_xdr_hunting.workstation_edr",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 supported Collector builds for listed desktop operating systems.",
+        "tr": "Listelenen masaüstü sistemleri için desteklenen FortiEDR 7.2.3 Collector yapıları."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/collector-system-requirements/633631/supported-operating-systems",
+        "locator": "Windows desktop / macOS / Linux requirements",
+        "note": {
+          "en": "Windows desktop, macOS, and supported Linux builds are listed for Collector installation. The documentation warns that some Collector functions are Windows-only.",
+          "tr": "Collector kurulumu için Windows masaüstü, macOS ve desteklenen Linux yapıları listeleniyor. Belge, bazı Collector işlevlerinin Windows’a özgü olduğunu belirtiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint#defender-for-endpoint-capabilities",
+        "locator": "Supported capabilities by operating system",
+        "note": {
+          "tr": "Defender for Endpoint, Windows, macOS ve Linux yeteneklerini platforma göre listeliyor; işletim sistemleri aynı işlevleri sunmayabilir.",
+          "en": "Defender for Endpoint lists Windows, macOS and Linux capabilities by platform; capabilities can differ across operating systems."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR 7.2.3 prevention and endpoint remediation documentation; automated recovery of encrypted files not established.",
+        "tr": "FortiEDR 7.2.3 önleme ve uç nokta düzeltme belgeleri; şifrelenmiş dosyaların otomatik kurtarılması doğrulanmadı."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/release-notes/172759/whats-new",
+        "locator": "Ransomware Prevention policy / File Encryptor rule",
+        "note": {
+          "en": "Fortinet documents detection or prevention improvements and related endpoint remediation. Those sources do not establish automatic restoration of encrypted user files from backup or a snapshot.",
+          "tr": "Fortinet, tespit ve önleme iyileştirmelerini ve ilgili uç nokta düzeltmelerini belgeliyor. Bu kaynaklar şifrelenmiş kullanıcı dosyalarının yedekten veya anlık görüntüden otomatik geri yüklenmesini doğrulamıyor."
+        },
+        "related": {
+          "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/288187/remediating-a-device-upon-malware-detection",
+          "locator": "Malware remediation actions"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/controlled-folder-access-overview",
+        "locator": "Controlled folder access overview",
+        "note": {
+          "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
+          "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "featureId": "endpoint_security.epp_prevention.usb_device_control_allowlist",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "FortiEDR Device Control policy on supported endpoints; USB exceptions rather than general DLP content inspection.",
+        "tr": "Desteklenen uç noktalarda FortiEDR Device Control ilkesi; genel DLP içerik denetimi değil, USB istisnaları."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/350202/device-control-exceptions",
+        "locator": "Device Control exceptions",
+        "note": {
+          "en": "USB device exceptions can be scoped by identifying device attributes. This is device control, not evidence of a policy that classifies or inspects files copied to USB.",
+          "tr": "USB cihazı istisnaları cihazı tanımlayan niteliklere göre kapsamlanabilir. Bu cihaz denetimidir; USB’ye kopyalanan dosyaları sınıflandıran veya inceleyen bir ilkenin kanıtı değildir."
+        },
+        "related": {
+          "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/571623/viewing-device-control-security-events",
+          "locator": "USB access events / available exception fields"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/device-control-overview",
+        "locator": "Device control / removable storage permissions",
+        "note": {
+          "en": "Defender for Endpoint can manage access to removable media subject to policy and platform support.",
+          "tr": "Defender for Endpoint, ilkeye ve platform desteğine bağlı olarak çıkarılabilir medyaya erişimi yönetebilir."
+        }
+      }
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Kaspersky EDR Expert 8.0 on-premises; Expert edition, not Foundations or Optimum.",
+        "tr": "Kaspersky EDR Expert 8.0 yerel; Foundations veya Optimum değil, Expert kapsamı."
+      },
+      "vendor": {
+        "url": "https://support.kaspersky.com/kedr-expert-on-premise/8.0/264300",
+        "locator": "Manually creating SQL queries / functions and operators",
+        "note": {
+          "en": "The 8.0 guide documents SQL event search with filtering and aggregation. This is not Defender KQL and does not establish equivalent retention or cross-workload coverage.",
+          "tr": "8.0 kılavuzu filtreleme ve toplulaştırmayla SQL olay aramasını belgeliyor. Bu Defender KQL değildir; aynı saklama süresini veya iş yükü kapsamını göstermez."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+        "locator": "Query data and retention",
+        "note": {
+          "tr": "Defender XDR sorgu tabanlı avcılık sunuyor. Varsayılan pencere 30 güne kadar; uygun ISOC lisansında desteklenen veriler için 90 güne kadar çıkabiliyor.",
+          "en": "Defender XDR documents query-based hunting. The default window is up to 30 days; supported data can extend to up to 90 days under eligible ISOC licensing."
+        }
+      }
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Kaspersky Next EDR Expert on-premises option; EDR Expert 8.0 deployment documentation.",
+        "tr": "Kaspersky Next EDR Expert yerel dağıtım seçeneği; EDR Expert 8.0 kurulum belgeleri."
+      },
+      "vendor": {
+        "url": "https://www.kaspersky.com/enterprise-security/endpoint-detection-response-edr",
+        "locator": "Data sovereignty / deployment FAQ",
+        "note": {
+          "en": "The Expert package describes an air-gapped on-premises console; the on-premises 8.0 guide separately documents offline installation and upgrade. Cloud feature parity and regional availability are not assumed.",
+          "tr": "Expert paketi yerel bağlantısız konsolu açıklıyor; 8.0 yerel kılavuzu çevrimdışı kurulum ve yükseltmeyi ayrı olarak belgeliyor. Bulutla aynı özellikler veya bölgesel erişim varsayılmadı."
+        },
+        "related": {
+          "url": "https://support.kaspersky.com/kedr-expert-on-premise/8.0/317596",
+          "locator": "Air-gapped deployment and upgrade"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/standard-device-connectivity-urls-commercial",
+        "locator": "Microsoft Defender for Endpoint commercial cloud connectivity",
+        "note": {
+          "tr": "Defender for Endpoint, ticari bulut hizmeti adreslerine erişim gerektiriyor. Proxy kullanmak tamamen bağlantısız yönetim anlamına gelmiyor.",
+          "en": "Defender for Endpoint requires access to its commercial cloud service endpoints. A proxy does not make management fully disconnected."
+        }
+      }
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Kaspersky EDR Expert 8.0 on-premises incident analysis; scope limited to the investigation graph.",
+        "tr": "Kaspersky EDR Expert 8.0 yerel olay incelemesi; kapsam inceleme grafiğiyle sınırlı."
+      },
+      "vendor": {
+        "url": "https://support.kaspersky.com/kedr-expert-on-premise/8.0/264307",
+        "locator": "Investigation graph / process tree",
+        "note": {
+          "en": "The guide documents an investigation graph to inspect evidence and related endpoint activity. This is not proof of the same chronological device timeline or retention across Expert deployments.",
+          "tr": "Kılavuz, kanıt ve ilişkili uç nokta etkinliğini incelemek için bir inceleme grafiğini belgeliyor. Bu, Expert dağıtımlarında aynı kronolojik cihaz zaman çizelgesini veya saklama süresini kanıtlamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Device timeline and process tree",
+        "note": {
+          "tr": "Defender for Endpoint, cihaz zaman çizelgesini ve süreç ağacını belgeliyor; veri saklama süresi ilgili ilke ve çalışma alanı ayarlarına bağlı.",
+          "en": "Defender for Endpoint documents device timelines and process trees; retention depends on the applicable policy and workspace settings."
+        }
+      }
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Kaspersky EDR Expert 8.0 on-premises; managed assets available from Kaspersky Security Center.",
+        "tr": "Kaspersky EDR Expert 8.0 yerel; Kaspersky Security Center’dan alınan yönetilen varlıklar."
+      },
+      "vendor": {
+        "url": "https://support.kaspersky.com/kedr-expert-on-premise/8.0/264315",
+        "locator": "Enabling and disabling network isolation / prerequisite",
+        "note": {
+          "en": "The guide documents manually isolating a supported device from investigation or asset views. Assets must be imported from Security Center; incident-wide automated disruption is a separate claim.",
+          "tr": "Kılavuz, desteklenen cihazın inceleme veya varlık görünümünden elle yalıtılmasını belgeliyor. Varlıklar Security Center’dan alınmalı; olay genelinde otomatik durdurma ayrı bir iddiadır."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "tr": "Microsoft, Defender for Endpoint’te cihaz izolasyonunu işletim sistemi ve yetki koşullarıyla belgeliyor.",
+          "en": "Microsoft documents Defender for Endpoint device isolation with platform and permission requirements."
+        }
+      }
+    },
+    {
+      "productId": "kaspersky-next-edr",
+      "featureId": "endpoint_security.edr_xdr_hunting.interactive_remote_shell",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Kaspersky EDR Expert 8.0 on-premises; eligible role, license and supported agent.",
+        "tr": "Kaspersky EDR Expert 8.0 yerel; uygun rol, lisans ve desteklenen ajan."
+      },
+      "vendor": {
+        "url": "https://support.kaspersky.com/kedr-expert-on-premise/8.0/315020",
+        "locator": "Investigating and responding via remote terminal / prerequisites",
+        "note": {
+          "en": "The on-premises 8.0 guide explicitly documents a real-time shell and lists Windows 10 1809+ or Windows Server 2019+ as supported asset OS versions. This does not establish the same shell on Linux or for the cloud offering.",
+          "tr": "Yerel 8.0 kılavuzu gerçek zamanlı kabuğu açıkça belgeliyor ve cihaz işletim sistemi olarak Windows 10 1809+ veya Windows Server 2019+ listeliyor. Linux’ta veya bulut paketinde aynı kabuğu doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+        "locator": "Live response overview",
+        "note": {
+          "tr": "Defender for Endpoint Plan 2, yetkili analist için etkileşimli Live Response oturumunu belgeliyor.",
+          "en": "Defender for Endpoint Plan 2 documents interactive Live Response for authorized analysts."
+        }
+      }
+    },
+    {
       "productId": "mimecast-email-sec",
       "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
       "decision": "partial",
