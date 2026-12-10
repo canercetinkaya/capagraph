@@ -35,5 +35,5 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           name: capagraph-evidence-preview
-          path: out/social-evidence/preview.json
+          path: out/social-evidence/
           retention-days: 14
