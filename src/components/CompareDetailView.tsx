@@ -84,7 +84,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
       <div className="hero-banner">
         <div className="hero-copy">
           <h1>
-            {competitor.productName} vs Microsoft 365
+            {model.decisionLead?.title[dataLocale] ?? (`${competitor.productName} vs Microsoft 365`)}
           </h1>
           <p>{competitor.summary[dataLocale]}</p>
         </div>
@@ -104,6 +104,30 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           </p>}
         </div>
       </div>
+
+      {model.decisionLead && (
+        <section className="panel" aria-labelledby="comparison-decision-lead">
+          <h2 className="panel-title" id="comparison-decision-lead">
+            {model.decisionLead.question[dataLocale]}
+          </h2>
+          <ul>
+            {model.decisionLead.points.map((point) => (
+              <li key={point.sourceUrl}>
+                {point.copy[dataLocale]}{" "}
+                <a className="doc-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {point.sourceLabel} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            {isTr ? "Resmî belgelere dayalı karşılaştırma; laboratuvar testi değildir." : "Official documentation comparison, not a lab test."}{" "}
+            <a className="doc-link" href="#catalog-feature-evidence">
+              {isTr ? "Özellikleri ve kaynakları incele" : "Inspect feature scope and sources"}
+            </a>
+          </p>
+        </section>
+      )}
 
       <div className="kpi-strip">
         <div className="kpi-box optimal">
