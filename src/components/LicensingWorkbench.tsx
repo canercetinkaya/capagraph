@@ -118,7 +118,7 @@ const MATRIX_SECTIONS: MatrixSectionGroup[] = [
   },
 ];
 
-// Explicit mapping of all 80 enterprise software competitors to the exact capability rows where users select them
+// Explicit mapping of all enterprise software competitors (Gartner MQ & Forrester Wave N-3 rolling window) to the exact capability rows where users select them
 const ROW_COMPETITOR_MAP: Record<string, string[]> = {
   "core-office-desktop-apps": [
     "google-workspace-ent",
@@ -127,6 +127,7 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "google-workspace-ent",
     "box-enterprise",
     "dropbox-enterprise",
+    "opentext-content-cloud",
   ],
   "collab-chat-meetings-webinars": [
     "slack-pro",
@@ -138,6 +139,11 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "atlassian-confluence-jira",
     "box-enterprise",
     "dropbox-enterprise",
+    "opentext-content-cloud",
+    "hyland-content-cloud",
+    "m-files-platform",
+    "wrike-work-mgmt",
+    "clickup-enterprise",
   ],
   "voice-cloud-pbx": [
     "zoom-workplace-phone",
@@ -147,6 +153,11 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "genesys-cloud-cx",
     "dialpad-connect",
     "goto-connect",
+    "vonage-business-comms",
+    "wildix-ucaas",
+    "nice-cxone",
+    "five9-intelligent-cx",
+    "talkdesk-cx-cloud",
   ],
   "bi-enterprise-analytics": [
     "tableau-cloud",
@@ -159,6 +170,21 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "asana-enterprise",
     "monday-work-os",
     "smartsheet-enterprise",
+    "aws-quicksight",
+    "databricks-ai-bi",
+    "sigma-computing-bi",
+    "automation-anywhere-360",
+    "ssc-blue-prism",
+    "outsystems-odc",
+    "mendix-lowcode",
+    "appian-platform",
+    "servicenow-now-assist",
+    "wrike-work-mgmt",
+    "clickup-enterprise",
+    "planview-adaptivework",
+    "airtable-enterprise",
+    "ironclad-clm",
+    "icertis-contract-intel",
   ],
   "backup-immutable-pitr": [
     "veeam-m365",
@@ -169,6 +195,9 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "cohesity-dataprotect-m365",
     "acronis-cyber-protect",
     "barracuda-email-protection",
+    "hornetsecurity-365",
+    "hycu-rcloud-m365",
+    "keepit-m365-backup",
   ],
   "core-intune-mdm": [
     "google-workspace-ent",
@@ -180,6 +209,11 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "tanium-aem",
     "hcl-bigfix-workspace",
     "adaptiva-onesite",
+    "absolute-secure-endpoint",
+    "soti-mobicontrol",
+    "hexnode-uem",
+    "kaseya-vsa",
+    "nable-uem",
   ],
   "uem-mdm-remote-apple": [
     "teamviewer-tensor",
@@ -194,6 +228,14 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "adaptiva-onesite",
     "omnissa-ws1",
     "citrix-daas",
+    "absolute-secure-endpoint",
+    "soti-mobicontrol",
+    "hexnode-uem",
+    "kaseya-vsa",
+    "nable-uem",
+    "nexthink-infinity",
+    "aws-workspaces",
+    "parallels-ras",
   ],
   "dlp-teams-endpoint": [
     "google-workspace-ent",
@@ -205,6 +247,7 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "netwrix-endpoint-protector",
     "safetica-dlp",
     "netskope-one-sse",
+    "cyberhaven-ddr",
   ],
   "dlp-copilot-mip-dspm": [
     "google-workspace-ent",
@@ -222,6 +265,13 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "varonis-dspm",
     "netskope-one-sse",
     "paloalto-prisma-access",
+    "bigid-dspm",
+    "thales-ciphertrust-dsp",
+    "ibm-guardium-dsp",
+    "cyberhaven-ddr",
+    "servicenow-now-assist",
+    "coveo-ai-search",
+    "opentext-content-cloud",
   ],
   "dlp-onprem-network-ocr": [
     "spirion-data-classification",
@@ -230,12 +280,18 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "symantec-dlp",
     "trellix-dlp",
     "varonis-dspm",
+    "bigid-dspm",
+    "thales-ciphertrust-dsp",
+    "ibm-guardium-dsp",
   ],
   "core-entra-sso-mfa": [
     "google-workspace-ent",
     "okta-zscaler-stack",
     "cisco-duo-umbrella",
     "ping-identity-workforce",
+    "one-identity-manager",
+    "rsa-id-plus",
+    "ibm-verify-identity",
   ],
   "sec-edr-xdr": [
     "crowdstrike-falcon",
@@ -250,6 +306,10 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "fortinet-fortiedr",
     "eset-protect-enterprise",
     "checkpoint-harmony-endpoint",
+    "broadcom-symantec-endpoint",
+    "cybereason-edr",
+    "withsecure-elements",
+    "elastic-security-xdr",
   ],
   "sec-email-phish-sandbox": [
     "trendmicro-email",
@@ -272,6 +332,8 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "retarus-email-security",
     "checkpoint-harmony-endpoint",
     "knowbe4-security-awareness",
+    "hornetsecurity-365",
+    "perception-point-email",
   ],
   "iam-ztna-sse-governance": [
     "okta-zscaler-stack",
@@ -284,6 +346,12 @@ const ROW_COMPETITOR_MAP: Record<string, string[]> = {
     "ping-identity-workforce",
     "cyberark-pam",
     "delinea-secret-server",
+    "iboss-zero-trust-sse",
+    "cato-sase-cloud",
+    "one-identity-manager",
+    "rsa-id-plus",
+    "ibm-verify-identity",
+    "keeper-pam",
   ],
 };
 

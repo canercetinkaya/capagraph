@@ -679,6 +679,303 @@
       "groups": [
         "enterprise_bi"
       ]
+    },
+    "hornetsecurity-365": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training",
+        "immutable_saas_backup"
+      ]
+    },
+    "perception-point-email": {
+      "groups": [
+        "inbound_phish_malware",
+        "email_secops_training"
+      ]
+    },
+    "broadcom-symantec-endpoint": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "cybereason-edr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "withsecure-elements": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "elastic-security-xdr": {
+      "groups": [
+        "epp_prevention",
+        "edr_xdr_hunting",
+        "vulnerability_exposure"
+      ]
+    },
+    "bigid-dspm": {
+      "groups": [
+        "information_protection_mpip",
+        "insider_risk_dspm",
+        "ai_security_compliance"
+      ]
+    },
+    "thales-ciphertrust-dsp": {
+      "groups": [
+        "information_protection_mpip",
+        "network_onprem_dlp",
+        "insider_risk_dspm"
+      ]
+    },
+    "ibm-guardium-dsp": {
+      "groups": [
+        "information_protection_mpip",
+        "network_onprem_dlp",
+        "insider_risk_dspm",
+        "ai_security_compliance"
+      ]
+    },
+    "cyberhaven-ddr": {
+      "groups": [
+        "cloud_dlp",
+        "endpoint_dlp",
+        "insider_risk_dspm",
+        "ai_security_compliance"
+      ]
+    },
+    "iboss-zero-trust-sse": {
+      "groups": [
+        "sse_ztna",
+        "cloud_dlp"
+      ]
+    },
+    "cato-sase-cloud": {
+      "groups": [
+        "sse_ztna",
+        "cloud_dlp"
+      ]
+    },
+    "one-identity-manager": {
+      "groups": [
+        "workforce_iam_ca",
+        "iga_pam"
+      ]
+    },
+    "rsa-id-plus": {
+      "groups": [
+        "workforce_iam_ca"
+      ]
+    },
+    "ibm-verify-identity": {
+      "groups": [
+        "workforce_iam_ca",
+        "iga_pam"
+      ]
+    },
+    "keeper-pam": {
+      "groups": [
+        "iga_pam"
+      ]
+    },
+    "absolute-secure-endpoint": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "vulnerability_exposure"
+      ]
+    },
+    "soti-mobicontrol": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "remote_epm_vdi"
+      ]
+    },
+    "hexnode-uem": {
+      "groups": [
+        "unified_endpoint_mgmt"
+      ]
+    },
+    "kaseya-vsa": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "remote_epm_vdi",
+        "vulnerability_exposure"
+      ]
+    },
+    "nable-uem": {
+      "groups": [
+        "unified_endpoint_mgmt",
+        "remote_epm_vdi",
+        "vulnerability_exposure"
+      ]
+    },
+    "nexthink-infinity": {
+      "groups": [
+        "unified_endpoint_mgmt"
+      ]
+    },
+    "aws-workspaces": {
+      "leaves": [
+        "persistent_cloud_pc_vdi",
+        "multisession_pooled_vdi"
+      ]
+    },
+    "parallels-ras": {
+      "leaves": [
+        "persistent_cloud_pc_vdi",
+        "multisession_pooled_vdi"
+      ]
+    },
+    "vonage-business-comms": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "wildix-ucaas": {
+      "groups": [
+        "cloud_pbx",
+        "contact_center_cc"
+      ]
+    },
+    "nice-cxone": {
+      "groups": [
+        "contact_center_cc",
+        "cloud_pbx"
+      ]
+    },
+    "five9-intelligent-cx": {
+      "groups": [
+        "contact_center_cc",
+        "cloud_pbx"
+      ]
+    },
+    "talkdesk-cx-cloud": {
+      "groups": [
+        "contact_center_cc",
+        "cloud_pbx"
+      ]
+    },
+    "aws-quicksight": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "databricks-ai-bi": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "sigma-computing-bi": {
+      "groups": [
+        "enterprise_bi"
+      ]
+    },
+    "automation-anywhere-360": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "ssc-blue-prism": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "outsystems-odc": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "mendix-lowcode": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "appian-platform": {
+      "groups": [
+        "lowcode_rpa"
+      ]
+    },
+    "servicenow-now-assist": {
+      "groups": [
+        "enterprise_ai_assistants",
+        "ai_security_compliance",
+        "lowcode_rpa"
+      ]
+    },
+    "coveo-ai-search": {
+      "groups": [
+        "enterprise_ai_assistants",
+        "ai_security_compliance"
+      ]
+    },
+    "opentext-content-cloud": {
+      "groups": [
+        "content_storage",
+        "archiving_ediscovery_audit",
+        "information_protection_mpip"
+      ]
+    },
+    "hyland-content-cloud": {
+      "groups": [
+        "content_storage",
+        "archiving_ediscovery_audit"
+      ]
+    },
+    "m-files-platform": {
+      "groups": [
+        "content_storage",
+        "archiving_ediscovery_audit"
+      ]
+    },
+    "wrike-work-mgmt": {
+      "groups": [
+        "project_work_mgmt"
+      ]
+    },
+    "clickup-enterprise": {
+      "groups": [
+        "project_work_mgmt",
+        "content_storage"
+      ]
+    },
+    "planview-adaptivework": {
+      "groups": [
+        "project_work_mgmt"
+      ]
+    },
+    "airtable-enterprise": {
+      "groups": [
+        "project_work_mgmt",
+        "lowcode_rpa"
+      ]
+    },
+    "ironclad-clm": {
+      "groups": [
+        "esignature_clm"
+      ]
+    },
+    "icertis-contract-intel": {
+      "groups": [
+        "esignature_clm"
+      ]
+    },
+    "hycu-rcloud-m365": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
+    },
+    "keepit-m365-backup": {
+      "groups": [
+        "immutable_saas_backup"
+      ]
     }
   }
 }

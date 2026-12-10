@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-10T13:00:20.821633Z",
+  "rollingWindow": "N-3 (2024-2026)",
+  "totalCatalogProducts": 147,
+  "totalVendorPolicies": 132,
+  "totalCuratedDatasheetProducts": 77,
+  "ontologyDomains": 12,
+  "ontologyNodes": 223,
+  "domains": [
+    {
+      "domain": "email_collab_security",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Email Security (2024, 2025, 2026)",
+        "Forrester Wave: Enterprise Email Security"
+      ],
+      "coveredProductCount": 22,
+      "curatedDatasheetCount": 12,
+      "products": [
+        "abnormal-email-security",
+        "barracuda-email-protection",
+        "checkpoint-harmony-email",
+        "checkpoint-harmony-endpoint",
+        "cisco-secure-email",
+        "cloudflare-email-security",
+        "darktrace-email",
+        "fortinet-fortimail",
+        "fortra-cloud-email",
+        "hornetsecurity-365",
+        "ironscales-email",
+        "knowbe4-security-awareness",
+        "libracyber-email-security",
+        "mimecast-email-sec",
+        "perception-point-email",
+        "proofpoint-core-email",
+        "retarus-email-security",
+        "rpost-rmail",
+        "sophos-email-security",
+        "sublime-email-security",
+        "trendmicro-email",
+        "varonis-interceptor-email"
+      ]
+    },
+    {
+      "domain": "endpoint_security",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Endpoint Protection Platforms (2024, 2025, 2026)",
+        "Forrester Wave: Extended Detection and Response Platforms (Q2 2024, Q2 2026)"
+      ],
+      "coveredProductCount": 23,
+      "curatedDatasheetCount": 11,
+      "products": [
+        "absolute-secure-endpoint",
+        "acronis-cyber-protect",
+        "adaptiva-onesite",
+        "bitdefender-gravityzone",
+        "broadcom-symantec-endpoint",
+        "checkpoint-harmony-endpoint",
+        "cisco-secure-endpoint",
+        "crowdstrike-falcon",
+        "cybereason-edr",
+        "elastic-security-xdr",
+        "eset-protect-enterprise",
+        "fortinet-fortiedr",
+        "hcl-bigfix-workspace",
+        "kaseya-vsa",
+        "kaspersky-next-edr",
+        "nable-uem",
+        "paloalto-cortex-xdr",
+        "sentinelone-singularity",
+        "sophos-intercept-x",
+        "tanium-aem",
+        "trellix-endpoint-edr",
+        "trendmicro-vision-one-edr",
+        "withsecure-elements"
+      ]
+    },
+    {
+      "domain": "data_security",
+      "trackedReports": [
+        "Forrester Wave: Data Security Platforms (Q1 2025)",
+        "Forrester Wave: Sensitive Data Discovery and Classification Solutions (Q2 2026)"
+      ],
+      "coveredProductCount": 19,
+      "curatedDatasheetCount": 10,
+      "products": [
+        "bigid-dspm",
+        "cato-sase-cloud",
+        "cyberhaven-ddr",
+        "cyera-dspm",
+        "digital-guardian-dlp",
+        "forcepoint-dlp",
+        "gtb-dlp",
+        "ibm-guardium-dsp",
+        "iboss-zero-trust-sse",
+        "netskope-one-sse",
+        "netwrix-endpoint-protector",
+        "opentext-content-cloud",
+        "paloalto-prisma-access",
+        "safetica-dlp",
+        "spirion-data-classification",
+        "symantec-dlp",
+        "thales-ciphertrust-dsp",
+        "trellix-dlp",
+        "varonis-dspm"
+      ]
+    },
+    {
+      "domain": "identity_zero_trust",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Access Management (2024, 2025)",
+        "Gartner Magic Quadrant for Security Service Edge (2024, 2026)",
+        "Gartner Magic Quadrant for Privileged Access Management (2024, 2025, 2026)",
+        "Forrester Wave: Workforce Identity Security Platforms (Q1 2024, Q2 2026)",
+        "Forrester Wave: Privileged Identity Management Solutions (Q3 2025)",
+        "Forrester Wave: Secure Access Service Edge Solutions (Q3 2025)"
+      ],
+      "coveredProductCount": 16,
+      "curatedDatasheetCount": 9,
+      "products": [
+        "cato-sase-cloud",
+        "cisco-duo-umbrella",
+        "cloudflare-zero-trust",
+        "cyberark-pam",
+        "delinea-secret-server",
+        "ibm-verify-identity",
+        "iboss-zero-trust-sse",
+        "keeper-pam",
+        "netskope-one-sse",
+        "okta-zscaler-stack",
+        "one-identity-manager",
+        "paloalto-prisma-access",
+        "ping-identity-workforce",
+        "rsa-id-plus",
+        "sailpoint-iga",
+        "saviynt-identity-cloud"
+      ]
+    },
+    {
+      "domain": "uem_vdi_remote",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Endpoint Management Tools (2026)",
+        "Gartner Magic Quadrant for Digital Employee Experience Management Tools (2024, 2025, 2026)",
+        "Gartner Magic Quadrant for Desktop as a Service (2024, 2025, 2026)"
+      ],
+      "coveredProductCount": 12,
+      "curatedDatasheetCount": 9,
+      "products": [
+        "absolute-secure-endpoint",
+        "adaptiva-onesite",
+        "hcl-bigfix-workspace",
+        "hexnode-uem",
+        "ivanti-neurons-uem",
+        "kaseya-vsa",
+        "manageengine-endpoint-central",
+        "nable-uem",
+        "nexthink-infinity",
+        "omnissa-ws1",
+        "soti-mobicontrol",
+        "tanium-aem"
+      ]
+    },
+    {
+      "domain": "voice_contact_center",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Unified Communications as a Service (2024, 2025, 2026)",
+        "Gartner Magic Quadrant for Contact Center as a Service (2024, 2025, 2026)",
+        "Forrester Wave: Unified-Communications-as-a-Service Platforms (Q3 2025)"
+      ],
+      "coveredProductCount": 12,
+      "curatedDatasheetCount": 8,
+      "products": [
+        "cisco-webex-suite",
+        "dialpad-connect",
+        "eight-by-eight-voice",
+        "five9-intelligent-cx",
+        "genesys-cloud-cx",
+        "goto-connect",
+        "nice-cxone",
+        "ringcentral-ex",
+        "talkdesk-cx-cloud",
+        "vonage-business-comms",
+        "wildix-ucaas",
+        "zoom-workplace-phone"
+      ]
+    },
+    {
+      "domain": "bi_lowcode_automation",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Analytics and Business Intelligence Platforms (2024, 2025, 2026)",
+        "Gartner Magic Quadrant for Enterprise Low-Code Application Platforms (2024, 2025)",
+        "Gartner Magic Quadrant for Robotic Process Automation (2025, 2026)",
+        "Forrester Wave: Business Intelligence Platforms (Q2 2025)",
+        "Forrester Wave: Digital Process Automation Software (Q3 2025)"
+      ],
+      "coveredProductCount": 15,
+      "curatedDatasheetCount": 12,
+      "products": [
+        "airtable-enterprise",
+        "appian-platform",
+        "automation-anywhere-360",
+        "aws-quicksight",
+        "databricks-ai-bi",
+        "google-looker",
+        "mendix-lowcode",
+        "outsystems-odc",
+        "qlik-sense-enterprise",
+        "servicenow-now-assist",
+        "sigma-computing-bi",
+        "ssc-blue-prism",
+        "tableau-cloud",
+        "thoughtspot-analytics",
+        "uipath-automation"
+      ]
+    },
+    {
+      "domain": "ai_agents_governance",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Enterprise AI Assistants (2026)",
+        "Gartner Magic Quadrant for Enterprise AI Search (2026)",
+        "Gartner Magic Quadrant for AI Agent Management Platforms (2026)"
+      ],
+      "coveredProductCount": 11,
+      "curatedDatasheetCount": 5,
+      "products": [
+        "anthropic-claude-ent",
+        "bigid-dspm",
+        "coveo-ai-search",
+        "cyberhaven-ddr",
+        "cyera-dspm",
+        "glean-work-ai",
+        "ibm-guardium-dsp",
+        "openai-chatgpt-ent",
+        "paloalto-prisma-access",
+        "servicenow-now-assist",
+        "varonis-dspm"
+      ]
+    },
+    {
+      "domain": "collaboration_meetings",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Document Management (2024, 2026)",
+        "Forrester Wave: Content Platforms (Q1 2025)"
+      ],
+      "coveredProductCount": 12,
+      "curatedDatasheetCount": 5,
+      "products": [
+        "atlassian-confluence-jira",
+        "box-enterprise",
+        "cisco-webex-suite",
+        "clickup-enterprise",
+        "dropbox-enterprise",
+        "hyland-content-cloud",
+        "m-files-platform",
+        "miro-enterprise",
+        "notion-enterprise",
+        "opentext-content-cloud",
+        "slack-pro",
+        "zoom-workplace-phone"
+      ]
+    },
+    {
+      "domain": "esign_docs_work_mgmt",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Collaborative Work Management (2025, 2026)",
+        "Gartner Magic Quadrant for Adaptive Project Management and Reporting (2024, 2025, 2026)",
+        "Forrester Wave: Contract Lifecycle Management Platforms (Q1 2025, Q4 2026)"
+      ],
+      "coveredProductCount": 11,
+      "curatedDatasheetCount": 7,
+      "products": [
+        "adobe-acrobat-sign",
+        "airtable-enterprise",
+        "asana-enterprise",
+        "clickup-enterprise",
+        "docusign-esign",
+        "icertis-contract-intel",
+        "ironclad-clm",
+        "monday-work-os",
+        "planview-adaptivework",
+        "smartsheet-enterprise",
+        "wrike-work-mgmt"
+      ]
+    },
+    {
+      "domain": "backup_archiving_ediscovery",
+      "trackedReports": [
+        "Gartner Magic Quadrant for Backup and Data Protection Platforms (2024, 2025, 2026)",
+        "Forrester Wave: Data Resilience Solutions (Q4 2024)"
+      ],
+      "coveredProductCount": 15,
+      "curatedDatasheetCount": 7,
+      "products": [
+        "acronis-cyber-protect",
+        "avepoint-cloud-backup",
+        "barracuda-email-protection",
+        "box-enterprise",
+        "cohesity-dataprotect-m365",
+        "commvault-cloud-m365",
+        "druva-m365-backup",
+        "hornetsecurity-365",
+        "hycu-rcloud-m365",
+        "hyland-content-cloud",
+        "keepit-m365-backup",
+        "m-files-platform",
+        "opentext-content-cloud",
+        "rubrik-m365-backup",
+        "veeam-m365"
+      ]
+    }
+  ]
+}

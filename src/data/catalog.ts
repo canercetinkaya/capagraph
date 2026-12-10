@@ -4158,6 +4158,1480 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       },
     },
   },
+  {
+    id: "hornetsecurity-365",
+    vendor: "Hornetsecurity",
+    productName: "Hornetsecurity 365 Total Protection",
+    category: "email_collab_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 4.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Microsoft 365 için gelişmiş e-posta tehdit savunması, oltalama simülasyonu, izin yönetişimi ve bulut yedekleme paketi.",
+      en: "Integrated Microsoft 365 email threat defense, security awareness training, permission governance, and cloud backup suite.",
+    },
+    partnerPitchBrief: {
+      tr: "Gelen e-posta filtreleme ve farkındalık katmanı Defender for Office 365 Plan 2 ile örtüşür; harici değişmez M365 yedekleme modülü tamamlayıcıdır.",
+      en: "Overlaps Defender for Office 365 Plan 2 on phishing defense and attack simulation while offering supplemental M365 backup.",
+    },
+    officialUrl: "https://www.hornetsecurity.com/en/services/365-total-protection/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "Microsoft 365 posta kutuları için yapay zekâ tabanlı kimlik avı engelleme, sandbox analizi ve otomatik farkındalık eğitimi sağlar.",
+          en: "Provides AI-driven phishing defense, attachment sandboxing, and automated security awareness for Microsoft 365 mailboxes.",
+        },
+        citationUrl: "https://www.hornetsecurity.com/en/services/365-total-backup/",
+      },
+    },
+  },
+  {
+    id: "perception-point-email",
+    vendor: "Perception Point",
+    productName: "Perception Point Advanced Email & Workspace Security",
+    category: "email_collab_security",
+    relationship: "replaces",
+    indicativePriceUsd: 5.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Exchange Online, Teams, OneDrive ve kurumsal tarayıcılar genelinde API tabanlı çok katmanlı BEC, kimlik avı ve dinamik zararlı yazılım önleme platformu.",
+      en: "API-native advanced email, collaboration, and browser threat prevention against BEC, phishing, and evasive malware.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E5 Security / Defender Suite kapsamındaki Defender for Office 365 Plan 2 ile e-posta ve Teams tehdit korumasında konsolidasyon adayıdır.",
+      en: "Consolidation candidate against Defender for Office 365 Plan 2 for Exchange Online and Teams threat protection.",
+    },
+    officialUrl: "https://perception-point.io/platform/advanced-email-security/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-email-phish-sandbox": {
+        level: "full",
+        architectureNote: {
+          tr: "API tabanlı satır içi BEC tespiti, özyinelemeli içerik paket açma ve yönetilen olay müdahale triyajı sunar.",
+          en: "Delivers API-native BEC detection, recursive dynamic payload analysis, and automated incident triage.",
+        },
+        citationUrl: "https://perception-point.io/platform/",
+      },
+    },
+  },
+  {
+    id: "broadcom-symantec-endpoint",
+    vendor: "Broadcom (Symantec)",
+    productName: "Symantec Endpoint Security Complete (SES)",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 6.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Saldırı yüzeyi azaltma, Active Directory tehdit savunması ve bulut/hibrit EDR yeteneklerine sahip kurumsal uç nokta koruma platformu.",
+      en: "Enterprise endpoint protection platform combining attack surface reduction, Active Directory defense, and EDR.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E5 / Defender Suite geçişlerinde Windows ve macOS uç noktalarında Defender for Endpoint P2 ile doğrudan konsolide edilerek ajan karmaşası azaltılır.",
+      en: "Prime consolidation target into native Microsoft Defender for Endpoint P2 during M365 E5 / Defender Suite renewals.",
+    },
+    officialUrl: "https://www.broadcom.com/products/cybersecurity/endpoint",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Uyarlanabilir koruma, Active Directory yanal hareket engelleme ve uç nokta tespit/müdahale (EDR) kontrolleri sağlar.",
+          en: "Provides adaptive endpoint protection, Active Directory lateral-movement defense, and enterprise EDR telemetry.",
+        },
+        citationUrl: "https://www.broadcom.com/products/cybersecurity/endpoint",
+      },
+    },
+  },
+  {
+    id: "cybereason-edr",
+    vendor: "Cybereason",
+    productName: "Cybereason Defense Platform (NGAV & EDR)",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 7.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Operasyon merkezli saldırı korelasyonu (MalOp), fidye yazılımı önleme ve davranışsal EDR/XDR sunan uç nokta güvenlik platformu.",
+      en: "Operation-centric endpoint prevention and EDR platform correlating multi-stage attacks into unified MalOp timelines.",
+    },
+    partnerPitchBrief: {
+      tr: "Defender for Endpoint P2 + Defender XDR birleşik sinyal korelasyonu ile M365 E5 yenilemelerinde tek ajana indirgenebilir.",
+      en: "Consolidates cleanly into Microsoft Defender for Endpoint P2 and unified Defender XDR incident correlation.",
+    },
+    officialUrl: "https://www.cybereason.com/platform/endpoint-detection-response-edr",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Davranışsal fidye yazılımı engelleme, MalOp saldırı zinciri korelasyonu ve uzaktan uç nokta izolasyonu sağlar.",
+          en: "Delivers behavioral anti-ransomware prevention, MalOp attack-chain correlation, and remote host isolation.",
+        },
+        citationUrl: "https://www.cybereason.com/platform/endpoint-prevention",
+      },
+    },
+  },
+  {
+    id: "withsecure-elements",
+    vendor: "WithSecure",
+    productName: "WithSecure Elements Endpoint Protection & EDR",
+    category: "endpoint_security",
+    relationship: "replaces",
+    indicativePriceUsd: 5.5,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Avrupa veri egemenliği odaklı bulut tabanlı EPP, uygulama kontrolü, zafiyet yönetimi ve EDR/XDR platformu.",
+      en: "European cloud-native endpoint protection, patch/vulnerability management, and behavioral EDR platform.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 Business Premium (Defender for Business) veya M365 E5 (Defender for Endpoint P2) ile doğrudan konsolide edilebilir.",
+      en: "Direct consolidation candidate into Defender for Business or Defender for Endpoint P2 across Windows and macOS fleets.",
+    },
+    officialUrl: "https://www.withsecure.com/en/solutions/software-and-services/elements-endpoint-detection-and-response",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Derin davranışsal analiz (DeepGuard), otomatik geri alma ve bulut tabanlı EDR olay incelemesi sunar.",
+          en: "Provides DeepGuard behavioral exploit blocking, automated rollback, and cloud-managed EDR investigation.",
+        },
+        citationUrl: "https://support.withsecure.com/userguides/withsecure.html",
+      },
+    },
+  },
+  {
+    id: "elastic-security-xdr",
+    vendor: "Elastic",
+    productName: "Elastic Security for Endpoint & XDR",
+    category: "endpoint_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 8.0,
+    overlapsM365Suite: "defender-suite",
+    summary: {
+      tr: "Açık kurallara dayalı Elastic Agent uç nokta zararlı yazılım/fidye yazılımı önleme, EDR telemetrisi ve yapay zekâ destekli XDR/SIEM analitiği.",
+      en: "Unified Elastic Agent endpoint prevention, EDR telemetry, and search-powered XDR/SIEM analytics.",
+    },
+    partnerPitchBrief: {
+      tr: "Uç nokta EPP/EDR ajanı Defender for Endpoint P2 ile konsolide edilirken, merkezi log analitiği senaryoları hibrit değerlendirilebilir.",
+      en: "Overlaps Defender for Endpoint P2 on host prevention and EDR while serving open search-based SOC analytics.",
+    },
+    officialUrl: "https://www.elastic.co/security/xdr",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "sec-edr-xdr": {
+        level: "full",
+        architectureNote: {
+          tr: "Çekirdek düzeyinde fidye yazılımı/bellek istismarı koruması ve açık tespit kurallarıyla XDR avcılığı sağlar.",
+          en: "Delivers host malware/ransomware prevention, memory exploit defense, and open-rule XDR threat hunting.",
+        },
+        citationUrl: "https://www.elastic.co/security",
+      },
+    },
+  },
+  {
+    id: "bigid-dspm",
+    vendor: "BigID",
+    productName: "BigID Data Security Posture Management (DSPM) & AI Governance",
+    category: "purview_data_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 12.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Çoklu bulut, veri gölleri, SaaS ve yapay zekâ eğitim boru hatlarında hassas veri keşfi, sınıflandırma, gizlilik ve DSPM platformu.",
+      en: "Enterprise sensitive data discovery, classification, privacy automation, and multi-cloud DSPM for data and AI.",
+    },
+    partnerPitchBrief: {
+      tr: "BigID keşif etiketlerini Microsoft Purview duyarlılık etiketleriyle eşitleyerek heterojen veri ambarları ile M365 Copilot yönetişimini köprüler.",
+      en: "Complements Microsoft Purview by syncing external multi-cloud data discovery into Purview MPIP sensitivity labels.",
+    },
+    officialUrl: "https://docs.bigid.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Çoklu bulut DSPM ve AI veri envanterinde derindir; Office/Teams içi yerel Copilot etiket zorlaması Purview gerektirir.",
+          en: "Strong multi-cloud DSPM and AI data discovery; native in-app M365 Copilot MPIP enforcement requires Purview.",
+        },
+        citationUrl: "https://docs.bigid.com/docs/overview",
+      },
+    },
+  },
+  {
+    id: "thales-ciphertrust-dsp",
+    vendor: "Thales",
+    productName: "Thales CipherTrust Data Security Platform",
+    category: "purview_data_security",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 11.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Veri keşfi/sınıflandırma, kurumsal şifreleme, tokenizasyon ve HSM tabanlı çoklu bulut anahtar yönetimi (DKE/BYOK) platformu.",
+      en: "Data discovery, classification, tokenization, and HSM-backed enterprise key management (BYOK/HYOK/DKE) platform.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E5 / Purview Suite Çift Anahtarlı Şifreleme (Double Key Encryption) için donanım HSM saklama katmanı olarak Purview'u güçlendirir.",
+      en: "Integrates with Microsoft Purview Double Key Encryption (DKE) and Customer Key for sovereign HSM key custody.",
+    },
+    officialUrl: "https://cpl.thalesgroup.com/encryption/data-discovery-and-classification",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "HSM tabanlı DKE anahtar kontrolü ve veri keşfi sağlar; M365 yerel DLP ve Copilot yönetişimi Purview ile çalışır.",
+          en: "Provides HSM-backed DKE key custody and discovery while relying on Purview for native M365 DLP and Copilot controls.",
+        },
+        citationUrl: "https://cpl.thalesgroup.com/encryption",
+      },
+    },
+  },
+  {
+    id: "ibm-guardium-dsp",
+    vendor: "IBM",
+    productName: "IBM Guardium Data Security Center (DSPM & Encryption)",
+    category: "purview_data_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 12.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Veritabanı etkinlik izleme (DAM), bulut DSPM, kuantum-güvenli kriptografi yönetimi ve yapay zekâ güvenlik yönetişimi platformu.",
+      en: "Unified data security platform spanning database activity monitoring (DAM), cloud DSPM, and AI data governance.",
+    },
+    partnerPitchBrief: {
+      tr: "Yapılandırılmış veritabanı denetiminde tamamlayıcıdır; M365 dosya, e-posta, Teams ve uç nokta DLP katmanı Purview Suite ile karşılanır.",
+      en: "Specializes in structured database auditing and multi-cloud DSPM, whereas M365 document/Teams/endpoint DLP belongs in Purview.",
+    },
+    officialUrl: "https://www.ibm.com/products/guardium-data-security-center",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-onprem-network-ocr": {
+        level: "full",
+        architectureNote: {
+          tr: "Kurumsal ilişkisel veritabanları ve hibrit veri depolarında gerçek zamanlı etkinlik izleme ve maskeleme sunar.",
+          en: "Delivers real-time database activity monitoring, auditing, and dynamic masking across hybrid data stores.",
+        },
+        citationUrl: "https://www.ibm.com/products/guardium-data-protection",
+      },
+    },
+  },
+  {
+    id: "cyberhaven-ddr",
+    vendor: "Cyberhaven",
+    productName: "Cyberhaven Data Detection & Response (DDR) & Lineage DLP",
+    category: "purview_data_security",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 11.0,
+    overlapsM365Suite: "purview-suite",
+    summary: {
+      tr: "Veri soykütüğü (data lineage) grafiği tabanlı uç nokta DLP, içeriden gelen risk tespiti ve gölge yapay zekâ (Shadow AI) veri sızıntısı önleme platformu.",
+      en: "Data-lineage-driven endpoint DLP, insider risk DDR, and Shadow AI prompt exfiltration prevention platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Tarayıcı ve uç nokta veri sızıntısı kontrolleri Purview Endpoint DLP + Insider Risk Management ile konsolidasyon açısından karşılaştırılmalıdır.",
+      en: "Overlaps Microsoft Purview Endpoint DLP, Insider Risk Management, and browser AI prompt DLP controls.",
+    },
+    officialUrl: "https://www.cyberhaven.com/product/data-loss-prevention",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-teams-endpoint": {
+        level: "full",
+        architectureNote: {
+          tr: "Uç nokta ve tarayıcılar üzerinde uçtan uca veri soykütüğü takibiyle hassas dosya ve GenAI yüklemelerini engeller.",
+          en: "Tracks end-to-end file lineage on endpoints and browsers to block unauthorized cloud and GenAI uploads.",
+        },
+        citationUrl: "https://www.cyberhaven.com/product/dspm",
+      },
+    },
+  },
+  {
+    id: "iboss-zero-trust-sse",
+    vendor: "iboss",
+    productName: "iboss Zero Trust Security Service Edge (SSE)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 10.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Konteynerize bulut ağ geçitleri üzerinden ZTNA, güvenli web ağ geçidi (SWG), CASB, tarayıcı izolasyonu ve satır içi DLP sunan SSE platformu.",
+      en: "Containerized cloud Security Service Edge delivering ZTNA, SWG, CASB, browser isolation, and inline cloud DLP.",
+    },
+    partnerPitchBrief: {
+      tr: "Özel uygulama ZTNA ve M365 trafik profili katmanları Microsoft Entra Suite (Global Secure Access) ile konsolidasyon potansiyeli taşır.",
+      en: "Overlaps Microsoft Entra Suite (Internet Access & Private Access) on ZTNA and identity-centric web filtering.",
+    },
+    officialUrl: "https://www.iboss.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Konteynerize ZTNA, SWG, CASB ve uzak tarayıcı izolasyonu ile sıfır güven ağ erişimi sağlar.",
+          en: "Provides containerized ZTNA, SWG, CASB, and remote browser isolation for hybrid workforces.",
+        },
+        citationUrl: "https://www.iboss.com/platform/",
+      },
+    },
+  },
+  {
+    id: "cato-sase-cloud",
+    vendor: "Cato Networks",
+    productName: "Cato SASE Cloud & SSE 360",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 12.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Tek geçişli bulut omurgası üzerinde SD-WAN, ZTNA, SWG, CASB/DLP ve FWaaS yeteneklerini birleştiren yakınsanmış SASE/SSE platformu.",
+      en: "Single-vendor converged SASE and SSE 360 cloud backbone unifying ZTNA, SWG, CASB/DLP, FWaaS, and SD-WAN.",
+    },
+    partnerPitchBrief: {
+      tr: "Şube SD-WAN omurgasında tamamlayıcıdır; kullanıcı bazlı ZTNA ve internet filtreleme katmanı Entra Suite ile kesişir.",
+      en: "Complements M365 on physical branch SD-WAN while overlapping Entra Suite Global Secure Access on user ZTNA and SWG.",
+    },
+    officialUrl: "https://www.catonetworks.com/sase/sse-360/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Küresel PoP omurgası üzerinde birleşik ZTNA, SWG, CASB ve satır içi ağ tehdit önleme sunar.",
+          en: "Delivers unified ZTNA, SWG, CASB, and inline threat prevention over a converged global SASE backbone.",
+        },
+        citationUrl: "https://www.catonetworks.com/sase/ztna/",
+      },
+    },
+  },
+  {
+    id: "one-identity-manager",
+    vendor: "One Identity",
+    productName: "One Identity Manager & Active Roles (IGA / IAM)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 8.5,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Hibrit Active Directory, Entra ID, SAP ve kurumsal uygulamalar genelinde kimlik yönetişimi (IGA), erişim sertifikasyonu ve ayrıcalıklı yönetim platformu.",
+      en: "Hybrid Active Directory and cloud Identity Governance and Administration (IGA), lifecycle provisioning, and access certification.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart yaşam döngüsü iş akışları ve erişim incelemeleri Entra ID Governance (Entra Suite) ile konsolide edilebilir; karmaşık on-prem AD/SAP kuralları hibrit kalabilir.",
+      en: "Routine lifecycle workflows and access reviews overlap Entra ID Governance, while deep legacy AD/SAP rules may coexist.",
+    },
+    officialUrl: "https://docs.oneidentity.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Rol tabanlı kimlik yaşam döngüsü otomasyonu, görevler ayrılığı (SoD) denetimi ve hibrit AD/M365 yönetişimi sağlar.",
+          en: "Provides role-based identity lifecycle governance, SoD policy checks, and hybrid Active Directory / M365 management.",
+        },
+        citationUrl: "https://docs.oneidentity.com/bundle/one-identity-manager_overview_9.2/page/sources/overview/m365ov.htm",
+      },
+    },
+  },
+  {
+    id: "rsa-id-plus",
+    vendor: "RSA",
+    productName: "RSA ID Plus & SecurID Workforce Access",
+    category: "identity_zero_trust",
+    relationship: "replaces",
+    indicativePriceUsd: 6.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Donanım/yazılım FIDO2 parola-sız kimlik doğrulama, donanım tokenları, risk tabanlı MFA ve hibrit kurumsal SSO erişim platformu.",
+      en: "Phishing-resistant FIDO2 passwordless authentication, hardware tokens, risk-based MFA, and hybrid workforce SSO.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5 kapsamındaki Microsoft Entra ID FIDO2 passkey, Authenticator ve Koşullu Erişim ile donanım token/MFA maliyetleri konsolide edilebilir.",
+      en: "Consolidation candidate into Microsoft Entra ID FIDO2 passkeys, phishing-resistant MFA, and Conditional Access.",
+    },
+    officialUrl: "https://www.rsa.com/products/id-plus/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-entra-sso-mfa": {
+        level: "full",
+        architectureNote: {
+          tr: "FIDO2 donanım anahtarları, SecurID tokenları ve risk tabanlı koşullu erişim politikalarıyla çok faktörlü doğrulama sunar.",
+          en: "Delivers FIDO2 hardware credentials, SecurID tokens, and risk-adaptive multi-factor workforce authentication.",
+        },
+        citationUrl: "https://www.rsa.com/products/securid/",
+      },
+    },
+  },
+  {
+    id: "ibm-verify-identity",
+    vendor: "IBM",
+    productName: "IBM Security Verify (IAM & Identity Governance)",
+    category: "identity_zero_trust",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 7.5,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Kurumsal çok faktörlü kimlik doğrulama, SSO, uyarlanabilir erişim ve hibrit kurumsal sistemler için IGA kimlik yönetişimi paketi.",
+      en: "Enterprise workforce SSO, adaptive MFA, and hybrid Identity Governance and Administration (IGA) suite.",
+    },
+    partnerPitchBrief: {
+      tr: "Bulut SSO/MFA ve erişim incelemeleri Microsoft Entra ID P1/P2 ve Entra ID Governance içine konsolide edilerek çift IdP maliyeti önlenir.",
+      en: "Workforce SSO, adaptive MFA, and access reviews consolidate into Microsoft Entra ID P2 and Entra Suite.",
+    },
+    officialUrl: "https://www.ibm.com/products/verify-identity",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-entra-sso-mfa": {
+        level: "full",
+        architectureNote: {
+          tr: "SAML/OIDC tek oturum açma, parola-sız FIDO2 doğrulama ve uyarlanabilir risk tabanlı erişim sunar.",
+          en: "Provides SAML/OIDC single sign-on, FIDO2 passwordless login, and risk-based adaptive access.",
+        },
+        citationUrl: "https://www.ibm.com/products/verify-governance",
+      },
+      "iam-ztna-sse-governance": {
+        level: "full",
+        architectureNote: {
+          tr: "Kurumsal rol madenciliği, görevler ayrılığı (SoD) ve otomatik erişim sertifikasyonu kampanyaları sağlar.",
+          en: "Delivers enterprise role lifecycle management, SoD enforcement, and automated access certifications.",
+        },
+        citationUrl: "https://www.ibm.com/products/verify-governance",
+      },
+    },
+  },
+  {
+    id: "keeper-pam",
+    vendor: "Keeper Security",
+    productName: "KeeperPAM Zero-Knowledge Privileged Access Management",
+    category: "identity_zero_trust",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 8.0,
+    overlapsM365Suite: "entra-suite",
+    summary: {
+      tr: "Sıfır bilgi (zero-knowledge) şifreli parola/sır kasası, aracısız SSH/RDP ayrıcalıklı oturum kaydı ve otomatik kimlik bilgisi rotasyonu.",
+      en: "Zero-knowledge encrypted privileged credential vault, agentless SSH/RDP session recording, and automated secret rotation.",
+    },
+    partnerPitchBrief: {
+      tr: "Entra PIM bulut yönetici rollerinde JIT sağlarken, KeeperPAM paylaşımlı sunucu/veritabanı parola kasası ve SSH/RDP oturum kaydı boşluğunu doldurur.",
+      en: "Fills non-M365 infrastructure credential vaulting, secret rotation, and SSH/RDP session recording alongside Entra PIM.",
+    },
+    officialUrl: "https://docs.keeper.io/en/keeperpam",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "iam-ztna-sse-governance": {
+        level: "partial",
+        architectureNote: {
+          tr: "Sıfır bilgi şifreli sır kasası ve ayrıcalıklı oturum izolasyonu sağlar; M365 bulut ZTNA/IGA için Entra Suite ile birlikte çalışır.",
+          en: "Provides zero-knowledge credential vaulting and session recording while pairing with Entra ID for M365 identity governance.",
+        },
+        citationUrl: "https://www.keepersecurity.com/privileged-access-management/",
+      },
+    },
+  },
+  {
+    id: "absolute-secure-endpoint",
+    vendor: "Absolute Security",
+    productName: "Absolute Secure Endpoint & Application Persistence",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 5.5,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "BIOS/firmware düzeyinde yerleşik kalıcılıkla (Persistence) silinse bile Microsoft Intune ve güvenlik ajanlarını otomatik onaran otonom uç nokta dayanıklılık platformu.",
+      en: "Firmware-embedded endpoint resilience platform delivering self-healing persistence for UEM/EDR agents, asset intelligence, and remote freeze/wipe.",
+    },
+    partnerPitchBrief: {
+      tr: "OEM BIOS seviyesinde Intune ve Defender ajanlarının devre dışı bırakılmasını önleyip kendi kendini onarmasını sağlayarak Microsoft Intune'u tamamlar.",
+      en: "Complements Microsoft Intune and Defender by enforcing firmware-level self-healing agent persistence and offline device freeze.",
+    },
+    officialUrl: "https://www.absolute.com/platform/application-persistence/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-intune-mdm": {
+        level: "partial",
+        architectureNote: {
+          tr: "BIOS düzeyinde ajan kendi kendini onarma, donanım envanteri ve uzaktan kilitleme/silme ile UEM katmanını güçlendirir.",
+          en: "Enhances UEM with firmware-embedded agent self-healing, tamper-proof telemetry, and remote device freeze/wipe.",
+        },
+        citationUrl: "https://www.absolute.com/platform/",
+      },
+    },
+  },
+  {
+    id: "soti-mobicontrol",
+    vendor: "SOTI",
+    productName: "SOTI ONE & MobiControl Enterprise Mobility / IoT UEM",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 5.0,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Endüstriyel el terminalleri, barkod okuyucular, dayanıklı (rugged) Android/Linux cihazlar, kiosklar ve saha filoları için uzmanlaşmış UEM ve uzaktan destek platformu.",
+      en: "Enterprise UEM and remote diagnostics platform purpose-built for rugged handhelds, warehouse scanners, kiosks, and frontline mobility.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart kurumsal iOS/Android/Windows yönetimi Intune içine konsolide edilirken, özel Zebra/endüstriyel IoT yazıcı ve el terminali filolarında hibrit korunabilir.",
+      en: "Knowledge-worker iOS/Android/Windows devices consolidate into Intune, while specialized rugged warehouse/IoT hardware may retain SOTI.",
+    },
+    officialUrl: "https://soti.net/products/soti-mobicontrol/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-intune-mdm": {
+        level: "full",
+        architectureNote: {
+          tr: "Android Enterprise, iOS, Windows ve Linux/endüstriyel cihazlar için kiosk kilitleme ve OTA politika dağıtımı sunar.",
+          en: "Delivers multi-OS MDM, rugged kiosk lockdown, and over-the-air package provisioning.",
+        },
+        citationUrl: "https://soti.net/mc/help/v2024.0/en/start.html",
+      },
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Canlı uzaktan ekran kontrolü ve batarya/cihaz sağlığı telemetrisi sağlar.",
+          en: "Provides live remote control diagnostics and smart battery/hardware health analytics for field fleets.",
+        },
+        citationUrl: "https://soti.net/mc/help/v2024.0/en/start.html",
+      },
+    },
+  },
+  {
+    id: "hexnode-uem",
+    vendor: "Hexnode",
+    productName: "Hexnode Unified Endpoint Management (UEM)",
+    category: "endpoint_uem_remote",
+    relationship: "replaces",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Windows, macOS, iOS, Android ve tvOS cihazlar için bulut tabanlı MDM/UEM, çoklu uygulama kiosk modu ve uyumluluk otomasyonu.",
+      en: "Cloud-based Unified Endpoint Management supporting Windows, macOS, iOS, Android, kiosk lockdown, and compliance policies.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 Business Premium veya M365 E3/E5 lisanslarında yerleşik gelen Microsoft Intune P1 ile doğrudan konsolide edilerek çift MDM maliyeti kaldırılır.",
+      en: "Direct consolidation candidate into Microsoft Intune Plan 1 already bundled in M365 Business Premium, E3, and E5.",
+    },
+    officialUrl: "https://www.hexnode.com/uem/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-intune-mdm": {
+        level: "full",
+        architectureNote: {
+          tr: "Merkezi cihaz kaydı, uygulama dağıtımı, yama politikaları ve çoklu platform kiosk yönetimi sağlar.",
+          en: "Provides zero-touch device enrollment, app deployment, OS patch policies, and multi-platform kiosk management.",
+        },
+        citationUrl: "https://www.hexnode.com/mobile-device-management/help/",
+      },
+    },
+  },
+  {
+    id: "kaseya-vsa",
+    vendor: "Kaseya",
+    productName: "Kaseya VSA 10 Autonomous RMM & Endpoint Management",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Sunucu ve iş istasyonları için uzaktan izleme/yönetim (RMM), üçüncü parti yama otomasyonu, betik çalıştırma ve uzaktan kontrol platformu.",
+      en: "Remote monitoring and management (RMM), automated OS/third-party patching, scripting orchestration, and remote control across workstations and servers.",
+    },
+    partnerPitchBrief: {
+      tr: "Son kullanıcı Windows/macOS cihaz yönetimi ve uzak yardım Microsoft Intune + Intune Suite (Remote Help / Enterprise App Management) ile konsolide edilebilir.",
+      en: "End-user PC patching, app cataloging, and remote support overlap Microsoft Intune + Intune Suite, while server RMM remains distinct.",
+    },
+    officialUrl: "https://www.kaseya.com/products/vsa/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-intune-mdm": {
+        level: "full",
+        architectureNote: {
+          tr: "Otomatik işletim sistemi ve 3. parti uygulama yaması, envanter keşfi ve politika otomasyonu sunar.",
+          en: "Delivers automated OS and third-party software patching, asset discovery, and policy automation.",
+        },
+        citationUrl: "https://help.vsa10.kaseya.com/help/Content/0-Home/Home.htm",
+      },
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Tek tıkla uzaktan masaüstü kontrolü ve arka plan sorun giderme araçları içerir.",
+          en: "Includes live remote desktop control and background PowerShell/terminal remediation without interrupting users.",
+        },
+        citationUrl: "https://help.vsa10.kaseya.com/help/Content/0-Home/Home.htm",
+      },
+    },
+  },
+  {
+    id: "nable-uem",
+    vendor: "N-able",
+    productName: "N-able N-central & N-sight Unified Endpoint Management",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 4.5,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Dağıtık BT ekipleri ve kurumsal ortamlar için birleşik RMM, yama yönetimi, Microsoft Intune entegrasyonu ve hızlı uzaktan destek platformu.",
+      en: "Unified RMM, automated patch management, remote access, and multi-tenant endpoint automation platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Kullanıcı bilgisayarlarında Intune P1 + Intune Suite ile büyük ölçüde örtüşür; sunucu ve ağ cihazı izleme katmanında tamamlayıcıdır.",
+      en: "Overlaps Microsoft Intune and Intune Suite on workstation management and remote help while extending RMM to servers and network gear.",
+    },
+    officialUrl: "https://www.n-able.com/products/n-sight-rmm",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "core-intune-mdm": {
+        level: "full",
+        architectureNote: {
+          tr: "Merkezi yama otomasyonu, betik tabanlı yapılandırma ve Intune eş-yönetim görünürlüğü sağlar.",
+          en: "Provides centralized patch automation, scripted configuration drift remediation, and endpoint monitoring.",
+        },
+        citationUrl: "https://www.n-able.com/products/n-central-rmm",
+      },
+    },
+  },
+  {
+    id: "nexthink-infinity",
+    vendor: "Nexthink",
+    productName: "Nexthink Infinity Digital Employee Experience (DEX)",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 6.0,
+    overlapsM365Suite: "intune-suite",
+    summary: {
+      tr: "Gerçek zamanlı uç nokta/uygulama performans telemetrisi, çalışan memnuniyet analizi ve kendi kendini iyileştiren (self-healing) DEX otomasyon platformu.",
+      en: "Digital Employee Experience (DEX) platform combining real-time endpoint/app experience telemetry, sentiment campaigns, and automated remediation.",
+    },
+    partnerPitchBrief: {
+      tr: "Temel önyükleme/uygulama sağlığı analitiğinde Intune Suite (Advanced Analytics) ile kesişir; derin SaaS/ağ DEX ve çalışan geri bildiriminde Intune'u zenginleştirir.",
+      en: "Overlaps Intune Advanced Analytics on baseline device health while adding deep cross-SaaS DEX diagnostics and employee sentiment workflows.",
+    },
+    officialUrl: "https://www.nexthink.com/platform",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Gerçek zamanlı dijital çalışan deneyimi (DEX) puanlaması ve otomatik sorun giderme akışları sunar; MDM kaydı için Intune ile birlikte çalışır.",
+          en: "Delivers real-time DEX scoring and automated endpoint self-healing alongside Microsoft Intune MDM.",
+        },
+        citationUrl: "https://docs.nexthink.com/",
+      },
+    },
+  },
+  {
+    id: "aws-workspaces",
+    vendor: "Amazon Web Services",
+    productName: "Amazon WorkSpaces Family (Cloud DaaS & VDI)",
+    category: "endpoint_uem_remote",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 35.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Kalıcı (WorkSpaces Personal) ve havuzlanmış (WorkSpaces Pools) sanal masaüstleri ile güvenli tarayıcı akışı sunan AWS bulut DaaS platformu.",
+      en: "Managed cloud Desktop-as-a-Service (DaaS) offering persistent virtual desktops and non-persistent pooled sessions on AWS.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5 paylaşımlı bilgisayar aktivasyonu ve Windows 365 / Azure Virtual Desktop mimarileriyle bulut VDI katmanında doğrudan karşılaştırılır.",
+      en: "Competes with Windows 365 Cloud PC and Azure Virtual Desktop while requiring eligible M365 Shared Computer Activation licensing rules.",
+    },
+    officialUrl: "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Kalıcı ve havuzlanmış bulut masaüstü (DaaS) akışı sağlar; Microsoft 365 Apps ve Intune politikaları sanal masaüstü içinde uygulanır.",
+          en: "Provides persistent and pooled cloud virtual desktops where M365 Apps and Intune policies run inside the guest OS.",
+        },
+        citationUrl: "https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-pools.html",
+      },
+    },
+  },
+  {
+    id: "parallels-ras",
+    vendor: "Parallels",
+    productName: "Parallels RAS & DaaS (Virtual Apps & Desktops)",
+    category: "endpoint_uem_remote",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 15.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Azure Virtual Desktop, şirket içi hipervizörler ve hibrit bulut üzerinde sanal uygulama yayınlama ve çoklu oturum VDI/DaaS orkestrasyon platformu.",
+      en: "Hybrid application publishing and VDI/DaaS delivery platform integrating natively with Azure Virtual Desktop and on-prem hypervisors.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5 Windows Enterprise çoklu oturum hakları ve Azure Virtual Desktop üzerinde hibrit VDI yönetimini sadeleştirir.",
+      en: "Integrates directly with Azure Virtual Desktop and M365 E3/E5 multi-session Windows rights for hybrid VDI delivery.",
+    },
+    officialUrl: "https://www.parallels.com/products/ras/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "uem-mdm-remote-apple": {
+        level: "partial",
+        architectureNote: {
+          tr: "Çoklu oturum sanal masaüstü ve uygulama yayınlama orkestrasyonu sunar; MDM/UEM katmanı Intune ile yönetilir.",
+          en: "Delivers multi-session virtual desktop and application streaming while pairing with Intune for endpoint compliance.",
+        },
+        citationUrl: "https://www.parallels.com/products/ras/remote-application-server/",
+      },
+    },
+  },
+  {
+    id: "vonage-business-comms",
+    vendor: "Vonage (Ericsson)",
+    productName: "Vonage Business Communications & Contact Center",
+    category: "voice_telephony",
+    relationship: "replaces",
+    indicativePriceUsd: 19.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Küresel bulut santral (UCaaS), Microsoft Teams ses entegrasyonu, programlanabilir iletişim API'leri ve bulut çağrı merkezi platformu.",
+      en: "Cloud PBX telephony, Microsoft Teams voice connector, programmable communications, and integrated cloud contact center.",
+    },
+    partnerPitchBrief: {
+      tr: "Kurum içi kurumsal telefon (PSTN/PBX) koltukları M365 E5 içindeki Microsoft Teams Phone Standard ile konsolide edilerek ayrı UCaaS faturası düşürülebilir.",
+      en: "Internal workforce telephony consolidates into Microsoft Teams Phone bundled in M365 E5, with optional Operator Connect/Direct Routing.",
+    },
+    officialUrl: "https://www.vonage.com/unified-communications/features/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Küresel PSTN arama, IVR kuyrukları, çağrı kaydı ve Microsoft Teams telefon entegrasyonu sağlar.",
+          en: "Provides global PSTN cloud PBX calling, auto-attendant IVRs, call recording, and Microsoft Teams telephony integration.",
+        },
+        citationUrl: "https://www.vonage.com/unified-communications/",
+      },
+    },
+  },
+  {
+    id: "wildix-ucaas",
+    vendor: "Wildix",
+    productName: "Wildix WebRTC Cloud PBX & x-bees UCaaS",
+    category: "voice_telephony",
+    relationship: "replaces",
+    indicativePriceUsd: 18.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Tarayıcı tabanlı güvenli WebRTC bulut santral, satış odaklı iletişim iş akışları ve Microsoft Teams ses entegrasyonu sunan UCaaS platformu.",
+      en: "Browser-native WebRTC cloud PBX, sales communication workflows, and Microsoft Teams voice integration platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart kurumsal santral ve dahili sesli iletişim ihtiyaçları M365 E5 kapsamındaki Teams Phone Standard ile tek istemcide birleştirilebilir.",
+      en: "Consolidates standard enterprise cloud PBX seats into Microsoft Teams Phone included with M365 E5.",
+    },
+    officialUrl: "https://www.wildix.com/product/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "WebRTC tabanlı bulut PBX, SIP trunk yönlendirme, çağrı kuyrukları ve Teams entegrasyonu sunar.",
+          en: "Delivers WebRTC cloud PBX telephony, SIP trunking, call queues, and Microsoft Teams presence/voice integration.",
+        },
+        citationUrl: "https://wildix.atlassian.net/wiki/spaces/DOC/overview",
+      },
+    },
+  },
+  {
+    id: "nice-cxone",
+    vendor: "NiCE",
+    productName: "NiCE CXone Mpower Cloud Contact Center (CCaaS)",
+    category: "voice_telephony",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 75.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Çok kanallı müşteri hizmetleri yönlendirme (ACD), iş gücü optimizasyonu (WEM), kalite analitiği ve üretken AI ajanlarına sahip kurumsal CCaaS lideri.",
+      en: "Enterprise CCaaS platform delivering omnichannel routing, Workforce Engagement Management (WEM), AI self-service, and Teams Phone integration.",
+    },
+    partnerPitchBrief: {
+      tr: "Arka ofis çalışanları M365 E5 Teams Phone üzerinde kalırken, müşteri hizmetleri temsilcilerinde sertifikalı Teams CCaaS entegrasyonuyla boşluk doldurur.",
+      en: "Pairs certified omnichannel CCaaS and WEM for contact-center agents with Microsoft Teams Phone for enterprise knowledge workers.",
+    },
+    officialUrl: "https://www.nice.com/products/cxone",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Sertifikalı Microsoft Teams Phone entegrasyonu, çok kanallı ACD yönlendirme, çağrı kaydı ve WEM analitiği sağlar.",
+          en: "Provides certified Microsoft Teams Phone integration, omnichannel ACD routing, compliance recording, and WEM.",
+        },
+        citationUrl: "https://help.nice-incontact.com/",
+      },
+    },
+  },
+  {
+    id: "five9-intelligent-cx",
+    vendor: "Five9",
+    productName: "Five9 Intelligent CX Cloud Contact Center",
+    category: "voice_telephony",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 70.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Yapay zekâ destekli sanal müşteri temsilcileri (IVA), çok kanallı iletişim merkezi ve Microsoft Teams UC-CC telefon köprüsü sunan CCaaS platformu.",
+      en: "Cloud contact center platform featuring AI intelligent virtual agents (IVA), omnichannel routing, WEM, and Microsoft Teams telephony integration.",
+    },
+    partnerPitchBrief: {
+      tr: "Kurum geneli dahili telefon ihtiyacı Teams Phone ile karşılanırken, yoğun çağrı merkezi operasyonlarında Teams sertifikalı CCaaS katmanı olarak konumlanır.",
+      en: "Complements Microsoft Teams Phone enterprise telephony with specialized omnichannel CCaaS, IVA automation, and supervisor WEM.",
+    },
+    officialUrl: "https://www.five9.com/products",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Microsoft Teams Direct Routing / UC adaptörü ile birleşik rehber, durum bilgisi ve çok kanallı çağrı merkezi sunar.",
+          en: "Delivers Microsoft Teams UC-CC directory/presence sync, Direct Routing voice, and omnichannel contact center queues.",
+        },
+        citationUrl: "https://documentation.five9.com/",
+      },
+    },
+  },
+  {
+    id: "talkdesk-cx-cloud",
+    vendor: "Talkdesk",
+    productName: "Talkdesk CX Cloud & Ascend AI Contact Center",
+    category: "voice_telephony",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 68.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Sektörel yapay zekâ iş akışları, gerçek zamanlı temsilci asistanı, WFM ve sertifikalı Microsoft Teams bağlayıcısı sunan bulut iletişim merkezi.",
+      en: "AI-native cloud contact center offering vertical CX workflows, real-time agent assist, WFM, and certified Microsoft Teams integration.",
+    },
+    partnerPitchBrief: {
+      tr: "Standart ofis kullanıcılarında pahalı CCaaS koltukları yerine M365 E5 Teams Phone kullanılırken, müşteri temsilcileri Teams bağlayıcısıyla entegre çalışır.",
+      en: "Optimizes licensing by keeping office staff on M365 E5 Teams Phone while bridging dedicated CX agents via Talkdesk for Microsoft Teams.",
+    },
+    officialUrl: "https://www.talkdesk.com/cloud-contact-center/integrations/microsoft-teams/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "voice-cloud-pbx": {
+        level: "full",
+        architectureNote: {
+          tr: "Microsoft Teams içinde gömülü çağrı merkezi kontrolleri, çift yönlü durum eşitleme ve çok kanallı yönlendirme sağlar.",
+          en: "Provides embedded Microsoft Teams contact center controls, bidirectional presence sync, and omnichannel routing.",
+        },
+        citationUrl: "https://www.talkdesk.com/cloud-contact-center/",
+      },
+    },
+  },
+  {
+    id: "aws-quicksight",
+    vendor: "Amazon Web Services",
+    productName: "Amazon QuickSight Enterprise & Amazon Q in QuickSight",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 24.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "AWS veri kaynaklarına yerel bağlı, sunucusuz ölçeklenen kurumsal BI panoları, sayfalandırılmış raporlar ve doğal dilde üretken BI (Amazon Q) platformu.",
+      en: "Serverless cloud business intelligence with SPICE in-memory acceleration, paginated reports, and generative BI via Amazon Q.",
+    },
+    partnerPitchBrief: {
+      tr: "Kurumsal yönetim panoları ve Excel/Teams bağlantılı raporlama katmanı M365 E5 içinde yerleşik gelen Power BI Pro ile konsolide edilebilir.",
+      en: "Overlaps Power BI Pro bundled in M365 E5 for corporate dashboards, row-level security, and natural-language Q&A.",
+    },
+    officialUrl: "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "full",
+        architectureNote: {
+          tr: "SPICE bellek içi motoru, satır düzeyinde güvenlik (RLS) ve doğal dilde üretken BI panoları sunar.",
+          en: "Delivers SPICE in-memory analytics, row-level security (RLS), paginated reporting, and generative BI authoring.",
+        },
+        citationUrl: "https://docs.aws.amazon.com/quicksight/latest/user/quicksight-q.html",
+      },
+    },
+  },
+  {
+    id: "databricks-ai-bi",
+    vendor: "Databricks",
+    productName: "Databricks AI/BI Dashboards & Genie",
+    category: "workflow_esign_bi",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 20.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Unity Catalog yönetişimi altında doğrudan Lakehouse üzerinde çalışan düşük gecikmeli AI/BI panoları ve konuşma tabanlı Genie analitik asistanı.",
+      en: "Lakehouse-native AI/BI Dashboards and conversational Genie spaces governed by Databricks Unity Catalog.",
+    },
+    partnerPitchBrief: {
+      tr: "Databricks Lakehouse aynı zamanda Power BI DirectQuery/Direct Lake ile doğrudan entegre çalıştığından M365 E5 Power BI Pro ile güçlü hibrit mimari kurar.",
+      en: "Coexists natively with M365 E5 Power BI Pro via DirectQuery connectors while offering Lakehouse-native Genie exploration.",
+    },
+    officialUrl: "https://docs.databricks.com/en/ai-bi/index.html",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "full",
+        architectureNote: {
+          tr: "Unity Catalog izinlerini devralan etkileşimli AI/BI panoları ve doğal dilde Genie veri sorgulama sağlar.",
+          en: "Provides interactive AI/BI dashboards and conversational Genie analytics inheriting Unity Catalog permissions.",
+        },
+        citationUrl: "https://www.databricks.com/product/ai-bi",
+      },
+    },
+  },
+  {
+    id: "sigma-computing-bi",
+    vendor: "Sigma Computing",
+    productName: "Sigma Cloud Spreadsheet BI & AI Analytics",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 25.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Bulut veri ambarları üzerinde canlı hesap tablosu (spreadsheet) arayüzü, veri geri yazma (writeback) ve yapay zekâ destekli kurumsal BI platformu.",
+      en: "Spreadsheet-native cloud BI platform running live queries, writeback apps, and AI analytics directly on cloud data warehouses.",
+    },
+    partnerPitchBrief: {
+      tr: "Excel canlı veri bağlantıları ve M365 E5 içindeki Power BI Pro semantik modelleri ile finans/iş analisti BI lisanslarında konsolidasyon fırsatı sunar.",
+      en: "Overlaps M365 E5 Power BI Pro and Excel connected semantic models for business-user analytics.",
+    },
+    officialUrl: "https://www.sigmacomputing.com/product",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "full",
+        architectureNote: {
+          tr: "Canlı veri ambarı sorgulama, hesap tablosu modelleme, geri yazma tabloları ve yönetilen BI panoları sunar.",
+          en: "Delivers live cloud-warehouse spreadsheet modeling, writeback workflows, and governed BI dashboards.",
+        },
+        citationUrl: "https://www.sigmacomputing.com/product/ai",
+      },
+    },
+  },
+  {
+    id: "automation-anywhere-360",
+    vendor: "Automation Anywhere",
+    productName: "Automation Anywhere Automation 360 & AI Agent Studio",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 28.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Bulut tabanlı gözetimli/gözetimsiz RPA botları, akıllı belge işleme (IDP) ve kurumsal süreç otomasyonu için AI Agent Studio platformu.",
+      en: "Cloud-native enterprise RPA, Intelligent Document Processing (IDP), and AI Agent Studio orchestration platform.",
+    },
+    partnerPitchBrief: {
+      tr: "Kişisel masaüstü ve M365 içi bulut iş akışları Power Automate ile konsolide edilirken, ağır ERP/mainframe gözetimsiz botlarında hibrit çalışabilir.",
+      en: "Routine personal and M365 workflows consolidate into Power Automate, while heavy cross-ERP unattended bot farms may coexist.",
+    },
+    officialUrl: "https://www.automationanywhere.com/products/automation-360",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Kurumsal RPA, IDP belge çıkarımı ve süreç orkestrasyonunda derindir; kişisel M365 akışlarında Power Automate ile kesişir.",
+          en: "Deep enterprise RPA and IDP orchestration; overlaps Power Automate on M365 personal and cloud workflows.",
+        },
+        citationUrl: "https://www.automationanywhere.com/products/ai-agent-studio",
+      },
+    },
+  },
+  {
+    id: "ssc-blue-prism",
+    vendor: "SS&C Blue Prism",
+    productName: "SS&C Blue Prism Enterprise RPA & Process Orchestration",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 30.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Regüle finans ve kamu sektörleri için merkezi yönetişimli gözetimsiz dijital iş gücü (RPA) ve uçtan uca iş süreci orkestrasyonu.",
+      en: "Centrally governed unattended RPA digital workforce and business process orchestration for regulated enterprises.",
+    },
+    partnerPitchBrief: {
+      tr: "Kullanıcı masaüstü otomasyonları M365 içindeki Power Automate haklarıyla karşılanarak pahalı RPA lisansları yalnızca kritik arka ofis kuyruklarına daraltılabilir.",
+      en: "Attended desktop and Office 365 automations shift to bundled Power Automate rights, scoping Blue Prism to regulated back-office queues.",
+    },
+    officialUrl: "https://www.blueprism.com/products/enterprise/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Merkezi denetimli gözetimsiz RPA kuyrukları sunar; M365 uygulama içi akışlarda Power Automate ile örtüşür.",
+          en: "Provides centrally audited unattended RPA digital workers while overlapping Power Automate on desktop/M365 flows.",
+        },
+        citationUrl: "https://www.blueprism.com/products/",
+      },
+    },
+  },
+  {
+    id: "outsystems-odc",
+    vendor: "OutSystems",
+    productName: "OutSystems Developer Cloud (Enterprise Low-Code / LCAP)",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 25.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Tam yaşam döngülü kurumsal düşük kodlu uygulama geliştirme (LCAP), yapay zekâ ajan orkestrasyonu ve yüksek ölçekli web/mobil uygulama platformu.",
+      en: "Enterprise Low-Code Application Platform (LCAP) for mission-critical web, mobile, and AI-augmented custom applications.",
+    },
+    partnerPitchBrief: {
+      tr: "Departman içi formlar ve SharePoint/Teams iş uygulamaları M365 yerleşik Power Apps ile çözülerek LCAP lisansları yalnızca harici müşteri uygulamalarına odaklanır.",
+      en: "Internal departmental apps consolidate into M365 Power Apps, reserving OutSystems for complex customer-facing software.",
+    },
+    officialUrl: "https://www.outsystems.com/low-code-platform/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Kurumsal tam yığın düşük kodlu yazılım geliştirmede güçlüdür; dahili M365 formlarında Power Apps ile kesişir.",
+          en: "Full-stack enterprise low-code platform; overlaps bundled M365 Power Apps for internal line-of-business apps.",
+        },
+        citationUrl: "https://success.outsystems.com/documentation/",
+      },
+    },
+  },
+  {
+    id: "mendix-lowcode",
+    vendor: "Mendix (Siemens)",
+    productName: "Mendix Enterprise Low-Code Application Platform",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 22.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Görsel model tabanlı kurumsal düşük kodlu uygulama geliştirme, çoklu bulut/endüstriyel IoT entegrasyonu ve yönetişimli vatandaş geliştirici platformu.",
+      en: "Model-driven enterprise Low-Code Application Platform supporting multi-cloud deployment, governance, and industrial workflows.",
+    },
+    partnerPitchBrief: {
+      tr: "Kurum içi onay, form ve çalışan uygulamaları M365 içindeki Power Apps + Power Automate ile konsolide edilerek koltuk maliyeti optimize edilir.",
+      en: "Internal workforce workflows and forms overlap M365 Power Apps & Power Automate, while industrial/multi-cloud apps coexist.",
+    },
+    officialUrl: "https://docs.mendix.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Görsel düşük kodlu uygulama geliştirme ve CI/CD yönetişimi sunar; M365 içi iş uygulamalarında Power Platform ile örtüşür.",
+          en: "Delivers model-driven low-code app development and governance, overlapping Power Platform on internal M365 workflows.",
+        },
+        citationUrl: "https://www.mendix.com/platform/",
+      },
+    },
+  },
+  {
+    id: "appian-platform",
+    vendor: "Appian",
+    productName: "Appian AI Process Platform (BPM, LCAP & RPA)",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 30.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Veri kumaşı (Data Fabric), karmaşık iş süreci yönetimi (BPM/DPA), kurumsal düşük kod, RPA ve belge yapay zekâsını birleştiren süreç otomasyon platformu.",
+      en: "Unified enterprise process orchestration platform combining Data Fabric, BPM case management, low-code apps, RPA, and AI IDP.",
+    },
+    partnerPitchBrief: {
+      tr: "Ağır vaka yönetimi (case management) senaryolarında tamamlayıcıdır; rutin departman otomasyonları M365 Power Platform içine taşınıp maliyet düşürülebilir.",
+      en: "Specializes in complex regulated case orchestration while routine departmental automations consolidate into M365 Power Platform.",
+    },
+    officialUrl: "https://docs.appian.com/suite/help/latest/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Uçtan uca BPM vaka yönetimi, Data Fabric ve RPA orkestrasyonu sağlar; hafif iş akışlarında Power Automate ile kesişir.",
+          en: "Provides enterprise BPM case orchestration, Data Fabric, and RPA, overlapping Power Automate on departmental flows.",
+        },
+        citationUrl: "https://appian.com/products/platform/process-automation",
+      },
+    },
+  },
+  {
+    id: "servicenow-now-assist",
+    vendor: "ServiceNow",
+    productName: "ServiceNow Now Platform & Now Assist AI Agents",
+    category: "ai_copilot_governance",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 30.0,
+    overlapsM365Suite: "m365-copilot",
+    summary: {
+      tr: "ITSM, İK ve kurumsal iş akışları üzerinde otonom ajan orkestrasyonu, AI Control Tower yönetişimi ve kurumsal bilgi sentezi sunan Now Assist platformu.",
+      en: "Enterprise workflow AI assistant and AI Agent orchestrator across ITSM, HRSD, CSM, and AI Control Tower governance.",
+    },
+    partnerPitchBrief: {
+      tr: "ServiceNow Now Assist ve Microsoft 365 Copilot çift yönlü bağlayıcılarla birlikte çalışır; Office/Teams belge üretimi M365 Copilot'ta, ITSM bilet otomasyonu ServiceNow'dadır.",
+      en: "Integrates natively with Microsoft 365 Copilot connectors, pairing ServiceNow ticket/workflow agents with Office/Teams productivity.",
+    },
+    officialUrl: "https://docs.servicenow.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "ServiceNow iş akışları ve AI Control Tower yönetişiminde güçlüdür; SharePoint/Exchange MPIP etiketli içerik sentezi M365 Copilot gerektirir.",
+          en: "Governs ServiceNow workflow agents while integrating with M365 Copilot for MPIP-protected Office/SharePoint content.",
+        },
+        citationUrl: "https://www.servicenow.com/docs/p/product-directory/product-directory.html",
+      },
+    },
+  },
+  {
+    id: "coveo-ai-search",
+    vendor: "Coveo",
+    productName: "Coveo AI-Relevance & Enterprise Generative Search",
+    category: "ai_copilot_governance",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 15.0,
+    overlapsM365Suite: "m365-copilot",
+    summary: {
+      tr: "SharePoint, Salesforce, Confluence ve ServiceNow kaynaklarını kaynak izinlerine (ACL) saygı duyarak birleştiren kurumsal RAG ve üretken yapay zekâ arama motoru.",
+      en: "Permission-trimmed enterprise AI search and RAG grounding engine indexing SharePoint, Salesforce, ServiceNow, and knowledge bases.",
+    },
+    partnerPitchBrief: {
+      tr: "Müşteri destek portalları ve heterojen bilgi bankası aramasında tamamlayıcıdır; Office uygulamaları içi doğrudan üretim için M365 Copilot kullanılır.",
+      en: "Complements M365 Copilot with omnichannel customer/portal AI search while overlapping internal Graph-connected enterprise search.",
+    },
+    officialUrl: "https://docs.coveo.com/en/0/coveo-documentation",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "dlp-copilot-mip-dspm": {
+        level: "partial",
+        architectureNote: {
+          tr: "Kaynak ACL izinlerine duyarlı kurumsal RAG araması sağlar; Word/Excel/PowerPoint uygulama içi düzenleme M365 Copilot ile yapılır.",
+          en: "Delivers ACL-trimmed enterprise RAG search across heterogeneous repositories without native in-app Office authoring.",
+        },
+        citationUrl: "https://docs.coveo.com/coveo-platform/",
+      },
+    },
+  },
+  {
+    id: "opentext-content-cloud",
+    vendor: "OpenText",
+    productName: "OpenText Content Cloud (Extended ECM & Documentum)",
+    category: "collaboration_meetings",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 22.0,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "SAP, Salesforce ve Microsoft 365 ile derin entegre kurumsal belge yönetimi (ECM), kayıt yönetişimi, arşivleme ve Content Aviator AI platformu.",
+      en: "Enterprise content management (Extended ECM & Documentum), regulated records governance, archiving, and Content Aviator AI.",
+    },
+    partnerPitchBrief: {
+      tr: "Genel ekip dosya alanları SharePoint/OneDrive'a konsolide edilirken, ağır SAP/regüle mühendislik kayıt yönetişiminde M365 Teams/SharePoint ile entegre çalışır.",
+      en: "General file collaboration consolidates into SharePoint Online, while SAP-linked regulated ECM records integrate with Teams and M365.",
+    },
+    officialUrl: "https://www.opentext.com/products/content-cloud",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "collab-chat-meetings-webinars": {
+        level: "partial",
+        architectureNote: {
+          tr: "SAP/ERP bağlantılı kurumsal içerik yaşam döngüsü ve Teams içi çalışma alanı entegrasyonu sunar.",
+          en: "Provides SAP/ERP-connected enterprise content workspaces integrated into Microsoft Teams and SharePoint.",
+        },
+        citationUrl: "https://www.opentext.com/products/documentum",
+      },
+    },
+  },
+  {
+    id: "hyland-content-cloud",
+    vendor: "Hyland",
+    productName: "Hyland OnBase & Alfresco Content Cloud",
+    category: "collaboration_meetings",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 20.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Sağlık, finans ve kamu sektörlerinde yüksek hacimli belge yakalama, vaka odaklı kurumsal içerik hizmetleri (ECM) ve kayıt yönetimi platformu.",
+      en: "Enterprise content services platform (OnBase & Alfresco) delivering document capture, case workflows, and compliance records management.",
+    },
+    partnerPitchBrief: {
+      tr: "Günlük kurumsal doküman ortak çalışması SharePoint/OneDrive'a taşınarak ECM lisansları yalnızca sektörel vaka/arşiv süreçlerine optimize edilebilir.",
+      en: "Everyday document collaboration shifts to SharePoint Online while preserving Hyland for vertical case and records workflows.",
+    },
+    officialUrl: "https://www.hyland.com/en/products/onbase",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "collab-chat-meetings-webinars": {
+        level: "partial",
+        architectureNote: {
+          tr: "Yapılandırılmış vaka yönetimi, belge yakalama ve Office/Outlook eklentileriyle içerik yönetişimi sağlar.",
+          en: "Delivers structured content capture, case workflows, and governed repositories with Microsoft Office/Outlook connectors.",
+        },
+        citationUrl: "https://www.hyland.com/en/products/alfresco-platform",
+      },
+    },
+  },
+  {
+    id: "m-files-platform",
+    vendor: "M-Files",
+    productName: "M-Files Knowledge Work Automation & M365 Document Management",
+    category: "collaboration_meetings",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 19.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Klasör yerine meta-veri odaklı belge otomasyonu, sürüm/onay iş akışları ve doğrudan Microsoft Teams/SharePoint/Outlook içine gömülü bilgi yönetimi.",
+      en: "Metadata-driven document management and workflow automation natively embedded across Microsoft Teams, SharePoint, and Outlook.",
+    },
+    partnerPitchBrief: {
+      tr: "Verileri SharePoint Embedded / M365 üzerinde tutarak meta-veri otomasyonu sağladığından M365 E3/Copilot mimarisini zenginleştiren güçlü bir ISV ortağıdır.",
+      en: "Enhances Microsoft 365 and Copilot readiness via metadata-driven document governance built on SharePoint Embedded.",
+    },
+    officialUrl: "https://www.m-files.com/m-files-platform/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "collab-chat-meetings-webinars": {
+        level: "partial",
+        architectureNote: {
+          tr: "Meta-veri tabanlı belge sınıflandırma, otomatik onay akışları ve yerel Teams/Outlook entegrasyonu sunar.",
+          en: "Provides metadata-driven document indexing, compliance workflows, and native Teams/Outlook/SharePoint integration.",
+        },
+        citationUrl: "https://userguide.m-files.com/user-guide/latest/eng/",
+      },
+    },
+  },
+  {
+    id: "wrike-work-mgmt",
+    vendor: "Wrike",
+    productName: "Wrike Collaborative Work & Project Management",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 18.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Kurumsal proje portföy planlama, kaynak kapasite yönetimi, yaratıcı içerik onaylama (proofing) ve departmanlar arası iş otomasyonu platformu.",
+      en: "Enterprise collaborative work management platform featuring resource capacity planning, Gantt/Kanban workflows, and creative proofing.",
+    },
+    partnerPitchBrief: {
+      tr: "Genel görev ve ekip takibi M365 E3/E5 içindeki Planner + Loop + Lists ile konsolide edilerek Wrike lisansları yalnızca PMO/ajans ekiplerine daraltılabilir.",
+      en: "Routine team task management consolidates into bundled Microsoft Planner, Loop, and Lists, scoping Wrike to specialized PMO/creative teams.",
+    },
+    officialUrl: "https://www.wrike.com/features/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Proje portföy panoları, kaynak yükü analitiği ve çapraz departman iş akışı otomasyonu sağlar.",
+          en: "Delivers project portfolio dashboards, resource utilization analytics, and cross-functional work automation.",
+        },
+        citationUrl: "https://help.wrike.com/hc/en-us",
+      },
+    },
+  },
+  {
+    id: "clickup-enterprise",
+    vendor: "ClickUp",
+    productName: "ClickUp Enterprise Work Management & ClickUp Brain",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 19.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Görev/sprint yönetimi, ortak belgeler, beyaz tahta, hedef (OKR) takibi ve ClickUp Brain yapay zekâ asistanını birleştiren üretkenlik platformu.",
+      en: "Converged collaborative work management combining tasks, docs, whiteboards, OKR dashboards, and ClickUp Brain AI.",
+    },
+    partnerPitchBrief: {
+      tr: "Microsoft Planner, Loop, Whiteboard ve Teams ile yüksek oranda örtüştüğünden M365 yenilemelerinde doğrudan lisans konsolidasyon adayıdır.",
+      en: "High functional overlap with bundled Microsoft Planner, Loop, Whiteboard, and Teams makes ClickUp a prime consolidation candidate.",
+    },
+    officialUrl: "https://clickup.com/features",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Görev/OKR yürütme panoları, doküman iş birliği ve iş akışı otomasyonu sunar.",
+          en: "Provides sprint/task management, collaborative docs, whiteboards, and executive work dashboards.",
+        },
+        citationUrl: "https://clickup.com/security",
+      },
+    },
+  },
+  {
+    id: "planview-adaptivework",
+    vendor: "Planview",
+    productName: "Planview AdaptiveWork & Strategic Portfolio Management",
+    category: "workflow_esign_bi",
+    relationship: "integrates_enhances",
+    indicativePriceUsd: 30.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Kurumsal PMO, stratejik portföy yönetimi (SPM), finansal kaynak/kapasite planlama ve uyarlanabilir proje yönetişimi platformu.",
+      en: "Enterprise Strategic Portfolio Management (SPM) and Adaptive Project Management platform for PMO governance and financial capacity planning.",
+    },
+    partnerPitchBrief: {
+      tr: "Stratejik PMO finansallarında M365'i tamamlarken, genel çalışanların günlük görev takibi M365 içindeki Planner/Teams üzerinde tutularak koltuk sayısı optimize edilir.",
+      en: "Complements M365 for executive PMO portfolio financials while general staff stay on bundled Microsoft Planner and Teams.",
+    },
+    officialUrl: "https://www.planview.com/products-solutions/products/adaptivework/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Stratejik portföy bütçeleme, kaynak kapasite tahmini ve PMO yönetişim raporlaması sağlar.",
+          en: "Delivers strategic portfolio budgeting, resource demand forecasting, and enterprise PMO analytics.",
+        },
+        citationUrl: "https://success.planview.com/Planview_AdaptiveWork",
+      },
+    },
+  },
+  {
+    id: "airtable-enterprise",
+    vendor: "Airtable",
+    productName: "Airtable Enterprise Scale (Connected Apps & CWM)",
+    category: "workflow_esign_bi",
+    relationship: "hybrid_overlap",
+    indicativePriceUsd: 27.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "İlişkisel bulut veritabanı tabloları üzerine kodsuz arayüz tasarımı, iş birliği otomasyonu ve gömülü yapay zekâ iş akışları sunan CWM/düşük kod platformu.",
+      en: "Relational no-code connected apps and collaborative work management platform with interface designer and AI automations.",
+    },
+    partnerPitchBrief: {
+      tr: "Departman listeleri, özel arayüzler ve otomasyon akışları M365 içindeki Microsoft Lists + SharePoint + Power Apps + Dataverse for Teams ile konsolide edilebilir.",
+      en: "Overlaps Microsoft Lists, Power Apps, and Power Automate bundled in M365 for departmental databases and workflow apps.",
+    },
+    officialUrl: "https://www.airtable.com/platform",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "İlişkisel operasyonel veri tabloları, kodsuz arayüzler ve iş akışı tetikleyicileri sağlar.",
+          en: "Provides relational operational tables, no-code custom interfaces, and automated workflow triggers.",
+        },
+        citationUrl: "https://www.airtable.com/company/trust-and-security",
+      },
+    },
+  },
+  {
+    id: "ironclad-clm",
+    vendor: "Ironclad",
+    productName: "Ironclad AI Contract Lifecycle Management (CLM)",
+    category: "workflow_esign_bi",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 25.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Microsoft Word tabanlı yapay zekâ sözleşme müzakere/redline otomasyonu, onay iş akışları, e-imza ve yükümlülük takibi sunan kurumsal CLM lideri.",
+      en: "AI-powered Contract Lifecycle Management (CLM) platform featuring native Microsoft Word redlining, workflow approvals, eSignature, and obligation analytics.",
+    },
+    partnerPitchBrief: {
+      tr: "M365'te uçtan uca hukuki sözleşme müzakere ve yükümlülük motoru bulunmadığından Word, Teams ve SharePoint ile entegre boşluk doldurucu olarak konumlanır.",
+      en: "Fills native enterprise CLM redlining, playbook negotiation, and obligation tracking while integrating deeply with Microsoft Word and Teams.",
+    },
+    officialUrl: "https://ironcladapp.com/product/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Hukuki sözleşme yaşam döngüsü (CLM), AI redline analizi ve Word/Teams onay entegrasyonu sunar.",
+          en: "Delivers AI contract redlining, legal playbook workflows, and obligation repository integrated with Word and Teams.",
+        },
+        citationUrl: "https://support.ironcladapp.com/hc/en-us",
+      },
+    },
+  },
+  {
+    id: "icertis-contract-intel",
+    vendor: "Icertis",
+    productName: "Icertis Contract Intelligence (Enterprise CLM)",
+    category: "workflow_esign_bi",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 28.0,
+    overlapsM365Suite: "m365-e3",
+    summary: {
+      tr: "Küresel tedarik, satış ve hukuk operasyonları için SAP/Dynamics/Microsoft 365 entegre kurumsal sözleşme zekâsı ve CLM yönetişim platformu.",
+      en: "Enterprise Contract Intelligence and CLM platform governing complex procurement/sales agreements with native Microsoft 365 and ERP integrations.",
+    },
+    partnerPitchBrief: {
+      tr: "Microsoft Word, Teams ve Copilot ile doğrudan entegre çalışan stratejik ISV CLM çözümü olarak M365 sözleşme yönetişimi boşluğunu kapatır.",
+      en: "Strategic Microsoft-integrated CLM platform filling enterprise contract authoring, risk scoring, and ERP obligation tracking.",
+    },
+    officialUrl: "https://www.icertis.com/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "bi-enterprise-analytics": {
+        level: "partial",
+        architectureNote: {
+          tr: "Kurumsal sözleşme risk puanlama, madde kütüphanesi ve Word/Teams içi CLM iş akışları sağlar.",
+          en: "Provides enterprise contract risk intelligence, clause governance, and native Microsoft Word/Teams CLM workflows.",
+        },
+        citationUrl: "https://www.icertis.com/solutions/",
+      },
+    },
+  },
+  {
+    id: "hycu-rcloud-m365",
+    vendor: "HYCU",
+    productName: "HYCU R-Cloud Backup for Microsoft 365 & Entra ID",
+    category: "backup_continuity",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 3.5,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Exchange, SharePoint, OneDrive, Teams ve Microsoft Entra ID nesneleri için değişmez (WORM) müşteri kontrolünde depolama destekli SaaS yedekleme platformu.",
+      en: "SaaS data protection platform delivering immutable WORM backups and granular restore across Microsoft 365 workloads and Entra ID.",
+    },
+    partnerPitchBrief: {
+      tr: "M365 E3/E5 koltuk lisansları harici hava boşluklu SaaS ve Entra ID yapılandırma yedeği içermediğinden kritik siber dayanıklılık boşluğunu doldurur.",
+      en: "Fills the external immutable backup and granular Entra ID / M365 item-level recovery gap not bundled in M365 seat SKUs.",
+    },
+    officialUrl: "https://www.hycu.com/solutions/microsoft-365",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "backup-immutable-pitr": {
+        level: "full",
+        architectureNote: {
+          tr: "Değişmez WORM yedeği, öğe bazlı M365 kurtarma ve Entra ID dizin nesnesi geri yükleme sunar.",
+          en: "Delivers immutable WORM storage, granular M365 item recovery, and Microsoft Entra ID object restoration.",
+        },
+        citationUrl: "https://www.hycu.com/products/r-cloud",
+      },
+    },
+  },
+  {
+    id: "keepit-m365-backup",
+    vendor: "Keepit",
+    productName: "Keepit Independent Cloud Backup for Microsoft 365 & Entra ID",
+    category: "backup_continuity",
+    relationship: "fills_native_gap",
+    indicativePriceUsd: 3.8,
+    overlapsM365Suite: "m365-e5",
+    summary: {
+      tr: "Hiper ölçekleyicilerden bağımsız kendi özel veri merkezlerinde blokzincir doğrulanmış değişmez Microsoft 365, Power Platform ve Entra ID SaaS yedeği.",
+      en: "Vendor-independent cloud backup on dedicated sovereign infrastructure for Microsoft 365, Teams, Power Platform, and Entra ID.",
+    },
+    partnerPitchBrief: {
+      tr: "Azure/AWS dışındaki bağımsız değiştirilemez veri kasası mimarisiyle DORA/NIS2 uyumluluğunda M365'in doğal harici yedek boşluğunu kapatır.",
+      en: "Addresses DORA/NIS2 exit-strategy and cyber-resilience mandates with independent air-gapped M365 and Entra ID backup.",
+    },
+    officialUrl: "https://www.keepit.com/keepit-platform/",
+    lastVerified: "2026-12-08",
+    capabilities: {
+      "backup-immutable-pitr": {
+        level: "full",
+        architectureNote: {
+          tr: "Bağımsız bulut üzerinde blokzincir bütünlük doğrulamalı değişmez M365 ve Entra ID kurtarma sağlar.",
+          en: "Provides blockchain-verified immutable backup and point-in-time recovery across M365 and Entra ID on independent cloud hardware.",
+        },
+        citationUrl: "https://www.keepit.com/services/backup-entra-id/",
+      },
+    },
+  },
 ];
 
 export const SCENARIO_PRESETS: ScenarioPreset[] = [

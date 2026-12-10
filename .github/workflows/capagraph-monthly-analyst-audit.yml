@@ -1,0 +1,51 @@
+name: Capagraph Monthly Analyst Coverage Audit (Gartner & Forrester N-3)
+
+on:
+  schedule:
+    # Runs silently on the 1st of every month at 06:17 UTC (09:17 TRT)
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capagraph-monthly-analyst-audit
+  cancel-in-progress: false
+
+jobs:
+  monthly-analyst-audit:
+    name: Monthly N-3 Gartner MQ & Forrester Wave Coverage Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Monthly N-3 Analyst Coverage Audit & Compliance Gate
+        run: |
+          python3 scripts/monthly_analyst_audit.py
+          python3 scripts/compliance_ci_gate.py
+
+      - name: Publish Updated Analyst Coverage Audit Ledger
+        run: |
+          git config user.name "capagraph-autonomous-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add db/analyst_coverage_audit.json
+          if git diff --cached --quiet; then
+            echo "No analyst coverage audit changes to commit."
+          else
+            git commit -m "chore(analyst-audit): refresh monthly Gartner & Forrester N-3 coverage report [skip ci]"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
