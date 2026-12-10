@@ -37,6 +37,22 @@ def verify_media_bytes(url, expected):
 def numeric(x):
     return isinstance(x, str) and re.fullmatch(r"[0-9]{4,32}", x) is not None
 
+def instagram_verify_identity(account_id, version, token, call=http):
+    if (not numeric(account_id) or not re.fullmatch(r"v[0-9]{2,3}\.0", version or "") or
+            not token or any(c.isspace() for c in token)):
+        raise Halt("Instagram account or authorization is not configured.")
+    status, ident = call("GET", f"https://graph.instagram.com/{version}/me?fields=user_id,username,account_type", token=token)
+    if status != 200 or not isinstance(ident, dict) or "error" in ident:
+        raise Halt(f"Instagram account check failed (HTTP {status}).")
+    if "data" in ident:
+        rows = ident["data"]
+        if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+            raise Halt("Instagram did not return exactly one verified identity.")
+        ident = rows[0]
+    if (str(ident.get("user_id")) != account_id or ident.get("username") != "capagraph" or
+            str(ident.get("account_type", "")).casefold() not in {"business", "media_creator"}):
+        raise Halt("Instagram access does not match the configured professional @capagraph identity.")
+
 def instagram_send(account_id, version, token, clip, reserve, record_container,
                    call=http, verify=verify_media_bytes, sleep=time.sleep):
     if (not numeric(account_id) or not re.fullmatch(r"v[0-9]{2,3}\.0", version or "") or
@@ -54,15 +70,7 @@ def instagram_send(account_id, version, token, clip, reserve, record_container,
         if st not in (200, 201) or not isinstance(body, dict) or "error" in body:
             raise Halt(f"Meta request rejected (HTTP {st}); reconcile before retrying a write.")
         return body
-    ident = api("GET", "/me?fields=user_id,username,account_type")
-    if "data" in ident:
-        rows = ident["data"]
-        if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
-            raise Halt("Instagram did not return exactly one verified identity.")
-        ident = rows[0]
-    if (str(ident.get("user_id")) != account_id or ident.get("username") != "capagraph" or
-            str(ident.get("account_type", "")).casefold() not in {"business", "media_creator"}):
-        raise Halt("Instagram access does not match the configured professional @capagraph identity.")
+    instagram_verify_identity(account_id, version, token, call)
     verify(url, sha)
     if not reserve():
         raise Halt("Instagram topic or date already reserved; no upload attempted.")
