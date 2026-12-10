@@ -11,10 +11,10 @@ interface ComparisonDecisionLead {
 const LEADS: Readonly<Record<string, ComparisonDecisionLead>> = {
   "veeam-m365": {
     title: {
-      en: "Veeam Backup vs Microsoft 365 Backup",
-      tr: "Veeam ve Microsoft 365 Backup karşılaştırması",
+      en: "Veeam Data Cloud vs Microsoft 365 Backup",
+      tr: "Veeam Data Cloud ve Microsoft 365 Backup karşılaştırması",
     },
-    description: "Compare Veeam Backup for Microsoft 365 with native Microsoft 365 Backup. Check Exchange, SharePoint, OneDrive and Teams restore outcomes before choosing.",
+    description: "Compare Veeam Data Cloud with Microsoft 365 Backup. See Exchange, SharePoint and OneDrive scope, and what a Teams channel-post restore actually returns.",
     question: {
       en: "Do you need to restore a mailbox, a site, or the original Teams conversation?",
       tr: "Posta kutusunu, siteyi mi yoksa Teams konuşmasını mı geri yüklemeniz gerekiyor?",
@@ -30,11 +30,11 @@ const LEADS: Readonly<Record<string, ComparisonDecisionLead>> = {
       },
       {
         copy: {
-          en: "Veeam Backup for Microsoft 365 documents Teams channel-post recovery in Veeam Explorer, but not back to the posts' original location in the channel. Test that outcome separately if it matters to your team.",
-          tr: "Veeam Backup for Microsoft 365, Veeam Explorer ile Teams kanal gönderilerini kurtarmayı belgeliyor; ancak gönderiler kanaldaki özgün konumlarına dönmüyor. Bu sonuç sizin için önemliyse ayrı bir test maddesi yapın.",
+          en: "With a Flex-based backup policy and Teams post backup enabled, Veeam Data Cloud restores channel posts as an HTML attachment in a new tab in the original channel. It does not recreate posts in the conversation feed.",
+          tr: "Flex tabanlı yedekleme ilkesi kullanılıyorsa ve Teams gönderi yedeklemesi açıksa Veeam Data Cloud, gönderileri aynı kanalda açtığı yeni bir sekmeye HTML dosyası olarak ekliyor. Gönderiler konuşma akışına tek tek geri dönmüyor.",
         },
         sourceLabel: "Veeam Help Center",
-        sourceUrl: "https://helpcenter.veeam.com/docs/vbo365/explorers/vet_restore_posts.html",
+        sourceUrl: "https://helpcenter.veeam.com/docs/vdc/userguide/m365_restore_teams_posts.html",
       },
     ],
   },
