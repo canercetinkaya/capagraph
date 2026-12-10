@@ -2,7 +2,7 @@
   <img src="public/logo.svg" alt="Capagraph Logo" width="76" height="76" />
 
   <h1>Capagraph</h1>
-  <p><strong>Zero-Hallucination Enterprise Security Capability Graph, Exact MILP License Optimizer &amp; Live MCP Server</strong></p>
+  <p><strong>Evidence-backed security comparisons, Microsoft 365 licensing planner &amp; MCP server</strong></p>
 
   <p>
     <a href="https://capagraph.com"><img src="https://img.shields.io/badge/Live_Platform-capagraph.com-2563EB?style=flat-square" alt="Live Platform" /></a>
@@ -26,17 +26,13 @@
 
 ![Capagraph Overview](public/brand/capagraph-card-producthunt-1270x760.png)
 
-## Why Capagraph Exists
+## Start here
 
-Enterprise security, IT architecture, and procurement teams routinely overpay millions during **Microsoft 365 E3 / E5** renewals because vendor comparison decks rely on marketing claims, sponsored analyst grids, or LLM hallucinations.
+- **Compare products:** Use the [live capability matrix](https://capagraph.com/) to review differences by product, package and deployment scope.
+- **Plan licensing:** Use the [License Planner](https://capagraph.com/planner) to compare options against your requirements. Results depend on the modeled catalog and constraints; confirm prices, region, terms and prerequisites before purchasing.
+- **Check the evidence:** The [Trust Center](https://capagraph.com/trust) shows review coverage. Official vendor documentation is evidence of the documented claim, not a tenant test. Missing or inconclusive evidence stays unverified; it does not mean unsupported. Use the [RFP/PoC tools](https://capagraph.com/rfp) for buyer-specific validation.
 
-**Capagraph** is an open-source, strictly source-verified **Enterprise Capability Graph** and **Exact Mixed-Integer Linear Programming (MILP) Licensing Engine**:
-
-- **Zero-Hallucination Verbatim Critic Pipeline:** Every vendor capability decision (`full`, `partial`, or explicit `none`) must cite a live, `robots.txt`-compliant official HTTPS vendor document and pass a **verbatim continuous-quote Extractor + independent Critic gate** (`scripts/lib/product_evidence.py`) plus a strict **12-month PDF datasheet freshness cutoff**. Anything undocumented remains transparently `unverified`.
-- **97 Enterprise Products × 220+ Atomic Capabilities:** Side-by-side matrices across Endpoint DLP, Enterprise EDR/XDR, Email Security & BEC (100% 2026 Gartner Magic Quadrant vendor coverage), M365 Immutable Backup, Identity/SSE/IGA, DSPM, UEM, Collaboration, Cloud PBX, and BI — mapped against **620 official Microsoft SKUs**, **796 Service Plan GUIDs**, **54 Add-on eligibility rules**, and **2,440+ live Microsoft 365 Roadmap items**.
-- **Exact Piecewise-TUM MILP Seat Optimizer (`src/lib/milp-solver.ts`):** Solves multi-persona licensing & EA cliff constraints to provable mathematical optimality (`25/25` exhaustive optimality benchmark passing in CI).
-- **Live Public Model Context Protocol (MCP) Server (`/api/mcp` & [`server.json`](./server.json)):** Zero-install JSON-RPC 2.0 MCP endpoint ready for **Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Grok Bot, Cursor, and VS Code**, alongside `/llms.txt`, `/llms-full.txt`, and `/agents.txt`.
-- **Multi-Provider Frontier AI Routing (Anthropic Claude · OpenAI · xAI Grok · Configurable LLMs):** Built-in zero-dependency structured JSON router (`scripts/lib/llm_router.py` & `/api/guide-chat`) supporting **Anthropic Claude (`ANTHROPIC_API_KEY`)**, **OpenAI (`OPENAI_API_KEY` / `AZURE_OPENAI_*`)**, **xAI Grok (`XAI_API_KEY`, 500K+ context)**, and configurable AI APIs for technical datasheet extraction, cross-family Critic verification, and grounded licensing Q&A.
+The repository includes the evidence pipeline, licensing solver, and public MCP endpoint. Automated checks support source review; they do not guarantee the absence of errors.
 
 ---
 
@@ -114,8 +110,8 @@ Capagraph is architected for cross-family verification and first-class agentic m
 | **OpenAI Codex & GPT** | Structured JSON Chat Completions (`api.openai.com/v1/chat/completions` & Azure OpenAI), [`AGENTS.md`](./AGENTS.md) constitution for Codex PRs & security reviews, and Codex MCP support. | `OPENAI_API_KEY`, `OPENAI_MODEL` (`gpt-4o-mini`), `OPENAI_PRIMARY=1` |
 | **xAI Grok** | 500K+ context long-document technical datasheet extraction (`api.x.ai/v1/chat/completions`), cross-family Critic failover, and Grok Build / Grok Bot MCP support. | `XAI_API_KEY`, `XAI_MODEL` (`grok-4-latest`), `XAI_PRIMARY=1` |
 
-Why multi-family routing matters for zero-hallucination security engineering:
-1. **Cross-Family Adversarial Critic:** Running capability extraction and independent Critic verification across distinct model families eliminates correlated single-model blind spots.
+How model routing supports evidence review:
+1. **Cross-Family Adversarial Critic:** Running capability extraction and independent Critic verification across distinct model families can help catch errors that a single model might repeat.
 2. **Full-Manual Technical Extraction:** Long-context frontier models ingest 100+ page administration guides without passage-window truncation while still enforcing continuous 30–240 char verbatim quote verification (`scripts/lib/product_evidence.py`).
 3. **Deterministic Offline Fallback:** In air-gapped CI or when no API keys are present, `llm_router.py` degrades gracefully to deterministic rule-based extraction (`0` external network assumptions in CI).
 
@@ -166,7 +162,7 @@ npx tsc --noEmit && npm run lint && npm run build
 | `scripts/compliance_ci_gate.py` | Automated policy, copyright (`<= 550` chars), neutrality, ontology, EU AI Act Art. 50 & typography gate |
 | `config/` | `vendor_registry.json` (`85` vendor policies), `product_scope.json`, `curated_datasheets.json`, `capability_synonyms.json`, `legal_jurisdictions.json` |
 | `db/` | Canonical `ontology_v1.json`, verified facts ledger (`autonomous_verified_facts.json`), official M365 SKU & Roadmap snapshots, PostgreSQL 16 `schema.sql` |
-| `AGENTS.md` / `CLAUDE.md` / `server.json` | Engineering & zero-hallucination constitution for OpenAI Codex, Claude Code, and MCP registries |
+| `AGENTS.md` / `CLAUDE.md` / `server.json` | Engineering and evidence guidance for OpenAI Codex, Claude Code, and MCP registries |
 
 ---
 
