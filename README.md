@@ -28,12 +28,6 @@
 
 ## Start here
 
-<p align="center">
-  <a href="https://capagraph.com/"><img src="./assets/workbench/matrix.svg" width="222" height="44" alt="Browse the matrix" /></a>
-  <a href="https://capagraph.com/planner"><img src="./assets/workbench/planner.svg" width="222" height="44" alt="Plan licensing" /></a>
-  <a href="https://capagraph.com/trust"><img src="./assets/workbench/evidence.svg" width="222" height="44" alt="Inspect the evidence" /></a>
-</p>
-
 - **Compare products:** Use the [live capability matrix](https://capagraph.com/) to review differences by product, package and deployment scope.
 - **Plan licensing:** Use the [License Planner](https://capagraph.com/planner) to compare options against your requirements. Results depend on the modeled catalog and constraints; confirm prices, region, terms and prerequisites before purchasing.
 - **Check the evidence:** The [Trust Center](https://capagraph.com/trust) shows review coverage. Official vendor documentation is evidence of the documented claim, not a tenant test. Missing or inconclusive evidence stays unverified; it does not mean unsupported. Use the [RFP/PoC tools](https://capagraph.com/rfp) for buyer-specific validation.
