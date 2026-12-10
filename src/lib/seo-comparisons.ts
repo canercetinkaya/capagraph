@@ -15,6 +15,8 @@ import {
   getProductFeatureEvidence,
 } from "@/lib/product-feature-evidence";
 
+import { getComparisonDecisionLead } from "@/lib/comparison-decision-leads";
+
 export type ComparisonPageModel = NonNullable<ReturnType<typeof buildComparisonModelBySlug>>;
 
 export function getComparisonSlug(comp: CompetitorProduct): string {
@@ -43,6 +45,7 @@ export function getComparisonScope(comp: CompetitorProduct) {
 export function buildComparisonModelBySlug(slug: string) {
   const comp = COMPETITOR_PRODUCTS.find((c) => getComparisonSlug(c) === slug);
   if (!comp) return null;
+  const decisionLead = getComparisonDecisionLead(comp.id);
 
   const counterpart = M365_SKUS.find((sku) => sku.id === comp.overlapsM365Suite);
   const counterpartSkuName = counterpart ? counterpart.name + " [" + counterpart.officialStringId + "]" : null;
@@ -167,6 +170,7 @@ export function buildComparisonModelBySlug(slug: string) {
   return {
     slug,
     competitor: comp,
+    decisionLead,
     migrationReview: getPublishedMigrationReview(comp),
     categoryLabelEn: CATEGORY_LABELS[comp.category].en,
     categoryLabelTr: CATEGORY_LABELS[comp.category].tr,
@@ -176,8 +180,8 @@ export function buildComparisonModelBySlug(slug: string) {
     relevantCapabilities,
     relevantSubFeatures,
     faqItems,
-    metadataTitle: comp.productName + " vs " + (counterpart?.name ?? "Microsoft 365"),
-    metadataDescription: comp.summary.en + " Compare " + (featured?.nameEn ?? CATEGORY_LABELS[comp.category].en) +
-      " with " + (counterpart?.name ?? "Microsoft 365") + " and review the supporting sources.",
+    metadataTitle: decisionLead?.title.en ?? (comp.productName + " vs " + (counterpart?.name ?? "Microsoft 365")),
+    metadataDescription: decisionLead?.description ?? (comp.summary.en + " Compare " + (featured?.nameEn ?? CATEGORY_LABELS[comp.category].en) +
+      " with " + (counterpart?.name ?? "Microsoft 365") + " and review the supporting sources."),
   };
 }
