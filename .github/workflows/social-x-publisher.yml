@@ -1,0 +1,62 @@
+name: Capagraph X Evidence Publishing
+on:
+  schedule:
+    - cron: "45 8 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/social-x-publisher.yml"
+      - "scripts/social_x_publisher.py"
+      - "scripts/tests/test_social_x_publisher.py"
+      - "config/social-evidence-queue.json"
+
+concurrency:
+  group: capagraph-x-publisher
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts/tests -p 'test_social_x_publisher.py'
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SOCIAL_X_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: social-production
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.SOCIAL_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.SOCIAL_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.SOCIAL_AZURE_SUBSCRIPTION_ID }}
+      - name: Verify, reserve and send at most one approved post
+        env:
+          SOCIAL_X_ENABLED: ${{ vars.SOCIAL_X_ENABLED }}
+          SOCIAL_GITHUB_TOKEN: ${{ github.token }}
+          X_ACCOUNT_ID: ${{ vars.X_SOCIAL_ACCOUNT_ID }}
+          X_KEY_VAULT: ${{ vars.X_SOCIAL_KEY_VAULT }}
+          X_REFRESH_SECRET_NAME: ${{ vars.X_SOCIAL_REFRESH_SECRET_NAME }}
+          X_CLIENT_ID: ${{ secrets.X_SOCIAL_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_SOCIAL_CLIENT_SECRET }}
+        run: python -m scripts.social_x_publisher
