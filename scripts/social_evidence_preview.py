@@ -3,7 +3,8 @@ import argparse
 import datetime as dt
 import json
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit, urlunsplit
+import re
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 QUEUE = Path("config/social-evidence-queue.json")
 EVIDENCE = Path("config/catalog_editorial_evidence.json")
@@ -36,7 +37,28 @@ def build_preview(entries, evidence, day):
     return {"status": "draft_only", "date": day.isoformat(), "topic": e["id"],
             "title": e["title"], "text": e["text"], "source": e["vendorUrl"],
             "evidence_scope": e["disclosure"], "landing_pages": {
-            p: link(p) for p in ["x", "linkedin", "youtube", "instagram"]}}
+            p: link(p) for p in ["x", "linkedin", "youtube", "instagram", "reddit"]}}
+
+def render_reddit_draft(preview):
+    if preview.get("status") != "draft_only":
+        raise ValueError("Reddit requires an eligible draft-only preview")
+    source, page = preview["source"], preview["landing_pages"]["reddit"]
+    if any(ord(c) <= 32 or c in "<>" for c in source + page):
+        raise ValueError("Unsafe characters in a source or destination URL")
+    s, p = urlsplit(source), urlsplit(page)
+    if (s.scheme != "https" or not s.hostname or s.username or s.password or
+            (p.scheme, p.netloc, p.fragment) != ("https", "capagraph.com", "") or
+            parse_qs(p.query).get("utm_source") != ["reddit"]):
+        raise ValueError("Reddit draft needs an HTTPS source and tracked first-party page")
+    def escape(v):
+        return re.sub(r'([\\`*_{}\[\]<>()#+.!|>~])', lambda m: "\\" + m.group(1), v)
+    return ("# Reddit draft — manual only\n\n"
+            "Target: https://www.reddit.com/user/capagraph/ (own profile only).\n"
+            "Confirm the source and disclose your Capagraph affiliation before posting manually.\n\n"
+            f"## {escape(preview['title'])}\n\n{escape(preview['text'])}\n\n"
+            f"Official source: <{source}>\n\n"
+            f"Capagraph comparison: <{page}>\n")
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -49,6 +71,8 @@ def main():
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(o, indent=2, ensure_ascii=False) + "\n")
+    if o["status"] == "draft_only":
+        path.with_name("reddit-draft.md").write_text(render_reddit_draft(o), encoding="utf-8")
     print(o["status"])
 
 if __name__ == "__main__":

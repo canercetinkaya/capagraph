@@ -1,0 +1,96 @@
+name: Capagraph LinkedIn and Instagram Publishers
+on:
+  schedule:
+    - cron: "0 9 * * *"
+    - cron: "30 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        required: true
+        default: linkedin
+        options:
+          - linkedin
+          - instagram
+  pull_request:
+    paths:
+      - ".github/workflows/social-community-publishers.yml"
+      - "scripts/social_channel_dispatch.py"
+      - "scripts/linkedin_channel.py"
+      - "scripts/instagram_channel.py"
+      - "scripts/tests/test_social_channels.py"
+      - "config/social-evidence-queue.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capagraph-community-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts/tests -p 'test_social_channels.py'
+
+  publish-linkedin:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.SOCIAL_LINKEDIN_ENABLED == 'true' &&
+      ((github.event_name == 'schedule' && github.event.schedule == '0 9 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.channel == 'linkedin'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: social-linkedin
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify reviewed evidence and publish at most once
+        env:
+          SOCIAL_LINKEDIN_ENABLED: ${{ vars.SOCIAL_LINKEDIN_ENABLED }}
+          SOCIAL_GITHUB_TOKEN: ${{ github.token }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_ORGANIZATION_ID: ${{ vars.LINKEDIN_ORGANIZATION_ID }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          LINKEDIN_TOKEN_EXPIRES_ON: ${{ vars.LINKEDIN_TOKEN_EXPIRES_ON }}
+        run: python -m scripts.social_channel_dispatch linkedin
+
+  publish-instagram:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.SOCIAL_INSTAGRAM_ENABLED == 'true' &&
+      ((github.event_name == 'schedule' && github.event.schedule == '30 9 * * 1') ||
+      (github.event_name == 'workflow_dispatch' && inputs.channel == 'instagram'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: social-instagram
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify reviewed evidence and publish at most once
+        env:
+          SOCIAL_INSTAGRAM_ENABLED: ${{ vars.SOCIAL_INSTAGRAM_ENABLED }}
+          SOCIAL_GITHUB_TOKEN: ${{ github.token }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+          INSTAGRAM_TOKEN_EXPIRES_ON: ${{ vars.INSTAGRAM_TOKEN_EXPIRES_ON }}
+        run: python -m scripts.social_channel_dispatch instagram
