@@ -1,0 +1,39 @@
+name: Capagraph Daily Evidence Preview
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "config/social-evidence-queue.json"
+      - "config/catalog_editorial_evidence.json"
+      - "scripts/social_evidence_preview.py"
+      - "scripts/tests/test_social_evidence_preview.py"
+      - ".github/workflows/social-evidence-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capagraph-evidence-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify no-send preview gates
+        run: python -m unittest discover -s scripts/tests -p 'test_social_evidence_preview.py'
+      - name: Render scheduled preview (never publishes)
+        if: github.event_name != 'pull_request'
+        run: python scripts/social_evidence_preview.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: capagraph-evidence-preview
+          path: out/social-evidence/preview.json
+          retention-days: 14

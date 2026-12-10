@@ -1,4 +1,4 @@
-name: Capagraph Hybrid Social Content & Autopublish
+name: Capagraph Legacy Social Preview Digest
 
 on:
   schedule:
@@ -16,11 +16,6 @@ on:
           - poc
           - evidence
           - roadmap
-      publish:
-        description: "Auto-publish to platforms with configured official API secrets (X/LinkedIn/Instagram; Reddit is always draft-only)"
-        required: false
-        default: false
-        type: boolean
       send_preview_email:
         description: "Send HTML preview pack to hello@capagraph.com via Microsoft Graph"
         required: false
@@ -47,34 +42,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate grounded social pack, 1080x1350 PNG card & dispatch
+      - name: Generate legacy preview pack and optionally email the internal inbox
         env:
           # Microsoft Graph OAuth2 (already configured — delivers preview digest to hello@capagraph.com)
           GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
           GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
           GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
-          # Optional Official X API v2 OAuth 2.0 secrets (for X apps created on/after Dec 1, 2026)
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
-          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
-          X_OAUTH2_ACCESS_TOKEN: ${{ secrets.X_OAUTH2_ACCESS_TOKEN }}
-          # Optional Legacy X API v2 OAuth 1.0a secrets
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-          # Optional Official LinkedIn Posts API secrets (auto-enables LinkedIn publishing when set)
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
-          # Optional Official Instagram Graph API secrets (auto-enables IG publishing when set)
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           THEME="${{ github.event.inputs.theme || 'auto' }}"
           ARGS=(--theme "$THEME" --out-dir out/social)
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.publish }}" = "true" ]; then
-            ARGS+=(--publish)
-          fi
+          # This legacy digest is preview-only. Public publishing belongs to a separately reviewed workflow.
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.send_preview_email }}" = "true" ]; then
             ARGS+=(--send-preview-email)
           fi
