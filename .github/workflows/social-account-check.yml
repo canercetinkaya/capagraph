@@ -1,0 +1,91 @@
+name: Capagraph Social Account Check - No Post
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [linkedin, instagram, x]
+        required: true
+      acknowledge_x_read_cost:
+        description: "Confirm normal X API credit charges for one account identity lookup"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - ".github/workflows/social-account-check.yml"
+      - "scripts/social_account_verify.py"
+      - "scripts/tests/test_social_account_verify.py"
+      - "scripts/instagram_channel.py"
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts/tests -p 'test_social_account_verify.py'
+
+  verify-linkedin:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.channel == 'linkedin'
+    runs-on: ubuntu-latest
+    environment: social-linkedin
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify account only; never publish
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_ORGANIZATION_ID: ${{ vars.LINKEDIN_ORGANIZATION_ID }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+        run: python -m scripts.social_account_verify linkedin
+
+  verify-instagram:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.channel == 'instagram'
+    runs-on: ubuntu-latest
+    environment: social-instagram
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify account only; never publish
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+        run: python -m scripts.social_account_verify instagram
+
+  verify-x:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.channel == 'x' && inputs.acknowledge_x_read_cost == true
+    runs-on: ubuntu-latest
+    environment: social-production
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify account only; never publish
+        env:
+          X_VERIFY_ACCESS_TOKEN: ${{ secrets.X_VERIFY_ACCESS_TOKEN }}
+          X_VERIFY_ACCOUNT_ID: ${{ vars.X_SOCIAL_ACCOUNT_ID }}
+          ALLOW_X_VERIFY_PAID_READ: ${{ inputs.acknowledge_x_read_cost }}
+        run: python -m scripts.social_account_verify x

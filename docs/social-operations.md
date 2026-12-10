@@ -41,3 +41,9 @@ Both jobs stay disabled unless the repository owner explicitly sets the correspo
 - **Reddit**: [manual draft and platform approval policy](reddit-channel.md). No secret, API or public write configured.
 
 Neither runner renews LinkedIn or Instagram authorization by itself. Renew tokens in the provider console or via a reviewed provider-specific vault flow before `*_TOKEN_EXPIRES_ON`. The workflow stops if fewer than three days remain. Switch off by deleting the respective enable variable. The human account owner must grant OAuth; never put credentials into chat or code.
+
+## Credential preflight: verify without posting
+
+Leave all production enable switches off. In Actions, manually select **Capagraph Social Account Check - No Post** on `main`. The normal publisher workflows' manual buttons are **not** connection tests. This dedicated preflight does not read the queue, reserve any slot, refresh or rotate credentials, create media containers, publish, or write to the repository. A passing result proves identity (Instagram/X) or the configured Company Page role (LinkedIn), not permission to publish or successful upload.
+
+X needs a temporary already-issued user access token in `X_VERIFY_ACCESS_TOKEN` (not a refresh token); X credits must be authorized separately before opting in to the single account lookup. Remove the temporary verify token after the check. For LinkedIn and Instagram, use the same protected environment credentials and IDs as production, without enabling the send flags. No Reddit or YouTube check is added here.
