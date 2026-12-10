@@ -1,7 +1,157 @@
 {
-  "generatedAt": "2026-12-09T18:22:56.972146+00:00",
-  "totalRoadmapFeaturesTracked": 2443,
+  "generatedAt": "2026-12-10T01:34:53.408828+00:00",
+  "totalRoadmapFeaturesTracked": 2449,
   "items": [
+    {
+      "id": 583106,
+      "title": "Microsoft Copilot (Microsoft 365): Polished HTML reports by default in SharePoint",
+      "description": "When you ask Microsoft Copilot in SharePoint to create an HTML report or dashboard from files in a document library or from a list, Copilot now applies a built-in design skill automatically. Reports get a consistent, professional look: clean layouts, color used to show status and meaning, accessible charts, and clearly formatted numbers. ",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "SharePoint",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583106"
+    },
+    {
+      "id": 582983,
+      "title": "Microsoft 365 Apps: Cloud Update – Improvements to update delivery and rollout scheduling",
+      "description": "Cloud Update is introducing improvements to policy delivery and update scheduling, making rollouts more predictable and giving IT admins more control over timing. Here is what this means for you: Updates start sooner: Each device will receive its update schedule in advance, so updates can start immediately on the scheduled start date, wit",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft 365",
+        "Microsoft 365 app"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582983"
+    },
+    {
+      "id": 582978,
+      "title": "Microsoft Edge: Skills Recorder",
+      "description": "Teach Copilot Cowork a repeatable browser workflow by demonstrating it in Microsoft Edge. Skills Recorder turns your actions into a reusable personal skill that you can review, save, and ask Cowork to run later.",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Edge",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582978"
+    },
+    {
+      "id": 582831,
+      "title": "Microsoft Teams: Drag and Drop Video Participants in a meeting",
+      "description": "Meeting participants can now drag and drop video tiles on the main meeting stage to rearrange the order in which people appear. This lets you keep the people who matter most to the conversation in view. Changes apply only to your view and don't affect what other attendees see.\"",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582831"
+    },
+    {
+      "id": 582699,
+      "title": "Dynamics 365 Finance: Recipient generated electronic self-billed invoices in India",
+      "description": "Starting from 01 January 2027, taxpayers in India must submit electronic invoices on behalf of their vendors for any acquisitions from unregistered Indian suppliers or when ordering services from foreign suppliers.",
+      "status": "In development",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-10",
+      "products": [
+        "Dynamics 365 Finance",
+        "Dynamics 365 Supply Chain Management"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582699"
+    },
+    {
+      "id": 581897,
+      "title": "Dynamics 365 Project Operations: Expense Agent using MCP & business skills",
+      "description": "The Expense Agent in Dynamics 365 Project Operations takes the manual work out of expense reporting by automatically creating, itemizing and matching expenses. With MCP and business skills, you can also manage your expenses by chatting with an assistant on Microsoft Teams. Employees can now spend less time managing expenses, and finance t",
+      "status": "In development",
+      "gaDate": "August CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Dynamics 365 Project Operations"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581897"
+    },
+    {
+      "id": 579184,
+      "title": "Microsoft Teams: Multiple screen shares\nin Teams Rooms on Windows",
+      "description": "You can now view up to two shared screens side by side during meetings, reducing interruptions from screen hand-offs. Participants can switch between side-by-side and expanded views, identify presenters for each screen, and benefit from layouts optimized for single or dual displays. Available with Teams Rooms Pro.",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579184"
+    },
+    {
+      "id": 577399,
+      "title": "Microsoft Teams: Enhanced Copilot and AI controls for meetings",
+      "description": "Teams Meetings offer enhanced AI controls for Copilot and AI experiences. Organizers manage who can enable and access AI, while IT admins get a simpler policy model for governing AI across meetings and post-meeting experiences. These updates provide more predictable administration and greater flexibility for compliance and governance scen",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577399"
+    },
+    {
+      "id": 569018,
+      "title": "PowerPoint: Skills in Brand Kit",
+      "description": "Upload skill (.md file) in Brand Kit and use within PPT Copilot",
+      "status": "Launched",
+      "gaDate": "October CY2026",
+      "modified": "2026-12-10",
+      "products": [
+        "PowerPoint",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569018"
+    },
+    {
+      "id": 568785,
+      "title": "Microsoft Purview: Adaptive Scope evaluation control with recipient and site owner lifecycle status",
+      "description": "Microsoft Purview Adaptive Scopes will provide administrators with explicit control over lifecycle-state evaluation for recipients and site owners, helping ensure policy targeting and scope membership remain aligned with organizational requirements.",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Purview"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=568785"
+    },
+    {
+      "id": 564617,
+      "title": "Microsoft Purview: Information Protection - Rights Management connector – Certificate-based authentication",
+      "description": "The Microsoft Rights Management (RMS) connector is moving from shared-secret authentication to certificate-based authentication, improving its security posture. With this update, administrators configure their own Microsoft Entra app registration and certificate, then use the new PowerShell module to configure the certificate for each wor",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft Purview"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=564617"
+    },
+    {
+      "id": 560822,
+      "title": "SharePoint: eSignature for Microsoft 365 - Recipient groups",
+      "description": "Recipient groups in eSignature allow a recipient slot to be assigned to multiple people, such that any one of those people can fulfil the signing requirement on behalf of the group.",
+      "status": "Launched",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-10",
+      "products": [
+        "Microsoft 365",
+        "SharePoint"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=560822"
+    },
     {
       "id": 577548,
       "title": "Microsoft Copilot (Microsoft 365): Agent 365 Business Analytics experience",
@@ -287,18 +437,6 @@
         "Dynamics 365 Business Central"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=578068"
-    },
-    {
-      "id": 577399,
-      "title": "Microsoft Teams: Enhanced Copilot and AI controls for meetings",
-      "description": "Teams Meetings offer enhanced AI controls for Copilot and AI experiences. Organizers manage who can enable and access AI, while IT admins get a simpler policy model for governing AI across meetings and post-meeting experiences. These updates provide more predictable administration and greater flexibility for compliance and governance scen",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-12-09",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577399"
     },
     {
       "id": 570651,
@@ -3972,18 +4110,6 @@
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=566527"
     },
     {
-      "id": 564617,
-      "title": "Microsoft Purview: Information Protection - Rights Management connector – Certificate-based authentication",
-      "description": "The Microsoft Rights Management (RMS) connector is moving from shared-secret authentication to certificate-based authentication, improving its security posture. With this update, administrators configure their own Microsoft Entra app registration and certificate, then use the new PowerShell module to configure the certificate for each wor",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-11-24",
-      "products": [
-        "Microsoft Purview"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=564617"
-    },
-    {
       "id": 562345,
       "title": "Microsoft Purview: Archive SharePoint files under retention policies ",
       "description": "With the introduction of file archiving support in SharePoint Online, administrators are looking to seamlessly include archiving actions within their existing data retention policies. This means that, in addition to keeping or deleting data, admins want to now leverage Purview DLM to archive files according to organizational requirements,",
@@ -4169,128 +4295,6 @@
         "Microsoft Teams"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577173"
-    },
-    {
-      "id": 577172,
-      "title": "Microsoft 365: [Education] Assign Study and Learn in Teams and LMS Assignments",
-      "description": "Educators can assign Study and Learn from Student AI Guidelines in Teams and LMS Assignments. Students open guided learning support grounded in the assignment's title, instructions, and supported files and resources, helping them work through concepts and practice their understanding.",
-      "status": "Launched",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft 365",
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=577172"
-    },
-    {
-      "id": 574107,
-      "title": "Microsoft Teams: Chat for organizers and presenters in structured meetings and webinars on Teams Rooms on Android",
-      "description": "When a Teams Rooms on Android device acts as an organizer, co-organizer, or presenter in a structured meeting or webinar, you have access to the private chat for event management known as the Event Group. You can also switch to a separate chat with attendees, enabling smooth event experiences for all. Available in Teams Rooms Pro-licensed",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=574107"
-    },
-    {
-      "id": 573250,
-      "title": "Microsoft Teams: Invite attendees to register",
-      "description": "For an event that needs registration, send email invites to the selected people and groups who will be invited to register to the event",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=573250"
-    },
-    {
-      "id": 571387,
-      "title": "Microsoft Teams: Pop out sign language interpreter meeting video for continuous visibility",
-      "description": "Keep communication more accessible throughout your meeting. You can now pop out a sign language interpreter into a separate, resizable window that stays visible across monitors and apps. Designed to support Deaf and Hard of Hearing users, the sign language interpreter's popout video will persist while viewers are multitasking, sharing con",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571387"
-    },
-    {
-      "id": 571307,
-      "title": "Microsoft Edge: Autolaunch opt-in experience for managed devices",
-      "description": "Microsoft Edge will introduce an opt-in experience that allows users on managed devices to choose whether Edge launches automatically when Windows starts. Administrators can also manage this behavior through the LaunchEdgeOnWindowsStartupEnabled policy with opt-in, opt-out, and user-choice configurations.",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Edge"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571307"
-    },
-    {
-      "id": 568786,
-      "title": "Microsoft Edge: v.158 - Inline Switching for Workspaces",
-      "description": "Workspaces Inline Switching manages multiple Workspaces in a single window. Selecting a Workspace swaps in its tabs, theme, and context, with an easy return to the default space.",
-      "status": "Launched",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Edge"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=568786"
-    },
-    {
-      "id": 568366,
-      "title": "Microsoft Edge: v.158 - Automatically unsubscribe users from notifications sent by scam and malicious sites",
-      "description": "Microsoft Edge now helps further protect users from malicious web notifications. When a notification leads users to a site that Microsoft Defender SmartScreen blocks as a scam, phishing, or malware page, Edge automatically stops that source from sending users further notifications and lets users know. Users can review and restore any of t",
-      "status": "Launched",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Edge"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=568366"
-    },
-    {
-      "id": 568365,
-      "title": "Microsoft Edge: v.158 - Import Google account data anytime from Settings",
-      "description": "Microsoft Edge now lets users import their Google account data - including passwords, bookmarks, history, and autofill data - directly from Edge Settings, at any time after setup. Previously, users had no way to import this data from a Google account outside the first-run experience. With this update, the import flow is unified into a sin",
-      "status": "Launched",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Edge"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=568365"
-    },
-    {
-      "id": 560700,
-      "title": "Microsoft Teams: AI-powered notes for in-person\nmeetings with Facilitator in Teams Rooms on Android",
-      "description": "In addition to capturing real-time notes and meeting outcomes during scheduled or hybrid meetings, the Facilitator agent assists you with notes, decisions and actions for in-person meetings in Teams Rooms on Android. Simply invite Facilitator with one tap of the room console. Meeting notes appear on the front of room display or touch boar",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Teams",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=560700"
-    },
-    {
-      "id": 543713,
-      "title": "Microsoft Teams: Call quality feedback surveys for Teams Rooms on Android",
-      "description": "Users can now rate the quality of their calls and meetings and provide additional feedback on calling, video, and screen-sharing experiences to help organizations ensure consistent, high-quality experiences.",
-      "status": "Rolling out",
-      "gaDate": "November CY2026",
-      "modified": "2026-11-20",
-      "products": [
-        "Microsoft Teams"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=543713"
     }
   ]
 }

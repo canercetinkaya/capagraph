@@ -2,19 +2,19 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-09T18:22:53.678177+00:00",
-  "completedAt": "2026-12-09T18:57:57.942096+00:00",
+  "startedAt": "2026-12-10T01:34:51.497563+00:00",
+  "completedAt": "2026-12-10T02:02:23.569345+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2443,
+  "microsoftRoadmapTracked": 2449,
   "extractorCritic": {
     "activeProvider": "google_gemini_flash_lite_latest",
-    "totalVerifiedFacts": 1433,
-    "newlyPromotedInLastRun": 165
+    "totalVerifiedFacts": 1485,
+    "newlyPromotedInLastRun": 204
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,11 +24,11 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 3.31,
+      "durationSec": 1.93,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2443 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2449 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
@@ -43,22 +43,22 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 2100.36,
+      "durationSec": 1648.91,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] google_gemini(gemini-flash-lite-latest,k1) HTTP 503:",
-        "[llm_router] google_gemini(gemini-flash-lite-latest,k1) TimeoutError: The read operation timed out",
-        "[extraction] Saved 1433 verified facts in 1310.4s (budget exhausted: True)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1632, \"discoveredFeatureDocs\": 1250, \"reachableUrlsVerified\": 1345, \"changedDocsDetected\": 249, \"totalAutoVerifiedFacts\": 1433, \"newlyPromotedFacts\": 165, \"quarantinedClaims\": 43, \"activeLlmProvider\": \"google_"
+        "[llm_router] google_gemini(gemini-flash-lite-latest,k2) HTTP 429:",
+        "[llm_router] google_gemini(gemini-flash-lite-latest,k2) HTTP 429:",
+        "[extraction] Saved 1485 verified facts in 872.0s (budget exhausted: False)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 1669, \"discoveredFeatureDocs\": 1247, \"reachableUrlsVerified\": 1379, \"changedDocsDetected\": 191, \"totalAutoVerifiedFacts\": 1485, \"newlyPromotedFacts\": 204, \"quarantinedClaims\": 51, \"activeLlmProvider\": \"google_"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
-      "status": "deferred",
-      "durationSec": 0,
-      "exitCode": null,
+      "status": "passed",
+      "durationSec": 0.63,
+      "exitCode": 0,
       "logTail": [
-        "Enrichment time budget exhausted."
+        "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
       ]
     },
     {
@@ -67,7 +67,7 @@
       "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-09 (total days=6, verified_facts=1433, discovered_sources=1250, roadmap_items=2443, watchlist_changes=249)"
+        "[timeseries] Recorded 2026-12-10 (total days=7, verified_facts=1485, discovered_sources=1247, roadmap_items=2449, watchlist_changes=191)"
       ]
     },
     {
