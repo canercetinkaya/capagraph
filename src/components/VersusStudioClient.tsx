@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, ExternalLink, FileText, Link2, Table2 } from "lucide-react";
 import {
-  CAPABILITIES,
   CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
   RELATIONSHIP_LABELS,
@@ -15,12 +14,10 @@ import {
 import { ALL_SUB_FEATURES, groupSubFeaturesBySubcategory } from "@/data/subfeatures";
 import { POC_CRITERIA_BY_ONTOLOGY } from "@/data/poc-criteria";
 import {
-  getProductEvidenceNodes,
-  getProductFeatureEvidence,
   getProductSourceStatus,
-  getUnverifiedReason,
   isProductFeatureInScope,
 } from "@/lib/product-feature-evidence";
+import { getProcurementEvidence, procurementDescription, procurementExportCell, procurementStatus } from "@/lib/procurement-evidence";
 import { computeProductCoverage } from "@/lib/seo-hubs";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
@@ -123,7 +120,7 @@ export default function VersusStudioClient() {
     initB && validIds.has(initB) ? initB : "sentinelone-singularity"
   );
   const [slotC, setSlotC] = useState<string>(
-    initC && validIds.has(initC) ? initC : "paloalto-cortex-xdr"
+    initC && validIds.has(initC) ? initC : initA || initB ? "" : "paloalto-cortex-xdr"
   );
   const [m365Plan, setM365Plan] = useState<"m365-e5" | "m365-e3" | "m365-bp" | "none">(
     initM365 === "m365-e3" || initM365 === "m365-bp" || initM365 === "none"
@@ -178,42 +175,16 @@ export default function VersusStudioClient() {
 
   // Union of relevant sub-features across selected products
   const rows = useMemo(() => {
-    const relevantCapIds = new Set<string>();
-    const evidenceNodeUnion = new Set<string>();
-
-    for (const comp of selectedProducts) {
-      const nodes = getProductEvidenceNodes(comp.id);
-      for (const n of nodes) evidenceNodeUnion.add(n);
-      const hasMapped = Object.keys(comp.capabilities).length > 0;
-      for (const cap of CAPABILITIES) {
-        if (Boolean(comp.capabilities[cap.id]) || (!hasMapped && cap.category === comp.category)) {
-          relevantCapIds.add(cap.id);
-        }
-      }
-      for (const sf of ALL_SUB_FEATURES) {
-        if (sf.ontologyId && nodes.has(sf.ontologyId)) {
-          relevantCapIds.add(sf.parentCapabilityId);
-        }
-      }
-    }
-
-    const base = ALL_SUB_FEATURES.filter((sf) => {
-      if (!relevantCapIds.has(sf.parentCapabilityId)) return false;
-      return selectedProducts.some(
-        (comp) =>
-          isProductFeatureInScope(comp.id, sf.ontologyId) ||
-          Boolean(sf.ontologyId && evidenceNodeUnion.has(sf.ontologyId))
-      );
-    });
+    const base = ALL_SUB_FEATURES.filter((sf) =>
+      selectedProducts.some((comp) => isProductFeatureInScope(comp.id, sf.ontologyId))
+    );
 
     return base.filter((sf) => {
       if (rowMode === "third_party" && sf.provenance !== "third_party") return false;
-      const levels = selectedProducts.map(
-        (c) => getProductFeatureEvidence(c.id, sf.ontologyId).level
-      );
-      if (rowMode === "evidenced" && levels.every((l) => l === "unverified")) return false;
+      const evidence = selectedProducts.map((c) => getProcurementEvidence(c.id, sf.ontologyId));
+      if (rowMode === "evidenced" && !evidence.some((ev) => ev.editorial)) return false;
       if (rowMode === "diff") {
-        const allVals = new Set<string>(levels);
+        const allVals = new Set<string>(evidence.map((ev) => ev.level));
         if (m365Plan !== "none") {
           allVals.add(sf.basePlanSupport[m365Plan] ?? "none");
         }
@@ -235,7 +206,7 @@ export default function VersusStudioClient() {
       let partialCount = 0;
       let uniqueThirdParty = 0;
       for (const sf of rows) {
-        const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+        const ev = getProcurementEvidence(comp.id, sf.ontologyId);
         if (ev.level === "full") {
           fullCount++;
           if (sf.provenance === "third_party") uniqueThirdParty++;
@@ -262,14 +233,10 @@ export default function VersusStudioClient() {
     }
   };
 
-  const levelText = (lvl: string, compId?: string) => {
+  const levelText = (lvl: string) => {
     if (lvl === "full") return isTr ? "Tam (✓)" : "Full (✓)";
     if (lvl === "partial") return isTr ? "Kısmi (◐)" : "Partial (◐)";
     if (lvl === "none") return isTr ? "Yok (✗)" : "Missing (✗)";
-    if (compId) {
-      const r = getUnverifiedReason(compId);
-      return isTr ? r.badgeTr : r.badgeEn;
-    }
     return "—";
   };
 
@@ -305,11 +272,11 @@ export default function VersusStudioClient() {
         r.push(levelText(sf.basePlanSupport[m365Plan] ?? "none"));
       }
       for (const c of selectedProducts) {
-        const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
+        const ev = getProcurementEvidence(c.id, sf.ontologyId);
         r.push(
-          levelText(ev.level, c.id),
-          ev.fact ? (isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn) : "",
-          ev.fact?.officialSourceUrl ?? ""
+          procurementStatus(ev, dataLocale),
+          procurementDescription(ev, dataLocale),
+          ev.editorial?.vendor.url ?? ""
         );
       }
       return r;
@@ -349,7 +316,7 @@ export default function VersusStudioClient() {
             ? isTr
               ? "Kısıtlı"
               : "Restricted"
-            : `${sc.cov.pct}% ${isTr ? "Kanıtlı" : "Verified"}`,
+            : `${sc.cov.pct}% ${isTr ? "incelendi" : "reviewed"}`,
         sub: `✓ ${sc.fullCount} ${isTr ? "Tam" : "Full"} · ◐ ${sc.partialCount} ${isTr ? "Kısmi" : "Partial"} · ★ ${sc.uniqueThirdParty} ${isTr ? "3P Farkı" : "3P Unique"}`,
       })),
       tables: [
@@ -364,8 +331,8 @@ export default function VersusStudioClient() {
               ? [levelText(sf.basePlanSupport[m365Plan] ?? "none")]
               : []),
             ...selectedProducts.map((c) => {
-              const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
-              return levelText(ev.level, c.id);
+              const ev = getProcurementEvidence(c.id, sf.ontologyId);
+              return procurementExportCell(ev, dataLocale);
             }),
           ]),
         },
@@ -373,7 +340,7 @@ export default function VersusStudioClient() {
     });
   };
 
-  const renderBadge = (level: string, compId?: string) => {
+  const renderBadge = (level: string) => {
     if (level === "full") {
       return <span className="badge badge-full">{t.common.included}</span>;
     }
@@ -382,14 +349,6 @@ export default function VersusStudioClient() {
     }
     if (level === "none") {
       return <span className="badge badge-none">✗ {t.common.missing}</span>;
-    }
-    if (compId) {
-      const reason = getUnverifiedReason(compId);
-      return (
-        <span className="badge badge-neutral" title={isTr ? reason.detailTr : reason.detailEn}>
-          {isTr ? reason.badgeTr : reason.badgeEn}
-        </span>
-      );
     }
     return <span className="badge badge-neutral">—</span>;
   };
@@ -418,7 +377,7 @@ export default function VersusStudioClient() {
           <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
             {isTr
               ? `${COMPETITOR_PRODUCTS.length} kurumsal ürün arasından 2 veya 3 çözümü Microsoft 365 ile birlikte ${ALL_SUB_FEATURES.length} atomik yetenek üzerinden yan yana kıyaslayın.`
-              : `Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across ${ALL_SUB_FEATURES.length} source-verified atomic capabilities.`}
+              : `Compare 2 or 3 enterprise solutions side-by-side alongside Microsoft 365 across ${ALL_SUB_FEATURES.length} atomic capabilities.`}
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -461,7 +420,8 @@ export default function VersusStudioClient() {
                 const cells = [
                   sf.name[dataLocale],
                   ...(m365Plan !== "none" ? [sf.basePlanSupport[m365Plan] ?? "none"] : []),
-                  ...selectedProducts.map((c) => getProductFeatureEvidence(c.id, sf.ontologyId).level),
+                  ...selectedProducts.map((c) => procurementExportCell(getProcurementEvidence(c.id, sf.ontologyId), dataLocale)
+                    .replaceAll("|", "\\|").replace(/[\r\n]+/g, " ")),
                 ];
                 return `| ${cells.join(" | ")} |`;
               });
@@ -671,7 +631,7 @@ export default function VersusStudioClient() {
               className={`v5-lens-chip ${rowMode === "evidenced" ? "active" : ""}`}
               onClick={() => setRowMode("evidenced")}
             >
-              {isTr ? "Yalnızca Resmi Kanıtlılar" : "Verified Evidence Only"}
+              {isTr ? "Yalnızca İncelenenler" : "Reviewed Rows Only"}
             </button>
           </div>
           <span
@@ -714,7 +674,7 @@ export default function VersusStudioClient() {
                       color: isRestricted ? "var(--ink-muted)" : "var(--ink-primary)",
                     }}
                   >
-                    {isRestricted ? (isTr ? "Kısıtlı" : "Restricted") : `${cov.pct}%`}
+                    {isRestricted ? (isTr ? "Kısıtlı" : "Restricted") : `${cov.pct}% ${isTr ? "incelendi" : "reviewed"}`}
                   </span>
                 </div>
                 <Link
@@ -918,18 +878,20 @@ export default function VersusStudioClient() {
                             </td>
                           )}
                           {selectedProducts.map((comp) => {
-                            const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+                            const ev = getProcurementEvidence(comp.id, sf.ontologyId);
                             return (
                               <td key={comp.id}>
-                                <div>{renderBadge(ev.level, comp.id)}</div>
-                                {ev.fact && (
+                                <span className={`badge badge-${ev.level === "unverified" ? "neutral" : ev.level}`}>
+                                  {procurementStatus(ev, dataLocale)}
+                                </span>
+                                {ev.editorial && (
                                   <EvidencePopover
                                     triggerLabel={isTr ? "Kanıt" : "Evidence"}
                                     title={`${shortTitle(comp)} · ${sf.name[dataLocale]}`}
-                                    summary={isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn}
-                                    sourceUrl={ev.fact.officialSourceUrl}
+                                    summary={procurementDescription(ev, dataLocale)}
+                                    sourceUrl={ev.editorial.vendor.url}
                                     sourceLabel={isTr ? "Resmi Kaynak" : "Official Source"}
-                                    verifiedDate={ev.fact.verifiedAt}
+                                    muted={ev.level === "unverified"}
                                     closeLabel={isTr ? "Kapat" : "Close"}
                                   />
                                 )}
