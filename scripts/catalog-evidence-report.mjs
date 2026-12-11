@@ -49,8 +49,11 @@ export function reviewIssues(data, productsById, featureKeys, policies) {
       // Editorial citations only: AvePoint's first-party guides, not a crawler or registry grant.
       const avePointDocs = canonicalPublisher(slug) === "avepoint" && u.hostname === "learn.avepoint.com" && !u.search &&
         /^\/(m365|iaas-paas)\/[a-z0-9/-]+\.html$/.test(u.pathname);
+      // Editorial citations only; no host-level crawler or registry access is granted.
+      const netwrixEndpointDocs = canonicalPublisher(slug) === "netwrix" && u.hostname === "docs.netwrix.com" && !u.search &&
+        /^\/docs\/(?:kb\/)?endpointprotector\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*\/?$/.test(u.pathname);
       return policies.some(p => canonicalPublisher(p.vendorSlug) === canonicalPublisher(slug) && p.robotsTxtAllowed && p.tosReviewed &&
-        (avePointDocs || p.allowedHosts?.includes(u.hostname) || p.allowedUrls?.includes(u.href) || p.allowedUrls?.includes(canonical.href)));
+        (avePointDocs || netwrixEndpointDocs || p.allowedHosts?.includes(u.hostname) || p.allowedUrls?.includes(u.href) || p.allowedUrls?.includes(canonical.href)));
     } catch { return false; }
   }
   if (data.schemaVersion !== 1 || !Array.isArray(data.records)) return ["Invalid editorial file schema"];

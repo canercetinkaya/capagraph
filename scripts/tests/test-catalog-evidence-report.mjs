@@ -100,3 +100,25 @@ test("AvePoint first-party editorial guide namespace does not authorize other pu
     assert.match(check(url).join(), /vendor citation/);
   }
 });
+
+test("Netwrix Endpoint Protector editorial references stay inside first-party product namespaces", () => {
+  const registered = [...policy, { vendorSlug: "netwrix", allowedHosts: ["www.netwrix.com"], robotsTxtAllowed: true, tosReviewed: true }];
+  const check = (url, vendor = "Netwrix", rules = registered) =>
+    reviewIssues({ schemaVersion: 1, records: [{ ...row, vendor: { ...row.vendor, url } }] },
+      new Map([["example", { vendor }]]), keys, rules);
+  const base = "https://docs.netwrix.com";
+  const guide = base + "/docs/endpointprotector/configuration/cap_module/cappolicies";
+  assert.deepEqual(check(guide), []);
+  assert.deepEqual(check(base + "/docs/kb/endpointprotector/content-aware-protection-and-dpi/content-aware-policy-configuration"), []);
+  assert.match(check(guide, "Example").join(), /vendor citation/);
+  assert.match(check(guide, "Netwrix", policy).join(), /vendor citation/);
+  for (const url of [
+    base + "/docs/accessanalyzer/example",
+    base + "/docs/kb/endpointprotector-legacy/example",
+    base + "/docs/endpointprotector/../other/example",
+    base + "/docs/endpointprotector/test%2fexample",
+    "https://docs.netwrix.com.evil.test/docs/endpointprotector/test",
+    "https://name@docs.netwrix.com/docs/endpointprotector/test",
+    guide + "?return=elsewhere",
+  ]) assert.match(check(url).join(), /vendor citation/);
+});
