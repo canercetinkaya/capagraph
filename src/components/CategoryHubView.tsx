@@ -20,6 +20,7 @@ interface Props {
 export default function CategoryHubView({ model, allCategories }: Props) {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
+  const isBackup = model.slug === "m365-saas-backup-continuity";
 
   return (
     <main className="main-shell">
@@ -69,6 +70,9 @@ export default function CategoryHubView({ model, allCategories }: Props) {
           </h2>
         </div>
 
+        {isBackup && <p>{isTr
+          ? "İncelenen satır sayısı, desteklenen özellik sayısı değildir."
+          : "Rows reviewed are not a count of supported features."}</p>}
         <div className="preset-strip" style={{ marginBottom: 0 }}>
           {model.products.map((item) => {
             const comp = item.competitor;
@@ -77,12 +81,16 @@ export default function CategoryHubView({ model, allCategories }: Props) {
             const title = shortProduct.toLowerCase().startsWith(vendor.toLowerCase())
               ? shortProduct
               : `${vendor} — ${shortProduct}`;
-            const pctText =
+            const coverageLabel =
               item.verifiedCount === 0 && item.isRestricted
                 ? isTr
                   ? "Kısıtlı"
                   : "Restricted"
-                : `${item.pct}%`;
+                : isBackup
+                  ? isTr
+                    ? `${item.verifiedCount}/${item.inScopeCount} satır incelendi`
+                    : `${item.verifiedCount}/${item.inScopeCount} rows reviewed`
+                  : `${item.pct}%`;
 
             return (
               <div
@@ -107,8 +115,8 @@ export default function CategoryHubView({ model, allCategories }: Props) {
                     <span className="preset-tag">
                       {RELATIONSHIP_LABELS[comp.relationship][dataLocale]}
                     </span>
-                    <span className={`v9-comp-pct tier-${item.tier}`}>
-                      {pctText}
+                    <span className={isBackup ? "kpi-note" : `v9-comp-pct tier-${item.tier}`}>
+                      {coverageLabel}
                     </span>
                   </div>
                   <Link

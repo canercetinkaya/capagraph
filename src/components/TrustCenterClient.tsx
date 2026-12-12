@@ -91,13 +91,13 @@ export default function TrustCenterClient({
         </div>
         <h1 style={{ margin: "0.25rem 0 0.5rem" }}>
           {isTr
-            ? "Veri Şeffaflığı, Doğrulama Metodolojisi ve Sıfır Halüsinasyon Politikası"
-            : "Data Transparency, Verification Methodology & Zero-Hallucination Policy"}
+            ? "Resmî Kaynakları Nasıl İnceliyoruz?"
+            : "How We Review Official Sources"}
         </h1>
         <p style={{ margin: "0 0 1rem", color: "var(--ink-secondary)", maxWidth: "760px" }}>
           {isTr
-            ? "Capagraph üzerindeki her yetenek iddiası, yayıncı erişimine açık resmi üretici HTTPS dokümanlarına veya Microsoft'un resmi lisans kataloglarına dayanır. Bir üretici belirli bir atomik özelliği kamuya açık biçimde beyan etmemişse, Capagraph tahmin yürütmek yerine açıkça doğrulanmamış olarak işaretler."
-            : "Every capability claim on Capagraph is grounded in live, publisher-accessible official vendor HTTPS documentation or Microsoft's official licensing catalogs. When a vendor does not state a specific atomic feature publicly, Capagraph explicitly marks it unverified rather than guessing."}
+            ? "Karşılaştırmalarda üreticilerin kamuya açık belgelerini ve Microsoft’un resmî lisans kataloglarını kullanıyoruz. Bir özelliğin kapsamını bu kaynaklardan doğrulayamıyorsak bunu belirtiyoruz. Belge incelemesi, kendi ortamınızda yapılmış bir test değildir."
+            : "We use publicly available vendor documentation and Microsoft’s official licensing catalogs for comparisons. If those sources do not establish a feature’s scope, we mark it unverified. A documented claim is not a test in your environment."}
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "0.75rem" }}>
@@ -137,11 +137,11 @@ export default function TrustCenterClient({
 
       <section className="panel" style={{ padding: "1.25rem", marginBottom: "1.15rem" }}>
         <h2 style={{ margin: "0 0 0.65rem", fontSize: "1.02rem" }}>
-          {isTr ? "4 Temel Yönetişim Garantisi" : "4 Core Governance Guarantees"}
+          {isTr ? "İnceleme İlkeleri" : "Review Principles"}
         </h2>
         <ul style={{ margin: 0, paddingLeft: "1.2rem", color: "var(--ink-secondary)", lineHeight: 1.65, fontSize: "0.86rem" }}>
           <li>
-            <strong>{isTr ? "Sıfır Halüsinasyon Kuralı:" : "Zero-Hallucination Rule:"}</strong>{" "}
+            <strong>{isTr ? "Kanıt Yoksa Sonuç Yok:" : "No Evidence, No Verdict:"}</strong>{" "}
             {isTr
               ? 'Bir üreticinin kamuya açık dokümanında bir özellikten bahsedilmemesi asla "dahil" veya "yok" olarak yorumlanmaz. Yalnızca açık resmi beyanlar Çift-Eleştirmen (Dual-Critic) doğrulama kapısından geçer.'
               : 'Silence in a vendor\'s public datasheet is never treated as "included" or "excluded". Only explicit official statements pass our Dual-Critic verification gate.'}
@@ -149,8 +149,8 @@ export default function TrustCenterClient({
           <li>
             <strong>
               {isTr
-                ? "%100 Yayıncı ve robots.txt Uyumluluğu:"
-                : "100% Publisher & robots.txt Compliance:"}
+                ? "Yayıncının Erişim Kuralları:"
+                : "Publisher Access Rules:"}
             </strong>{" "}
             {isTr ? (
               <>

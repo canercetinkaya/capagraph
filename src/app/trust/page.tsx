@@ -14,14 +14,14 @@ import { getCatalogEditorialEvidence } from "@/lib/catalog-editorial-evidence";
 import { SITE_URL } from "@/lib/seo-hubs";
 
 export const metadata: Metadata = {
-  title: "Data Transparency, Verification Methodology & Trust Center",
-  description: `Live verification telemetry, zero-hallucination policy, robots.txt compliance, and source-citation methodology powering Capagraph across ${COMPETITOR_PRODUCTS.length} enterprise vendors and ${ALL_SUB_FEATURES.length} atomic capabilities.`,
+  title: "Official Sources, Evidence Standards & Limitations",
+  description: `How Capagraph reviews official sources across ${COMPETITOR_PRODUCTS.length} enterprise vendors and ${ALL_SUB_FEATURES.length} capability criteria, handles gaps, and distinguishes documentation from testing.`,
   alternates: { canonical: "/trust" },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/trust`,
-    title: "Capagraph Trust Center — Verification Methodology & Live Telemetry",
-    description: "How Capagraph verifies official vendor documentation with zero hallucination and 100% publisher compliance.",
+    title: "Capagraph Trust Center: Official Sources and Limitations",
+    description: "How Capagraph reviews official vendor documentation, marks unverified claims, and distinguishes documentation from testing.",
   },
 };
 

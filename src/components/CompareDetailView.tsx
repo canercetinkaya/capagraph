@@ -29,6 +29,10 @@ export default function CompareDetailView({ model, totalCount }: Props) {
     (!onlyReviewed || row.editorial) && (!needle ||
       `${row.nameTr} ${row.nameEn}`.toLocaleLowerCase(dataLocale).includes(needle)));
   const { competitor } = model;
+  const plannerReviewHref = model.migrationReview
+    ? `/planner?review=${encodeURIComponent(competitor.id)}&tool=brief`
+    : null;
+  const plannerReviewLabel = isTr ? "PoC ölçütlerini Planner’da aç →" : "Open PoC checks in Planner →";
   const categorySlug = getCategorySlug(competitor.category);
   const relatedPeers = getRelatedCompetitors(competitor, 6);
   const sourceStatus = getProductSourceStatus(competitor.id);
@@ -90,12 +94,21 @@ export default function CompareDetailView({ model, totalCount }: Props) {
         </div>
 
         <div>
+          {plannerReviewHref && (
+            <Link
+              href={plannerReviewHref}
+              className="btn-primary"
+              style={{ textDecoration: "none", display: "inline-block" }}
+            >
+              {plannerReviewLabel}
+            </Link>
+          )}
           <Link
             href={`/?focus=${encodeURIComponent(competitor.id)}`}
-            className="btn-primary"
-            style={{ textDecoration: "none", display: "inline-block" }}
+            className={plannerReviewHref ? "doc-link" : "btn-primary"}
+            style={{ textDecoration: "none", display: plannerReviewHref ? "block" : "inline-block" }}
           >
-            {t.compare.detailOpenMatrix}
+            {isTr ? "Ürünü yetenek matrisinde aç →" : "Open product in capability matrix →"}
           </Link>
           {model.relevantSubFeatures.length > 0 && <p>
             <a href="#catalog-feature-evidence" className="doc-link">
@@ -200,9 +213,9 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           <h2 className="panel-title" id="migration-differences">{migrationTitle[dataLocale]}</h2>
         </div>
         <MigrationReviewContent review={model.migrationReview} locale={dataLocale} />
-        <Link className="doc-link" href={`/planner?review=${encodeURIComponent(competitor.id)}&tool=brief`}>
-          {isTr ? "İsteğe bağlı PoC ölçütlerini aç →" : "Open optional PoC checks →"}
-        </Link>
+        {plannerReviewHref && (
+          <Link className="doc-link" href={plannerReviewHref}>{plannerReviewLabel}</Link>
+        )}
       </section>}
 
       {model.relevantSubFeatures.length > 0 && (

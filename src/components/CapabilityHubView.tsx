@@ -13,6 +13,7 @@ export default function CapabilityHubView({ model }: Props) {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
   const { capability } = model;
+  const isBackup = capability.id === "backup-immutable-pitr";
 
   const formatLvl = (lvl: string) => {
     if (lvl === "full") return t.common.included;
@@ -161,6 +162,9 @@ export default function CapabilityHubView({ model }: Props) {
                 : `Matching Third-Party Enterprise Solutions (${model.competitors.length})`}
             </h2>
           </div>
+          {isBackup && <p>{isTr
+            ? "İncelenen satır sayısı, desteklenen özellik sayısı değildir."
+            : "Rows reviewed are not a count of supported features."}</p>}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
             {model.competitors.map((item) => (
               <Link
@@ -175,12 +179,16 @@ export default function CapabilityHubView({ model }: Props) {
                 }}
               >
                 <span>{item.competitor.productName.split("(")[0].trim()}</span>
-                <span className={`v9-comp-pct tier-${item.tier}`}>
+                <span className={isBackup ? "kpi-note" : `v9-comp-pct tier-${item.tier}`}>
                   {item.verifiedCount === 0 && item.isRestricted
                     ? isTr
                       ? "Kısıtlı"
                       : "Restricted"
-                    : `${item.pct}%`}
+                    : isBackup
+                      ? isTr
+                        ? `${item.verifiedCount}/${item.inScopeCount} satır incelendi`
+                        : `${item.verifiedCount}/${item.inScopeCount} rows reviewed`
+                      : `${item.pct}%`}
                 </span>
               </Link>
             ))}
