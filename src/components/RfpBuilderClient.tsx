@@ -1,6 +1,6 @@
 "use client";
 
-import { matchScore } from "@/lib/decision-flow";
+import { matchScore, hasSupportDecision, pocCandidates } from "@/lib/decision-flow";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -238,7 +238,7 @@ export default function RfpBuilderClient() {
   }, [catScope, selectedFeatures, candidates, requested, dataLocale]);
 
   const top3VsHref = useMemo(() => {
-    const top = rankedVendors.filter(v => v.total > v.unverified).slice(0, 3);
+    const top = rankedVendors.filter(hasSupportDecision).slice(0, 3);
     if (top.length < 2) return "/vs";
     const params = new URLSearchParams();
     params.set("a", top[0].comp.id);
@@ -298,7 +298,7 @@ export default function RfpBuilderClient() {
         "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
       ],
       ...top10.map((v, idx) => [
-        idx + 1,
+        hasSupportDecision(v) ? idx + 1 : "—",
         shortTitle(v.comp),
         scoreLabel(v),
         v.full,
@@ -312,14 +312,12 @@ export default function RfpBuilderClient() {
     downloadCsvReport("capagraph-rfp-scorecard.csv", headers, rows);
   };
 
-  const handleExportPocKit = () => {
-    const netskope = COMPETITOR_PRODUCTS.find((c) => c.id === "netskope-one-sse");
-    const forcepoint = COMPETITOR_PRODUCTS.find((c) => c.id === "forcepoint-dlp");
-    const compareVendors: CompetitorProduct[] =
-      requested !== null ? candidates : template?.id === "rfp-endpoint-dlp-poc" && netskope && forcepoint
-        ? [netskope, forcepoint]
-        : rankedVendors.slice(0, 2).map((v) => v.comp);
+  const fixedPair = template?.id === "rfp-endpoint-dlp-poc" && selection === null && !category
+    ? COMPETITOR_PRODUCTS.filter(c => c.id === "netskope-one-sse" || c.id === "forcepoint-dlp")
+    : null;
+  const compareVendors = pocCandidates(rankedVendors, requested !== null ? candidates : fixedPair);
 
+  const handleExportPocKit = () => {
     const fmtStatus = (
       comp: CompetitorProduct | undefined,
       ontologyId: string | undefined
@@ -427,7 +425,7 @@ export default function RfpBuilderClient() {
         },
         {
           label: isTr ? "1. Sıra Aday" : "Top Ranked Vendor",
-          value: top10[0] && top10[0].total > top10[0].unverified ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
+          value: top10[0] && hasSupportDecision(top10[0]) ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
         },
       ],
       tables: [
@@ -460,7 +458,7 @@ export default function RfpBuilderClient() {
             ...statusHeaders,
           ],
           rows: top10.map((v, idx) => [
-            String(idx + 1),
+            hasSupportDecision(v) ? String(idx + 1) : "—",
             shortTitle(v.comp),
             scoreLabel(v),
             String(v.full),
@@ -496,14 +494,19 @@ export default function RfpBuilderClient() {
           >
             {isTr ? "İlk 3 Lideri VS'de Kıyasla →" : "Compare Top 3 in VS →"}
           </Link>}
+          {selectedFeatures.length > 0 && !compareVendors.length && (
+            <small role="status">{isTr
+              ? "Otomatik PoC adayı yok. Bir ürünü incelemek için karşılaştırma sayfasından RFP’ye ekleyin."
+              : "No automatic PoC candidates. Start an RFP from a product comparison to review it manually."}</small>
+          )}
           <button
             type="button"
             className="btn-primary"
-            disabled={!selectedFeatures.length || !rankedVendors.length}
+            disabled={!selectedFeatures.length || !compareVendors.length}
             onClick={handleExportPocKit}
             style={{ cursor: "pointer", padding: "0.42rem 0.85rem", fontSize: "0.8rem" }}
           >
-            {isTr ? "PoC Değerlendirme Seti (Excel)" : "PoC Evaluation Kit (Excel)"}
+            {isTr ? "PoC Değerlendirme Seti (CSV)" : "PoC Evaluation Kit (CSV)"}
           </button>
           <button
             type="button"
@@ -776,7 +779,7 @@ export default function RfpBuilderClient() {
                     partial: m365Scores.e5.partial,
                     pct: m365Scores.e5.score,
                   },
-                  ...rankedVendors.filter(v => v.total > v.unverified).slice(0, 5).map((v) => ({
+                  ...rankedVendors.filter(hasSupportDecision).slice(0, 5).map((v) => ({
                     name: shortTitle(v.comp),
                     full: v.full,
                     partial: v.partial,
@@ -802,7 +805,7 @@ export default function RfpBuilderClient() {
                   <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                     <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
                       <span style={{ color: "var(--ink-muted)", marginRight: "0.4rem" }}>
-                        #{idx + 1}
+                        {hasSupportDecision(v) ? `#${idx + 1}` : "—"}
                       </span>
                       <Link
                         href={`/compare/${getComparisonSlug(v.comp)}`}

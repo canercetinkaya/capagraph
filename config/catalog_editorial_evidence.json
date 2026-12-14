@@ -4080,6 +4080,166 @@
       }
     },
     {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.email_secops_training.automated_email_remediation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Connected Microsoft 365 mailboxes with post-delivery protection.",
+        "tr": "Teslim sonrası koruması etkin bağlı Microsoft 365 posta kutuları."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/EmailSetupPostDelivery/EmailM365PDP/index.html",
+        "locator": "Microsoft 365 PDP / Auto search and remediate",
+        "note": {
+          "en": "The service can automatically quarantine delivered mail later classified as malicious. This does not establish investigation of an entire incident cluster.",
+          "tr": "Hizmet sonradan zararlı olarak sınıflandırılan iletileri otomatik karantinaya alabilir. Bu işlem ilişkili tüm olayların birlikte incelendiğini doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/air-about",
+        "locator": "Automated investigation and response",
+        "note": {
+          "en": "Defender for Office 365 Plan 2 investigations can propose remediation actions that need approval.",
+          "tr": "Defender for Office 365 Plan 2 incelemeleri onay gerektiren düzeltme işlemleri önerebilir."
+        }
+      }
+    },
+    {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Inbound authentication, enforcement and DMARC reporting.",
+        "tr": "Gelen iletilerde kimlik doğrulama, ilke uygulama ve DMARC raporlama."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/Authentication/MessageAuthentication/index.html",
+        "locator": "Message Authentication / DMARC and DKIM",
+        "note": {
+          "en": "Sophos documents SPF, DKIM and DMARC checks with failure actions. Verify aggregate DMARC reporting and its licensing separately.",
+          "tr": "Sophos, SPF, DKIM ve DMARC kontrollerini ve başarısız doğrulama işlemlerini belgeliyor. Toplu DMARC raporlamasını ve lisansını ayrıca doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about",
+        "locator": "How SPF, DKIM and DMARC work together",
+        "note": {
+          "en": "Microsoft describes identity alignment and policy evaluation. Verify reporting separately.",
+          "tr": "Microsoft kimlik hizalamasını ve ilke değerlendirmesini açıklıyor. Raporlamayı ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Suspicious attachments eligible for Intelix dynamic analysis.",
+        "tr": "Intelix dinamik analizine uygun şüpheli ekler."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailAntiMalware/index.html",
+        "locator": "Anti-malware / SophosLabs Intelix",
+        "note": {
+          "en": "Sophos Email can detonate attachments in a cloud sandbox. Check limits for large or deeply nested archives and how unscannable messages are handled.",
+          "tr": "Sophos Email ekleri bulutta yalıtılmış bir ortamda çalıştırabilir. Büyük veya çok katmanlı arşiv sınırlarını ve taranamayan iletilere uygulanan işlemi kontrol edin."
+        },
+        "related": {
+          "url": "https://www.sophos.com/en-us/content/email-appliances",
+          "locator": "Sophos Email — attachment detonation in the cloud sandbox"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-about",
+        "locator": "How Safe Attachments works",
+        "note": {
+          "en": "Safe Attachments analyzes files in a virtual environment according to policy.",
+          "tr": "Safe Attachments dosyaları ilkeye göre sanal ortamda inceler."
+        }
+      }
+    },
+    {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Executive impersonation and individual writing style.",
+        "tr": "Yönetici taklidi ve kişiye özgü yazım tarzı."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-us/manageyourproducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailImpersProtection/index.html",
+        "locator": "VIP Impersonation / General Impersonation",
+        "note": {
+          "en": "VIP protection can detect near matches to protected names. General machine learning detection does not establish a writing profile for each executive.",
+          "tr": "VIP koruması, korunan adlara benzeyen adları da saptayabilir. Genel makine öğrenmesi kullanımı, her yönetici için yazım profili oluşturulduğunu doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+        "locator": "Mailbox intelligence and impersonation protection",
+        "note": {
+          "en": "Mailbox intelligence and user or domain protection do not by themselves demonstrate writing-style analysis.",
+          "tr": "Posta kutusu zekâsı ile kullanıcı ve alan adı koruması tek başına yazım tarzı analizini kanıtlamaz."
+        }
+      }
+    },
+    {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "QR codes in the message body and supported attachment formats.",
+        "tr": "İleti gövdesi ve desteklenen ek biçimlerindeki QR kodları."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailURLProtection/index.html",
+        "locator": "QR Code Scanning / Extract URLs",
+        "note": {
+          "en": "URL extraction mode checks the embedded destination for threats. The alternative mode flags all QR codes without evaluating their contents.",
+          "tr": "Adres çıkarma modu QR kodundaki hedefi tehditlere karşı denetler. Diğer mod içeriğini değerlendirmeden tüm QR kodlarını işaretler."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new",
+        "locator": "December 2023 — QR code phishing protection",
+        "note": {
+          "en": "The announcement covers QR codes in the message body. Validate attachment formats separately.",
+          "tr": "Duyuru ileti gövdesindeki QR kodlarını kapsıyor. Ek biçimlerini ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "sophos-email-security",
+      "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Links rewritten by Sophos Email.",
+        "tr": "Sophos Email tarafından yeniden yazılan bağlantılar."
+      },
+      "vendor": {
+        "url": "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailURLProtection/index.html",
+        "locator": "Time of Click URL Protection",
+        "note": {
+          "en": "The service checks rewritten links when clicked and blocks malicious destinations. Check rewriting settings for signed and plain-text messages.",
+          "tr": "Hizmet yeniden yazılan bağlantıları tıklama anında kontrol eder ve zararlı hedefleri engeller. İmzalı ve düz metin iletilerin yeniden yazma ayarlarını kontrol edin."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+        "locator": "Safe Links settings for email",
+        "note": {
+          "en": "Safe Links checks links at click time. Rewriting and API-only behavior depend on policy and client support.",
+          "tr": "Safe Links bağlantıları tıklama anında denetler. Yeniden yazma ve yalnızca API kullanımı ilkeye ve istemci desteğine bağlıdır."
+        }
+      }
+    },
+    {
       "productId": "sophos-intercept-x",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",

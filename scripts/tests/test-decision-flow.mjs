@@ -18,7 +18,7 @@ load.extensions[".ts"] = (module, filename) => {
 const { getProductFeatureEvidence, getAutomatedCandidate } = load("../../src/lib/product-feature-evidence.ts");
 const { records } = load("../../config/catalog_editorial_evidence.json");
 const { encodeScenario, decodeScenario } = load("../../src/lib/public-scenario.ts");
-const { rfpLink, matchScore } = load("../../src/lib/decision-flow.ts");
+const { rfpLink, matchScore, hasSupportDecision, pocCandidates } = load("../../src/lib/decision-flow.ts");
 const { COMPETITOR_PRODUCTS } = load("../../src/data/catalog.ts");
 
 test("shared scenarios whitelist fields and ignore legacy offers at both boundaries", () => {
@@ -73,11 +73,12 @@ test("shortlists retain products and resolve only applicable templates", () => {
   assert.equal(route("veeam-m365", "forcepoint-dlp").get("template"), "custom");
 });
 
-test("Elastic and FortiMail starter criteria have scoped reviews and reproducible scores", () => {
+test("EDR and email starter criteria have scoped reviews and reproducible scores", () => {
   const builder = fs.readFileSync(new URL("../../src/components/RfpBuilderClient.tsx", import.meta.url), "utf8");
   for (const [product, template, score, pending] of [
     ["elastic-security-xdr", "rfp-edr", 42, 3],
     ["fortinet-fortimail", "rfp-email", 67, 0],
+    ["sophos-email-security", "rfp-email", 75, 0],
   ]) {
     const block = builder.split('id: "' + template + '"')[1].split("]")[0];
     const ids = [...block.matchAll(/"([a-z_]+\.[a-z_]+\.[a-z_]+)"/g)].map(m => m[1]);
@@ -93,4 +94,15 @@ test("Elastic and FortiMail starter criteria have scoped reviews and reproducibl
     assert.equal(count("none"), 0);
     assert.equal(matchScore(count("full"), count("partial"), levels.length), score);
   }
+});
+
+test("pending evidence cannot earn a rank or fill an automatic PoC slot", () => {
+  const pending = { comp: "unknown", total: 6, unverified: 6 };
+  const reviewed = { comp: "reviewed", total: 6, unverified: 5 };
+  assert.equal(hasSupportDecision(pending), false);
+  assert.equal(hasSupportDecision(reviewed), true);
+  assert.deepEqual(pocCandidates([pending], null), []);
+  assert.deepEqual(pocCandidates([reviewed, pending], null), ["reviewed"]);
+  assert.deepEqual(pocCandidates([reviewed, pending], ["unknown"]), ["unknown"]);
+  assert.deepEqual(pocCandidates([reviewed], []), []);
 });

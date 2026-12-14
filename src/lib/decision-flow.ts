@@ -19,3 +19,15 @@ export function rfpLink(products: Pick<CompetitorProduct, "id" | "category">[]) 
 export function matchScore(full: number, partial: number, total: number) {
   return total > 0 ? Math.round(((full + partial * 0.5) / total) * 100) : 0;
 }
+
+// Unknowns remain available for manual investigation, but never get a rank.
+export function hasSupportDecision(row: { total: number; unverified: number }) {
+  return row.total > row.unverified;
+}
+
+export function pocCandidates<T>(
+  rows: { comp: T; total: number; unverified: number }[],
+  explicit: T[] | null,
+) {
+  return explicit ?? rows.filter(hasSupportDecision).slice(0, 2).map(row => row.comp);
+}
