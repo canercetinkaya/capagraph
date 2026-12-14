@@ -1249,18 +1249,15 @@ def load_product_scope(root: Path) -> dict[str, dict[str, set[str]]]:
 
 def is_node_in_product_scope(node_id: str, parent_cap: str, capabilities: list[str],
                              scope_spec: dict[str, set[str]] | None) -> bool:
-    if parent_cap not in capabilities:
-        return False
-    if not scope_spec:
-        return True
-    parts = node_id.split(".")
-    group = parts[1] if len(parts) >= 3 else ""
-    leaf = parts[-1]
-    groups = scope_spec.get("groups", set())
-    leaves = scope_spec.get("leaves", set())
-    if not groups and not leaves:
-        return True
-    return group in groups or leaf in leaves
+    if scope_spec:
+        groups = scope_spec.get("groups", set())
+        leaves = scope_spec.get("leaves", set())
+        if groups or leaves:
+            parts = node_id.split(".")
+            group = parts[1] if len(parts) >= 3 else ""
+            leaf = parts[-1]
+            return group in groups or leaf in leaves
+    return parent_cap in capabilities
 
 
 def read_products(root: Path) -> dict[str, dict[str, Any]]:

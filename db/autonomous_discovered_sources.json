@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:44:39.574502+00:00",
-  "totalDiscoveredSources": 1509,
-  "productsCovered": 115,
+  "updatedAt": "2026-12-14T15:55:37Z",
+  "totalDiscoveredSources": 1688,
+  "productsCovered": 140,
   "exhaustedExtractionVersion": 6,
   "exhaustedUrls": [
     "https://abnormal.ai/from-risk-to-resilience",
@@ -14340,6 +14340,1438 @@
       "anchor": "canali di chat,",
       "discoveredFrom": "https://www.zoom.com/it/products/collaboration-tools/features/",
       "discoveredAt": "2026-12-10T01:47:01.423434+00:00"
+    },
+    {
+      "productId": "cloudflare-email-security",
+      "vendorSlug": "cloudflare",
+      "url": "https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/impersonation-registry/",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cloudflare-email-security",
+      "vendorSlug": "cloudflare",
+      "url": "https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/auto-moves/",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cloudflare-email-security",
+      "vendorSlug": "cloudflare",
+      "url": "https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cloudflare-email-security",
+      "vendorSlug": "cloudflare",
+      "url": "https://developers.cloudflare.com/dmarc-management/",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "sublime-email-security",
+      "vendorSlug": "sublime-security",
+      "url": "https://docs.sublime.security/docs/track-link-clicks",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cyberhaven-ddr",
+      "vendorSlug": "cyberhaven",
+      "url": "https://www.cyberhaven.com/product/data-loss-prevention",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "keepit-m365-backup",
+      "vendorSlug": "keepit",
+      "url": "https://www.keepit.com/services/backup-microsoft-365/",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "druva-m365-backup",
+      "vendorSlug": "druva",
+      "url": "https://www.druva.com/solutions/microsoft-365-backup",
+      "discoveredAt": "2026-12-14T11:34:31.695863+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cyberhaven-ddr",
+      "vendorSlug": "cyberhaven",
+      "url": "https://www.cyberhaven.com/product/insider-risk-management",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cyberhaven-ddr",
+      "vendorSlug": "cyberhaven",
+      "url": "https://www.cyberhaven.com/product/dspm",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "cyberhaven-ddr",
+      "vendorSlug": "cyberhaven",
+      "url": "https://www.cyberhaven.com/product/ai-security",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "vendorSlug": "hornetsecurity",
+      "url": "https://www.hornetsecurity.com/en/services/365-total-backup/",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "vendorSlug": "hornetsecurity",
+      "url": "https://www.hornetsecurity.com/en/services/365-total-protection/",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "varonis-interceptor-email",
+      "vendorSlug": "varonis",
+      "url": "https://www.varonis.com/blog/varonis-interceptor",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "rpost-rmail",
+      "vendorSlug": "rpost",
+      "url": "https://rpost.com/rpostone-platform",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "aws-quicksight",
+      "vendorSlug": "aws",
+      "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "aws-quicksight",
+      "vendorSlug": "aws",
+      "url": "https://docs.aws.amazon.com/quicksight/latest/user/quicksight-q.html",
+      "discoveredAt": "2026-12-14T14:34:53.749315+00:00",
+      "sourceType": "official_docs",
+      "status": "ok"
+    },
+    {
+      "productId": "adobe-acrobat-sign",
+      "url": "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/webhookapis",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/webhookapis",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hcl-bigfix-workspace",
+      "url": "https://help.hcl-software.com/bigfix/11.0/patch/Patch/Patch_Dashboard/c_patch_compliance_report.html",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://help.hcl-software.com/bigfix/11.0/patch/Patch/Patch_Dashboard/c_patch_compliance_report.html",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hcl-bigfix-workspace",
+      "url": "https://help.hcl-software.com/bigfix/11.0/platform/index.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://help.hcl-software.com/bigfix/11.0/patch/Patch/Patch_Dashboard/c_patch_compliance_report.html",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/learn-overview",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/plan",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/install",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/license-solution",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/aida-overview",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/security-access",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/devices",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/groups",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "url": "https://docs.adaptiva.com/platform/user-guide/locations",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.adaptiva.com/platform/user-guide",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/GettingStarted/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourAccount/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/LicensingGuide/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/PeopleAndDevices/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/XDRSecOps/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/XDRSecOps/Integrations/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/AI/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sophos-email-security",
+      "url": "https://docs.sophos.com/fusion/customer/help/en-us/index.html?contextId=onboarding-email",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/about/security",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/tanium-atlas",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/endpoint-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/exposure-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/security-operations",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/agentsight",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "tanium-aem",
+      "url": "https://www.tanium.com/platform/integrations-and-connectivity",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.tanium.com/solutions/autonomous-patch-management",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "bigid-dspm",
+      "url": "https://docs.bigid.com/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.bigid.com/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "bigid-dspm",
+      "url": "https://docs.bigid.com/consent/docs",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.bigid.com/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/latest",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/index.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/business-user.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.11.0.cl/business-user.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/notes.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/notes-weekly.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/release-history.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/26-11-0-cl.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/26-10-0-cl.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/26-9-0-cl.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.thoughtspot.com/cloud/latest/business-user",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "aws-workspaces",
+      "url": "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "aws-workspaces",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/docconventions.html",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "cybereason-edr",
+      "url": "https://www.cybereason.com/platform/endpoint-detection-response-edr",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.cybereason.com/platform/endpoint-detection-response-edr",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/products/n-sight-rmm",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/products",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/solutions/remote-monitoring-and-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/solutions/msp-software",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/solutions/it-departments",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/de/products/n-sight-rmm",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/es/products/n-sight-rmm",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/fr/products/n-sight-rmm",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/it/products/n-sight-rmm",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/pt-br/products/n-sight-rmm",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nable-uem",
+      "url": "https://www.n-able.com/product-login",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.n-able.com/products/n-sight-rmm",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "perception-point-email",
+      "url": "https://perception-point.io/platform/advanced-email-security/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://perception-point.io/platform/advanced-email-security/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/products/automation-360",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/br/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/de/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/jp/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/la/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/kr/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/tw/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/fr/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/ae/products/agentic-process-automation-system",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "automation-anywhere-360",
+      "url": "https://www.automationanywhere.com/ai",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.automationanywhere.com/products/automation-360",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/artificial-intelligence/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/document-management/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/document-automation/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/workflow-automation/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/content-collaboration/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/m-files-platform/capabilities/security-compliance/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/solutions/hubshare/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/solutions-by-industry/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "m-files-platform",
+      "url": "https://www.m-files.com/solutions-by-industry/accounting/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.m-files.com/m-files-platform/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/ai/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/ai/agents/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/ai/copilot/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/ai/features/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/work-intelligence/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/security/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/dashboards/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/whiteboard/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/workflow-automation/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "url": "https://www.wrike.com/features/gantt-chart/",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.wrike.com/features/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/why/enterprise-class",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/ai-based-contract-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/ironclad-ai",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/integrations",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/create-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/review-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/sign-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/store-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/analyze-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ironclad-clm",
+      "url": "https://ironcladapp.com/product/fulfill-contracts",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://ironcladapp.com/product/",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/ai-applications",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/agents",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/business-intelligence",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/reporting",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/embedded-analytics",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/ai",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/agentic-analytics",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/data-modeling",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/spreadsheets",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "url": "https://www.sigmacomputing.com/product/python-sql",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.sigmacomputing.com/product",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://www.nexthink.com/platform",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/workplace-experience",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/vdi-experience",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/mobile-experience",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/application-experience",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/flow",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/experience-central",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/workspace",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/ai-activation-hub",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "nexthink-infinity",
+      "url": "https://nexthink.com/platform/spark",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.nexthink.com/platform",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/organization-level-controls",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/product/all-features",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/enterprise",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/product/dev",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/product/demos",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/category/new-to-notion",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/category/sidebar-navigation",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/category/meet-your-workspace",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/category/account-settings-and-privacy",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "notion-enterprise",
+      "url": "https://www.notion.com/help/category/write-edit-and-customize",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.notion.com/help/organization-level-controls",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/reference/getauditlogevents",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/docs",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/docs/overview",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/reference/ai-studio-usage-api",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/docs/pagination",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "asana-enterprise",
+      "url": "https://developers.asana.com/docs/audit-log-events",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://developers.asana.com/reference/getauditlogevents",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/products/onbase",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/process-automation",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/content-intelligence",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/governance",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/solutions/products/hyland-content-federation-service",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/solutions/products/intelligent-document-processing",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/digital-asset-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/integrations",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/solutions/products",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "hyland-content-cloud",
+      "url": "https://www.hyland.com/en/platform/content-management",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.hyland.com/en/products/onbase",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium-data-security-center",
+      "score": 12,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium-data-protection",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium-vulnerability-assessment",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium-data-detection-response",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium-cryptography-manager",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
+    },
+    {
+      "productId": "ibm-guardium-dsp",
+      "url": "https://www.ibm.com/products/guardium/webinars",
+      "score": 10,
+      "anchor": "official-discovery-wave4",
+      "discoveredFrom": "https://www.ibm.com/products/guardium-data-security-center",
+      "discoveredAt": "2026-12-14T15:55:37Z"
     }
   ]
 }
