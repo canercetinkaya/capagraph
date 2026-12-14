@@ -3333,6 +3333,226 @@
       }
     },
     {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.browser_upload_restriction",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+        "locator": "Applications / Policy Denylists",
+        "note": {
+          "en": "CAP policies inspect selected browser and cloud-application file transfers, with OS-specific application lists and optional domain criteria. This does not mean every browser, encrypted transfer, or pasted text is covered.",
+          "tr": "CAP ilkeleri, işletim sistemine göre seçili tarayıcı ve bulut uygulamalarının dosya aktarımlarını inceleyebiliyor; alan adı koşulları da tanımlanabiliyor. Bu, tüm tarayıcıları, şifreli aktarımları veya yapıştırılan metni kapsadığı anlamına gelmez."
+        },
+        "related": {
+          "url": "https://docs.netwrix.com/docs/kb/endpointprotector/content-aware-protection-and-dpi/content-aware-policy-configuration",
+          "locator": "Encrypted content restrictions"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+        "locator": "Upload to a restricted cloud service domain or access from an unallowed browser",
+        "note": {
+          "en": "Purview documents restricted service domains and supported browser enforcement with the required onboarding or extension. Paste to a web form is a separate activity.",
+          "tr": "Purview, kısıtlı hizmet alan adlarını ve gerekli cihaz ekleme ya da uzantıyla desteklenen tarayıcı denetimini belgeliyor. Web formuna yapıştırma ayrı bir etkinlik."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.endpoint_evidence_collection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/admin/systemmaintenance/shadowrepository",
+        "locator": "Optional File Shadowing / Azure Blob repository",
+        "note": {
+          "en": "File Shadowing can preserve an actual file copy, beyond event metadata. Azure Blob upload requires client 2611 or later; not every log event produces its own retrievable copy.",
+          "tr": "File Shadowing, olay meta verisinin ötesinde gerçek dosya kopyasını saklayabilir. Azure Blob’a yükleme için istemci 2611 veya sonrası gerekiyor; her olay kaydı ayrı bir indirilebilir kopya üretmiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn",
+        "locator": "Matched-item evidence / applicable activities",
+        "note": {
+          "en": "Purview can copy matched files for supported activities when both the feature and a policy are configured. The file copy is distinct from alert metadata.",
+          "tr": "Özellik ve ilke birlikte ayarlandığında Purview, desteklenen etkinliklerde eşleşen dosyaların kopyasını alabilir. Dosya kopyası, uyarı meta verisinden farklıdır."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.jit_user_justification",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/kb/endpointprotector/content-aware-protection-and-dpi/how_to_add_a_new_entry_to_the_justification_list",
+        "locator": "Block and Remediate / justification prompt",
+        "note": {
+          "en": "The documented self-remediation flow requires a rationale when configured for the selected control. It is not blanket approval or evidence of time-limited elevated access.",
+          "tr": "Belgelenen kendi kendine düzeltme akışı, seçili denetimde yapılandırıldığında gerekçe istiyor. Bu, genel izin veya süreli yükseltilmiş erişim kanıtı değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Business justification in policy tips / endpoint actions",
+        "note": {
+          "en": "Purview documents business justification for policy tips on supported Windows and macOS endpoints. Override is an action setting, not a standing approval.",
+          "tr": "Purview, desteklenen Windows ve macOS uç noktalarında ilke bildirimlerine iş gerekçesi eklemeyi belgeliyor. Engeli aşma, kalıcı onay değil, ilke eylemidir."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.linux_endpoint_dlp",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/kb/endpointprotector/content-aware-protection-and-dpi/content-aware-policy-configuration",
+        "locator": "OS Type / Linux limitations",
+        "note": {
+          "en": "The Linux client supports content-aware policies. Paste controls are limited to Xorg GNOME; on Wayland the block occurs during copy. Snap applications can affect file-event detection.",
+          "tr": "Linux istemcisi içerik denetimli ilkeleri destekliyor. Yapıştırma denetimi Xorg GNOME ile sınırlı; Wayland’de engel kopyalama sırasında uygulanıyor. Snap uygulamaları dosya olaylarının algılanmasını etkileyebilir."
+        },
+        "related": {
+          "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+          "locator": "Clipboard / desktop session requirements"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint devices and supported activities",
+        "note": {
+          "en": "Purview lists supported Windows and macOS endpoints, not Linux workstation enforcement in this Endpoint DLP matrix.",
+          "tr": "Purview, bu Endpoint DLP tablosunda desteklenen Windows ve macOS uç noktalarını listeliyor; Linux iş istasyonunda uygulama kapsamı göstermiyor."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.macos_endpoint_dlp",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+        "locator": "OS Type / Policy Exit Points",
+        "note": {
+          "en": "macOS is a distinct CAP policy target with its own application and exit-point lists. Content inspection needs the CAP license for that operating system.",
+          "tr": "macOS, kendi uygulama ve çıkış noktası listeleriyle ayrı CAP ilke hedefi. İçerik incelemesi için o işletim sisteminde etkin CAP lisansı gerekiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview",
+        "locator": "Onboarding requirements",
+        "note": {
+          "en": "Purview Endpoint DLP requires an onboarded macOS device, and support depends on the specific activity and OS version.",
+          "tr": "Purview Endpoint DLP için macOS cihazının sisteme eklenmesi gerekir; destek, etkinliğe ve işletim sistemi sürümüne bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.network_share_copy_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+        "locator": "Policy Exit Points / Network Share",
+        "note": {
+          "en": "Windows covers both directions. The Linux channel covers NFS-mounted drives only, not SMB/CIFS. The documented macOS block is from a local share to specified destinations, not general outbound SMB blocking.",
+          "tr": "Windows iki yönü de kapsıyor. Linux kanalı yalnızca NFS bağlı sürücüleri kapsıyor, SMB/CIFS’i değil. Belgelenen macOS engeli yerel paylaşımdan belirli hedeflere doğru; genel giden SMB engeli değil."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Copy to a network share",
+        "note": {
+          "en": "Purview can block, warn, or audit copies and moves of protected files to network shares on supported devices. Share coverage and exclusions are separate settings.",
+          "tr": "Purview, desteklenen cihazlarda korunan dosyaların ağ paylaşımına kopyalanmasını veya taşınmasını engelleyebilir, uyarabilir ya da denetleyebilir. Paylaşım kapsamı ve hariç tutmalar ayrı ayarlardır."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.printer_clipboard_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+        "locator": "Clipboard, Print Screen and Printers",
+        "note": {
+          "en": "These are separate controls. Print Screen covers Windows and macOS, with Windows third-party capture caveats. Advanced printer inspection is documented for supported Windows apps with the setting enabled.",
+          "tr": "Bunlar ayrı denetimler. Print Screen, Windows ve macOS’u kapsıyor; Windows’ta üçüncü taraf ekran yakalama araçları kapsam dışında kalabilir. Gelişmiş yazıcı incelemesi, ayar etkin olan desteklenen Windows uygulamaları için belgeleniyor."
+        },
+        "related": {
+          "url": "https://docs.netwrix.com/docs/kb/endpointprotector/content-aware-protection-and-dpi/enabling-advanced-printer-and-mtp-scanning",
+          "locator": "Windows advanced printer inspection"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Print and copy to clipboard / supported settings",
+        "note": {
+          "en": "Purview lists print and clipboard as separate activities. Print-to-file grouping is Windows-only; these controls do not establish blanket screen capture blocking.",
+          "tr": "Purview, yazdırma ve panoya kopyalamayı ayrı etkinlikler olarak listeliyor. Dosyaya yazdırma grubu Windows’a özgü; bu denetimler genel ekran yakalama engelini göstermez."
+        }
+      }
+    },
+    {
+      "productId": "netwrix-endpoint-protector",
+      "featureId": "data_security.endpoint_dlp.usb_removable_block",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Netwrix Endpoint Protector with separately licensed Content Aware Protection.",
+        "tr": "Ayrı Content Aware Protection lisansı bulunan Netwrix Endpoint Protector."
+      },
+      "vendor": {
+        "url": "https://docs.netwrix.com/docs/endpointprotector/configuration/cap_module/cappolicies",
+        "locator": "Storage Devices / policy action",
+        "note": {
+          "en": "Content Aware Protection can block sensitive file transfers for configured storage-device classes. Windows monitors both directions; generic Device Control alone does not establish content inspection.",
+          "tr": "Content Aware Protection, yapılandırılmış depolama aygıtı sınıflarında hassas dosya aktarımını engelleyebilir. Windows iki yönü de izliyor; tek başına Device Control içerik incelemesini göstermiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint activities / copy to removable media",
+        "note": {
+          "en": "Purview Endpoint DLP can audit, warn, or block copying protected files to removable USB storage; this is distinct from generic device access control.",
+          "tr": "Purview Endpoint DLP, korunan dosyaların çıkarılabilir USB depolamaya kopyalanmasını denetleyebilir, uyarabilir veya engelleyebilir; bu, genel cihaz erişim kontrolünden farklıdır."
+        }
+      }
+    },
+    {
       "productId": "paloalto-cortex-xdr",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",
@@ -3934,6 +4154,242 @@
         "note": {
           "tr": "Controlled folder access, korunan klasörlerde güvenilmeyen yazma işlemlerini engeller. Bu belge, şifrelenmiş dosyalar için aynı geri alma işlevini doğrulamaz.",
           "en": "Controlled folder access blocks untrusted writes to protected folders. This document does not establish equivalent rollback of encrypted files."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.browser_upload_restriction",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/controlling-content-posted-to-websites",
+        "locator": "Web protection rules / file uploads",
+        "note": {
+          "en": "Web protection can block files uploaded through supported Chrome and Chromium Edge. It is distinct from blocking all access to a site and from the passive Network Monitor.",
+          "tr": "Web koruması, desteklenen Chrome ve Chromium Edge üzerinden yüklenen dosyaları engelleyebilir. Bu, bir siteye erişimi tamamen engellemekten ve pasif Network Monitor’dan ayrı."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/application-control-rules",
+          "locator": "Web application access vs content inspection"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+        "locator": "Upload to a restricted cloud service domain or access from an unallowed browser",
+        "note": {
+          "en": "Purview documents restricted service domains and supported browser enforcement with the required onboarding or extension. Paste to a web form is a separate activity.",
+          "tr": "Purview, kısıtlı hizmet alan adlarını ve gerekli cihaz ekleme ya da uzantıyla desteklenen tarayıcı denetimini belgeliyor. Web formuna yapıştırma ayrı bir etkinlik."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.endpoint_evidence_collection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/rules-allowing-evidence-storage-2",
+        "locator": "Evidence saved by Trellix DLP Endpoint rules",
+        "note": {
+          "en": "Eligible rules can optionally store the triggering file. Other channels store another artifact, such as clipboard data or a screen image. Windows evidence capture requires the reporting and copy services.",
+          "tr": "Uygun kurallar, olayı tetikleyen dosyayı isteğe bağlı saklayabilir. Diğer kanallar pano içeriği veya ekran görseli gibi başka bir kanıt saklar. Windows’ta kanıt toplamak için raporlama ve kopyalama servisleri gerekiyor."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/using-evidence-and-evidence-storage",
+          "locator": "Client temporary storage and Windows prerequisites"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-learn",
+        "locator": "Matched-item evidence / applicable activities",
+        "note": {
+          "en": "Purview can copy matched files for supported activities when both the feature and a policy are configured. The file copy is distinct from alert metadata.",
+          "tr": "Özellik ve ilke birlikte ayarlandığında Purview, desteklenen etkinliklerde eşleşen dosyaların kopyasını alabilir. Dosya kopyası, uyarı meta verisinden farklıdır."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.jit_user_justification",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/data-protection-rule-actions-1",
+        "locator": "Request Justification / supported reactions",
+        "note": {
+          "en": "Justification can be requested for selected Endpoint rules, including network shares, printing and removable storage. It does not establish a time-bound entitlement or universal override.",
+          "tr": "Ağ paylaşımı, yazdırma ve çıkarılabilir depolama dahil seçili Endpoint kurallarında gerekçe istenebiliyor. Bu, süreli yetki veya tüm kurallarda engeli aşma olanağı göstermiyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Business justification in policy tips / endpoint actions",
+        "note": {
+          "en": "Purview documents business justification for policy tips on supported Windows and macOS endpoints. Override is an action setting, not a standing approval.",
+          "tr": "Purview, desteklenen Windows ve macOS uç noktalarında ilke bildirimlerine iş gerekçesi eklemeyi belgeliyor. Engeli aşma, kalıcı onay değil, ilke eylemidir."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.macos_endpoint_dlp",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-mac-endpoints",
+        "locator": "Mac endpoint protection / classification limits",
+        "note": {
+          "en": "Trellix documents application file access, network-share and removable-storage protection on Mac. The Mac guide excludes registered-document and content-fingerprinting classification. Do not infer all Windows channels or identical SaaS behavior.",
+          "tr": "Trellix, Mac’te uygulama dosya erişimi, ağ paylaşımı ve çıkarılabilir depolama korumasını belgeliyor. Mac kılavuzu kayıtlı belgeyi ve içerik parmak izi sınıflandırmasını desteklemiyor. Tüm Windows kanalları veya aynı SaaS davranışı varsayılmadı."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-endpoint-mac-11131-release-notes-1",
+          "locator": "Mac Endpoint 11.13.2 release notes"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/device-onboarding-macos-overview",
+        "locator": "Onboarding requirements",
+        "note": {
+          "en": "Purview Endpoint DLP requires an onboarded macOS device, and support depends on the specific activity and OS version.",
+          "tr": "Purview Endpoint DLP için macOS cihazının sisteme eklenmesi gerekir; destek, etkinliğe ve işletim sistemi sürümüne bağlıdır."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.network_share_copy_block",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/data-protection-rule-actions-1",
+        "locator": "Network Share Protection reaction",
+        "note": {
+          "en": "The Network Share Protection rule supports blocking and can request justification. Mac guidance lists the rule but excludes its Encrypt action; these are not blanket rules for all SMB paths.",
+          "tr": "Network Share Protection kuralı engellemeyi ve gerekçe istemeyi destekliyor. Mac kılavuzu kuralı listeliyor ancak şifreleme eylemini kapsam dışı bırakıyor; buradan her SMB yolunun kapsandığı sonucu çıkmaz."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/benefits-of-protecting-mac-endpoints",
+          "locator": "Mac network share policy support"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Copy to a network share",
+        "note": {
+          "en": "Purview can block, warn, or audit copies and moves of protected files to network shares on supported devices. Share coverage and exclusions are separate settings.",
+          "tr": "Purview, desteklenen cihazlarda korunan dosyaların ağ paylaşımına kopyalanmasını veya taşınmasını engelleyebilir, uyarabilir ya da denetleyebilir. Paylaşım kapsamı ve hariç tutmalar ayrı ayarlardır."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.printer_clipboard_block",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/getting-started-with-trellix-dlp",
+        "locator": "Vectors: print, clipboard, and screen capture",
+        "note": {
+          "en": "Printing, Windows clipboard and screen capture are separate controls. Screen capture protection is Windows-only and uses fingerprint criteria rather than general content classification.",
+          "tr": "Yazdırma, Windows panosu ve ekran yakalama ayrı denetimler. Ekran yakalama koruması Windows’a özgü ve genel içerik sınıflandırması yerine parmak izi ölçütleri kullanıyor."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/controlling-screen-captures-4",
+          "locator": "Windows scope and content fingerprinting"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Print and copy to clipboard / supported settings",
+        "note": {
+          "en": "Purview lists print and clipboard as separate activities. Print-to-file grouping is Windows-only; these controls do not establish blanket screen capture blocking.",
+          "tr": "Purview, yazdırma ve panoya kopyalamayı ayrı etkinlikler olarak listeliyor. Dosyaya yazdırma grubu Windows’a özgü; bu denetimler genel ekran yakalama engelini göstermez."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.unallowed_app_file_access",
+      "decision": "partial",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/data-protection-rule-actions-1",
+        "locator": "Application File Access Protection reaction",
+        "note": {
+          "en": "The rule can block matched file access under a scoped classification; the guide does not allow blocking under the Any Data condition. This is not an unconditional default-deny for all applications.",
+          "tr": "Kural, kapsamı belirlenmiş bir sınıflandırmayla eşleşen dosya erişimini engelleyebilir. Kılavuz, Herhangi Bir Veri koşulunda engellemeye izin vermiyor. Bu, tüm uygulamalar için koşulsuz varsayılan engel değil."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/protecting-content-by-application-1",
+          "locator": "Application scope and Mac restrictions"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Restricted apps and app groups",
+        "note": {
+          "en": "Purview documents protected-file access controls for named restricted apps or app groups. The block for apps outside the restricted list is Windows-specific.",
+          "tr": "Purview, adı belirtilen kısıtlı uygulamalar veya gruplar için korunan dosyaya erişim denetimini belgeliyor. Liste dışında kalan uygulamaları engelleme Windows’a özgü."
+        }
+      }
+    },
+    {
+      "productId": "trellix-dlp",
+      "featureId": "data_security.endpoint_dlp.usb_removable_block",
+      "decision": "documented",
+      "reviewedOn": "2026-12-09",
+      "scope": {
+        "en": "Trellix DLP Endpoint managed through ePO On-prem; SaaS described only where cited.",
+        "tr": "ePO On-prem ile yönetilen Trellix DLP Endpoint; SaaS yalnızca kaynak belirtilen yerlerde."
+      },
+      "vendor": {
+        "url": "https://docs.trellix.com/data-and-email/docs/protecting-content-written-to-removable-devices",
+        "locator": "Removable Storage Protection rules",
+        "note": {
+          "en": "This content protection rule can monitor or block eligible removable-storage file transfers. The Mac rule is limited to removable-storage devices; plug-and-play Device Control is a different mechanism.",
+          "tr": "Bu içerik koruma kuralı, uygun çıkarılabilir depolama dosya aktarımlarını izleyebilir veya engelleyebilir. Mac kuralı çıkarılabilir depolama aygıtlarıyla sınırlı; tak-çalıştır Device Control farklı bir mekanizma."
+        },
+        "related": {
+          "url": "https://docs.trellix.com/data-and-email/docs/removable-storage-protection-rule-page",
+          "locator": "Removable Storage Protection rule and MTP"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+        "locator": "Endpoint activities / copy to removable media",
+        "note": {
+          "en": "Purview Endpoint DLP can audit, warn, or block copying protected files to removable USB storage; this is distinct from generic device access control.",
+          "tr": "Purview Endpoint DLP, korunan dosyaların çıkarılabilir USB depolamaya kopyalanmasını denetleyebilir, uyarabilir veya engelleyebilir; bu, genel cihaz erişim kontrolünden farklıdır."
         }
       }
     },
