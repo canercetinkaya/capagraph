@@ -799,7 +799,7 @@ export default function RfpBuilderClient() {
                     background: "var(--bg-surface)",
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                     <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
                       <span style={{ color: "var(--ink-muted)", marginRight: "0.4rem" }}>
                         #{idx + 1}
@@ -818,6 +818,31 @@ export default function RfpBuilderClient() {
                       <details>
                         <summary>{isTr ? "Açık eksik" : "Missing"} {v.missing} · {statusHeaders[1]} {v.conflicts.length}</summary>
                         {statusCells(v).map((cell, index) => <p key={index}>{statusHeaders[index]} · {cell}</p>)}
+                      </details>
+                      <details>
+                        <summary>{isTr ? "Puan gerekçesi ve kaynaklar" : "Score breakdown and sources"}</summary>
+                        {selectedFeatures.map(sf => {
+                          const { review, level, conflict } = getProductFeatureEvidence(v.comp.id, sf.ontologyId);
+                          const verdict = isTr
+                            ? { full: "Tam", partial: "Kısmi", none: "Desteklenmiyor", unverified: "Doğrulanmadı" }
+                            : { full: "Full", partial: "Partial", none: "Unsupported", unverified: "Unverified" };
+                          return <details key={sf.ontologyId} style={{ marginBlock: "0.6rem" }}>
+                            <summary>{sf.name[dataLocale]} · {verdict[level]}{conflict && " ⚠"}</summary>
+                            {review ? <>
+                              <p>{review.reviewedOn} · {review.scope[dataLocale]}</p>
+                              {[review.vendor, review.microsoft].map((source, i) => (
+                                <p key={i}>
+                                  <a className="doc-link" href={source.url} target="_blank" rel="noopener noreferrer">
+                                    {i ? "Microsoft" : v.comp.vendor} · {source.locator} ↗
+                                  </a>{" "}{source.note?.[dataLocale]}
+                                </p>
+                              ))}
+                              {review.vendor.related && <a className="doc-link" href={review.vendor.related.url} target="_blank" rel="noopener noreferrer">
+                                {review.vendor.related.locator} ↗
+                              </a>}
+                            </> : <p>{isTr ? "Editoryal inceleme bekliyor." : "Awaiting editorial review."}</p>}
+                          </details>;
+                        })}
                       </details>
                     </div>
                   </div>

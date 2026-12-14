@@ -1,5 +1,6 @@
 "use client";
 
+import { rfpLink } from "@/lib/decision-flow";
 import EvidenceNotice from "./EvidenceNotice";
 
 import React, { useState } from "react";
@@ -31,6 +32,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
     (!onlyReviewed || row.editorial) && (!needle ||
       `${row.nameTr} ${row.nameEn}`.toLocaleLowerCase(dataLocale).includes(needle)));
   const { competitor } = model;
+  const rfpHref = rfpLink([competitor]);
   const categorySlug = getCategorySlug(competitor.category);
   const relatedPeers = getRelatedCompetitors(competitor, 6);
   const sourceStatus = getProductSourceStatus(competitor.id);
@@ -99,6 +101,11 @@ export default function CompareDetailView({ model, totalCount }: Props) {
           >
             {t.compare.detailOpenMatrix}
           </Link>
+          {!rfpHref.includes("template=custom") && <p>
+            <Link className="doc-link" href={rfpHref}>
+              {isTr ? "Bu ürünü RFP kriterleriyle değerlendir →" : "Assess this product against RFP criteria →"}
+            </Link>
+          </p>}
           {model.relevantSubFeatures.length > 0 && <p>
             <a href="#catalog-feature-evidence" className="doc-link">
               {isTr ? "Ürünün tüm alt özelliklerine git ↓" : "Jump to all scoped features ↓"}
@@ -231,7 +238,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                     "| :--- | :--- | :--- | :--- | :--- | :--- |",
                     ...model.relevantSubFeatures.map((sf) => {
                       const e = sf.editorial;
-                      return [isTr ? sf.nameTr : sf.nameEn, editorialLabel(e?.decision) + (sf.conflict ? " ⚠ " + sf.candidateUrl : ""), e?.scope[dataLocale] ?? "",
+                      return [isTr ? sf.nameTr : sf.nameEn, editorialLabel(e?.decision) + (sf.conflict ? (isTr ? " ⚠ Otomatik kayıtla uyuşmuyor" : " ⚠ Automated record differs") : ""), e?.scope[dataLocale] ?? "",
                         e?.vendor.url ?? "", e?.microsoft.url ?? "", e?.reviewedOn ?? ""].map(safeCell).join(" | ").replace(/^/, "| ") + " |";
                     }),
                     "",

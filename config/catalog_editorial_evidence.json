@@ -2243,6 +2243,174 @@
       }
     },
     {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Process tree and six months of searchable endpoint history.",
+        "tr": "Süreç ağacı ve geriye dönük altı aylık uç nokta olaylarında arama."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/docs/solutions/security/investigate/visual-event-analyzer",
+        "locator": "Visual event analyzer",
+        "note": {
+          "en": "Supported events can be explored by process and time. Verify six months of searchable retention in the proposed storage configuration.",
+          "tr": "Desteklenen olaylar süreç ve zaman ilişkisine göre incelenebilir. Teklif edilen depolama yapılandırmasında altı aylık kayıtlara erişimi doğrulayın."
+        },
+        "related": {
+          "url": "https://www.elastic.co/docs/solutions/security/investigate/timeline",
+          "locator": "Timeline"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Timeline tab",
+        "note": {
+          "en": "The device timeline shows events and alerts. Its existence alone does not establish six months of retention.",
+          "tr": "Cihaz zaman çizelgesi olay ve uyarıları gösterir. Bu görünüm tek başına altı aylık saklama süresini doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Host isolation on supported Windows, macOS and Linux versions.",
+        "tr": "Desteklenen Windows, macOS ve Linux sürümlerinde cihaz yalıtımı."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/docs/solutions/security/endpoint-response-actions/isolate-host",
+        "locator": "Isolate a host / Requirements",
+        "note": {
+          "en": "Isolation keeps the Elastic connection open. Check the subscription or Serverless tier and the Host Isolation privilege.",
+          "tr": "Yalıtım sırasında Elastic bağlantısı açık kalır. Abonelik veya Serverless katmanını ve Host Isolation yetkisini kontrol edin."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "en": "Defender documents device isolation with continued service connectivity. Check operating system support for the intended mode.",
+          "tr": "Defender, hizmet bağlantısını koruyan cihaz yalıtımını belgeliyor. Seçilen modun işletim sistemi desteğini kontrol edin."
+        }
+      }
+    },
+    {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "A managed team providing round-the-clock detection and response.",
+        "tr": "Kesintisiz 7/24 tespit ve müdahale sağlayan yönetilen ekip."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/blog/how-to-build-a-managed-detection-and-response-service-with-elastic-xdr-and-corelight",
+        "locator": "Building an MDR service with Elastic XDR and Corelight",
+        "note": {
+          "en": "The article describes how a provider can build a service. Ask for a contract naming the team, coverage hours and response commitments.",
+          "tr": "Makale bir sağlayıcının hizmeti nasıl oluşturabileceğini anlatıyor. Ekibi, çalışma saatlerini ve müdahale taahhütlerini belirten sözleşmeyi isteyin."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "en": "Defender Experts MDR has separate service prerequisites. Verify enrollment and the licensed products in scope.",
+          "tr": "Defender Experts MDR için ayrı hizmet ön koşulları var. Hizmet kaydını ve kapsamdaki lisanslı ürünleri doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "EDR entitlement and coverage on both Windows and Linux servers.",
+        "tr": "Windows ve Linux sunucularında EDR kapsamı ve kullanım hakkı."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/docs/solutions/security/manage-elastic-defend/elastic-endpoint-self-protection-features",
+        "locator": "Elastic Endpoint self-protection features",
+        "note": {
+          "en": "Windows Server self-protection and general Linux support do not establish EDR coverage for both server fleets under the quoted license.",
+          "tr": "Windows Server için öz koruma ve genel Linux desteği, teklif edilen lisansla iki sunucu grubunun da EDR kapsamına girdiğini doğrulamıyor."
+        },
+        "related": {
+          "url": "https://www.elastic.co/docs/solutions/security/configure-elastic-defend",
+          "locator": "Elastic Defend platform support"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Server licensing",
+        "note": {
+          "en": "Microsoft requires server licensing. Check server entitlements separately from user licenses.",
+          "tr": "Microsoft sunucu lisansı gerektirir. Sunucu haklarını kullanıcı lisanslarından ayrı kontrol edin."
+        }
+      }
+    },
+    {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.epp_prevention.ngav_malware_prevention",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Elastic Defend on supported systems with both protections set to Prevent.",
+        "tr": "Desteklenen sistemlerde her iki korumanın da Prevent modunda olduğu Elastic Defend."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/docs/solutions/security/configure-elastic-defend/configure-an-integration-policy-for-elastic-defend",
+        "locator": "Malware protection / Malicious behavior protection",
+        "note": {
+          "en": "The policy can block malware and malicious behavior. Detect mode alone only raises alerts.",
+          "tr": "İlke, zararlı yazılımı ve kötü amaçlı davranışları engelleyebilir. Detect modu tek başına yalnızca uyarı üretir."
+        },
+        "related": {
+          "url": "https://www.elastic.co/docs/solutions/security/configure-elastic-defend",
+          "locator": "Elastic Defend operating systems"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection",
+        "locator": "Next-generation protection",
+        "note": {
+          "en": "Defender Antivirus uses behavioral analysis and heuristics alongside other protection methods.",
+          "tr": "Defender Antivirus diğer koruma yöntemlerinin yanında davranış analizi ve sezgisel yöntemler kullanır."
+        }
+      }
+    },
+    {
+      "productId": "elastic-security-xdr",
+      "featureId": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+      "decision": "unverified_after_review",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Real-time software inventory and CVE scoring across endpoints.",
+        "tr": "Uç noktalarda gerçek zamanlı yazılım envanteri ve CVE puanlaması."
+      },
+      "vendor": {
+        "url": "https://www.elastic.co/docs/solutions/security/cloud/cloud-native-vulnerability-management",
+        "locator": "Cloud Native Vulnerability Management / scan frequency",
+        "note": {
+          "en": "The documented 24-hour scan cycle for Linux EC2 instances cannot substantiate real-time inventory across endpoints.",
+          "tr": "Linux EC2 örnekleri için belgelenen 24 saatlik tarama döngüsü, uç noktaların genelinde gerçek zamanlı envanteri doğrulamıyor."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory",
+        "locator": "Software inventory",
+        "note": {
+          "en": "Microsoft documents inventory updates every three to four hours. Measure actual refresh latency against the requirement.",
+          "tr": "Microsoft, envanterin üç ila dört saatte bir güncellendiğini belirtiyor. Gerçek güncelleme gecikmesini gereksinimle karşılaştırın."
+        }
+      }
+    },
+    {
       "productId": "eset-protect-enterprise",
       "featureId": "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query",
       "decision": "partial",
@@ -2956,6 +3124,166 @@
         "note": {
           "en": "Defender for Endpoint can manage access to removable media subject to policy and platform support.",
           "tr": "Defender for Endpoint, ilkeye ve platform desteğine bağlı olarak çıkarılabilir medyaya erişimi yönetebilir."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.email_secops_training.automated_email_remediation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Post-delivery remediation and automated investigation in connected cloud mailboxes.",
+        "tr": "Bağlı bulut posta kutularında teslim sonrası müdahale ve otomatik inceleme."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf",
+        "locator": "pp. 7–8 — Cloud email API and clawback",
+        "note": {
+          "en": "API-based removal after delivery is documented for Microsoft 365 and Google. Automatic grouping and investigation of related incidents remain unverified.",
+          "tr": "Microsoft 365 ve Google için teslim sonrası API ile geri çekme belgeli. İlişkili olayların otomatik gruplanması ve incelenmesi doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/air-about",
+        "locator": "Automated investigation and response",
+        "note": {
+          "en": "Defender for Office 365 Plan 2 investigations can propose remediation actions that need approval.",
+          "tr": "Defender for Office 365 Plan 2 incelemeleri onay gerektiren düzeltme işlemleri önerebilir."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Sender authentication, enforcement and DMARC reporting.",
+        "tr": "Gönderen doğrulaması, politika uygulama ve DMARC raporlama."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf",
+        "locator": "pp. 3, 8 — SPF, DKIM and DMARC",
+        "note": {
+          "en": "Authentication checks and configurable actions are documented. Request a sample DMARC report for the required reporting workflow.",
+          "tr": "Kimlik doğrulama kontrolleri ve yapılandırılabilir işlemler belgeli. İstenen raporlama akışı için örnek bir DMARC raporu isteyin."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about",
+        "locator": "How SPF, DKIM and DMARC work together",
+        "note": {
+          "en": "Microsoft describes identity alignment and policy evaluation. Verify reporting separately.",
+          "tr": "Microsoft kimlik hizalamasını ve ilke değerlendirmesini açıklıyor. Raporlamayı ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "FortiMail 7.6 with FortiSandbox integration for supported attachments.",
+        "tr": "Desteklenen ekler için FortiSandbox ile entegre FortiMail 7.6."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortimail/7.6.0/cookbook/208387/integrating-fortisandbox-with-fortimail",
+        "locator": "Integrating FortiSandbox with FortiMail",
+        "note": {
+          "en": "FortiMail can send suspicious attachments to FortiSandbox. Confirm the sandbox entitlement and required file formats in the offer.",
+          "tr": "FortiMail şüpheli ekleri FortiSandbox’a iletebilir. Teklifte sandbox kullanım hakkını ve gereken dosya biçimlerini doğrulayın."
+        },
+        "related": {
+          "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf",
+          "locator": "p. 7 — Cloud Sandboxing bundles"
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-about",
+        "locator": "How Safe Attachments works",
+        "note": {
+          "en": "Safe Attachments analyzes files in a virtual environment according to policy.",
+          "tr": "Safe Attachments dosyaları ilkeye göre sanal ortamda inceler."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Executive impersonation and analysis of writing style.",
+        "tr": "Yönetici kimliğine bürünme ve yazım tarzı analizi."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf",
+        "locator": "pp. 7–8 — BEC and impersonation",
+        "note": {
+          "en": "Address and lookalike domain checks support impersonation detection. They do not establish AI analysis of an executive’s writing style.",
+          "tr": "Adres ve benzer alan adı kontrolleri taklit girişimlerini saptamaya yardımcı olur. Yöneticinin yazım tarzının yapay zekâyla incelendiği doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+        "locator": "Mailbox intelligence and impersonation protection",
+        "note": {
+          "en": "Mailbox intelligence and user or domain protection do not by themselves demonstrate writing-style analysis.",
+          "tr": "Posta kutusu zekâsı ile kullanıcı ve alan adı koruması tek başına yazım tarzı analizini kanıtlamaz."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "QR URLs in inline images and image attachments with URL filters enabled.",
+        "tr": "URL filtreleri etkinken ileti içindeki görsellerde ve resim eklerindeki QR bağlantıları."
+      },
+      "vendor": {
+        "url": "https://docs.fortinet.com/document/fortimail/latest/administration-guide/359504/configuring-antispam-preferences",
+        "locator": "Configuring antispam preferences / QR code URL scan",
+        "note": {
+          "en": "FortiMail checks extracted URLs with enabled filters. Verify separate settings for PDFs and archives.",
+          "tr": "FortiMail çıkardığı adresleri etkin filtrelerle kontrol eder. PDF ve arşivler için ayrı ayarları doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new",
+        "locator": "December 2023 — QR code phishing protection",
+        "note": {
+          "en": "The announcement covers QR codes in the message body. Validate attachment formats separately.",
+          "tr": "Duyuru ileti gövdesindeki QR kodlarını kapsıyor. Ek biçimlerini ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "fortinet-fortimail",
+      "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Email links covered by URL Click Protect in an eligible FortiMail bundle.",
+        "tr": "Uygun FortiMail paketinde URL Click Protect kapsamındaki e-posta bağlantıları."
+      },
+      "vendor": {
+        "url": "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf",
+        "locator": "pp. 7–8 — URL Click Protect",
+        "note": {
+          "en": "FortiMail rewrites links and checks the destination again on access. Confirm the quoted bundle includes this feature.",
+          "tr": "FortiMail bağlantıları yeniden yazar ve erişim anında hedefi tekrar kontrol eder. Özelliğin teklif edilen pakette bulunduğunu doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-links-about",
+        "locator": "Safe Links settings for email",
+        "note": {
+          "en": "Safe Links checks links at click time. Rewriting and API-only behavior depend on policy and client support.",
+          "tr": "Safe Links bağlantıları tıklama anında denetler. Yeniden yazma ve yalnızca API kullanımı ilkeye ve istemci desteğine bağlıdır."
         }
       }
     },

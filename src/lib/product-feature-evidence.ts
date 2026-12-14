@@ -130,7 +130,7 @@ export function getProductFeatureEvidence(productId: string, ontologyId: string 
     factSummaryTr: review.scope.tr + " · " + review.vendor.note.tr,
     factSummaryEn: review.scope.en + " · " + review.vendor.note.en,
   } : null;
-  return { level, fact, conflict, candidateUrl };
+  return { level, fact, conflict, candidateUrl, review };
 }
 
 export function getProductEvidenceNodes(productId: string): ReadonlySet<string> {

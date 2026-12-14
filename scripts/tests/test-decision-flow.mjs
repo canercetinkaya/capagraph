@@ -72,3 +72,25 @@ test("shortlists retain products and resolve only applicable templates", () => {
   assert.equal(route("netskope-one-sse", "forcepoint-dlp").get("template"), "rfp-endpoint-dlp-poc");
   assert.equal(route("veeam-m365", "forcepoint-dlp").get("template"), "custom");
 });
+
+test("Elastic and FortiMail starter criteria have scoped reviews and reproducible scores", () => {
+  const builder = fs.readFileSync(new URL("../../src/components/RfpBuilderClient.tsx", import.meta.url), "utf8");
+  for (const [product, template, score, pending] of [
+    ["elastic-security-xdr", "rfp-edr", 42, 3],
+    ["fortinet-fortimail", "rfp-email", 67, 0],
+  ]) {
+    const block = builder.split('id: "' + template + '"')[1].split("]")[0];
+    const ids = [...block.matchAll(/"([a-z_]+\.[a-z_]+\.[a-z_]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, 6);
+    const levels = ids.map(id => {
+      const e = getProductFeatureEvidence(product, id);
+      assert.ok(e.review?.vendor.note.tr && e.review.microsoft.note.en, id);
+      assert.doesNotMatch(e.fact.officialSourceUrl, /search-search/);
+      return e.level;
+    });
+    const count = level => levels.filter(x => x === level).length;
+    assert.equal(count("unverified"), pending);
+    assert.equal(count("none"), 0);
+    assert.equal(matchScore(count("full"), count("partial"), levels.length), score);
+  }
+});
