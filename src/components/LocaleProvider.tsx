@@ -124,13 +124,20 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// A streamed Suspense boundary may hydrate after the provider has already
+// loaded a saved preference. Match the server language for its first render.
+const subscribeHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function useLocale(): LocaleContextValue {
+  const hydrated = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
   const ctx = useContext(LocaleContext);
-  if (!ctx) {
+  if (!ctx || !hydrated) {
     return {
       uiLocale: "en",
       dataLocale: "en",
-      setUiLocale: () => {},
+      setUiLocale: ctx?.setUiLocale ?? (() => {}),
       t: UI_DICTIONARIES.en,
     };
   }
