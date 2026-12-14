@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import ts from "typescript";
+const load = createRequire(import.meta.url);
+
+// Compile TypeScript in memory for these data tests without a Next.js server.
+load.extensions[".ts"] = (module, filename) => {
+  const src = fs.readFileSync(filename, "utf8");
+  const compiled = ts.transpileModule(src, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
+  });
+  module._compile(compiled.outputText, filename);
+};
+
+
+const { getProductFeatureEvidence, getAutomatedCandidate } = load("../../src/lib/product-feature-evidence.ts");
+const { records } = load("../../config/catalog_editorial_evidence.json");
+const { encodeScenario, decodeScenario } = load("../../src/lib/public-scenario.ts");
+const { rfpLink, matchScore } = load("../../src/lib/decision-flow.ts");
+const { COMPETITOR_PRODUCTS } = load("../../src/data/catalog.ts");
+
+test("shared scenarios whitelist fields and ignore legacy offers at both boundaries", () => {
+  const input = { m: "ea_enterprise", p: [{ id: "secret", name: { tr: "secret" }, seats: 250,
+    needsDesktopOffice: true, currentSkuHint: "secret", price: 123.45 }],
+    c: { "veeam-m365": "keep", secret: "keep" }, r: ["core-intune-mdm", "secret"],
+    pr: { secret: 123.45 } };
+  const encoded = encodeScenario(input);
+  assert.equal(encoded, encodeScenario({ ...input, pr: { secret: 999 } }));
+  assert.doesNotMatch(Buffer.from(encoded, "base64url").toString(), /secret|123\.45|"pr":/);
+  const scenario = decodeScenario(encoded);
+  assert.deepEqual(scenario, decodeScenario(btoa(JSON.stringify(input))));
+  assert.equal(scenario.p[0].seats, 250);
+  assert.equal(scenario.p[0].needsDesktopOffice, true);
+  assert.deepEqual(scenario.r, ["core-intune-mdm"]);
+  assert.deepEqual(scenario.c, { "veeam-m365": "keep" });
+  assert.throws(() => decodeScenario("invalid"));
+});
+
+test("each scoped editorial verdict controls support, including unknown and exclusions", () => {
+  const levels = { documented: "full", partial: "partial", explicitly_unsupported: "none",
+    unverified_after_review: "unverified" };
+  for (const row of records) {
+    const evidence = getProductFeatureEvidence(row.productId, row.featureId);
+    assert.equal(evidence.level, levels[row.decision], row.productId + "/" + row.featureId);
+    assert.equal(evidence.fact?.officialSourceUrl, row.vendor.url);
+  }
+  assert.equal(getProductFeatureEvidence("not-a-product", "unknown").level, "unverified");
+});
+
+test("BYO storage is never credited on the strength of automatic extraction alone", () => {
+  const id = "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws";
+  const result = getProductFeatureEvidence("veeam-m365", id);
+  const candidate = getAutomatedCandidate("veeam-m365", id);
+  assert.equal(result.level, "unverified");
+  if (candidate.level === "full") {
+    assert.equal(result.conflict, true);
+    assert.notEqual(result.fact.officialSourceUrl, result.candidateUrl);
+  }
+  assert.equal(matchScore(4, 1, 5), 90);
+  assert.equal(matchScore(0, 4, 5), 40);
+  assert.equal(matchScore(0, 0, 0), 0);
+});
+
+test("shortlists retain products and resolve only applicable templates", () => {
+  const route = (...ids) => new URL(rfpLink(ids.map(id => COMPETITOR_PRODUCTS.find(p => p.id === id))), "https://example.org").searchParams;
+  const backup = route("veeam-m365", "rubrik-m365-backup", "avepoint-cloud-backup");
+  assert.equal(backup.get("template"), "rfp-backup");
+  assert.equal(backup.get("products"), "veeam-m365,rubrik-m365-backup,avepoint-cloud-backup");
+  assert.equal(route("crowdstrike-falcon", "sentinelone-singularity").get("template"), "rfp-edr");
+  assert.equal(route("netskope-one-sse", "forcepoint-dlp").get("template"), "rfp-endpoint-dlp-poc");
+  assert.equal(route("veeam-m365", "forcepoint-dlp").get("template"), "custom");
+});

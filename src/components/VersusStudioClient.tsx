@@ -1,8 +1,11 @@
 "use client";
 
+import EvidenceNotice from "./EvidenceNotice";
+
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { rfpLink } from "@/lib/decision-flow";
+import { useSearchParams } from "next/navigation";
 import { Check, ExternalLink, FileText, Link2, Table2 } from "lucide-react";
 import {
   CAPABILITIES,
@@ -107,7 +110,6 @@ function shortTitle(comp: CompetitorProduct): string {
 export default function VersusStudioClient() {
   const { dataLocale, t } = useLocale();
   const isTr = dataLocale === "tr";
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const validIds = useMemo(() => new Set(COMPETITOR_PRODUCTS.map((c) => c.id)), []);
@@ -123,7 +125,7 @@ export default function VersusStudioClient() {
     initB && validIds.has(initB) ? initB : "sentinelone-singularity"
   );
   const [slotC, setSlotC] = useState<string>(
-    initC && validIds.has(initC) ? initC : "paloalto-cortex-xdr"
+    initC && validIds.has(initC) ? initC : initA || initB ? "" : "paloalto-cortex-xdr"
   );
   const [m365Plan, setM365Plan] = useState<"m365-e5" | "m365-e3" | "m365-bp" | "none">(
     initM365 === "m365-e3" || initM365 === "m365-bp" || initM365 === "none"
@@ -146,7 +148,7 @@ export default function VersusStudioClient() {
     if (nextB) params.set("b", nextB);
     if (nextC) params.set("c", nextC);
     params.set("m365", nextM365);
-    router.replace(`/vs?${params.toString()}`, { scroll: false });
+    window.history.replaceState(null, "", `/vs?${params.toString()}`);
   };
 
   const applyPreset = (p: VersusPreset) => {
@@ -307,7 +309,7 @@ export default function VersusStudioClient() {
       for (const c of selectedProducts) {
         const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
         r.push(
-          levelText(ev.level, c.id),
+          levelText(ev.level, c.id) + (ev.conflict ? (isTr ? " · Kanıt uyuşmazlığı" : " · Evidence conflict") : ""),
           ev.fact ? (isTr ? ev.fact.factSummaryTr : ev.fact.factSummaryEn) : "",
           ev.fact?.officialSourceUrl ?? ""
         );
@@ -349,7 +351,7 @@ export default function VersusStudioClient() {
             ? isTr
               ? "Kısıtlı"
               : "Restricted"
-            : `${sc.cov.pct}% ${isTr ? "Kanıtlı" : "Verified"}`,
+            : `${sc.cov.pct}% ${isTr ? "İncelendi" : "Reviewed"}`,
         sub: `✓ ${sc.fullCount} ${isTr ? "Tam" : "Full"} · ◐ ${sc.partialCount} ${isTr ? "Kısmi" : "Partial"} · ★ ${sc.uniqueThirdParty} ${isTr ? "3P Farkı" : "3P Unique"}`,
       })),
       tables: [
@@ -365,7 +367,7 @@ export default function VersusStudioClient() {
               : []),
             ...selectedProducts.map((c) => {
               const ev = getProductFeatureEvidence(c.id, sf.ontologyId);
-              return levelText(ev.level, c.id);
+              return levelText(ev.level, c.id) + (ev.conflict ? (isTr ? " · Kanıt uyuşmazlığı" : " · Evidence conflict") : "");
             }),
           ]),
         },
@@ -714,7 +716,7 @@ export default function VersusStudioClient() {
                       color: isRestricted ? "var(--ink-muted)" : "var(--ink-primary)",
                     }}
                   >
-                    {isRestricted ? (isTr ? "Kısıtlı" : "Restricted") : `${cov.pct}%`}
+                    {isRestricted ? (isTr ? "Kısıtlı" : "Restricted") : `${cov.pct}% ${isTr ? "incelendi" : "reviewed"}`}
                   </span>
                 </div>
                 <Link
@@ -733,7 +735,7 @@ export default function VersusStudioClient() {
                 <div className="v12-dir-bar-track" style={{ marginTop: "0.5rem" }}>
                   <div
                     className={`v12-dir-bar-fill ${isRestricted ? "is-restricted" : ""}`}
-                    style={{ width: `${isRestricted ? 100 : Math.max(cov.pct, 4)}%` }}
+                    style={{ width: `${isRestricted ? 100 : cov.pct}%` }}
                   />
                 </div>
               </div>
@@ -791,11 +793,11 @@ export default function VersusStudioClient() {
           </h2>
           <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
             <Link
-              href="/rfp?template=rfp-endpoint-dlp-poc"
+              href={rfpLink(selectedProducts)}
               className="v3-pill"
               style={{ textDecoration: "none", fontSize: "0.76rem", fontWeight: 600 }}
             >
-              {isTr ? "PoC Değerlendirme Seti (/rfp) →" : "Download PoC Kit (/rfp) →"}
+              {isTr ? "PoC Değerlendirme Seti (/rfp) →" : "Evaluate in RFP →"}
             </Link>
             <Link href="/compare" className="doc-link" style={{ fontSize: "0.78rem", fontWeight: 600 }}>
               {t.compare.detailBreadcrumb} ({COMPETITOR_PRODUCTS.length}) →
@@ -922,6 +924,7 @@ export default function VersusStudioClient() {
                             return (
                               <td key={comp.id}>
                                 <div>{renderBadge(ev.level, comp.id)}</div>
+                                <EvidenceNotice conflict={ev.conflict} candidateUrl={ev.candidateUrl} reviewed={!!ev.fact} tr={isTr} />
                                 {ev.fact && (
                                   <EvidencePopover
                                     triggerLabel={isTr ? "Kanıt" : "Evidence"}

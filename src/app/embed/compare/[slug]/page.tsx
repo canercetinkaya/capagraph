@@ -33,13 +33,8 @@ async function EmbedCompareContent({
   const isDark = sp.theme === "dark";
   const isTr = sp.lang === "tr";
 
-  const verifiedRows = model.relevantSubFeatures.filter(
-    (sf) => sf.competitorLevel !== "unverified"
-  );
-  const displayRows = (verifiedRows.length > 0 ? verifiedRows : model.relevantSubFeatures).slice(
-    0,
-    8
-  );
+  const reviewed = model.relevantSubFeatures.filter(sf => sf.editorial).length;
+  const displayRows = model.relevantSubFeatures.slice(0, 8);
 
   const bg = isDark ? "#0F1624" : "#FFFFFF";
   const bgSubtle = isDark ? "#182338" : "#F8FAFC";
@@ -88,7 +83,7 @@ async function EmbedCompareContent({
         >
           <div>
             <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: accent }}>
-              Capagraph · {isTr ? "Kaynak Doğrulamalı Karşılaştırma" : "Source-Verified Comparison"}
+              Capagraph · {isTr ? "Editoryal karşılaştırma" : "Editorial comparison"}
             </div>
             <h1 style={{ margin: "0.15rem 0 0", fontSize: "1.02rem", color: ink }}>
               {competitor.productName} vs Microsoft 365
@@ -105,8 +100,8 @@ async function EmbedCompareContent({
               border: `1px solid ${isDark ? "rgba(16,185,129,0.35)" : "#A7F3D0"}`,
             }}
           >
-            ✓ {verifiedRows.length}/{model.relevantSubFeatures.length}{" "}
-            {isTr ? "doğrulanmış" : "verified"}
+            {reviewed}/{model.relevantSubFeatures.length}{" "}
+            {isTr ? "incelendi" : "reviewed"}
           </span>
         </div>
 
@@ -140,6 +135,7 @@ async function EmbedCompareContent({
                     </td>
                     <td style={{ textAlign: "center", padding: "0.52rem 0.6rem", fontWeight: 700, color: cCell.color }}>
                       {cCell.text}
+                      {sf.conflict && <div>{isTr ? "Kanıt uyuşmazlığı" : "Evidence conflict"}</div>}
                     </td>
                     <td style={{ textAlign: "center", padding: "0.52rem 0.6rem", color: e3Cell.color }}>
                       {e3Cell.text}
@@ -167,7 +163,7 @@ async function EmbedCompareContent({
           }}
         >
           <span style={{ color: inkMuted }}>
-            {isTr ? "Verified by Capagraph · Resmi doküman kanıtlı" : "Verified by Capagraph · Official citation backed"}
+            {isTr ? "Capagraph · Belgeleri inceleyin" : "Capagraph · Review sources"}
           </span>
           <a
             href={`${SITE_URL}/compare/${slug}`}

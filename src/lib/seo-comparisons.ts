@@ -91,6 +91,8 @@ export function buildComparisonModelBySlug(slug: string) {
         subcategoryEn: row.subcategory?.en ?? "Licensing Decision Points",
         competitorLevel: evidence.level,
         competitorFact: evidence.fact,
+        conflict: evidence.conflict,
+        candidateUrl: evidence.candidateUrl,
         bpLevel: row.basePlanSupport["m365-bp"] ?? ("none" as const),
         e3Level: row.basePlanSupport["m365-e3"] ?? ("none" as const),
         e5Level: row.basePlanSupport["m365-e5"] ?? ("none" as const),

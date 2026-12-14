@@ -66,7 +66,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload).slice(0, 500);
+    const normalizedSkus = parseGraphOrCsvTenantInput(rawPayload);
+    if (normalizedSkus.length > 500) {
+      return NextResponse.json({ error: "Limit input to 500 SKU rows." }, { status: 413 });
+    }
     if (normalizedSkus.length === 0) {
       return NextResponse.json(
         {

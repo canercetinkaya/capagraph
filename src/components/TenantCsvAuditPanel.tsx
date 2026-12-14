@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CompetitorAction, Locale, WorkforcePersona } from "@/data/catalog";
 import {
+  auditGraphTenantPayload,
   parseGraphOrCsvTenantInput,
   type GraphTenantAuditReport,
 } from "@/lib/graph-tenant-audit";
@@ -41,7 +42,19 @@ export default function TenantCsvAuditPanel({
   const [report, setReport] = useState<GraphTenantAuditReport | null>(null);
   const [appliedBanner, setAppliedBanner] = useState<boolean>(false);
 
+  const currentRun = React.useRef(0);
+  function changeInput(text: string) {
+    currentRun.current++;
+    setRawInput(text);
+    setLoading(false);
+    setReport(null);
+    setErrorMsg("");
+    setAppliedBanner(false);
+  }
+
   async function runAudit(payloadText: string) {
+    const run = ++currentRun.current;
+    setReport(null);
     setLoading(true);
     setErrorMsg("");
     setAppliedBanner(false);
@@ -66,6 +79,14 @@ export default function TenantCsvAuditPanel({
         );
         return;
       }
+      if (parsed.length > 500) {
+        setErrorMsg(locale === "tr" ? "En fazla 500 SKU satırı analiz edilebilir." : "Limit input to 500 SKU rows.");
+        return;
+      }
+      if (payloadText === SAMPLE_HOLDING_CSV || payloadText === SAMPLE_MIDMARKET_CSV) {
+        setReport(auditGraphTenantPayload({ normalizedSkus: parsed, officialCatalog: [], competitorSelections }));
+        return;
+      }
       const sanitizedCsv = [
         "SkuPartNumber,Enabled,Consumed",
         ...parsed.map(
@@ -82,15 +103,16 @@ export default function TenantCsvAuditPanel({
         }),
       });
       const data = await res.json();
+      if (run !== currentRun.current) return;
       if (!res.ok || !data.report) {
         setErrorMsg(data.error || "Geçersiz lisans dökümü.");
         return;
       }
       setReport(data.report as GraphTenantAuditReport);
     } catch {
-      setErrorMsg("Analiz sırasında bağlantı hatası oluştu.");
+      if (run === currentRun.current) setErrorMsg(locale === "tr" ? "Bağlantı hatası. Yeniden deneyin." : "Connection failed. Try again.");
     } finally {
-      setLoading(false);
+      if (run === currentRun.current) setLoading(false);
     }
   }
 
@@ -100,8 +122,7 @@ export default function TenantCsvAuditPanel({
     const reader = new FileReader();
     reader.onload = () => {
       const txt = String(reader.result || "");
-      setRawInput(txt);
-      runAudit(txt);
+      changeInput(txt);
     };
     reader.readAsText(file);
   }
@@ -157,7 +178,7 @@ export default function TenantCsvAuditPanel({
         <textarea
           rows={4}
           value={rawInput}
-          onChange={(e) => setRawInput(e.target.value)}
+          onChange={(e) => changeInput(e.target.value)}
           placeholder="SkuPartNumber,Enabled,Consumed&#10;SPE_E3,400,380"
           style={{
             width: "100%",
@@ -179,11 +200,14 @@ export default function TenantCsvAuditPanel({
           {loading
             ? "..."
             : locale === "tr"
-            ? "620 Resmi SKU İle Çözümle"
-            : "Audit Against 620 SKUs"}
+            ? "Lisansları analiz et"
+            : "Analyze licenses"}
         </button>
       </div>
 
+      <p>{rawInput === SAMPLE_HOLDING_CSV || rawInput === SAMPLE_MIDMARKET_CSV
+        ? locale === "tr" ? "Yerel örnek · resmî katalog eşlemesi yapılmaz." : "Local sample · no official catalog lookup."
+        : locale === "tr" ? "Analiz düğmesi SKU kodu, lisans adetleri ve ürün seçimlerini Capagraph’a gönderir." : "Analyze sends SKU codes, counts and selected products to Capagraph."}</p>
       {errorMsg && (
         <div style={{ color: "#b42318", fontSize: "0.8rem", fontWeight: 600 }}>
           {errorMsg}
@@ -192,22 +216,27 @@ export default function TenantCsvAuditPanel({
 
       {report && (
         <div style={{ display: "grid", gap: "0.85rem" }}>
+          <p>{locale === "tr" ? "Diğer SKU birimleri (alınan / atanmış / atanmamış)" : "Other SKU units (subscribed / assigned / unassigned)"}{" "}
+            {report.auditedLines.reduce((n, line) => n + line.enabledUnits, 0) - report.totalSubscribedUnits} /{" "}
+            {report.auditedLines.reduce((n, line) => n + line.consumedUnits, 0) - report.totalConsumedUnits} /{" "}
+            {report.auditedLines.reduce((n, line) => n + line.unassignedUnits, 0) - report.totalUnassignedUnits}
+          </p>
           <div className="v5-proof-strip" style={{ marginBottom: 0 }}>
             <div className="v5-proof-metric">
               <span className="v5-proof-kicker">
-                {locale === "tr" ? "Alınan Toplam Lisans" : "Total Subscribed"}
+                {locale === "tr" ? "Ana paket · alınan" : "Base suites · subscribed"}
               </span>
               <strong>{report.totalSubscribedUnits.toLocaleString("en-US")}</strong>
             </div>
             <div className="v5-proof-metric">
               <span className="v5-proof-kicker">
-                {locale === "tr" ? "Atanmış (Aktif)" : "Assigned"}
+                {locale === "tr" ? "Ana paket · atanmış" : "Base suites · assigned"}
               </span>
               <strong>{report.totalConsumedUnits.toLocaleString("en-US")}</strong>
             </div>
             <div className="v5-proof-metric">
               <span className="v5-proof-kicker">
-                {locale === "tr" ? "Atanmamış (Atıl)" : "Unassigned"}
+                {locale === "tr" ? "Ana paket · atanmamış" : "Base suites · unassigned"}
               </span>
               <strong>{report.totalUnassignedUnits.toLocaleString("en-US")}</strong>
             </div>
@@ -241,7 +270,7 @@ export default function TenantCsvAuditPanel({
                   <th>{locale === "tr" ? "Resmi Microsoft Ürün Adı" : "Official Product"}</th>
                   <th>String ID</th>
                   <th>{locale === "tr" ? "Alınan" : "Enabled"}</th>
-                  <th>{locale === "tr" ? "Atanan" : "Assigned"}</th>
+                  <th>{locale === "tr" ? "Atanan" : "Base suites · assigned"}</th>
                   <th>{locale === "tr" ? "Atıl" : "Idle"}</th>
                   <th>{locale === "tr" ? "Servis Planı" : "Service Plans"}</th>
                 </tr>

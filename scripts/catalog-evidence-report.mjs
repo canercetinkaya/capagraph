@@ -21,7 +21,7 @@ load.extensions[".ts"] = (mod, file) => mod._compile(ts.transpileModule(
 const { COMPETITOR_PRODUCTS } = load("../src/data/catalog.ts");
 const { ALL_SUB_FEATURES } = load("../src/data/subfeatures.ts");
 const { catalogEvidenceKey, getScopedCatalogFeatures, getCatalogEditorialEvidence } = load("../src/lib/catalog-editorial-evidence.ts");
-const { getProductFeatureEvidence, getProductSourceStatus } = load("../src/lib/product-feature-evidence.ts");
+const { getAutomatedCandidate, getProductSourceStatus } = load("../src/lib/product-feature-evidence.ts");
 const { getAllComparisonSlugs, getComparisonScope } = load("../src/lib/seo-comparisons.ts");
 const reviews = load("../config/catalog_editorial_evidence.json");
 const scope = load("../config/product_scope.json").products;
@@ -105,7 +105,7 @@ function inventory() {
       if (keys.has(key)) errors.push(`Duplicate product/feature: ${key}`);
       keys.add(key);
       const review = getCatalogEditorialEvidence(p.id, f.ontologyId);
-      const ledger = getProductFeatureEvidence(p.id, f.ontologyId);
+      const ledger = getAutomatedCandidate(p.id, f.ontologyId);
       const sourceState = getProductSourceStatus(p.id);
       const reason = review?.decision === "unverified_after_review" ? "official_sources_reviewed_no_exact_decision" : review ? "" : ledger.fact?.supportLevel === "related" ? "related_only"
         : ledger.level !== "unverified" ? "legacy_candidate_needs_editorial_review"

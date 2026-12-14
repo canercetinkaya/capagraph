@@ -1,5 +1,6 @@
 "use client";
 
+import { matchScore } from "@/lib/decision-flow";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -115,12 +116,33 @@ export default function RfpBuilderClient() {
   const isTr = dataLocale === "tr";
   const searchParams = useSearchParams();
   const urlTemplateId = searchParams.get("template")?.trim() ?? "";
-  const initialTemplate =
-    RFP_TEMPLATES.find((tpl) => tpl.id === urlTemplateId) ?? RFP_TEMPLATES[0];
+  const template = RFP_TEMPLATES.find(t => t.id === (urlTemplateId || RFP_TEMPLATES[0].id));
+  const [search, setSearch] = useState("");
+  const requested = searchParams.get("products");
+  const candidates = useMemo(() => {
+    const ids = new Set(requested?.split(",").slice(0, 3));
+    return COMPETITOR_PRODUCTS.filter(c => ids.has(c.id));
+  }, [requested]);
+  const category = searchParams.get("category");
+  const catScope = category && Object.hasOwn(CATEGORY_LABELS, category)
+    ? category as CapabilityCategory : category === "all" ? "all" : template?.category ?? "all";
+  const selection = searchParams.get("criteria");
+  const selectedIds = useMemo(() => {
+    if (selection === null) return template?.ontologyIds ?? [];
+    const allowed = new Set(ALL_SUB_FEATURES.map(sf => sf.ontologyId));
+    return [...new Set(selection.split(",").filter(id => id && allowed.has(id)))];
+  }, [selection, template]);
 
-  const [selectedIds, setSelectedIds] = useState<string[]>(initialTemplate.ontologyIds);
-  const [search, setSearch] = useState<string>("");
-  const [catScope, setCatScope] = useState<"all" | CapabilityCategory>(initialTemplate.category);
+  function changeSelection(changes: Record<string, string | null>, push = false) {
+    const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value === null) url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    if (push) window.history.pushState(null, "", url);
+    else window.history.replaceState(null, "", url);
+  }
+
   const [preparedFor, setPreparedFor] = useState<string>("");
   const [preparedBy, setPreparedBy] = useState<string>("");
 
@@ -144,14 +166,13 @@ export default function RfpBuilderClient() {
   }, [ontologyFeatures, search]);
 
   const toggleFeature = (oid: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(oid) ? prev.filter((x) => x !== oid) : [...prev, oid]
-    );
+    const next = selectedIds.includes(oid) ? selectedIds.filter(id => id !== oid) : [...selectedIds, oid];
+    changeSelection({ criteria: next.join(",") });
   };
 
   const applyTemplate = (tpl: RfpTemplate) => {
-    setSelectedIds(tpl.ontologyIds);
-    setCatScope(tpl.category);
+    changeSelection({ template: tpl.id, criteria: null, category: null, products: null }, true);
+    setSearch("");
   };
 
   // Score Microsoft 365 E3 / E5 + all in-scope competitors against the chosen RFP requirements
@@ -165,14 +186,14 @@ export default function RfpBuilderClient() {
         else if (lvl === "partial") partial++;
       }
       const total = selectedFeatures.length;
-      const score = total > 0 ? Math.round(((full + partial * 0.5) / total) * 100) : 0;
+      const score = matchScore(full, partial, total);
       return { full, partial, total, score };
     };
     return { e3: calc("m365-e3"), e5: calc("m365-e5") };
   }, [selectedFeatures]);
 
   const rankedVendors = useMemo(() => {
-    const pool =
+    const pool = requested !== null ? candidates :
       catScope === "all"
         ? COMPETITOR_PRODUCTS
         : COMPETITOR_PRODUCTS.filter((c) => c.category === catScope);
@@ -183,15 +204,21 @@ export default function RfpBuilderClient() {
         let partial = 0;
         let missing = 0;
         let unverified = 0;
+        const gaps: string[] = [];
+        const conflicts: string[] = [];
+        const pending: string[] = [];
         for (const sf of selectedFeatures) {
           const ev = getProductFeatureEvidence(comp.id, sf.ontologyId);
+          if (ev.conflict) conflicts.push(sf.name[dataLocale]);
+          if (ev.level === "none") gaps.push(sf.name[dataLocale]);
+          if (ev.level === "unverified") pending.push(sf.name[dataLocale]);
           if (ev.level === "full") full++;
           else if (ev.level === "partial") partial++;
           else if (ev.level === "none") missing++;
           else unverified++;
         }
         const total = selectedFeatures.length;
-        const score = total > 0 ? Math.round(((full + partial * 0.5) / total) * 100) : 0;
+        const score = matchScore(full, partial, total);
         const tier: "high" | "mid" | "low" | "restricted" =
           score >= 75 ? "high" : score >= 40 ? "mid" : score > 0 ? "low" : "restricted";
         const status = getProductSourceStatus(comp.id);
@@ -199,7 +226,7 @@ export default function RfpBuilderClient() {
           comp,
           full,
           partial,
-          missing,
+          missing, gaps, conflicts, pending,
           unverified,
           total,
           score,
@@ -208,10 +235,10 @@ export default function RfpBuilderClient() {
         };
       })
       .sort((a, b) => b.score - a.score || b.full - a.full || a.unverified - b.unverified);
-  }, [catScope, selectedFeatures]);
+  }, [catScope, selectedFeatures, candidates, requested, dataLocale]);
 
   const top3VsHref = useMemo(() => {
-    const top = rankedVendors.slice(0, 3);
+    const top = rankedVendors.filter(v => v.total > v.unverified).slice(0, 3);
     if (top.length < 2) return "/vs";
     const params = new URLSearchParams();
     params.set("a", top[0].comp.id);
@@ -220,6 +247,19 @@ export default function RfpBuilderClient() {
     params.set("m365", "m365-e5");
     return `/vs?${params.toString()}`;
   }, [rankedVendors]);
+
+  const statusHeaders = isTr
+    ? ["Açık eksik", "Kanıt uyuşmazlığı", "Destek kararı", "İncelenecek kriterler"]
+    : ["Missing", "Evidence conflict", "Resolved support", "Pending criteria"];
+  const statusCells = (v: (typeof rankedVendors)[number]) => [
+    [v.missing, ...v.gaps].join(" · "), [v.conflicts.length, ...v.conflicts].join(" · "),
+    (v.total - v.unverified) + "/" + v.total, v.pending.join(" · ") || "—",
+  ];
+  const scoreLabel = (v: (typeof rankedVendors)[number]) =>
+    v.unverified === v.total ? (isTr ? "Kanıt bekliyor" : "Pending evidence") : v.score + "%";
+  const scoringNote = isTr
+    ? "Puan = (tam + 0,5 × kısmi) / zorunlu kriter sayısı × 100. Ürünler için editoryal kararlar kullanılır. Otomatik öneriler ve bilinmeyenler puan kazandırmaz. Uyuşmazlık ayrıca işaretlenir. Microsoft referansı katalogdaki temel planı kullanır. PoC sonucu ayrıdır."
+    : "Score = (full + 0.5 × partial) / required criteria × 100. Vendor ratings use editorial decisions. Automated suggestions and unknowns earn no points. Conflicts are flagged separately. Microsoft uses base plan catalog data. PoC results are separate.";
 
   const handleExportCsv = () => {
     const top10 = rankedVendors.slice(0, 10);
@@ -230,6 +270,7 @@ export default function RfpBuilderClient() {
       isTr ? "Tam (✓)" : "Full (✓)",
       isTr ? "Kısmi (◐)" : "Partial (◐)",
       isTr ? "Doğrulanmadı" : "Unverified",
+      ...statusHeaders,
       isTr ? "İlişki" : "Relationship",
       isTr ? "Resmi Kaynak" : "Official Source",
     ];
@@ -241,6 +282,7 @@ export default function RfpBuilderClient() {
         m365Scores.e5.full,
         m365Scores.e5.partial,
         0,
+        m365Scores.e5.total - m365Scores.e5.full - m365Scores.e5.partial, "—", "—", "—",
         isTr ? "Referans" : "Baseline",
         "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
       ],
@@ -251,16 +293,18 @@ export default function RfpBuilderClient() {
         m365Scores.e3.full,
         m365Scores.e3.partial,
         0,
+        m365Scores.e3.total - m365Scores.e3.full - m365Scores.e3.partial, "—", "—", "—",
         "Baseline",
         "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
       ],
       ...top10.map((v, idx) => [
         idx + 1,
         shortTitle(v.comp),
-        `${v.score}%`,
+        scoreLabel(v),
         v.full,
         v.partial,
         v.unverified,
+        ...statusCells(v),
         RELATIONSHIP_LABELS[v.comp.relationship][dataLocale],
         v.comp.officialUrl,
       ]),
@@ -272,7 +316,7 @@ export default function RfpBuilderClient() {
     const netskope = COMPETITOR_PRODUCTS.find((c) => c.id === "netskope-one-sse");
     const forcepoint = COMPETITOR_PRODUCTS.find((c) => c.id === "forcepoint-dlp");
     const compareVendors: CompetitorProduct[] =
-      catScope === "purview_data_security" && netskope && forcepoint
+      requested !== null ? candidates : template?.id === "rfp-endpoint-dlp-poc" && netskope && forcepoint
         ? [netskope, forcepoint]
         : rankedVendors.slice(0, 2).map((v) => v.comp);
 
@@ -282,24 +326,12 @@ export default function RfpBuilderClient() {
     ): string => {
       if (!comp || !ontologyId) return isTr ? "Doğrulanamadı" : "Unverified";
       const ev = getProductFeatureEvidence(comp.id, ontologyId);
-      if (!ev.fact) return isTr ? "Doğrulanamadı (Resmi belge bekleniyor)" : "Unverified (Awaiting official doc)";
-      const lvl =
-        ev.level === "full"
-          ? isTr
-            ? "Tam"
-            : "Full"
-          : ev.level === "partial"
-          ? isTr
-            ? "Kısmi"
-            : "Partial"
-          : ev.fact.supportLevel === "related"
-          ? isTr
-            ? "İlişkili"
-            : "Related"
-          : isTr
-          ? "Yok"
-          : "None";
-      return `${lvl} (${ev.fact.verifiedAt?.slice(0, 10) || "2026"}) — ${ev.fact.officialSourceUrl}`;
+      const level = {
+        full: isTr ? "Tam" : "Full", partial: isTr ? "Kısmi" : "Partial",
+        none: isTr ? "Açık eksik" : "Missing", unverified: isTr ? "Doğrulanmadı" : "Unverified",
+      }[ev.level];
+      return [level, ev.conflict ? (isTr ? "Kanıt uyuşmazlığı" : "Evidence conflict") : "",
+        ev.fact?.verifiedAt, ev.fact?.officialSourceUrl].filter(Boolean).join(" · ");
     };
 
     const headers = isTr
@@ -310,8 +342,7 @@ export default function RfpBuilderClient() {
           "PoC Test Senaryosu",
           "Kabul Ölçütü (Pass / Fail)",
           "Microsoft 365 E5 (Resmi Kaynak)",
-          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Aday 1"} (Durum & Resmi Kaynak)`,
-          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Aday 2"} (Durum & Resmi Kaynak)`,
+          ...compareVendors.map(comp => shortTitle(comp) + " (Durum ve kaynak)"),
           "Kurum Önceliği (Zorunlu / Opsiyonel)",
           "PoC Test Sonucu (Geçti / Kaldı)",
           "Kurum İçi PoC Notu (Yerel)",
@@ -323,8 +354,7 @@ export default function RfpBuilderClient() {
           "PoC Test Scenario",
           "Acceptance Criterion (Pass / Fail)",
           "Microsoft 365 E5 (Official Source)",
-          `${compareVendors[0] ? shortTitle(compareVendors[0]) : "Vendor 1"} (Status & Official Source)`,
-          `${compareVendors[1] ? shortTitle(compareVendors[1]) : "Vendor 2"} (Status & Official Source)`,
+          ...compareVendors.map(comp => shortTitle(comp) + " (Status and source)"),
           "Org Priority (Must / Optional)",
           "PoC Result (Pass / Fail)",
           "Internal PoC Notes (Local)",
@@ -359,9 +389,8 @@ export default function RfpBuilderClient() {
           : isTr
           ? "Kriter politika moduna göre hatasız çalışmalı ve log üretmelidir."
           : "Control enforces per policy and emits audit telemetry.",
-        `${e5Status === "full" ? (isTr ? "Dahil" : "Included") : e5Status === "partial" ? (isTr ? "Kısmi" : "Partial") : (isTr ? "Hariç" : "Excluded")} — ${sf.microsoftDocUrl || "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"}`,
-        fmtStatus(compareVendors[0], sf.ontologyId),
-        fmtStatus(compareVendors[1], sf.ontologyId),
+        `${e5Status === "full" ? (isTr ? "Dahil" : "Included") : e5Status === "partial" ? (isTr ? "Kısmi" : "Partial") : (isTr ? "Hariç" : "Excluded")} — ${sf.microsoftDocUrl || "—"}`,
+        ...compareVendors.map(comp => fmtStatus(comp, sf.ontologyId)),
         "",
         "",
         "",
@@ -377,9 +406,7 @@ export default function RfpBuilderClient() {
       title: isTr
         ? "RFP / POC İhale Şartname & Aday Skorlama Raporu"
         : "RFP / POC Requirements & Vendor Scorecard Brief",
-      subtitle: isTr
-        ? `${selectedFeatures.length} zorunlu teknik kriter üzerinden resmi kanıtlı aday değerlendirmesi`
-        : `Source-verified vendor evaluation across ${selectedFeatures.length} mandatory technical criteria`,
+      subtitle: scoringNote,
       locale: dataLocale,
       preparedFor: preparedFor.trim() || undefined,
       preparedBy: preparedBy.trim() || undefined,
@@ -400,7 +427,7 @@ export default function RfpBuilderClient() {
         },
         {
           label: isTr ? "1. Sıra Aday" : "Top Ranked Vendor",
-          value: top10[0] ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
+          value: top10[0] && top10[0].total > top10[0].unverified ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
         },
       ],
       tables: [
@@ -430,14 +457,16 @@ export default function RfpBuilderClient() {
             isTr ? "Tam" : "Full",
             isTr ? "Kısmi" : "Partial",
             isTr ? "Doğrulanmadı" : "Unverified",
+            ...statusHeaders,
           ],
           rows: top10.map((v, idx) => [
             String(idx + 1),
             shortTitle(v.comp),
-            `${v.score}%`,
+            scoreLabel(v),
             String(v.full),
             String(v.partial),
             String(v.unverified),
+            ...statusCells(v),
           ]),
         },
       ],
@@ -460,16 +489,17 @@ export default function RfpBuilderClient() {
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-          <Link
+          {top3VsHref !== "/vs" && <Link
             href={top3VsHref}
             className="v3-pill"
             style={{ textDecoration: "none", fontWeight: 600 }}
           >
             {isTr ? "İlk 3 Lideri VS'de Kıyasla →" : "Compare Top 3 in VS →"}
-          </Link>
+          </Link>}
           <button
             type="button"
             className="btn-primary"
+            disabled={!selectedFeatures.length || !rankedVendors.length}
             onClick={handleExportPocKit}
             style={{ cursor: "pointer", padding: "0.42rem 0.85rem", fontSize: "0.8rem" }}
           >
@@ -478,6 +508,7 @@ export default function RfpBuilderClient() {
           <button
             type="button"
             className="v3-pill"
+            disabled={!selectedFeatures.length || !rankedVendors.length}
             onClick={handleExportCsv}
             style={{ cursor: "pointer" }}
           >
@@ -486,6 +517,7 @@ export default function RfpBuilderClient() {
           <button
             type="button"
             className="v3-pill"
+            disabled={!selectedFeatures.length || !rankedVendors.length}
             onClick={handleExportPdf}
             style={{ cursor: "pointer" }}
           >
@@ -494,6 +526,15 @@ export default function RfpBuilderClient() {
         </div>
       </div>
 
+      <p>{scoringNote}</p>
+      {requested !== null && <p role="status">
+        {isTr ? "VS adayları" : "VS shortlist"} · {candidates.map(shortTitle).join(", ")}{" "}
+        <button className="v3-pill" type="button" onClick={() => changeSelection({ products: null }, true)}>
+          {isTr ? "Aday sınırını kaldır" : "Remove shortlist"}
+        </button>
+      </p>}
+      {(!template || (requested && requested.split(",").length !== candidates.length)) &&
+        <p role="status">{isTr ? "Ürünleri ve kriterleri kontrol edin. Eşleşmeyen seçimler otomatik tamamlanmadı." : "Check products and criteria. Unmatched choices were not filled automatically."}</p>}
       {/* 1-Click RFP Templates */}
       <section
         className="v5-matrix-toolbar"
@@ -508,7 +549,7 @@ export default function RfpBuilderClient() {
             <button
               key={tpl.id}
               type="button"
-              className={`v5-jump-chip ${catScope === tpl.category ? "active" : ""}`}
+              className={`v5-jump-chip ${template?.id === tpl.id && selection === null ? "active" : ""}`}
               onClick={() => applyTemplate(tpl)}
             >
               {isTr ? tpl.labelTr : tpl.labelEn}
@@ -533,9 +574,9 @@ export default function RfpBuilderClient() {
             className="v5-search-input"
             style={{ width: "auto", minWidth: "210px", padding: "0.45rem 0.65rem" }}
             value={catScope}
-            onChange={(e) => setCatScope(e.target.value as "all" | CapabilityCategory)}
+            onChange={(e) => changeSelection({ category: e.target.value, products: null }, true)}
           >
-            <option value="all">{isTr ? "Tüm 80 Ürünü Puanla" : "Score All 80 Products"}</option>
+            <option value="all">{isTr ? "Tüm Ürünleri Puanla" : "Score All Products"}</option>
             {(Object.keys(CATEGORY_LABELS) as CapabilityCategory[]).map((cat) => (
               <option key={cat} value={cat}>
                 {CATEGORY_LABELS[cat][dataLocale]}
@@ -546,7 +587,7 @@ export default function RfpBuilderClient() {
             <button
               type="button"
               className="v3-pill"
-              onClick={() => setSelectedIds([])}
+              onClick={() => changeSelection({ criteria: "" }, true)}
               style={{ cursor: "pointer" }}
             >
               {isTr ? `Seçimi Temizle (${selectedIds.length})` : `Clear (${selectedIds.length})`}
@@ -616,7 +657,7 @@ export default function RfpBuilderClient() {
               paddingRight: "0.25rem",
             }}
           >
-            {filteredCatalog.slice(0, 80).map((sf) => {
+            {filteredCatalog.map((sf) => {
               const oid = sf.ontologyId!;
               const checked = selectedIds.includes(oid);
               return (
@@ -735,7 +776,7 @@ export default function RfpBuilderClient() {
                     partial: m365Scores.e5.partial,
                     pct: m365Scores.e5.score,
                   },
-                  ...rankedVendors.slice(0, 5).map((v) => ({
+                  ...rankedVendors.filter(v => v.total > v.unverified).slice(0, 5).map((v) => ({
                     name: shortTitle(v.comp),
                     full: v.full,
                     partial: v.partial,
@@ -774,15 +815,15 @@ export default function RfpBuilderClient() {
                       ✓ {v.full} {isTr ? "Tam" : "Full"} · ◐ {v.partial}{" "}
                       {isTr ? "Kısmi" : "Partial"} · ? {v.unverified}{" "}
                       {isTr ? "Doğrulanmadı" : "Unverified"}
+                      <details>
+                        <summary>{isTr ? "Açık eksik" : "Missing"} {v.missing} · {statusHeaders[1]} {v.conflicts.length}</summary>
+                        {statusCells(v).map((cell, index) => <p key={index}>{statusHeaders[index]} · {cell}</p>)}
+                      </details>
                     </div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <span className={`v9-comp-pct tier-${v.tier}`}>
-                      {v.score === 0 && v.isRestricted
-                        ? isTr
-                          ? "Kısıtlı"
-                          : "Restricted"
-                        : `${v.score}%`}
+                      {scoreLabel(v)}
                     </span>
                   </div>
                 </div>

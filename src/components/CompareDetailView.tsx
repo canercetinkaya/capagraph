@@ -1,5 +1,7 @@
 "use client";
 
+import EvidenceNotice from "./EvidenceNotice";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import type { ComparisonPageModel } from "@/lib/seo-comparisons";
@@ -229,7 +231,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                     "| :--- | :--- | :--- | :--- | :--- | :--- |",
                     ...model.relevantSubFeatures.map((sf) => {
                       const e = sf.editorial;
-                      return [isTr ? sf.nameTr : sf.nameEn, editorialLabel(e?.decision), e?.scope[dataLocale] ?? "",
+                      return [isTr ? sf.nameTr : sf.nameEn, editorialLabel(e?.decision) + (sf.conflict ? " ⚠ " + sf.candidateUrl : ""), e?.scope[dataLocale] ?? "",
                         e?.vendor.url ?? "", e?.microsoft.url ?? "", e?.reviewedOn ?? ""].map(safeCell).join(" | ").replace(/^/, "| ") + " |";
                     }),
                     "",
@@ -373,6 +375,7 @@ export default function CompareDetailView({ model, totalCount }: Props) {
                             : sf.editorial?.decision === "explicitly_unsupported" ? "none" : "unverified"}`}>
                             {editorialLabel(sf.editorial?.decision)}
                           </span>
+                          <EvidenceNotice conflict={sf.conflict} candidateUrl={sf.candidateUrl} reviewed={!!sf.editorial} tr={isTr} />
                           {sf.editorial ? (
                             <details className="v9-disclosure">
                               <summary className="v9-disclosure-summary">{isTr ? "Kaynak ve kapsam" : "Source and scope"}</summary>

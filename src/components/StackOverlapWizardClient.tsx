@@ -3,20 +3,25 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, Check, FileText, Plus, Search } from "lucide-react";
-import { COMPETITOR_PRODUCTS, CATEGORY_LABELS } from "@/data/catalog";
+import { COMPETITOR_PRODUCTS, CATEGORY_LABELS, M365_SKUS } from "@/data/catalog";
 import { getComparisonSlug } from "@/lib/seo-comparisons";
 import { openPrintableExecutiveBrief } from "@/lib/export-reports";
 import CopyMarkdownButton from "@/components/CopyMarkdownButton";
 import { useLocale } from "@/components/LocaleProvider";
 
-// Official Microsoft 365 commercial annual-commit monthly list prices (USD/user/mo)
-const LIST_M365_BP = 22;
-const LIST_M365_E3 = 36;
-const LIST_M365_E5 = 57;
-const LIST_ADDON_DEFENDER = 12;
-const LIST_ADDON_PURVIEW = 12;
-const LIST_ADDON_TEAMS_PHONE = 10;
-const LIST_ADDON_PBI_PRO = 10;
+// Use the same indicative USD catalog as Planner.
+function listPrice(id: string) {
+  const sku = M365_SKUS.find(item => item.id === id);
+  if (!sku) throw new Error("Missing Stack SKU: " + id);
+  return sku.listPriceUsd;
+}
+const LIST_M365_BP = listPrice("m365-bp");
+const LIST_M365_E3 = listPrice("m365-e3");
+const LIST_M365_E5 = listPrice("m365-e5");
+const LIST_ADDON_DEFENDER = listPrice("defender-suite");
+const LIST_ADDON_PURVIEW = listPrice("purview-suite");
+const LIST_ADDON_TEAMS_PHONE = listPrice("teams-phone");
+const LIST_ADDON_PBI_PRO = listPrice("power-bi-pro");
 
 const FEATURED_STACK_IDS = [
   "crowdstrike-falcon",
@@ -135,7 +140,8 @@ export default function StackOverlapWizardClient() {
     const isSmbEligible = seats <= 300;
     const bpPerSeat = isSmbEligible
       ? LIST_M365_BP +
-        (neededPillars.purview && overlapPurview.length === 0 ? LIST_ADDON_PURVIEW : 0) +
+        (neededPillars.purview && overlapPurview.length === 0 ? listPrice("purview-suite-bp") : 0) +
+        (neededPillars.bi && overlapBi.length === 0 ? LIST_ADDON_PBI_PRO : 0) +
         (neededPillars.voice && overlapVoice.length === 0 ? LIST_ADDON_TEAMS_PHONE : 0)
       : Infinity;
 
@@ -347,7 +353,7 @@ export default function StackOverlapWizardClient() {
                 max={100000}
                 step={50}
                 value={seats}
-                onChange={(e) => setSeats(Math.max(1, Number(e.target.value) || 1))}
+                onChange={(e) => setSeats(Math.max(1, Math.trunc(Number(e.target.value)) || 1))}
                 className="v12-tabular"
                 style={{
                   width: "110px",
@@ -665,6 +671,7 @@ export default function StackOverlapWizardClient() {
               </div>
             </div>
 
+            <p>{isTr ? "E5 liste fiyatı ile karşılaştırma. Üçüncü taraf ücretleri hariçtir. Kategori çakışması işlev eşdeğerliğini kanıtlamaz." : "Compared with E5 list pricing. Third-party fees excluded. Category overlap does not prove feature parity."}</p>
             {/* Minimalist 1-Year vs 3-Year TCO Comparison */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -814,11 +821,11 @@ export default function StackOverlapWizardClient() {
                 </Link>
                 <span style={{ color: "var(--border-strong)" }}>·</span>
                 <Link
-                  href="/planner"
+                  href={"/planner?" + new URLSearchParams({ seats: String(seats), keep: selectedIds.join(",") })}
                   className="doc-link"
                   style={{ fontSize: "0.75rem", display: "inline-flex", alignItems: "center", gap: "0.22rem" }}
                 >
-                  <span>{isTr ? "Detaylı MILP Planlayıcı" : "Full MILP Planner"}</span>
+                  <span>{isTr ? "Kişi sayısı ve ürünleri planlayıcıya aktar" : "Transfer seats and products to Planner"}</span>
                   <ArrowRight size={12} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>

@@ -15,6 +15,7 @@ const TcoBarChart = dynamic(() => import("@/components/TcoBarChart"), {
 });
 
 interface Props {
+  hasPrivatePrices: boolean;
   locale: Locale;
   result: OptimizationResult;
   competitorSelections: Record<string, CompetitorAction>;
@@ -23,6 +24,7 @@ interface Props {
 }
 
 export default function TcoConsolidationPanel({
+  hasPrivatePrices,
   locale,
   result,
   competitorSelections,
@@ -76,7 +78,15 @@ export default function TcoConsolidationPanel({
   const baselineIfAllKept = m365Total + vendorTotals.keepTotal + vendorTotals.migrateSavings;
   const fmt = (n: number) => `${currencySymbol}${n.toLocaleString(isTr ? "tr-TR" : "en-US")}`;
 
+  function confirmExport() {
+    if (!hasPrivatePrices && !Object.keys(vendorPrices).length && !safeDiscountPct) return true;
+    return window.confirm(isTr
+      ? "Bu dosya özel fiyatları veya bu fiyatlardan hesaplanan tutarları içerir. Gizli fiyatlı raporu oluşturmak istiyor musunuz?"
+      : "This file includes private prices or calculated totals. Create the confidential report?");
+  }
+
   const handleExportCsv = () => {
+    if (!confirmExport()) return;
     const headers = isTr
       ? ["Kalem", "Karar", "Aylık Birim Fiyat", "Kullanıcı", `${horizonYears} Yıllık Tutar (${currencyCode})`]
       : ["Line Item", "Decision", "Monthly Unit Price", "Seats", `${horizonYears}-Year Total (${currencyCode})`];
@@ -108,6 +118,7 @@ export default function TcoConsolidationPanel({
   };
 
   const handleExportPdf = () => {
+    if (!confirmExport()) return;
     openPrintableExecutiveBrief({
       title: isTr
         ? `${horizonYears} Yıllık TCO & 3. Parti Konsolidasyon CFO Özeti`

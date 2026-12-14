@@ -1,5 +1,6 @@
 "use client";
 
+import { downloadCsvReport, openPrintableExecutiveBrief } from "@/lib/export-reports";
 import React, { useMemo, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { M365_SKUS, type Locale } from "@/data/catalog";
@@ -149,6 +150,22 @@ export default function AddonEligibilityMatrix({
   }, [filteredItems, locale]);
 
   const totalColSpan = matrixColumns.length + 3;
+  function exportAddons(pdf: boolean) {
+    const tr = locale === "tr";
+    const title = (tr ? "Eklenti uygunluğu · " : "Add-on eligibility · ") + licensingRegime;
+    const headers = ["SKU", ...matrixColumns.map(col => col.shortName)];
+    const labels: Record<AddonCellStatus, string> = {
+      bundled: "Pakette var", step_up: "Üst pakete geçiş", seeded_upgrade: "Yükseltme",
+      eligible: "Eklenebilir", conditional: "Koşullu", ineligible: "Uygun değil",
+    };
+    const rows = filteredItems.map(item => [item.name, ...matrixColumns.map(col => {
+      const status = resolveCellStatus(item, col.basePlanId as BasePlanColumnId, licensingRegime);
+      return tr ? labels[status] : status.replaceAll("_", " ");
+    })]);
+    if (pdf) openPrintableExecutiveBrief({ title, subtitle: tr ? "Görünen eklentiler" : "Visible add-ons",
+      locale, kpis: [], tables: [{ title, headers, rows }] });
+    else downloadCsvReport("capagraph-addons-" + licensingRegime + ".csv", headers, rows);
+  }
 
   return (
     <section
@@ -167,6 +184,8 @@ export default function AddonEligibilityMatrix({
               ? `${filteredItems.length} / ${OFFICIAL_ADDON_MATRIX.length} Resmi SKU`
               : `${filteredItems.length} / ${OFFICIAL_ADDON_MATRIX.length} Official SKUs`}
           </span>
+          <button className="v3-pill" type="button" disabled={!filteredItems.length} onClick={() => exportAddons(false)}>CSV</button>
+          <button className="v3-pill" type="button" disabled={!filteredItems.length} onClick={() => exportAddons(true)}>PDF</button>
         </div>
 
         {/* Search + Quick Reset */}

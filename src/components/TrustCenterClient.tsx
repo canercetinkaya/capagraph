@@ -53,7 +53,7 @@ export default function TrustCenterClient({
       sub: isTr ? "%100 ontoloji bağlı" : "100% ontology-bound",
     },
     {
-      label: isTr ? "Otomatik matris kanıtı" : "Automated matrix evidence",
+      label: isTr ? "Destek düzeyi belirlenen" : "Resolved support levels",
       value: String(verifiedTotal),
       sub: isTr
         ? `${inScopeCells} kapsam içi hücrede %${verifiedPct}`
@@ -91,13 +91,13 @@ export default function TrustCenterClient({
         </div>
         <h1 style={{ margin: "0.25rem 0 0.5rem" }}>
           {isTr
-            ? "Veri Şeffaflığı, Doğrulama Metodolojisi ve Sıfır Halüsinasyon Politikası"
-            : "Data Transparency, Verification Methodology & Zero-Hallucination Policy"}
+            ? "Veri Şeffaflığı, Doğrulama Metodolojisi ve Kanıt Kapsamı"
+            : "Data Transparency, Verification Methodology & Evidence Coverage"}
         </h1>
         <p style={{ margin: "0 0 1rem", color: "var(--ink-secondary)", maxWidth: "760px" }}>
           {isTr
-            ? "Capagraph üzerindeki her yetenek iddiası, yayıncı erişimine açık resmi üretici HTTPS dokümanlarına veya Microsoft'un resmi lisans kataloglarına dayanır. Bir üretici belirli bir atomik özelliği kamuya açık biçimde beyan etmemişse, Capagraph tahmin yürütmek yerine açıkça doğrulanmamış olarak işaretler."
-            : "Every capability claim on Capagraph is grounded in live, publisher-accessible official vendor HTTPS documentation or Microsoft's official licensing catalogs. When a vendor does not state a specific atomic feature publicly, Capagraph explicitly marks it unverified rather than guessing."}
+            ? "Otomatik tarama kaynak önerir. Destek kararı için editoryal inceleme kullanılır. İncelenen bir özellik yine de doğrulanamayabilir. Uyuşmazlık işaretlenir ve kurumunuzdaki PoC sonucu ayrıca kaydedilmelidir."
+            : "Automated checks suggest sources. Support levels rely on editorial review. A reviewed item can remain unverified. Conflicts are flagged and your PoC result must be recorded separately."}
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "0.75rem" }}>
@@ -141,7 +141,7 @@ export default function TrustCenterClient({
         </h2>
         <ul style={{ margin: 0, paddingLeft: "1.2rem", color: "var(--ink-secondary)", lineHeight: 1.65, fontSize: "0.86rem" }}>
           <li>
-            <strong>{isTr ? "Sıfır Halüsinasyon Kuralı:" : "Zero-Hallucination Rule:"}</strong>{" "}
+            <strong>{isTr ? "Kanıt kuralı" : "Evidence policy"}</strong>{" "}
             {isTr
               ? 'Bir üreticinin kamuya açık dokümanında bir özellikten bahsedilmemesi asla "dahil" veya "yok" olarak yorumlanmaz. Yalnızca açık resmi beyanlar Çift-Eleştirmen (Dual-Critic) doğrulama kapısından geçer.'
               : 'Silence in a vendor\'s public datasheet is never treated as "included" or "excluded". Only explicit official statements pass our Dual-Critic verification gate.'}

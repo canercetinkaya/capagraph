@@ -1,11 +1,14 @@
 "use client";
 
+import EvidenceNotice from "./EvidenceNotice";
+
+import { decodeScenario, encodeScenario } from "@/lib/public-scenario";
+import { showToast } from "@/lib/toast";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSlidingPill } from "@/hooks/useSlidingPill";
 import {
   CAPABILITIES,
-  CATEGORY_LABELS,
   COMPETITOR_PRODUCTS,
   Capability,
   CompetitorAction,
@@ -793,7 +796,25 @@ export default function LicensingWorkbench({
   const [activeMatrixView, setActiveMatrixView] = useState<"capabilities" | "addons">(
     "capabilities"
   );
-  const matrixTabs = useTabs(activeMatrixView, setActiveMatrixView);
+  function selectMatrix(next: LicensingRegime, view: typeof activeMatrixView) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("regime", next);
+    url.searchParams.set("view", view);
+    if (url.href !== window.location.href) window.history.pushState(null, "", url);
+    setRegime(next);
+    setActiveMatrixView(view);
+  }
+  useEffect(() => {
+    const restore = () => {
+      const params = new URLSearchParams(window.location.search);
+      const value = params.get("regime");
+      setRegime(value === "education" || value === "edu" ? "education" : value === "eea" ? "eea" : "commercial");
+      setActiveMatrixView(params.get("view") === "addons" ? "addons" : "capabilities");
+    };
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  const matrixTabs = useTabs(activeMatrixView, view => selectMatrix(regime, view));
   const [matrixContainerRef, matrixPillRef] = useSlidingPill(`${activeMatrixView}-${locale}`);
   const [regimeContainerRef, regimePillRef] = useSlidingPill(`${regime}-${locale}`);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
@@ -893,28 +914,37 @@ export default function LicensingWorkbench({
         }
       }
 
+      const seats = Number(params.get("seats"));
+      if (isPlanner && !encodedScenario && params.has("keep") && Number.isSafeInteger(seats) && seats > 0) {
+        const ids = new Set(params.get("keep")?.split(","));
+        setOfficeSeats(seats);
+        setActivePresetTag("stack");
+        setCompetitorSelections(Object.fromEntries(
+          COMPETITOR_PRODUCTS.filter(product => ids.has(product.id)).map(product => [product.id, "keep" as const])
+        ));
+      }
+
       if (encodedScenario) {
         try {
-          const jsonStr = decodeURIComponent(escape(window.atob(encodedScenario)));
-          const payload = JSON.parse(jsonStr);
-          if (Array.isArray(payload.p) && payload.c && Array.isArray(payload.r)) {
-            setActivePresetTag("shared");
-            setCustomPersonasOverride(payload.p);
-            setShowPersonaProfiler(true);
-            setCompetitorSelections(payload.c);
-            setRequiredCapabilities(payload.r);
-            if (payload.pr && typeof payload.pr === "object") {
-              setPrivatePriceOverrides(payload.pr);
-            }
-            if (
-              payload.m === "csp_hybrid_cap" ||
-              payload.m === "ea_enterprise" ||
-              payload.m === "milp_global_optimal"
-            ) {
-              setAgreementMode(payload.m);
-            }
-          }
-        } catch {}
+          const payload = decodeScenario(encodedScenario);
+          setOfficeSeats(payload.p.filter(p => !p.mobileOrWebOnly).reduce((n, p) => n + p.seats, 0));
+          setFrontlineSeats(payload.p.filter(p => p.mobileOrWebOnly).reduce((n, p) => n + p.seats, 0));
+          setCopilotSeats(payload.p.filter(p => p.needsCopilot).reduce((n, p) => n + p.seats, 0));
+          setActivePresetTag("shared");
+          setCustomPersonasOverride(payload.p);
+          setShowPersonaProfiler(true);
+          setCompetitorSelections(payload.c);
+          setRequiredCapabilities(payload.r);
+          setAgreementMode(payload.m);
+          const url = new URL(window.location.href);
+          url.searchParams.set("scenario", encodeScenario(payload));
+          window.history.replaceState(null, "", url);
+        } catch {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("scenario");
+          window.history.replaceState(null, "", url);
+          showToast("Geçersiz senaryo / Invalid scenario", "info");
+        }
       } else if (focusComp && COMPETITOR_PRODUCTS.some((c) => c.id === focusComp)) {
         const comp = COMPETITOR_PRODUCTS.find((c) => c.id === focusComp)!;
         const defaultAction: CompetitorAction =
@@ -1240,24 +1270,25 @@ export default function LicensingWorkbench({
     }
   }
 
-  function copyShareLink() {
-    const compact = {
-      m: agreementMode,
-      p: activePersonas,
-      c: Object.fromEntries(
-        Object.entries(competitorSelections).filter(([, v]) => v !== "none")
-      ),
-      r: requiredCapabilities,
-      pr:
-        Object.keys(privatePriceOverrides).length > 0
-          ? privatePriceOverrides
-          : undefined,
-    };
-    const encoded = window.btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
-    const url = `${window.location.origin}${window.location.pathname}?scenario=${encoded}`;
-    navigator.clipboard?.writeText(url);
-    setCopiedShareUrl(true);
-    setTimeout(() => setCopiedShareUrl(false), 2400);
+  async function copyShareLink() {
+    if (!window.confirm(locale === "tr"
+      ? "Kişi sayıları, ürün kararları, anlaşma türü ve gereksinimler bağlantıyı alan herkese görünür. Profil adları ve fiyatlar paylaşılmaz. Devam edilsin mi?"
+      : "Anyone with the link can see seat counts, product choices, agreement mode and requirements. Profile names and prices are excluded. Continue?")) return;
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set("scenario", encodeScenario({
+      m: agreementMode, p: activePersonas, c: competitorSelections, r: requiredCapabilities,
+    }));
+    url.searchParams.set("regime", regime);
+    url.searchParams.set("view", activeMatrixView);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopiedShareUrl(true);
+      showToast(locale === "tr" ? "Fiyatsız bağlantı kopyalandı" : "Price-free link copied");
+      setTimeout(() => setCopiedShareUrl(false), 2400);
+    } catch {
+      setCopiedShareUrl(false);
+      window.prompt(locale === "tr" ? "Bağlantıyı kopyalayın" : "Copy the link", url.href);
+    }
   }
 
   const perUserAvg =
@@ -1298,6 +1329,84 @@ export default function LicensingWorkbench({
         );
       });
     });
+  }
+
+  const sections = MATRIX_SECTIONS.filter(
+    (sec) => activeSectionFilter === "all" || sec.id === activeSectionFilter
+  ).map((section) => {
+    const visibleCapIds = section.capabilityIds.filter((cid) => {
+      if (matrixLens === "needed" && !requiredCapabilities.includes(cid)) {
+        return false;
+      }
+      const capObj = CAPABILITIES.find((c) => c.id === cid);
+      if (!capObj) return false;
+      const matchingSubs = filterAtomicSubFeaturesForCap(cid);
+      if (normalizedQuery) {
+        const parentMatch = `${capObj.name.tr} ${capObj.name.en} ${capObj.description.tr}`
+          .toLocaleLowerCase("tr")
+          .includes(normalizedQuery);
+        return parentMatch || matchingSubs.length > 0;
+      }
+      if (matrixLens === "e3_e5_diff" || matrixLens === "gaps") {
+        return matchingSubs.length > 0;
+      }
+      return true;
+    });
+
+    return { section, visibleCapIds };
+  }).filter(group => group.visibleCapIds.length > 0);
+
+  function matrixCell(cap: Capability, col: (typeof activePlanColumns)[number]) {
+    const rawCell = getPlanCellDisplay(
+      cap,
+      col.basePlanId,
+      locale
+    );
+    const eeaOverride =
+      regime === "eea" &&
+      isTeamsDependentCapability(cap.id) &&
+      rawCell.badgeKind === "included"
+        ? getEeaTeamsAddonBadge(locale)
+        : null;
+    const eduOverride =
+      regime === "education"
+        ? getEducationCapabilityOverride(
+            cap.id,
+            col.basePlanId,
+            locale
+          )
+        : null;
+    const activeOverride = eeaOverride ?? eduOverride;
+    const badgeKind = activeOverride
+      ? activeOverride.kind
+      : rawCell.badgeKind;
+    const badgeLabel = activeOverride
+      ? activeOverride.label
+      : rawCell.label;
+    const microHint = activeOverride
+      ? activeOverride.microHint
+      : rawCell.microHint;
+    return { badgeKind, badgeLabel, microHint, detail: activeOverride?.microHint || rawCell.detailNote };
+  }
+
+  function exportMatrix(pdf: boolean) {
+    const tr = locale === "tr";
+    const headers = [tr ? "Yetenek" : "Capability", tr ? "Seçili ürün" : "Selected product",
+      ...activePlanColumns.map(col => col.shortName)];
+    const rows = sections.flatMap(({ visibleCapIds }) => visibleCapIds.map(id => {
+      const cap = CAPABILITIES.find(item => item.id === id)!;
+      return [cap.name[locale], getSelectedCompetitorForRow(id)?.productName ?? "—",
+        ...activePlanColumns.map(col => {
+          const cell = matrixCell(cap, col);
+          return [cell.badgeLabel, cell.microHint].filter(Boolean).join(" · ");
+        })];
+    }));
+    const title = REGIME_LABELS[regime][locale];
+    if (pdf) openPrintableExecutiveBrief({
+      title, subtitle: tr ? "Görünen ana yetenekler" : "Visible capabilities", locale,
+      kpis: [], tables: [{ title, headers, rows }],
+    });
+    else downloadCsvReport("capagraph-matrix-" + regime + ".csv", headers, rows);
   }
 
   return (
@@ -1522,6 +1631,7 @@ export default function LicensingWorkbench({
                 </h2>
               </div>
               <div className="v3-preset-pills">
+                <small>{locale === "tr" ? "Para birimi seçimi kur dönüşümü yapmaz. Liste bazlı değerler USD’dir." : "Currency selection does not convert rates. List values are in USD."}</small>
                 {(["USD", "EUR", "TRY"] as CurrencyCode[]).map((curCode) => (
                   <button
                     key={curCode}
@@ -1595,6 +1705,7 @@ export default function LicensingWorkbench({
             </div>
 
             <TcoConsolidationPanel
+              hasPrivatePrices={Object.keys(privatePriceOverrides).length > 0}
               locale={locale}
               result={result}
               competitorSelections={competitorSelections}
@@ -2129,107 +2240,16 @@ export default function LicensingWorkbench({
                   type="button"
                   className={`v8-regime-btn ${regime === regKey ? "active" : ""}`}
                   aria-pressed={regime === regKey}
-                  onClick={() => setRegime(regKey)}
+                  onClick={() => selectMatrix(regKey, activeMatrixView)}
                 >
                   {REGIME_LABELS[regKey][locale]}
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="v3-pill"
-              style={{ cursor: "pointer" }}
-              onClick={() => {
-                const headers = [
-                  locale === "tr" ? "Kategori" : "Category",
-                  locale === "tr" ? "Ana Yetenek" : "Capability",
-                  locale === "tr" ? "Seçili Rakip" : "Selected Competitor",
-                  "M365 BP",
-                  "M365 E3",
-                  "M365 E5",
-                ];
-                const rows = CAPABILITIES.map((c) => {
-                  const compId = referenceCompetitors[c.id];
-                  const comp = compId
-                    ? COMPETITOR_PRODUCTS.find((p) => p.id === compId)
-                    : null;
-                  return [
-                    CATEGORY_LABELS[c.category][locale],
-                    c.name[locale],
-                    comp ? `${comp.vendor} — ${comp.productName.split("(")[0].trim()}` : "—",
-                    c.skuSupport["m365-bp"]?.level ?? "none",
-                    c.skuSupport["m365-e3"]?.level ?? "none",
-                    c.skuSupport["m365-e5"]?.level ?? "none",
-                  ];
-                });
-                downloadCsvReport("capagraph-m365-matrix.csv", headers, rows);
-              }}
-            >
-              {locale === "tr" ? "CSV İndir" : "CSV"}
-            </button>
-            <button
-              type="button"
-              className="v3-pill"
-              style={{ cursor: "pointer" }}
-              onClick={() => {
-                const chosenComps = Object.values(referenceCompetitors).filter(Boolean);
-                openPrintableExecutiveBrief({
-                  title:
-                    locale === "tr"
-                      ? "Microsoft 365 Yetenek & Ekosistem Karşılaştırma Özeti"
-                      : "Microsoft 365 Capability & Ecosystem Executive Summary",
-                  subtitle:
-                    locale === "tr"
-                      ? `Rejim: ${REGIME_LABELS[regime].tr} · ${CAPABILITIES.length} Ana Yetenek · ${totalAtomicCount} Atomik Özellik`
-                      : `Regime: ${REGIME_LABELS[regime].en} · ${CAPABILITIES.length} Capabilities · ${totalAtomicCount} Atomic Features`,
-                  locale,
-                  kpis: [
-                    {
-                      label: locale === "tr" ? "Atomik Yetenek" : "Atomic Capabilities",
-                      value: String(totalAtomicCount),
-                    },
-                    {
-                      label: locale === "tr" ? "Katalog Ürünü" : "Tracked Vendors",
-                      value: String(COMPETITOR_PRODUCTS.length),
-                    },
-                    {
-                      label: locale === "tr" ? "Seçili Rakip" : "Selected Competitors",
-                      value: String(new Set(chosenComps).size),
-                    },
-                  ],
-                  tables: [
-                    {
-                      title:
-                        locale === "tr"
-                          ? "Microsoft 365 Yetenek Matrisi (BP / E3 / E5)"
-                          : "Microsoft 365 Capability Matrix (BP / E3 / E5)",
-                      headers: [
-                        locale === "tr" ? "Yetenek" : "Capability",
-                        locale === "tr" ? "Seçili Rakip" : "Selected Vendor",
-                        "BP",
-                        "E3",
-                        "E5",
-                      ],
-                      rows: CAPABILITIES.map((c) => {
-                        const compId = referenceCompetitors[c.id];
-                        const comp = compId
-                          ? COMPETITOR_PRODUCTS.find((p) => p.id === compId)
-                          : null;
-                        return [
-                          c.name[locale],
-                          comp ? comp.productName.split("(")[0].trim() : "—",
-                          c.skuSupport["m365-bp"]?.level ?? "none",
-                          c.skuSupport["m365-e3"]?.level ?? "none",
-                          c.skuSupport["m365-e5"]?.level ?? "none",
-                        ];
-                      }),
-                    },
-                  ],
-                });
-              }}
-            >
-              PDF
-            </button>
+            {activeMatrixView === "capabilities" && <>
+              <button type="button" className="v3-pill" disabled={!sections.length} onClick={() => exportMatrix(false)}>CSV</button>
+              <button type="button" className="v3-pill" disabled={!sections.length} onClick={() => exportMatrix(true)}>PDF</button>
+            </>}
           </div>
         </div>
 
@@ -2296,7 +2316,7 @@ export default function LicensingWorkbench({
                     type="button"
                     className="v5-search-clear"
                     onClick={() => setMatrixQuery("")}
-                    aria-label="Aramayı temizle"
+                  aria-label={locale === "tr" ? "Aramayı temizle" : "Clear search"}
                   >
                     ✕
                   </button>
@@ -2513,29 +2533,13 @@ export default function LicensingWorkbench({
               </thead>
 
               <tbody>
-                {MATRIX_SECTIONS.filter(
-                  (sec) => activeSectionFilter === "all" || sec.id === activeSectionFilter
-                ).map((section) => {
-                  const visibleCapIds = section.capabilityIds.filter((cid) => {
-                    if (matrixLens === "needed" && !requiredCapabilities.includes(cid)) {
-                      return false;
-                    }
-                    const capObj = CAPABILITIES.find((c) => c.id === cid);
-                    if (!capObj) return false;
-                    const matchingSubs = filterAtomicSubFeaturesForCap(cid);
-                    if (normalizedQuery) {
-                      const parentMatch = `${capObj.name.tr} ${capObj.name.en} ${capObj.description.tr}`
-                        .toLocaleLowerCase("tr")
-                        .includes(normalizedQuery);
-                      return parentMatch || matchingSubs.length > 0;
-                    }
-                    if (matrixLens === "e3_e5_diff" || matrixLens === "gaps") {
-                      return matchingSubs.length > 0;
-                    }
-                    return true;
-                  });
-
-                  if (visibleCapIds.length === 0) return null;
+                {!sections.length && <tr><td colSpan={activePlanColumns.length + 2}>
+                  <span role="status">{locale === "tr" ? "Eşleşme bulunamadı." : "No matching capabilities."}</span>{" "}
+                  <button type="button" className="v3-pill" onClick={() => {
+                    setMatrixQuery(""); setMatrixLens("all"); setActiveSectionFilter("all");
+                  }}>{locale === "tr" ? "Filtreleri temizle" : "Clear filters"}</button>
+                </td></tr>}
+                {sections.map(({ section, visibleCapIds }) => {
 
                   return (
                     <React.Fragment key={section.id}>
@@ -2722,35 +2726,7 @@ export default function LicensingWorkbench({
 
                               {/* Dynamic Regime Plan Columns */}
                               {activePlanColumns.map((col) => {
-                                const rawCell = getPlanCellDisplay(
-                                  cap,
-                                  col.basePlanId,
-                                  locale
-                                );
-                                const eeaOverride =
-                                  regime === "eea" &&
-                                  isTeamsDependentCapability(cap.id) &&
-                                  rawCell.badgeKind === "included"
-                                    ? getEeaTeamsAddonBadge(locale)
-                                    : null;
-                                const eduOverride =
-                                  regime === "education"
-                                    ? getEducationCapabilityOverride(
-                                        cap.id,
-                                        col.basePlanId,
-                                        locale
-                                      )
-                                    : null;
-                                const activeOverride = eeaOverride ?? eduOverride;
-                                const badgeKind = activeOverride
-                                  ? activeOverride.kind
-                                  : rawCell.badgeKind;
-                                const badgeLabel = activeOverride
-                                  ? activeOverride.label
-                                  : rawCell.label;
-                                const microHint = activeOverride
-                                  ? activeOverride.microHint
-                                  : rawCell.microHint;
+                                const { badgeKind, badgeLabel, microHint, detail } = matrixCell(cap, col);
 
                                 const isRecCol =
                                   regime === "commercial" &&
@@ -2774,7 +2750,7 @@ export default function LicensingWorkbench({
                                           ]);
                                         }
                                       }}
-                                      title={rawCell.detailNote}
+                                      title={detail}
                                     >
                                       <span className={`v3-badge ${badgeKind}`}>
                                         {badgeLabel}
@@ -3067,6 +3043,7 @@ export default function LicensingWorkbench({
                                                               </>
                                                             );
                                                           })()}
+                                                          <EvidenceNotice conflict={compEval.conflict} candidateUrl={compEval.candidateUrl} reviewed={!!compEval.fact} tr={locale === "tr"} />
                                                           {compEval.fact && (
                                                             <details className="v9-disclosure">
                                                               <summary className="v9-disclosure-summary">

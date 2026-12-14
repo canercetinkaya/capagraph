@@ -1,3 +1,4 @@
+import editorial from "../../config/catalog_editorial_evidence.json";
 import snapshot from "../../db/autonomous_verified_facts.json";
 import sourceStatusSnapshot from "../../db/autonomous_source_status.json";
 import productScopeConfig from "../../config/product_scope.json";
@@ -106,24 +107,30 @@ if (published.schemaVersion === 2 && Array.isArray(published.facts)) {
   }
 }
 
-export function getProductFeatureEvidence(
-  productId: string,
-  ontologyId: string | undefined,
-): { level: ProductFeatureLevel; fact: Evidence | null } {
-  const records = ontologyId ? evidenceByProduct.get(productId)?.get(ontologyId) ?? [] : [];
-  const exact = records.filter((record) => record.supportLevel !== "related");
-  if (new Set(exact.map((record) => record.supportLevel)).size > 1) {
-    return { level: "unverified", fact: null };
-  }
-  const sorted = [...(exact.length ? exact : records)].sort(
-    (left, right) => Date.parse(right.verifiedAt) - Date.parse(left.verifiedAt) ||
-      left.officialSourceUrl.localeCompare(right.officialSourceUrl),
-  );
-  const fact = sorted[0] ?? null;
-  return {
-    level: fact && fact.supportLevel !== "related" ? fact.supportLevel : "unverified",
-    fact,
-  };
+// An extracted candidate can identify a document to inspect, but must not
+// overrule an editorial decision or count as a successful proof of concept.
+const reviews = new Map(editorial.records.map(row => [row.productId + "|" + row.featureId, row]));
+
+export function getProductFeatureEvidence(productId: string, ontologyId: string | undefined) {
+  const inScope = isProductFeatureInScope(productId, ontologyId);
+  const review = inScope ? reviews.get(productId + "|" + ontologyId) : undefined;
+  const records = inScope && ontologyId ? evidenceByProduct.get(productId)?.get(ontologyId) ?? [] : [];
+  const level: ProductFeatureLevel =
+    review?.decision === "documented" ? "full" :
+    review?.decision === "partial" ? "partial" :
+    review?.decision === "explicitly_unsupported" ? "none" : "unverified";
+  const exact = records.filter(row => row.supportLevel !== "related");
+  const conflicting = exact.find(row => row.supportLevel !== level);
+  const conflict = review ? Boolean(conflicting) : new Set(exact.map(row => row.supportLevel)).size > 1;
+  const candidateUrl = (conflicting ?? records[0])?.officialSourceUrl;
+  const fact = review ? {
+    supportLevel: level,
+    officialSourceUrl: review.vendor.url,
+    verifiedAt: review.reviewedOn,
+    factSummaryTr: review.scope.tr + " · " + review.vendor.note.tr,
+    factSummaryEn: review.scope.en + " · " + review.vendor.note.en,
+  } : null;
+  return { level, fact, conflict, candidateUrl };
 }
 
 export function getProductEvidenceNodes(productId: string): ReadonlySet<string> {
@@ -164,5 +171,26 @@ export function getUnverifiedReason(productId: string): UnverifiedReasonMeta {
     badgeEn: "Unverified",
     detailTr: "İncelenen resmî kaynaklar bu özellik için çelişkisiz bir destek kararı vermeye yetmedi.",
     detailEn: "The official sources reviewed did not establish a consistent support decision for this feature.",
+  };
+}
+
+// Raw extraction is reserved for audit comparisons, never used as a purchasing verdict.
+export function getAutomatedCandidate(
+  productId: string,
+  ontologyId: string | undefined,
+): { level: ProductFeatureLevel; fact: Evidence | null } {
+  const records = ontologyId ? evidenceByProduct.get(productId)?.get(ontologyId) ?? [] : [];
+  const exact = records.filter((record) => record.supportLevel !== "related");
+  if (new Set(exact.map((record) => record.supportLevel)).size > 1) {
+    return { level: "unverified", fact: null };
+  }
+  const sorted = [...(exact.length ? exact : records)].sort(
+    (left, right) => Date.parse(right.verifiedAt) - Date.parse(left.verifiedAt) ||
+      left.officialSourceUrl.localeCompare(right.officialSourceUrl),
+  );
+  const fact = sorted[0] ?? null;
+  return {
+    level: fact && fact.supportLevel !== "related" ? fact.supportLevel : "unverified",
+    fact,
   };
 }
