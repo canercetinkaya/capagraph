@@ -1532,6 +1532,15 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "30–240 character continuous quote from one passage, and both localized notes must name the vendor's capability "
         "term plus any edition, add-on, or ecosystem scope."
     )
+    if len(passages) > 10:
+        try:
+            from lib.discovery_and_embed import select_relevant_paragraphs
+            query_hint = f"{product['name']} " + " ".join(str(n) for n in list(nodes)[:8])
+            ranked_passages, _ = select_relevant_paragraphs(query_hint, passages, top_k=10)
+            if ranked_passages:
+                payload = {**payload, "passages": ranked_passages}
+        except Exception:
+            pass
     extracted, provider = call(system, json.dumps(payload, ensure_ascii=False))
     if not isinstance(extracted, dict) or not isinstance(extracted.get("facts"), list) or len(extracted["facts"]) > 8:
         return [], None, {}, set()
@@ -1581,7 +1590,11 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "applies. For a related claim, require a documented adjacent capability and no assertion of parity. Do not approve "
         "generic marketing or absence inferred from silence. Return JSON {approved:[zero-based candidate indices]}, or []."
     )
-    review, _ = call(review_system, json.dumps({"product": product["name"], "candidates": candidates}, ensure_ascii=False))
+    review_user = json.dumps({"product": product["name"], "candidates": candidates}, ensure_ascii=False)
+    try:
+        review, _ = call(review_system, review_user, role="critic")
+    except TypeError:
+        review, _ = call(review_system, review_user)
     if not isinstance(review, dict) or not isinstance(review.get("approved"), list):
         counts["candidateOntologyIds"] = sorted(valid_by_node)
         return [], None, counts, set()

@@ -90,6 +90,26 @@ def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
 
 _GEMINI_KEY_LAST_TS: dict[int, float] = {}
 _GEMINI_KEY_CURSOR = 0
+_CIRCUIT_OPEN_UNTIL: dict[str, float] = {}
+_ROUTER_TELEMETRY: dict[str, dict[str, int]] = {}
+
+
+def _record_telemetry(slot: str, outcome: str) -> None:
+    bucket = _ROUTER_TELEMETRY.setdefault(slot, {"success": 0, "http_429": 0, "http_503": 0, "other_error": 0})
+    bucket[outcome] = bucket.get(outcome, 0) + 1
+
+
+def get_router_telemetry() -> dict[str, dict[str, int]]:
+    return {k: dict(v) for k, v in _ROUTER_TELEMETRY.items()}
+
+
+def _is_circuit_open(slot: str) -> bool:
+    until = _CIRCUIT_OPEN_UNTIL.get(slot, 0.0)
+    return until > time.monotonic()
+
+
+def _trip_circuit(slot: str, cooldown_sec: float) -> None:
+    _CIRCUIT_OPEN_UNTIL[slot] = time.monotonic() + cooldown_sec
 
 
 def _collect_gemini_keys() -> list[str]:
@@ -112,10 +132,14 @@ def _is_valid_https_endpoint(raw_url: str) -> bool:
 
 
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
-                        budget: RuntimeBudget | None = None) -> tuple[dict[str, Any] | None, str]:
+                        budget: RuntimeBudget | None = None,
+                        role: str = "extractor") -> tuple[dict[str, Any] | None, str]:
     """
     Calls the active structured LLM with temperature=0.0 and strict JSON output.
-    Supports Anthropic Claude, OpenAI, xAI Grok, Azure OpenAI, and multi-key Gemini failover.
+    - role="extractor": Hybrid Gemini (3.1 Flash Lite / 2.5 Flash Lite / Gemma 4 / 3 Flash) -> Groq -> OpenRouter
+    - role="critic": Independent cross-family preference: Groq (GPT-OSS) -> OpenRouter -> Hybrid Gemini
+    - Model x Key Circuit Breaker skips 429 (180s) and 503 (60s) slots immediately without blocking sleeps.
+    - Paid providers (OpenAI/Anthropic/xAI) are disabled by default unless ENABLE_PAID_PROVIDERS=1.
     Returns (parsed_json_dict_or_None, provider_used).
     """
     global _GEMINI_KEY_CURSOR
@@ -299,6 +323,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             if m.strip()
         ]
         for model_name in groq_models:
+            slot = f"groq:{model_name}"
+            if _is_circuit_open(slot):
+                continue
             payload = {
                 "model": model_name,
                 "messages": [
@@ -322,10 +349,22 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                 content = body["choices"][0]["message"]["content"]
                 parsed = _extract_json_object(content)
                 if parsed is not None:
+                    _record_telemetry(slot, "success")
                     return parsed, f"groq_{model_name.replace('/', '_').replace('-', '_')}"
+            except urllib.error.HTTPError as exc:
+                _log_provider_error(f"groq({model_name})", exc, include_body=budget is None)
+                if exc.code == 429:
+                    _record_telemetry(slot, "http_429")
+                    _trip_circuit(slot, 180.0)
+                elif exc.code == 503:
+                    _record_telemetry(slot, "http_503")
+                    _trip_circuit(slot, 60.0)
+                else:
+                    _record_telemetry(slot, "other_error")
             except RuntimeBudgetExpired:
                 raise
             except Exception as exc:
+                _record_telemetry(slot, "other_error")
                 _log_provider_error(f"groq({model_name})", exc, include_body=budget is None)
         return None
 
@@ -334,6 +373,9 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         if not or_key:
             return None
         or_model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+        slot = f"openrouter:{or_model}"
+        if _is_circuit_open(slot):
+            return None
         payload = {
             "model": or_model,
             "messages": [
@@ -358,22 +400,36 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             content = body["choices"][0]["message"]["content"]
             parsed = _extract_json_object(content)
             if parsed is not None:
+                _record_telemetry(slot, "success")
                 return parsed, f"openrouter_{or_model.replace('/', '_').replace(':', '_').replace('-', '_')}"
+        except urllib.error.HTTPError as exc:
+            _log_provider_error(f"openrouter({or_model})", exc, include_body=budget is None)
+            if exc.code == 429:
+                _record_telemetry(slot, "http_429")
+                _trip_circuit(slot, 180.0)
+            elif exc.code == 503:
+                _record_telemetry(slot, "http_503")
+                _trip_circuit(slot, 60.0)
+            else:
+                _record_telemetry(slot, "other_error")
         except RuntimeBudgetExpired:
             raise
         except Exception as exc:
+            _record_telemetry(slot, "other_error")
             _log_provider_error(f"openrouter({or_model})", exc, include_body=budget is None)
         return None
 
-    # 2. Hybrid Google Gemini Cascade (Flash Lite -> Gemma 4 -> Flash) with multi-key round-robin & 429 failover
-    gemini_keys = _collect_gemini_keys()
-    if gemini_keys:
+    def _try_gemini() -> tuple[dict[str, Any] | None, str] | None:
+        global _GEMINI_KEY_CURSOR
+        gemini_keys = _collect_gemini_keys()
+        if not gemini_keys:
+            return None
         min_interval = float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.3"))
         gemini_models = [
             m.strip()
             for m in os.getenv(
                 "GEMINI_MODEL",
-                "gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite,gemma-4-31b-it,gemini-3-flash-preview,gemini-flash-latest",
+                "gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite,gemma-4-31b-it,gemma-4-26b-a4b-it,gemini-3-flash-preview,gemini-flash-latest",
             ).split(",")
             if m.strip() and _SAFE_MODEL_SLUG_RE.match(m.strip())
         ]
@@ -402,80 +458,79 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             encoded = json.dumps(payload).encode("utf-8")
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent"
             for key_idx in key_order:
+                slot = f"gemini:{gemini_model}:k{key_idx + 1}"
+                if _is_circuit_open(slot):
+                    continue
                 gemini_key = gemini_keys[key_idx]
-                for attempt in range(2):
-                    last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
-                    elapsed = time.monotonic() - last_ts
-                    if last_ts > 0 and elapsed < min_interval:
-                        wait = min_interval - elapsed
-                        if budget is not None and budget.remaining() <= wait:
-                            break
-                        sleep(wait)
-                    _GEMINI_KEY_LAST_TS[key_idx] = time.monotonic()
-                    try:
-                        req = urllib.request.Request(
-                            url,
-                            data=encoded,
-                            headers={
-                                "Content-Type": "application/json",
-                                "x-goog-api-key": gemini_key,
-                            },
-                            method="POST",
-                        )
-                        body = read_json(req)
-                        content = body["candidates"][0]["content"]["parts"][0]["text"]
-                        parsed = _extract_json_object(content)
-                        if parsed is not None:
-                            return parsed, f"google_{gemini_model.replace('-', '_')}"
-                        break
-                    except urllib.error.HTTPError as exc:
-                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
-                                            include_body=budget is None)
-                        if exc.code == 429:
-                            if len(gemini_keys) > 1 and key_idx != key_order[-1]:
-                                break
-                            if attempt == 0:
-                                if budget is None or budget.remaining() > 35:
-                                    sleep(35)
-                                    continue
-                        if exc.code == 503 and attempt == 0 and (budget is None or budget.remaining() > 4):
-                            sleep(4)
-                            continue
-                        break
-                    except RuntimeBudgetExpired:
-                        raise
-                    except Exception as exc:
-                        _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
-                                            include_body=budget is None)
-                        break
+                last_ts = _GEMINI_KEY_LAST_TS.get(key_idx, 0.0)
+                elapsed = time.monotonic() - last_ts
+                if last_ts > 0 and elapsed < min_interval:
+                    wait = min_interval - elapsed
+                    if budget is not None and budget.remaining() <= wait:
+                        continue
+                    sleep(wait)
+                _GEMINI_KEY_LAST_TS[key_idx] = time.monotonic()
+                try:
+                    req = urllib.request.Request(
+                        url,
+                        data=encoded,
+                        headers={
+                            "Content-Type": "application/json",
+                            "x-goog-api-key": gemini_key,
+                        },
+                        method="POST",
+                    )
+                    body = read_json(req)
+                    content = body["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = _extract_json_object(content)
+                    if parsed is not None:
+                        _record_telemetry(slot, "success")
+                        return parsed, f"google_{gemini_model.replace('-', '_')}"
+                except urllib.error.HTTPError as exc:
+                    _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
+                                        include_body=budget is None)
+                    if exc.code == 429:
+                        _record_telemetry(slot, "http_429")
+                        _trip_circuit(slot, 180.0)
+                    elif exc.code == 503:
+                        _record_telemetry(slot, "http_503")
+                        _trip_circuit(slot, 60.0)
+                    else:
+                        _record_telemetry(slot, "other_error")
+                except RuntimeBudgetExpired:
+                    raise
+                except Exception as exc:
+                    _record_telemetry(slot, "other_error")
+                    _log_provider_error(f"google_gemini({gemini_model},k{key_idx + 1})", exc,
+                                        include_body=budget is None)
+        return None
 
-    # 3. Groq (GPT-OSS 120B / 20B — independent cross-family verification & fast failover)
-    groq_res = _try_groq()
-    if groq_res is not None:
-        return groq_res
+    # Role-based routing: Critic prefers independent cross-family providers (Groq -> OpenRouter -> Gemini)
+    if role == "critic":
+        for fn in (_try_groq, _try_openrouter, _try_gemini):
+            res = fn()
+            if res is not None:
+                return res
+    else:
+        for fn in (_try_gemini, _try_groq, _try_openrouter):
+            res = fn()
+            if res is not None:
+                return res
 
-    # 4. OpenRouter (free multi-model second-opinion failover)
-    or_res = _try_openrouter()
-    if or_res is not None:
-        return or_res
-
-    # 5. Anthropic Claude Messages API (high-precision Extractor/Critic & automatic failover)
-    if os.getenv("ANTHROPIC_PRIMARY") != "1":
-        ant_res = _try_anthropic_claude()
-        if ant_res is not None:
-            return ant_res
-
-    # 6. OpenAI Chat Completions API (structured JSON Extractor/Critic & automatic failover)
-    if os.getenv("OPENAI_PRIMARY") != "1":
-        oai_res = _try_openai_direct()
-        if oai_res is not None:
-            return oai_res
-
-    # 7. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & automatic failover)
-    if os.getenv("XAI_PRIMARY") != "1":
-        xai_res = _try_xai_grok()
-        if xai_res is not None:
-            return xai_res
+    # Paid providers can be explicitly disabled in zero-cost autonomous workflows via DISABLE_PAID_PROVIDERS=1
+    if os.getenv("DISABLE_PAID_PROVIDERS") != "1":
+        if os.getenv("ANTHROPIC_PRIMARY") != "1":
+            ant_res = _try_anthropic_claude()
+            if ant_res is not None:
+                return ant_res
+        if os.getenv("OPENAI_PRIMARY") != "1":
+            oai_res = _try_openai_direct()
+            if oai_res is not None:
+                return oai_res
+        if os.getenv("XAI_PRIMARY") != "1":
+            xai_res = _try_xai_grok()
+            if xai_res is not None:
+                return xai_res
 
     if budget is not None:
         budget.timeout(float("inf"))
