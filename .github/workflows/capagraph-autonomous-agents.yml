@@ -7,6 +7,22 @@ on:
     # Automatic same-day failover slot: 11:23 UTC (14:23 TRT) — skips in 3s if primary already succeeded today
     - cron: "23 11 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run non-publishing verification & telemetry pilot (no git push / no Azure deploy)"
+        required: false
+        default: false
+        type: boolean
+      max_extractions:
+        description: "Override CAPAGRAPH_MAX_EXTRACTIONS for this run"
+        required: false
+        default: "400"
+        type: string
+      max_runtime_sec:
+        description: "Override CAPAGRAPH_MAX_RUNTIME_SEC for this run"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -46,9 +62,12 @@ jobs:
                   data = json.loads(ledger_path.read_text(encoding="utf-8"))
                   today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
                   completed_at = str(data.get("completedAt", ""))
-                  if completed_at.startswith(today_utc) and data.get("autoDeployApproved") is True:
-                      print(f"[guard] Daily sync already succeeded today ({completed_at}); skipping redundant backup cron.")
+                  budget_exhausted = bool(data.get("extractorCritic", {}).get("budgetExhausted", False))
+                  if completed_at.startswith(today_utc) and data.get("autoDeployApproved") is True and not budget_exhausted:
+                      print(f"[guard] Daily sync already completed all pending work today ({completed_at}); skipping backup cron.")
                       should_run = False
+                  elif completed_at.startswith(today_utc) and budget_exhausted:
+                      print(f"[guard] Earlier run exhausted runtime budget ({completed_at}); resuming unfinished work.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"should_run={'true' if should_run else 'false'}\n")
           PY
@@ -70,7 +89,7 @@ jobs:
         if: steps.daily_guard.outputs.should_run == 'true'
         run: npm ci && pip install --quiet pypdf
 
-      - name: Execute Autonomous Multi-Agent Orchestrator (Anthropic Claude / OpenAI / xAI Grok / Gemini)
+      - name: Execute Autonomous Multi-Agent Orchestrator (Hybrid Gemini / Groq / OpenRouter / Tavily / Cloudflare)
         if: steps.daily_guard.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -82,8 +101,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DISABLE_PAID_PROVIDERS: "1"
           GEMINI_MIN_INTERVAL_SEC: "2.5"
-          CAPAGRAPH_MAX_EXTRACTIONS: "400"
-          CAPAGRAPH_MAX_RUNTIME_SEC: ${{ vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
+          CAPAGRAPH_MAX_EXTRACTIONS: ${{ inputs.max_extractions || '400' }}
+          CAPAGRAPH_MAX_RUNTIME_SEC: ${{ inputs.max_runtime_sec || vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
           PYTHONUTF8: "1"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-4-5' }}
@@ -102,21 +121,94 @@ jobs:
 
       - name: Pre-Write Evidence Publish Guard (Block Unexplained Loss or Unresolved Conflicts)
         if: steps.daily_guard.outputs.should_run == 'true'
-        run: python3 scripts/evidence_publish_guard.py --baseline-ref HEAD
+        env:
+          IS_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          mkdir -p artifacts/hybrid-telemetry
+          if [ "$IS_DRY_RUN" = "1" ]; then
+            python3 scripts/evidence_publish_guard.py --baseline-ref HEAD --json-out artifacts/hybrid-telemetry/publish_guard_report.json || echo "[dry-run] Publish guard report captured in artifacts/hybrid-telemetry/publish_guard_report.json"
+          else
+            python3 scripts/evidence_publish_guard.py --baseline-ref HEAD --json-out artifacts/hybrid-telemetry/publish_guard_report.json
+          fi
+
+      - name: Persist Consolidated Hybrid Router Telemetry & Summary (Always)
+        if: always() && steps.daily_guard.outputs.should_run == 'true'
+        env:
+          IS_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          mkdir -p artifacts/hybrid-telemetry
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from lib.llm_router import flush_router_telemetry
+
+          telemetry_doc = flush_router_telemetry()
+          day = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          day_slots = telemetry_doc.get("days", {}).get(day, {})
+          ledger = json.loads(Path("db/autonomous_sync_ledger.json").read_text(encoding="utf-8")) if Path("db/autonomous_sync_ledger.json").exists() else {}
+          vf = json.loads(Path("db/autonomous_verified_facts.json").read_text(encoding="utf-8")) if Path("db/autonomous_verified_facts.json").exists() else {}
+          guard_path = Path("artifacts/hybrid-telemetry/publish_guard_report.json")
+          guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+
+          report = {
+              "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "dryRun": os.getenv("IS_DRY_RUN") == "1",
+              "dayUtc": day,
+              "totalVerifiedFacts": vf.get("totalVerifiedFacts", 0),
+              "newlyPromotedInLastRun": vf.get("newlyPromotedInLastRun", 0),
+              "budgetExhausted": vf.get("budgetExhausted", False),
+              "publishGuardSummary": guard.get("summary", {}),
+              "publishGuardAllowed": guard.get("allowed"),
+              "providerSlots": day_slots,
+          }
+          out_dir = Path("artifacts/hybrid-telemetry")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          (out_dir / "hybrid_pilot_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          for fname in ("router_daily_telemetry.json", "autonomous_sync_ledger.json", "autonomous_quarantine_log.json"):
+              src = Path("db") / fname
+              if src.exists():
+                  (out_dir / fname).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+          summary_file = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+          if summary_file:
+              gs = guard.get("summary", {})
+              extra = [
+                  f"#### Run Outcome (`dry_run={report['dryRun']}`)",
+                  f"- **Total Auto-Verified Facts:** `{report['totalVerifiedFacts']}` (`+{report['newlyPromotedInLastRun']}` newly promoted in run)",
+                  f"- **Runtime Budget Exhausted:** `{report['budgetExhausted']}`",
+              ]
+              if gs:
+                  extra.append(
+                      f"- **Publish Guard:** `allowed={guard.get('allowed')}` · Baseline `{gs.get('baselineVerified')}/{gs.get('scopedTotal')}` -> "
+                      f"Candidate `{gs.get('candidateVerified')}/{gs.get('scopedTotal')}` (`net {gs.get('netDelta')}`, gained `{gs.get('gainedNewCells')}`, unexplainedLosses `{gs.get('unexplainedLosses')}`)"
+                  )
+              with open(summary_file, "a", encoding="utf-8") as sf:
+                  sf.write("\n" + "\n".join(extra) + "\n")
+          PY
+
+      - name: Upload Hybrid Router Telemetry Artifact (Always)
+        if: always() && steps.daily_guard.outputs.should_run == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: capagraph-hybrid-telemetry-${{ github.run_id }}
+          path: artifacts/hybrid-telemetry/
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Validate & Sync Verified Graph to PostgreSQL (Dry-Run or Live When DATABASE_URL Is Set)
-        if: steps.daily_guard.outputs.should_run == 'true'
+        if: steps.daily_guard.outputs.should_run == 'true' && inputs.dry_run != true
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run seed:postgres
 
       - name: Pre-Promotion Production Build Gate (Next.js 16 + TypeScript + ESLint)
-        if: steps.daily_guard.outputs.should_run == 'true'
+        if: steps.daily_guard.outputs.should_run == 'true' && inputs.dry_run != true
         run: npx tsc --noEmit && npm run lint && npm run build
 
       - name: Publish verified knowledge graph updates
         id: publish
-        if: steps.daily_guard.outputs.should_run == 'true'
+        if: steps.daily_guard.outputs.should_run == 'true' && inputs.dry_run != true
         run: |
           git config user.name "capagraph-autonomous-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -140,7 +232,7 @@ jobs:
           fi
 
       - name: Alert hello@capagraph.com immediately on autonomous pipeline failure
-        if: failure()
+        if: failure() && inputs.dry_run != true
         env:
           GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
           GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}

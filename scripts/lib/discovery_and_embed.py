@@ -6,9 +6,9 @@ Zero-dependency failover helpers so no single provider outage or quota limit sta
   1. Official Doc Discovery Fallback:
      Tavily Search API (TAVILY_API_KEY) strictly scoped to vendor_registry allowedHosts
      -> graceful empty fallback if unconfigured or rate-limited.
-  2. Semantic Paragraph Selection (reduces LLM token usage by ~70%):
+  2. Semantic Paragraph Selection (reduces LLM token usage by ~35-70%):
      Cloudflare Workers AI (@cf/baai/bge-m3 via CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN)
-     -> Google Gemini Embedding (text-embedding-004 / gemini-embedding-001 via GEMINI_API_KEY)
+     -> Google Gemini Embedding (gemini-embedding-001 via GEMINI_API_KEY)
      -> Deterministic lexical overlap ranker (offline-safe, never fails).
 """
 
@@ -24,6 +24,14 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
+from lib.llm_router import (
+    _is_circuit_open,
+    _is_timeout_error,
+    _record_telemetry,
+    _trip_circuit,
+    is_daily_quota_exhausted,
+)
+from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired
 from lib.safe_http import redact_secrets
 
 _TOKEN_RE = re.compile(r"[a-z0-9]{2,}")
@@ -32,6 +40,26 @@ _TOKEN_RE = re.compile(r"[a-z0-9]{2,}")
 def _log_err(component: str, exc: Exception) -> None:
     msg = redact_secrets(str(exc))[:180]
     print(f"[discovery_and_embed] {component} {type(exc).__name__}: {msg}", file=sys.stderr)
+
+
+def _record_service_exc(slot: str, component: str, exc: Exception) -> None:
+    _log_err(component, exc)
+    if isinstance(exc, urllib.error.HTTPError):
+        if exc.code == 429:
+            _record_telemetry(slot, "http_429")
+            _trip_circuit(slot, 180.0)
+        elif exc.code == 503:
+            _record_telemetry(slot, "http_503")
+            _trip_circuit(slot, 60.0)
+        else:
+            _record_telemetry(slot, "other_error")
+            if exc.code in (400, 401, 403, 404):
+                _trip_circuit(slot, 600.0)
+    elif _is_timeout_error(exc):
+        _record_telemetry(slot, "timeout")
+        _trip_circuit(slot, 30.0)
+    else:
+        _record_telemetry(slot, "other_error")
 
 
 def _cosine_similarity(a: list[float], b: list[float]) -> float:
@@ -50,6 +78,7 @@ def discover_official_urls_via_tavily(
     topic_hint: str = "documentation features security",
     max_results: int = 5,
     timeout_sec: int = 15,
+    budget: RuntimeBudget | None = None,
 ) -> list[str]:
     """
     Query Tavily Search API strictly constrained to `allowed_hosts` (from vendor_registry.json).
@@ -57,25 +86,28 @@ def discover_official_urls_via_tavily(
     """
     api_key = os.getenv("TAVILY_API_KEY", "").strip()
     clean_hosts = [h.strip().lower() for h in allowed_hosts if h and h.strip()]
-    if not api_key or not clean_hosts:
+    slot = "tavily:search"
+    if not api_key or not clean_hosts or _is_circuit_open(slot) or is_daily_quota_exhausted(slot):
         return []
 
     payload = {
         "api_key": api_key,
-        "query": f"{product_name} {topic_hint}".strip(),
+        "query": f"{product_name} {topic_hint}".strip()[:380],
         "search_depth": "basic",
         "max_results": max(1, min(max_results, 10)),
         "include_domains": clean_hosts[:10],
     }
     try:
+        eff_timeout = budget.timeout(timeout_sec) if budget is not None else timeout_sec
         req = urllib.request.Request(
             "https://api.tavily.com/search",
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+        with urllib.request.urlopen(req, timeout=eff_timeout) as resp:
             body = json.loads(resp.read(500_000).decode("utf-8"))
+        _record_telemetry(slot, "success")
         urls: list[str] = []
         allowed_set = set(clean_hosts) | {h.removeprefix("www.") for h in clean_hosts}
         for item in body.get("results", []):
@@ -86,8 +118,11 @@ def discover_official_urls_via_tavily(
                 if url not in urls:
                     urls.append(url)
         return urls
+    except RuntimeBudgetExpired:
+        _record_telemetry(slot, "timeout")
+        return []
     except Exception as exc:
-        _log_err("tavily_search", exc)
+        _record_service_exc(slot, "tavily_search", exc)
         return []
 
 
@@ -97,6 +132,9 @@ def _embed_via_cloudflare(texts: list[str], timeout_sec: int = 20) -> list[list[
     if not account_id or not api_token or not texts:
         return None
     model = os.getenv("CLOUDFLARE_EMBED_MODEL", "@cf/baai/bge-m3").strip() or "@cf/baai/bge-m3"
+    slot = f"cloudflare:{model}"
+    if _is_circuit_open(slot) or is_daily_quota_exhausted(slot):
+        return None
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
     try:
         req = urllib.request.Request(
@@ -112,10 +150,13 @@ def _embed_via_cloudflare(texts: list[str], timeout_sec: int = 20) -> list[list[
             body = json.loads(resp.read(2_000_000).decode("utf-8"))
         vectors = body.get("result", {}).get("data")
         if isinstance(vectors, list) and len(vectors) == len(texts):
+            approx_tokens = max(1, sum(len(t) for t in texts) // 4)
+            _record_telemetry(slot, "success", prompt_tokens=approx_tokens)
             return vectors
+        _record_telemetry(slot, "other_error")
         return None
     except Exception as exc:
-        _log_err("cloudflare_bge_m3", exc)
+        _record_service_exc(slot, "cloudflare_bge_m3", exc)
         return None
 
 
@@ -124,6 +165,9 @@ def _embed_via_gemini(texts: list[str], timeout_sec: int = 20) -> list[list[floa
     if not api_key or not texts:
         return None
     model = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001").strip() or "gemini-embedding-001"
+    slot = f"gemini:{model}:embed"
+    if _is_circuit_open(slot) or is_daily_quota_exhausted(slot):
+        return None
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:batchEmbedContents"
     requests_payload = [
         {"model": f"models/{model}", "content": {"parts": [{"text": t}]}}
@@ -143,9 +187,14 @@ def _embed_via_gemini(texts: list[str], timeout_sec: int = 20) -> list[list[floa
             body = json.loads(resp.read(2_000_000).decode("utf-8"))
         embeddings = body.get("embeddings", [])
         vectors = [e.get("values") for e in embeddings if isinstance(e, dict) and isinstance(e.get("values"), list)]
-        return vectors if len(vectors) == len(texts) else None
+        if len(vectors) == len(texts):
+            approx_tokens = max(1, sum(len(t) for t in texts) // 4)
+            _record_telemetry(slot, "success", prompt_tokens=approx_tokens)
+            return vectors
+        _record_telemetry(slot, "other_error")
+        return None
     except Exception as exc:
-        _log_err("gemini_embedding", exc)
+        _record_service_exc(slot, "gemini_embedding", exc)
         return None
 
 
@@ -193,6 +242,7 @@ def select_relevant_paragraphs(
             return [para for _, para in scored[:top_k]], provider_name
 
     # Deterministic offline-safe fallback
+    _record_telemetry("local:deterministic_lexical_fallback", "success")
     scored = [(_lexical_score(query, para), para) for para in clean_paras]
     scored.sort(key=lambda item: item[0], reverse=True)
     return [para for _, para in scored[:top_k]], "deterministic_lexical_fallback"

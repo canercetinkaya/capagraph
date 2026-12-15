@@ -168,6 +168,7 @@ def main() -> int:
             "activeProvider": vf.get("activeProvider"),
             "totalVerifiedFacts": vf.get("totalVerifiedFacts", 0),
             "newlyPromotedInLastRun": vf.get("newlyPromotedInLastRun", 0),
+            "budgetExhausted": bool(vf.get("budgetExhausted", False)),
         }
     except Exception:
         pass
@@ -183,10 +184,16 @@ def main() -> int:
     except Exception:
         pass
 
+    from lib.llm_router import flush_router_telemetry
+
+    telemetry_doc = flush_router_telemetry()
+    today_key = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_telemetry = telemetry_doc.get("days", {}).get(today_key, {})
+
     ledger = {
-        "orchestratorVersion": "1.2.0",
+        "orchestratorVersion": "1.3.0",
         "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
-        "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
+        "scheduleCron": "37 4, 23 11 * * * (Daily UTC)",
         "startedAt": started_at,
         "completedAt": datetime.now(timezone.utc).isoformat(),
         "autoDeployApproved": hard_gates_passed,
@@ -194,6 +201,7 @@ def main() -> int:
         "microsoftRoadmapTracked": roadmap_count,
         "extractorCritic": verified_facts_meta,
         "autoOnboarding": onboarded_meta,
+        "routerTelemetry": today_telemetry,
         "steps": steps_log,
     }
 

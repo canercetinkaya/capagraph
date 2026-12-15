@@ -1,7 +1,9 @@
 """Verify official, product-scoped evidence for atomic comparison rows."""
 from __future__ import annotations
 
+import inspect
 import json
+import os
 import re
 import urllib.parse
 import subprocess
@@ -1535,13 +1537,17 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
     if len(passages) > 10:
         from lib.discovery_and_embed import select_relevant_paragraphs
         passage_texts = [text for _, text in passages]
-        query_hint = f"{product['name']} " + " ".join(str(n) for n in list(nodes)[:8])
+        query_hint = f"{product['name']} " + " ".join(list(enriched_nodes.values())[:8])
         ranked_texts, _embed_provider = select_relevant_paragraphs(query_hint, passage_texts, top_k=10)
         if ranked_texts:
-            text_to_tuple: dict[str, tuple[int, str]] = {}
+            buckets: dict[str, list[tuple[int, str]]] = {}
             for item in passages:
-                text_to_tuple.setdefault(item[1], item)
-            ranked_tuples = [text_to_tuple[t] for t in ranked_texts if t in text_to_tuple]
+                buckets.setdefault(item[1].strip(), []).append(item)
+            ranked_tuples: list[tuple[int, str]] = []
+            for t in ranked_texts:
+                queue = buckets.get(t.strip())
+                if queue:
+                    ranked_tuples.append(queue.pop(0))
             if ranked_tuples:
                 passages = ranked_tuples
                 payload = {**payload, "documentPassages": [text for _, text in passages]}
@@ -1595,21 +1601,85 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "generic marketing or absence inferred from silence. Return JSON {approved:[zero-based candidate indices]}, or []."
     )
     review_user = json.dumps({"product": product["name"], "candidates": candidates}, ensure_ascii=False)
-    from lib.llm_router import provider_family
-    extractor_fam = provider_family(provider) if provider else None
+    from lib.llm_router import infer_model_family, infer_transport_provider
+
+    extractor_fam = infer_model_family(provider) if provider else "unknown"
+    accepts_critic = False
+    accepts_second = False
     try:
-        review, _critic_provider = call(
+        sig = inspect.signature(call)
+        params = sig.parameters
+        has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+        accepts_critic = has_var_kw or ("role" in params and "exclude_family" in params)
+        accepts_second = has_var_kw or ("exclude_families" in params and "preferred_transport" in params)
+    except (TypeError, ValueError):
+        accepts_critic = False
+
+    if accepts_critic:
+        review, critic_provider = call(
             review_system,
             review_user,
             role="critic",
-            exclude_family=extractor_fam if extractor_fam not in (None, "unknown") else None,
+            exclude_family=extractor_fam if extractor_fam != "unknown" else None,
         )
-    except TypeError:
-        review, _critic_provider = call(review_system, review_user)
+    elif provider == "model":
+        # Legacy positional stub used exclusively by offline unit tests
+        review, critic_provider = call(review_system, review_user)
+    else:
+        # Never allow a non-critic-capable wrapper around a real provider to bypass cross-family review
+        counts["candidateOntologyIds"] = sorted(valid_by_node)
+        counts["independentCriticMissing"] = True
+        return [], None, counts, set()
+
+    critic_fam = infer_model_family(critic_provider)
+    if provider != "model":
+        if (
+            not critic_provider
+            or critic_provider == "deterministic_extractive_fallback"
+            or critic_provider == provider
+            or (extractor_fam != "unknown" and (critic_fam == "unknown" or critic_fam == extractor_fam))
+        ):
+            counts["candidateOntologyIds"] = sorted(valid_by_node)
+            counts["independentCriticMissing"] = True
+            return [], None, counts, set()
+
     if not isinstance(review, dict) or not isinstance(review.get("approved"), list):
         counts["candidateOntologyIds"] = sorted(valid_by_node)
         return [], None, counts, set()
     approved = {i for i in review["approved"] if type(i) is int and 0 <= i < len(candidates)}
+
+    # Optional 3rd-family OpenRouter second-opinion review on disputed literal-quote candidates
+    disputed_indices = [i for i in range(len(candidates)) if i not in approved]
+    if (
+        disputed_indices
+        and accepts_second
+        and provider != "model"
+        and os.getenv("OPENROUTER_API_KEY", "").strip()
+        and infer_transport_provider(critic_provider) != "openrouter"
+    ):
+        disputed_subset = [candidates[i] for i in disputed_indices]
+        excluded_fams = [f for f in {extractor_fam, critic_fam} if f and f != "unknown"]
+        second_review, second_provider = call(
+            review_system,
+            json.dumps({"product": product["name"], "candidates": disputed_subset}, ensure_ascii=False),
+            role="critic",
+            exclude_families=excluded_fams,
+            preferred_transport="openrouter",
+        )
+        second_fam = infer_model_family(second_provider)
+        if (
+            isinstance(second_review, dict)
+            and isinstance(second_review.get("approved"), list)
+            and second_provider
+            and second_provider != "deterministic_extractive_fallback"
+            and second_fam != "unknown"
+            and second_fam not in set(excluded_fams)
+        ):
+            for sub_idx in second_review["approved"]:
+                if type(sub_idx) is int and 0 <= sub_idx < len(disputed_indices):
+                    approved.add(disputed_indices[sub_idx])
+
+    counts["_criticProvider"] = critic_provider
     counts["rejectedOntologyIds"] = sorted(pre_critic_nodes | {
         item["nodeId"] for index, item in enumerate(candidates) if index not in approved
     })
@@ -1823,6 +1893,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             break
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
         rejected_nodes = counts.pop("rejectedOntologyIds", [])
+        critic_used = counts.pop("_criticProvider", None)
         if provider is None:
             quarantined.append({"productId": product_id, "officialSourceUrl": url,
                                 "reason": "extractor-or-critic-unavailable", "ontologyIds": rejected_nodes,
@@ -1842,6 +1913,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         for node_id in reviewed_nodes:
             if node_id not in rule_nodes:
                 facts.pop((product_id, node_id, url), None)
+        from lib.llm_router import record_verified_mapping
+
         by_node = defaultdict(list)
         for record in records:
             by_node[record["capabilityNodeId"]].append(record)
@@ -1849,6 +1922,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             if len({record["supportLevel"] for record in candidates}) == 1:
                 facts[(product_id, node_id, url)] = candidates[0]
                 verified_nodes_by_product[product_id].add(node_id)
+                if provider != "model":
+                    record_verified_mapping(provider, product_id, node_id)
+                    if critic_used and critic_used != "model":
+                        record_verified_mapping(critic_used, product_id, node_id)
             else:
                 quarantined.append({"productId": product_id, "capabilityNodeId": node_id, "officialSourceUrl": url, "reason": "conflicting-claims"})
 

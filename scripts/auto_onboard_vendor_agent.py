@@ -26,7 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib.llm_router import call_structured_llm  # noqa: E402
+from lib.llm_router import call_structured_llm, flush_router_telemetry  # noqa: E402
 from lib.safe_http import check_robots_fail_closed, safe_urlopen_bytes  # noqa: E402
 
 POLICY_FILE = ROOT / "config" / "vendor_registry.json"
@@ -99,6 +99,13 @@ def _fetch_text(url: str, allowed_hosts: set[str]) -> tuple[str, str]:
 
 
 def run_auto_onboarding(max_candidates: int = 2) -> dict[str, Any]:
+    try:
+        return _run_auto_onboarding_inner(max_candidates=max_candidates)
+    finally:
+        flush_router_telemetry()
+
+
+def _run_auto_onboarding_inner(max_candidates: int = 2) -> dict[str, Any]:
     existing_records: dict[str, Any] = {}
     if ONBOARDED_DB_FILE.exists():
         try:

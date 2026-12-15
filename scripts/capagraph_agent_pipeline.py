@@ -40,7 +40,7 @@ from lib.doc_discovery import (  # noqa: E402
     DISCOVERED_FILE_REL, enrich_feature_queries, extract_candidate_links, load_capability_synonyms,
     load_exhausted_discovered_urls, merge_discovered_sources, rank_sitemap_documents, read_publisher_sitemaps,
 )
-from lib.llm_router import call_structured_llm  # noqa: E402
+from lib.llm_router import call_structured_llm, flush_router_telemetry  # noqa: E402
 from lib.product_evidence import (  # noqa: E402
     EXTRACTION_VERSION, binding_index, curated_document_bindings, is_product_evidence_source, read_products,
     reconcile_evidence, sanitize_snapshot_for_publication,
@@ -439,6 +439,13 @@ def blocked_sources(sources, results, previous, checked_at):
 
 
 def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[str, Any]:
+    try:
+        return _run_autonomous_pipeline_inner(max_extractions_per_run=max_extractions_per_run)
+    finally:
+        flush_router_telemetry()
+
+
+def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -> dict[str, Any]:
     budget = RuntimeBudget.from_environment()
     started = time.monotonic()
     # Reserve at least half the window for extraction and independent criticism.
@@ -603,10 +610,12 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             sitemap_hosts[pid] = publisher_hosts
     if sitemap_hosts and discovery_budget.remaining():
         hosts = sorted(set().union(*sitemap_hosts.values()))
-        def read_sitemaps(host):
-            return host, read_publisher_sitemaps(host, budget=discovery_budget)
+        sitemap_budget = RuntimeBudget(time.monotonic() + discovery_budget.remaining() * 0.55)
 
-        sitemap_documents = dict(_collect_until_deadline(hosts, read_sitemaps, discovery_budget))
+        def read_sitemaps(host):
+            return host, read_publisher_sitemaps(host, budget=sitemap_budget)
+
+        sitemap_documents = dict(_collect_until_deadline(hosts, read_sitemaps, sitemap_budget))
         for pid, hosts in sorted(sitemap_hosts.items()):
             verified_set = verified_nodes_by_prod.get(pid, set())
             unverified_nodes = {
@@ -619,6 +628,83 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
             ):
                 if is_product_evidence_source(pid, item["url"]):
                     discovered_candidates.append({"productId": pid, **item})
+
+    if os.getenv("TAVILY_API_KEY", "").strip() and discovery_budget.remaining():
+        from lib.discovery_and_embed import discover_official_urls_via_tavily
+
+        max_tavily = max(0, int(os.getenv("CAPAGRAPH_MAX_TAVILY_QUERIES", "12")))
+        candidates_by_pid = {c["productId"] for c in discovered_candidates}
+        active_bound_by_pid: dict[str, int] = {}
+        for u, pids in bindings.items():
+            if len(pids) == 1 and u not in exhausted_this_run:
+                pid_only = next(iter(pids))
+                active_bound_by_pid[pid_only] = active_bound_by_pid.get(pid_only, 0) + 1
+
+        tavily_targets: list[tuple[int, int, int, str, set[str], dict[str, str]]] = []
+        for pid, hosts in sorted(sitemap_hosts.items()):
+            verified_set = verified_nodes_by_prod.get(pid, set())
+            unverified_nodes = {
+                nid: fname for nid, fname in feature_sets[pid].items() if nid not in verified_set
+            }
+            if not unverified_nodes:
+                continue
+            has_new = 1 if pid in candidates_by_pid else 0
+            active_cnt = active_bound_by_pid.get(pid, 0)
+            if active_cnt <= 1 or not has_new:
+                tavily_targets.append((active_cnt, has_new, -len(unverified_nodes), pid, hosts, unverified_nodes))
+        tavily_targets.sort()
+
+        tavily_added = 0
+        for _, _, _, pid, hosts, unverified_nodes in tavily_targets[:max_tavily]:
+            if not discovery_budget.remaining():
+                break
+            allowed_list = sorted(
+                h for h in hosts
+                if (pol := policy_for_url(f"https://{h}/", source_policies)) is not None
+                and pol.get("tosReviewed")
+                and pol.get("robotsTxtAllowed")
+                and pol.get("contentUsagePolicy") != "metadata_link_only"
+            )
+            if not allowed_list:
+                continue
+            hint_features = " ".join(list(unverified_nodes.values())[:3])
+            found_urls = discover_official_urls_via_tavily(
+                products[pid]["name"],
+                allowed_list,
+                topic_hint=f"{hint_features} documentation guide",
+                max_results=5,
+                budget=discovery_budget,
+            )
+            seed_origin = products[pid]["sources"][0] if products[pid].get("sources") else f"https://{allowed_list[0]}/"
+            for cand_url in found_urls:
+                if cand_url in discovery_exclude_urls:
+                    continue
+                pol = policy_for_url(cand_url, source_policies)
+                if (
+                    pol is None
+                    or not pol.get("tosReviewed")
+                    or not pol.get("robotsTxtAllowed")
+                    or pol.get("contentUsagePolicy") == "metadata_link_only"
+                ):
+                    continue
+                if not is_product_evidence_source(pid, cand_url):
+                    continue
+                if not check_live_robots_txt(cand_url, budget=discovery_budget):
+                    continue
+                discovered_candidates.append({
+                    "productId": pid,
+                    "url": cand_url,
+                    "score": 16,
+                    "anchor": f"tavily:{hint_features[:80]}",
+                    "discoveredFrom": seed_origin,
+                })
+                discovery_exclude_urls.add(cand_url)
+                tavily_added += 1
+        if tavily_targets:
+            print(
+                f"[discovery:tavily] Queried up to {min(len(tavily_targets), max_tavily)} gap products "
+                f"-> {tavily_added} policy+robots-verified URLs"
+            )
 
     current_evidence_sources = {
         (pid, url) for fact in previous.get("facts", [])
@@ -666,14 +752,17 @@ def run_autonomous_pipeline(max_extractions_per_run: int | None = None) -> dict[
     snapshot, dropped_by_guard = sanitize_snapshot_for_publication(
         snapshot, products, bindings, source_policies,
     )
+    budget_exhausted = not bool(budget.remaining())
+    snapshot["budgetExhausted"] = budget_exhausted
     if dropped_by_guard:
         print(f"[snapshot-guard] Quarantined {len(dropped_by_guard)} anomalous row(s) to preserve valid batch")
         quarantined_items.extend(dropped_by_guard)
     staged_facts = VERIFIED_FACTS_FILE.with_suffix(".tmp")
     staged_facts.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     staged_facts.replace(VERIFIED_FACTS_FILE)
+    flush_router_telemetry()
     print(f"[extraction] Saved {snapshot['totalVerifiedFacts']} verified facts in "
-          f"{time.monotonic() - extraction_started:.1f}s (budget exhausted: {not budget.remaining()})")
+          f"{time.monotonic() - extraction_started:.1f}s (budget exhausted: {budget_exhausted})")
 
     watchlist_sources = []
     for res in fetched_results:

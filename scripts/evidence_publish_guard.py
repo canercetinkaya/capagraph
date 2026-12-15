@@ -314,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--candidate-file", type=Path, default=None)
     parser.add_argument("--decisions-file", type=Path, default=None)
     parser.add_argument("--format", choices=("json", "text"), default="text")
+    parser.add_argument("--json-out", type=Path, default=None)
     args = parser.parse_args(argv)
 
     scoped_keys = load_scoped_keys(ROOT)
@@ -341,6 +342,10 @@ def main(argv: list[str] | None = None) -> int:
         scoped_keys,
         justified_decisions=justified,
     )
+
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if args.format == "json":
         print(json.dumps(result, ensure_ascii=False, indent=2))
