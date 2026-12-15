@@ -61,13 +61,13 @@ class TestPilot(unittest.TestCase):
         with self.assertRaisesRegex(q.Deferred, "http-429"):
             r.request("1", q.LITE, {})
         self.assertEqual(r.calls, ["1/"+q.LITE])
-        with self.assertRaisesRegex(q.Deferred, "cooldown"):
-            q.Router(self.path, self.budget, set(), fake).request("1", q.LITE, {})
+        with self.assertRaisesRegex(q.Deferred, "http-429"):
+            q.Router(self.path, self.budget, set(), fake).request("1", q.SECOND, {})
 
     def test_roles_and_screen(self):
         r = q.Router(self.path, self.budget, {"1","2"}, fake)
         result = pilot.evaluate(JOB, TARGET, PRODUCT, r)
-        self.assertEqual(r.calls, ["1/"+q.SMALL, "2/"+q.LARGE, "2/"+q.DECIDE])
+        self.assertEqual(r.calls, ["1/"+q.LITE, "2/"+q.SECOND, "2/"+q.DECIDE])
         self.assertEqual(result["candidates"][0]["screen"], "consistent")
         self.assertEqual(result["candidates"][0]["status"], "editorial-review")
         self.assertNotIn(TEXT, json.dumps(result))
@@ -85,6 +85,7 @@ class TestPilot(unittest.TestCase):
                 {row["featureId"]}, {JOB["url"]:{"acme"}}, policies, {"acme":"1",row["featureId"]:"2"})
         self.assertEqual((len(jobs),jobs[0]["project"],jobs[0]["priority"],skipped["policy"]), (1,"2",0,1))
 
+    @patch.dict("os.environ", {"GEMINI_API_KEY": "test1", "GEMINI_API_KEY_2": "test2"})
     def test_resume_and_unchanged_source(self):
         with patch.object(pilot, "STATE", self.root), patch.object(pilot.pipeline, "_fetch_single_official_source", return_value=TARGET), patch.object(q.Router, "request", lambda self,p,m,d: fake(p,m,d,None)):
             def run():
@@ -115,3 +116,70 @@ class TestPilot(unittest.TestCase):
         self.assertFalse(result["candidates"])
         self.assertEqual(result["unresolved"], list(JOB["criteria"]))
         self.assertEqual(len(router.calls), 1)
+
+    def test_primary_outage_changes_project_and_critic_tracks_real_extractor(self):
+        def send(project, model, data, budget):
+            if project == "1" and model in (q.LITE, q.SECOND):
+                raise HTTPError("https://example.org", 503, "", {}, io.BytesIO())
+            return fake("2" if "candidates" in json.dumps(data) else "1", model, data, budget)
+        router = q.Router(self.path, self.budget, {"1","2"}, send)
+        call = router.reviewer("1")
+        call("extract", "{}")
+        self.assertEqual(call.last_project, "2")
+        call("critic", '{"candidates":[{}]}')
+        self.assertEqual(router.calls, ["1/"+q.LITE, "1/"+q.SECOND, "2/"+q.LITE, "1/"+q.LARGE])
+
+    def test_daily_budget_keeps_project_and_changes_model(self):
+        router = q.Router(self.path, self.budget, {"1","2"}, fake)
+        router.state["1/"+q.LITE] = dict(count=400, reset=time.time()+3600)
+        router.reviewer("1")("extract", "{}")
+        self.assertEqual(router.calls, ["1/"+q.SECOND])
+
+    def test_model_limit_and_ambiguous_429_are_distinct(self):
+        def send(project, model, data, budget):
+            if model == q.LITE:
+                payload = {"error":{"details":[{"violations":[{"quotaDimensions":{"model":model}}]}]}}
+                raise HTTPError("https://example.org", 429, "", {}, io.BytesIO(json.dumps(payload).encode()))
+            return fake(project,model,data,budget)
+        router = q.Router(self.path, self.budget, {"1","2"}, send)
+        router.reviewer("1")("extract", "{}")
+        self.assertEqual(router.calls, ["1/"+q.LITE, "1/"+q.SECOND])
+        for status in (429,401,403):
+            def refuse(*args):
+                raise HTTPError("https://example.org", status, "", {}, io.BytesIO(b"{}"))
+            router = q.Router(self.root / str(status), self.budget, {"1","2"}, refuse)
+            with self.assertRaisesRegex(q.Deferred, "http-"+str(status)):
+                router.reviewer("1")("extract", "{}")
+            self.assertEqual(len(router.calls), 1)
+
+    def test_single_project_separates_models_and_decision_backup(self):
+        def send(project, model, data, budget):
+            if model == q.DECIDE:
+                self.assertIsInstance(data["input"], str)
+                raise TimeoutError
+            if "supported" in str(data):
+                return {"candidates":[{"content":{"parts":[{"text":'{"supported":true}'}]}}]}
+            return fake("1" if model == q.LITE else "2",model,data,budget)
+        router = q.Router(self.path, self.budget, {"1","2"}, send)
+        router.available = {"2"}
+        call = router.reviewer("1")
+        call("extract", "{}")
+        call("critic", '{"candidates":[{}]}')
+        self.assertEqual(router.calls, ["2/"+q.LITE,"2/"+q.SECOND])
+        self.assertEqual(router.screen("2", {"level":"full"}), "text-consistent")
+
+    def test_valid_rejection_never_retried(self):
+        def deny(*args):
+            return {"candidates":[{"content":{"parts":[{"text":'{"approved":[]}'}]}}]}
+        router = q.Router(self.path, self.budget, {"1","2"}, deny)
+        result, _ = router.reviewer("1")("critic", '{"candidates":[{}]}')
+        self.assertEqual(result, {"approved":[]})
+        self.assertEqual(len(router.calls), 1)
+
+    def test_max_three_attempts(self):
+        def down(*args):
+            raise TimeoutError
+        router = q.Router(self.path, self.budget, {"1","2"}, down)
+        with self.assertRaises(q.Deferred):
+            router.reviewer("1")("extract", "{}")
+        self.assertEqual(len(router.calls), 3)

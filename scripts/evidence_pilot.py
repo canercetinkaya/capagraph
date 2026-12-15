@@ -1,4 +1,4 @@
-"""Read-only review queue. Dry run unless --live and both project keys are set."""
+"""Read-only review queue. Dry run unless --live and a project key is set."""
 import argparse
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -80,7 +80,7 @@ def signature(job):
 
 def evaluate(job, source, product, router):
     primary = job["project"]
-    critic = "2" if primary == "1" else "1"
+    event_start = len(router.events)
     callback = router.reviewer(primary, job["priority"] in (1, 3), job.get("models"))
     captured = {}
 
@@ -101,6 +101,7 @@ def evaluate(job, source, product, router):
     facts, provider, counts, _ = extract_verified_facts(source, product, job["criteria"], call, pipeline.copyright_similarity_guard)
     if not provider:
         raise Deferred("no-valid-verdict")
+    critic = callback.last_project
     for fact in facts:
         fid, level = fact["capabilityNodeId"], fact["supportLevel"]
         item = captured[fid, level]
@@ -114,7 +115,7 @@ def evaluate(job, source, product, router):
             except Deferred as exc:
                 fact["screen"] = str(exc)
     return dict(sourceHash=source["sha256"], candidates=facts, checks=counts,
-                calls=router.calls[before:], unresolved=sorted(set(job["criteria"]) - {f["capabilityNodeId"] for f in facts}))
+                routing=router.events[event_start:], calls=router.calls[before:], unresolved=sorted(set(job["criteria"]) - {f["capabilityNodeId"] for f in facts}))
 
 
 @contextmanager
@@ -165,7 +166,7 @@ def run(jobs, products, policies, extended, limit):
             break
     pending = [history[signature(j)] for j in jobs if signature(j) in history and not history[signature(j)].get("deferred")]
     save(STATE / "editorial.json", {"published": False, "reviews": pending})
-    return dict(results=stats, completed=len(pending), calls=Counter(router.calls))
+    return dict(results=stats, completed=len(pending), calls=Counter(router.calls), routing=Counter(event[2] for event in router.events))
 
 
 def main():
@@ -188,8 +189,8 @@ def main():
                    primaryProjects=Counter(j["project"] for j in batch))
     if args.live:
         keys = {os.getenv(name, "").strip() for name in KEYS.values()}
-        if "" in keys or len(keys) != 2:
-            parser.error("Two distinct project credentials required")
+        if not any(keys) or len(keys) == 1:
+            parser.error("Provide one project credential or two distinct credentials")
         with exclusive():
             summary.update(run(jobs, products, policies, extended, args.limit))
     else:
