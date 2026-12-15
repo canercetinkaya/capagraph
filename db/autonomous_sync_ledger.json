@@ -2,19 +2,19 @@
   "orchestratorVersion": "1.2.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-14T02:32:10.780336+00:00",
-  "completedAt": "2026-12-14T03:00:59.010571+00:00",
+  "startedAt": "2026-12-15T08:46:39.301264+00:00",
+  "completedAt": "2026-12-15T09:15:34.396422+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2426,
+  "microsoftRoadmapTracked": 2430,
   "extractorCritic": {
     "activeProvider": "google_gemini_flash_lite_latest",
-    "totalVerifiedFacts": 1838,
-    "newlyPromotedInLastRun": 183
+    "totalVerifiedFacts": 1366,
+    "newlyPromotedInLastRun": 339
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
@@ -24,11 +24,11 @@
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 0.43,
+      "durationSec": 0.53,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2426 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2430 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
@@ -43,19 +43,19 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 1725.99,
+      "durationSec": 1732.57,
       "exitCode": 0,
       "logTail": [
+        "[llm_router] google_gemini(gemini-flash-lite-latest,k1) HTTP 429:",
         "[llm_router] google_gemini(gemini-flash-lite-latest,k2) HTTP 429:",
-        "[llm_router] google_gemini(gemini-flash-lite-latest,k2) HTTP 429:",
-        "[extraction] Saved 1838 verified facts in 870.2s (budget exhausted: False)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2173, \"discoveredFeatureDocs\": 1509, \"reachableUrlsVerified\": 1539, \"changedDocsDetected\": 84, \"totalAutoVerifiedFacts\": 1838, \"newlyPromotedFacts\": 183, \"quarantinedClaims\": 51, \"activeLlmProvider\": \"google_g"
+        "[extraction] Saved 1366 verified facts in 929.8s (budget exhausted: False)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2204, \"discoveredFeatureDocs\": 1541, \"reachableUrlsVerified\": 1519, \"changedDocsDetected\": 355, \"totalAutoVerifiedFacts\": 1366, \"newlyPromotedFacts\": 339, \"quarantinedClaims\": 51, \"activeLlmProvider\": \"google_"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
       "status": "passed",
-      "durationSec": 0.88,
+      "durationSec": 1.04,
       "exitCode": 0,
       "logTail": [
         "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
@@ -67,13 +67,13 @@
       "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-14 (total days=11, verified_facts=1838, discovered_sources=1509, roadmap_items=2426, watchlist_changes=84)"
+        "[timeseries] Recorded 2026-12-15 (total days=12, verified_facts=1366, discovered_sources=1541, roadmap_items=2430, watchlist_changes=355)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.58,
+      "durationSec": 0.61,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 132 vendor policies verified, 367 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -82,7 +82,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.05,
+      "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -91,7 +91,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.15,
+      "durationSec": 0.16,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."

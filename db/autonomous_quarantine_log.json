@@ -1,7 +1,15 @@
 {
-  "updatedAt": "2026-12-14T03:00:57.064551+00:00",
+  "updatedAt": "2026-12-15T09:15:32.271780+00:00",
   "quarantinedCount": 51,
   "items": [
+    {
+      "productId": "openai-chatgpt-ent",
+      "capabilityNodeId": "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents",
+      "officialSourceUrl": "https://chatgpt.com/business/enterprise/",
+      "reason": "source-rule-no-longer-matches",
+      "productSlug": "openai-chatgpt-ent",
+      "ontologyId": "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents"
+    },
     {
       "productId": "mimecast-email-sec",
       "capabilityNodeId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes",
@@ -11,18 +19,120 @@
       "ontologyId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes"
     },
     {
-      "productId": "miro-enterprise",
-      "officialSourceUrl": "https://miro.com/features/security/",
+      "productId": "sublime-email-security",
+      "officialSourceUrl": "https://docs.sublime.security/docs/overview",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "collaboration_meetings.content_storage.realtime_office_coauthoring"
+        "email_collab_security.inbound_phish_malware.api_inline_deployment_modes"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "sublime-email-security"
+    },
+    {
+      "productId": "sublime-email-security",
+      "officialSourceUrl": "https://docs.sublime.security/docs/asa-autonomous-security-analyst",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "email_collab_security.email_secops_training.automated_email_remediation",
+        "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation"
       ],
       "extractedClaims": 3,
+      "preCriticRejected": 2,
+      "criticReviewed": 1,
+      "criticRejected": 0,
+      "productSlug": "sublime-email-security"
+    },
+    {
+      "productId": "sublime-email-security",
+      "officialSourceUrl": "https://sublime.security/platform/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [],
+      "extractedClaims": 7,
       "preCriticRejected": 1,
+      "criticReviewed": 6,
+      "criticRejected": 0,
+      "productSlug": "sublime-email-security"
+    },
+    {
+      "productId": "goto-connect",
+      "officialSourceUrl": "https://www.goto.com/connect/solutions/cloud-pbx-phone-system",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "voice_contact_center.cloud_pbx.pbx_call_control_ivr"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "goto-connect"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "officialSourceUrl": "https://www.hornetsecurity.com/en/services/365-total-protection/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy"
+      ],
+      "extractedClaims": 8,
+      "preCriticRejected": 1,
+      "criticReviewed": 7,
+      "criticRejected": 0,
+      "productSlug": "hornetsecurity-365"
+    },
+    {
+      "productId": "vonage-business-comms",
+      "officialSourceUrl": "https://www.vonage.com/unified-communications/",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "ontologyIds": [
+        "voice_contact_center.contact_center_cc.crm_screenpop_integration",
+        "voice_contact_center.contact_center_cc.omnichannel_acd_routing",
+        "voice_contact_center.contact_center_cc.supervisor_whisper_barge"
+      ],
+      "extractedClaims": 5,
+      "preCriticRejected": 3,
       "criticReviewed": 2,
       "criticRejected": 0,
-      "productSlug": "miro-enterprise"
+      "productSlug": "vonage-business-comms"
+    },
+    {
+      "productId": "nice-cxone",
+      "officialSourceUrl": "https://www.nice.com/products/cxone",
+      "reason": "claim-not-verified",
+      "count": 4,
+      "ontologyIds": [
+        "voice_contact_center.cloud_pbx.pbx_call_control_ivr",
+        "voice_contact_center.contact_center_cc.crm_screenpop_integration",
+        "voice_contact_center.contact_center_cc.omnichannel_acd_routing",
+        "voice_contact_center.contact_center_cc.policy_compliance_call_recording"
+      ],
+      "extractedClaims": 4,
+      "preCriticRejected": 4,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "nice-cxone"
+    },
+    {
+      "productId": "ssc-blue-prism",
+      "officialSourceUrl": "https://www.blueprism.com/products/enterprise/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "bi_lowcode_automation.lowcode_rpa.attended_desktop_rpa"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1,
+      "productSlug": "ssc-blue-prism"
     },
     {
       "productId": "citrix-daas",
@@ -39,190 +149,164 @@
       "productSlug": "citrix-daas"
     },
     {
-      "productId": "airtable-enterprise",
-      "officialSourceUrl": "https://www.airtable.com/articles/creative-workflow-management",
+      "productId": "opentext-content-cloud",
+      "officialSourceUrl": "https://www.opentext.com/media/product-overview/opentext-capture-po-en.pdf",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "bi_lowcode_automation.lowcode_rpa.seeded_m365_workflow_apps"
+        "data_security.information_protection_mpip.service_at_rest_auto_labeling"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "opentext-content-cloud"
+    },
+    {
+      "productId": "sigma-computing-bi",
+      "officialSourceUrl": "https://www.sigmacomputing.com/product/agentic-analytics",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "bi_lowcode_automation.enterprise_bi.semantic_rls_governance"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "sigma-computing-bi"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/solutions/enterprise",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "ai_agents_governance.ai_security_compliance.ai_prompt_audit_ediscovery",
+        "ai_agents_governance.enterprise_ai_assistants.graph_grounded_work_assistant"
+      ],
+      "extractedClaims": 4,
+      "preCriticRejected": 2,
+      "criticReviewed": 2,
+      "criticRejected": 0,
+      "productSlug": "anthropic-claude-ent"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/resources/guides/zero-trust-for-ai-agents/applying-zero-trust-to-agentic-ai-services",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "ai_agents_governance.ai_security_compliance.agent_identity_governance",
+        "ai_agents_governance.ai_security_compliance.ai_prompt_audit_ediscovery"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 2,
+      "productSlug": "anthropic-claude-ent"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/endpoint-protection/processes-protected-by-exploit-security-policy",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "endpoint_security.vulnerability_exposure.automated_patch_remediation"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "paloalto-cortex-xdr"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "officialSourceUrl": "https://docs.adaptiva.com/platform",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics"
       ],
       "extractedClaims": 2,
       "preCriticRejected": 0,
       "criticReviewed": 2,
       "criticRejected": 1,
-      "productSlug": "airtable-enterprise"
+      "productSlug": "adaptiva-onesite"
     },
     {
-      "productId": "monday-work-os",
-      "officialSourceUrl": "https://monday.com/features/gantt",
+      "productId": "sublime-email-security",
+      "officialSourceUrl": "https://docs.sublime.security/docs/tailored-phishing-simulations",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "esign_docs_work_mgmt.project_work_mgmt.gantt_portfolio_resource"
+        "email_collab_security.email_secops_training.threat_explorer_campaign_view"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "sublime-email-security"
+    },
+    {
+      "productId": "trellix-endpoint-edr",
+      "officialSourceUrl": "https://docs.trellix.com/v1/docs/search-real-time-data-of-endpoints-for-investigation-and-threat-hunting",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "endpoint_security.edr_xdr_hunting.interactive_remote_shell"
       ],
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
       "criticRejected": 1,
-      "productSlug": "monday-work-os"
+      "productSlug": "trellix-endpoint-edr"
     },
     {
-      "productId": "dropbox-enterprise",
-      "officialSourceUrl": "https://www.dropbox.com/features/content-collaboration/edit-video",
+      "productId": "cyberhaven-ddr",
+      "officialSourceUrl": "https://www.cyberhaven.com/product/insider-risk-management",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "collaboration_meetings.content_storage.enterprise_video_portal_clips"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "dropbox-enterprise"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/patch-management/third-party-patching-3pp/third-party-patching-3pp-catalog-apple-macos/",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog",
-        "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 2,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "ninjaone-rmm"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [],
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0,
-      "productSlug": "ninjaone-rmm"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/active-directory-user-management/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote"
+        "ai_agents_governance.ai_security_compliance.oversharing_dspm_ai"
       ],
       "extractedClaims": 4,
-      "preCriticRejected": 1,
-      "criticReviewed": 3,
-      "criticRejected": 0,
-      "productSlug": "ninjaone-rmm"
+      "preCriticRejected": 0,
+      "criticReviewed": 4,
+      "criticRejected": 1,
+      "productSlug": "cyberhaven-ddr"
     },
     {
-      "productId": "ninjaone-rmm",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/ninjaone-remote/",
+      "productId": "keepit-m365-backup",
+      "officialSourceUrl": "https://www.keepit.com/services/backup-microsoft-365/",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch"
+        "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore"
       ],
       "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
-      "criticRejected": 1,
-      "productSlug": "ninjaone-rmm"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "officialSourceUrl": "https://support.google.com/meet/answer/14754931?hl=en",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "google-workspace-ent"
-    },
-    {
-      "productId": "trendmicro-vision-one-edr",
-      "officialSourceUrl": "https://www.trendaisecurity.com/en-us/compare/trendai-vs-sentinel-one",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
-        "endpoint_security.epp_prevention.automated_ransomware_rollback"
-      ],
-      "extractedClaims": 2,
       "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "trendmicro-vision-one-edr"
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/it/use-case/ai-prompt-security",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "data_security.cloud_dlp.teams_chat_channel_dlp"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
+      "criticReviewed": 2,
       "criticRejected": 0,
-      "productSlug": "forcepoint-dlp"
+      "productSlug": "keepit-m365-backup"
     },
     {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/hr-hr/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
+      "productId": "m-files-platform",
+      "officialSourceUrl": "https://www.m-files.com/solutions/hubshare/",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
-        "voice_contact_center.contact_center_cc.policy_compliance_call_recording"
+        "collaboration_meetings.content_storage.enterprise_intranet_portals"
       ],
       "extractedClaims": 1,
       "preCriticRejected": 0,
       "criticReviewed": 1,
       "criticRejected": 1,
-      "productSlug": "cisco-webex-suite"
+      "productSlug": "m-files-platform"
     },
     {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-155688-xdr-network-security-virtual-appliance.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "bitdefender-gravityzone"
-    },
-    {
-      "productId": "airtable-enterprise",
-      "officialSourceUrl": "https://www.airtable.com/articles/eisenhower-matrix",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "esign_docs_work_mgmt.project_work_mgmt.agile_sprint_issue_tracking"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "airtable-enterprise"
-    },
-    {
-      "productId": "sophos-intercept-x",
-      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+      "productId": "cisco-secure-endpoint",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/support/docs/security/amp-endpoints/215549-linux-kernel-devel-fault.html",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
@@ -232,486 +316,40 @@
       "preCriticRejected": 0,
       "criticReviewed": 1,
       "criticRejected": 1,
-      "productSlug": "sophos-intercept-x"
+      "productSlug": "cisco-secure-endpoint"
     },
     {
-      "productId": "proofpoint-core-email",
-      "officialSourceUrl": "https://www.proofpoint.com/sites/default/files/solution-briefs/pfpt-us-sb-ai-at-proofpoint.pdf",
+      "productId": "cloudflare-zero-trust",
+      "officialSourceUrl": "https://www.cloudflare.com/zero-trust/use-cases/secure-workforce-use-of-genai/",
       "reason": "claim-not-verified",
-      "count": 3,
+      "count": 1,
       "ontologyIds": [
-        "email_collab_security.email_secops_training.email_continuity_spooling",
-        "email_collab_security.inbound_phish_malware.multichannel_saas_collab_protection",
-        "email_collab_security.inbound_phish_malware.teams_spo_onedrive_safe_files"
+        "identity_zero_trust.sse_ztna.saas_security_posture_sspm"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "cloudflare-zero-trust"
+    },
+    {
+      "productId": "cisco-secure-email",
+      "officialSourceUrl": "https://www.cisco.com/c/en/us/products/collateral/security/cloud-email-security/advanced-threat-protection-so.html",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+        "email_collab_security.inbound_phish_malware.qr_code_quishing_detection"
       ],
       "extractedClaims": 4,
-      "preCriticRejected": 0,
-      "criticReviewed": 4,
-      "criticRejected": 3,
-      "productSlug": "proofpoint-core-email"
-    },
-    {
-      "productId": "veeam-m365",
-      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_settings_map_multigeo_regions.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "veeam-m365"
-    },
-    {
-      "productId": "trendmicro-vision-one-edr",
-      "officialSourceUrl": "https://www.trendaisecurity.com/en-us/platform/security-operations",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.ot_iot_network_sensor"
-      ],
-      "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
-      "criticRejected": 1,
-      "productSlug": "trendmicro-vision-one-edr"
-    },
-    {
-      "productId": "paloalto-cortex-xdr",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/response-actions/remediate-changes-from-malicious-activity",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.automated_investigation_air"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "paloalto-cortex-xdr"
-    },
-    {
-      "productId": "airtable-enterprise",
-      "officialSourceUrl": "https://www.airtable.com/articles/free-project-management-software",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "esign_docs_work_mgmt.project_work_mgmt.agile_sprint_issue_tracking",
-        "esign_docs_work_mgmt.project_work_mgmt.gantt_portfolio_resource"
-      ],
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 1,
-      "productSlug": "airtable-enterprise"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/resources/data-sheets/netskope-data-loss-prevention-dlp",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "ai_agents_governance.ai_security_compliance.shadow_ai_browser_discovery"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1,
-      "productSlug": "netskope-one-sse"
-    },
-    {
-      "productId": "appian-platform",
-      "officialSourceUrl": "https://appian.com/it/products/platform/process-automation/artificial-intelligence-ai",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "ontologyIds": [
-        "bi_lowcode_automation.lowcode_rpa.premium_sql_erp_connectors",
-        "bi_lowcode_automation.lowcode_rpa.relational_dataverse_backend",
-        "bi_lowcode_automation.lowcode_rpa.seeded_m365_workflow_apps"
-      ],
-      "extractedClaims": 3,
-      "preCriticRejected": 0,
-      "criticReviewed": 3,
-      "criticRejected": 3,
-      "productSlug": "appian-platform"
-    },
-    {
-      "productId": "gtb-dlp",
-      "officialSourceUrl": "https://gttb.com/resources/cyber-cloud-security-events-conferences-expos/protecting-pii-pci-phi-data-todays-perimeter-less-collaborative-environment/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "data_security.network_onprem_dlp.network_span_tap_appliance"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "gtb-dlp"
-    },
-    {
-      "productId": "hexnode-uem",
-      "officialSourceUrl": "https://www.hexnode.com/mobile-device-management/help/compliance-enforcement-and-remediation/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics"
-      ],
-      "extractedClaims": 6,
-      "preCriticRejected": 0,
-      "criticReviewed": 6,
-      "criticRejected": 1,
-      "productSlug": "hexnode-uem"
-    },
-    {
-      "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://www.beyondtrust.com/resources/datasheets/endpoint-privilege-management-linux",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "beyondtrust-epm-pra"
-    },
-    {
-      "productId": "fortra-cloud-email",
-      "officialSourceUrl": "https://www.fortra.com/resources/guides/fortra-email-solutions-critical-information-protection",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "email_collab_security.email_secops_training.dmarc_dkim_enforcement"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 0,
-      "productSlug": "fortra-cloud-email"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/hu-hu/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "voice_contact_center.contact_center_cc.policy_compliance_call_recording"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "cisco-webex-suite"
-    },
-    {
-      "productId": "fortinet-fortimail",
-      "officialSourceUrl": "https://docs.fortinet.com/document/fortimail/8.0.2/administration-guide/326016/migrating-email-from-other-mail-servers-server-mode-only",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "email_collab_security.email_secops_training.phishing_simulation_training"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
-      "criticReviewed": 2,
-      "criticRejected": 1,
-      "productSlug": "fortinet-fortimail"
-    },
-    {
-      "productId": "druva-m365-backup",
-      "officialSourceUrl": "https://help.druva.com/en/articles/12950637-introduction-to-data-protection-of-azure-files",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup"
-      ],
-      "extractedClaims": 3,
-      "preCriticRejected": 1,
-      "criticReviewed": 2,
-      "criticRejected": 0,
-      "productSlug": "druva-m365-backup"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/resources/ebooks/modern-data-loss-prevention-dlp-for-dummies",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "ai_agents_governance.ai_security_compliance.shadow_ai_browser_discovery"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "netskope-one-sse"
-    },
-    {
-      "productId": "hexnode-uem",
-      "officialSourceUrl": "https://www.hexnode.com/mobile-device-management/help/configure-app-patches-for-windows-devices-using-hexnode-uem/",
-      "reason": "claim-not-verified",
-      "count": 3,
-      "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
-        "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog",
-        "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch"
-      ],
-      "extractedClaims": 5,
-      "preCriticRejected": 0,
-      "criticReviewed": 5,
-      "criticRejected": 3,
-      "productSlug": "hexnode-uem"
-    },
-    {
-      "productId": "veeam-m365",
-      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/m365_troubleshoot_roles.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "veeam-m365"
-    },
-    {
-      "productId": "beyondtrust-epm-pra",
-      "officialSourceUrl": "https://www.beyondtrust.com/resources/datasheets/endpoint-privilege-management-linux-solution-brief",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "beyondtrust-epm-pra"
-    },
-    {
-      "productId": "ironscales-email",
-      "officialSourceUrl": "https://ironscales.com/plans/email-protect",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "email_collab_security.email_secops_training.phishing_simulation_training"
-      ],
-      "extractedClaims": 8,
-      "preCriticRejected": 1,
-      "criticReviewed": 7,
-      "criticRejected": 0,
-      "productSlug": "ironscales-email"
-    },
-    {
-      "productId": "forcepoint-dlp",
-      "officialSourceUrl": "https://www.forcepoint.com/pt-br/product/secure-web-gateway-swg",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "data_security.network_onprem_dlp.icap_web_proxy_dlp"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "forcepoint-dlp"
-    },
-    {
-      "productId": "bitdefender-gravityzone",
-      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-376320-xdr.html",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "endpoint_security.edr_xdr_hunting.automatic_attack_disruption",
-        "endpoint_security.edr_xdr_hunting.unmanaged_rogue_device_discovery"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 1,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "bitdefender-gravityzone"
-    },
-    {
-      "productId": "keeper-pam",
-      "officialSourceUrl": "https://docs.keeper.io/keeperpam/privileged-access-manager/just-in-time-access-jit/keeper-privileged-cloud/using-privileged-cloud-to-generate-aws-sts-credentials",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "identity_zero_trust.iga_pam.nonhuman_workload_identity_iam"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "keeper-pam"
-    },
-    {
-      "productId": "veeam-m365",
-      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/sf_backup.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "veeam-m365"
-    },
-    {
-      "productId": "cisco-webex-suite",
-      "officialSourceUrl": "https://help.webex.com/it-it/article/nr70c1m/Ensure-Regulatory-Compliance-of-Cisco-Webex-Teams-Content&amp",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "voice_contact_center.contact_center_cc.policy_compliance_call_recording"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "cisco-webex-suite"
-    },
-    {
-      "productId": "anthropic-claude-ent",
-      "officialSourceUrl": "https://claude.com/it/resources/articles/explore-artifacts",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "ai_agents_governance.enterprise_ai_assistants.lowcode_agent_builder"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "anthropic-claude-ent"
-    },
-    {
-      "productId": "keepit-m365-backup",
-      "officialSourceUrl": "https://www.keepit.com/help/google-workspace-category/restore-google-workspace-files-or-folders/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 0,
-      "criticReviewed": 1,
-      "criticRejected": 1,
-      "productSlug": "keepit-m365-backup"
-    },
-    {
-      "productId": "netskope-one-sse",
-      "officialSourceUrl": "https://www.netskope.com/resources/solution-briefs/universal-ztna-with-netskope-one-private-access",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "identity_zero_trust.sse_ztna.vpnless_private_app_ztna"
-      ],
-      "extractedClaims": 7,
-      "preCriticRejected": 1,
-      "criticReviewed": 6,
-      "criticRejected": 0,
-      "productSlug": "netskope-one-sse"
-    },
-    {
-      "productId": "hexnode-uem",
-      "officialSourceUrl": "https://www.hexnode.com/mobile-device-management/help/deployment-of-enterprise-apps-to-linux-devices-with-hexnode/",
-      "reason": "claim-not-verified",
-      "count": 4,
-      "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
-        "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod",
-        "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog",
-        "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch"
-      ],
-      "extractedClaims": 6,
-      "preCriticRejected": 4,
-      "criticReviewed": 2,
-      "criticRejected": 0,
-      "productSlug": "hexnode-uem"
-    },
-    {
-      "productId": "veeam-m365",
-      "officialSourceUrl": "https://helpcenter.veeam.com/docs/vdc/userguide/sf_backup_copy.html",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
-      "criticRejected": 0,
-      "productSlug": "veeam-m365"
-    },
-    {
-      "productId": "ironscales-email",
-      "officialSourceUrl": "https://ironscales.com/solutions/advanced-malware-url-attack-protection/",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "email_collab_security.email_secops_training.user_report_phish_triage",
-        "email_collab_security.inbound_phish_malware.zero_hour_auto_purge"
-      ],
-      "extractedClaims": 5,
       "preCriticRejected": 2,
-      "criticReviewed": 3,
-      "criticRejected": 0,
-      "productSlug": "ironscales-email"
-    },
-    {
-      "productId": "airtable-enterprise",
-      "officialSourceUrl": "https://www.airtable.com/articles/project-charter-templates",
-      "reason": "claim-not-verified",
-      "count": 2,
-      "ontologyIds": [
-        "esign_docs_work_mgmt.project_work_mgmt.agile_sprint_issue_tracking",
-        "esign_docs_work_mgmt.project_work_mgmt.diagramming_architecture_canvas"
-      ],
-      "extractedClaims": 2,
-      "preCriticRejected": 0,
       "criticReviewed": 2,
-      "criticRejected": 2,
-      "productSlug": "airtable-enterprise"
-    },
-    {
-      "productId": "hexnode-uem",
-      "officialSourceUrl": "https://www.hexnode.com/mobile-device-management/help/deployment-rings-hexnode-uem/",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch"
-      ],
-      "extractedClaims": 4,
-      "preCriticRejected": 0,
-      "criticReviewed": 4,
-      "criticRejected": 1,
-      "productSlug": "hexnode-uem"
-    },
-    {
-      "productId": "fortra-cloud-email",
-      "officialSourceUrl": "https://www.fortra.com/solutions/use-cases/third-party-risk-management",
-      "reason": "claim-not-verified",
-      "count": 1,
-      "ontologyIds": [
-        "email_collab_security.email_secops_training.phishing_simulation_training"
-      ],
-      "extractedClaims": 1,
-      "preCriticRejected": 1,
-      "criticReviewed": 0,
       "criticRejected": 0,
-      "productSlug": "fortra-cloud-email"
+      "productSlug": "cisco-secure-email"
     },
     {
-      "productId": "paloalto-cortex-xdr",
-      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/endpoint-protection/caas-workloads",
+      "productId": "sentinelone-singularity",
+      "officialSourceUrl": "https://aws.amazon.com/marketplace/pp/prodview-pmib5vdf6rmys",
       "reason": "claim-not-verified",
       "count": 1,
       "ontologyIds": [
@@ -721,7 +359,376 @@
       "preCriticRejected": 1,
       "criticReviewed": 0,
       "criticRejected": 0,
+      "productSlug": "sentinelone-singularity"
+    },
+    {
+      "productId": "openai-chatgpt-ent",
+      "officialSourceUrl": "https://chatgpt.com/apps/word/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "ai_agents_governance.enterprise_ai_assistants.external_saas_graph_connectors",
+        "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "openai-chatgpt-ent"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "data_security.cloud_dlp.named_entities_builtin"
+      ],
+      "extractedClaims": 4,
+      "preCriticRejected": 1,
+      "criticReviewed": 3,
+      "criticRejected": 0,
+      "productSlug": "google-workspace-ent"
+    },
+    {
+      "productId": "vonage-business-comms",
+      "officialSourceUrl": "https://www.vonage.com/resources/articles/native-salesforce-contact-center/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "voice_contact_center.contact_center_cc.omnichannel_acd_routing"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1,
+      "productSlug": "vonage-business-comms"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-1181351-update-the-operating-system-of-the-security-server-to-ubuntu-24-04-lts.html",
+      "reason": "claim-not-verified",
+      "count": 6,
+      "ontologyIds": [
+        "endpoint_security.edr_xdr_hunting.server_edr",
+        "endpoint_security.edr_xdr_hunting.siem_native_streaming_connector",
+        "endpoint_security.epp_prevention.attack_surface_reduction",
+        "endpoint_security.epp_prevention.network_web_content_filtering",
+        "endpoint_security.epp_prevention.tamper_protection_anti_uninstall",
+        "endpoint_security.epp_prevention.usb_device_control_allowlist"
+      ],
+      "extractedClaims": 8,
+      "preCriticRejected": 6,
+      "criticReviewed": 2,
+      "criticRejected": 0,
+      "productSlug": "bitdefender-gravityzone"
+    },
+    {
+      "productId": "cloudflare-zero-trust",
+      "officialSourceUrl": "https://www.cloudflare.com/sase/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "identity_zero_trust.sse_ztna.saas_security_posture_sspm"
+      ],
+      "extractedClaims": 3,
+      "preCriticRejected": 0,
+      "criticReviewed": 3,
+      "criticRejected": 1,
+      "productSlug": "cloudflare-zero-trust"
+    },
+    {
+      "productId": "sophos-intercept-x",
+      "officialSourceUrl": "https://www.sophos.com/en-us/products/endpoint-security",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "endpoint_security.edr_xdr_hunting.workstation_edr",
+        "endpoint_security.epp_prevention.automated_ransomware_rollback"
+      ],
+      "extractedClaims": 6,
+      "preCriticRejected": 2,
+      "criticReviewed": 4,
+      "criticRejected": 0,
+      "productSlug": "sophos-intercept-x"
+    },
+    {
+      "productId": "thales-ciphertrust-dsp",
+      "officialSourceUrl": "https://cpl.thalesgroup.com/compliance/apac/malaysia-bnm-risk-management-in-technology-rmit-policy",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "data_security.information_protection_mpip.double_key_byok"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "thales-ciphertrust-dsp"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/detect-investigate-and-respond-to-threats/investigate-and-respond-to-cases/response-actions/remediate-changes-from-malicious-activity",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "endpoint_security.epp_prevention.automated_ransomware_rollback"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
       "productSlug": "paloalto-cortex-xdr"
+    },
+    {
+      "productId": "cyberark-pam",
+      "officialSourceUrl": "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000000rp7CAA&lang=en_US",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "identity_zero_trust.iga_pam.nonhuman_workload_identity_iam"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "cyberark-pam"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/docs/answer/14206696?hl=en",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "ai_agents_governance.enterprise_ai_assistants.lowcode_agent_builder"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "google-workspace-ent"
+    },
+    {
+      "productId": "google-workspace-ent",
+      "officialSourceUrl": "https://support.google.com/docs/answer/6388102?hl=en",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "collaboration_meetings.content_storage.realtime_office_coauthoring"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "google-workspace-ent"
+    },
+    {
+      "productId": "absolute-secure-endpoint",
+      "officialSourceUrl": "https://www.absolute.com/platform/absolute-visibility",
+      "reason": "claim-not-verified",
+      "count": 3,
+      "ontologyIds": [
+        "uem_vdi_remote.unified_endpoint_mgmt.deep_apple_macos_declarative",
+        "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod",
+        "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning"
+      ],
+      "extractedClaims": 8,
+      "preCriticRejected": 3,
+      "criticReviewed": 5,
+      "criticRejected": 0,
+      "productSlug": "absolute-secure-endpoint"
+    },
+    {
+      "productId": "bitdefender-gravityzone",
+      "officialSourceUrl": "https://www.bitdefender.com/business/support/en/77209-155688-xdr-network-security-virtual-appliance.html",
+      "reason": "claim-not-verified",
+      "count": 8,
+      "ontologyIds": [
+        "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console",
+        "endpoint_security.edr_xdr_hunting.deception_honeypot_traps",
+        "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+        "endpoint_security.edr_xdr_hunting.ot_iot_network_sensor",
+        "endpoint_security.epp_prevention.attack_surface_reduction",
+        "endpoint_security.epp_prevention.firmware_bios_kernel_integrity",
+        "endpoint_security.epp_prevention.offline_ondevice_ai_autonomy",
+        "endpoint_security.vulnerability_exposure.security_baseline_cis_benchmark"
+      ],
+      "extractedClaims": 8,
+      "preCriticRejected": 8,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "bitdefender-gravityzone"
+    },
+    {
+      "productId": "paloalto-cortex-xdr",
+      "officialSourceUrl": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/protect-your-endpoints/endpoint-protection/caas-workloads-1",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "endpoint_security.edr_xdr_hunting.server_edr"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "paloalto-cortex-xdr"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "officialSourceUrl": "https://www.hornetsecurity.com/en/services/ai-cyber-assistant/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "email_collab_security.email_secops_training.outbound_misdirected_email_guard"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0,
+      "productSlug": "hornetsecurity-365"
+    },
+    {
+      "productId": "sublime-email-security",
+      "officialSourceUrl": "https://sublime.security/attack-types/business-email-compromise-bec/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "email_collab_security.inbound_phish_malware.vendor_supply_chain_compromise"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0,
+      "productSlug": "sublime-email-security"
+    },
+    {
+      "productId": "anthropic-claude-ent",
+      "officialSourceUrl": "https://claude.com/it/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "anthropic-claude-ent"
+    },
+    {
+      "productId": "cisco-webex-suite",
+      "officialSourceUrl": "https://help.webex.com/it-it/article/nqmr56k/Set-the-Retention-Policy-for-Your-Organization",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "voice_contact_center.contact_center_cc.policy_compliance_call_recording"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "cisco-webex-suite"
+    },
+    {
+      "productId": "adaptiva-onesite",
+      "officialSourceUrl": "https://adaptiva.com/products/onesite-patch/features/deployment-bots",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "endpoint_security.vulnerability_exposure.realtime_cve_inventory"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 1,
+      "criticReviewed": 1,
+      "criticRejected": 0,
+      "productSlug": "adaptiva-onesite"
+    },
+    {
+      "productId": "wrike-work-mgmt",
+      "officialSourceUrl": "https://www.wrike.com/ai/agents/",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "esign_docs_work_mgmt.project_work_mgmt.agile_sprint_issue_tracking"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 0,
+      "criticReviewed": 2,
+      "criticRejected": 1,
+      "productSlug": "wrike-work-mgmt"
+    },
+    {
+      "productId": "thoughtspot-analytics",
+      "officialSourceUrl": "https://docs.thoughtspot.com/cloud/26.11.0.cl/business-user.html",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "bi_lowcode_automation.enterprise_bi.lakehouse_unified_data_fabric"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 0,
+      "criticReviewed": 1,
+      "criticRejected": 1,
+      "productSlug": "thoughtspot-analytics"
+    },
+    {
+      "productId": "zoom-workplace-phone",
+      "officialSourceUrl": "https://www.zoom.com/en/products/meeting-rooms/hardware/guide/",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "collaboration_meetings.video_events.registration_webinars_townhalls",
+        "voice_contact_center.contact_center_cc.omnichannel_acd_routing"
+      ],
+      "extractedClaims": 4,
+      "preCriticRejected": 0,
+      "criticReviewed": 4,
+      "criticRejected": 2,
+      "productSlug": "zoom-workplace-phone"
+    },
+    {
+      "productId": "beyondtrust-epm-pra",
+      "officialSourceUrl": "https://docs.beyondtrust.com/epm-wm/docs/using-bt-endpoint-privilege-management-with-local-ai-agents",
+      "reason": "claim-not-verified",
+      "count": 1,
+      "ontologyIds": [
+        "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation"
+      ],
+      "extractedClaims": 1,
+      "preCriticRejected": 1,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "beyondtrust-epm-pra"
+    },
+    {
+      "productId": "smartsheet-enterprise",
+      "officialSourceUrl": "https://www.smartsheet.com/pricing",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "esign_docs_work_mgmt.project_work_mgmt.financial_project_portfolio",
+        "esign_docs_work_mgmt.project_work_mgmt.gantt_portfolio_resource"
+      ],
+      "extractedClaims": 2,
+      "preCriticRejected": 2,
+      "criticReviewed": 0,
+      "criticRejected": 0,
+      "productSlug": "smartsheet-enterprise"
+    },
+    {
+      "productId": "trellix-dlp",
+      "officialSourceUrl": "https://docs.trellix.com/data-and-email/docs/trellix-data-loss-prevention-endpoint-windows-1110-update-2",
+      "reason": "claim-not-verified",
+      "count": 2,
+      "ontologyIds": [
+        "data_security.cloud_dlp.exact_data_match_edm",
+        "data_security.cloud_dlp.genai_browser_prompt_dlp"
+      ],
+      "extractedClaims": 3,
+      "preCriticRejected": 2,
+      "criticReviewed": 1,
+      "criticRejected": 0,
+      "productSlug": "trellix-dlp"
     }
   ]
 }
