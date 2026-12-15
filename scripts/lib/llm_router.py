@@ -40,7 +40,11 @@ def detect_active_provider() -> str:
     if os.getenv("AZURE_OPENAI_ENDPOINT") and os.getenv("AZURE_OPENAI_API_KEY"):
         return "azure_openai"
     if os.getenv("GEMINI_API_KEY"):
-        return "google_gemini_flash"
+        return "google_gemini_hybrid"
+    if os.getenv("GROQ_API_KEY"):
+        return "groq_gpt_oss"
+    if os.getenv("OPENROUTER_API_KEY"):
+        return "openrouter_free"
     if os.getenv("ANTHROPIC_API_KEY"):
         return "anthropic_claude"
     if os.getenv("OPENAI_API_KEY"):
@@ -285,7 +289,83 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         except Exception as exc:
             _log_provider_error("azure_openai", exc, include_body=budget is None)
 
-    # 2. Google Gemini Flash with multi-key round-robin & automatic 429 failover
+    def _try_groq() -> tuple[dict[str, Any] | None, str] | None:
+        groq_key = os.getenv("GROQ_API_KEY", "").strip()
+        if not groq_key:
+            return None
+        groq_models = [
+            m.strip()
+            for m in os.getenv("GROQ_MODEL", "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",")
+            if m.strip()
+        ]
+        for model_name in groq_models:
+            payload = {
+                "model": model_name,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": 0.0,
+                "response_format": {"type": "json_object"},
+            }
+            try:
+                req = urllib.request.Request(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Authorization": f"Bearer {groq_key}",
+                    },
+                    method="POST",
+                )
+                body = read_json(req)
+                content = body["choices"][0]["message"]["content"]
+                parsed = _extract_json_object(content)
+                if parsed is not None:
+                    return parsed, f"groq_{model_name.replace('/', '_').replace('-', '_')}"
+            except RuntimeBudgetExpired:
+                raise
+            except Exception as exc:
+                _log_provider_error(f"groq({model_name})", exc, include_body=budget is None)
+        return None
+
+    def _try_openrouter() -> tuple[dict[str, Any] | None, str] | None:
+        or_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+        if not or_key:
+            return None
+        or_model = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+        payload = {
+            "model": or_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+        }
+        try:
+            req = urllib.request.Request(
+                "https://openrouter.ai/api/v1/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {or_key}",
+                    "HTTP-Referer": "https://capagraph.com",
+                    "X-Title": "Capagraph Autonomous Evidence Pipeline",
+                },
+                method="POST",
+            )
+            body = read_json(req)
+            content = body["choices"][0]["message"]["content"]
+            parsed = _extract_json_object(content)
+            if parsed is not None:
+                return parsed, f"openrouter_{or_model.replace('/', '_').replace(':', '_').replace('-', '_')}"
+        except RuntimeBudgetExpired:
+            raise
+        except Exception as exc:
+            _log_provider_error(f"openrouter({or_model})", exc, include_body=budget is None)
+        return None
+
+    # 2. Hybrid Google Gemini Cascade (Flash Lite -> Gemma 4 -> Flash) with multi-key round-robin & 429 failover
     gemini_keys = _collect_gemini_keys()
     if gemini_keys:
         min_interval = float(os.getenv("GEMINI_MIN_INTERVAL_SEC", "4.3"))
@@ -293,19 +373,10 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             m.strip()
             for m in os.getenv(
                 "GEMINI_MODEL",
-                "gemini-flash-lite-latest,gemini-3.8-flash,gemini-flash-latest",
+                "gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite,gemma-4-31b-it,gemini-3-flash-preview,gemini-flash-latest",
             ).split(",")
             if m.strip() and _SAFE_MODEL_SLUG_RE.match(m.strip())
         ]
-        payload = {
-            "systemInstruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {
-                "temperature": 0.0,
-                "responseMimeType": "application/json",
-            },
-        }
-        encoded = json.dumps(payload).encode("utf-8")
         key_order = [
             (_GEMINI_KEY_CURSOR + offset) % len(gemini_keys)
             for offset in range(len(gemini_keys))
@@ -313,6 +384,22 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         _GEMINI_KEY_CURSOR = (_GEMINI_KEY_CURSOR + 1) % len(gemini_keys)
 
         for gemini_model in gemini_models:
+            is_gemma = gemini_model.lower().startswith("gemma-")
+            if is_gemma:
+                payload = {
+                    "contents": [{"role": "user", "parts": [{"text": f"{system_prompt}\n\n{user_prompt}\n\nRespond strictly with valid JSON."}]}],
+                    "generationConfig": {"temperature": 0.0},
+                }
+            else:
+                payload = {
+                    "systemInstruction": {"parts": [{"text": system_prompt}]},
+                    "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+                    "generationConfig": {
+                        "temperature": 0.0,
+                        "responseMimeType": "application/json",
+                    },
+                }
+            encoded = json.dumps(payload).encode("utf-8")
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent"
             for key_idx in key_order:
                 gemini_key = gemini_keys[key_idx]
@@ -362,19 +449,29 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
                                             include_body=budget is None)
                         break
 
-    # 3. Anthropic Claude Messages API (high-precision Extractor/Critic & automatic failover)
+    # 3. Groq (GPT-OSS 120B / 20B — independent cross-family verification & fast failover)
+    groq_res = _try_groq()
+    if groq_res is not None:
+        return groq_res
+
+    # 4. OpenRouter (free multi-model second-opinion failover)
+    or_res = _try_openrouter()
+    if or_res is not None:
+        return or_res
+
+    # 5. Anthropic Claude Messages API (high-precision Extractor/Critic & automatic failover)
     if os.getenv("ANTHROPIC_PRIMARY") != "1":
         ant_res = _try_anthropic_claude()
         if ant_res is not None:
             return ant_res
 
-    # 4. OpenAI Chat Completions API (structured JSON Extractor/Critic & automatic failover)
+    # 6. OpenAI Chat Completions API (structured JSON Extractor/Critic & automatic failover)
     if os.getenv("OPENAI_PRIMARY") != "1":
         oai_res = _try_openai_direct()
         if oai_res is not None:
             return oai_res
 
-    # 5. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & automatic failover)
+    # 7. xAI Grok API (500K-1M context window — high-precision Extractor/Critic & automatic failover)
     if os.getenv("XAI_PRIMARY") != "1":
         xai_res = _try_xai_grok()
         if xai_res is not None:
