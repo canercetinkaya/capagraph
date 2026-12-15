@@ -1,0 +1,76 @@
+name: Evidence review pilot
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [plan, initialize, review]
+        default: plan
+        description: Plan offline, initialize empty counters, or review with saved counters
+  schedule:
+    - cron: '17 12,18 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-review-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    if: github.event_name == 'workflow_dispatch' || vars.EVIDENCE_PILOT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      MODE: ${{ inputs.mode || 'review' }}
+      EVIDENCE_ROUTES: ${{ vars.EVIDENCE_ROUTES }}
+      EVIDENCE_MODELS: ${{ vars.EVIDENCE_MODELS }}
+      EVIDENCE_EXTENDED_PROJECTS: ${{ vars.EVIDENCE_EXTENDED_PROJECTS || '1,2' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts && pip install --quiet pypdf
+      - run: python scripts/evidence_pilot.py
+      - if: env.MODE != 'plan'
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: .internal_evidence_vault/pilot/state
+          key: capagraph-review-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: capagraph-review-v1-
+      - if: env.MODE == 'initialize'
+        run: |
+          mkdir -p .internal_evidence_vault/pilot/state
+          test -f .internal_evidence_vault/pilot/state/quota.json || echo '{}' > .internal_evidence_vault/pilot/state/quota.json
+      - if: env.MODE == 'review'
+        run: |
+          test "$ENABLED" = true
+          test -s .internal_evidence_vault/pilot/state/quota.json
+          python scripts/evidence_pilot.py --live
+        env:
+          ENABLED: ${{ vars.EVIDENCE_PILOT_ENABLED }}
+          CAPAGRAPH_MAX_RUNTIME_SEC: '600'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      - if: always() && env.MODE != 'plan' && hashFiles('.internal_evidence_vault/pilot/state/quota.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .internal_evidence_vault/pilot/state
+          key: capagraph-review-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-review
+          include-hidden-files: true
+          retention-days: 7
+          path: |
+            .internal_evidence_vault/pilot/plan.json
+            .internal_evidence_vault/pilot/state/editorial.json
