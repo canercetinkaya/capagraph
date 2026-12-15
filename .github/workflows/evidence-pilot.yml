@@ -1,19 +1,32 @@
-name: Capagraph hybrid RFP evidence pilot
+name: Evidence review pilot
 on:
-  push:
-    branches: ['fix/decision-evidence-and-quote-privacy']
-    paths: ['.github/workflows/evidence-pilot.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [plan, initialize, review]
+        default: plan
+        description: Plan offline, initialize empty counters, or review with saved counters
+  schedule:
+    - cron: '17 12,18 * * *'
+
 permissions:
   contents: read
-  actions: read
+
 concurrency:
-  group: capagraph-autonomous-sync
+  group: evidence-review-pilot
   cancel-in-progress: false
+
 jobs:
   pilot:
-    if: github.event.before == '3dd917b6fdb6212cd9e60d310ceb670e562efafe' && github.run_attempt == 1
+    if: github.event_name == 'workflow_dispatch' || vars.EVIDENCE_PILOT_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 36
+    timeout-minutes: 18
+    env:
+      MODE: ${{ inputs.mode || 'review' }}
+      EVIDENCE_ROUTES: ${{ vars.EVIDENCE_ROUTES }}
+      EVIDENCE_MODELS: ${{ vars.EVIDENCE_MODELS }}
+      EVIDENCE_EXTENDED_PROJECTS: ${{ vars.EVIDENCE_EXTENDED_PROJECTS || '1,2' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,118 +39,33 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts && pip install --quiet pypdf
       - run: python scripts/evidence_pilot.py
-      - name: Validate the bounded plan
-        run: |
-          python - <<'PY'
-          import json
-          jobs=json.load(open('.internal_evidence_vault/pilot/plan.json'))
-          assert len(jobs)==20 and sum(len(j['criteria']) for j in jobs)==81 and all(j['priority']==0 for j in jobs)
-          PY
-      - uses: actions/download-artifact@v4
+      - if: env.MODE != 'plan'
+        id: restore
+        uses: actions/cache/restore@v4
         with:
-          name: editorial-review
-          run-id: 49500250675
-          github-token: ${{ github.token }}
-          path: .internal_evidence_vault/pilot
-      - name: Check history and scope
+          path: .internal_evidence_vault/pilot/state
+          key: capagraph-review-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: capagraph-review-v1-
+      - if: env.MODE == 'initialize'
         run: |
-          cat >/tmp/resume.py <<'PY'
-          import json, os, sys, time
-          from collections import Counter, defaultdict
-          sys.path.insert(0, "scripts")
-          import evidence_pilot as p
-          from lib.doc_discovery import _tokenize
-          from lib.evidence_quota import KEYS
-          from pathlib import Path
-          if os.getenv("LOCAL_TEST"):
-              p.STATE=Path("/tmp/previous/state")
-          state=p.STATE
-          prior=json.loads((state/"reviews.json").read_text())
-          previous=json.loads((state.parent/"plan.json").read_text())
-          assert (state/"quota.json").stat().st_size > 10
-          assert set(prior)=={p.signature(j) for j in previous}
-          products=p.pipeline.read_products(p.ROOT)
-          bindings=p.pipeline.binding_index(products,p.ROOT)
-          policies=p.pipeline.load_source_policies()
-          rows,features=p.inventory()
-          critical={(r["productId"],r["featureId"]):r for r in rows if r["publicationStatus"]=="unverified" and r["featureId"] in features and p.DOMAINS.get(r["category"])==r["featureId"].split(".")[0]}
-          assert len(critical)==292
-          old={(j["product"],k):j for j in previous for k in j["criteria"]}
-          known={(f["productId"],f["capabilityNodeId"]) for x in prior.values() for f in x.get("candidates",[])}
-          assert len(old)==81 and len(known)==48 and known<=old.keys()<=critical.keys()
-          sources=defaultdict(list)
-          for url,bound in bindings.items():
-              if len(bound)!=1:continue
-              pid=next(iter(bound))
-              policy=p.pipeline.policy_for_url(url,policies)
-              if not any(x in url.lower() for x in ("/redirect","/webinar","/hs/cta","/case-study","/events/","/customer-stories","/careers")) and policy and policy["contentUsagePolicy"]!="metadata_link_only" and p.pipeline.is_product_evidence_source(pid,url):
-                  sources[pid].append(url)
-          groups=defaultdict(list)
-          hold=[]
-          for key,r in critical.items():
-              if key in known:continue
-              pid,fid=key
-              phase="resume" if key in old else "rfp"
-              negative=r["legacyMatrixStatus"]=="none"
-              url=r["legacyVendorCandidate"]
-              if key in old or r["legacyMatrixStatus"]=="unverified" or url not in sources[pid]:
-                  orig=old[key]["url"] if key in old else ""
-                  terms=_tokenize(fid+" "+r["featureEn"]+" "+pid)
-                  def rank(u):
-                      toks=_tokenize(u)
-                      return (len(toks & terms),int("datasheet" in u),-len(u),u)
-                  choices=[u for u in sources[pid] if u.rstrip("/")!=orig.rstrip("/") and not any(x in u.lower() for x in ("case-study","customer-story","/careers","/events/","/webinars/"))]
-                  if not choices:
-                      hold.append(key)
-                      continue
-                  url=max(choices,key=rank)
-                  if pid=="hycu-rcloud-m365" and "https://www.hycu.com/products/r-cloud" in choices:url="https://www.hycu.com/products/r-cloud"
-                  if pid=="safetica-dlp" and "https://support.safetica.com/en/knowledge-base/create-data-policies" in choices:url="https://support.safetica.com/en/knowledge-base/create-data-policies"
-              groups[phase,pid,url,int(negative)].append(fid)
-          batches={"resume":[],"rfp":[]}
-          for (phase,pid,url,priority),ids in sorted(groups.items()):
-              for start in range(0,len(ids),8):
-                  chunk=ids[start:start+8]
-                  batch=batches[phase]
-                  batch.append(dict(product=pid,url=url,project=str(len(batch)%2+1),priority=priority,models={},
-                      criteria={f:critical[pid,f]["featureEn"]+" / "+critical[pid,f]["featureTr"] for f in chunk},
-                      references={f:critical[pid,f]["microsoftReferenceOnly"] for f in chunk}))
-          for batch in batches.values():
-              batch.sort(key=lambda j:(j["priority"],-len(j["criteria"])))
-          flat=sum(batches.values(),[])
-          pairs=[(j["product"],f) for j in flat for f in j["criteria"]]
-          assert len(set(pairs))==len(pairs) and set(pairs).isdisjoint(known) and set(pairs)|known|set(hold)==critical.keys()
-          print("PLAN",[(k,len(v),sum(len(j["criteria"]) for j in v)) for k,v in batches.items()],len(hold),flush=True)
-          p.save(state/"hybrid-plan.json",dict(batches=batches,held=hold))
-          if os.getenv("PREFLIGHT"):sys.exit(0)
-          assert all(os.getenv(k) for k in KEYS.values())
-          start=time.monotonic()
-          with p.exclusive():
-              for phase,batch in batches.items():
-                  for i in range(0,len(batch),20):
-                      remaining=int(1800-(time.monotonic()-start))
-                      if remaining<30:break
-                      os.environ["CAPAGRAPH_MAX_RUNTIME_SEC"]=str(remaining)
-                      current=batch[i:i+20]
-                      result=p.run(current,products,policies,{"1","2"},len(current))
-                      print("BATCH",phase,i,json.dumps(result),flush=True)
-                      if any(result["results"].get(reason) for reason in ("http-429","http-401","http-403","deadline")):break
-                  if any(result["results"].get(reason) for reason in ("http-429","http-401","http-403","deadline")):break
-          history=json.loads((state/"reviews.json").read_text())
-          records=[x for x in history.values() if not x.get("deferred")]
-          facts=[f for x in records for f in x.get("candidates",[])]
-          unique={(f["productId"],f["capabilityNodeId"]) for f in facts}
-          assert unique<=critical.keys() and known<=unique
-          p.save(state/"editorial.json",dict(published=False,reviews=records))
-          print("HYBRID_SUMMARY",json.dumps(dict(total=len(unique),resume=len((unique-known)&old.keys()),new=len(unique-old.keys()),screens=Counter(f.get("screen") for f in facts),unresolved=len(critical)-len(unique))))
-          PY
-          PREFLIGHT=1 python /tmp/resume.py
-      - name: Review outstanding criteria with hybrid routing
+          mkdir -p .internal_evidence_vault/pilot/state
+          test -f .internal_evidence_vault/pilot/state/quota.json || echo '{}' > .internal_evidence_vault/pilot/state/quota.json
+      - if: env.MODE == 'review'
+        run: |
+          test "$ENABLED" = true
+          test -s .internal_evidence_vault/pilot/state/quota.json
+          python scripts/evidence_pilot.py --live
         env:
+          ENABLED: ${{ vars.EVIDENCE_PILOT_ENABLED }}
+          CAPAGRAPH_MAX_RUNTIME_SEC: '600'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-        run: python -u /tmp/resume.py
-      - if: always()
+      - if: always() && env.MODE != 'plan' && hashFiles('.internal_evidence_vault/pilot/state/quota.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .internal_evidence_vault/pilot/state
+          key: capagraph-review-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: success()
         uses: actions/upload-artifact@v4
         with:
           name: editorial-review
@@ -146,6 +74,3 @@ jobs:
           path: |
             .internal_evidence_vault/pilot/plan.json
             .internal_evidence_vault/pilot/state/editorial.json
-            .internal_evidence_vault/pilot/state/reviews.json
-            .internal_evidence_vault/pilot/state/quota.json
-            .internal_evidence_vault/pilot/state/hybrid-plan.json
