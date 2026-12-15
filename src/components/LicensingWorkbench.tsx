@@ -837,9 +837,13 @@ export default function LicensingWorkbench({
     );
   }
 
+  const [priceReset, setPriceReset] = useState(0);
+  const reviewCandidate = COMPETITOR_PRODUCTS.find(product => product.id === reviewProductId);
+
   function applyDiscountPercent(pct: number) {
     if (pct <= 0) {
       setPrivatePriceOverrides({});
+      setPriceReset(value => value + 1);
       return;
     }
     const next: Record<string, number> = {};
@@ -1601,6 +1605,22 @@ export default function LicensingWorkbench({
 
         {isPlanner && showDecisionBrief && (
           <div className="v12-panel-unfold">
+            {reviewCandidate && <section className="v3-control-strip">
+              <strong>{reviewCandidate.productName}</strong>
+              <p>{locale === "tr" ? "Ürünü incelemek senaryoyu değiştirmez. Maliyet hesabı için bir karar seçin." : "Reviewing a product leaves your scenario unchanged. Choose a decision to model costs."}</p>
+              <div className="v3-preset-pills">
+                {(["keep", "migrate", "none"] as const).map(action =>
+                  <button key={action} type="button" className="v3-pill"
+                    aria-pressed={(competitorSelections[reviewCandidate.id] ?? "none") === action}
+                    onClick={() => {
+                      setCompetitorActionInline(reviewCandidate.id, action);
+                      if (action !== "none") setShowCostMode(true);
+                    }}>
+                    {(locale === "tr" ? { keep: "Koru ve maliyeti gör", migrate: "Geçiş maliyetini gör", none: "Kararı kaldır" }
+                      : { keep: "Keep and view cost", migrate: "Model migration cost", none: "Clear decision" })[action]}
+                  </button>)}
+              </div>
+            </section>}
             <ExecutiveDecisionBriefPanel
               reviewProductId={reviewProductId}
               locale={locale}
@@ -1661,7 +1681,7 @@ export default function LicensingWorkbench({
                   className="v3-pill"
                   onClick={() => applyDiscountPercent(0)}
                 >
-                  {locale === "tr" ? "Sıfırla" : "Reset"}
+                  {locale === "tr" ? "Tüm özel fiyatları ve indirimleri sil" : "Clear all private prices and discounts"}
                 </button>
                 <button
                   type="button"
@@ -1673,6 +1693,7 @@ export default function LicensingWorkbench({
               </div>
             </div>
 
+            <p>{locale === "tr" ? "Özel fiyatlar paylaşım bağlantısına eklenmez. Paneli kapatmak Microsoft fiyatlarını silmez." : "Shared links exclude quotes. Closing this panel retains Microsoft prices in memory."}</p>
             <div className="v5-price-grid">
               {M365_SKUS.map((sku) => {
                 const val = privatePriceOverrides[sku.id] ?? sku.listPriceUsd;
@@ -1690,6 +1711,7 @@ export default function LicensingWorkbench({
                       step="0.25"
                       min={0}
                       max={100000}
+                      autoComplete="off"
                       value={val}
                       onChange={(e) => {
                         const num = Number(e.target.value);
@@ -1705,6 +1727,7 @@ export default function LicensingWorkbench({
             </div>
 
             <TcoConsolidationPanel
+              key={priceReset}
               hasPrivatePrices={Object.keys(privatePriceOverrides).length > 0}
               locale={locale}
               result={result}

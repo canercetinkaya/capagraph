@@ -261,7 +261,7 @@ export default function TcoConsolidationPanel({
       >
         <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontWeight: 600 }}>
           <span>{isTr ? "EA / CSP İskontosu (%):" : "EA / CSP Discount (%):"}</span>
-          <input
+          <input autoComplete="off"
             type="number"
             min={0}
             max={45}
@@ -273,7 +273,7 @@ export default function TcoConsolidationPanel({
             aria-label={isTr ? "EA veya CSP iskonto yüzdesi" : "EA or CSP discount percentage"}
           />
         </label>
-        <input
+        <input autoComplete="off"
           type="text"
           value={preparedFor}
           onChange={(e) => setPreparedFor(e.target.value)}
@@ -282,7 +282,7 @@ export default function TcoConsolidationPanel({
           style={{ flex: "1 1 180px", padding: "0.3rem 0.55rem" }}
           aria-label={isTr ? "Hazırlanan kurum adı" : "Prepared for organization"}
         />
-        <input
+        <input autoComplete="off"
           type="text"
           value={preparedBy}
           onChange={(e) => setPreparedBy(e.target.value)}
@@ -366,7 +366,7 @@ export default function TcoConsolidationPanel({
                   {fmt(periodCost)})
                 </small>
               </span>
-              <input
+              <input autoComplete="off"
                 type="number"
                 step="0.5"
                 min={0}

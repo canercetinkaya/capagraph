@@ -1,6 +1,6 @@
 "use client";
 
-import { matchScore, hasSupportDecision, pocCandidates } from "@/lib/decision-flow";
+import { competitionRank, matchScore, hasSupportDecision, pocCandidates } from "@/lib/decision-flow";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -234,7 +234,7 @@ export default function RfpBuilderClient() {
           isRestricted: Boolean(status?.isPublisherRestricted),
         };
       })
-      .sort((a, b) => b.score - a.score || b.full - a.full || a.unverified - b.unverified);
+      .sort((a, b) => Number(hasSupportDecision(b)) - Number(hasSupportDecision(a)) || b.score - a.score || b.full - a.full || a.unverified - b.unverified);
   }, [catScope, selectedFeatures, candidates, requested, dataLocale]);
 
   const top3VsHref = useMemo(() => {
@@ -256,10 +256,12 @@ export default function RfpBuilderClient() {
     (v.total - v.unverified) + "/" + v.total, v.pending.join(" · ") || "—",
   ];
   const scoreLabel = (v: (typeof rankedVendors)[number]) =>
-    v.unverified === v.total ? (isTr ? "Kanıt bekliyor" : "Pending evidence") : v.score + "%";
+    v.unverified === v.total ? (isTr ? "Kanıt bekliyor" : "Pending evidence") : v.unverified
+      ? (isTr ? "Kapsam " : "Coverage ") + (v.total - v.unverified) + "/" + v.total
+      : v.score + "%";
   const scoringNote = isTr
-    ? "Puan = (tam + 0,5 × kısmi) / zorunlu kriter sayısı × 100. Ürünler için editoryal kararlar kullanılır. Otomatik öneriler ve bilinmeyenler puan kazandırmaz. Uyuşmazlık ayrıca işaretlenir. Microsoft referansı katalogdaki temel planı kullanır. PoC sonucu ayrıdır."
-    : "Score = (full + 0.5 × partial) / required criteria × 100. Vendor ratings use editorial decisions. Automated suggestions and unknowns earn no points. Conflicts are flagged separately. Microsoft uses base plan catalog data. PoC results are separate.";
+    ? "Yalnız tüm kriterleri karara bağlanan ürünler sıralanır. Eşit puanlar aynı sırayı paylaşır. Kapsam, karara bağlanan kriter sayısıdır. Puan = (tam + 0,5 × kısmi) / zorunlu kriter sayısı × 100. Ürünler için editoryal kararlar kullanılır. Otomatik öneriler ve bilinmeyenler puan kazandırmaz. Uyuşmazlık ayrıca işaretlenir. Microsoft referansı katalogdaki temel planı kullanır. PoC sonucu ayrıdır."
+    : "Only products with decisions for every criterion are ranked. Tied scores share a rank. Coverage counts resolved criteria. Score = (full + 0.5 × partial) / required criteria × 100. Vendor ratings use editorial decisions. Automated suggestions and unknowns earn no points. Conflicts are flagged separately. Microsoft uses base plan catalog data. PoC results are separate.";
 
   const handleExportCsv = () => {
     const top10 = rankedVendors.slice(0, 10);
@@ -297,8 +299,8 @@ export default function RfpBuilderClient() {
         "Baseline",
         "https://learn.microsoft.com/en-us/office365/servicedescriptions/",
       ],
-      ...top10.map((v, idx) => [
-        hasSupportDecision(v) ? idx + 1 : "—",
+      ...top10.map(v => [
+        competitionRank(rankedVendors, v) ?? "—",
         shortTitle(v.comp),
         scoreLabel(v),
         v.full,
@@ -362,20 +364,15 @@ export default function RfpBuilderClient() {
       const poc = sf.ontologyId ? POC_CRITERIA_BY_ONTOLOGY[sf.ontologyId] : undefined;
       const e3Status = sf.basePlanSupport["m365-e3"] ?? "none";
       const e5Status = sf.basePlanSupport["m365-e5"] ?? "none";
-      const m365Pkg =
-        e3Status === "full"
-          ? "M365 E3 / E5"
-          : e5Status === "full"
-          ? sf.unlockedByAddons?.length
-            ? `M365 E5 (${isTr ? "veya eklenti" : "or add-on"}: ${sf.unlockedByAddons.join(", ")})`
-            : "M365 E5"
-          : isTr
-          ? "3. Parti / Özel Modül"
-          : "3rd-Party / Add-on";
+      const labels = isTr ? { full: "Tam", partial: "Kısmi", none: "Temel planda yok" }
+        : { full: "Full", partial: "Partial", none: "Outside base plan" };
+      const m365Pkg = [`E3 · ${labels[e3Status]} / E5 · ${labels[e5Status]}`,
+        sf.licenseReview?.[dataLocale], sf.licenseReview?.url, sf.separateSku?.[dataLocale],
+        sf.unlockedByAddons.join(", "), poc?.packageCheck[dataLocale]].filter(Boolean).join(" · ");
 
       return [
         sf.name[dataLocale],
-        poc ? poc.packageCheck[dataLocale] : m365Pkg,
+        m365Pkg,
         poc ? poc.scopeAxes[dataLocale] : sf.servicePlanCode || "—",
         poc
           ? poc.pocTest[dataLocale]
@@ -425,7 +422,8 @@ export default function RfpBuilderClient() {
         },
         {
           label: isTr ? "1. Sıra Aday" : "Top Ranked Vendor",
-          value: top10[0] && hasSupportDecision(top10[0]) ? `${shortTitle(top10[0].comp)} (${top10[0].score}%)` : "—",
+          value: rankedVendors.filter(v => competitionRank(rankedVendors, v) === 1)
+            .map(v => `${shortTitle(v.comp)} (${v.score}%)`).join(" · ") || "—",
         },
       ],
       tables: [
@@ -443,7 +441,7 @@ export default function RfpBuilderClient() {
             sf.name[dataLocale],
             sf.servicePlanCode ?? (sf.provenance === "third_party" ? "3rd-Party" : "—"),
             sf.basePlanSupport["m365-e3"] ?? "none",
-            sf.basePlanSupport["m365-e5"] ?? "none",
+            [sf.basePlanSupport["m365-e5"], sf.licenseReview?.[dataLocale], sf.licenseReview?.url].filter(Boolean).join(" · "),
           ]),
         },
         {
@@ -457,8 +455,8 @@ export default function RfpBuilderClient() {
             isTr ? "Doğrulanmadı" : "Unverified",
             ...statusHeaders,
           ],
-          rows: top10.map((v, idx) => [
-            hasSupportDecision(v) ? String(idx + 1) : "—",
+          rows: top10.map(v => [
+            String(competitionRank(rankedVendors, v) ?? "—"),
             shortTitle(v.comp),
             scoreLabel(v),
             String(v.full),
@@ -492,7 +490,7 @@ export default function RfpBuilderClient() {
             className="v3-pill"
             style={{ textDecoration: "none", fontWeight: 600 }}
           >
-            {isTr ? "İlk 3 Lideri VS'de Kıyasla →" : "Compare Top 3 in VS →"}
+            {isTr ? "Sıralanan ürünleri karşılaştır →" : "Compare ranked products →"}
           </Link>}
           {selectedFeatures.length > 0 && !compareVendors.length && (
             <small role="status">{isTr
@@ -713,6 +711,23 @@ export default function RfpBuilderClient() {
             </h2>
           </div>
 
+          {selectedFeatures.length > 0 && <details>
+            <summary>{isTr ? "E3, E5 ve ek lisans koşulları" : "E3, E5 and additional licensing"}</summary>
+            {selectedFeatures.map(sf => <p key={sf.id} style={{ overflowWrap: "anywhere" }}>
+              <strong>{sf.name[dataLocale]}</strong>{" · "}
+              {(["m365-e3", "m365-e5"] as const).map(plan => {
+                const level = sf.basePlanSupport[plan];
+                const label = isTr ? { full: "Tam", partial: "Kısmi", none: "Temel planda yok" } :
+                  { full: "Full", partial: "Partial", none: "Outside base plan" };
+                return <span key={plan}>{plan.slice(-2).toUpperCase()} {label[level] ?? "?"} · </span>;
+              })}
+              {sf.licenseReview?.[dataLocale] ?? (isTr ? "Katalog kaydı" : "Catalog entry")}{" "}
+              {sf.separateSku?.[dataLocale]} {sf.unlockedByAddons.join(", ")}{" "}
+              <a className="doc-link" href={sf.licenseReview?.url || sf.microsoftDocUrl} target="_blank" rel="noopener noreferrer">
+                Microsoft Learn {sf.licenseReview?.date} ↗
+              </a>
+            </p>)}
+          </details>}
           {/* M365 Baseline Reference Strip */}
           <div
             style={{
@@ -788,7 +803,7 @@ export default function RfpBuilderClient() {
                 ]}
               />
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                {rankedVendors.slice(0, 15).map((v, idx) => (
+                {rankedVendors.slice(0, 15).map(v => (
                 <div
                   key={v.comp.id}
                   style={{
@@ -805,7 +820,7 @@ export default function RfpBuilderClient() {
                   <div style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                     <div style={{ fontWeight: 700, fontSize: "0.88rem" }}>
                       <span style={{ color: "var(--ink-muted)", marginRight: "0.4rem" }}>
-                        {hasSupportDecision(v) ? `#${idx + 1}` : "—"}
+                        {hasSupportDecision(v) ? `#${competitionRank(rankedVendors, v)}` : "—"}
                       </span>
                       <Link
                         href={`/compare/${getComparisonSlug(v.comp)}`}
@@ -813,6 +828,9 @@ export default function RfpBuilderClient() {
                       >
                         {shortTitle(v.comp)}
                       </Link>
+                      <p><Link className="doc-link" href={`/planner?review=${encodeURIComponent(v.comp.id)}&tool=brief`}>
+                        {isTr ? "Kararı ve maliyeti incele →" : "Review decision and cost →"}
+                      </Link></p>
                     </div>
                     <div style={{ fontSize: "0.74rem", color: "var(--ink-secondary)", marginTop: "0.15rem" }}>
                       ✓ {v.full} {isTr ? "Tam" : "Full"} · ◐ {v.partial}{" "}
@@ -850,7 +868,7 @@ export default function RfpBuilderClient() {
                     </div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span className={`v9-comp-pct tier-${v.tier}`}>
+                    <span className={`v9-comp-pct tier-${v.unverified ? "restricted" : v.tier}`}>
                       {scoreLabel(v)}
                     </span>
                   </div>

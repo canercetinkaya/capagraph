@@ -2,6 +2,7 @@ import { Locale, SupportLevel } from "./catalog";
 import { ONTOLOGY_SUB_FEATURES } from "./subfeatures.generated";
 
 export interface SubFeatureItem {
+  licenseReview?: { tr: string; en: string; url: string; date: string };
   id: string;
   parentCapabilityId: string;
   name: { tr: string; en: string };
@@ -1224,8 +1225,72 @@ const REFERENCED_CURATED_IDS = new Set(
  * v5 full-capacity catalogue: every atomic ontology node (official-CSV-mapped)
  * plus curated decision items that have no 1:1 ontology node. No truncation.
  */
+// Plan entitlement and scope of a compound procurement criterion are distinct.
+const licenseDocs = {
+  endpoint: "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description",
+  isolation: "https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-plan-1",
+  mail: "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-advanced-threat-protection-service-description",
+  purview: "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+  backup: "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-pricing",
+  server: "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+  service: "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+};
+
+function reviewedPlan(sf: SubFeatureItem): SubFeatureItem {
+  const id = sf.ontologyId ?? "";
+  const leaf = id.split(".").pop();
+  function note(key: keyof typeof licenseDocs, tr: string, en: string, limit = false): SubFeatureItem {
+    const basePlanSupport = { ...sf.basePlanSupport };
+    if (limit) {
+      for (const plan of ["m365-e3", "m365-e5"]) {
+        if (basePlanSupport[plan] === "full") basePlanSupport[plan] = "partial";
+      }
+    }
+    return { ...sf, basePlanSupport, unlockedByAddons: limit ? [] : sf.unlockedByAddons,
+      licenseReview: { tr, en, url: licenseDocs[key], date: "2026-12-15" } };
+  }
+  switch (leaf) {
+    case "ngav_malware_prevention":
+      return note("endpoint", "E3, Endpoint P1 içerir. E5, P2 içerir.", "E3 includes Endpoint P1. E5 includes P2.");
+    case "device_network_isolation":
+      return note("isolation", "P1 ve P2 cihaz yalıtımı sunar. İşletim sistemini kontrol edin.", "P1 and P2 include isolation. Check the operating system.");
+    case "behavioral_edr_timeline":
+      return note("endpoint", "EDR için E5, Defender Suite veya Endpoint P2 gerekir. Altı aylık geçmişi ayrıca doğrulayın.", "EDR requires E5, Defender Suite or Endpoint P2. Verify six months of history separately.", true);
+    case "server_edr":
+      return note("server", "E3 ve E5 kullanıcı lisansları sunucu lisansının yerini tutmaz.", "Server licensing is separate from E3 and E5 user rights.", true);
+    case "managed_mdr_overwatch":
+      return note("service", "Defender Experts MDR hizmetini ve ön koşullarını ayrıca doğrulayın.", "Verify the separate Defender Experts MDR service and prerequisites.", true);
+    case "realtime_cve_inventory":
+      return note("endpoint", "P2 temel zafiyet yönetimi içerir. Gerçek zamanlı envanteri varsaymayın.", "P2 includes core vulnerability management. Verify inventory latency separately.", true);
+    case "attachment_sandbox_detonation":
+    case "time_of_click_url_protection":
+    case "qr_code_quishing_detection":
+      return note("mail", "Office 365 için Defender P1, 1 Temmuz 2026 itibarıyla E3’e dahil. E5, P2 içerir. Dosya kapsamını ayrıca sınayın.", "E3 includes Defender for Office 365 P1 from July 1, 2026. E5 includes P2. Test file coverage separately.");
+    case "bec_behavioral_impersonation":
+      return note("mail", "E3 ve E5 kimlik avı koruması içerir. Kişisel yazım tarzı analizi doğrulanmadı.", "E3 and E5 include anti-phishing. Personal writing-style analysis is unconfirmed.", true);
+    case "dmarc_dkim_enforcement":
+      return note("mail", "Her iki planda da DMARC rapor kapsamını ayrıca doğrulayın.", "Verify DMARC reporting separately for both plans.", true);
+    case "automated_email_remediation":
+      return note("mail", "Otomatik inceleme için Office 365 için Defender P2 gerekir. E5’e dahildir, E3 tek başına yetmez.", "AIR requires Defender for Office 365 P2, included with E5. E3 alone is insufficient.");
+    case "email_dlp":
+    case "manual_sensitivity_labels":
+      return note("purview", "E3 ve E5 temel kapsamı içerir. Uç nokta hakları ayrıdır.", "E3 and E5 cover the baseline. Endpoint rights are separate.");
+    case "exact_data_match_edm":
+    case "genai_browser_prompt_dlp":
+    case "multicloud_dspm_discovery":
+      return note("purview", "Purview paketini, veri kaynağını ve kullandıkça öde koşullarını doğrulayın.", "Verify the Purview entitlement, data source and metering terms.");
+  }
+  if (id.startsWith("data_security.endpoint_dlp.")) return note("purview",
+    "Endpoint DLP için E5 veya uygun Purview lisansını ve platform desteğini doğrulayın.",
+    "Verify E5 or applicable Purview licensing for Endpoint DLP and platform support.");
+  if (id.startsWith("backup_archiving_ediscovery.immutable_saas_backup.")) return note("backup",
+    "Microsoft 365 Backup ayrı tüketim ücretine tabidir. Bu bilgi işlev eşdeğerliğini doğrulamaz.",
+    "Microsoft 365 Backup is metered separately. Billing does not establish feature parity.");
+  return sf;
+}
+
 export const ALL_SUB_FEATURES: SubFeatureItem[] = [
-  ...ONTOLOGY_SUB_FEATURES,
+  ...ONTOLOGY_SUB_FEATURES.map(reviewedPlan),
   ...SUB_FEATURES.filter((s) => !REFERENCED_CURATED_IDS.has(s.id)).map((s) => ({
     ...s,
     subcategory: CURATED_SUBCATEGORY,

@@ -181,12 +181,19 @@ export default function PartnerPortfolioAndGraphView({
     setNewClientName("");
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 2500);
-    try {
-      window.localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    if (window.confirm(locale === "tr"
+      ? "Müşteri adları ve tahmini maliyetlerle portföyü bu tarayıcıda kalıcı olarak saklamak istiyor musunuz? İptal ederseniz yeni kayıt yalnızca açık sayfada kalır."
+      : "Persist the portfolio including client names and estimated costs in this browser? Cancel to keep the new entry in this page only.")) {
+      try {
+        window.localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        window.alert(locale === "tr" ? "Portföy yalnızca açık sayfada tutuluyor." : "Portfolio is available in this page only.");
+      }
+    }
   }
 
   function exportPortfolioJson() {
+    if (!window.confirm(locale === "tr" ? "Müşteri ve maliyet bilgilerini içeren JSON dosyası indirilsin mi?" : "Download JSON including client and cost data?")) return;
     const blob = new Blob([JSON.stringify(portfolio, null, 2)], {
       type: "application/json",
     });

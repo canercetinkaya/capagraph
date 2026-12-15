@@ -251,7 +251,10 @@ export default function VersusStudioClient() {
 
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      const share = new URL("/vs", window.location.origin);
+      selectedProducts.forEach((product, i) => share.searchParams.set(["a", "b", "c"][i], product.id));
+      share.searchParams.set("m365", m365Plan);
+      await navigator.clipboard.writeText(share.href);
       setCopied(true);
       showToast(
         isTr

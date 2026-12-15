@@ -76,6 +76,10 @@ test("shortlists retain products and resolve only applicable templates", () => {
 test("EDR and email starter criteria have scoped reviews and reproducible scores", () => {
   const builder = fs.readFileSync(new URL("../../src/components/RfpBuilderClient.tsx", import.meta.url), "utf8");
   for (const [product, template, score, pending] of [
+    ["crowdstrike-falcon", "rfp-edr", 75, 0],
+    ["sentinelone-singularity", "rfp-edr", 75, 0],
+    ["proofpoint-core-email", "rfp-email", 67, 0],
+    ["mimecast-email-sec", "rfp-email", 67, 0],
     ["elastic-security-xdr", "rfp-edr", 42, 3],
     ["fortinet-fortimail", "rfp-email", 67, 0],
     ["sophos-email-security", "rfp-email", 75, 0],
@@ -98,11 +102,39 @@ test("EDR and email starter criteria have scoped reviews and reproducible scores
 
 test("pending evidence cannot earn a rank or fill an automatic PoC slot", () => {
   const pending = { comp: "unknown", total: 6, unverified: 6 };
-  const reviewed = { comp: "reviewed", total: 6, unverified: 5 };
+  const reviewed = { comp: "reviewed", total: 6, unverified: 0 };
+  for (let unverified = 1; unverified <= 6; unverified++) {
+    assert.equal(hasSupportDecision({ total: 6, unverified }), false);
+    assert.deepEqual(pocCandidates([{ ...reviewed, unverified }], null), []);
+  }
   assert.equal(hasSupportDecision(pending), false);
   assert.equal(hasSupportDecision(reviewed), true);
   assert.deepEqual(pocCandidates([pending], null), []);
   assert.deepEqual(pocCandidates([reviewed, pending], null), ["reviewed"]);
   assert.deepEqual(pocCandidates([reviewed, pending], ["unknown"]), ["unknown"]);
   assert.deepEqual(pocCandidates([reviewed], []), []);
+});
+
+test("starter templates retain plan scope, licensing dates and Microsoft references", () => {
+  const { ALL_SUB_FEATURES } = load("../../src/data/subfeatures.ts");
+  const { ENDPOINT_DLP_POC_ONTOLOGY_IDS } = load("../../src/data/poc-criteria.ts");
+  const builder = fs.readFileSync(new URL("../../src/components/RfpBuilderClient.tsx", import.meta.url), "utf8");
+  const ids = [...builder.matchAll(/"([a-z_]+\.[a-z_]+\.[a-z_]+)"/g)].map(m => m[1]);
+  for (const id of [...ids, ...ENDPOINT_DLP_POC_ONTOLOGY_IDS]) {
+    const row = ALL_SUB_FEATURES.find(sf => sf.ontologyId === id);
+    assert.match(row.licenseReview.url, /^https:\/\/learn\.microsoft\.com\//);
+    assert.ok(row.licenseReview.tr && row.licenseReview.en && row.licenseReview.date);
+  }
+  const plans = key => ALL_SUB_FEATURES.find(sf => sf.ontologyId?.endsWith("." + key)).basePlanSupport;
+  assert.equal(plans("attachment_sandbox_detonation")["m365-e3"], "full");
+  assert.equal(plans("automated_email_remediation")["m365-e3"], "none");
+  assert.equal(plans("automated_email_remediation")["m365-e5"], "full");
+  assert.equal(plans("behavioral_edr_timeline")["m365-e5"], "partial");
+  assert.equal(plans("bec_behavioral_impersonation")["m365-e3"], "partial");
+});
+
+test("ties share a rank and incomplete results cannot displace complete ones", () => {
+  const { competitionRank } = load("../../src/lib/decision-flow.ts");
+  const rows = [75, 75, 67, 83].map((score, i) => ({ score, total: 6, unverified: i === 3 ? 1 : 0 }));
+  assert.deepEqual(rows.map(row => competitionRank(rows, row)), [1, 1, 3, null]);
 });

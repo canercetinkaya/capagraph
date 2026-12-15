@@ -1807,6 +1807,32 @@
     },
     {
       "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "CrowdStrike · Falcon Insight XDR / process tree",
+        "tr": "CrowdStrike · Falcon Insight XDR / process tree"
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/falcon-insight-xdr-walkthrough/",
+        "locator": "Falcon Insight XDR / process tree",
+        "note": {
+          "en": "The process tree is documented. Verify six months of searchable history separately.",
+          "tr": "Süreç ağacı belgeli. Altı aylık aranabilir geçmişi ayrıca doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+        "locator": "Timeline tab",
+        "note": {
+          "en": "The device timeline shows events and alerts. Its existence alone does not establish six months of retention.",
+          "tr": "Cihaz zaman çizelgesi olay ve uyarıları gösterir. Bu görünüm tek başına altı aylık saklama süresini doğrulamaz."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr",
       "decision": "unverified_after_review",
       "reviewedOn": "2026-12-09",
@@ -1914,6 +1940,32 @@
     },
     {
       "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "CrowdStrike · Falcon Complete MDR",
+        "tr": "CrowdStrike · Falcon Complete MDR"
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/services/falcon-complete-mdr/",
+        "locator": "Falcon Complete MDR",
+        "note": {
+          "en": "Continuous managed response requires the named MDR service. Do not infer inclusion in a base endpoint license.",
+          "tr": "7/24 yönetilen müdahale için belirtilen MDR hizmeti gerekir. Temel uç nokta lisansında dahil olduğu varsayılmamalı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "en": "Defender Experts MDR has separate service prerequisites. Verify enrollment and the licensed products in scope.",
+          "tr": "Defender Experts MDR için ayrı hizmet ön koşulları var. Hizmet kaydını ve kapsamdaki lisanslı ürünleri doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.edr_xdr_hunting.mobile_threat_defense",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -1996,6 +2048,32 @@
     },
     {
       "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "CrowdStrike · Falcon Cloud Security / workload protection",
+        "tr": "CrowdStrike · Falcon Cloud Security / workload protection"
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/wp-content/uploads/2024/11/Falcon-Cloud-Security-datasheet.pdf",
+        "locator": "Falcon Cloud Security / workload protection",
+        "note": {
+          "en": "Windows and Linux workloads are listed. Verify server EDR rights under the quoted edition.",
+          "tr": "Windows ve Linux iş yükleri listeleniyor. Teklifteki sürümün sunucu EDR haklarını doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Server licensing",
+        "note": {
+          "en": "Microsoft requires server licensing. Check server entitlements separately from user licenses.",
+          "tr": "Microsoft sunucu lisansı gerektirir. Sunucu haklarını kullanıcı lisanslarından ayrı kontrol edin."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
       "featureId": "endpoint_security.epp_prevention.firmware_bios_kernel_integrity",
       "decision": "unverified_after_review",
       "reviewedOn": "2026-12-09",
@@ -2021,6 +2099,58 @@
         "note": {
           "en": "Microsoft documents a UEFI firmware scanner in Defender for Endpoint. This documents firmware scanning, not every BIOS or kernel integrity control.",
           "tr": "Microsoft, Defender for Endpoint’te UEFI donanım yazılımı tarayıcısını belgeler. Bu, donanım yazılımı taramasını doğrular; tüm BIOS veya çekirdek bütünlüğü kontrollerini değil."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.epp_prevention.ngav_malware_prevention",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "CrowdStrike · Falcon Prevent / IOA",
+        "tr": "CrowdStrike · Falcon Prevent / IOA"
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/wp-content/uploads/2024/09/crowdstrike-falcon-prevent-data-sheet.pdf",
+        "locator": "Falcon Prevent / IOA",
+        "note": {
+          "en": "Prevention includes file quarantine and behavioral blocking with configured indicators.",
+          "tr": "Önleme, dosya karantinasını ve yapılandırılmış göstergelerle davranış engellemeyi içerir."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection",
+        "locator": "Next-generation protection",
+        "note": {
+          "en": "Defender Antivirus uses behavioral analysis and heuristics alongside other protection methods.",
+          "tr": "Defender Antivirus diğer koruma yöntemlerinin yanında davranış analizi ve sezgisel yöntemler kullanır."
+        }
+      }
+    },
+    {
+      "productId": "crowdstrike-falcon",
+      "featureId": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "CrowdStrike · Falcon Exposure Management / Real-Time Correlation",
+        "tr": "CrowdStrike · Falcon Exposure Management / Real-Time Correlation"
+      },
+      "vendor": {
+        "url": "https://www.crowdstrike.com/en-us/blog/built-for-scale-powered-by-ai-innovation-driving-falcon-exposure-management/",
+        "locator": "Falcon Exposure Management / Real-Time Correlation",
+        "note": {
+          "en": "Live asset correlation is documented. Confirm per-application refresh latency and CVE scoring in the offer.",
+          "tr": "Canlı varlık eşleştirmesi belgeli. Uygulama bazında yenileme gecikmesini ve CVE puanlamasını teklifte doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory",
+        "locator": "Software inventory",
+        "note": {
+          "en": "Microsoft documents inventory updates every three to four hours. Measure actual refresh latency against the requirement.",
+          "tr": "Microsoft, envanterin üç ila dört saatte bir güncellendiğini belirtiyor. Gerçek güncelleme gecikmesini gereksinimle karşılaştırın."
         }
       }
     },
@@ -3423,6 +3553,136 @@
     },
     {
       "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.email_secops_training.automated_email_remediation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Mimecast · 2.7 Automated Response and Remediation",
+        "tr": "Mimecast · 2.7 Automated Response and Remediation"
+      },
+      "vendor": {
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+        "locator": "2.7 Automated Response and Remediation",
+        "note": {
+          "en": "Delayed detections can trigger inbox removal. Automated cluster investigation is unconfirmed.",
+          "tr": "Geç tespit edilen ileti posta kutusundan kaldırılabilir. Otomatik küme incelemesi doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/air-about",
+        "locator": "Automated investigation and response",
+        "note": {
+          "en": "Defender for Office 365 Plan 2 investigations can propose remediation actions that need approval.",
+          "tr": "Defender for Office 365 Plan 2 incelemeleri onay gerektiren düzeltme işlemleri önerebilir."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Mimecast · DMARC Analyzer / Advanced reporting",
+        "tr": "Mimecast · DMARC Analyzer / Advanced reporting"
+      },
+      "vendor": {
+        "url": "https://www.mimecast.com/products/dmarc-analyzer/",
+        "locator": "DMARC Analyzer / Advanced reporting",
+        "note": {
+          "en": "The reporting product is documented. Verify gateway enforcement and entitlement separately.",
+          "tr": "Raporlama ürünü belgeli. Ağ geçidi yaptırımını ve kullanım hakkını ayrıca doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about",
+        "locator": "How SPF, DKIM and DMARC work together",
+        "note": {
+          "en": "Microsoft describes identity alignment and policy evaluation. Verify reporting separately.",
+          "tr": "Microsoft kimlik hizalamasını ve ilke değerlendirmesini açıklıyor. Raporlamayı ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Mimecast · Attachment sandboxing",
+        "tr": "Mimecast · Attachment sandboxing"
+      },
+      "vendor": {
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+        "locator": "Attachment sandboxing",
+        "note": {
+          "en": "Suspicious attachments run in isolation. Confirm supported file types.",
+          "tr": "Şüpheli ekler yalıtılmış ortamda çalıştırılır. Desteklenen dosya türlerini doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-about",
+        "locator": "How Safe Attachments works",
+        "note": {
+          "en": "Safe Attachments analyzes files in a virtual environment according to policy.",
+          "tr": "Safe Attachments dosyaları ilkeye göre sanal ortamda inceler."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Mimecast · Anti-impersonation",
+        "tr": "Mimecast · Anti-impersonation"
+      },
+      "vendor": {
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+        "locator": "Anti-impersonation",
+        "note": {
+          "en": "Language patterns and unusual communication are analyzed. Personal writing profiles remain unconfirmed.",
+          "tr": "Dil kalıpları ve olağandışı iletişim incelenir. Kişiye özgü yazım profili doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+        "locator": "Mailbox intelligence and impersonation protection",
+        "note": {
+          "en": "Mailbox intelligence and user or domain protection do not by themselves demonstrate writing-style analysis.",
+          "tr": "Posta kutusu zekâsı ile kullanıcı ve alan adı koruması tek başına yazım tarzı analizini kanıtlamaz."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
+      "featureId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Mimecast · URL Protection / QR codes",
+        "tr": "Mimecast · URL Protection / QR codes"
+      },
+      "vendor": {
+        "url": "https://mimecastsupport.zendesk.com/hc/en-us/articles/56326186701331-Mimecast-Email-Collaboration-Threat-Protection-Service-Description",
+        "locator": "URL Protection / QR codes",
+        "note": {
+          "en": "The service inspects codes in messages and images. Check coverage of embedded documents separately.",
+          "tr": "İleti ve görsellerdeki kodlar incelenir. Gömülü belge kapsamını ayrıca kontrol edin."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new",
+        "locator": "December 2023 — QR code phishing protection",
+        "note": {
+          "en": "The announcement covers QR codes in the message body. Validate attachment formats separately.",
+          "tr": "Duyuru ileti gövdesindeki QR kodlarını kapsıyor. Ek biçimlerini ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "mimecast-email-sec",
       "featureId": "email_collab_security.inbound_phish_malware.time_of_click_url_protection",
       "decision": "partial",
       "reviewedOn": "2026-12-09",
@@ -3735,6 +3995,136 @@
         "note": {
           "tr": "Defender Vulnerability Management yazılım envanterini belgeliyor. Aynı tarama sıklığı veya platform kapsamı varsayılmadı.",
           "en": "Defender Vulnerability Management documents software inventory; equivalent refresh frequency or platform coverage is not assumed."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.email_secops_training.automated_email_remediation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Proofpoint · Threat Response Auto-Pull",
+        "tr": "Proofpoint · Threat Response Auto-Pull"
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/uk/products/email-protection/threat-response-auto-pull",
+        "locator": "Threat Response Auto-Pull",
+        "note": {
+          "en": "TRAP tracks forwarded copies and retracts messages. Confirm the module and automated incident grouping.",
+          "tr": "TRAP iletilen kopyaları izler ve geri çeker. Modülü ve otomatik olay gruplamasını doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/air-about",
+        "locator": "Automated investigation and response",
+        "note": {
+          "en": "Defender for Office 365 Plan 2 investigations can propose remediation actions that need approval.",
+          "tr": "Defender for Office 365 Plan 2 incelemeleri onay gerektiren düzeltme işlemleri önerebilir."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Proofpoint · Email Fraud Defense / DMARC",
+        "tr": "Proofpoint · Email Fraud Defense / DMARC"
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/sites/default/files/data-sheets/pfpt-uk-ds-efd360.pdf",
+        "locator": "Email Fraud Defense / DMARC",
+        "note": {
+          "en": "DMARC handling is documented for Email Fraud Defense. Verify reporting and enforcement in the contracted package.",
+          "tr": "DMARC işlemleri Email Fraud Defense için belgeli. Sözleşmedeki pakette raporlama ve yaptırımı doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about",
+        "locator": "How SPF, DKIM and DMARC work together",
+        "note": {
+          "en": "Microsoft describes identity alignment and policy evaluation. Verify reporting separately.",
+          "tr": "Microsoft kimlik hizalamasını ve ilke değerlendirmesini açıklıyor. Raporlamayı ayrıca doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Proofpoint · TAP Attachment Defense",
+        "tr": "Proofpoint · TAP Attachment Defense"
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/sites/default/files/pfpt-us-ds-targeted-attack-protection-180504.pdf",
+        "locator": "TAP Attachment Defense",
+        "note": {
+          "en": "Sandbox analysis covers suspicious attachments. Confirm TAP in the offer.",
+          "tr": "Şüpheli ekler yalıtılmış ortamda incelenir. Teklifte TAP kapsamını doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-about",
+        "locator": "How Safe Attachments works",
+        "note": {
+          "en": "Safe Attachments analyzes files in a virtual environment according to policy.",
+          "tr": "Safe Attachments dosyaları ilkeye göre sanal ortamda inceler."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Proofpoint · Core Email Protection / BEC",
+        "tr": "Proofpoint · Core Email Protection / BEC"
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/us/products/email-protection",
+        "locator": "Core Email Protection / BEC",
+        "note": {
+          "en": "Behavior models detect impersonation. Individual writing profiles remain unconfirmed.",
+          "tr": "Davranış modelleri taklit girişimlerini saptar. Kişisel yazım profili doğrulanmadı."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-policies-about",
+        "locator": "Mailbox intelligence and impersonation protection",
+        "note": {
+          "en": "Mailbox intelligence and user or domain protection do not by themselves demonstrate writing-style analysis.",
+          "tr": "Posta kutusu zekâsı ile kullanıcı ve alan adı koruması tek başına yazım tarzı analizini kanıtlamaz."
+        }
+      }
+    },
+    {
+      "productId": "proofpoint-core-email",
+      "featureId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "Proofpoint · QR code detection / pre-delivery",
+        "tr": "Proofpoint · QR code detection / pre-delivery"
+      },
+      "vendor": {
+        "url": "https://www.proofpoint.com/us/blog/email-and-cloud-threats/malicious-qr-code-detection-takes-giant-leap-forward",
+        "locator": "QR code detection / pre-delivery",
+        "note": {
+          "en": "The service inspects QR threats before delivery. Validate the required image formats.",
+          "tr": "Teslimden önce QR tehditleri denetlenir. Gereken görsel biçimlerini ayrıca sınayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365-whats-new",
+        "locator": "December 2023 — QR code phishing protection",
+        "note": {
+          "en": "The announcement covers QR codes in the message body. Validate attachment formats separately.",
+          "tr": "Duyuru ileti gövdesindeki QR kodlarını kapsıyor. Ek biçimlerini ayrıca doğrulayın."
         }
       }
     },
@@ -4076,6 +4466,136 @@
         "reason": {
           "tr": "Microsoft’un geçmiş eğitim içeriği aldatmayı anlatıyor; güncel paket ve iki senaryonun kapsamı bu karşılaştırmada doğrulanmadı.",
           "en": "Older Microsoft training covers deception; current entitlements and both scenarios are not verified in this comparison."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.device_network_isolation",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "SentinelOne · Device network isolation",
+        "tr": "SentinelOne · Device network isolation"
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/faq/",
+        "locator": "Device network isolation",
+        "note": {
+          "en": "Manual or automatic isolation retains management connectivity. Confirm target platform support.",
+          "tr": "Elle veya otomatik yalıtım yönetim bağlantısını korur. Hedef platform desteğini doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+        "locator": "Isolate devices from the network",
+        "note": {
+          "en": "Defender documents device isolation with continued service connectivity. Check operating system support for the intended mode.",
+          "tr": "Defender, hizmet bağlantısını koruyan cihaz yalıtımını belgeliyor. Seçilen modun işletim sistemi desteğini kontrol edin."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "SentinelOne · Wayfinder MDR",
+        "tr": "SentinelOne · Wayfinder MDR"
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/platform/endpoint-protection-platform/",
+        "locator": "Wayfinder MDR",
+        "note": {
+          "en": "The platform lists round-the-clock managed coverage via Wayfinder MDR. Confirm the service in the contract.",
+          "tr": "Platform 7/24 yönetilen kapsamı Wayfinder MDR ile sunuyor. Hizmeti sözleşmede doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/defender-experts/defender-experts-mdr-prerequisites",
+        "locator": "Licensing and service onboarding prerequisites",
+        "note": {
+          "en": "Defender Experts MDR has separate service prerequisites. Verify enrollment and the licensed products in scope.",
+          "tr": "Defender Experts MDR için ayrı hizmet ön koşulları var. Hizmet kaydını ve kapsamdaki lisanslı ürünleri doğrulayın."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.edr_xdr_hunting.server_edr",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "SentinelOne · Linux agent / servers",
+        "tr": "SentinelOne · Linux agent / servers"
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/faq/",
+        "locator": "Linux agent / servers",
+        "note": {
+          "en": "Linux server support is documented. Verify both server fleets and their EDR licensing.",
+          "tr": "Linux sunucu desteği belgeli. Her iki sunucu grubunu ve EDR lisanslarını doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server",
+        "locator": "Server licensing",
+        "note": {
+          "en": "Microsoft requires server licensing. Check server entitlements separately from user licenses.",
+          "tr": "Microsoft sunucu lisansı gerektirir. Sunucu haklarını kullanıcı lisanslarından ayrı kontrol edin."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.epp_prevention.ngav_malware_prevention",
+      "decision": "documented",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "SentinelOne · Behavioral AI",
+        "tr": "SentinelOne · Behavioral AI"
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/faq/",
+        "locator": "Behavioral AI",
+        "note": {
+          "en": "Behavioral detection and automated mitigation cover malicious execution. Verify the prevention policy.",
+          "tr": "Davranış analizi ve otomatik müdahale kötü amaçlı çalıştırmayı kapsar. Önleme ilkesini doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-endpoint/next-generation-protection",
+        "locator": "Next-generation protection",
+        "note": {
+          "en": "Defender Antivirus uses behavioral analysis and heuristics alongside other protection methods.",
+          "tr": "Defender Antivirus diğer koruma yöntemlerinin yanında davranış analizi ve sezgisel yöntemler kullanır."
+        }
+      }
+    },
+    {
+      "productId": "sentinelone-singularity",
+      "featureId": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
+      "decision": "partial",
+      "reviewedOn": "2026-12-15",
+      "scope": {
+        "en": "SentinelOne · Singularity Vulnerability Management / CVE",
+        "tr": "SentinelOne · Singularity Vulnerability Management / CVE"
+      },
+      "vendor": {
+        "url": "https://www.sentinelone.com/platform/singularity-vulnerability-management/",
+        "locator": "Singularity Vulnerability Management / CVE",
+        "note": {
+          "en": "CVE prioritization is documented. Confirm real-time software inventory latency on managed devices.",
+          "tr": "CVE önceliklendirmesi belgeli. Yönetilen cihazlarda yazılım envanterinin güncelleme gecikmesini doğrulayın."
+        }
+      },
+      "microsoft": {
+        "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory",
+        "locator": "Software inventory",
+        "note": {
+          "en": "Microsoft documents inventory updates every three to four hours. Measure actual refresh latency against the requirement.",
+          "tr": "Microsoft, envanterin üç ila dört saatte bir güncellendiğini belirtiyor. Gerçek güncelleme gecikmesini gereksinimle karşılaştırın."
         }
       }
     },

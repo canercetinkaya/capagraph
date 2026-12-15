@@ -22,7 +22,7 @@ export function matchScore(full: number, partial: number, total: number) {
 
 // Unknowns remain available for manual investigation, but never get a rank.
 export function hasSupportDecision(row: { total: number; unverified: number }) {
-  return row.total > row.unverified;
+  return row.total > 0 && row.unverified === 0;
 }
 
 export function pocCandidates<T>(
@@ -30,4 +30,11 @@ export function pocCandidates<T>(
   explicit: T[] | null,
 ) {
   return explicit ?? rows.filter(hasSupportDecision).slice(0, 2).map(row => row.comp);
+}
+
+type ScoreRow = { total: number; unverified: number; score: number };
+
+export function competitionRank(rows: ScoreRow[], row: ScoreRow) {
+  if (!hasSupportDecision(row)) return null;
+  return 1 + rows.filter(other => hasSupportDecision(other) && other.score > row.score).length;
 }
