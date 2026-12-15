@@ -94,13 +94,86 @@ _CIRCUIT_OPEN_UNTIL: dict[str, float] = {}
 _ROUTER_TELEMETRY: dict[str, dict[str, int]] = {}
 
 
-def _record_telemetry(slot: str, outcome: str) -> None:
-    bucket = _ROUTER_TELEMETRY.setdefault(slot, {"success": 0, "http_429": 0, "http_503": 0, "other_error": 0})
+def _record_telemetry(slot: str, outcome: str, *, prompt_tokens: int = 0, completion_tokens: int = 0) -> None:
+    bucket = _ROUTER_TELEMETRY.setdefault(
+        slot,
+        {"success": 0, "http_429": 0, "http_503": 0, "timeout": 0, "other_error": 0, "prompt_tokens": 0, "completion_tokens": 0},
+    )
     bucket[outcome] = bucket.get(outcome, 0) + 1
+    if prompt_tokens:
+        bucket["prompt_tokens"] += int(prompt_tokens)
+    if completion_tokens:
+        bucket["completion_tokens"] += int(completion_tokens)
 
 
 def get_router_telemetry() -> dict[str, dict[str, int]]:
     return {k: dict(v) for k, v in _ROUTER_TELEMETRY.items()}
+
+
+def provider_family(provider_name: str | None) -> str:
+    if not provider_name:
+        return "unknown"
+    low = provider_name.lower()
+    if low.startswith("google_") or low.startswith("gemini") or low.startswith("gemma"):
+        return "google"
+    if low.startswith("groq_"):
+        return "groq"
+    if low.startswith("openrouter_"):
+        return "openrouter"
+    if low.startswith("anthropic"):
+        return "anthropic"
+    if low.startswith("openai") or low.startswith("azure_openai"):
+        return "openai"
+    if low.startswith("xai"):
+        return "xai"
+    return low
+
+
+def flush_router_telemetry(output_path: str | None = None, step_summary_path: str | None = None) -> dict[str, Any]:
+    """Persist daily provider telemetry JSON and optionally append a Markdown table to GITHUB_STEP_SUMMARY."""
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    snapshot = get_router_telemetry()
+    out_file = Path(output_path) if output_path else Path(__file__).resolve().parents[2] / "db" / "router_daily_telemetry.json"
+    existing: dict[str, Any] = {}
+    if out_file.exists():
+        try:
+            existing = json.loads(out_file.read_text(encoding="utf-8"))
+        except Exception:
+            existing = {}
+    days = existing.setdefault("days", {})
+    day_bucket = days.setdefault(day, {})
+    for slot, stats in snapshot.items():
+        cur = day_bucket.setdefault(
+            slot,
+            {"success": 0, "http_429": 0, "http_503": 0, "timeout": 0, "other_error": 0, "prompt_tokens": 0, "completion_tokens": 0},
+        )
+        for k, v in stats.items():
+            cur[k] = cur.get(k, 0) + int(v)
+    existing["updatedAt"] = datetime.now(timezone.utc).isoformat()
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    summary_target = step_summary_path or os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_target and snapshot:
+        lines = [
+            "### Capagraph Hybrid LLM Router Telemetry",
+            "| Slot | Success | 429 | 503 | Timeout | Other | Prompt Tokens | Completion Tokens |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for slot, st in sorted(snapshot.items()):
+            lines.append(
+                f"| `{slot}` | {st['success']} | {st['http_429']} | {st['http_503']} | "
+                f"{st['timeout']} | {st['other_error']} | {st['prompt_tokens']} | {st['completion_tokens']} |"
+            )
+        try:
+            with open(summary_target, "a", encoding="utf-8") as sf:
+                sf.write("\n".join(lines) + "\n\n")
+        except Exception:
+            pass
+    return existing
 
 
 def _is_circuit_open(slot: str) -> bool:
@@ -133,13 +206,14 @@ def _is_valid_https_endpoint(raw_url: str) -> bool:
 
 def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int = 45, *,
                         budget: RuntimeBudget | None = None,
-                        role: str = "extractor") -> tuple[dict[str, Any] | None, str]:
+                        role: str = "extractor",
+                        exclude_family: str | None = None) -> tuple[dict[str, Any] | None, str]:
     """
     Calls the active structured LLM with temperature=0.0 and strict JSON output.
     - role="extractor": Hybrid Gemini (3.1 Flash Lite / 2.5 Flash Lite / Gemma 4 / 3 Flash) -> Groq -> OpenRouter
     - role="critic": Independent cross-family preference: Groq (GPT-OSS) -> OpenRouter -> Hybrid Gemini
-    - Model x Key Circuit Breaker skips 429 (180s) and 503 (60s) slots immediately without blocking sleeps.
-    - Paid providers (OpenAI/Anthropic/xAI) are disabled by default unless ENABLE_PAID_PROVIDERS=1.
+    - exclude_family: enforces cross-family independence (e.g., exclude_family="google" when Gemini extracted).
+    - DISABLE_PAID_PROVIDERS=1 blocks ALL paid providers (Anthropic, OpenAI, xAI, Azure OpenAI, including PRIMARY overrides).
     Returns (parsed_json_dict_or_None, provider_used).
     """
     global _GEMINI_KEY_CURSOR
@@ -262,27 +336,30 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
             _log_provider_error(f"xai_grok({xai_model})", exc, include_body=budget is None)
         return None
 
-    if os.getenv("ANTHROPIC_PRIMARY") == "1":
+    paid_allowed = os.getenv("DISABLE_PAID_PROVIDERS") != "1"
+    if paid_allowed and os.getenv("ANTHROPIC_PRIMARY") == "1" and exclude_family != "anthropic":
         ant_res = _try_anthropic_claude()
         if ant_res is not None:
             return ant_res
 
-    if os.getenv("OPENAI_PRIMARY") == "1":
+    if paid_allowed and os.getenv("OPENAI_PRIMARY") == "1" and exclude_family != "openai":
         oai_res = _try_openai_direct()
         if oai_res is not None:
             return oai_res
 
-    if os.getenv("XAI_PRIMARY") == "1":
+    if paid_allowed and os.getenv("XAI_PRIMARY") == "1" and exclude_family != "xai":
         xai_res = _try_xai_grok()
         if xai_res is not None:
             return xai_res
 
-    # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured)
+    # 1. Azure OpenAI / Microsoft Foundry (when explicitly configured and paid providers allowed)
     az_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip().rstrip("/")
     az_key = os.getenv("AZURE_OPENAI_API_KEY", "").strip()
     az_deploy = os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini").strip()
     if (
-        az_endpoint
+        paid_allowed
+        and exclude_family != "openai"
+        and az_endpoint
         and az_key
         and _is_valid_https_endpoint(az_endpoint)
         and _SAFE_MODEL_SLUG_RE.match(az_deploy)
@@ -506,28 +583,29 @@ def call_structured_llm(system_prompt: str, user_prompt: str, timeout_sec: int =
         return None
 
     # Role-based routing: Critic prefers independent cross-family providers (Groq -> OpenRouter -> Gemini)
-    if role == "critic":
-        for fn in (_try_groq, _try_openrouter, _try_gemini):
-            res = fn()
-            if res is not None:
-                return res
-    else:
-        for fn in (_try_gemini, _try_groq, _try_openrouter):
-            res = fn()
-            if res is not None:
-                return res
+    free_chain = (
+        (("groq", _try_groq), ("openrouter", _try_openrouter), ("google", _try_gemini))
+        if role == "critic"
+        else (("google", _try_gemini), ("groq", _try_groq), ("openrouter", _try_openrouter))
+    )
+    for fam, fn in free_chain:
+        if exclude_family and fam == exclude_family:
+            continue
+        res = fn()
+        if res is not None:
+            return res
 
     # Paid providers can be explicitly disabled in zero-cost autonomous workflows via DISABLE_PAID_PROVIDERS=1
-    if os.getenv("DISABLE_PAID_PROVIDERS") != "1":
-        if os.getenv("ANTHROPIC_PRIMARY") != "1":
+    if paid_allowed:
+        if os.getenv("ANTHROPIC_PRIMARY") != "1" and exclude_family != "anthropic":
             ant_res = _try_anthropic_claude()
             if ant_res is not None:
                 return ant_res
-        if os.getenv("OPENAI_PRIMARY") != "1":
+        if os.getenv("OPENAI_PRIMARY") != "1" and exclude_family != "openai":
             oai_res = _try_openai_direct()
             if oai_res is not None:
                 return oai_res
-        if os.getenv("XAI_PRIMARY") != "1":
+        if os.getenv("XAI_PRIMARY") != "1" and exclude_family != "xai":
             xai_res = _try_xai_grok()
             if xai_res is not None:
                 return xai_res

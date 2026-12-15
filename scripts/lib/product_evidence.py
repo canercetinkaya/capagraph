@@ -1533,14 +1533,18 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "term plus any edition, add-on, or ecosystem scope."
     )
     if len(passages) > 10:
-        try:
-            from lib.discovery_and_embed import select_relevant_paragraphs
-            query_hint = f"{product['name']} " + " ".join(str(n) for n in list(nodes)[:8])
-            ranked_passages, _ = select_relevant_paragraphs(query_hint, passages, top_k=10)
-            if ranked_passages:
-                payload = {**payload, "passages": ranked_passages}
-        except Exception:
-            pass
+        from lib.discovery_and_embed import select_relevant_paragraphs
+        passage_texts = [text for _, text in passages]
+        query_hint = f"{product['name']} " + " ".join(str(n) for n in list(nodes)[:8])
+        ranked_texts, _embed_provider = select_relevant_paragraphs(query_hint, passage_texts, top_k=10)
+        if ranked_texts:
+            text_to_tuple: dict[str, tuple[int, str]] = {}
+            for item in passages:
+                text_to_tuple.setdefault(item[1], item)
+            ranked_tuples = [text_to_tuple[t] for t in ranked_texts if t in text_to_tuple]
+            if ranked_tuples:
+                passages = ranked_tuples
+                payload = {**payload, "documentPassages": [text for _, text in passages]}
     extracted, provider = call(system, json.dumps(payload, ensure_ascii=False))
     if not isinstance(extracted, dict) or not isinstance(extracted.get("facts"), list) or len(extracted["facts"]) > 8:
         return [], None, {}, set()
@@ -1591,10 +1595,17 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         "generic marketing or absence inferred from silence. Return JSON {approved:[zero-based candidate indices]}, or []."
     )
     review_user = json.dumps({"product": product["name"], "candidates": candidates}, ensure_ascii=False)
+    from lib.llm_router import provider_family
+    extractor_fam = provider_family(provider) if provider else None
     try:
-        review, _ = call(review_system, review_user, role="critic")
+        review, _critic_provider = call(
+            review_system,
+            review_user,
+            role="critic",
+            exclude_family=extractor_fam if extractor_fam not in (None, "unknown") else None,
+        )
     except TypeError:
-        review, _ = call(review_system, review_user)
+        review, _critic_provider = call(review_system, review_user)
     if not isinstance(review, dict) or not isinstance(review.get("approved"), list):
         counts["candidateOntologyIds"] = sorted(valid_by_node)
         return [], None, counts, set()
