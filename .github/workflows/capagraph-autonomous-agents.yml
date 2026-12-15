@@ -99,6 +99,10 @@ jobs:
         if: steps.daily_guard.outputs.should_run == 'true'
         run: python3 scripts/timesfm_forecast_worker.py
 
+      - name: Pre-Write Evidence Publish Guard (Block Unexplained Loss or Unresolved Conflicts)
+        if: steps.daily_guard.outputs.should_run == 'true'
+        run: python3 scripts/evidence_publish_guard.py --baseline-ref HEAD
+
       - name: Validate & Sync Verified Graph to PostgreSQL (Dry-Run or Live When DATABASE_URL Is Set)
         if: steps.daily_guard.outputs.should_run == 'true'
         env:
@@ -123,6 +127,7 @@ jobs:
             for attempt in 1 2 3; do
               git fetch origin main
               git rebase origin/main || { git rebase --abort || true; git pull --no-rebase --no-edit -X ours origin main; }
+              python3 scripts/evidence_publish_guard.py --baseline-ref origin/main --candidate-ref HEAD
               if git push origin HEAD:main; then
                 echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
                 exit 0

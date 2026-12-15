@@ -12076,36 +12076,12 @@
       "productId": "cisco-duo-umbrella",
       "vendorSlug": "cisco",
       "capabilityNodeId": "identity_zero_trust.sse_ztna.casb_shadow_it_session",
-      "supportLevel": "full",
-      "factSummaryTr": "Cisco Secure Access, kuruluşların onaylı ve onaylanmamış uygulamaları belirlemesine ve yönetmesine yardımcı olmak için CASB yeteneklerini içerir.",
-      "factSummaryEn": "Cisco Secure Access includes CASB capabilities to help organizations identify and manage sanctioned and unsanctioned applications.",
-      "officialSourceUrl": "https://umbrella.cisco.com/products/cloud-access-security-broker-casb",
-      "sourceSha256": "7a969ccb4c6c866671da8f7e10804c515ae75d52c98f8100a9edfa85117bac65",
-      "verifiedAt": "2026-12-15T08:56:13.315884+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.casb_shadow_it_session",
       "supportLevel": "partial",
       "factSummaryTr": "Cisco Umbrella, Shadow IT Discovery & App Blocking özelliklerini Shadow IT Discovery çözümleri kapsamında sunar.",
       "factSummaryEn": "Cisco Umbrella delivers Shadow IT Discovery & App Blocking features under its Shadow IT Discovery solutions.",
       "officialSourceUrl": "https://umbrella.cisco.com/products/secure-web-gateway",
       "sourceSha256": "6640cfc769703d63b1797aaf9057710b553ad018d21be9e6cf8bfc46ea1a96c2",
       "verifiedAt": "2026-12-15T08:56:10.369362+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.converged_sdwan_branch_sase",
-      "supportLevel": "none",
-      "factSummaryTr": "Cisco Duo belgeleri, şube SD-WAN veya yeni nesil güvenlik duvarı entegrasyonu içeren bir SASE platformundan bahsetmemektedir.",
-      "factSummaryEn": "Cisco Duo documentation does not discuss a SASE platform incorporating branch SD-WAN or next-generation firewall integration.",
-      "officialSourceUrl": "https://duo.com/docs/dng",
-      "sourceSha256": "d9effb684cbcdbbe634760c56fa5dec1f905575214dd08674cf47b8c89630b7d",
-      "verifiedAt": "2026-12-15T08:56:07.146114+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -12130,18 +12106,6 @@
       "officialSourceUrl": "https://duo.com/learn/identity-access-management-software",
       "sourceSha256": "552afdd6f3ec4f9071fa300de51b19bb34f46ee97aa4b31d38d093563ca01f8c",
       "verifiedAt": "2026-12-15T08:56:10.340621+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
-      "supportLevel": "none",
-      "factSummaryTr": "Cisco Duo belgelerinde uzak tarayıcı izolasyonu (RBI) yeteneğinden bahsedilmemektedir.",
-      "factSummaryEn": "Cisco Duo documentation does not mention Remote Browser Isolation (RBI) capabilities.",
-      "officialSourceUrl": "https://duo.com/docs/dng",
-      "sourceSha256": "d9effb684cbcdbbe634760c56fa5dec1f905575214dd08674cf47b8c89630b7d",
-      "verifiedAt": "2026-12-15T08:56:07.146114+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -16659,18 +16623,6 @@
     {
       "productId": "google-workspace-ent",
       "vendorSlug": "google-workspace",
-      "capabilityNodeId": "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting",
-      "supportLevel": "partial",
-      "factSummaryTr": "Yerleşik Gemini yan paneli Google Docs, Sheets, Slides ve Gmail içinde metin/tablo üretir; yerel masaüstü Microsoft Word/Excel uygulamalarında çalışmaz.",
-      "factSummaryEn": "Embedded Gemini side panels draft and analyze content inside Google Docs, Sheets, Slides, and Gmail rather than desktop Microsoft Office apps.",
-      "officialSourceUrl": "https://support.google.com/docs/answer/14206696?hl=en",
-      "sourceSha256": "d396cffab3fca702e0bc3cf4070a0e30f3da69f41ab102de3e241ca2fe500e72",
-      "verifiedAt": "2026-12-15T08:53:31.114866+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
       "capabilityNodeId": "backup_archiving_ediscovery.archiving_ediscovery_audit.ediscovery_standard_hold_export",
       "supportLevel": "full",
       "factSummaryTr": "Google Workspace Enterprise Standard, e-posta ve anlık mesajlaşma için Vault eDiscovery ve arşivleme desteğini tam olarak içerir.",
@@ -16811,18 +16763,6 @@
       "sourceSha256": "cb738722464bece1438368bb55f81c06fd505c3d28e32ba8fff85c1b35c0561c",
       "verifiedAt": "2026-12-15T08:53:22.806019+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "collaboration_meetings.content_storage.realtime_office_coauthoring",
-      "supportLevel": "full",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Google Docs uygulaması aracılığıyla gerçek zamanlı belge ortak yazarlığı (Real-Time Document Co-Authoring) yeteneğini sunar.",
-      "factSummaryEn": "Google Workspace Enterprise Standard provides real-time document co-authoring capability through Google Docs.",
-      "officialSourceUrl": "https://support.google.com/docs/answer/13584759?hl=en",
-      "sourceSha256": "4148b9e75ae7f9c37ff9cfad2f59536c19a38d9afd8539ffb2d1ec5762d7b61d",
-      "verifiedAt": "2026-12-15T08:53:24.673923+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
@@ -16983,18 +16923,6 @@
     {
       "productId": "google-workspace-ent",
       "vendorSlug": "google-workspace",
-      "capabilityNodeId": "data_security.cloud_dlp.adaptive_policy_scopes",
-      "supportLevel": "partial",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Chrome Enterprise Premium eklentisi ön koşulu altında kural kapsamını kullanıcı gruplarına göre hedefleme (group-based policies) dinamik kapsamlandırma özelliğini destekler.",
-      "factSummaryEn": "Google Workspace Enterprise Standard supports dynamic rule scoping by targeting user groups (group-based policies) under the prerequisite of the Chrome Enterprise Premium add-on.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
-      "sourceSha256": "8cfbef7f9ea0e46558e97046d1ebb0a64e13e956cea55e17e177796c83d545f0",
-      "verifiedAt": "2026-12-15T08:53:32.687856+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
       "capabilityNodeId": "data_security.cloud_dlp.cloud_ocr_inspection",
       "supportLevel": "full",
       "factSummaryTr": "Google Workspace Enterprise Standard, görüntülerdeki metinleri okumak için optik karakter tanıma (OCR) desteğini Gmail DLP kapsamında sunar.",
@@ -17039,18 +16967,6 @@
       "sourceSha256": "fbd0e9a5d9ddb469c1b224c629d5c399ca4edb6b19fa9319f4476e4997eb1df0",
       "verifiedAt": "2026-12-15T08:53:29.590154+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "data_security.cloud_dlp.custom_sit_regex",
-      "supportLevel": "partial",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Chrome Enterprise Premium eklentisi gereksinimiyle özel içerik dedektörleri (custom content detectors) ve düzenli ifadeler (regular expression) ile veri taraması sunar.",
-      "factSummaryEn": "Google Workspace Enterprise Standard offers custom content detectors and regular expression pattern matching for data scanning, gated by the Chrome Enterprise Premium add-on requirement.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
-      "sourceSha256": "8cfbef7f9ea0e46558e97046d1ebb0a64e13e956cea55e17e177796c83d545f0",
-      "verifiedAt": "2026-12-15T08:53:32.687856+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
@@ -17339,18 +17255,6 @@
       "sourceSha256": "e1e82fa8ab433bd78129c4dfe02b80a4c0545065d85a634f94288d69d0656506",
       "verifiedAt": "2026-12-15T08:53:30.880651+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning",
-      "supportLevel": "full",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Google endpoint management (GEM) ve sıfır dokunuşla kayıt (zero-touch enrollment) kullanarak Android cihazların otomatik kurulumunu destekler.",
-      "factSummaryEn": "Google Workspace Enterprise Standard supports automated device setup for Android using Google endpoint management (GEM) and zero-touch enrollment.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/devices/about-android-device-management-with-google-endpoint-management",
-      "sourceSha256": "37e28cc383798b9a9b79702b2381c1046f25e15bc88525165bfa2ffb2d6b4aa1",
-      "verifiedAt": "2026-12-14T02:40:17.571901+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
@@ -19588,18 +19492,6 @@
       "productId": "manageengine-endpoint-central",
       "vendorSlug": "manageengine",
       "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
-      "supportLevel": "partial",
-      "factSummaryTr": "ManageEngine Endpoint Central (MDM Plus), Professional sürüm ve altındaki temel varlık yönetimi özellikleri kapsamında konum ve pil seviyesi takibi gibi temel telemetri sunmaktadır.",
-      "factSummaryEn": "ManageEngine Endpoint Central (MDM Plus) provides basic telemetry such as location and battery level tracking under its Professional edition and underlying asset management features.",
-      "officialSourceUrl": "https://www.manageengine.com/mobile-device-management/bring-your-own-device-byod-management.html",
-      "sourceSha256": "7d5e168ed64d3ef9c895daaa6515b08cc8f7bc098f5cc3c105fb84b4f25f0c20",
-      "verifiedAt": "2026-12-14T02:42:30.162193+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "vendorSlug": "manageengine",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
       "supportLevel": "full",
       "factSummaryTr": "ManageEngine Endpoint Central, son kullanıcı cihaz performansını ve deneyimini izleyen Digital Employee Experience (DEX) yeteneği içerir.",
       "factSummaryEn": "ManageEngine Endpoint Central includes Digital Employee Experience (DEX) monitoring and proactive remediation.",
@@ -20764,18 +20656,6 @@
       "productId": "ninjaone-rmm",
       "vendorSlug": "ninjaone",
       "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
-      "supportLevel": "full",
-      "factSummaryTr": "NinjaOne, Windows yama yönetimi ve dağıtım halkaları (Windows Patch Management: Performing Ring Deployments in NinjaOne) aracılığıyla işletim sistemi güncellemeleri ve yama dağıtım halkaları sağlar.",
-      "factSummaryEn": "NinjaOne provides operating system update policies and patch deployment rings through its Windows patch management functionality (Windows Patch Management: Performing Ring Deployments in NinjaOne).",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/",
-      "sourceSha256": "8379879258c9f4955a059c2eb822c454c9bbdf4a18cc1cf28efb6c15ebb36982",
-      "verifiedAt": "2026-12-14T02:43:35.444373+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "vendorSlug": "ninjaone",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
       "supportLevel": "partial",
       "factSummaryTr": "NinjaOne politika tabanlı otomasyonla Windows, macOS ve Linux işletim sistemi güncellemelerini dağıtır; RMM ajanıyla çalışır.",
       "factSummaryEn": "NinjaOne automates OS update policies and deployment across Windows, macOS, and Linux endpoints via its RMM agent.",
@@ -20911,18 +20791,6 @@
       "supportLevel": "full",
       "factSummaryTr": "Zscaler Zero Trust SASE Everywhere ve Zero Trust Exchange, SD-WAN ile bulut tabanlı Güvenlik Hizmeti Kenarını (SSE) tek bir platformda birleştirir.",
       "factSummaryEn": "Zscaler Zero Trust SASE Everywhere and the Zero Trust Exchange combine SD-WAN with cloud-delivered Security Service Edge (SSE) in a single platform.",
-      "officialSourceUrl": "https://www.zscaler.com/learn/zero-trust-sd-wan-vs-legacy-sd-wan",
-      "sourceSha256": "a32280bd6ac1cafa0c36b8ed9594584196ea6f703e55cd8ee7ad0a763b80d2a5",
-      "verifiedAt": "2026-12-14T02:43:40.038667+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
-      "supportLevel": "full",
-      "factSummaryTr": "Zscaler Zero Trust Browser, herhangi bir cihazda güvenli tarama ve özel uygulama erişimi için Uzaktan Tarayıcı İzolasyonu (RBI) yeteneği sağlar.",
-      "factSummaryEn": "Zscaler Zero Trust Browser provides Remote Browser Isolation (RBI) capability for secure browsing and private app access on any device.",
       "officialSourceUrl": "https://www.zscaler.com/learn/zero-trust-sd-wan-vs-legacy-sd-wan",
       "sourceSha256": "a32280bd6ac1cafa0c36b8ed9594584196ea6f703e55cd8ee7ad0a763b80d2a5",
       "verifiedAt": "2026-12-14T02:43:40.038667+00:00",
@@ -21747,18 +21615,6 @@
     {
       "productId": "ping-identity-workforce",
       "vendorSlug": "pingidentity",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
-      "supportLevel": "full",
-      "factSummaryTr": "Ping Identity, yapay zekâ destekli sahtekârlık önleme ve gerçek zamanlı risk analiziyle şüpheli oturumları korur.",
-      "factSummaryEn": "Ping Identity enforces AI-driven fraud prevention and real-time risk analysis across identity interactions.",
-      "officialSourceUrl": "https://www.pingidentity.com/en/platform.html",
-      "sourceSha256": "f5a511abf6d6d369789a884755b68114bbc591b5a790b6e138c627d703ae34b7",
-      "verifiedAt": "2026-12-15T08:53:10.446424+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "vendorSlug": "pingidentity",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.vendor_independent_multicloud_idp",
       "supportLevel": "full",
       "factSummaryTr": "Ping Identity's identity orchestration platform provides vendor-independent multi-cloud identity orchestration, enabling integration across hybrid and multi-cloud environments via PingOne DaVinci and PingOne Advanced Identity Cloud.",
@@ -22479,18 +22335,6 @@
     {
       "productId": "rsa-id-plus",
       "vendorSlug": "rsa",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
-      "supportLevel": "full",
-      "factSummaryTr": "RSA ID Plus (Hybrid IAM E3 planı), yapay zeka destekli risk tabanlı kimlik koruması ve anormal oturum açma tespiti sunar.",
-      "factSummaryEn": "RSA ID Plus (Hybrid IAM E3 plan) delivers AI-powered risk-based identity protection and anomalous sign-in detection capabilities.",
-      "officialSourceUrl": "https://www.rsa.com/products/securid/",
-      "sourceSha256": "086b51d401f8be91c83384987921a5cf70f2728effad6f9f63caad8ef851c265",
-      "verifiedAt": "2026-12-15T08:46:55.056096+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "rsa-id-plus",
-      "vendorSlug": "rsa",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.self_service_password_writeback",
       "supportLevel": "none",
       "factSummaryTr": "RSA ID Plus & SecurID Workforce Access belgesinde self-servis parola sıfırlama AD yazma (writeback) yeteneğinden bahsedilmemektedir.",
@@ -22762,18 +22606,6 @@
       "officialSourceUrl": "https://support.safetica.com/en/knowledge-base/user-tags",
       "sourceSha256": "2893499e7ed90d1b15e1c82b18596ce8c9e38ebe921deef7c18cc2514498a0ea",
       "verifiedAt": "2026-12-15T08:48:10.574004+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "safetica-dlp",
-      "vendorSlug": "safetica",
-      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
-      "supportLevel": "full",
-      "factSummaryTr": "Safetica Intelligent Data Security (DLP & Insider Risk) provides device control and blocks data exfiltration to USB and removable storage devices within Safetica.",
-      "factSummaryEn": "Safetica Intelligent Data Security (DLP & Insider Risk) supplies device control and blocks data exfiltration to USB and removable storage devices within Safetica.",
-      "officialSourceUrl": "https://safetica.com/solutions/insider-threat",
-      "sourceSha256": "380ea16d7934434c2a98845ef024ce894797fa7ae4c5f6b3ea84f0b9adaddb59",
-      "verifiedAt": "2026-12-15T08:48:08.037403+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -23266,18 +23098,6 @@
       "officialSourceUrl": "https://slack.com/intl/pt-br/help/articles/236067467-Ajustar-o-n%C3%ADvel-de-zoom-no-Slack",
       "sourceSha256": "4ac040fd456e0f5918b51a10d490eebeb14af1bbe5492218667f037887c221f8",
       "verifiedAt": "2026-12-15T08:48:13.105687+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "slack-pro",
-      "vendorSlug": "slack",
-      "capabilityNodeId": "collaboration_meetings.video_events.hd_video_screen_collab",
-      "supportLevel": "full",
-      "factSummaryTr": "Slack Business+ / Enterprise planlarǁnda Huddles özelliği kapsamǁnda ekran paylaǧǁmlǁ ve video görüşme yetenekleri sunulmaktadǁr.",
-      "factSummaryEn": "Slack Business+ and Enterprise plans provide video meeting and screen sharing capabilities through Slack Huddles.",
-      "officialSourceUrl": "https://slack.com/features/huddles",
-      "sourceSha256": "cfb9c66e8591d579f533952ade333685997a182a4b9cfa72d9272fe00976f5b6",
-      "verifiedAt": "2026-12-15T08:48:10.143225+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -26146,18 +25966,6 @@
       "officialSourceUrl": "https://www.zoom.com/en/products/collaboration-tools/zoom-workplace-pro/",
       "sourceSha256": "89f774349ff2897f1cb6a85c6c0695acb4971fd83ee4323dc44b011c4dcdbecf",
       "verifiedAt": "2026-12-15T08:51:31.115548+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "vendorSlug": "zoom",
-      "capabilityNodeId": "voice_contact_center.cloud_pbx.pbx_call_control_ivr",
-      "supportLevel": "full",
-      "factSummaryTr": "Zoom Workplace Business + Zoom Phone ürünü, Zoom Phone kapsamında AI Receptionist ve telefon çağrı kontrolü özellikleri sunmaktadır.",
-      "factSummaryEn": "The Zoom Workplace Business + Zoom Phone product provides AI Receptionist and telephony call control capabilities within Zoom Phone.",
-      "officialSourceUrl": "https://www.zoom.com/en/products/meeting-rooms/hardware/guide/",
-      "sourceSha256": "f78344a806fcf52e7c98e2cefb3b5e32050bde2986a452d9645748e3a22b01e1",
-      "verifiedAt": "2026-12-15T08:51:36.954053+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
