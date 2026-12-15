@@ -3,27 +3,14 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  BarChart3,
   ChevronDown,
   ClipboardCheck,
-  Columns3,
-  FileSpreadsheet,
-  FileText,
   Globe,
-  GraduationCap,
-  HardDrive,
-  Layers,
-  LayoutGrid,
-  Mail,
   Moon,
   Plug,
-  Puzzle,
   Radar,
   Search,
-  Shield,
-  ShieldAlert,
   ShieldCheck,
-  SlidersHorizontal,
   Sun,
 } from "lucide-react";
 import { TRUST_STATUS } from "@/lib/trust-status";
@@ -196,37 +183,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       href: "/",
       isActive: active === "matrix",
       align: "left",
-      items: [
-        {
-          id: "matrix-main",
-          href: "/",
-          icon: LayoutGrid,
-          label: isTr ? "Yetenek & Lisans Matrisi" : "M365 Capability Matrix",
-          sub: isTr ? "F1 → E5 plan kapsamı" : "F1 → E5 plan coverage",
-          isActive: active === "matrix",
-        },
-        {
-          id: "matrix-addons",
-          href: "/?view=addons",
-          icon: Puzzle,
-          label: isTr ? "Eklenti (Add-on) Matrisi" : "Official Add-on Matrix",
-          sub: isTr ? "Defender, Purview, Copilot önkoşulları" : "Defender, Purview & Copilot rules",
-        },
-        {
-          id: "matrix-edu",
-          href: "/?regime=edu",
-          icon: GraduationCap,
-          label: isTr ? "Akademik (A1 / A3 / A5)" : "Education (A1 / A3 / A5)",
-          sub: isTr ? "Üniversite & okul lisans kapsamı" : "Pooled storage & Intune for Edu",
-        },
-        {
-          id: "matrix-eea",
-          href: "/?regime=eea",
-          icon: Globe,
-          label: isTr ? "Avrupa Birliği (EEA Teams Ayrı)" : "EEA (Teams Unbundled)",
-          sub: isTr ? "EEA/İsviçre Teams'siz paketler" : "EEA/Swiss unbundled M365 SKUs",
-        },
-      ],
+      items: [],
     },
     {
       id: "planner",
@@ -234,44 +191,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       href: "/planner",
       isActive: active === "planner",
       align: "left",
-      items: [
-        {
-          id: "planner-milp",
-          href: "/planner",
-          icon: SlidersHorizontal,
-          label: isTr ? "MILP Lisans & Profil Planlayıcı" : "MILP License & Persona Planner",
-          sub: isTr ? "Departman profilleri & optimal karışım" : "Department personas & optimal mix",
-          isActive: active === "planner",
-        },
-        {
-          id: "planner-tco",
-          href: "/planner?tool=tco",
-          icon: BarChart3,
-          label: isTr ? "3 Yıllık CFO TCO & İskonto" : "3-Year CFO TCO & Quote Simulator",
-          sub: isTr ? "USD/EUR/TRY · EA/CSP iskontolu TCO" : "Multi-currency 3Y consolidation chart",
-        },
-        {
-          id: "planner-csv",
-          href: "/planner?tool=csv",
-          icon: FileSpreadsheet,
-          label: isTr ? "Tenant CSV / Graph Denetimi" : "Tenant CSV / Graph License Audit",
-          sub: isTr ? "Mevcut tenant lisans israfını tara" : "Audit subscribedSkus JSON or CSV",
-        },
-        {
-          id: "planner-brief",
-          href: "/planner?tool=brief",
-          icon: FileText,
-          label: isTr ? "Yönetici Karar Özeti (PDF)" : "Executive Decision Brief (PDF)",
-          sub: isTr ? "Yönetim kurulu için PDF & e-posta" : "Boardroom-ready PDF & email brief",
-        },
-        {
-          id: "planner-stack",
-          href: "/stack",
-          icon: Layers,
-          label: isTr ? "Stack Çakışma & Tasarruf" : "Stack Overlap & Savings Wizard",
-          sub: isTr ? "E3 vs E5 çift ödeme engelleme" : "Avoid M365 E5 double-spend",
-        },
-      ],
+      items: [],
     },
     {
       id: "vendors",
@@ -279,52 +199,7 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
       href: "/compare",
       isActive: active === "compare" || active === "vs",
       align: "left",
-      items: [
-        {
-          id: "vendors-all",
-          href: "/compare",
-          icon: LayoutGrid,
-          label: isTr ? "Tüm Kurumsal Ürünler" : "All Enterprise Products",
-          sub: isTr ? "Kanıt kapsam barlı tam dizin" : "Full directory with coverage bars",
-          isActive: active === "compare",
-        },
-        {
-          id: "vendors-vs",
-          href: "/vs",
-          icon: Columns3,
-          label: isTr ? "Yan Yana Stüdyo (VS)" : "Head-to-Head Studio (VS)",
-          sub: isTr ? "2–3 ürünü M365 ile yan yana kıyasla" : "Compare 2–3 vendors vs M365 live",
-          isActive: active === "vs",
-        },
-        {
-          id: "vendors-edr",
-          href: "/compare/category/endpoint-security-edr-xdr",
-          icon: ShieldAlert,
-          label: isTr ? "Endpoint Güvenliği (EDR / XDR)" : "Endpoint Security (EDR / XDR)",
-          sub: "CrowdStrike, SentinelOne, Cortex XDR",
-        },
-        {
-          id: "vendors-email",
-          href: "/compare/category/email-security-phishing",
-          icon: Mail,
-          label: isTr ? "E-Posta Güvenliği & Phishing" : "Email Security & Phishing",
-          sub: "Proofpoint, Mimecast, Abnormal",
-        },
-        {
-          id: "vendors-dlp",
-          href: "/compare/category/data-classification-dlp-dspm",
-          icon: Shield,
-          label: isTr ? "Purview DLP & DSPM" : "Data Security, DLP & DSPM",
-          sub: "Forcepoint, Symantec, Cyera",
-        },
-        {
-          id: "vendors-backup",
-          href: "/compare/category/m365-saas-backup-continuity",
-          icon: HardDrive,
-          label: isTr ? "SaaS Yedekleme & Süreklilik" : "M365 Backup & Continuity",
-          sub: "Veeam, Rubrik, AvePoint",
-        },
-      ],
+      items: [],
     },
     {
       id: "tools",
@@ -401,6 +276,24 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
           }}
         >
           {navGroups.map((grp) => {
+            if (grp.items.length === 0 && grp.href) {
+              return (
+                <Link
+                  key={grp.id}
+                  href={grp.href}
+                  className={`v8-pill-link ${grp.isActive ? "active" : ""}`}
+                  style={{ textDecoration: "none" }}
+                  aria-current={grp.isActive ? "page" : undefined}
+                  onMouseEnter={() => {
+                    cancelScheduledTimers();
+                    setOpenGroup(null);
+                  }}
+                  onClick={() => setOpenGroup(null)}
+                >
+                  {grp.label}
+                </Link>
+              );
+            }
             const isOpen = openGroup === grp.id;
             return (
               <div
@@ -573,30 +466,43 @@ export default function SiteNav({ active, rightSlot }: SiteNavProps) {
         >
           {navGroups.map((grp, gIdx) => (
             <React.Fragment key={grp.id}>
-              {gIdx > 0 && <div className="v8-mobile-sep" />}
-              <div
-                style={{
-                  fontSize: "0.68rem",
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  color: "var(--ink-muted)",
-                  padding: "0.3rem 0.65rem 0.15rem",
-                }}
-              >
-                {grp.label}
-              </div>
-              {grp.items.slice(0, 4).map((item) => (
+              {gIdx > 0 && grp.items.length > 0 && <div className="v8-mobile-sep" />}
+              {grp.items.length === 0 && grp.href ? (
                 <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`v8-mobile-link ${item.isActive ? "active" : ""}`}
-                  aria-current={item.isActive ? "page" : undefined}
+                  href={grp.href}
+                  className={`v8-mobile-link ${grp.isActive ? "active" : ""}`}
+                  aria-current={grp.isActive ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
-                  {item.label}
+                  {grp.label}
                 </Link>
-              ))}
+              ) : (
+                <>
+                  <div
+                    style={{
+                      fontSize: "0.68rem",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.06em",
+                      color: "var(--ink-muted)",
+                      padding: "0.3rem 0.65rem 0.15rem",
+                    }}
+                  >
+                    {grp.label}
+                  </div>
+                  {grp.items.slice(0, 4).map((item) => (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      className={`v8-mobile-link ${item.isActive ? "active" : ""}`}
+                      aria-current={item.isActive ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </>
+              )}
             </React.Fragment>
           ))}
           <div className="v8-mobile-sep" />

@@ -1419,6 +1419,13 @@ export default function LicensingWorkbench({
                 >
                   {locale === "tr" ? "Yazarak Kur" : "Describe"}
                 </button>
+                <Link
+                  href="/stack"
+                  className="v3-pill"
+                  style={{ textDecoration: "none" }}
+                >
+                  {locale === "tr" ? "Stack Çakışma" : "Stack Overlap"}
+                </Link>
                 <button
                   id="share-scenario-btn"
                   type="button"
@@ -1437,37 +1444,6 @@ export default function LicensingWorkbench({
             )}
           </div>
         </div>
-
-        {/* 4-Vertical PoC Evaluation Kit Showcase Strip (Homepage Only) */}
-        {!isPlanner && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "0.45rem",
-              marginBottom: "0.85rem",
-              fontSize: "0.75rem",
-              color: "var(--ink-muted)",
-            }}
-          >
-            <span style={{ fontWeight: 600, color: "var(--ink-secondary)" }}>
-              {locale === "tr" ? "Hazır PoC & Şartname Setleri:" : "Ready PoC & RFP Kits:"}
-            </span>
-            <Link href="/vs?a=netskope-one-sse&b=forcepoint-dlp&m365=m365-e5" className="v3-pill" style={{ textDecoration: "none" }}>
-              {locale === "tr" ? "Endpoint DLP (Purview · Netskope · Forcepoint)" : "Endpoint DLP (Purview · Netskope · Forcepoint)"}
-            </Link>
-            <Link href="/rfp?template=rfp-edr" className="v3-pill" style={{ textDecoration: "none" }}>
-              {locale === "tr" ? "EDR / XDR PoC" : "EDR / XDR PoC"}
-            </Link>
-            <Link href="/rfp?template=rfp-email" className="v3-pill" style={{ textDecoration: "none" }}>
-              {locale === "tr" ? "Email & BEC PoC" : "Email & BEC PoC"}
-            </Link>
-            <Link href="/rfp?template=rfp-backup" className="v3-pill" style={{ textDecoration: "none" }}>
-              {locale === "tr" ? "M365 Backup PoC" : "M365 Backup PoC"}
-            </Link>
-          </div>
-        )}
 
         {/* PLANNER-ONLY PANELS: CSV Tenant Audit, Decision Brief, Cost Drawer */}
         {isPlanner && showTenantAudit && (
