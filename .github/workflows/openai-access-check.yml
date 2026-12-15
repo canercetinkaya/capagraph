@@ -1,0 +1,36 @@
+name: OpenAI access check
+on:
+  push:
+    branches: ['fix/decision-evidence-and-quote-privacy']
+    paths: ['.github/workflows/openai-access-check.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.event.before == 'a8c26f413abef94d676fff870dd5e47468156d6e' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check secret presence
+        env:
+          PRESENT: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: test "$PRESENT" = true
+      - name: Read OpenAI model catalog without inference
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import http.client, os, json
+          c = http.client.HTTPSConnection("api.openai.com", timeout=20)
+          try:
+              c.request("GET","/v1/models",headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
+              r=c.getresponse()
+              print("Catalog HTTP",r.status)
+              if r.status != 200: raise SystemExit(1)
+              models={m["id"] for m in json.load(r)["data"]}
+              print("Available models",len(models))
+              if not models: raise SystemExit(1)
+          except Exception:
+              raise SystemExit("Catalog unavailable")
+          finally:
+              c.close()
+          PY
