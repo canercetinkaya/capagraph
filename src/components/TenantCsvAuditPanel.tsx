@@ -179,8 +179,8 @@ export default function TenantCsvAuditPanel({
           {loading
             ? "..."
             : locale === "tr"
-            ? "620 Resmi SKU İle Çözümle"
-            : "Audit Against 620 SKUs"}
+            ? "Resmî SKU Kataloğu İle Çözümle"
+            : "Audit Against Official SKUs"}
         </button>
       </div>
 

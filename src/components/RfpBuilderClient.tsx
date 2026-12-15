@@ -455,8 +455,8 @@ export default function RfpBuilderClient() {
           </h1>
           <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--ink-secondary)" }}>
             {isTr
-              ? `${ALL_SUB_FEATURES.length} atomik yetenekten kurumunuzun zorunlu şartlarını seçin; ${COMPETITOR_PRODUCTS.length} ürün ve Microsoft 365 E3/E5 anında resmi kanıtlarla puanlansın.`
-              : `Select your mandatory technical requirements from ${ALL_SUB_FEATURES.length} atomic capabilities to automatically score ${COMPETITOR_PRODUCTS.length} enterprise products and Microsoft 365 E3/E5.`}
+              ? "Kurumunuzun zorunlu teknik şartlarını seçin; kurumsal ürünler ve Microsoft 365 E3/E5 resmî kaynaklarla anında puanlansın."
+              : "Select your mandatory technical requirements to score enterprise products and Microsoft 365 E3/E5 against official documentation."}
           </p>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>

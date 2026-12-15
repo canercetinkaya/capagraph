@@ -487,8 +487,8 @@ export default function StackOverlapWizardClient() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={
                   isTr
-                    ? `${COMPETITOR_PRODUCTS.length} ürün içinde ara (CrowdStrike, Forcepoint, Veeam...)`
-                    : `Search ${COMPETITOR_PRODUCTS.length} products (CrowdStrike, Forcepoint, Veeam...)`
+                    ? "Ürün ara (CrowdStrike, Forcepoint, Veeam...)"
+                    : "Search products (CrowdStrike, Forcepoint, Veeam...)"
                 }
                 style={{
                   flex: 1,

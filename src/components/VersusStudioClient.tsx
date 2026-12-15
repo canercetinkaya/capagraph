@@ -355,8 +355,8 @@ export default function VersusStudioClient() {
       tables: [
         {
           title: isTr
-            ? `Yan Yana Atomik Özellik Matrisi (${rows.length})`
-            : `Side-by-Side Atomic Capability Matrix (${rows.length})`,
+            ? "Yan Yana Yetenek Matrisi"
+            : "Side-by-Side Capability Matrix",
           headers: tableHeaders,
           rows: rows.map((sf) => [
             sf.name[dataLocale] + (sf.servicePlanCode ? ` [${sf.servicePlanCode}]` : ""),

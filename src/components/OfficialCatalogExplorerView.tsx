@@ -275,8 +275,8 @@ export default function OfficialCatalogExplorerView({ locale }: Props) {
             <div>
               <h2 className="panel-title">
                 {locale === "tr"
-                  ? "620 Resmi SKU & Service Plan (GUID) Karşılaştırıcı"
-                  : "620 Official SKU & Service Plan (GUID) Comparator"}
+                  ? "Resmî SKU & Service Plan (GUID) Karşılaştırıcı"
+                  : "Official SKU & Service Plan (GUID) Comparator"}
               </h2>
             </div>
           </div>

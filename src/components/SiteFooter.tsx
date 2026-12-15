@@ -2,8 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { COMPETITOR_PRODUCTS } from "@/data/catalog";
-import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { useLocale } from "@/components/LocaleProvider";
 
 function SocialIcon({ name }: { name: "x" | "linkedin" | "youtube" | "reddit" | "instagram" }) {
@@ -48,7 +46,7 @@ export default function SiteFooter() {
 
   const productLinks = [
     { href: "/planner", label: isTr ? "Planlayıcı" : "Planner" },
-    { href: "/compare", label: isTr ? `Rakipler (${COMPETITOR_PRODUCTS.length})` : `Vendors (${COMPETITOR_PRODUCTS.length})` },
+    { href: "/compare", label: isTr ? "Rakipler" : "Vendors" },
     { href: "/updates", label: isTr ? "Roadmap & SKU" : "Roadmap & SKUs" },
     { href: "/trust", label: isTr ? "Veri Şeffaflığı" : "Trust Center" },
     { href: "/contact", label: isTr ? "İletişim & Bülten" : "Contact" },
@@ -120,8 +118,8 @@ export default function SiteFooter() {
               </span>
               <span style={{ fontSize: "0.74rem", color: "var(--ink-muted)" }}>
                 {isTr
-                  ? `${ALL_SUB_FEATURES.length} Yetenek · ${COMPETITOR_PRODUCTS.length} Ürün · 620 Resmi SKU`
-                  : `${ALL_SUB_FEATURES.length} Capabilities · ${COMPETITOR_PRODUCTS.length} Vendors · 620 Official SKUs`}
+                  ? "Microsoft 365 Lisans & Yetenek Karşılaştırması"
+                  : "Microsoft 365 Licensing & Capability Comparison"}
               </span>
             </div>
 

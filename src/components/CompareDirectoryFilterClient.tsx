@@ -132,7 +132,7 @@ export default function CompareDirectoryFilterClient() {
             {isTr ? "Ekosistem & Rakip İstihbaratı" : "Ecosystem & Competitor Intelligence"}
           </div>
           <h1 style={{ marginBottom: 0 }}>
-            {COMPETITOR_PRODUCTS.length} {t.compare.pageTitleSuffix}
+            {t.compare.pageTitleSuffix}
           </h1>
         </div>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -207,7 +207,7 @@ export default function CompareDirectoryFilterClient() {
               className={`v5-lens-chip v12-tabular ${relFilter === "all" ? "active" : ""}`}
               onClick={() => setRelFilter("all")}
             >
-              {t.compare.relAll} ({COMPETITOR_PRODUCTS.length})
+              {t.compare.relAll}
             </button>
             <button
               type="button"

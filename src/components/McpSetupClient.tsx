@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
-import { COMPETITOR_PRODUCTS } from "@/data/catalog";
-import { ALL_SUB_FEATURES } from "@/data/subfeatures";
 import { SITE_URL } from "@/lib/seo-hubs";
 import { showToast } from "@/lib/toast";
 
@@ -156,8 +154,8 @@ export default function McpSetupClient() {
         </h1>
         <p style={{ margin: "0 0 1rem", color: "var(--ink-secondary)", maxWidth: "740px" }}>
           {isTr
-            ? `Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor veya VS Code üzerinden ${COMPETITOR_PRODUCTS.length} kurumsal ürün, ${ALL_SUB_FEATURES.length} atomik yetenek, 620 resmi Microsoft SKU ve 54 Add-on kuralını sıfır halüsinasyonla doğrudan sorgulayın.`
-            : `Query ${COMPETITOR_PRODUCTS.length} enterprise products, ${ALL_SUB_FEATURES.length} atomic capabilities, 620 official Microsoft SKUs, and 54 Add-on rules directly from Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor, or VS Code with zero hallucination.`}
+            ? "Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor veya VS Code üzerinden kurumsal ürün, yetenek, resmî Microsoft SKU ve eklenti kurallarını doğrudan sorgulayın."
+            : "Query enterprise products, capabilities, official Microsoft SKUs, and add-on rules directly from Claude Code, Claude Desktop, OpenAI Codex, Grok Build, Cursor, or VS Code."}
         </p>
 
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>

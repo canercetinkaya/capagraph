@@ -28,6 +28,7 @@ Every agent working in this repository MUST enforce the following platform invar
 - **Mobile Lock:** Maintain `0px` horizontal overflow at `390×844` viewport and single-row `48px` mobile nav pill.
 - **Typography Lock (CI-Enforced):** Use ONLY the 3 canonical font tokens loaded in `src/app/layout.tsx`: `Instrument Sans` (`--font-sans`) for body & controls, `Red Hat Text` (`--font-display`) for `h1–h6` headings, and `Red Hat Mono` (`--font-mono`) for SKU codes, GUIDs & tabular metrics. Preserve the global `button, input, select, textarea { font-family: inherit; }` reset in `src/app/globals.css` and NEVER hardcode rogue font families (`Arial`, `Inter`, `Roboto`, `Poppins`, `Geist`, `IBM Plex`) inside `src/components/`.
 - **No Raw Developer Clutter:** Do not display raw `servicePlanCode` or `CSV` provenance badges inline on primary matrix titles (use hover tooltips or collapsed disclosures).
+- **Calm Copy & No Numeric Clutter:** Never put decorative count badges or boastful claims (`Yetenek Matrisi (224)`, `Rakipler (147)`, `620 Resmi SKU`, `Zero-Hallucination`) in navigation links, tab labels, search placeholders, buttons, or footers across any locale (`en`, `tr`, `de`, `fr`, `es`, `pt`). Keep labels clean and reserve counts for contextual filter results and the `/trust` audit surface.
 
 ### 4. Motion & Craft Discipline (Emil Kowalski / Impeccable / Taste)
 - **Fast, Purposeful Interactions:** Keep UI transitions between `150ms–250ms` using `--ease-spring` (`cubic-bezier(0.22, 1, 0.36, 1)`) and animate GPU-composited `transform` / `opacity` only.

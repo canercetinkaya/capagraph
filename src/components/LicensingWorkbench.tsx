@@ -2096,8 +2096,8 @@ export default function LicensingWorkbench({
               }`}
             >
               {locale === "tr"
-                ? `Yetenek Matrisi (${totalAtomicCount})`
-                : `Capability Matrix (${totalAtomicCount})`}
+                ? "Yetenek Matrisi"
+                : "Capability Matrix"}
             </button>
             <button
               type="button"
@@ -2105,8 +2105,8 @@ export default function LicensingWorkbench({
               className={`v8-seg-tab ${activeMatrixView === "addons" ? "active" : ""}`}
             >
               {locale === "tr"
-                ? "Eklenti (Add-on) Matrisi (54 SKU)"
-                : "Add-on Eligibility Matrix (54 SKUs)"}
+                ? "Eklenti (Add-on) Matrisi"
+                : "Add-on Eligibility Matrix"}
             </button>
           </div>
 
@@ -2287,8 +2287,8 @@ export default function LicensingWorkbench({
                   onChange={(e) => setMatrixQuery(e.target.value)}
                   placeholder={
                     locale === "tr"
-                      ? `${totalAtomicCount} yetenek, Service Plan veya ${totalCompetitorsCount} rakip ara (BitLocker, LAPS, DLP, Symantec...)`
-                      : `Search ${totalAtomicCount} capabilities, Service Plans, or ${totalCompetitorsCount} tools...`
+                      ? "Yetenek, Service Plan veya rakip ara (BitLocker, LAPS, DLP, CrowdStrike...)"
+                      : "Search capabilities, Service Plans, or products (BitLocker, LAPS, DLP, CrowdStrike...)"
                   }
                 />
                 {matrixQuery && (
@@ -2359,8 +2359,8 @@ export default function LicensingWorkbench({
                     onClick={() => setMatrixLens("all")}
                   >
                     {locale === "tr"
-                      ? `Tam Kapasite (${totalAtomicCount})`
-                      : `Full Capacity (${totalAtomicCount})`}
+                      ? "Tümü"
+                      : "All"}
                   </button>
                   <button
                     type="button"
@@ -2467,8 +2467,8 @@ export default function LicensingWorkbench({
                 <tr>
                   <th className="col-feature">
                     {locale === "tr"
-                      ? `Yetenek Alanı (${totalAtomicCount} Alt Özellik)`
-                      : `Capability Domain (${totalAtomicCount} Items)`}
+                      ? "Yetenek Alanı"
+                      : "Capability Domain"}
                   </th>
                   <th className="col-competitor">
                     {isPlanner
