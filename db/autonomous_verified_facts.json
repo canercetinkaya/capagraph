@@ -10729,36 +10729,12 @@
       "productId": "cisco-duo-umbrella",
       "vendorSlug": "cisco",
       "capabilityNodeId": "identity_zero_trust.sse_ztna.casb_shadow_it_session",
-      "supportLevel": "full",
-      "factSummaryTr": "Cisco Secure Access, kuruluşların onaylı ve onaylanmamış uygulamaları belirlemesine ve yönetmesine yardımcı olmak için CASB yeteneklerini içerir.",
-      "factSummaryEn": "Cisco Secure Access includes CASB capabilities to help organizations identify and manage sanctioned and unsanctioned applications.",
-      "officialSourceUrl": "https://umbrella.cisco.com/products/cloud-access-security-broker-casb",
-      "sourceSha256": "7a969ccb4c6c866671da8f7e10804c515ae75d52c98f8100a9edfa85117bac65",
-      "verifiedAt": "2026-12-15T08:56:13.315884+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.casb_shadow_it_session",
       "supportLevel": "partial",
       "factSummaryTr": "Cisco Umbrella, Shadow IT Discovery & App Blocking özelliklerini Shadow IT Discovery çözümleri kapsamında sunar.",
       "factSummaryEn": "Cisco Umbrella delivers Shadow IT Discovery & App Blocking features under its Shadow IT Discovery solutions.",
       "officialSourceUrl": "https://umbrella.cisco.com/products/secure-web-gateway",
       "sourceSha256": "6640cfc769703d63b1797aaf9057710b553ad018d21be9e6cf8bfc46ea1a96c2",
       "verifiedAt": "2026-12-15T08:56:10.369362+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.converged_sdwan_branch_sase",
-      "supportLevel": "none",
-      "factSummaryTr": "Cisco Duo belgeleri, şube SD-WAN veya yeni nesil güvenlik duvarı entegrasyonu içeren bir SASE platformundan bahsetmemektedir.",
-      "factSummaryEn": "Cisco Duo documentation does not discuss a SASE platform incorporating branch SD-WAN or next-generation firewall integration.",
-      "officialSourceUrl": "https://duo.com/docs/dng",
-      "sourceSha256": "d9effb684cbcdbbe634760c56fa5dec1f905575214dd08674cf47b8c89630b7d",
-      "verifiedAt": "2026-12-15T08:56:07.146114+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -10783,18 +10759,6 @@
       "officialSourceUrl": "https://duo.com/learn/identity-access-management-software",
       "sourceSha256": "552afdd6f3ec4f9071fa300de51b19bb34f46ee97aa4b31d38d093563ca01f8c",
       "verifiedAt": "2026-12-15T08:56:10.340621+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "cisco-duo-umbrella",
-      "vendorSlug": "cisco",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
-      "supportLevel": "none",
-      "factSummaryTr": "Cisco Duo belgelerinde uzak tarayıcı izolasyonu (RBI) yeteneğinden bahsedilmemektedir.",
-      "factSummaryEn": "Cisco Duo documentation does not mention Remote Browser Isolation (RBI) capabilities.",
-      "officialSourceUrl": "https://duo.com/docs/dng",
-      "sourceSha256": "d9effb684cbcdbbe634760c56fa5dec1f905575214dd08674cf47b8c89630b7d",
-      "verifiedAt": "2026-12-15T08:56:07.146114+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -15216,18 +15180,6 @@
     {
       "productId": "google-workspace-ent",
       "vendorSlug": "google-workspace",
-      "capabilityNodeId": "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting",
-      "supportLevel": "partial",
-      "factSummaryTr": "Yerleşik Gemini yan paneli Google Docs, Sheets, Slides ve Gmail içinde metin/tablo üretir; yerel masaüstü Microsoft Word/Excel uygulamalarında çalışmaz.",
-      "factSummaryEn": "Embedded Gemini side panels draft and analyze content inside Google Docs, Sheets, Slides, and Gmail rather than desktop Microsoft Office apps.",
-      "officialSourceUrl": "https://support.google.com/docs/answer/14206696?hl=en",
-      "sourceSha256": "d396cffab3fca702e0bc3cf4070a0e30f3da69f41ab102de3e241ca2fe500e72",
-      "verifiedAt": "2026-12-15T08:53:31.114866+00:00",
-      "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
       "capabilityNodeId": "backup_archiving_ediscovery.archiving_ediscovery_audit.ediscovery_standard_hold_export",
       "supportLevel": "full",
       "factSummaryTr": "Google Workspace Enterprise Standard, e-posta ve anlık mesajlaşma için Vault eDiscovery ve arşivleme desteğini tam olarak içerir.",
@@ -15368,18 +15320,6 @@
       "sourceSha256": "cb738722464bece1438368bb55f81c06fd505c3d28e32ba8fff85c1b35c0561c",
       "verifiedAt": "2026-12-15T08:53:22.806019+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "collaboration_meetings.content_storage.realtime_office_coauthoring",
-      "supportLevel": "full",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Google Docs uygulaması aracılığıyla gerçek zamanlı belge ortak yazarlığı (Real-Time Document Co-Authoring) yeteneğini sunar.",
-      "factSummaryEn": "Google Workspace Enterprise Standard provides real-time document co-authoring capability through Google Docs.",
-      "officialSourceUrl": "https://support.google.com/docs/answer/13584759?hl=en",
-      "sourceSha256": "4148b9e75ae7f9c37ff9cfad2f59536c19a38d9afd8539ffb2d1ec5762d7b61d",
-      "verifiedAt": "2026-12-15T08:53:24.673923+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
@@ -15540,18 +15480,6 @@
     {
       "productId": "google-workspace-ent",
       "vendorSlug": "google-workspace",
-      "capabilityNodeId": "data_security.cloud_dlp.adaptive_policy_scopes",
-      "supportLevel": "partial",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Chrome Enterprise Premium eklentisi ön koşulu altında kural kapsamını kullanıcı gruplarına göre hedefleme (group-based policies) dinamik kapsamlandırma özelliğini destekler.",
-      "factSummaryEn": "Google Workspace Enterprise Standard supports dynamic rule scoping by targeting user groups (group-based policies) under the prerequisite of the Chrome Enterprise Premium add-on.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
-      "sourceSha256": "8cfbef7f9ea0e46558e97046d1ebb0a64e13e956cea55e17e177796c83d545f0",
-      "verifiedAt": "2026-12-15T08:53:32.687856+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
       "capabilityNodeId": "data_security.cloud_dlp.cloud_ocr_inspection",
       "supportLevel": "full",
       "factSummaryTr": "Google Workspace Enterprise Standard, görüntülerdeki metinleri okumak için optik karakter tanıma (OCR) desteğini Gmail DLP kapsamında sunar.",
@@ -15596,18 +15524,6 @@
       "sourceSha256": "fbd0e9a5d9ddb469c1b224c629d5c399ca4edb6b19fa9319f4476e4997eb1df0",
       "verifiedAt": "2026-12-15T08:53:29.590154+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "data_security.cloud_dlp.custom_sit_regex",
-      "supportLevel": "partial",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Chrome Enterprise Premium eklentisi gereksinimiyle özel içerik dedektörleri (custom content detectors) ve düzenli ifadeler (regular expression) ile veri taraması sunar.",
-      "factSummaryEn": "Google Workspace Enterprise Standard offers custom content detectors and regular expression pattern matching for data scanning, gated by the Chrome Enterprise Premium add-on requirement.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/security/use-chrome-enterprise-premium-to-integrate-dlp-with-chrome",
-      "sourceSha256": "8cfbef7f9ea0e46558e97046d1ebb0a64e13e956cea55e17e177796c83d545f0",
-      "verifiedAt": "2026-12-15T08:53:32.687856+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
