@@ -140,7 +140,7 @@ def infer_model_family(model_or_provider: str | None) -> str:
         return "openai"
     if any(tok in low for tok in ("anthropic", "claude")):
         return "anthropic"
-    if any(tok in low for tok in ("meta-llama", "meta_llama", "llama")):
+    if any(tok in low for tok in ("meta/", "meta_", "meta-llama", "meta_llama", "llama")):
         return "meta"
     if any(tok in low for tok in ("mistral", "mixtral", "ministral", "codestral")):
         return "mistral"
@@ -156,10 +156,22 @@ def infer_model_family(model_or_provider: str | None) -> str:
         return "nvidia"
     if any(tok in low for tok in ("microsoft/", "phi-", "phi_", "mai-")):
         return "microsoft"
+    if any(tok in low for tok in ("liquid/", "liquid_", "lfm-", "lfm_")):
+        return "liquid"
+    if any(tok in low for tok in ("recursive/", "recursive_", "flint-", "flint_")):
+        return "recursive"
+    if any(tok in low for tok in ("cohere/", "cohere_", "command-")):
+        return "cohere"
+    if any(tok in low for tok in ("allenai/", "allenai_", "olmo")):
+        return "allenai"
     if low.startswith("tavily"):
         return "search"
     if low in ("openrouter/free", "free"):
         return "router_dynamic"
+    if "/" in low:
+        creator = re.sub(r"[^a-z0-9]+", "", low.split("/", 1)[0])
+        if creator and creator not in ("openrouter", "free", "unknown"):
+            return creator
     return "unknown"
 
 
@@ -560,6 +572,9 @@ def call_structured_llm(
             elif exc.code in (400, 404):
                 _record_telemetry(slot, "other_error")
                 _trip_circuit(slot, 3600.0)
+            elif exc.code in (401, 403):
+                _record_telemetry(slot, "other_error")
+                _trip_circuit(slot, 600.0)
             else:
                 _record_telemetry(slot, "other_error")
         elif _is_timeout_error(exc):
@@ -798,6 +813,7 @@ def call_structured_llm(
                     headers={
                         "Content-Type": "application/json",
                         "Authorization": f"Bearer {groq_key}",
+                        "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
                     },
                     method="POST",
                 )
@@ -825,11 +841,7 @@ def call_structured_llm(
         or_key = os.getenv("OPENROUTER_API_KEY", "").strip()
         if not or_key:
             return None
-        default_or_models = (
-            "meta-llama/llama-3.3-70b-instruct:free,qwen/qwen3-32b:free,mistralai/mistral-small-3.1-24b-instruct:free,openrouter/free"
-            if excluded
-            else "openrouter/free"
-        )
+        default_or_models = "openrouter/free"
         or_models = [
             m.strip()
             for m in os.getenv("OPENROUTER_MODEL", default_or_models).split(",")
@@ -862,6 +874,7 @@ def call_structured_llm(
                         "Authorization": f"Bearer {or_key}",
                         "HTTP-Referer": "https://capagraph.com",
                         "X-Title": "Capagraph Autonomous Evidence Pipeline",
+                        "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
                     },
                     method="POST",
                 )

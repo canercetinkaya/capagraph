@@ -411,6 +411,40 @@ class HybridHardeningTests(unittest.TestCase):
         self.assertEqual(seen_critic_kwargs[0].get("exclude_family"), "google")
         self.assertEqual(counts.get("criticRejected"), 0)
 
+    def test_groq_user_agent_and_new_openrouter_model_families(self):
+        self.assertEqual(llm_router.infer_model_family("openrouter:meta/muse-ember-1.1:free"), "meta")
+        self.assertEqual(llm_router.infer_model_family("openrouter_meta_muse_ember_1_1_free"), "meta")
+        self.assertEqual(llm_router.infer_model_family("openrouter:liquid/lfm-3-1.7b:free"), "liquid")
+        self.assertEqual(llm_router.infer_model_family("openrouter:recursive/flint-v1.1:free"), "recursive")
+        self.assertEqual(llm_router.infer_model_family("openrouter:google/gemma-3-27b-it:free"), "google")
+
+        captured_headers = {}
+
+        def fake_groq(req, timeout=None):
+            captured_headers.update(dict(req.header_items()))
+            return _FakeHttpResp({
+                "model": "openai/gpt-oss-120b",
+                "choices": [{"message": {"content": "{\"approved\": [0]}"}}],
+                "usage": {"prompt_tokens": 90, "completion_tokens": 12},
+            })
+
+        with mock.patch.dict(
+            os.environ,
+            {
+                "DISABLE_PAID_PROVIDERS": "1",
+                "GEMINI_API_KEY": "",
+                "GEMINI_API_KEY_2": "",
+                "GROQ_API_KEY": "gsk-live-test",
+                "GROQ_MODEL": "openai/gpt-oss-120b",
+                "OPENROUTER_API_KEY": "",
+            },
+            clear=False,
+        ), mock.patch("urllib.request.urlopen", side_effect=fake_groq):
+            parsed, prov = llm_router.call_structured_llm("sys", "usr", role="critic", exclude_family="google")
+        self.assertEqual(parsed, {"approved": [0]})
+        self.assertEqual(prov, "groq_openai_gpt_oss_120b")
+        self.assertTrue(captured_headers.get("User-agent", "").startswith("Capagraph/1.0"))
+
 
 if __name__ == "__main__":
     unittest.main()
