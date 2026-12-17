@@ -12,7 +12,9 @@
       "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf"
     ],
     "forcepoint-dlp": [
-      "https://www.forcepoint.com/sites/default/files/2026-05/datasheet-fp-dlp-on-prem-en.pdf"
+      "https://www.forcepoint.com/sites/default/files/2026-05/datasheet-fp-dlp-on-prem-en.pdf",
+      "https://help.forcepoint.com/dlp/10/dlp_deploy/077DB42A-C52B-4BF7-9944-F244DEB29884.html",
+      "https://help.forcepoint.com/dlp/10.3.0/dlphelp/25471F4F-6089-4DEB-964D-4BACD7D198F4.html"
     ],
     "netskope-one-sse": [
       "https://docs.netskope.com/en/endpoint-data-loss-prevention",
@@ -214,7 +216,12 @@
     ],
     "kaseya-vsa": [
       "https://www.kaseya.com/products/vsa/",
-      "https://help.vsa10.kaseya.com/help/Content/0-Home/Home.htm"
+      "https://help.vsa10.kaseya.com/help/Content/0-Home/Home.htm",
+      "https://help.vsa10.kaseya.com/help/Content/1-Modules/patch-management/policies-manage-software.htm",
+      "https://help.vsa10.kaseya.com/help/Content/1-Modules/patch-management/custom-titles.htm",
+      "https://help.vsa10.kaseya.com/help/Content/1-Modules/patch-management/patch-review.htm",
+      "https://help.vsa10.kaseya.com/help/Content/2-Administration/configuration/teams-and-users/team-permissions.htm",
+      "https://help.vsa10.kaseya.com/help/Content/1-Modules/devices/remote-control-on-demand.htm"
     ],
     "nable-uem": [
       "https://www.n-able.com/products/n-sight-rmm",
@@ -339,6 +346,49 @@
     "keepit-m365-backup": [
       "https://www.keepit.com/keepit-platform/",
       "https://www.keepit.com/services/backup-entra-id/"
+    ],
+    "fortinet-fortiedr": [
+      "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/236616/out-of-the-box-policies",
+      "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/717228/how-does-fortiedr-work",
+      "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/571623/viewing-device-control-security-events",
+      "https://docs.fortinet.com/document/fortiedr/7.0.0/administration-guide/575440/playbook-policy-actions",
+      "https://docs.fortinet.com/document/fortiedr/6.2.0/administration-guide/288187/remediating-a-device-upon-malware-detection"
+    ],
+    "fortinet-fortimail": [
+      "https://docs.fortinet.com/document/fortimail/7.6.0/cookbook/221814/protecting-against-email-impersonation-in-fortimail",
+      "https://docs.fortinet.com/document/fortimail/7.4.2/administration-guide/352990/configuring-antispam-profiles-and-antispam-action-profiles",
+      "https://docs.fortinet.com/document/fortimail/7.6.1/cli-reference/622553/system-fortiguard-url-protection",
+      "https://docs.fortinet.com/document/fortimail/7.6.3/administration-guide/216309/configuring-fortiguard-services-and-licensed-features"
+    ],
+    "cisco-secure-email": [
+      "https://www.cisco.com/c/en/us/td/docs/security/email-threat-defense/user-guide/secure-email-threat-defense-user-guide/policy.html"
+    ],
+    "kaspersky-next-edr": [
+      "https://www.kaspersky.com/enterprise-security/endpoint-detection-response-edr"
+    ],
+    "paloalto-prisma-access": [
+      "https://docs.paloaltonetworks.com/enterprise-dlp/getting-started/whats-supported-with-enterprise-data-loss-prevention",
+      "https://docs.paloaltonetworks.com/enterprise-dlp/getting-started/about-enterprise-data-loss-prevention"
+    ],
+    "cisco-webex-suite": [
+      "https://help.webex.com/default/article/av6oo3/Enhanced-emergency-calling-for-Webex-Calling",
+      "https://help.webex.com/article/7r8vcg",
+      "https://help.webex.com/en-us/article/nh3jld0",
+      "https://help.webex.com/en-us/article/n0xb944",
+      "https://help.webex.com/article/nst9txu",
+      "https://help.webex.com/article/noolw6w/Workspaces-in-Control-Hub"
+    ],
+    "box-enterprise": [
+      "https://support.box.com/hc/en-us/articles/53212782781331-Box-for-Microsoft-Office-Co-Authoring-Frequently-Asked-Questions",
+      "https://support.box.com/hc/en-us/articles/18099738529555-Using-Microsoft-Office-Co-Authoring-Basics",
+      "https://support.box.com/hc/en-us/articles/47411198368147-Getting-Started-with-Box-Hubs"
+    ],
+    "openai-chatgpt-ent": [
+      "https://help.openai.com/en/articles/11487532-chatgpt-record"
+    ],
+    "darktrace-email": [
+      "https://www.darktrace.com/products/email/data-loss-prevention",
+      "https://www.darktrace.com/resources/darktrace-email-dlp-solution-brief"
     ]
   }
 }

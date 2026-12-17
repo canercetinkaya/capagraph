@@ -3,6 +3,24 @@ import re
 from urllib.parse import unquote, urlsplit
 
 SEARCH_NAMES = {
+    "sentinelone-singularity": "SentinelOne Singularity Complete",
+    "cybereason-edr": "Cybereason EDR",
+    "broadcom-symantec-endpoint": "Symantec Endpoint Security Complete",
+    "symantec-dlp": "Symantec Data Loss Prevention",
+    "bigid-dspm": "BigID DSPM",
+    "trellix-endpoint-edr": "Trellix Endpoint Detection and Response",
+    "withsecure-elements": "WithSecure Elements EDR",
+    "kaseya-vsa": "Kaseya VSA 10",
+    "one-identity-manager": "One Identity Manager",
+    "fortinet-fortiedr": "FortiEDR",
+    "fortinet-fortimail": "FortiMail",
+    "cisco-secure-email": "Cisco Secure Email Threat Defense",
+    "paloalto-prisma-access": "Prisma Access",
+    "darktrace-email": "Darktrace Email",
+    "forcepoint-dlp": "Forcepoint DLP",
+    "cisco-webex-suite": "Webex",
+    "box-enterprise": "Box Enterprise",
+    "openai-chatgpt-ent": "ChatGPT Enterprise",
     "checkpoint-harmony-endpoint": "Check Point Harmony Endpoint",
     "checkpoint-harmony-email": "Check Point Harmony Email & Collaboration",
     "ibm-guardium-dsp": "IBM Guardium Data Security Center",
@@ -12,7 +30,45 @@ SEARCH_NAMES = {
 }
 
 
-def search_terms(pid, name, missing):
+GUIDE_TERMS = {
+    "one-identity-manager": {
+        "periodic_access_reviews": "attestation recertification"
+    },
+    "kaseya-vsa": {
+        "automated_patch_remediation": "patch management software deployment",
+        "thirdparty_app_patch_catalog": "third-party application catalog"
+    },
+    "sentinelone-singularity": {
+        "automated_ransomware_rollback": "ransomware rollback restore files"
+    },
+    "fortinet-fortiedr": {
+        "automated_ransomware_rollback": "ransomware rollback restore files"
+    },
+    "cisco-webex-suite": {
+        "dynamic_e911_location": "enhanced emergency calling E911",
+        "sbc_direct_routing_operator": "local gateway PSTN trunk",
+        "mobile_sim_unified_number": "Webex Go mobile operator"
+    },
+    "box-enterprise": {
+        "realtime_office_coauthoring": "Microsoft Office co-authoring"
+    },
+    "openai-chatgpt-ent": {
+        "meeting_recap_action_items": "record meeting notes action items",
+        "lowcode_agent_builder": "creating GPTs"
+    },
+    "fortinet-fortimail": {
+        "time_of_click_url_protection": "time of click URL protection"
+    },
+    "forcepoint-dlp": {
+        "network_span_tap_appliance": "network monitor SPAN TAP"
+    },
+    "darktrace-email": {
+        "outbound_misdirected_email_guard": "misdirected email prevention"
+    }
+}
+
+
+def search_terms(pid, name, missing, *, cycle=0):
     # In-scope nodes are built from sets. Keep searches reproducible and concise.
     labels = list(dict.fromkeys(missing[n] for n in sorted(missing)))
     product = SEARCH_NAMES.get(pid, name)
@@ -22,6 +78,14 @@ def search_terms(pid, name, missing):
             labels = [endpoint[k] for k in sorted(endpoint)]
         else:
             product = SEARCH_NAMES["checkpoint-harmony-email"]
+    if pid in GUIDE_TERMS:
+        hints = GUIDE_TERMS[pid]
+        available = {n.rsplit(".", 1)[-1] for n in missing}
+        targeted = [hint for leaf, hint in hints.items() if leaf in available]
+        generic = [missing[n] for n in sorted(missing) if n.rsplit(".", 1)[-1] not in hints]
+        labels = list(dict.fromkeys(targeted + generic))
+        if labels:
+            return product, labels[cycle % len(labels)][:140]
     return product, " ".join(labels[:2])[:140]
 
 

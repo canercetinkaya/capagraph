@@ -697,7 +697,9 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
             )
             if not allowed_list:
                 continue
-            search_name, hint_features = search_terms(pid, products[pid]["name"], unverified_nodes)
+            search_name, hint_features = search_terms(
+                pid, products[pid]["name"], unverified_nodes, cycle=datetime.now(timezone.utc).date().toordinal()
+            )
             tavily_attempts += 1
             found_urls = discover_official_urls_via_tavily(
                 search_name,

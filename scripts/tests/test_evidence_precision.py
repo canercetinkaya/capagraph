@@ -79,6 +79,15 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(search_terms('checkpoint-harmony-endpoint','Endpoint & Email',{'b':'B','a':'A'}),
                          ('Check Point Harmony Endpoint','A B'))
 
+    def test_guide_search_rotates_only_missing_features(self):
+        gaps = {'x.dynamic_e911_location': 'Locations', 'x.other': 'Other'}
+        self.assertEqual(search_terms('cisco-webex-suite', 'Suite', gaps),
+                         ('Webex', 'enhanced emergency calling E911'))
+        self.assertEqual(search_terms('cisco-webex-suite', 'Suite', gaps, cycle=1), ('Webex', 'Other'))
+        del gaps['x.dynamic_e911_location']
+        self.assertEqual(search_terms('cisco-webex-suite', 'Suite', gaps), ('Webex', 'Other'))
+        self.assertEqual(search_terms('one-identity-manager', 'IGA', {})[1], '')
+
     def test_topic_links(self):
         items=extract_candidate_links('https://www.ibm.com/docs/start',
             '<a href="/docs/security/endpoint-protection?utm_campaign=z&amp;topic=abc">endpoint protection</a>',
