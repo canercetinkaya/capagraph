@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T18:24:33.040711+00:00",
+  "generatedAt": "2026-12-17T19:24:40.259227+00:00",
   "classification": "probabilistic_forecast",
   "model": "google/timesfm-2.5-200m-pytorch",
   "license": "Apache-2.0",
@@ -16,7 +16,7 @@
       "minRequiredPoints": 21,
       "pointsRemaining": 8,
       "lastObservedDate": "2026-12-17",
-      "lastObservedValue": 1565.0,
+      "lastObservedValue": 1661.0,
       "forecast": null
     },
     "metrics.discovered_sources_total": {
@@ -26,7 +26,7 @@
       "minRequiredPoints": 21,
       "pointsRemaining": 8,
       "lastObservedDate": "2026-12-17",
-      "lastObservedValue": 1765.0,
+      "lastObservedValue": 1596.0,
       "forecast": null
     },
     "metrics.roadmap_tracked_total": {
@@ -46,7 +46,7 @@
       "minRequiredPoints": 21,
       "pointsRemaining": 8,
       "lastObservedDate": "2026-12-17",
-      "lastObservedValue": 322.0,
+      "lastObservedValue": 69.0,
       "forecast": null
     },
     "roadmapByWorkload.copilot": {
