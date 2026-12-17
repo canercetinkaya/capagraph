@@ -1891,7 +1891,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             break
         round_idx += 1
 
-    ordered = curated_batch + coverage_batch + reverify_batch + gap_batch
+    ordered = curated_batch + coverage_batch + gap_batch + reverify_batch
 
     provider_used = None
     attempted_urls: set[str] = set()

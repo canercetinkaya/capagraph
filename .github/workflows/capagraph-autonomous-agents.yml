@@ -109,7 +109,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DISABLE_PAID_PROVIDERS: "1"
-          GEMINI_MIN_INTERVAL_SEC: "2.5"
+          GEMINI_MIN_INTERVAL_SEC: "1.5"
           CAPAGRAPH_MAX_EXTRACTIONS: ${{ inputs.max_extractions || '400' }}
           CAPAGRAPH_MAX_RUNTIME_SEC: ${{ inputs.max_runtime_sec || vars.CAPAGRAPH_MAX_RUNTIME_SEC || '2100' }}
           PYTHONUTF8: "1"

@@ -919,7 +919,7 @@ def call_structured_llm(
             m.strip()
             for m in os.getenv(
                 "GEMINI_MODEL",
-                "gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite,gemma-4-31b-it,gemma-4-26b-a4b-it,gemini-3-flash-preview,gemini-flash-latest",
+                "gemini-3.1-flash-lite-preview,gemini-3-flash-preview,gemini-flash-latest",
             ).split(",")
             if m.strip() and _SAFE_MODEL_SLUG_RE.match(m.strip())
         ]
