@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "updatedAt": "2026-12-15T11:25:03.541628+00:00",
   "activeProvider": "google_gemini_3.1_flash_lite_preview",
-  "totalVerifiedFacts": 1372,
+  "totalVerifiedFacts": 1359,
   "newlyPromotedInLastRun": 174,
   "sourceChecks": {
     "https://www.crowdstrike.com/en-au/platform/next-gen-siem/falcon-onum/": {
@@ -13573,18 +13573,6 @@
       "productId": "eset-protect-enterprise",
       "vendorSlug": "eset",
       "capabilityNodeId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
-      "supportLevel": "full",
-      "factSummaryTr": "ESET PROTECT Enterprise ve üstü katmanlarda sunulan 7/24 Managed Detection & Response (MDR) hizmeti.",
-      "factSummaryEn": "24/7 Managed Detection & Response (MDR) service offered within ESET PROTECT Enterprise and higher tiers.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-mobile-threat-defense/",
-      "sourceSha256": "18f9094d02ad98c3aafafac139380fa9654df49dcc9b8687235f390313a438ab",
-      "verifiedAt": "2026-12-15T11:11:45.288431+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch",
       "supportLevel": "partial",
       "factSummaryTr": "ESET PROTECT Enterprise, isteğe bağlı bir yükseltme olarak MDR hizmeti sunar.",
       "factSummaryEn": "ESET PROTECT Enterprise offers MDR service as an on-demand upgrade.",
@@ -13699,18 +13687,6 @@
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-mobile-threat-defense/",
       "sourceSha256": "18f9094d02ad98c3aafafac139380fa9654df49dcc9b8687235f390313a438ab",
       "verifiedAt": "2026-12-15T11:11:45.288431+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.epp_prevention.automated_ransomware_rollback",
-      "supportLevel": "none",
-      "factSummaryTr": "ESET PROTECT Enterprise tilbyr Ransomware Shield for forebygging, men mangler spesifikk funksjonalitet for automatisert OS/VSS-tilbakerulling.",
-      "factSummaryEn": "ESET PROTECT Enterprise offers Ransomware Shield for prevention but lacks specific functionality for automated OS/VSS rollback.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/file-server-security/",
-      "sourceSha256": "e57a0e51efea276ebd647f1573f6ab385f5d1f1889e0e7217dacb5eddc9d0f50",
-      "verifiedAt": "2026-12-15T11:11:48.631685+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -13867,18 +13843,6 @@
       "officialSourceUrl": "https://www.eset.com/uk/business/solutions/learn-more-about-advanced-threat-defense/",
       "sourceSha256": "4d64a0bc3b213d5860acdedb3f662e245a561adaa2a1d4ba5d05488d6354aaaf",
       "verifiedAt": "2026-12-15T11:11:49.211311+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "eset-protect-enterprise",
-      "vendorSlug": "eset",
-      "capabilityNodeId": "endpoint_security.vulnerability_exposure.realtime_cve_inventory",
-      "supportLevel": "full",
-      "factSummaryTr": "ESET PROTECT Enterprise tilbyr sårbarhets- og patchbehandling for sporing av CVE-er i operativsystemer og applikasjoner.",
-      "factSummaryEn": "ESET PROTECT Enterprise offers Vulnerability & Patch Management for tracking CVEs in operating systems and applications.",
-      "officialSourceUrl": "https://www.eset.com/uk/business/solutions/file-server-security/",
-      "sourceSha256": "e57a0e51efea276ebd647f1573f6ab385f5d1f1889e0e7217dacb5eddc9d0f50",
-      "verifiedAt": "2026-12-15T11:11:48.631685+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -15812,18 +15776,6 @@
       "sourceSha256": "e1e82fa8ab433bd78129c4dfe02b80a4c0545065d85a634f94288d69d0656506",
       "verifiedAt": "2026-12-15T08:53:30.880651+00:00",
       "verificationMethod": "source-rule"
-    },
-    {
-      "productId": "google-workspace-ent",
-      "vendorSlug": "google-workspace",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning",
-      "supportLevel": "full",
-      "factSummaryTr": "Google Workspace Enterprise Standard, Google endpoint management (GEM) ve sıfır dokunuşla kayıt (zero-touch enrollment) kullanarak Android cihazların otomatik kurulumunu destekler.",
-      "factSummaryEn": "Google Workspace Enterprise Standard supports automated device setup for Android using Google endpoint management (GEM) and zero-touch enrollment.",
-      "officialSourceUrl": "https://knowledge.workspace.google.com/admin/devices/about-android-device-management-with-google-endpoint-management",
-      "sourceSha256": "37e28cc383798b9a9b79702b2381c1046f25e15bc88525165bfa2ffb2d6b4aa1",
-      "verifiedAt": "2026-12-15T11:12:58.662842+00:00",
-      "verificationMethod": "extractor-critic"
     },
     {
       "productId": "google-workspace-ent",
@@ -18049,18 +18001,6 @@
       "productId": "manageengine-endpoint-central",
       "vendorSlug": "manageengine",
       "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
-      "supportLevel": "partial",
-      "factSummaryTr": "ManageEngine Endpoint Central (MDM Plus), Professional sürüm ve altındaki temel varlık yönetimi özellikleri kapsamında konum ve pil seviyesi takibi gibi temel telemetri sunmaktadır.",
-      "factSummaryEn": "ManageEngine Endpoint Central (MDM Plus) provides basic telemetry such as location and battery level tracking under its Professional edition and underlying asset management features.",
-      "officialSourceUrl": "https://www.manageengine.com/mobile-device-management/bring-your-own-device-byod-management.html",
-      "sourceSha256": "7d5e168ed64d3ef9c895daaa6515b08cc8f7bc098f5cc3c105fb84b4f25f0c20",
-      "verifiedAt": "2026-12-15T11:14:54.934375+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "manageengine-endpoint-central",
-      "vendorSlug": "manageengine",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics",
       "supportLevel": "full",
       "factSummaryTr": "ManageEngine Endpoint Central, son kullanıcı cihaz performansını ve deneyimini izleyen Digital Employee Experience (DEX) yeteneği içerir.",
       "factSummaryEn": "ManageEngine Endpoint Central includes Digital Employee Experience (DEX) monitoring and proactive remediation.",
@@ -19237,18 +19177,6 @@
       "productId": "ninjaone-rmm",
       "vendorSlug": "ninjaone",
       "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
-      "supportLevel": "full",
-      "factSummaryTr": "NinjaOne, Windows yama yönetimi ve dağıtım halkaları (Windows Patch Management: Performing Ring Deployments in NinjaOne) aracılığıyla işletim sistemi güncellemeleri ve yama dağıtım halkaları sağlar.",
-      "factSummaryEn": "NinjaOne provides operating system update policies and patch deployment rings through its Windows patch management functionality (Windows Patch Management: Performing Ring Deployments in NinjaOne).",
-      "officialSourceUrl": "https://www.ninjaone.com/docs/endpoint-management/remote-control/",
-      "sourceSha256": "8379879258c9f4955a059c2eb822c454c9bbdf4a18cc1cf28efb6c15ebb36982",
-      "verifiedAt": "2026-12-15T11:15:52.237877+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "ninjaone-rmm",
-      "vendorSlug": "ninjaone",
-      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
       "supportLevel": "partial",
       "factSummaryTr": "NinjaOne politika tabanlı otomasyonla Windows, macOS ve Linux işletim sistemi güncellemelerini dağıtır; RMM ajanıyla çalışır.",
       "factSummaryEn": "NinjaOne automates OS update policies and deployment across Windows, macOS, and Linux endpoints via its RMM agent.",
@@ -19411,18 +19339,6 @@
       "officialSourceUrl": "https://www.zscaler.com/it/resources/data-sheets/zscaler-zero-trust-sd-wan-datasheet.pdf",
       "sourceSha256": "472e58f9bc8394331c1c598fc79035a79bdb571d346bd67a79a155d743f067cc",
       "verifiedAt": "2026-12-15T11:15:59.445562+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "okta-zscaler-stack",
-      "vendorSlug": "okta-zscaler",
-      "capabilityNodeId": "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi",
-      "supportLevel": "full",
-      "factSummaryTr": "Zscaler Zero Trust Browser, herhangi bir cihazda güvenli tarama ve özel uygulama erişimi için Uzaktan Tarayıcı İzolasyonu (RBI) yeteneği sağlar.",
-      "factSummaryEn": "Zscaler Zero Trust Browser provides Remote Browser Isolation (RBI) capability for secure browsing and private app access on any device.",
-      "officialSourceUrl": "https://www.zscaler.com/learn/zero-trust-sd-wan-vs-legacy-sd-wan",
-      "sourceSha256": "a32280bd6ac1cafa0c36b8ed9594584196ea6f703e55cd8ee7ad0a763b80d2a5",
-      "verifiedAt": "2026-12-15T11:16:01.031108+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -20293,18 +20209,6 @@
       "productId": "ping-identity-workforce",
       "vendorSlug": "pingidentity",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
-      "supportLevel": "partial",
-      "factSummaryTr": "Risikobasierte adaptive MFA und Risikobewertung (Geo-Velocity, IP-Reputation) für Bedrohungserkennung werden in der Plus-Editionsstufe von PingOne for Workforce bereitgestellt.",
-      "factSummaryEn": "Risk-based adaptive MFA and risk evaluation (geo-velocity, IP reputation) for threat detection are provided in the Plus edition tier of PingOne for Workforce.",
-      "officialSourceUrl": "https://www.pingidentity.com/de-de/docs/assets/3503-pingone-for-workforce-datasheet",
-      "sourceSha256": "b5742d5d538d2c40eaf06509b8c02e2a01eaf87a15f7d5eae7c77075c099b6b7",
-      "verifiedAt": "2026-12-15T11:16:51.428884+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "ping-identity-workforce",
-      "vendorSlug": "pingidentity",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
       "supportLevel": "full",
       "factSummaryTr": "Ping Identity, yapay zekâ destekli sahtekârlık önleme ve gerçek zamanlı risk analiziyle şüpheli oturumları korur.",
       "factSummaryEn": "Ping Identity enforces AI-driven fraud prevention and real-time risk analysis across identity interactions.",
@@ -21048,18 +20952,6 @@
     {
       "productId": "rsa-id-plus",
       "vendorSlug": "rsa",
-      "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection",
-      "supportLevel": "full",
-      "factSummaryTr": "RSA ID Plus (Hybrid IAM E3 planı), yapay zeka destekli risk tabanlı kimlik koruması ve anormal oturum açma tespiti sunar.",
-      "factSummaryEn": "RSA ID Plus (Hybrid IAM E3 plan) delivers AI-powered risk-based identity protection and anomalous sign-in detection capabilities.",
-      "officialSourceUrl": "https://www.rsa.com/products/securid/",
-      "sourceSha256": "086b51d401f8be91c83384987921a5cf70f2728effad6f9f63caad8ef851c265",
-      "verifiedAt": "2026-12-15T11:10:18.908807+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "rsa-id-plus",
-      "vendorSlug": "rsa",
       "capabilityNodeId": "identity_zero_trust.workforce_iam_ca.self_service_password_writeback",
       "supportLevel": "none",
       "factSummaryTr": "RSA ID Plus & SecurID Workforce Access belgesinde self-servis parola sıfırlama AD yazma (writeback) yeteneğinden bahsedilmemektedir.",
@@ -21331,18 +21223,6 @@
       "officialSourceUrl": "https://support.safetica.com/en/knowledge-base/user-tags",
       "sourceSha256": "2893499e7ed90d1b15e1c82b18596ce8c9e38ebe921deef7c18cc2514498a0ea",
       "verifiedAt": "2026-12-15T11:17:16.396171+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "safetica-dlp",
-      "vendorSlug": "safetica",
-      "capabilityNodeId": "data_security.endpoint_dlp.usb_removable_block",
-      "supportLevel": "full",
-      "factSummaryTr": "Safetica Intelligent Data Security (DLP & Insider Risk) provides device control and blocks data exfiltration to USB and removable storage devices within Safetica.",
-      "factSummaryEn": "Safetica Intelligent Data Security (DLP & Insider Risk) supplies device control and blocks data exfiltration to USB and removable storage devices within Safetica.",
-      "officialSourceUrl": "https://safetica.com/solutions/insider-threat",
-      "sourceSha256": "380ea16d7934434c2a98845ef024ce894797fa7ae4c5f6b3ea84f0b9adaddb59",
-      "verifiedAt": "2026-12-15T11:17:13.906355+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -21835,18 +21715,6 @@
       "officialSourceUrl": "https://slack.com/intl/pt-br/help/articles/236067467-Ajustar-o-n%C3%ADvel-de-zoom-no-Slack",
       "sourceSha256": "4ac040fd456e0f5918b51a10d490eebeb14af1bbe5492218667f037887c221f8",
       "verifiedAt": "2026-12-15T11:17:21.959102+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "slack-pro",
-      "vendorSlug": "slack",
-      "capabilityNodeId": "collaboration_meetings.video_events.hd_video_screen_collab",
-      "supportLevel": "full",
-      "factSummaryTr": "Slack Business+ / Enterprise planlarǁnda Huddles özelliği kapsamǁnda ekran paylaǧǁmlǁ ve video görüşme yetenekleri sunulmaktadǁr.",
-      "factSummaryEn": "Slack Business+ and Enterprise plans provide video meeting and screen sharing capabilities through Slack Huddles.",
-      "officialSourceUrl": "https://slack.com/features/huddles",
-      "sourceSha256": "cfb9c66e8591d579f533952ade333685997a182a4b9cfa72d9272fe00976f5b6",
-      "verifiedAt": "2026-12-15T11:17:19.055507+00:00",
       "verificationMethod": "extractor-critic"
     },
     {
@@ -22976,18 +22844,6 @@
       "sourceSha256": "669651bf4855de6cde6a31db5d2c87cddd82c7d94acf9f10b7139d1b819d7f3b",
       "verifiedAt": "2026-12-15T11:18:32.214533+00:00",
       "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "teamviewer-tensor",
-      "vendorSlug": "teamviewer",
-      "capabilityNodeId": "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote",
-      "supportLevel": "related",
-      "factSummaryTr": "TeamViewer Remote, Host kurulmuş cihazlarda gözetimsiz erişimi belgeliyor. Bu kaynak Tensor sunucu ve OT kapsamını ayrı ayrı doğrulamıyor.",
-      "factSummaryEn": "TeamViewer Remote documents unattended access on devices with Host installed. This source does not establish Tensor server and OT coverage separately.",
-      "officialSourceUrl": "https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-remote/remote-control/provide-unattended-remote-support/",
-      "sourceSha256": "bb88a2f99906dd6c5ba28489c532cf03a0aee4bd01f506fe2d92a3ffbdc8adcb",
-      "verifiedAt": "2026-12-15T08:53:11.975103+00:00",
-      "verificationMethod": "source-rule"
     },
     {
       "productId": "teamviewer-tensor",
@@ -24823,18 +24679,6 @@
       "officialSourceUrl": "https://www.zoom.com/en/products/meeting-rooms/hardware/guide/",
       "sourceSha256": "f78344a806fcf52e7c98e2cefb3b5e32050bde2986a452d9645748e3a22b01e1",
       "verifiedAt": "2026-12-15T11:21:02.059611+00:00",
-      "verificationMethod": "extractor-critic"
-    },
-    {
-      "productId": "zoom-workplace-phone",
-      "vendorSlug": "zoom",
-      "capabilityNodeId": "voice_contact_center.cloud_pbx.pbx_call_control_ivr",
-      "supportLevel": "none",
-      "factSummaryTr": "Otomatik sekreter ve IVR gibi Bulut PBX özellikleri kurumsal özellikler olarak belirlenmiştir ve Zoom Workplace Business + Zoom Phone ürün paketinde yer almamaktadır.",
-      "factSummaryEn": "Cloud PBX features such as auto-attendant and IVR are designated as enterprise features and are not included in the Zoom Workplace Business + Zoom Phone product bundle.",
-      "officialSourceUrl": "https://zoom.us/pricing",
-      "sourceSha256": "b99d7c58c1e70e8fe20808ec8f539c0574d45fb060de88f6ff0ee1c0c6158634",
-      "verifiedAt": "2026-12-15T11:21:29.275945+00:00",
       "verificationMethod": "extractor-critic"
     },
     {

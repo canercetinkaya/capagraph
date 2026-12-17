@@ -1648,10 +1648,11 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         return [], None, counts, set()
     approved = {i for i in review["approved"] if type(i) is int and 0 <= i < len(candidates)}
 
-    # Optional 3rd-family OpenRouter second-opinion review on disputed literal-quote candidates
+    # Optional 3rd-family OpenRouter second-opinion review on disputed literal-quote candidates (opt-in)
     disputed_indices = [i for i in range(len(candidates)) if i not in approved]
     if (
-        disputed_indices
+        os.getenv("CAPAGRAPH_ENABLE_SECOND_OPINION") == "1"
+        and disputed_indices
         and accepts_second
         and provider != "model"
         and os.getenv("OPENROUTER_API_KEY", "").strip()
@@ -1704,6 +1705,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     checks = {url: check for url, check in prior.get("sourceChecks", {}).items()
               if url in deferred_sources and url not in sources and len(bindings.get(url, ())) == 1}
     facts = {}
+    deferred_drift_facts = {}
     quarantined = []
     for f in prior.get("facts", []):
         product_id, url, node_id = (f.get(k) for k in ("productId", "officialSourceUrl", "capabilityNodeId"))
@@ -1719,13 +1721,16 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         product_ids = bindings.get(url, set())
         if product_id not in product_ids:
             continue
+        is_sha_drift = False
         if target is None:
             policy = deferred_sources.get(url, {})
             if not policy:
                 continue
             target = {"content_usage": policy.get("contentUsagePolicy"), "vendor": policy.get("vendorSlug")}
-        elif not target.get("ok") or f.get("sourceSha256") != target.get("sha256"):
+        elif not target.get("ok"):
             continue
+        elif f.get("sourceSha256") != target.get("sha256"):
+            is_sha_drift = True
         if target.get("content_usage") == "metadata_link_only" or (url not in PILOTS and url not in MULTI_PILOTS and len(product_ids) != 1):
             continue
         if f.get("verificationMethod") not in {"source-rule", "extractor-critic"}:
@@ -1744,6 +1749,11 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if (expires <= now and not target.get("cleaned_text")) or (url not in PILOTS and node_id not in feature_sets.get(product_id, {})):
             continue
         if f.get("vendorSlug") != target.get("vendor"):
+            continue
+        if is_sha_drift:
+            # Retain only if runtime budget/limit prevents re-checking this URL in the current run
+            if url not in PILOTS and url not in MULTI_PILOTS:
+                deferred_drift_facts[(product_id, node_id, url)] = f
             continue
         if target.get("cleaned_text"):
             f = {**f, "verifiedAt": target["checked_at"]}
@@ -1863,6 +1873,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
     ordered = curated_batch + coverage_batch + reverify_batch + gap_batch
 
     provider_used = None
+    attempted_urls: set[str] = set()
     for _, url, product_id, target in ordered[:limit]:
         if budget is not None and not budget.remaining():
             break
@@ -1891,6 +1902,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             )
         except RuntimeBudgetExpired:
             break
+        attempted_urls.add(url)
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
         rejected_nodes = counts.pop("rejectedOntologyIds", [])
         critic_used = counts.pop("_criticProvider", None)
@@ -1919,15 +1931,45 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         for record in records:
             by_node[record["capabilityNodeId"]].append(record)
         for node_id, candidates in by_node.items():
-            if len({record["supportLevel"] for record in candidates}) == 1:
-                facts[(product_id, node_id, url)] = candidates[0]
-                verified_nodes_by_product[product_id].add(node_id)
-                if provider != "model":
-                    record_verified_mapping(provider, product_id, node_id)
-                    if critic_used and critic_used != "model":
-                        record_verified_mapping(critic_used, product_id, node_id)
-            else:
+            candidate_levels = {record["supportLevel"] for record in candidates}
+            if len(candidate_levels) != 1:
                 quarantined.append({"productId": product_id, "capabilityNodeId": node_id, "officialSourceUrl": url, "reason": "conflicting-claims"})
+                continue
+            proposed_level = next(iter(candidate_levels))
+            existing_other_levels = {
+                f["supportLevel"]
+                for (p, n, u), f in facts.items()
+                if p == product_id and n == node_id and u != url
+            }
+            if existing_other_levels and existing_other_levels != {proposed_level}:
+                quarantined.append({
+                    "productId": product_id,
+                    "capabilityNodeId": node_id,
+                    "officialSourceUrl": url,
+                    "reason": "cross-url-conflicting-claims",
+                    "proposedLevel": proposed_level,
+                    "existingLevels": sorted(existing_other_levels),
+                })
+                continue
+            facts[(product_id, node_id, url)] = candidates[0]
+            verified_nodes_by_product[product_id].add(node_id)
+            if provider != "model":
+                record_verified_mapping(provider, product_id, node_id)
+                if critic_used and critic_used != "model":
+                    record_verified_mapping(critic_used, product_id, node_id)
+
+    # Restore prior verified facts for sha256-drifted URLs that were NOT reached before budget/limit expired
+    for (product_id, node_id, url), old_fact in deferred_drift_facts.items():
+        if url in attempted_urls:
+            continue
+        existing_levels = {
+            f["supportLevel"]
+            for (p, n, _), f in facts.items()
+            if p == product_id and n == node_id
+        }
+        if existing_levels and old_fact.get("supportLevel") not in existing_levels:
+            continue
+        facts.setdefault((product_id, node_id, url), old_fact)
 
     old_keys = {(f.get("productId"), f.get("capabilityNodeId"), f.get("officialSourceUrl"), f.get("sourceSha256"))
                 for f in prior.get("facts", [])}

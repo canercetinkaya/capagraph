@@ -445,6 +445,74 @@ class HybridHardeningTests(unittest.TestCase):
         self.assertEqual(prov, "groq_openai_gpt_oss_120b")
         self.assertTrue(captured_headers.get("User-agent", "").startswith("Capagraph/1.0"))
 
+    def test_budget_exhausted_preserves_unreached_drifted_facts_and_quarantines_cross_url_conflicts(self):
+        now = datetime(2026, 12, 17, 12, 0, tzinfo=timezone.utc)
+        url_a = "https://docs.example.com/guide-a"
+        url_b = "https://docs.example.com/guide-b"
+        pid = "example-dlp"
+        nid = "data_security.endpoint_dlp.usb_block"
+        prior = {
+            "schemaVersion": 2,
+            "facts": [
+                {
+                    "productId": pid,
+                    "vendorSlug": "example",
+                    "capabilityNodeId": nid,
+                    "supportLevel": "full",
+                    "factSummaryTr": "Example DLP USB engelleme saglar.",
+                    "factSummaryEn": "Example DLP enforces USB blocking.",
+                    "officialSourceUrl": url_a,
+                    "sourceSha256": "a" * 64,
+                    "verifiedAt": now.isoformat(),
+                    "verificationMethod": "extractor-critic",
+                }
+            ],
+            "sourceChecks": {},
+        }
+        # url_a HTML drifted (sha256 changed to 'b'*64), but limit=0 (or exhausted budget) prevents reaching it
+        targets = [
+            {"url": url_a, "vendor": "example", "ok": True, "cleaned_text": "Updated header text.", "checked_at": now.isoformat(), "sha256": "b" * 64},
+            {"url": url_b, "vendor": "example", "ok": True, "cleaned_text": "Example DLP supports partial USB blocking on Windows only.", "checked_at": now.isoformat(), "sha256": "c" * 64},
+        ]
+        bindings = {url_a: {pid}, url_b: {pid}}
+        products = {pid: {"id": pid, "name": "Example DLP", "sources": [url_a]}}
+        fsets = {pid: {nid: "USB Device Control"}}
+
+        # 1. With limit=0 (unreached due to budget/limit), drifted url_a's prior fact MUST be preserved
+        snap_deferred, _ = pe.reconcile_evidence(
+            prior, targets, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 0, lambda *_, **__: self.fail("should not call LLM when limit=0"), lambda *_: True,
+        )
+        self.assertEqual(len(snap_deferred["facts"]), 1)
+        self.assertEqual(snap_deferred["facts"][0]["officialSourceUrl"], url_a)
+
+        # 2. When url_a is unchanged (full) and url_b proposes conflicting 'partial', url_b must be quarantined
+        targets_unchanged = [
+            {**targets[0], "sha256": "a" * 64},
+            targets[1],
+        ]
+
+        def fake_conflict_call(sys_p, usr_p, **kwargs):
+            if kwargs.get("role") == "critic":
+                return {"approved": [0]}, "groq_openai_gpt_oss_120b"
+            return {
+                "facts": [{
+                    "nodeId": nid,
+                    "level": "partial",
+                    "quote": "Example DLP supports partial USB blocking on Windows only.",
+                    "noteTr": "Example DLP yalnizca Windows uzerinde kismi USB engelleme saglar.",
+                    "noteEn": "Example DLP supports partial USB blocking on Windows endpoints only.",
+                }]
+            }, "google_gemini_3.1_flash_lite_preview"
+
+        snap_conflict, q = pe.reconcile_evidence(
+            prior, targets_unchanged, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, fake_conflict_call, lambda *_: True,
+        )
+        levels = {f["supportLevel"] for f in snap_conflict["facts"] if f["capabilityNodeId"] == nid}
+        self.assertEqual(levels, {"full"})
+        self.assertTrue(any(item.get("reason") == "cross-url-conflicting-claims" for item in q))
+
 
 if __name__ == "__main__":
     unittest.main()
