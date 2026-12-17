@@ -1,0 +1,47 @@
+name: Validate evidence additions
+on:
+  push:
+    branches: [evidence/deepseek-gap-835b509]
+    paths: ['.github/workflows/verify-gap-delta.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.before == '2097cba37f032cd00500ff6e8b6e02b5deea77f0' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 835b50907ce7e9e406e7803ede3b552625daeb79
+          persist-credentials: false
+      - name: Verify incremental evidence without replacing previous rows
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('db/autonomous_verified_facts.json')
+          data=json.loads(p.read_text())
+          additions=json.loads(r'''[{"productId":"checkpoint-harmony-email","vendorSlug":"checkpoint","capabilityNodeId":"email_collab_security.inbound_phish_malware.vendor_supply_chain_compromise","supportLevel":"full","factSummaryTr":"Check Point Email Security, ele geçirilmiş olabilecek iş ortaklarını belirler. Varsayılan olarak bu ortakların alan adlarından gelen iletileri daha sıkı kimlik avı kontrollerinden geçirir.","factSummaryEn":"Check Point Email Security detects potentially compromised partners. By default it applies stricter phishing checks to messages from their domains.","officialSourceUrl":"https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/partner-risk-assessment/partner-risk-assessment-compromised-partners.html","sourceSha256":"dcbee55647e77616390abc62f55bf0be0d1903de0e70dd5d8af44a1fb1c8d617","verifiedAt":"2026-12-17T20:36:28.661662+00:00","verificationMethod":"extractor-critic"},{"productId":"kaspersky-next-edr","vendorSlug":"kaspersky","capabilityNodeId":"endpoint_security.edr_xdr_hunting.automatic_attack_disruption","supportLevel":"partial","factSummaryTr":"Kaspersky Next EDR Expert toplu saldırıları otomatik engeller. Kaynak, devam eden saldırıların XDR ile farklı sistemlerde durdurulduğunu doğrulamıyor.","factSummaryEn":"Kaspersky Next EDR Expert automatically blocks mass attacks. The source does not establish coordinated XDR disruption across systems.","officialSourceUrl":"https://www.kaspersky.com/enterprise-security/endpoint-detection-response-edr","sourceSha256":"a2df0b26fb4e4f35afe58f1dcd2c9ebb2d3126b8fe68e1641f5a55bfd8130cd9","verifiedAt":"2026-12-17T20:33:28.294116+00:00","verificationMethod":"extractor-critic"},{"productId":"kaspersky-next-edr","vendorSlug":"kaspersky","capabilityNodeId":"endpoint_security.edr_xdr_hunting.behavioral_edr_timeline","supportLevel":"partial","factSummaryTr":"Kaspersky Next EDR Expert, uç nokta verilerini kullanarak olay incelemesini ve kök neden analizini destekler. Kaynak, olayları bir zaman çizelgesinde gösterdiğini doğrulamıyor.","factSummaryEn":"Kaspersky Next EDR Expert supports endpoint telemetry investigation and root cause analysis. The source does not confirm a visual event timeline.","officialSourceUrl":"https://www.kaspersky.com/enterprise-security/endpoint-detection-response-edr","sourceSha256":"a2df0b26fb4e4f35afe58f1dcd2c9ebb2d3126b8fe68e1641f5a55bfd8130cd9","verifiedAt":"2026-12-17T20:33:28.294116+00:00","verificationMethod":"extractor-critic"},{"productId":"kaspersky-next-edr","vendorSlug":"kaspersky","capabilityNodeId":"endpoint_security.epp_prevention.fileless_memory_exploit_guard","supportLevel":"partial","factSummaryTr":"Kaspersky Next EDR Foundations dosyasız kötü amaçlı yazılımları engeller. Kaynak, bellekteki açıklardan yararlanma girişimlerine karşı korumanın kapsamını belirtmiyor.","factSummaryEn":"Kaspersky Next EDR Foundations blocks fileless malware. The source does not specify the extent of protection against memory exploits.","officialSourceUrl":"https://www.kaspersky.com/next-edr-foundations","sourceSha256":"1251af77e3fef786292e716047cf781564f5900d676ed458b32e39cd6d3b974c","verifiedAt":"2026-12-17T20:33:28.117985+00:00","verificationMethod":"extractor-critic"}]''')
+          existing={(x['productId'],x['capabilityNodeId']) for x in data['facts'] if x['supportLevel']!='related'}
+          for row in additions:
+              key=row['productId'],row['capabilityNodeId']
+              assert key not in existing
+              existing.add(key)
+          data['facts'].extend(additions)
+          data['totalVerifiedFacts']=len(data['facts'])
+          data['updatedAt']=max(x['verifiedAt'] for x in additions)
+          data['newlyPromotedInLastRun']=len(additions)
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          pathlib.Path('additions.json').write_text(json.dumps(additions,ensure_ascii=False,indent=2))
+          PY
+          python3 scripts/evidence_publish_guard.py --baseline-ref HEAD --json-out guard.json
+          python3 scripts/compliance_ci_gate.py
+          git diff -- db/autonomous_verified_facts.json > evidence.patch
+          git apply --check --reverse evidence.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-gap-additions
+          retention-days: 30
+          path: |
+            additions.json
+            guard.json
+            evidence.patch
