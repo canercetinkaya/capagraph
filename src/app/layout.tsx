@@ -138,6 +138,11 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="H6em7QPFzcJYCV4iiVuSjw"
+          async
+        />
       </head>
       <body>
         <script
