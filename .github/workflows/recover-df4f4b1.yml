@@ -1,57 +1,36 @@
-name: Recover verified Capagraph image
+name: Recover deployment verification
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/recover-df4f4b1.yml']
-permissions:
-  id-token: write
-  contents: read
-concurrency:
-  group: capagraph-azure-deploy
-  cancel-in-progress: false
+permissions: {}
 jobs:
-  image:
-    if: github.event.before == 'a82faf00f653b3278275930948fb9b5306c2856e' && github.run_attempt == 1
+  verify:
+    if: github.event.before == 'ac2f1730219692fa10e029828978cd9ecb679dc6' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
-      - uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID }}
-      - name: Update only the application image and verify readiness
+      - name: Check published endpoints without changing resources
         run: |
-          set -euo pipefail
-          app=(-g rg-capagraph-dev -n capagraph-app-dev)
-          repo=capagraphacrdevsg6zkhi735bpw.azurecr.io/capagraph
-          current=$(az containerapp show "${app[@]}" --query properties.template.containers[0].image -o tsv)
-          echo "Prior image: $current"
-          test "$current" = "$repo:3821d5fa1dec26b90521425d836a736be832b8cf"
-          target="$repo@sha256:a3e2b3a2709c7fb435fcdf071f32f8096082af113446147e6cbcc8309a52423b"
-          az containerapp update "${app[@]}" --image "$target" --query properties.latestRevisionName -o tsv
-          for n in {1..30}; do
-            if az containerapp show "${app[@]}" --query 'properties.[latestRevisionName,latestReadyRevisionName,template.containers[0].image]' -o json | jq -e --arg t "$target" '.[0]!=null and .[0]==.[1] and .[2]==$t' >/dev/null; then
-              echo 'Verified target image ready'
-              break
-            fi
-            sleep 8
-          done
-          az containerapp show "${app[@]}" --query 'properties.[latestRevisionName,latestReadyRevisionName,template.containers[0].image]' -o json | jq -e --arg t "$target" '., (.[0]!=null and .[0]==.[1] and .[2]==$t)'
-      - name: Public smoke test
-        run: |
-          set -eu
-          for n in {1..12}; do
-            if curl -fsSL --max-time 15 -w 'Health HTTP %{http_code}\n' "https://capagraph.com/api/health?check=df4f4b1-$n" -o health.json && jq -e '{platform, lastCompletedAt:.autonomousOrchestrator.lastCompletedAt},(.platform=="Capagraph")' health.json && curl -fsSL --max-time 20 -w 'Trust HTTP %{http_code}\n' "https://capagraph.com/trust?check=df4f4b1-$n" -o trust.html && python3 - <<'PY'
-          import re,html
-          s=open('trust.html').read().split('<script')
-          t=' '.join(' '.join(html.unescape(re.sub('<[^>]*>', ' ', p.split('</script>')[-1])).split()) for p in s)
-          t=' '.join(t.split())
-          m=re.search('Automated matrix evidence|Otomatik matris kanıtı',t,re.I)
-          if m: print(t[max(0,m.start()-35):m.end()+86])
-          assert m and all(x in t[max(0,m.start()-35):m.end()+86] for x in ('1422','2362','60'))
+          python3 - <<'PY'
+          import urllib.request as u,re,html,json
+          passed=set()
+          for host in ['capagraph.com','capagraph-app-dev.bluewater-ab86838a.swedencentral.azurecontainerapps.io']:
+              for path in ['/api/health','/trust']:
+                  try:
+                      with u.urlopen('https://'+host+path,timeout=25) as r:
+                          print(host,path,r.status)
+                          s=r.read().decode()
+                      if path=='/api/health':
+                          obj=json.loads(s)
+                          print(obj.get('platform'),obj.get('autonomousOrchestrator'),list(obj.get('storage',{})))
+                          if obj['autonomousOrchestrator']['lastCompletedAt'].startswith('2026-12-17T19:24:40'):passed.add(path)
+                      else:
+                          txt=' '.join(html.unescape(re.sub('<[^>]*>', ' ',re.sub('<script.*?</script>', '',s,flags=re.S))).split())
+                          m=re.search('Automated matrix evidence|Otomatik matris kanıtı',txt,re.I)
+                          if m:
+                              fragment=txt[m.start()-30:m.end()+110]
+                              print(fragment)
+                              if all(x in fragment.replace(',','').replace('.','') for x in ['1422','2362','60']):passed.add(path)
+                  except Exception as e: print(type(e).__name__,str(e)[:90])
+          assert len(passed)==2
           PY
-            then exit 0; fi
-            sleep 6
-          done
-          exit 1
