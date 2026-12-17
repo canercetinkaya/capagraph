@@ -46,6 +46,12 @@ class PrecisionTests(unittest.TestCase):
         self.assertTrue(supports_quote(pid, 'edr.server_edr', 'EDR for Linux servers', ''))
         self.assertTrue(supports_quote(pid, 'edr.workstation_edr', 'EDR for workstations', ''))
 
+    def test_remote_command_is_not_interactive(self):
+        pid = 'checkpoint-harmony-endpoint'
+        node = 'edr.interactive_remote_shell'
+        self.assertFalse(supports_quote(pid, node, 'Remote Command and Kill Process operations', ''))
+        self.assertTrue(supports_quote(pid, node, 'Open an interactive remote shell', ''))
+
     def test_pdf(self):
         pages=[Mock() for _ in range(62)]
         for i,page in enumerate(pages):

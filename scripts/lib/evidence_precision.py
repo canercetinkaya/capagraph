@@ -55,6 +55,10 @@ def document_nodes(pid, url, nodes):
 def supports_quote(pid, node, quote, context):
     # A generic OS or "endpoint" claim does not identify the deployment target.
     if pid == "checkpoint-harmony-endpoint":
+        if node.endswith(".interactive_remote_shell") and not re.search(
+            r"\b(?:interactive (?:remote )?(?:shell|terminal|console|session)|remote (?:shell|terminal)|live terminal)\b", quote, re.I
+        ):
+            return False
         if node.endswith(".server_edr") and not re.search(
             r"\b(?:windows server|linux servers?|server (?:endpoints?|protection|operating systems?|edr|workloads?)|on servers?|for servers?)\b", quote, re.I
         ):
