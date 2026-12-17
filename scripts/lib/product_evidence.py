@@ -1740,7 +1740,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             acc = str(target.get("access_status") or "")
             if acc in {
                 "http_403", "http_406", "http_408", "http_429", "http_451",
-                "fetch_error", "js_only",
+                "fetch_error", "js_only", "document_too_large", "pdf_extract_empty",
                 "robots_disallowed", "redirect_robots_disallowed",
             } or acc.startswith("http_5"):
                 is_transient_outage = True
