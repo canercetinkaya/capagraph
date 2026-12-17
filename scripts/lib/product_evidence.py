@@ -1770,8 +1770,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             facts[(product_id, node_id, url)] = f
             continue
         if is_sha_drift:
-            # Retain if runtime budget/limit prevents re-checking this URL, or if re-extraction only reviews a subset
-            if url not in PILOTS and url not in MULTI_PILOTS:
+            # Retain extractor-critic facts on sha256-drifted live pages (including MULTI_PILOTS URLs)
+            # when runtime budget/limit or noisy re-extraction prevents fresh re-verification.
+            if f.get("verificationMethod") == "extractor-critic":
                 deferred_drift_facts[(product_id, node_id, url)] = f
             continue
         if target.get("cleaned_text"):
