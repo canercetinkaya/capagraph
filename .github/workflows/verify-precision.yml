@@ -1,0 +1,24 @@
+name: Public release smoke check
+on:
+  push:
+    branches: [fix/pdf-sections-266c3c7]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as u, re
+          for url in ('https://capagraph.com/api/health','https://capagraph.com/trust','https://capagraph.com/trust?release=e448e08'):
+              with u.urlopen(u.Request(url,headers={'Cache-Control':'no-cache'}), timeout=25) as resp:
+                  print('PROBE',url,resp.status,resp.headers.get('CF-Cache-Status'))
+                  if '/trust' in url:
+                      doc=resp.read().decode()
+                      body=re.sub('<[^>]*>', ' ',doc.split('</body>')[0])
+                      body=' '.join(body.split())
+                      i=body.find('Automated matrix evidence')
+                      print('COUNT',body[i:i+110])
+                      print('METRICS',re.findall(r'\b1,?42[25]\b',body)[:4])
+          PY
