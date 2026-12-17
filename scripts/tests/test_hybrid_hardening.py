@@ -513,6 +513,47 @@ class HybridHardeningTests(unittest.TestCase):
         self.assertEqual(levels, {"full"})
         self.assertTrue(any(item.get("reason") == "cross-url-conflicting-claims" for item in q))
 
+    def test_transient_outage_retains_fact_within_sla_while_source_removed_drops_it(self):
+        now = datetime(2026, 12, 17, 12, 0, tzinfo=timezone.utc)
+        url_a = "https://docs.example.com/guide-a"
+        pid = "example-dlp"
+        nid = "data_security.endpoint_dlp.usb_block"
+        prior = {
+            "schemaVersion": 2,
+            "facts": [{
+                "productId": pid,
+                "vendorSlug": "example",
+                "capabilityNodeId": nid,
+                "supportLevel": "full",
+                "factSummaryTr": "Example DLP USB engelleme saglar.",
+                "factSummaryEn": "Example DLP enforces USB blocking.",
+                "officialSourceUrl": url_a,
+                "sourceSha256": "a" * 64,
+                "verifiedAt": now.isoformat(),
+                "verificationMethod": "extractor-critic",
+            }],
+            "sourceChecks": {},
+        }
+        bindings = {url_a: {pid}}
+        products = {pid: {"id": pid, "name": "Example DLP", "sources": [url_a]}}
+        fsets = {pid: {nid: "USB Device Control"}}
+
+        # Transient HTTP 403 within SLA -> retain prior verified fact (pending_recheck)
+        t_403 = [{"url": url_a, "vendor": "example", "ok": False, "access_status": "http_403", "cleaned_text": "", "checked_at": now.isoformat()}]
+        snap_403, _ = pe.reconcile_evidence(
+            prior, t_403, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, lambda *_, **__: self.fail("should not call LLM on 403"), lambda *_: True,
+        )
+        self.assertEqual(len(snap_403["facts"]), 1)
+
+        # Permanent source_removed (404/410) -> drop fact
+        t_404 = [{"url": url_a, "vendor": "example", "ok": False, "access_status": "source_removed", "cleaned_text": "", "checked_at": now.isoformat()}]
+        snap_404, _ = pe.reconcile_evidence(
+            prior, t_404, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, lambda *_, **__: self.fail("should not call LLM on 404"), lambda *_: True,
+        )
+        self.assertEqual(snap_404["facts"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

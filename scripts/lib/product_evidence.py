@@ -1722,13 +1722,21 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         if product_id not in product_ids:
             continue
         is_sha_drift = False
+        is_transient_outage = False
         if target is None:
             policy = deferred_sources.get(url, {})
             if not policy:
                 continue
             target = {"content_usage": policy.get("contentUsagePolicy"), "vendor": policy.get("vendorSlug")}
         elif not target.get("ok"):
-            continue
+            acc = str(target.get("access_status") or "")
+            if acc in {
+                "http_403", "http_429", "fetch_error", "js_only",
+                "robots_disallowed", "redirect_robots_disallowed",
+            } or acc.startswith("http_5"):
+                is_transient_outage = True
+            else:
+                continue
         elif f.get("sourceSha256") != target.get("sha256"):
             is_sha_drift = True
         if target.get("content_usage") == "metadata_link_only" or (url not in PILOTS and url not in MULTI_PILOTS and len(product_ids) != 1):
@@ -1750,8 +1758,11 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             continue
         if f.get("vendorSlug") != target.get("vendor"):
             continue
+        if is_transient_outage:
+            facts[(product_id, node_id, url)] = f
+            continue
         if is_sha_drift:
-            # Retain only if runtime budget/limit prevents re-checking this URL in the current run
+            # Retain if runtime budget/limit prevents re-checking this URL, or if re-extraction only reviews a subset
             if url not in PILOTS and url not in MULTI_PILOTS:
                 deferred_drift_facts[(product_id, node_id, url)] = f
             continue
@@ -1874,6 +1885,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
 
     provider_used = None
     attempted_urls: set[str] = set()
+    succeeded_urls: set[str] = set()
+    reviewed_or_rejected_by_url: dict[str, set[str]] = defaultdict(set)
     for _, url, product_id, target in ordered[:limit]:
         if budget is not None and not budget.remaining():
             break
@@ -1912,6 +1925,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
                                 "candidateOntologyIds": counts.get("candidateOntologyIds", [])})
             continue
         provider_used = provider
+        if records:
+            succeeded_urls.add(url)
+        reviewed_or_rejected_by_url[url].update(reviewed_nodes)
+        reviewed_or_rejected_by_url[url].update(rejected_nodes)
         checks[url].update(checkedHash=target["sha256"], checkedAt=now.isoformat(),
                            extractionVersion=EXTRACTION_VERSION, **counts)
         if DEVICE_ISOLATION in feature_sets[product_id]:
@@ -1958,10 +1975,12 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
                 if critic_used and critic_used != "model":
                     record_verified_mapping(critic_used, product_id, node_id)
 
-    # Restore prior verified facts for sha256-drifted URLs that were NOT reached before budget/limit expired
+    # Restore prior verified facts for sha256-drifted URLs that were NOT reached before budget/limit expired,
+    # or for unreviewed sibling nodes on a live re-verified page (bounded by 8-claim extraction window)
     for (product_id, node_id, url), old_fact in deferred_drift_facts.items():
         if url in attempted_urls:
-            continue
+            if url not in succeeded_urls or node_id in reviewed_or_rejected_by_url.get(url, set()):
+                continue
         existing_levels = {
             f["supportLevel"]
             for (p, n, _), f in facts.items()
