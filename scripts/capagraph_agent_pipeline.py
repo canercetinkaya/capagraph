@@ -114,7 +114,7 @@ def copyright_similarity_guard(fact_summary: str, raw_source_text: str) -> bool:
     return longest.size <= 95
 
 
-def _extract_pdf_text(raw: bytes, max_pages: int = 60) -> tuple[str, str]:
+def _extract_pdf_text(raw: bytes, max_pages: int = 1000, *, budget=None) -> tuple[str, str]:
     """Extract clean text and modification date from an official vendor PDF datasheet."""
     try:
         from pypdf import PdfReader
@@ -123,13 +123,20 @@ def _extract_pdf_text(raw: bytes, max_pages: int = 60) -> tuple[str, str]:
     try:
         reader = PdfReader(io.BytesIO(raw))
         chunks = []
+        chars = 0
         for index in range(min(len(reader.pages), max_pages)):
+            if budget:
+                budget.timeout(60)
+            if chars >= 3_000_000:
+                break
             try:
                 page_text = reader.pages[index].extract_text() or ""
             except Exception as exc:
                 print(f"[pdf] page {index+1} unreadable ({type(exc).__name__})")
                 continue
             if page_text.strip():
+                page_text = page_text[:min(40000, 3_000_000 - chars)]
+                chars += len(page_text)
                 chunks.append(f"[PDF page {index+1}] {page_text}")
 
         text = re.sub(r"\s+", " ", " ".join(chunks)).strip()
@@ -139,6 +146,8 @@ def _extract_pdf_text(raw: bytes, max_pages: int = 60) -> tuple[str, str]:
         m = re.search(r"D:(\d{4})(\d{2})(\d{2})", raw_mod)
         mod_iso = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
         return text, mod_iso
+    except RuntimeBudgetExpired:
+        raise
     except Exception:
         return "", ""
 
@@ -281,7 +290,7 @@ def _fetch_single_official_source(
                     is_pdf = is_pdf or (isinstance(resolved_url, str) and urllib.parse.urlsplit(resolved_url).path.lower().endswith(".pdf"))
                     if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain", "application/octet-stream"}:
                         return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
-                    max_bytes = 12_000_000 if is_pdf else 3_000_000
+                    max_bytes = 48_000_000 if is_pdf else 3_000_000
                     raw = read_response(resp, max_bytes + 1, budget)
                     if len(raw) > max_bytes:
                         return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
@@ -310,7 +319,7 @@ def _fetch_single_official_source(
         pdf_mod_date = ""
         pdf_freshness = ""
         if is_pdf:
-            cleaned, pdf_mod_date = _extract_pdf_text(raw)
+            cleaned, pdf_mod_date = _extract_pdf_text(raw, budget=budget)
             if not cleaned:
                 return {"url": url, "ok": False, "access_status": "pdf_extract_empty", "reason": "pdf_extract_empty"}
             pdf_freshness, effective_iso = _evaluate_pdf_freshness(pdf_mod_date, last_modified, url)

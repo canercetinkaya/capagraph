@@ -1,0 +1,71 @@
+name: Official source qualification
+on:
+  push:
+    branches: [fix/pdf-sections-266c3c7]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - run: pip install --quiet pypdf
+      - name: Test candidate guides and extract only uncovered features
+        if: github.event.before == '266c3c76b36725ca4de758e821afaa0f29c64a8e' && github.run_attempt == 1
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ENABLE_DEEPSEEK: '1'
+          DEEPSEEK_MODEL: deepseek-flash
+          DEEPSEEK_THINKING_MODE: disabled
+          DISABLE_PAID_PROVIDERS: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import capagraph_agent_pipeline as p, time
+          import json,functools
+          from lib.llm_router import call_structured_llm,get_router_telemetry
+          from lib.product_evidence import extract_verified_facts
+          b=p.RuntimeBudget(time.monotonic()+360)
+          products=p.read_products(p.ROOT)
+          facts=json.loads((p.ROOT/'db/autonomous_verified_facts.json').read_text())['facts']
+          rows=[]
+          bound=p.binding_index(products,p.ROOT)
+          pol=p.load_source_policies()
+          for pid,urls in {"sophos-email-security":["https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/index.html","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/EmailToCsettings/index.html","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/BusinessEmailCompromise/EmailImpersonationProtection/index.html","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/LogsReports/Reports/EmailPostDeliverySummary/index.html","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailDashboard/index.html"],"iboss-zero-trust-sse":["https://www.iboss.com/resources/dlp-product-brief","https://www.iboss.com/swg","https://www.iboss.com/dlp"],"checkpoint-harmony-email":["https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/click-time-protection/configuring-click-time-protection-engine.html","https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/security-awareness-training/monitoring-phishing-simulations.html","https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf"],"checkpoint-harmony-endpoint":["https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf"]}.items():
+              if pid not in products: continue
+              prod=products[pid].copy()
+              if pid=='checkpoint-harmony-endpoint': prod['name']='Check Point Harmony Endpoint'
+              nodes={n['id']:n['name']['en'] for n in json.loads(p.ONTOLOGY_FILE.read_text())['nodes'] if n['id'] in prod['inScopeNodes']}
+              for r in facts:
+                  if r['productId']==pid and r['supportLevel']!='related': nodes.pop(r['capabilityNodeId'],None)
+              print('GAPS',pid,len(nodes))
+              for i,url in enumerate(urls):
+                  x=p._fetch_single_official_source(url,pol,{},b)
+                  text=x.get('cleaned_text') or ''
+                  print('GUIDE',pid,i,x.get('access_status'),x.get('content_usage'),len(text),text.count('[PDF page '),x.get('pdf_freshness'),flush=True)
+                  if x.get('access_status')!='ok' or x.get('content_usage')!='facts_only' or not nodes: continue
+                  if any(bound.get(u,{pid})!={pid} for u in [url,x.get('resolved_url') or url]): continue
+                  if not any(k in text.lower() for k in ('email','harmony','endpoint','iboss')): continue
+                  records,provider,counts,_=extract_verified_facts(x,prod,nodes,functools.partial(call_structured_llm,budget=b),p.copyright_similarity_guard)
+                  for r in records:
+                      if r['supportLevel']!='related' and nodes.pop(r['capabilityNodeId'],None):
+                          rows.append(r)
+                  print('Reviewed',pid,i,provider,len(records),counts,flush=True)
+          print('Candidates',len(rows))
+          print('Calls',[(k,v['success']) for k,v in get_router_telemetry().items()])
+          open('candidates.json','w').write(json.dumps(rows,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: endpoint-candidates
+          path: candidates.json
+          retention-days: 14

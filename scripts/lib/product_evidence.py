@@ -1430,8 +1430,47 @@ def verify_multi_pilots(target: dict, copyright_guard: Callable) -> list[tuple[t
     return out
 
 
+def _pdf_sections(source, features):
+    """Rank page-local sections by missing features. Keep original offsets and exact quotes."""
+    from lib.doc_discovery import _tokenize
+    terms = [_tokenize(f) for f in features]
+    pages = list(re.finditer(r"\[PDF page \d+\] ", source))
+    sections = []
+    for i, page in enumerate(pages):
+        end = pages[i+1].start() if i+1 < len(pages) else len(source)
+        for start in range(page.end(), end, 1400):
+            fragment = source[start:min(end, start+1700)]
+            tokens = _tokenize(fragment)
+            scores = [len(tokens & f) for f in terms]
+            if not sections or any(scores):
+                sections.append((start, fragment, scores, i))
+            if start + 1700 >= end:
+                break
+    if not sections:
+        return []
+    chosen = [sections.pop(0)]
+    best = chosen[0][2][:]
+    seen = {0}
+    remaining = DOCUMENT_BUDGET - len(chosen[0][1])
+    while sections and remaining > 0:
+        def rank(item):
+            gain = sum(max(0, score-old) for score, old in zip(item[2], best))
+            return gain, max(item[2], default=0), item[3] not in seen, -item[0]
+        winner = max(sections, key=rank)
+        sections.remove(winner)
+        if len(winner[1]) > remaining:
+            break
+        chosen.append(winner)
+        remaining -= len(winner[1])
+        seen.add(winner[3])
+        best = [max(old, score) for old, score in zip(best, winner[2])]
+    return sorted((offset, text) for offset, text, _, _ in chosen)
+
+
 def evidence_passages(source: str, feature_names: list[str], product_name: str) -> list[tuple[int, str]]:
     """Keep exact source passages covering the edition and different atomic features."""
+    if source.startswith("[PDF page "):
+        return _pdf_sections(source, feature_names)
     if len(source) <= DOCUMENT_BUDGET:
         return [(0, source)]
 

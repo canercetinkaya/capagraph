@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib.evidence_precision import document_nodes, matches_document, supports_quote, search_terms
-from lib.product_evidence import extract_verified_facts
+from lib.product_evidence import extract_verified_facts, evidence_passages
 from capagraph_agent_pipeline import _extract_pdf_text
 from lib.doc_discovery import extract_candidate_links
 
@@ -51,12 +51,23 @@ class PrecisionTests(unittest.TestCase):
         for i,page in enumerate(pages):
             page.extract_text.return_value = f"Content {i+1}"
         pages[2].extract_text.side_effect=ValueError()
-        with patch("pypdf.PdfReader",return_value=Mock(pages=pages,metadata={"/ModDate":"D:20261105"})):
-            body, date = _extract_pdf_text(b'x')
+        reader = Mock(pages=pages, metadata={"/ModDate":"D:20261105"})
+        with patch.dict(sys.modules, {"pypdf": Mock(PdfReader=Mock(return_value=reader))}):
+            body, date = _extract_pdf_text(b'x', max_pages=60)
         self.assertIn('[PDF page 60] Content 60',body)
         self.assertNotIn('[PDF page 61]',body)
         self.assertNotIn('[PDF page 3]',body)
         self.assertEqual(date,'2026-11-05')
+
+    def test_deep_pdf_sections(self):
+        source = ''.join(f'[PDF page {n}] ' + 'preface text ' * 180 for n in range(1, 621))
+        source += '[PDF page 621] Interactive remote shell commands for the endpoint.'
+        windows = evidence_passages(source, ['Interactive remote shell'], 'Endpoint')
+        self.assertTrue(any('remote shell' in t for _, t in windows))
+        self.assertLessEqual(sum(len(t) for _, t in windows), 24000)
+        for offset, t in windows:
+            self.assertEqual(source[offset:offset+len(t)], t)
+            self.assertNotIn('[PDF page', t)
 
     def test_search_scope(self):
         self.assertEqual(search_terms('checkpoint-harmony-endpoint','Endpoint & Email',{'b':'B','a':'A'}),
