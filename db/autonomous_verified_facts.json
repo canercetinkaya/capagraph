@@ -16350,24 +16350,24 @@
       "vendorSlug": "hycu",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.airgapped_immutable_copy",
       "supportLevel": "full",
-      "factSummaryTr": "HYCU R-Cloud Backup, ransomware koruması için WORM kilitli değişmez (immutable) yedekleme yeteneğini Ransomware-Proof özelliğiyle sunmaktadır.",
-      "factSummaryEn": "HYCU R-Cloud Backup delivers WORM-locked immutable backup capability for ransomware protection through its Ransomware-Proof feature.",
-      "officialSourceUrl": "https://www.hycu.com/solutions/microsoft-365",
-      "sourceSha256": "a4d8cb8e98d7db7f870f9ace124bf773921ea3b995185ce52250dbc072718275",
-      "verifiedAt": "2026-12-10T13:04:21.308615+00:00",
-      "verificationMethod": "extractor-critic"
+      "factSummaryTr": "HYCU R-Cloud for Microsoft 365, Object Lock ile kilitlenen değiştirilemez ve fidye yazılımına dayanıklı çevrimdışı yedek kopyaları sağlar.",
+      "factSummaryEn": "HYCU R-Cloud for Microsoft 365 provides truly immutable ransomware-proof backup copies stored off-site and locked with Object Lock.",
+      "officialSourceUrl": "https://www.hycu.com/solutions/data-protection/microsoft-365",
+      "sourceSha256": "7eabaaee0329c76ce17b92b70b1b712694f5a770981dc54bc266c92e537e39b9",
+      "verifiedAt": "2026-12-17T17:55:19.075629+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "hycu-rcloud-m365",
       "vendorSlug": "hycu",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws",
       "supportLevel": "full",
-      "factSummaryTr": "HYCU R-Cloud Backup, kullanıcıların kendi bulut depolama alanını seçmesine olanak tanıyan Bring Your Own Cloud Storage yeteneğini desteklemektedir.",
-      "factSummaryEn": "HYCU R-Cloud Backup supports the Bring Your Own Cloud Storage capability allowing users to choose their own cloud storage.",
-      "officialSourceUrl": "https://www.hycu.com/solutions/microsoft-365",
-      "sourceSha256": "a4d8cb8e98d7db7f870f9ace124bf773921ea3b995185ce52250dbc072718275",
-      "verifiedAt": "2026-12-10T13:04:21.308615+00:00",
-      "verificationMethod": "extractor-critic"
+      "factSummaryTr": "HYCU R-Cloud for Microsoft 365, kendi depolamanı getir (BYOS) modeliyle Amazon S3, Azure Blob Storage ve Google Cloud Storage hedeflerini destekler.",
+      "factSummaryEn": "HYCU R-Cloud for Microsoft 365 supports Bring Your Own Storage (BYOS) across Amazon S3, Azure Blob Storage, and Google Cloud Storage.",
+      "officialSourceUrl": "https://www.hycu.com/solutions/data-protection/microsoft-365",
+      "sourceSha256": "7eabaaee0329c76ce17b92b70b1b712694f5a770981dc54bc266c92e537e39b9",
+      "verifiedAt": "2026-12-17T17:55:19.075629+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "hycu-rcloud-m365",
@@ -16398,12 +16398,12 @@
       "vendorSlug": "hycu",
       "capabilityNodeId": "backup_archiving_ediscovery.immutable_saas_backup.granular_item_permission_restore",
       "supportLevel": "full",
-      "factSummaryTr": "HYCU R-Cloud Backup platformu, Instant Recovery yeteneği kapsamında belirli e-postaları, Teams sohbetlerini veya tüm siteleri geri yükleme imkanı sunmaktadır.",
-      "factSummaryEn": "HYCU R-Cloud Backup platform provides Instant Recovery capability to restore specific emails, Teams chats, or entire sites within minutes.",
-      "officialSourceUrl": "https://www.hycu.com/solutions/microsoft-365",
-      "sourceSha256": "a4d8cb8e98d7db7f870f9ace124bf773921ea3b995185ce52250dbc072718275",
-      "verifiedAt": "2026-12-10T13:04:21.308615+00:00",
-      "verificationMethod": "extractor-critic"
+      "factSummaryTr": "HYCU R-Cloud for Microsoft 365, tek tıkla e-posta, dosya veya tüm site düzeyinde granüler geri yükleme sağlar.",
+      "factSummaryEn": "HYCU R-Cloud for Microsoft 365 delivers one-click granular recovery for individual emails, files, or entire sites.",
+      "officialSourceUrl": "https://www.hycu.com/solutions/data-protection/microsoft-365",
+      "sourceSha256": "7eabaaee0329c76ce17b92b70b1b712694f5a770981dc54bc266c92e537e39b9",
+      "verifiedAt": "2026-12-17T17:55:19.075629+00:00",
+      "verificationMethod": "source-rule"
     },
     {
       "productId": "hycu-rcloud-m365",

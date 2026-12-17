@@ -5590,7 +5590,7 @@ export const COMPETITOR_PRODUCTS: CompetitorProduct[] = [
       tr: "M365 E3/E5 koltuk lisansları harici hava boşluklu SaaS ve Entra ID yapılandırma yedeği içermediğinden kritik siber dayanıklılık boşluğunu doldurur.",
       en: "Fills the external immutable backup and granular Entra ID / M365 item-level recovery gap not bundled in M365 seat SKUs.",
     },
-    officialUrl: "https://www.hycu.com/solutions/microsoft-365",
+    officialUrl: "https://www.hycu.com/solutions/data-protection/microsoft-365",
     lastVerified: "2026-12-08",
     capabilities: {
       "backup-immutable-pitr": {
