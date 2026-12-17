@@ -1,0 +1,186 @@
+name: DeepSeek verified coverage gaps
+on:
+  push:
+    branches: [evidence/deepseek-gap-835b509]
+    paths: ['.github/workflows/deepseek-gap.yml']
+permissions:
+  contents: read
+  models: read
+
+concurrency:
+  group: capagraph-autonomous-sync
+  cancel-in-progress: false
+
+jobs:
+  autonomous-intelligence-cycle:
+    if: github.event.before == '835b50907ce7e9e406e7803ede3b552625daeb79' && github.run_attempt == 1
+    name: 4-Agent Sync + Dual Critic Gate + Zero-Touch Auto-Promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 835b50907ce7e9e406e7803ede3b552625daeb79
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check same-day schedule idempotency guard
+        id: daily_guard
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+
+          event_name = os.getenv("GITHUB_EVENT_NAME", "")
+          should_run = True
+          if event_name == "schedule":
+              ledger_path = Path("db/autonomous_sync_ledger.json")
+              if ledger_path.exists():
+                  data = json.loads(ledger_path.read_text(encoding="utf-8"))
+                  today_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+                  completed_at = str(data.get("completedAt", ""))
+                  budget_exhausted = bool(data.get("extractorCritic", {}).get("budgetExhausted", False))
+                  if completed_at.startswith(today_utc) and data.get("autoDeployApproved") is True and not budget_exhausted:
+                      print(f"[guard] Daily sync already completed all pending work today ({completed_at}); skipping backup cron.")
+                      should_run = False
+                  elif completed_at.startswith(today_utc) and budget_exhausted:
+                      print(f"[guard] Earlier run exhausted runtime budget ({completed_at}); resuming unfinished work.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"should_run={'true' if should_run else 'false'}\n")
+          PY
+
+      - name: Set up Python 3.12
+        if: steps.daily_guard.outputs.should_run == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        if: steps.daily_guard.outputs.should_run == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        if: steps.daily_guard.outputs.should_run == 'true'
+        run: npm ci && pip install --quiet pypdf
+
+      - name: Execute Autonomous Multi-Agent Orchestrator (Hybrid DeepSeek / Gemini / Groq / OpenRouter / Tavily / Cloudflare)
+        if: steps.daily_guard.outputs.should_run == 'true'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
+          DEEPSEEK_THINKING_MODE: ${{ vars.DEEPSEEK_THINKING_MODE || 'disabled' }}
+          ENABLE_DEEPSEEK: '1'
+          CAPAGRAPH_MAX_TAVILY_QUERIES: '36'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DISABLE_PAID_PROVIDERS: "1"
+          GEMINI_MIN_INTERVAL_SEC: "1.5"
+          CAPAGRAPH_MAX_EXTRACTIONS: '800'
+          CAPAGRAPH_MAX_RUNTIME_SEC: '2400'
+          PYTHONUTF8: "1"
+        run: python3 scripts/autonomous_orchestrator.py
+
+      - name: Refresh Offline TimesFM Status
+        if: steps.daily_guard.outputs.should_run == 'true'
+        run: python3 scripts/timesfm_forecast_worker.py
+
+      - name: Pre-Write Evidence Publish Guard (Block Unexplained Loss or Unresolved Conflicts)
+        if: steps.daily_guard.outputs.should_run == 'true'
+        env:
+          IS_DRY_RUN: '1'
+        run: |
+          mkdir -p artifacts/hybrid-telemetry
+          if [ "$IS_DRY_RUN" = "1" ]; then
+            python3 scripts/evidence_publish_guard.py --baseline-ref HEAD --json-out artifacts/hybrid-telemetry/publish_guard_report.json || echo "[dry-run] Publish guard report captured in artifacts/hybrid-telemetry/publish_guard_report.json"
+          else
+            python3 scripts/evidence_publish_guard.py --baseline-ref HEAD --json-out artifacts/hybrid-telemetry/publish_guard_report.json
+          fi
+
+      - name: Persist Consolidated Hybrid Router Telemetry & Summary (Always)
+        if: always() && steps.daily_guard.outputs.should_run == 'true'
+        env:
+          IS_DRY_RUN: '1'
+        run: |
+          mkdir -p artifacts/hybrid-telemetry
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from lib.llm_router import flush_router_telemetry
+
+          telemetry_doc = flush_router_telemetry()
+          day = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          day_slots = telemetry_doc.get("days", {}).get(day, {})
+          ledger = json.loads(Path("db/autonomous_sync_ledger.json").read_text(encoding="utf-8")) if Path("db/autonomous_sync_ledger.json").exists() else {}
+          vf = json.loads(Path("db/autonomous_verified_facts.json").read_text(encoding="utf-8")) if Path("db/autonomous_verified_facts.json").exists() else {}
+          guard_path = Path("artifacts/hybrid-telemetry/publish_guard_report.json")
+          guard = json.loads(guard_path.read_text(encoding="utf-8")) if guard_path.exists() else {}
+
+          report = {
+              "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "dryRun": os.getenv("IS_DRY_RUN") == "1",
+              "dayUtc": day,
+              "totalVerifiedFacts": vf.get("totalVerifiedFacts", 0),
+              "newlyPromotedInLastRun": vf.get("newlyPromotedInLastRun", 0),
+              "budgetExhausted": vf.get("budgetExhausted", False),
+              "publishGuardSummary": guard.get("summary", {}),
+              "publishGuardAllowed": guard.get("allowed"),
+              "providerSlots": day_slots,
+          }
+          out_dir = Path("artifacts/hybrid-telemetry")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          (out_dir / "hybrid_pilot_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          for fname in ("router_daily_telemetry.json", "autonomous_sync_ledger.json", "autonomous_quarantine_log.json"):
+              src = Path("db") / fname
+              if src.exists():
+                  (out_dir / fname).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+          summary_file = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+          if summary_file:
+              gs = guard.get("summary", {})
+              extra = [
+                  f"#### Run Outcome (`dry_run={report['dryRun']}`)",
+                  f"- **Total Auto-Verified Facts:** `{report['totalVerifiedFacts']}` (`+{report['newlyPromotedInLastRun']}` newly promoted in run)",
+                  f"- **Runtime Budget Exhausted:** `{report['budgetExhausted']}`",
+              ]
+              if gs:
+                  extra.append(
+                      f"- **Publish Guard:** `allowed={guard.get('allowed')}` · Baseline `{gs.get('baselineVerified')}/{gs.get('scopedTotal')}` -> "
+                      f"Candidate `{gs.get('candidateVerified')}/{gs.get('scopedTotal')}` (`net {gs.get('netDelta')}`, gained `{gs.get('gainedNewCells')}`, unexplainedLosses `{gs.get('unexplainedLosses')}`)"
+                  )
+              with open(summary_file, "a", encoding="utf-8") as sf:
+                  sf.write("\n" + "\n".join(extra) + "\n")
+          PY
+
+      - name: Upload Hybrid Router Telemetry Artifact (Always)
+        if: always() && steps.daily_guard.outputs.should_run == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: capagraph-hybrid-telemetry-${{ github.run_id }}
+          path: artifacts/hybrid-telemetry/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Save candidate evidence separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coverage-candidate
+          retention-days: 30
+          path: |
+            db/autonomous_verified_facts.json
+            db/autonomous_discovered_sources.json
+            db/autonomous_source_status.json
+            db/router_daily_telemetry.json
+      - name: Enforce coverage protection
+        run: python3 scripts/evidence_publish_guard.py --baseline-ref HEAD
