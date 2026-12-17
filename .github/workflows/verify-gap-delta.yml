@@ -7,13 +7,14 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event.before == '2097cba37f032cd00500ff6e8b6e02b5deea77f0' && github.run_attempt == 1
+    if: github.event.before == '1c536b9cb264bb1a5d3c3698e370b6253b75fb0f' && github.run_attempt == 1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 835b50907ce7e9e406e7803ede3b552625daeb79
           persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify incremental evidence without replacing previous rows
         run: |
           python3 - <<'PY'
