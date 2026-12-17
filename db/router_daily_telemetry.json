@@ -1,0 +1,188 @@
+{
+  "days": {
+    "2026-12-17": {
+      "tavily:search": {
+        "provider": "tavily",
+        "modelFamily": "search",
+        "success": 12,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "deepseek:deepseek-flash": {
+        "provider": "deepseek",
+        "modelFamily": "deepseek",
+        "success": 80,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 291282,
+        "completion_tokens": 39706,
+        "verified_unique_mappings": 133
+      },
+      "groq:openai/gpt-oss-120b": {
+        "provider": "groq",
+        "modelFamily": "openai",
+        "success": 13,
+        "http_429": 4,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 24130,
+        "completion_tokens": 10835,
+        "verified_unique_mappings": 21
+      },
+      "groq:openai/gpt-oss-20b": {
+        "provider": "groq",
+        "modelFamily": "openai",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemini-3.1-flash-lite-preview:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 24,
+        "http_429": 0,
+        "http_503": 4,
+        "timeout": 2,
+        "other_error": 0,
+        "prompt_tokens": 36779,
+        "completion_tokens": 494,
+        "verified_unique_mappings": 59
+      },
+      "gemini:gemini-3.1-flash-lite-preview:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 10,
+        "http_429": 0,
+        "http_503": 5,
+        "timeout": 2,
+        "other_error": 0,
+        "prompt_tokens": 26234,
+        "completion_tokens": 256,
+        "verified_unique_mappings": 38
+      },
+      "cloudflare:@cf/baai/bge-m3": {
+        "provider": "cloudflare_workers_ai",
+        "modelFamily": "baai",
+        "success": 8,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 47001,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemini-2.5-flash-lite:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemini-2.5-flash-lite:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemma-4-31b-it:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 3,
+        "timeout": 3,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemma-4-31b-it:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 3,
+        "timeout": 3,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemma-4-26b-a4b-it:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 2,
+        "timeout": 4,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemma-4-26b-a4b-it:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 5,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemini-3-flash-preview:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 3,
+        "http_429": 0,
+        "http_503": 1,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 7330,
+        "completion_tokens": 9221,
+        "verified_unique_mappings": 13
+      },
+      "gemini:gemini-3-flash-preview:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 2,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 2730,
+        "completion_tokens": 5931,
+        "verified_unique_mappings": 2
+      }
+    }
+  },
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-17T17:11:46.803529+00:00"
+}

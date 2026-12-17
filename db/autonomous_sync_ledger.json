@@ -1,40 +1,223 @@
 {
-  "orchestratorVersion": "1.2.0",
+  "orchestratorVersion": "1.3.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
-  "scheduleCron": "15 3 * * * (Daily 03:15 UTC)",
-  "startedAt": "2026-12-15T11:10:02.323140+00:00",
-  "completedAt": "2026-12-15T11:45:04.169488+00:00",
+  "scheduleCron": "37 4, 23 11 * * * (Daily UTC)",
+  "startedAt": "2026-12-17T16:41:44.212798+00:00",
+  "completedAt": "2026-12-17T17:11:46.593611+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2430,
+  "microsoftRoadmapTracked": 2449,
   "extractorCritic": {
-    "activeProvider": "google_gemini_3.1_flash_lite_preview",
-    "totalVerifiedFacts": 1379,
-    "newlyPromotedInLastRun": 174
+    "activeProvider": "deepseek_deepseek_flash",
+    "totalVerifiedFacts": 1418,
+    "newlyPromotedInLastRun": 193,
+    "budgetExhausted": true
   },
   "autoOnboarding": {
     "totalAutoOnboardedDossiers": 2,
     "newlyVerifiedInLastRun": 0
   },
+  "routerTelemetry": {
+    "tavily:search": {
+      "provider": "tavily",
+      "modelFamily": "search",
+      "success": 12,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "deepseek:deepseek-flash": {
+      "provider": "deepseek",
+      "modelFamily": "deepseek",
+      "success": 80,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 291282,
+      "completion_tokens": 39706,
+      "verified_unique_mappings": 133
+    },
+    "groq:openai/gpt-oss-120b": {
+      "provider": "groq",
+      "modelFamily": "openai",
+      "success": 13,
+      "http_429": 4,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 24130,
+      "completion_tokens": 10835,
+      "verified_unique_mappings": 21
+    },
+    "groq:openai/gpt-oss-20b": {
+      "provider": "groq",
+      "modelFamily": "openai",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemini-3.1-flash-lite-preview:k1": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 24,
+      "http_429": 0,
+      "http_503": 4,
+      "timeout": 2,
+      "other_error": 0,
+      "prompt_tokens": 36779,
+      "completion_tokens": 494,
+      "verified_unique_mappings": 59
+    },
+    "gemini:gemini-3.1-flash-lite-preview:k2": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 10,
+      "http_429": 0,
+      "http_503": 5,
+      "timeout": 2,
+      "other_error": 0,
+      "prompt_tokens": 26234,
+      "completion_tokens": 256,
+      "verified_unique_mappings": 38
+    },
+    "cloudflare:@cf/baai/bge-m3": {
+      "provider": "cloudflare_workers_ai",
+      "modelFamily": "baai",
+      "success": 8,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 47001,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemini-2.5-flash-lite:k2": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemini-2.5-flash-lite:k1": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemma-4-31b-it:k2": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 3,
+      "timeout": 3,
+      "other_error": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemma-4-31b-it:k1": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 3,
+      "timeout": 3,
+      "other_error": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemma-4-26b-a4b-it:k2": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 2,
+      "timeout": 4,
+      "other_error": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemma-4-26b-a4b-it:k1": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 0,
+      "http_429": 0,
+      "http_503": 5,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "gemini:gemini-3-flash-preview:k2": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 3,
+      "http_429": 0,
+      "http_503": 1,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 7330,
+      "completion_tokens": 9221,
+      "verified_unique_mappings": 13
+    },
+    "gemini:gemini-3-flash-preview:k1": {
+      "provider": "google_gemini",
+      "modelFamily": "google",
+      "success": 2,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 2730,
+      "completion_tokens": 5931,
+      "verified_unique_mappings": 2
+    }
+  },
   "steps": [
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 0.68,
+      "durationSec": 1.05,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2430 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2449 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
       "step": "Project Microsoft Service Plan evidence onto atomic features",
       "status": "passed",
-      "durationSec": 0.07,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "Wrote src/data/subfeatures.generated.ts · 223 atomic capabilities · provenance {'csv': 121, 'rule': 27, 'third_party': 38, 'separate_sku': 37}"
@@ -43,13 +226,13 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 2100.48,
+      "durationSec": 1800.67,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] google_gemini(gemini-3.1-flash-lite-preview,k2) HTTP 503:",
-        "[llm_router] google_gemini(gemini-3.1-flash-lite-preview,k1) TimeoutError: The read operation timed out",
-        "[extraction] Saved 1379 verified facts in 1199.7s (budget exhausted: True)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2232, \"discoveredFeatureDocs\": 1591, \"reachableUrlsVerified\": 1600, \"changedDocsDetected\": 145, \"totalAutoVerifiedFacts\": 1379, \"newlyPromotedFacts\": 174, \"quarantinedClaims\": 59, \"activeLlmProvider\": \"google_"
+        "[llm_router] google_gemini(gemma-4-31b-it,k2) TimeoutError: The read operation timed out",
+        "[llm_router] google_gemini(gemma-4-31b-it,k1) TimeoutError: The read operation timed out",
+        "[extraction] Saved 1418 verified facts in 1016.1s (budget exhausted: True)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2219, \"discoveredFeatureDocs\": 1706, \"reachableUrlsVerified\": 1363, \"changedDocsDetected\": 382, \"totalAutoVerifiedFacts\": 1418, \"newlyPromotedFacts\": 193, \"quarantinedClaims\": 47, \"activeLlmProvider\": \"deepsee"
       ]
     },
     {
@@ -67,13 +250,13 @@
       "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-15 (total days=12, verified_facts=1379, discovered_sources=1591, roadmap_items=2430, watchlist_changes=145)"
+        "[timeseries] Recorded 2026-12-17 (total days=13, verified_facts=1418, discovered_sources=1706, roadmap_items=2449, watchlist_changes=382)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.4,
+      "durationSec": 0.42,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 132 vendor policies verified, 367 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -82,7 +265,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.05,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -91,7 +274,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.11,
+      "durationSec": 0.1,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."
