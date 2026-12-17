@@ -38,6 +38,14 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(list(document_nodes(pid, 'https://sc1.checkpoint.com/Harmony_Email/a', nodes).values()), ['Email'])
         self.assertEqual(search_terms(pid, 'Combined', nodes)[1], 'Endpoint')
 
+    def test_linux_endpoint_does_not_establish_server_edr(self):
+        pid = 'checkpoint-harmony-endpoint'
+        for leaf in ('server_edr', 'workstation_edr'):
+            self.assertFalse(supports_quote(pid, 'edr.' + leaf, 'EDR for Linux endpoints', 'Linux servers'))
+        self.assertFalse(supports_quote(pid, 'edr.server_edr', 'EDR sends events to the management server', ''))
+        self.assertTrue(supports_quote(pid, 'edr.server_edr', 'EDR for Linux servers', ''))
+        self.assertTrue(supports_quote(pid, 'edr.workstation_edr', 'EDR for workstations', ''))
+
     def test_pdf(self):
         pages=[Mock() for _ in range(62)]
         for i,page in enumerate(pages):

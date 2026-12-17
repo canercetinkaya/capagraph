@@ -18,7 +18,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
       - run: npm run check:compliance
       - name: Test candidate guides and extract only uncovered features
-        if: github.event.before == 'a7d06143777aa6377c50de78986c3fb85e57627a' && github.run_attempt == 1
+        if: github.event.before == 'ea5a616731bd975f1c9aac4d6e90d87d7baf080d' && github.run_attempt == 1
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ENABLE_DEEPSEEK: '1'
@@ -41,11 +41,12 @@ jobs:
           nodes={n['id']:n['name']['en'] for n in json.loads(p.ONTOLOGY_FILE.read_text())['nodes'] if n['id'] in prod['inScopeNodes']}
           for r in json.loads((p.ROOT/'db/autonomous_verified_facts.json').read_text())['facts']:
               if r['productId']==pid and r['supportLevel']!='related': nodes.pop(r['capabilityNodeId'],None)
-          print('Uncovered',len(nodes),list(nodes))
+          print('Uncovered',len(nodes))
           rows=[]
           bound=p.binding_index(p.read_products(p.ROOT),p.ROOT)
           pol=p.load_source_policies()
           for i,url in enumerate(["https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/CP_Endpoint_Security_Clients_for_Windows_UserGuide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/windows-arw-bg-for-introduction/anti-ransomware-behavioral-guard-and-forensics.html","https://sc1.checkpoint.com/documents/R81.10/WebAdminGuides/EN/CP_R81.10_HarmonyEndpointWebManagement_AdminGuide/CP_R81.10_Check_Point_Endpoint_Security_WebManagement_AdminGuide.pdf","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/far-forensics/forensics.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/sending-forensics-data/forensics-data.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/harmony-endpoint-for-linux-overview/key-technologies.html"]):
+              if i != 6: continue
               x=p._fetch_single_official_source(url,pol,{},b)
               text=x.get('cleaned_text') or ''
               print('GUIDE',i,x.get('access_status'),x.get('content_usage'),len(text),x.get('pdf_freshness'), 'endpoint' in text.lower(),flush=True)

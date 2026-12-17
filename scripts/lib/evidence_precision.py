@@ -53,7 +53,16 @@ def document_nodes(pid, url, nodes):
 
 
 def supports_quote(pid, node, quote, context):
-    # Only the source passage can establish the product or capability.
+    # A generic OS or "endpoint" claim does not identify the deployment target.
+    if pid == "checkpoint-harmony-endpoint":
+        if node.endswith(".server_edr") and not re.search(
+            r"\b(?:windows server|linux servers?|server (?:endpoints?|protection|operating systems?|edr|workloads?)|on servers?|for servers?)\b", quote, re.I
+        ):
+            return False
+        if node.endswith(".workstation_edr") and not re.search(
+            r"\b(?:workstations?|desktops?|laptops?|windows (?:10|11))\b", quote, re.I
+        ):
+            return False
     if pid == "veeam-m365":
         if re.search(r"\bsalesforce\b", quote, re.I):
             return False
