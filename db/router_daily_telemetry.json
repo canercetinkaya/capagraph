@@ -4,7 +4,7 @@
       "tavily:search": {
         "provider": "tavily",
         "modelFamily": "search",
-        "success": 12,
+        "success": 24,
         "http_429": 0,
         "http_503": 0,
         "timeout": 0,
@@ -16,72 +16,72 @@
       "deepseek:deepseek-flash": {
         "provider": "deepseek",
         "modelFamily": "deepseek",
-        "success": 80,
+        "success": 580,
         "http_429": 0,
         "http_503": 0,
         "timeout": 0,
         "other_error": 0,
-        "prompt_tokens": 291282,
-        "completion_tokens": 39706,
-        "verified_unique_mappings": 133
+        "prompt_tokens": 1826023,
+        "completion_tokens": 92075,
+        "verified_unique_mappings": 295
       },
       "groq:openai/gpt-oss-120b": {
         "provider": "groq",
         "modelFamily": "openai",
-        "success": 13,
-        "http_429": 4,
+        "success": 28,
+        "http_429": 8,
         "http_503": 0,
         "timeout": 0,
         "other_error": 0,
-        "prompt_tokens": 24130,
-        "completion_tokens": 10835,
-        "verified_unique_mappings": 21
+        "prompt_tokens": 45658,
+        "completion_tokens": 18749,
+        "verified_unique_mappings": 34
       },
       "groq:openai/gpt-oss-20b": {
         "provider": "groq",
         "modelFamily": "openai",
-        "success": 0,
-        "http_429": 0,
+        "success": 2,
+        "http_429": 1,
         "http_503": 0,
         "timeout": 0,
-        "other_error": 1,
-        "prompt_tokens": 0,
-        "completion_tokens": 0,
-        "verified_unique_mappings": 0
+        "other_error": 2,
+        "prompt_tokens": 5302,
+        "completion_tokens": 1890,
+        "verified_unique_mappings": 9
       },
       "gemini:gemini-3.1-flash-lite-preview:k1": {
         "provider": "google_gemini",
         "modelFamily": "google",
-        "success": 24,
+        "success": 57,
         "http_429": 0,
         "http_503": 4,
         "timeout": 2,
         "other_error": 0,
-        "prompt_tokens": 36779,
-        "completion_tokens": 494,
-        "verified_unique_mappings": 59
+        "prompt_tokens": 82773,
+        "completion_tokens": 1154,
+        "verified_unique_mappings": 122
       },
       "gemini:gemini-3.1-flash-lite-preview:k2": {
         "provider": "google_gemini",
         "modelFamily": "google",
-        "success": 10,
+        "success": 57,
         "http_429": 0,
         "http_503": 5,
-        "timeout": 2,
+        "timeout": 3,
         "other_error": 0,
-        "prompt_tokens": 26234,
-        "completion_tokens": 256,
-        "verified_unique_mappings": 38
+        "prompt_tokens": 91668,
+        "completion_tokens": 1199,
+        "verified_unique_mappings": 123
       },
       "cloudflare:@cf/baai/bge-m3": {
         "provider": "cloudflare_workers_ai",
         "modelFamily": "baai",
-        "success": 8,
+        "success": 78,
         "http_429": 0,
         "http_503": 0,
         "timeout": 0,
         "other_error": 0,
-        "prompt_tokens": 47001,
+        "prompt_tokens": 471588,
         "completion_tokens": 0,
         "verified_unique_mappings": 0
       },
@@ -184,5 +184,5 @@
     }
   },
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T17:11:46.803529+00:00"
+  "updatedAt": "2026-12-17T18:24:33.257301+00:00"
 }
