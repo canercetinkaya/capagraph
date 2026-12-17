@@ -456,39 +456,47 @@ PILOTS = {
 
 # Multi-feature official source rules verified on every live fetch without suppressing LLM extraction of remaining features.
 MULTI_PILOTS: dict[str, list[tuple[str, str, str, tuple[str, ...], str, str]]] = {
-    "https://www.netskope.com/fr/wp-content/uploads/2026/04/2026-04-Netskope-One-DLP-On-Demand-DS-978-1.pdf": [
-        ("netskope-one-sse", "data_security.cloud_dlp.adaptive_policy_scopes", "full",
-         ("granular policy control using user", "user group, and OU criteria"),
-         "Netskope One DLP On Demand politikaları kullanıcı, grup ve organizasyon birimine göre kapsam belirleyebilir.",
-         "Netskope One DLP On Demand can scope enforcement to users, groups and organizational units."),
-        ("netskope-one-sse", "data_security.cloud_dlp.cloud_ocr_inspection", "partial",
-         ("Reuse existing Netskope DLP profiles", "EDM, OCR, fingerprinting"),
-         "Netskope One DLP On Demand, OCR içeren mevcut DLP profillerini yeniden kullanabilir.",
-         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include OCR."),
-        ("netskope-one-sse", "data_security.cloud_dlp.document_fingerprinting", "partial",
-         ("Reuse existing Netskope DLP profiles", "OCR, fingerprinting"),
-         "Netskope One DLP On Demand, parmak izi tanımlı mevcut DLP profillerini yeniden kullanabilir.",
-         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include fingerprinting."),
-        ("netskope-one-sse", "data_security.cloud_dlp.exact_data_match_edm", "partial",
-         ("Reuse existing Netskope DLP profiles", "EDM, OCR"),
-         "Netskope One DLP On Demand, EDM özellikli mevcut DLP profillerini yeniden kullanabilir.",
-         "The Netskope One DLP On Demand service can reuse existing DLP profiles that include Exact Data Match."),
-        ("netskope-one-sse", "data_security.cloud_dlp.trainable_classifiers", "related",
-         ("Reuse existing Netskope DLP profiles", "file classifiers"),
-         "Netskope One DLP On Demand, mevcut profillerdeki dosya sınıflandırıcılarını kullanır. Belge model eğitimi göstermiyor.",
-         "Netskope One DLP On Demand can use existing file classifiers. This evidence does not establish classifier training."),
+    "https://docs.netskope.com/en/endpoint-data-loss-prevention": [
         ("netskope-one-sse", "data_security.endpoint_dlp.jit_user_justification", "partial",
-         ("user alert (coaching)", "granular policy control"),
-         "Netskope One DLP, ihlal sırasında kullanıcıya yönlendirme gösterir. Bu belge gerekçeli istisna kaydını doğrulamıyor.",
-         "Netskope One DLP provides user coaching. This evidence establishes the notification, without confirming audited overrides."),
+         ("custom notification messages", "justify their actions"),
+         "Netskope Endpoint DLP, özel bildirim mesajlarıyla kullanıcı yönlendirmesi ve gerekçe sunma/iptal akışı sağlar.",
+         "Netskope Endpoint DLP coaches users through custom notification messages allowing them to justify or cancel actions."),
         ("netskope-one-sse", "data_security.endpoint_dlp.network_share_copy_block", "partial",
-         ("network shared devices", "Content Control"),
-         "Netskope One Endpoint DLP, ağ paylaşımlarına aktarılan içeriği Endpoint DLP modülünde denetler.",
-         "Netskope One controls content transfers to network shares through its Endpoint DLP module."),
+         ("network file share", "Device Control", "Content Control"),
+         "Netskope Endpoint DLP, ağ dosya paylaşımlarına hassas içerik aktarımını cihaz ve içerik politikalarıyla denetler.",
+         "Netskope Endpoint DLP governs sensitive content transfers to network file shares with Device Control and Content Control policies."),
         ("netskope-one-sse", "data_security.endpoint_dlp.usb_removable_block", "partial",
          ("USB storage devices", "Device Control", "Content Control"),
-         "Netskope One Endpoint DLP, USB erişimi ve aktarımı için cihaz ve içerik politikalarını destekler.",
-         "Netskope One Endpoint DLP supports device and content policies for USB access and transfers."),
+         "Netskope Endpoint DLP, USB depolama aygıtlarına erişim ve aktarım için cihaz ve içerik kontrolü sunar.",
+         "Netskope Endpoint DLP provides Device Control and Content Control policies for USB storage devices."),
+        ("netskope-one-sse", "data_security.endpoint_dlp.macos_endpoint_dlp", "full",
+         ("Endpoint DLP runs on Windows or macOS", "Device Control"),
+         "Netskope Endpoint DLP, Netskope Client üzerinden macOS uç noktalarında cihaz ve içerik denetimi sağlar.",
+         "Netskope Endpoint DLP runs on macOS endpoints via the Netskope Client with Device Control and Content Control policies."),
+        ("netskope-one-sse", "data_security.endpoint_dlp.windows_agentless_dlp", "full",
+         ("Windows 10 or Windows 11", "Content Control"),
+         "Netskope Endpoint DLP, 64-bit Windows 10 ve Windows 11 uç noktalarında Netskope Client eklentisiyle içerik kontrolü sağlar.",
+         "Netskope Endpoint DLP runs on 64-bit Windows 10 and Windows 11 endpoints as an add-on to the Netskope Client."),
+    ],
+    "https://docs.netskope.com/en/epdlpcontrol": [
+        ("netskope-one-sse", "data_security.cloud_dlp.adaptive_policy_scopes", "full",
+         ("users, user groups", "Organizational units", "affected by the policy"),
+         "Netskope Endpoint DLP politikaları kullanıcı, kullanıcı grubu ve organizasyon birimi (OU) ölçütleriyle kapsamlandırılabilir.",
+         "Netskope Endpoint DLP policies can be scoped by users, user groups, and organizational units."),
+    ],
+    "https://docs.netskope.com/en/award-winning-dlp-features": [
+        ("netskope-one-sse", "data_security.cloud_dlp.cloud_ocr_inspection", "partial",
+         ("fingerprinting, exact match, OCR", "3,000 data identifiers"),
+         "Netskope DLP, 3.000'den fazla veri tanımlayıcısı ile birlikte OCR tabanlı içerik incelemesini destekler.",
+         "Netskope DLP supports OCR-based inspection alongside more than 3,000 data identifiers."),
+        ("netskope-one-sse", "data_security.cloud_dlp.document_fingerprinting", "partial",
+         ("fingerprinting, exact match, OCR", "3,000 data identifiers"),
+         "Netskope DLP, SaaS, IaaS ve web trafiğinde belge parmak izi (fingerprinting) eşleştirmesini destekler.",
+         "Netskope DLP supports document fingerprinting across SaaS, IaaS, and web traffic."),
+        ("netskope-one-sse", "data_security.cloud_dlp.exact_data_match_edm", "partial",
+         ("fingerprinting, exact match, OCR", "3,000 data identifiers"),
+         "Netskope DLP, yapılandırılmış veriler için tam veri eşleştirme (exact match / EDM) özelliğini destekler.",
+         "Netskope DLP supports Exact Data Match (exact match) for high-precision structured data detection."),
     ],
     "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf": [
         ("okta-zscaler-stack", "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi", "partial",
@@ -1915,15 +1923,20 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             )
         except RuntimeBudgetExpired:
             break
-        attempted_urls.add(url)
         checks[url] = {**checks.get(url, {}), "attemptedAt": now.isoformat()}
         rejected_nodes = counts.pop("rejectedOntologyIds", [])
         critic_used = counts.pop("_criticProvider", None)
         if provider is None:
+            cand_nodes = counts.get("candidateOntologyIds", [])
+            # Only mark attempted when no candidates were extracted in an unbounded offline run;
+            # live bounded runs and Critic-only outages are transient and must not wipe in-SLA facts.
+            if budget is None and not cand_nodes:
+                attempted_urls.add(url)
             quarantined.append({"productId": product_id, "officialSourceUrl": url,
                                 "reason": "extractor-or-critic-unavailable", "ontologyIds": rejected_nodes,
-                                "candidateOntologyIds": counts.get("candidateOntologyIds", [])})
+                                "candidateOntologyIds": cand_nodes})
             continue
+        attempted_urls.add(url)
         provider_used = provider
         if records:
             succeeded_urls.add(url)
@@ -1976,9 +1989,9 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
                     record_verified_mapping(critic_used, product_id, node_id)
 
     # Restore prior verified facts for sha256-drifted URLs that were NOT reached before budget/limit expired,
-    # or for unreviewed sibling nodes on a live re-verified page (bounded by 8-claim extraction window)
+    # or for unreviewed/un-reverified nodes on a live HTTP 200 page within SLA (fresh verified records above win via setdefault).
     for (product_id, node_id, url), old_fact in deferred_drift_facts.items():
-        if url in attempted_urls:
+        if budget is None and url in attempted_urls:
             if url not in succeeded_urls or node_id in reviewed_or_rejected_by_url.get(url, set()):
                 continue
         existing_levels = {

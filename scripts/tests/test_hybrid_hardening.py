@@ -554,6 +554,76 @@ class HybridHardeningTests(unittest.TestCase):
         )
         self.assertEqual(snap_404["facts"], [])
 
+    def test_live_bounded_run_retains_in_sla_facts_on_critic_outage_and_noisy_drift(self):
+        """Transient Critic outage or noisy re-extraction on drifted live HTML must not wipe in-SLA facts."""
+        import time
+        from datetime import datetime, timezone
+        from lib import product_evidence as pe
+
+        now = datetime(2026, 12, 17, 14, 0, tzinfo=timezone.utc)
+        url_a = "https://docs.example.com/dlp"
+        nid = "data_security.endpoint_dlp.usb_removable_block"
+        quote = "Example DLP blocks copying sensitive files to removable USB storage devices on managed endpoints."
+        note_tr = "Example DLP, yonetilen uc noktalarda USB depolama aygitlarina dosya kopyalamayi engeller."
+        note_en = "Example DLP blocks copying sensitive files to removable USB storage devices on managed endpoints."
+        prior_fact = {
+            "productId": "example-dlp", "vendorSlug": "example", "capabilityNodeId": nid,
+            "supportLevel": "full", "officialSourceUrl": url_a, "sourceSha256": "a" * 64,
+            "verificationMethod": "extractor-critic", "verifiedAt": now.isoformat(),
+            "noteTr": note_tr, "noteEn": note_en,
+        }
+        prior = {"schemaVersion": 2, "facts": [prior_fact], "sourceChecks": {}}
+        drifted_target = [{
+            "url": url_a, "vendor": "example", "ok": True, "access_status": "ok",
+            "cleaned_text": f"{quote} {quote}",
+            "checked_at": now.isoformat(), "sha256": "b" * 64,
+        }]
+        bindings = {url_a: {"example-dlp"}}
+        products = {"example-dlp": {"id": "example-dlp", "name": "Example DLP", "sources": [url_a]}}
+        fsets = {"example-dlp": {nid: "USB Device Control"}}
+        budget = pe.RuntimeBudget(time.monotonic() + 60)
+
+        # Case 1: Extractor returns claim, Critic is unavailable -> quarantined, but prior fact retained
+        def call_critic_down(system, payload, **kwargs):
+            if kwargs.get("role") == "critic":
+                return None, "unavailable"
+            return {"facts": [{"nodeId": nid, "level": "full", "quote": quote, "noteTr": note_tr, "noteEn": note_en}]}, "gemini:gemini-3.1-flash-lite-preview:k1"
+
+        snap_critic_down, q1 = pe.reconcile_evidence(
+            prior, drifted_target, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, call_critic_down, lambda *_: True, budget=budget,
+        )
+        self.assertEqual(len(snap_critic_down["facts"]), 1)
+        self.assertEqual(q1[0]["reason"], "extractor-or-critic-unavailable")
+
+        # Case 2: Critic rejects noisy re-extraction -> quarantined, but prior fact retained on live bounded run
+        def call_critic_rejects(system, payload, **kwargs):
+            if kwargs.get("role") == "critic":
+                return {"approved": []}, "groq:openai/gpt-oss-120b"
+            return {"facts": [{"nodeId": nid, "level": "full", "quote": quote, "noteTr": note_tr, "noteEn": note_en}]}, "gemini:gemini-3.1-flash-lite-preview:k1"
+
+        snap_rejected, q2 = pe.reconcile_evidence(
+            prior, drifted_target, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, call_critic_rejects, lambda *_: True, budget=budget,
+        )
+        self.assertEqual(len(snap_rejected["facts"]), 1)
+        self.assertEqual(snap_rejected["facts"][0]["sourceSha256"], "a" * 64)
+        self.assertEqual(q2[0]["reason"], "claim-not-verified")
+
+        # Case 3: Fresh re-extraction succeeds with updated level -> replaces prior fact
+        def call_fresh_partial(system, payload, **kwargs):
+            if kwargs.get("role") == "critic":
+                return {"approved": [0]}, "groq:openai/gpt-oss-120b"
+            return {"facts": [{"nodeId": nid, "level": "partial", "quote": quote, "noteTr": note_tr, "noteEn": note_en}]}, "gemini:gemini-3.1-flash-lite-preview:k1"
+
+        snap_fresh, _ = pe.reconcile_evidence(
+            prior, drifted_target, bindings, products, fsets, {nid: "USB Device Control"},
+            {"example": 7}, now, 2, call_fresh_partial, lambda *_: True, budget=budget,
+        )
+        self.assertEqual(len(snap_fresh["facts"]), 1)
+        self.assertEqual(snap_fresh["facts"][0]["supportLevel"], "partial")
+        self.assertEqual(snap_fresh["facts"][0]["sourceSha256"], "b" * 64)
+
 
 if __name__ == "__main__":
     unittest.main()
