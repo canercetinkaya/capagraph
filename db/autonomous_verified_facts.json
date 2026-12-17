@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T19:02:23.036309+00:00",
+  "updatedAt": "2026-12-17T21:54:33.637130+00:00",
   "activeProvider": "deepseek_deepseek_flash",
-  "totalVerifiedFacts": 1661,
-  "newlyPromotedInLastRun": 113,
+  "totalVerifiedFacts": 1664,
+  "newlyPromotedInLastRun": 3,
   "sourceChecks": {
     "https://slack.com/pricing": {
       "attemptedAt": "2026-12-07T19:26:35.082746+00:00",
@@ -35816,6 +35816,42 @@
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "b99d7c58c1e70e8fe20808ec8f539c0574d45fb060de88f6ff0ee1c0c6158634",
       "verifiedAt": "2026-12-17T18:03:09.020940+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "sophos-email-security",
+      "vendorSlug": "sophos",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.baseline_antispam_antimalware",
+      "supportLevel": "full",
+      "factSummaryTr": "Sophos Email Security, Gateway ve Mailflow modlarında spam, kötü amaçlı yazılım ve DMARC/SPF/DKIM kimlik doğrulama filtrelemesini içerir.",
+      "factSummaryEn": "Sophos Email Security provides spam, malware, and DMARC/SPF/DKIM authentication filtering in Gateway and Mailflow modes.",
+      "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailDashboard/index.html",
+      "sourceSha256": "5e48f7094ab3ebf28ce9a3a944442ea77cc13711fcc41f834d04745c83d45c6a",
+      "verifiedAt": "2026-12-17T21:54:09.069844+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-email",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "email_collab_security.email_secops_training.user_report_phish_triage",
+      "supportLevel": "full",
+      "factSummaryTr": "Check Point Harmony Email & Collaboration, Outlook içindeki Report Phishing düğmesi ve Automatic Ingestion of End User Reports ile kullanıcıların bildirdiği kimlik avı e-postalarını otomatik olarak alır ve yeniden değerlendirir.",
+      "factSummaryEn": "Check Point Harmony Email & Collaboration provides a Report Phishing button in Outlook and Automatic Ingestion of End User Reports to automatically ingest and re-evaluate user-reported phishing emails.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf",
+      "sourceSha256": "38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3",
+      "verifiedAt": "2026-12-17T21:54:33.637130+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-email",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.qr_code_quishing_detection",
+      "supportLevel": "full",
+      "factSummaryTr": "Check Point Harmony Email & Collaboration, Link Analysis kartında kötü amaçlı QR kodlarını ve bağlantıları analiz ederek gömülü QR kod kimlik avı (quishing) tespiti sağlar.",
+      "factSummaryEn": "Check Point Harmony Email & Collaboration provides embedded QR code phishing (quishing) detection by analyzing malicious QR codes and links in the Link Analysis card.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf",
+      "sourceSha256": "38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3",
+      "verifiedAt": "2026-12-17T21:54:33.637130+00:00",
       "verificationMethod": "extractor-critic"
     }
   ],

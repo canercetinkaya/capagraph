@@ -8,7 +8,8 @@
       "https://sc1.checkpoint.com/documents/R81.10/WebAdminGuides/EN/CP_R81.10_HarmonyEndpointWebManagement_AdminGuide/CP_R81.10_Check_Point_Endpoint_Security_WebManagement_AdminGuide.pdf",
       "https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/far-forensics/forensics.html",
       "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/sending-forensics-data/forensics-data.html",
-      "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/harmony-endpoint-for-linux-overview/key-technologies.html"
+      "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/harmony-endpoint-for-linux-overview/key-technologies.html",
+      "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf"
     ],
     "forcepoint-dlp": [
       "https://www.forcepoint.com/sites/default/files/2026-05/datasheet-fp-dlp-on-prem-en.pdf"
@@ -22,7 +23,10 @@
       "https://static.fortra.com/digital-guardian/pdfs/brochure/fta-dg-br.pdf"
     ],
     "checkpoint-harmony-email": [
-      "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration_User_Guide/CP_Check_Point_Email_Security_User_Guide.pdf"
+      "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration_User_Guide/CP_Check_Point_Email_Security_User_Guide.pdf",
+      "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/click-time-protection/configuring-click-time-protection-engine.html",
+      "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/Email_Security/Admin_Guide/Topics/security-awareness-training/monitoring-phishing-simulations.html",
+      "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf"
     ],
     "okta-zscaler-stack": [
       "https://www.zscaler.com/resources/brochures/secure-browsing-and-app-access-with-zero-trust-browser.pdf"
@@ -66,8 +70,14 @@
       "https://sublime.security/platform/"
     ],
     "sophos-email-security": [
-      "https://docs.sophos.com/fusion/customer/help/en-us/ManageYourProducts/EmailSecurity/",
-      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/QuarantinedMessages/EmailM365Quarantine/"
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailURLProtection/",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailImpersProtection/",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/EmailSetupPostDelivery/",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/index.html",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/EmailToCsettings/index.html",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/BusinessEmailCompromise/EmailImpersonationProtection/index.html",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/LogsReports/Reports/EmailPostDeliverySummary/index.html",
+      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailDashboard/index.html"
     ],
     "cloudflare-email-security": [
       "https://developers.cloudflare.com/cloudflare-one/email-security/",
@@ -209,8 +219,10 @@
       "https://www.n-able.com/products/n-central-rmm"
     ],
     "nexthink-infinity": [
-      "https://www.nexthink.com/platform",
-      "https://docs.nexthink.com/"
+      "https://docs.nexthink.com/overview/capabilities",
+      "https://docs.nexthink.com/overview/products",
+      "https://docs.nexthink.com/user-guide/remote-actions",
+      "https://docs.nexthink.com/getting-started/unlocking-ai-powered-dex-with-nexthink"
     ],
     "aws-workspaces": [
       "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
@@ -323,17 +335,6 @@
     "keepit-m365-backup": [
       "https://www.keepit.com/keepit-platform/",
       "https://www.keepit.com/services/backup-entra-id/"
-    ],
-    "sophos-email-security": [
-      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailURLProtection/",
-      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/EmailImpersProtection/",
-      "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/GlobalSettings/ProductsServices/Email/EmailSetupPostDelivery/"
-    ],
-    "nexthink-infinity": [
-      "https://docs.nexthink.com/overview/capabilities",
-      "https://docs.nexthink.com/overview/products",
-      "https://docs.nexthink.com/user-guide/remote-actions",
-      "https://docs.nexthink.com/getting-started/unlocking-ai-powered-dex-with-nexthink"
     ]
   }
 }
