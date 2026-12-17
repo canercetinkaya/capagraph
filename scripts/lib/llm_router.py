@@ -72,6 +72,7 @@ def reset_router_state() -> None:
 
 def detect_active_provider() -> str:
     paid_allowed = os.getenv("DISABLE_PAID_PROVIDERS") != "1"
+    deepseek_allowed = paid_allowed or os.getenv("ENABLE_DEEPSEEK") == "1"
     if paid_allowed and os.getenv("ANTHROPIC_API_KEY") and os.getenv("ANTHROPIC_PRIMARY") == "1":
         return "anthropic_claude"
     if paid_allowed and os.getenv("OPENAI_API_KEY") and os.getenv("OPENAI_PRIMARY") == "1":
@@ -80,6 +81,8 @@ def detect_active_provider() -> str:
         return "xai_grok"
     if paid_allowed and os.getenv("AZURE_OPENAI_ENDPOINT") and os.getenv("AZURE_OPENAI_API_KEY"):
         return "azure_openai"
+    if deepseek_allowed and os.getenv("DEEPSEEK_API_KEY"):
+        return "deepseek_flash"
     if os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY_2"):
         return "google_gemini_hybrid"
     if os.getenv("GROQ_API_KEY"):
@@ -100,6 +103,8 @@ def infer_transport_provider(slot_or_provider: str | None) -> str:
     if not slot_or_provider:
         return "unknown"
     low = slot_or_provider.lower()
+    if low.startswith(("deepseek:", "deepseek_")):
+        return "deepseek"
     if low.startswith(("gemini:", "google_")):
         return "google_gemini"
     if low.startswith(("groq:", "groq_")):
@@ -990,13 +995,70 @@ def call_structured_llm(
                     _handle_exc(slot, f"google_gemini({gemini_model},k{key_idx + 1})", exc)
         return None
 
-    # Role-based & transport-aware free chain
+    def _try_deepseek() -> tuple[dict[str, Any] | None, str] | None:
+        deepseek_allowed = paid_allowed or os.getenv("ENABLE_DEEPSEEK") == "1"
+        ds_key = os.getenv("DEEPSEEK_API_KEY", "").strip()
+        if not deepseek_allowed or not ds_key or "deepseek" in excluded:
+            return None
+        ds_models = [
+            m.strip()
+            for m in os.getenv("DEEPSEEK_MODEL", "deepseek-flash").split(",")
+            if m.strip()
+        ]
+        thinking_type = os.getenv("DEEPSEEK_THINKING_MODE", "disabled").strip().lower()
+        if thinking_type not in ("enabled", "disabled"):
+            thinking_type = "disabled"
+        for ds_model in ds_models:
+            slot = f"deepseek:{ds_model}"
+            if _is_circuit_open(slot):
+                continue
+            payload: dict[str, Any] = {
+                "model": ds_model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": 0.0,
+                "response_format": {"type": "json_object"},
+                "thinking": {"type": thinking_type},
+            }
+            try:
+                req = urllib.request.Request(
+                    "https://api.deepseek.com/chat/completions",
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Authorization": f"Bearer {ds_key}",
+                        "User-Agent": "Capagraph/1.0 (+https://capagraph.com)",
+                    },
+                    method="POST",
+                )
+                body = read_json(req)
+                pt, ct = _extract_usage_tokens(body)
+                actual_model = str(body.get("model") or ds_model)
+                content = body["choices"][0]["message"]["content"]
+                parsed = _extract_json_object(content)
+                if parsed is not None:
+                    _record_telemetry(slot, "success", prompt_tokens=pt, completion_tokens=ct)
+                    slug = re.sub(r"[^a-zA-Z0-9_]+", "_", actual_model).strip("_")
+                    prov = f"deepseek_{slug}"
+                    _LAST_SLOT_BY_PROVIDER[prov] = slot
+                    return parsed, prov
+            except RuntimeBudgetExpired:
+                _record_telemetry(slot, "timeout")
+                raise
+            except Exception as exc:
+                _handle_exc(slot, f"deepseek({ds_model})", exc)
+        return None
+
+    # Role-based & transport-aware chain (DeepSeek V4.1 Flash turbo when ENABLE_DEEPSEEK=1 + DEEPSEEK_API_KEY set)
+    deepseek_active = (paid_allowed or os.getenv("ENABLE_DEEPSEEK") == "1") and bool(os.getenv("DEEPSEEK_API_KEY", "").strip())
     if preferred_transport == "openrouter":
-        chain = (_try_openrouter, _try_groq, _try_gemini)
+        chain = (_try_openrouter, _try_deepseek, _try_groq, _try_gemini) if deepseek_active else (_try_openrouter, _try_groq, _try_gemini)
     elif role == "critic":
-        chain = (_try_groq, _try_openrouter, _try_gemini)
+        chain = (_try_deepseek, _try_groq, _try_gemini, _try_openrouter) if deepseek_active else (_try_groq, _try_openrouter, _try_gemini)
     else:
-        chain = (_try_gemini, _try_groq, _try_openrouter)
+        chain = (_try_deepseek, _try_gemini, _try_groq, _try_openrouter) if deepseek_active else (_try_gemini, _try_groq, _try_openrouter)
 
     for fn in chain:
         res = fn()

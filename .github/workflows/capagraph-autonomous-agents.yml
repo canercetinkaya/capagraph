@@ -23,6 +23,11 @@ on:
         required: false
         default: ""
         type: string
+      use_deepseek:
+        description: "Enable DeepSeek V4.1 Flash (deepseek-flash) turbo mode when DEEPSEEK_API_KEY secret is set"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -89,9 +94,13 @@ jobs:
         if: steps.daily_guard.outputs.should_run == 'true'
         run: npm ci && pip install --quiet pypdf
 
-      - name: Execute Autonomous Multi-Agent Orchestrator (Hybrid Gemini / Groq / OpenRouter / Tavily / Cloudflare)
+      - name: Execute Autonomous Multi-Agent Orchestrator (Hybrid DeepSeek / Gemini / Groq / OpenRouter / Tavily / Cloudflare)
         if: steps.daily_guard.outputs.should_run == 'true'
         env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
+          DEEPSEEK_THINKING_MODE: ${{ vars.DEEPSEEK_THINKING_MODE || 'disabled' }}
+          ENABLE_DEEPSEEK: ${{ inputs.use_deepseek == false && '0' || vars.ENABLE_DEEPSEEK || '1' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

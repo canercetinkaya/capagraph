@@ -624,6 +624,65 @@ class HybridHardeningTests(unittest.TestCase):
         self.assertEqual(snap_fresh["facts"][0]["supportLevel"], "partial")
         self.assertEqual(snap_fresh["facts"][0]["sourceSha256"], "b" * 64)
 
+    def test_deepseek_flash_non_thinking_routing_and_paid_guard(self):
+        """DeepSeek V4.1 Flash uses non-thinking JSON mode, respects DISABLE_PAID_PROVIDERS unless ENABLE_DEEPSEEK=1, and preserves cross-family independence."""
+        from unittest import mock
+        from lib import llm_router
+
+        llm_router.reset_router_state()
+        seen_urls = []
+        seen_payloads = []
+
+        class _FakeResp:
+            def __init__(self, body: dict):
+                self._raw = json.dumps(body).encode("utf-8")
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n=-1): return self._raw
+
+        def fake_urlopen(req, timeout=30):
+            seen_urls.append(req.full_url)
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            if "deepseek.com" in req.full_url:
+                return _FakeResp({
+                    "model": "deepseek-flash",
+                    "choices": [{"message": {"content": '{"ok": true}'}}],
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 30},
+                })
+            return _FakeResp({
+                "model": "openai/gpt-oss-120b",
+                "choices": [{"message": {"content": '{"approved": [0]}'}}],
+                "usage": {"prompt_tokens": 80, "completion_tokens": 20},
+            })
+
+        # 1. Blocked when DISABLE_PAID_PROVIDERS=1 and ENABLE_DEEPSEEK not set
+        with mock.patch.dict(os.environ, {"DISABLE_PAID_PROVIDERS": "1", "DEEPSEEK_API_KEY": "sk-test"}, clear=True):
+            self.assertEqual(llm_router.detect_active_provider(), "deterministic_extractive_fallback")
+            ans, prov = llm_router.call_structured_llm("sys", "usr")
+            self.assertIsNone(ans)
+            self.assertEqual(prov, "deterministic_extractive_fallback")
+
+        # 2. Enabled when ENABLE_DEEPSEEK=1 -> routes to deepseek-flash with thinking disabled
+        llm_router.reset_router_state()
+        env = {"DISABLE_PAID_PROVIDERS": "1", "ENABLE_DEEPSEEK": "1", "DEEPSEEK_API_KEY": "sk-test", "GROQ_API_KEY": "gsk-test"}
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            self.assertEqual(llm_router.detect_active_provider(), "deepseek_flash")
+            ans, prov = llm_router.call_structured_llm("sys", "usr", role="extractor")
+            self.assertEqual(ans, {"ok": True})
+            self.assertEqual(prov, "deepseek_deepseek_flash")
+            self.assertEqual(llm_router.infer_model_family(prov), "deepseek")
+            self.assertEqual(llm_router.infer_transport_provider("deepseek:deepseek-flash"), "deepseek")
+            self.assertEqual(seen_payloads[-1]["model"], "deepseek-flash")
+            self.assertEqual(seen_payloads[-1]["thinking"], {"type": "disabled"})
+
+            # 3. Cross-family Critic when Extractor was DeepSeek -> skips DeepSeek, uses Groq
+            c_ans, c_prov = llm_router.call_structured_llm("sys", "usr", role="critic", exclude_families=["deepseek"])
+            self.assertEqual(c_ans, {"approved": [0]})
+            self.assertEqual(llm_router.infer_model_family(c_prov), "openai")
+            tel = llm_router.get_router_telemetry()
+            self.assertEqual(tel["deepseek:deepseek-flash"]["prompt_tokens"], 120)
+            self.assertEqual(tel["deepseek:deepseek-flash"]["completion_tokens"], 30)
+
 
 if __name__ == "__main__":
     unittest.main()
