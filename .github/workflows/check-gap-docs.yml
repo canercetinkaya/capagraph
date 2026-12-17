@@ -1,0 +1,27 @@
+name: Gap document accessibility
+on:
+  push:
+    branches: [evidence/deepseek-gap-835b509]
+    paths: ['.github/workflows/check-gap-docs.yml']
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.event.before == '43882fc804465d81f379e51faa02316d9a37fb40' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 835b50907ce7e9e406e7803ede3b552625daeb79
+          persist-credentials: false
+      - run: pip install --quiet pypdf
+      - run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import capagraph_agent_pipeline as p, time
+          b=p.RuntimeBudget(time.monotonic()+360)
+          pol=p.load_source_policies()
+          for i,url in enumerate(["https://bigid.com/data-security-platform/","https://bigid.com/data-security-posture-management/","https://bigid.com/solutions/dspm-ai-spm-agentic-spm/","https://bigid.com/cloud-data-security/","https://www.sentinelone.com/resources/datasheets/singularity-complete-ai-powered-endpoint-and-cloud-security/","https://www.sentinelone.com/platform/endpoint-protection-platform/","https://www.sentinelone.com/solutions/detect-investigate-and-respond-with-ai/","https://docs.oneidentity.com/bundle/one-identity-manager_attestation-administration_9.2/page/sources/att/attintro.htm","https://docs.oneidentity.com/bundle/one-identity-manager_att-adminguide_10.1/page/guides/att/attnewbusinessroleconfig.htm","https://docs.oneidentity.com/bundle/one-identity-manager_att-adminguide_10.1/page/guides/att/attapprovalstages.htm","https://docs.oneidentity.com/bundle/one-identity-manager_web-portal_9.2.2/page/sources/webportaluserguide/wportviewpendattest.htm","https://www.cybereason.com/hubfs/dam/collateral/data-sheets/cr-edr-datasheet.pdf","https://www.cybereason.com/edr-sem","https://www.cybereason.com/hubfs/Data%20Sheets/Cybereason%20Endpoint%20Detection%20and%20Response%20Data%20Sheet.pdf?hsLang=en","https://www.broadcom.com/products/cybersecurity/endpoint/end-user","https://www.broadcom.com/products/cybersecurity/endpoint/end-user/enterprise","https://www.broadcom.com/products/cybersecurity/endpoint/end-user/complete","https://www.servicenow.com/docs/r/platform-security/now-assist-security.html","https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/resource-center/white-paper/instance-security-best-practice.pdf","https://www.servicenow.com/docs/r/intelligent-experiences/aia-role-masking.html?contentId=7Z9xY6Pe3bzm_uML89u1Rg","https://www.servicenow.com/docs/r/platform-security/naai-permissions-based-access-control.html","https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/resource-center/white-paper/instance-security-best-practice.pdf"]):
+              x=p._fetch_single_official_source(url,pol,{},b)
+              print("DOC_RESULT",i,x.get("ok"),x.get("access_status"),x.get("content_usage"),len(x.get("cleaned_text") or ""),flush=True)
+          PY
