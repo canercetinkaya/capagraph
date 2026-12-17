@@ -710,11 +710,13 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
                 f"-> {tavily_added} policy+robots-verified URLs"
             )
 
+    fetched_status_by_url = {r["url"]: str(r.get("access_status") or "") for r in fetched_results}
     current_evidence_sources = {
         (pid, url) for fact in previous.get("facts", [])
         if (pid := fact.get("productId")) is not None and (url := fact.get("officialSourceUrl"))
         and bindings.get(url) == {pid}
-        and (url not in fetched_urls or fact.get("sourceSha256") == readable_digests.get(url))
+        and fetched_status_by_url.get(url, "") != "source_removed"
+        and not fetched_status_by_url.get(url, "").startswith("stale_pdf_")
         and fact.get("capabilityNodeId") in feature_sets.get(pid, {})
         and fact.get("supportLevel") in {"full", "partial", "none"}
     }
@@ -742,7 +744,6 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
     deferred_sources = {
         url: policy
         for url in bindings if url not in result_by_url
-        and url not in known_pdfs and not urllib.parse.urlparse(url).path.lower().endswith(".pdf")
         and (policy := policy_for_url(url, source_policies)) is not None
     }
     extraction_started = time.monotonic()
