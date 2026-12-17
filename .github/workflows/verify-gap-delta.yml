@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event.before == '1c536b9cb264bb1a5d3c3698e370b6253b75fb0f' && github.run_attempt == 1
+    if: github.event.before == '08b2ecdcd54ef737f7a9899410539b54f8796e96' && github.run_attempt == 1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
