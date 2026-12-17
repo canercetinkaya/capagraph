@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   image:
-    if: github.event.before == 'df4f4b155be2750489b117f68a85e18a5c9f96c2' && github.run_attempt == 1
+    if: github.event.before == 'a82faf00f653b3278275930948fb9b5306c2856e' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -27,7 +27,7 @@ jobs:
           repo=capagraphacrdevsg6zkhi735bpw.azurecr.io/capagraph
           current=$(az containerapp show "${app[@]}" --query properties.template.containers[0].image -o tsv)
           echo "Prior image: $current"
-          test "$current" = "$repo:89a6d390e7cba8bf0aa24714868a23bd7720e5f7"
+          test "$current" = "$repo:3821d5fa1dec26b90521425d836a736be832b8cf"
           target="$repo@sha256:a3e2b3a2709c7fb435fcdf071f32f8096082af113446147e6cbcc8309a52423b"
           az containerapp update "${app[@]}" --image "$target" --query properties.latestRevisionName -o tsv
           for n in {1..30}; do
