@@ -14,17 +14,54 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - run: pip install --quiet pypdf
-      - name: Test candidate guides without model calls
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - name: Test candidate guides and extract only uncovered features
+        if: github.event.before == '289ab24ca58a4dfbdb3f2e7ff85b150a56b9ac8d' && github.run_attempt == 1
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ENABLE_DEEPSEEK: '1'
+          DEEPSEEK_MODEL: deepseek-flash
+          DEEPSEEK_THINKING_MODE: disabled
+          DISABLE_PAID_PROVIDERS: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           PYTHONPATH=scripts python3 - <<'PY'
           import capagraph_agent_pipeline as p, time
-          b=p.RuntimeBudget(time.monotonic()+260)
+          import json,functools
+          from lib.llm_router import call_structured_llm,get_router_telemetry
+          from lib.product_evidence import extract_verified_facts
+          b=p.RuntimeBudget(time.monotonic()+360)
+          pid='checkpoint-harmony-endpoint'
+          prod=p.read_products(p.ROOT)[pid]
+          prod['name']='Check Point Harmony Endpoint'
+          nodes={n['id']:n['name']['en'] for n in json.loads(p.ONTOLOGY_FILE.read_text())['nodes'] if n['id'] in prod['inScopeNodes']}
+          for r in json.loads((p.ROOT/'db/autonomous_verified_facts.json').read_text())['facts']:
+              if r['productId']==pid and r['supportLevel']!='related': nodes.pop(r['capabilityNodeId'],None)
+          print('Uncovered',len(nodes))
+          rows=[]
+          bound=p.binding_index(p.read_products(p.ROOT),p.ROOT)
           pol=p.load_source_policies()
           for i,url in enumerate(["https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/CP_Endpoint_Security_Clients_for_Windows_UserGuide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/windows-arw-bg-for-introduction/anti-ransomware-behavioral-guard-and-forensics.html","https://sc1.checkpoint.com/documents/R81.10/WebAdminGuides/EN/CP_R81.10_HarmonyEndpointWebManagement_AdminGuide/CP_R81.10_Check_Point_Endpoint_Security_WebManagement_AdminGuide.pdf","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/far-forensics/forensics.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/sending-forensics-data/forensics-data.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/harmony-endpoint-for-linux-overview/key-technologies.html"]):
               x=p._fetch_single_official_source(url,pol,{},b)
               text=x.get('cleaned_text') or ''
               print('GUIDE',i,x.get('access_status'),x.get('content_usage'),len(text),x.get('pdf_freshness'), 'endpoint' in text.lower(),flush=True)
+              if x.get('access_status')!='ok' or x.get('content_usage')!='facts_only' or 'endpoint' not in text.lower() or bound.get(url)!={pid}: continue
+              records,provider,counts,_=extract_verified_facts(x,prod,nodes,functools.partial(call_structured_llm,budget=b),p.copyright_similarity_guard)
+              for r in records:
+                  if r['supportLevel']!='related':
+                      nodes.pop(r['capabilityNodeId'],None)
+                      rows.append(r)
+              print('Reviewed',i,provider,len(records))
+          print('Candidates',len(rows))
+          print('Calls',[(k,v['success']) for k,v in get_router_telemetry().items()])
+          open('candidates.json','w').write(json.dumps(rows,ensure_ascii=False))
           PY
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
-      - run: npm run check:compliance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: endpoint-candidates
+          path: candidates.json
+          retention-days: 14

@@ -128,7 +128,7 @@ def extract_candidate_links(
         clean_query = ""
         if parsed.query:
             qs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
-            kept = [(k, v) for k, v in qs if k.lower() in {"hl", "id", "article", "articleid", "doc"}]
+            kept = [(k, v) for k, v in qs if k.lower() in {"hl", "id", "article", "articleid", "doc", "topic", "contentid"}]
             clean_query = urllib.parse.urlencode(kept)
         clean_url = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, safe_path, "", clean_query, ""))
         if clean_url in existing_urls or clean_url == base_url:

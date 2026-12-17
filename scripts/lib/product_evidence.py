@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
+from lib.evidence_precision import matches_document, supports_quote
 from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired
 
 DISPOSITION = "backup_archiving_ediscovery.archiving_ediscovery_audit.records_disposition_review"
@@ -1537,6 +1538,8 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
     """Return a completed decision only when providers respond with a valid envelope."""
     if not nodes:
         return [], "not-applicable", {}, set()
+    if not all(matches_document(product["id"], u) for u in (target["url"], target.get("resolved_url") or target["url"])):
+        return [], None, {"documentMismatch": 1}, set()
     source = target["cleaned_text"]
     enriched_nodes = {nid: format_vendor_neutral_feature(nid, fname) for nid, fname in nodes.items()}
     passages = evidence_passages(source, list(enriched_nodes.values()), product["name"])
@@ -1588,6 +1591,8 @@ def extract_verified_facts(target: dict, product: dict, nodes: dict[str, str], c
         if offset is None:
             continue
         context = source[max(0, offset - 450):offset + len(quote) + 450]
+        if not supports_quote(product["id"], fact["nodeId"], quote, context):
+            continue
         if not all(15 <= len(fact[k]) <= 260 and copyright_guard(fact[k], source)
                    and copyright_guard(fact[k], context) for k in ("noteTr", "noteEn")):
             continue

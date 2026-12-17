@@ -45,6 +45,7 @@ from lib.product_evidence import (  # noqa: E402
     EXTRACTION_VERSION, binding_index, curated_document_bindings, is_product_evidence_source, read_products,
     reconcile_evidence, sanitize_snapshot_for_publication,
 )
+from lib.evidence_precision import matches_document, search_terms
 from lib.runtime_budget import RuntimeBudget, RuntimeBudgetExpired, read_response  # noqa: E402
 from lib.source_policy import index_source_policies, policy_for_url  # noqa: E402
 
@@ -113,7 +114,7 @@ def copyright_similarity_guard(fact_summary: str, raw_source_text: str) -> bool:
     return longest.size <= 95
 
 
-def _extract_pdf_text(raw: bytes, max_pages: int = 25) -> tuple[str, str]:
+def _extract_pdf_text(raw: bytes, max_pages: int = 60) -> tuple[str, str]:
     """Extract clean text and modification date from an official vendor PDF datasheet."""
     try:
         from pypdf import PdfReader
@@ -121,7 +122,16 @@ def _extract_pdf_text(raw: bytes, max_pages: int = 25) -> tuple[str, str]:
         return "", ""
     try:
         reader = PdfReader(io.BytesIO(raw))
-        chunks = [(page.extract_text() or "") for page in reader.pages[:max_pages]]
+        chunks = []
+        for index in range(min(len(reader.pages), max_pages)):
+            try:
+                page_text = reader.pages[index].extract_text() or ""
+            except Exception as exc:
+                print(f"[pdf] page {index+1} unreadable ({type(exc).__name__})")
+                continue
+            if page_text.strip():
+                chunks.append(f"[PDF page {index+1}] {page_text}")
+
         text = re.sub(r"\s+", " ", " ".join(chunks)).strip()
         meta = reader.metadata or {}
         raw_mod = str(meta.get("/ModDate") or meta.get("/CreationDate") or "")
@@ -264,18 +274,26 @@ def _fetch_single_official_source(
             _wait_polite_host_slot(parsed.netloc, budget)
             try:
                 with opener.open(req, timeout=budget.timeout(15)) as resp:
+                    resolved_url = resp.geturl() if hasattr(resp, "geturl") else url
                     ctype = resp.headers.get_content_type()
                     last_modified = resp.headers.get("Last-Modified", "")
                     is_pdf = ctype == "application/pdf" or parsed.path.lower().endswith(".pdf")
-                    if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain"}:
+                    is_pdf = is_pdf or (isinstance(resolved_url, str) and urllib.parse.urlsplit(resolved_url).path.lower().endswith(".pdf"))
+                    if not is_pdf and ctype not in {"text/html", "application/xhtml+xml", "text/plain", "application/octet-stream"}:
                         return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
-                    max_bytes = 6_000_000 if is_pdf else 3_000_000
+                    max_bytes = 12_000_000 if is_pdf else 3_000_000
                     raw = read_response(resp, max_bytes + 1, budget)
                     if len(raw) > max_bytes:
                         return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
                     if raw[:2] == b"\x1f\x8b":
                         import gzip
-                        raw = gzip.decompress(raw)
+                        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                            raw = stream.read(max_bytes + 1)
+                        if len(raw) > max_bytes:
+                            return {"url": url, "ok": False, "access_status": "document_too_large", "reason": "document_too_large"}
+                    is_pdf = is_pdf or raw.startswith(b"%PDF-")
+                    if ctype == "application/octet-stream" and not is_pdf:
+                        return {"url": url, "ok": False, "access_status": "unsupported_document_type", "reason": "unsupported_document_type"}
                     resp_data = (ctype, last_modified, is_pdf, raw)
                     break
             except urllib.error.HTTPError as http_exc:
@@ -335,6 +353,7 @@ def _fetch_single_official_source(
 
         return {
             "url": url,
+            "resolved_url": resolved_url,
             "ok": True,
             "access_status": access_status,
             "document_type": "pdf" if is_pdf else "html",
@@ -578,7 +597,7 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
         for item in extract_candidate_links(
             url, res["raw_html"], allowed_hosts, unverified_queries, discovery_exclude_urls, max_per_source=6
         ):
-            if not is_product_evidence_source(pid, item["url"]):
+            if not is_product_evidence_source(pid, item["url"]) or not matches_document(pid, item["url"]):
                 continue
             discovered_candidates.append({
                 "productId": pid,
@@ -626,7 +645,7 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
                 products[pid]["name"], enrich_feature_queries(unverified_nodes, synonyms), discovery_exclude_urls,
                 limit=12,
             ):
-                if is_product_evidence_source(pid, item["url"]):
+                if is_product_evidence_source(pid, item["url"]) and matches_document(pid, item["url"]):
                     discovered_candidates.append({"productId": pid, **item})
 
     if os.getenv("TAVILY_API_KEY", "").strip() and discovery_budget.remaining():
@@ -655,6 +674,8 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
         tavily_targets.sort()
 
         tavily_added = 0
+        tavily_found = 0
+        tavily_attempts = 0
         for _, _, _, pid, hosts, unverified_nodes in tavily_targets[:max_tavily]:
             if not discovery_budget.remaining():
                 break
@@ -667,15 +688,17 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
             )
             if not allowed_list:
                 continue
-            hint_features = " ".join(list(unverified_nodes.values())[:3])
+            search_name, hint_features = search_terms(pid, products[pid]["name"], unverified_nodes)
+            tavily_attempts += 1
             found_urls = discover_official_urls_via_tavily(
-                products[pid]["name"],
+                search_name,
                 allowed_list,
                 topic_hint=f"{hint_features} documentation guide",
                 max_results=5,
                 budget=discovery_budget,
             )
             seed_origin = products[pid]["sources"][0] if products[pid].get("sources") else f"https://{allowed_list[0]}/"
+            tavily_found += len(found_urls)
             for cand_url in found_urls:
                 if cand_url in discovery_exclude_urls:
                     continue
@@ -687,7 +710,7 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
                     or pol.get("contentUsagePolicy") == "metadata_link_only"
                 ):
                     continue
-                if not is_product_evidence_source(pid, cand_url):
+                if not is_product_evidence_source(pid, cand_url) or not matches_document(pid, cand_url):
                     continue
                 try:
                     robots_ok = check_live_robots_txt(cand_url, budget=discovery_budget)
@@ -706,7 +729,7 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
                 tavily_added += 1
         if tavily_targets:
             print(
-                f"[discovery:tavily] Queried up to {min(len(tavily_targets), max_tavily)} gap products "
+                f"[discovery:tavily] Attempted {tavily_attempts} gap products, returned {tavily_found} URLs "
                 f"-> {tavily_added} policy+robots-verified URLs"
             )
 
