@@ -1739,7 +1739,8 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
         elif not target.get("ok"):
             acc = str(target.get("access_status") or "")
             if acc in {
-                "http_403", "http_429", "fetch_error", "js_only",
+                "http_403", "http_406", "http_408", "http_429", "http_451",
+                "fetch_error", "js_only",
                 "robots_disallowed", "redirect_robots_disallowed",
             } or acc.startswith("http_5"):
                 is_transient_outage = True
@@ -1764,7 +1765,7 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
             continue
         if (expires <= now and not target.get("cleaned_text")) or (url not in PILOTS and node_id not in feature_sets.get(product_id, {})):
             continue
-        if f.get("vendorSlug") != target.get("vendor"):
+        if target.get("vendor") and f.get("vendorSlug") != target.get("vendor"):
             continue
         if is_transient_outage:
             facts[(product_id, node_id, url)] = f
@@ -1953,9 +1954,10 @@ def reconcile_evidence(previous: dict, targets: list[dict], bindings: dict[str, 
                                 "reason": "claim-not-verified", "count": rejected,
                                 "ontologyIds": rejected_nodes, **counts})
         # The unchanged digest already backs evidence for other features on this URL.
-        for node_id in reviewed_nodes:
-            if node_id not in rule_nodes:
-                facts.pop((product_id, node_id, url), None)
+        if budget is None:
+            for node_id in reviewed_nodes:
+                if node_id not in rule_nodes:
+                    facts.pop((product_id, node_id, url), None)
         from lib.llm_router import record_verified_mapping
 
         by_node = defaultdict(list)

@@ -538,8 +538,8 @@ class HybridHardeningTests(unittest.TestCase):
         products = {pid: {"id": pid, "name": "Example DLP", "sources": [url_a]}}
         fsets = {pid: {nid: "USB Device Control"}}
 
-        # Transient HTTP 403 within SLA -> retain prior verified fact (pending_recheck)
-        t_403 = [{"url": url_a, "vendor": "example", "ok": False, "access_status": "http_403", "cleaned_text": "", "checked_at": now.isoformat()}]
+        # Transient HTTP 403 within SLA (no vendor key, matching real _fetch_single_official_source ok=False output)
+        t_403 = [{"url": url_a, "ok": False, "access_status": "http_403", "reason": "http_403"}]
         snap_403, _ = pe.reconcile_evidence(
             prior, t_403, bindings, products, fsets, {nid: "USB Device Control"},
             {"example": 7}, now, 2, lambda *_, **__: self.fail("should not call LLM on 403"), lambda *_: True,
