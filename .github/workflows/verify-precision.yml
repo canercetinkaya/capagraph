@@ -1,0 +1,30 @@
+name: Official source qualification
+on:
+  push:
+    branches: [fix/vendor-evidence-precision-835b509]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: pip install --quiet pypdf
+      - name: Test candidate guides without model calls
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import capagraph_agent_pipeline as p, time
+          b=p.RuntimeBudget(time.monotonic()+260)
+          pol=p.load_source_policies()
+          for i,url in enumerate(["https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/CP_Endpoint_Security_Clients_for_Windows_UserGuide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/windows-arw-bg-for-introduction/anti-ransomware-behavioral-guard-and-forensics.html","https://sc1.checkpoint.com/documents/R81.10/WebAdminGuides/EN/CP_R81.10_HarmonyEndpointWebManagement_AdminGuide/CP_R81.10_Check_Point_Endpoint_Security_WebManagement_AdminGuide.pdf","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf","https://sc1.checkpoint.com/documents/HarmonyEndpoint/Endpoint_Security_Clients_for_Windows_UserGuide/Endpoint-Security/EP-Clients-Windows-User-Guide/Topics/far-forensics/forensics.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/sending-forensics-data/forensics-data.html","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/Endpoint-Security/Admin-Guide/Topics/harmony-endpoint-for-linux-overview/key-technologies.html"]):
+              x=p._fetch_single_official_source(url,pol,{},b)
+              text=x.get('cleaned_text') or ''
+              print('GUIDE',i,x.get('access_status'),x.get('content_usage'),len(text),x.get('pdf_freshness'), 'endpoint' in text.lower(),flush=True)
+          PY
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
