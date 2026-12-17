@@ -689,7 +689,11 @@ def _run_autonomous_pipeline_inner(max_extractions_per_run: int | None = None) -
                     continue
                 if not is_product_evidence_source(pid, cand_url):
                     continue
-                if not check_live_robots_txt(cand_url, budget=discovery_budget):
+                try:
+                    robots_ok = check_live_robots_txt(cand_url, budget=discovery_budget)
+                except RuntimeBudgetExpired:
+                    break
+                if not robots_ok:
                     continue
                 discovered_candidates.append({
                     "productId": pid,
