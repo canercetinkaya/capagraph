@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.evidence_precision import matches_document, supports_quote, search_terms
+from lib.evidence_precision import document_nodes, matches_document, supports_quote, search_terms
 from lib.product_evidence import extract_verified_facts
 from capagraph_agent_pipeline import _extract_pdf_text
 from lib.doc_discovery import extract_candidate_links
@@ -31,6 +31,13 @@ class PrecisionTests(unittest.TestCase):
         self.assertFalse(matches_document('kaspersky-next-edr','https://www.kaspersky.com/next-edr-foundations'))
         self.assertTrue(matches_document('kaspersky-next-edr','https://www.kaspersky.com/enterprise-security/endpoint-detection-response-edr'))
 
+    def test_combined_sku(self):
+        pid = 'checkpoint-harmony-endpoint'
+        nodes = {'email_collab_security.inbound_phish_malware.ato':'Email', 'endpoint.epp_prevention.av':'Endpoint'}
+        self.assertEqual(list(document_nodes(pid, 'https://sc1.checkpoint.com/HarmonyEndpoint/a', nodes).values()), ['Endpoint'])
+        self.assertEqual(list(document_nodes(pid, 'https://sc1.checkpoint.com/Harmony_Email/a', nodes).values()), ['Email'])
+        self.assertEqual(search_terms(pid, 'Combined', nodes)[1], 'Endpoint')
+
     def test_pdf(self):
         pages=[Mock() for _ in range(62)]
         for i,page in enumerate(pages):
@@ -49,6 +56,6 @@ class PrecisionTests(unittest.TestCase):
 
     def test_topic_links(self):
         items=extract_candidate_links('https://www.ibm.com/docs/start',
-            '<a href="/docs/security/endpoint-protection?topic=abc&amp;utm_campaign=z">endpoint protection</a>',
+            '<a href="/docs/security/endpoint-protection?utm_campaign=z&amp;topic=abc">endpoint protection</a>',
             {'www.ibm.com'},['endpoint protection'],set())
         self.assertEqual(items[0]['url'],'https://www.ibm.com/docs/security/endpoint-protection?topic=abc')

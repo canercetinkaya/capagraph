@@ -6,6 +6,7 @@ official pages (strictly restricted to vendor_registry.json allowedHosts and HTT
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import urllib.parse
@@ -116,7 +117,7 @@ def extract_candidate_links(
 
     scored: dict[str, tuple[int, str]] = {}
     for href, anchor_html in HREF_RE.findall(raw_html):
-        href = href.strip()
+        href = html.unescape(href).strip()
         if not href or href.startswith(("mailto:", "javascript:", "tel:")) or any(c in href for c in ("\r", "\n", "\t")):
             continue
         resolved = urllib.parse.urljoin(base_url, href)

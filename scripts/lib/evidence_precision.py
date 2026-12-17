@@ -15,7 +15,14 @@ SEARCH_NAMES = {
 def search_terms(pid, name, missing):
     # In-scope nodes are built from sets. Keep searches reproducible and concise.
     labels = list(dict.fromkeys(missing[n] for n in sorted(missing)))
-    return SEARCH_NAMES.get(pid, name), " ".join(labels[:2])[:140]
+    product = SEARCH_NAMES.get(pid, name)
+    if pid == "checkpoint-harmony-endpoint":
+        endpoint = {k: v for k, v in missing.items() if not k.startswith("email_collab_security.")}
+        if endpoint:
+            labels = [endpoint[k] for k in sorted(endpoint)]
+        else:
+            product = SEARCH_NAMES["checkpoint-harmony-email"]
+    return product, " ".join(labels[:2])[:140]
 
 
 def matches_document(pid, url):
@@ -23,13 +30,26 @@ def matches_document(pid, url):
     path = unquote(parsed.path).lower()
     if pid == "veeam-m365":
         return not re.search(r"(?:^|[/_-])(?:sf|salesforce|azure-backup|google-workspace)(?:[/_.-]|$)", path)
-    if pid == "checkpoint-harmony-endpoint":
-        return not re.search(r"harmony[-_]?email|/email[-_]security/", path)
     if pid == "checkpoint-harmony-email":
         return not re.search(r"harmony[-_]?endpoint|/endpoint[-_]security/", path)
     if pid == "kaspersky-next-edr":
         return not re.search(r"(?:^|/)next-edr-foundations(?:/|$)", path)
     return True
+
+
+def document_nodes(pid, url, nodes):
+    """Keep the combined catalog SKU but restrict each dedicated guide to its own workload."""
+    if pid != "checkpoint-harmony-endpoint":
+        return nodes
+    path = unquote(urlsplit(url).path).lower()
+    endpoint = re.search(r"harmony[-_]?endpoint|/endpoint[-_]security/", path)
+    mail = re.search(r"harmony[-_]?email|/email[-_]security/", path)
+    if not endpoint and not mail:
+        return nodes
+    if endpoint and mail:
+        return {}
+    return {k: v for k, v in nodes.items()
+            if k.startswith("email_collab_security.") == bool(mail)}
 
 
 def supports_quote(pid, node, quote, context):

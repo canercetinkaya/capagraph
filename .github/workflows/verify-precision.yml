@@ -18,7 +18,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
       - run: npm run check:compliance
       - name: Test candidate guides and extract only uncovered features
-        if: github.event.before == '289ab24ca58a4dfbdb3f2e7ff85b150a56b9ac8d' && github.run_attempt == 1
+        if: github.event.before == 'a7d06143777aa6377c50de78986c3fb85e57627a' && github.run_attempt == 1
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           ENABLE_DEEPSEEK: '1'
@@ -41,7 +41,7 @@ jobs:
           nodes={n['id']:n['name']['en'] for n in json.loads(p.ONTOLOGY_FILE.read_text())['nodes'] if n['id'] in prod['inScopeNodes']}
           for r in json.loads((p.ROOT/'db/autonomous_verified_facts.json').read_text())['facts']:
               if r['productId']==pid and r['supportLevel']!='related': nodes.pop(r['capabilityNodeId'],None)
-          print('Uncovered',len(nodes))
+          print('Uncovered',len(nodes),list(nodes))
           rows=[]
           bound=p.binding_index(p.read_products(p.ROOT),p.ROOT)
           pol=p.load_source_policies()
@@ -55,7 +55,7 @@ jobs:
                   if r['supportLevel']!='related':
                       nodes.pop(r['capabilityNodeId'],None)
                       rows.append(r)
-              print('Reviewed',i,provider,len(records))
+              print('Reviewed',i,provider,len(records),counts)
           print('Candidates',len(rows))
           print('Calls',[(k,v['success']) for k,v in get_router_telemetry().items()])
           open('candidates.json','w').write(json.dumps(rows,ensure_ascii=False))
