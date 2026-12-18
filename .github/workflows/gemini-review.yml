@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == '99422efb5f4dbfc7513a28068c6cc6061e70b243' && github.run_attempt == 1)
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == '31cbac643147dc4c0beb8e27de66c088bf6bbf63' && github.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -35,9 +35,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 50342711667 -n completed-review -D artifacts/previous
+          gh run download 50384766729 -n gemini-review -D artifacts/previous
           python3 scripts/cell_research.py
-      - name: Review new sections for 23 targets with DeepSeek and Gemini
+      - name: Retry invalid Gemini votes against unchanged sources
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -49,7 +49,7 @@ jobs:
           GEMINI_MIN_INTERVAL_SEC: '7'
           CAPAGRAPH_MAX_RUNTIME_SEC: '3200'
           DISABLE_PAID_PROVIDERS: '1'
-        run: python3 -u scripts/targeted_review.py
+        run: python3 -u scripts/targeted_retry.py
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json
