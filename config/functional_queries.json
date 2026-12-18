@@ -1,0 +1,680 @@
+{
+  "email_collab_security.email_secops_training.dmarc_dkim_enforcement": [
+    "domain spoofing reports",
+    "email authentication enforcement"
+  ],
+  "email_collab_security.email_secops_training.email_continuity_spooling": [
+    "queue mail during outages",
+    "emergency mailbox access"
+  ],
+  "email_collab_security.email_secops_training.outbound_email_encryption_smime": [
+    "encrypt outgoing messages",
+    "S/MIME",
+    "transport encryption",
+    "secure message portal"
+  ],
+  "email_collab_security.email_secops_training.threat_explorer_campaign_view": [
+    "group related malicious emails into campaigns",
+    "investigate email threats"
+  ],
+  "email_collab_security.inbound_phish_malware.attachment_sandbox_detonation": [
+    "execute suspicious attachments in an isolated environment"
+  ],
+  "email_collab_security.inbound_phish_malware.baseline_antispam_antimalware": [
+    "filter spam",
+    "detect malicious email content",
+    "check sender authentication"
+  ],
+  "email_collab_security.inbound_phish_malware.teams_spo_onedrive_safe_files": [
+    "scan shared links in collaboration tools",
+    "analyze shared files for malware"
+  ],
+  "email_collab_security.inbound_phish_malware.time_of_click_url_protection": [
+    "inspect destination when a link is clicked",
+    "rewrite message URLs"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.deep_apple_macos_declarative": [
+    "support OS releases on launch day",
+    "manage desktop updates declaratively"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.mam_app_protection_byod": [
+    "protect corporate apps on personal devices without enrollment"
+  ],
+  "backup_archiving_ediscovery.immutable_saas_backup.fast_bulk_pitr_restore": [
+    "restore many items to a previous point in time"
+  ],
+  "endpoint_security.epp_prevention.attack_surface_reduction": [
+    "enforce rules blocking high-risk application behaviors"
+  ],
+  "endpoint_security.epp_prevention.fileless_memory_exploit_guard": [
+    "block fileless attacks",
+    "prevent memory exploitation"
+  ],
+  "endpoint_security.epp_prevention.firmware_bios_kernel_integrity": [
+    "detect unauthorized firmware changes",
+    "protect BIOS integrity",
+    "check kernel integrity"
+  ],
+  "endpoint_security.epp_prevention.network_web_content_filtering": [
+    "filter endpoint network traffic",
+    "restrict web content through an endpoint agent"
+  ],
+  "endpoint_security.epp_prevention.offline_ondevice_ai_autonomy": [
+    "prevent threats locally with machine learning while offline"
+  ],
+  "endpoint_security.epp_prevention.tamper_protection_anti_uninstall": [
+    "prevent agent tampering",
+    "restrict local agent removal"
+  ],
+  "endpoint_security.epp_prevention.usb_device_control_allowlist": [
+    "allow or block removable devices by hardware identifier"
+  ],
+  "endpoint_security.vulnerability_exposure.attack_path_chokepoint": [
+    "map attack paths",
+    "estimate affected assets after compromise"
+  ],
+  "endpoint_security.vulnerability_exposure.certificate_browser_ext_inventory": [
+    "assess certificate risk",
+    "inventory risky browser extensions"
+  ],
+  "endpoint_security.vulnerability_exposure.security_baseline_cis_benchmark": [
+    "apply operating system hardening baselines",
+    "assess CIS benchmark compliance"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.endpoint_experience_analytics": [
+    "measure end user device performance and experience"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.linux_desktop_compliance": [
+    "enroll Linux desktops",
+    "evaluate Linux configuration compliance"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.zero_touch_autopilot_provisioning": [
+    "provision new devices automatically at first boot"
+  ],
+  "esign_docs_work_mgmt.project_work_mgmt.diagramming_architecture_canvas": [
+    "draw technical architecture",
+    "model process flows"
+  ],
+  "ai_agents_governance.ai_security_compliance.ai_hallucination_groundedness": [
+    "check generated answers against sources",
+    "detect unsupported AI statements"
+  ],
+  "ai_agents_governance.ai_security_compliance.ai_label_inheritance_block": [
+    "exclude classified content from AI retrieval",
+    "propagate source sensitivity to AI output"
+  ],
+  "ai_agents_governance.ai_security_compliance.oversharing_dspm_ai": [
+    "identify excessive sharing before AI deployment"
+  ],
+  "ai_agents_governance.ai_security_compliance.prompt_injection_shield": [
+    "block indirect prompt injection",
+    "prevent model jailbreaks"
+  ],
+  "ai_agents_governance.ai_security_compliance.shadow_ai_browser_discovery": [
+    "discover unauthorized AI services",
+    "block unapproved AI applications"
+  ],
+  "ai_agents_governance.ai_security_compliance.sharepoint_restricted_search": [
+    "restrict enterprise search to approved collaboration sites",
+    "remediate excessive site sharing"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.lowcode_agent_builder": [
+    "build custom agents using enterprise knowledge"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.meeting_recap_action_items": [
+    "summarize meetings",
+    "extract assigned follow-up tasks"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.payg_metered_agent_consumption": [
+    "charge for agent usage based on measured consumption"
+  ],
+  "collaboration_meetings.content_storage.enterprise_video_portal_clips": [
+    "stream internal video",
+    "edit screen recordings"
+  ],
+  "collaboration_meetings.content_storage.per_user_1tb_cloud_drive": [
+    "allocate cloud file storage per user"
+  ],
+  "bi_lowcode_automation.enterprise_bi.lakehouse_unified_data_fabric": [
+    "unify warehouse and lake storage",
+    "analyze streaming data"
+  ],
+  "bi_lowcode_automation.enterprise_bi.personal_desktop_bi_authoring": [
+    "author analytical models on a desktop"
+  ],
+  "ai_agents_governance.ai_security_compliance.agent_identity_governance": [
+    "assign agent identities",
+    "govern permissions of AI agents"
+  ],
+  "ai_agents_governance.ai_security_compliance.ai_prompt_audit_ediscovery": [
+    "retain AI interactions",
+    "audit AI activity",
+    "search AI conversations for legal discovery"
+  ],
+  "ai_agents_governance.ai_security_compliance.inline_prompt_dlp_block": [
+    "block sensitive content in AI prompts before submission"
+  ],
+  "data_security.information_protection_mpip.client_auto_labeling": [
+    "classify and label content automatically while editing"
+  ],
+  "data_security.information_protection_mpip.default_mandatory_labeling": [
+    "require a classification before saving or sending",
+    "apply a default label"
+  ],
+  "data_security.information_protection_mpip.double_key_byok": [
+    "require two independently controlled encryption keys",
+    "allow customer-managed encryption keys"
+  ],
+  "data_security.information_protection_mpip.manual_sensitivity_labels": [
+    "let users assign sensitivity classifications"
+  ],
+  "data_security.information_protection_mpip.non_office_cad_archive_labeling": [
+    "classify design files",
+    "classify archives",
+    "apply custom metadata"
+  ],
+  "data_security.information_protection_mpip.pdf_native_label_encryption": [
+    "apply encryption to PDF files based on classification"
+  ],
+  "data_security.information_protection_mpip.rms_encryption_watermark": [
+    "enforce persistent document usage rights",
+    "apply dynamic watermarks"
+  ],
+  "data_security.information_protection_mpip.service_at_rest_auto_labeling": [
+    "automatically label stored files without user interaction"
+  ],
+  "data_security.information_protection_mpip.teams_site_container_labels": [
+    "classify collaboration workspaces",
+    "apply sensitivity policies to sites"
+  ],
+  "data_security.insider_risk_dspm.adaptive_protection_dlp": [
+    "adjust data loss controls based on user risk"
+  ],
+  "data_security.insider_risk_dspm.communication_compliance": [
+    "monitor communications for policy violations"
+  ],
+  "data_security.insider_risk_dspm.data_lineage_shadow_copies": [
+    "trace data lineage",
+    "identify redundant copies",
+    "remediate stale data"
+  ],
+  "data_security.insider_risk_dspm.hr_resignation_connector": [
+    "ingest employee departure signals from human resources"
+  ],
+  "data_security.insider_risk_dspm.insider_exfiltration_scoring": [
+    "score exfiltration risk for departing employees"
+  ],
+  "data_security.insider_risk_dspm.multicloud_datalake_auto_remediation": [
+    "automatically remediate excessive data lake access",
+    "remediate database permissions across clouds"
+  ],
+  "data_security.insider_risk_dspm.multicloud_dspm_discovery": [
+    "discover and assess sensitive cloud data without agents"
+  ],
+  "data_security.insider_risk_dspm.pseudonymized_analyst_privacy": [
+    "hide user identities during case triage"
+  ],
+  "endpoint_security.edr_xdr_hunting.airgapped_onprem_edr_console": [
+    "manage endpoint detection on premises",
+    "operate without internet connectivity"
+  ],
+  "endpoint_security.edr_xdr_hunting.automatic_attack_disruption": [
+    "automatically interrupt an active attack across security domains"
+  ],
+  "endpoint_security.edr_xdr_hunting.deception_honeypot_traps": [
+    "deploy endpoint decoys",
+    "deploy directory service deception traps"
+  ],
+  "endpoint_security.edr_xdr_hunting.unmanaged_rogue_device_discovery": [
+    "discover unmanaged network devices"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.cloud_attachment_point_in_time": [
+    "preserve cloud attachment versions as of message delivery"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.ediscovery_review_threading": [
+    "organize legal review sets",
+    "redact content during legal review"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.inactive_mailbox_legal_hold": [
+    "preserve inactive mailbox data under legal hold without ongoing license fees"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.longterm_audit_log_retention": [
+    "retain unified activity audit records for extended periods"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.unlimited_autoexpanding_archive": [
+    "automatically increase mailbox archive capacity"
+  ],
+  "endpoint_security.edr_xdr_hunting.advanced_threat_hunting_query": [
+    "hunt across endpoint telemetry using custom queries"
+  ],
+  "endpoint_security.edr_xdr_hunting.automated_investigation_air": [
+    "automatically investigate security incidents",
+    "remediate affected endpoints automatically"
+  ],
+  "endpoint_security.edr_xdr_hunting.behavioral_edr_timeline": [
+    "reconstruct process ancestry",
+    "display historical endpoint activity"
+  ],
+  "endpoint_security.edr_xdr_hunting.cloud_workload_container_edr": [
+    "protect containers at runtime",
+    "secure orchestrated workloads",
+    "protect cloud workloads"
+  ],
+  "endpoint_security.edr_xdr_hunting.device_network_isolation": [
+    "isolate an endpoint from the network"
+  ],
+  "endpoint_security.edr_xdr_hunting.interactive_remote_shell": [
+    "open an interactive remote command session"
+  ],
+  "endpoint_security.edr_xdr_hunting.managed_mdr_overwatch": [
+    "provide continuous managed threat detection and response"
+  ],
+  "endpoint_security.edr_xdr_hunting.mobile_threat_defense": [
+    "detect threats on Android devices",
+    "detect threats on iOS devices"
+  ],
+  "endpoint_security.edr_xdr_hunting.native_xdr_incident_correlation": [
+    "correlate endpoint identity and email incidents in a shared queue"
+  ],
+  "endpoint_security.edr_xdr_hunting.ot_iot_network_sensor": [
+    "detect industrial network threats",
+    "detect connected device threats"
+  ],
+  "endpoint_security.edr_xdr_hunting.server_edr": [
+    "detect and respond to threats on Windows servers",
+    "detect and respond to threats on Linux servers"
+  ],
+  "endpoint_security.edr_xdr_hunting.siem_native_streaming_connector": [
+    "stream raw endpoint telemetry to a SIEM",
+    "provide a native telemetry export connector"
+  ],
+  "endpoint_security.edr_xdr_hunting.workstation_edr": [
+    "detect and respond to Windows workstation threats",
+    "detect and respond to macOS workstation threats"
+  ],
+  "endpoint_security.epp_prevention.automated_ransomware_rollback": [
+    "automatically roll back ransomware changes"
+  ],
+  "endpoint_security.epp_prevention.ngav_malware_prevention": [
+    "detect malware using behavioral analysis"
+  ],
+  "endpoint_security.vulnerability_exposure.automated_patch_remediation": [
+    "automatically patch vulnerable software",
+    "block exploitation through virtual patching"
+  ],
+  "endpoint_security.vulnerability_exposure.realtime_cve_inventory": [
+    "maintain real time software inventory",
+    "score known vulnerabilities"
+  ],
+  "data_security.cloud_dlp.adaptive_policy_scopes": [
+    "assign policy scope dynamically from user or resource attributes"
+  ],
+  "data_security.cloud_dlp.document_fingerprinting": [
+    "detect protected content by document fingerprints"
+  ],
+  "data_security.cloud_dlp.teams_chat_channel_dlp": [
+    "inspect chat messages for sensitive content",
+    "enforce channel data policies"
+  ],
+  "identity_zero_trust.sse_ztna.per_app_mfa_legacy_kerberos": [
+    "require application specific multifactor authentication",
+    "protect legacy Kerberos RDP and SMB access"
+  ],
+  "identity_zero_trust.sse_ztna.saas_security_posture_sspm": [
+    "assess configuration risks in hosted applications"
+  ],
+  "identity_zero_trust.sse_ztna.universal_tenant_restrictions": [
+    "restrict access to unauthorized cloud tenants"
+  ],
+  "email_collab_security.inbound_phish_malware.vendor_supply_chain_compromise": [
+    "detect compromised supplier accounts"
+  ],
+  "email_collab_security.email_secops_training.automated_email_remediation": [
+    "automate email investigations",
+    "remediate malicious email automatically"
+  ],
+  "email_collab_security.email_secops_training.outbound_misdirected_email_guard": [
+    "prevent messages from reaching unintended recipients"
+  ],
+  "email_collab_security.email_secops_training.phishing_simulation_training": [
+    "simulate phishing campaigns",
+    "train users to recognize phishing"
+  ],
+  "email_collab_security.email_secops_training.user_report_phish_triage": [
+    "let users report suspicious messages",
+    "automatically triage reported messages"
+  ],
+  "email_collab_security.inbound_phish_malware.api_inline_deployment_modes": [
+    "integrate mailbox protection through APIs",
+    "inspect mail inline"
+  ],
+  "email_collab_security.inbound_phish_malware.bec_behavioral_impersonation": [
+    "detect business email impersonation using behavioral signals"
+  ],
+  "email_collab_security.inbound_phish_malware.internal_ato_lateral_email_defense": [
+    "detect compromised mailboxes",
+    "stop malicious internal messages"
+  ],
+  "email_collab_security.inbound_phish_malware.multichannel_saas_collab_protection": [
+    "protect collaboration channels across cloud services"
+  ],
+  "email_collab_security.inbound_phish_malware.qr_code_quishing_detection": [
+    "inspect QR codes for malicious destinations"
+  ],
+  "email_collab_security.inbound_phish_malware.zero_hour_auto_purge": [
+    "automatically remove or quarantine malicious messages after delivery"
+  ],
+  "collaboration_meetings.messaging_channels.enterprise_mailbox_50_100gb": [
+    "allocate enterprise mailbox capacity"
+  ],
+  "collaboration_meetings.messaging_channels.external_b2b_shared_channels": [
+    "share channels with external organizations"
+  ],
+  "collaboration_meetings.messaging_channels.frontline_shifts_walkie": [
+    "schedule frontline shifts",
+    "provide push to talk communication"
+  ],
+  "collaboration_meetings.video_events.pstn_dialin_audio_conf": [
+    "join audio conferences by telephone"
+  ],
+  "voice_contact_center.cloud_pbx.deskphone_sip_gateway": [
+    "register desk phones through a SIP gateway"
+  ],
+  "voice_contact_center.contact_center_cc.crm_screenpop_integration": [
+    "display matching customer records on incoming calls"
+  ],
+  "voice_contact_center.contact_center_cc.omnichannel_acd_routing": [
+    "route contacts by skill across communication channels"
+  ],
+  "voice_contact_center.contact_center_cc.supervisor_whisper_barge": [
+    "monitor calls",
+    "coach agents privately",
+    "join active calls"
+  ],
+  "esign_docs_work_mgmt.project_work_mgmt.financial_project_portfolio": [
+    "manage project portfolios",
+    "track project budgets"
+  ],
+  "backup_archiving_ediscovery.immutable_saas_backup.byo_storage_azure_aws": [
+    "store backups in customer controlled cloud storage"
+  ],
+  "backup_archiving_ediscovery.immutable_saas_backup.cleanroom_malware_scanned_restore": [
+    "scan backups for malware",
+    "restore in an isolated recovery environment"
+  ],
+  "backup_archiving_ediscovery.immutable_saas_backup.cross_tenant_pst_export": [
+    "restore across tenants",
+    "export portable mailbox and file archives"
+  ],
+  "backup_archiving_ediscovery.immutable_saas_backup.multisaas_unified_backup": [
+    "centrally back up multiple software services"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.autonomous_event_agents": [
+    "trigger autonomous agent actions on events"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.word_ppt_excel_inapp_drafting": [
+    "draft documents in the editor",
+    "generate slides in the editor",
+    "generate spreadsheet content in the editor"
+  ],
+  "identity_zero_trust.iga_pam.decentralized_verified_id": [
+    "issue verifiable credentials",
+    "verify digital identity"
+  ],
+  "identity_zero_trust.iga_pam.entitlement_access_packages": [
+    "request bundled entitlements through self service",
+    "enforce segregation of duties"
+  ],
+  "identity_zero_trust.iga_pam.ephemeral_zsp_multicloud_pam": [
+    "grant temporary privileges without standing access across clouds and databases"
+  ],
+  "identity_zero_trust.iga_pam.hr_driven_lifecycle_workflows": [
+    "automate onboarding role changes and offboarding from HR events"
+  ],
+  "identity_zero_trust.iga_pam.nonhuman_workload_identity_iam": [
+    "secure workload identities and application accounts"
+  ],
+  "identity_zero_trust.iga_pam.periodic_access_reviews": [
+    "periodically review user access",
+    "recertify external accounts"
+  ],
+  "data_security.endpoint_dlp.dynamic_screen_watermark_capture_block": [
+    "watermark sessions dynamically",
+    "block screen capture"
+  ],
+  "data_security.endpoint_dlp.network_share_copy_block": [
+    "block sensitive file transfers to network shares"
+  ],
+  "data_security.endpoint_dlp.offline_partial_fingerprint": [
+    "detect partial matches of unstructured documents offline"
+  ],
+  "voice_contact_center.cloud_pbx.dynamic_e911_location": [
+    "route emergency calls using current location"
+  ],
+  "voice_contact_center.cloud_pbx.mobile_sim_unified_number": [
+    "integrate business calling with the native mobile dialer"
+  ],
+  "data_security.cloud_dlp.cloud_ocr_inspection": [
+    "inspect images for sensitive text in cloud files",
+    "inspect email images using OCR"
+  ],
+  "data_security.cloud_dlp.custom_sit_regex": [
+    "detect custom patterns with regular expressions",
+    "match sensitive terms against dictionaries"
+  ],
+  "data_security.cloud_dlp.exact_data_match_edm": [
+    "identify exact structured records using hashed reference data"
+  ],
+  "data_security.cloud_dlp.trainable_classifiers": [
+    "train document classifiers on sample files"
+  ],
+  "data_security.endpoint_dlp.endpoint_evidence_collection": [
+    "preserve the matching file as incident evidence"
+  ],
+  "data_security.endpoint_dlp.unallowed_app_file_access": [
+    "block file access from unauthorized applications"
+  ],
+  "collaboration_meetings.content_storage.enterprise_intranet_portals": [
+    "publish internal knowledge portals"
+  ],
+  "collaboration_meetings.content_storage.realtime_office_coauthoring": [
+    "edit shared documents simultaneously"
+  ],
+  "voice_contact_center.cloud_pbx.pbx_call_control_ivr": [
+    "manage cloud telephone calls",
+    "route calls through automated attendants",
+    "queue calls"
+  ],
+  "voice_contact_center.cloud_pbx.sbc_direct_routing_operator": [
+    "connect a chosen telephone carrier through a session border controller",
+    "integrate carrier service directly"
+  ],
+  "data_security.endpoint_dlp.linux_endpoint_dlp": [
+    "enforce data loss prevention on Linux workstations"
+  ],
+  "bi_lowcode_automation.enterprise_bi.paginated_operational_reports": [
+    "generate fixed layout multipage reports"
+  ],
+  "data_security.network_onprem_dlp.onprem_sql_db_scanner": [
+    "scan relational databases for sensitive records"
+  ],
+  "data_security.network_onprem_dlp.icap_web_proxy_dlp": [
+    "inspect encrypted web traffic through a proxy",
+    "integrate content inspection over ICAP"
+  ],
+  "data_security.network_onprem_dlp.smtp_mta_gateway_dlp": [
+    "inspect sensitive email through an SMTP gateway"
+  ],
+  "identity_zero_trust.iga_pam.jit_privileged_role_pim": [
+    "grant time limited privileged roles on demand"
+  ],
+  "identity_zero_trust.workforce_iam_ca.continuous_access_token_binding": [
+    "reevaluate access during active sessions",
+    "bind tokens to the requesting device"
+  ],
+  "identity_zero_trust.workforce_iam_ca.onprem_ad_lateral_movement_mdi": [
+    "detect threats in on premises directory services"
+  ],
+  "identity_zero_trust.workforce_iam_ca.self_service_password_writeback": [
+    "synchronize self service password resets to the local directory"
+  ],
+  "data_security.cloud_dlp.email_dlp": [
+    "block sensitive information in email inline"
+  ],
+  "data_security.cloud_dlp.genai_browser_prompt_dlp": [
+    "inspect browser AI prompts",
+    "block sensitive uploads to AI services"
+  ],
+  "data_security.cloud_dlp.named_entities_builtin": [
+    "identify personal and financial data using predefined detectors"
+  ],
+  "data_security.cloud_dlp.sharepoint_onedrive_dlp": [
+    "control sensitive file sharing in team repositories",
+    "protect files in personal cloud drives"
+  ],
+  "identity_zero_trust.sse_ztna.casb_shadow_it_session": [
+    "discover unmanaged cloud apps",
+    "control active cloud sessions inline"
+  ],
+  "identity_zero_trust.sse_ztna.converged_sdwan_branch_sase": [
+    "combine branch networking and cloud security under one provider"
+  ],
+  "identity_zero_trust.sse_ztna.remote_browser_isolation_rbi": [
+    "isolate risky browsing sessions remotely"
+  ],
+  "identity_zero_trust.sse_ztna.secure_web_gateway_swg": [
+    "enforce secure web gateway policies",
+    "filter web content"
+  ],
+  "esign_docs_work_mgmt.esignature_clm.identity_verified_kyc_signing": [
+    "verify signer identity",
+    "authenticate signers using text messages"
+  ],
+  "esign_docs_work_mgmt.esignature_clm.pdf_pro_editing_redaction": [
+    "edit PDF documents",
+    "permanently redact PDF content"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.cloud_pki_scep_certificates": [
+    "issue digital certificates through a cloud certificate authority"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.endpoint_privilege_elevation": [
+    "elevate approved tasks without permanent local administrator rights"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.rbac_helpdesk_remote_control": [
+    "authorize remote support by role",
+    "require attended remote sessions"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.multisession_pooled_vdi": [
+    "pool multiuser desktops",
+    "stream individual applications"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.persistent_cloud_pc_vdi": [
+    "stream persistent personal virtual desktops"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.unattended_server_ot_remote": [
+    "remotely access unattended servers and specialized devices"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.ediscovery_standard_hold_export": [
+    "preserve case content under legal hold",
+    "export search results"
+  ],
+  "backup_archiving_ediscovery.archiving_ediscovery_audit.records_disposition_review": [
+    "review regulated records before disposal"
+  ],
+  "collaboration_meetings.content_storage.modular_collaborative_workspaces": [
+    "synchronize reusable content blocks across workspaces"
+  ],
+  "uem_vdi_remote.remote_epm_vdi.external_unmanaged_customer_support": [
+    "start on demand support sessions on unmanaged external devices"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.seeded_m365_workflow_apps": [
+    "include internal application development rights",
+    "include hosted workflow automation rights"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.thirdparty_app_patch_catalog": [
+    "automatically patch third party applications from a catalog"
+  ],
+  "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch": [
+    "stage operating system updates",
+    "stage driver updates",
+    "stage firmware updates"
+  ],
+  "identity_zero_trust.iga_pam.vaulted_server_session_pam": [
+    "vault privileged credentials",
+    "record privileged sessions"
+  ],
+  "identity_zero_trust.workforce_iam_ca.authentication_strength_stepup": [
+    "require stronger authentication for sensitive operations"
+  ],
+  "identity_zero_trust.workforce_iam_ca.b2c_customer_external_ciam": [
+    "manage external customer identities and access"
+  ],
+  "identity_zero_trust.workforce_iam_ca.cloud_sso_oidc_saml": [
+    "provide unlimited application single sign on using federation protocols"
+  ],
+  "identity_zero_trust.workforce_iam_ca.device_compliant_conditional_access": [
+    "evaluate device compliance and session context before granting access"
+  ],
+  "identity_zero_trust.workforce_iam_ca.phishing_resistant_passkeys": [
+    "authenticate using phishing resistant credentials"
+  ],
+  "identity_zero_trust.workforce_iam_ca.risk_based_identity_protection": [
+    "detect anomalous logins",
+    "identify compromised credentials"
+  ],
+  "identity_zero_trust.workforce_iam_ca.vendor_independent_multicloud_idp": [
+    "federate identities across independent cloud platforms"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.unattended_rpa_bots": [
+    "run hosted desktop automation without user supervision"
+  ],
+  "data_security.endpoint_dlp.windows_agentless_dlp": [
+    "enforce data loss policies on Windows without a separate endpoint agent"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.external_saas_graph_connectors": [
+    "index external cloud application data for semantic search"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.graph_grounded_work_assistant": [
+    "ground an embedded assistant in organizational work data"
+  ],
+  "ai_agents_governance.enterprise_ai_assistants.web_grounded_enterprise_chat": [
+    "protect enterprise conversations in web based AI chat"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.attended_desktop_rpa": [
+    "run user assisted desktop automation"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.premium_sql_erp_connectors": [
+    "connect workflows to enterprise systems databases and custom APIs"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.process_task_mining": [
+    "discover business processes",
+    "analyze user tasks"
+  ],
+  "bi_lowcode_automation.lowcode_rpa.relational_dataverse_backend": [
+    "provide managed relational storage for low code applications"
+  ],
+  "data_security.network_onprem_dlp.network_span_tap_appliance": [
+    "inspect mirrored network traffic from a switch port or tap"
+  ],
+  "data_security.endpoint_dlp.browser_upload_restriction": [
+    "block uploads to unauthorized web applications"
+  ],
+  "data_security.endpoint_dlp.jit_user_justification": [
+    "require a business reason for a temporary policy override"
+  ],
+  "data_security.endpoint_dlp.macos_endpoint_dlp": [
+    "enforce data loss prevention on macOS endpoints"
+  ],
+  "data_security.endpoint_dlp.printer_clipboard_block": [
+    "restrict printing",
+    "control clipboard transfers",
+    "block screen capture"
+  ],
+  "data_security.endpoint_dlp.usb_removable_block": [
+    "block sensitive data transfers to removable storage"
+  ],
+  "data_security.network_onprem_dlp.onprem_smb_nfs_scanner": [
+    "discover files on network shares",
+    "classify content on shared file systems"
+  ]
+}

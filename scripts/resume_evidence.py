@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 import vendor_index as v
+from lib.functional_queries import review_target, facets
 import vendor_review as r
 
 ROOT=Path(os.getenv("INDEX_ROOT","artifacts/previous/vendor-index"))
@@ -105,7 +106,8 @@ def load_sections(spec,d,policies,budget,blocked):
             start=max(0,i-125)
             sections.append(dict(url=u,start=start,digest=x["sha256"],changed=changed,
                                  text=x["cleaned_text"][start:start+1000]))
-        payload=dict(product=c["product"],feature=c["label"],sections=sections)
+        payload=dict(product=c["product"],feature=review_target(c["capabilityNodeId"],c["label"]),
+                             checks=facets(c["capabilityNodeId"],c["label"]),sections=sections)
         row=dict(product=d["product"],node=c["capabilityNodeId"],label=c["label"],sections=len(sections),
                  original=len(c["matches"]),reindexed=sum(s["changed"] for s in sections),
                  inputHash=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest())

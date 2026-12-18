@@ -1,5 +1,6 @@
 """Gap-first research. Only writes review artifacts, never the published database."""
 import argparse
+from lib.functional_queries import facets, queries, review_target
 import hashlib
 import json
 import os
@@ -64,9 +65,10 @@ def make_plan(products, bindings, policies, scope, baseline):
     for pid, nid in sorted(scope - snapshot["resolved"].keys()):
         product = products[pid]
         label = names[nid]
-        name, hint = search_terms(pid, product["name"], {nid: label}, cycle=0)
-        aliases = syn.get(nid, {}).get("aliases") or extra.get(nid.split(".")[-1], [])
-        terms = sorted(_tokenize(" ".join([hint, label, *aliases])))
+        parts = facets(nid,label)
+        name, hint = search_terms(pid, product["name"], {nid: parts[0]}, cycle=0)
+        aliases = list(dict.fromkeys((syn.get(nid, {}).get("aliases") or []) + extra.get(nid.split(".")[-1], [])))
+        terms = sorted(_tokenize(" ".join([hint, label, *parts, *aliases])))
         def rank(u):
             k = source_kind(u)
             overlap = len(set(terms) & _tokenize(unquote(urlsplit(u).path)))
@@ -79,9 +81,8 @@ def make_plan(products, bindings, policies, scope, baseline):
         elif (pid, nid) in pe.SCOPED_GUIDES:
             status = "rule_review"
         cells[pid, nid] = dict(productId=pid, capabilityNodeId=nid, product=product["name"],
-            question=f"Does {product['name']} support {label}? Which license, platforms and prerequisites apply?",
-            queries=[f"{name} {hint} administration guide", f"{name} {label} license comparison",
-                     f"{name} {' '.join(aliases[:3]) or hint} configuration"],
+            functionalChecks=parts, question=review_target(nid,label),
+            queries=queries(name,parts,hint,aliases),
             aliases=aliases, terms=terms, requiredEvidence=RULE, label=label, status=status,
             priorAccess=prior.get(pid, {}).get("accessStatus"), sources=tech[:5],
             leads=[u for u in urls if source_kind(u) == "lead"][:2], attempts=[])
@@ -141,7 +142,7 @@ def discover(cells, products, bindings, policies, budget):
         name, hint = search_terms(pid,c["product"],{nid:c["label"]})
         docs = [item for h in sorted(hosts[pid]) for item in maps.get(h, [])]
         c["sitemapLeads"] = [d["url"] for d in rank_sitemap_documents(
-            docs,name,[hint,c["label"],*c["aliases"]],known,limit=5)
+            docs,name,[*c["functionalChecks"],hint,c["label"],*c["aliases"]],known,limit=5)
             if allowed(d["url"],policies) and matches_document(pid,d["url"]) and source_kind(d["url"])!="lead"]
 
 
@@ -210,7 +211,7 @@ def run(cells, products, bindings, policies, limit, budget, history):
                 if u not in c["sources"] or not document_nodes(pid, dest, {nid: True}) or not document_nodes(pid, u, {nid: True}):
                     continue
                 hit = set(c["terms"]) & tokens
-                signature = "|".join((pid, nid, x["sha256"], "v1"))
+                signature = "|".join((pid, nid, x["sha256"], "functional-v2" if c.get("functionalChecks") else "v1"))
                 if signature in reviewed or len(hit) < 2:
                     c["attempts"].append(dict(url=u, result="already_checked" if signature in reviewed else "low_relevance"))
                     continue
@@ -219,7 +220,7 @@ def run(cells, products, bindings, policies, limit, budget, history):
                 if calls >= limit or budget.remaining() < 15:
                     break
                 group = sorted(matching)[pos:pos+4]
-                nodes = {n: cells[pid,n]["label"] + " (search terms only: " +
+                nodes = {n: review_target(n,cells[pid,n]["label"]) + " (search terms only: " +
                          ", ".join(cells[pid,n].get("aliases",[])[:3]) + ")" for _, n, _ in group}
                 refs = {}
                 def trace(system, user, **kwargs):
@@ -293,11 +294,11 @@ def resume(cells, previous):
         c = cells[key]
         if old["status"] == "candidate":
             c["status"] = "prior_review_pending"
-        if old.get("aliases") != c["aliases"] or old["label"] != c["label"]:
+        if old.get("functionalChecks") != c.get("functionalChecks") or old.get("aliases") != c["aliases"] or old["label"] != c["label"]:
             continue
         for a in old["attempts"]:
             if a["result"] in ("no_direct_evidence","critic_rejected","quote_or_rule_rejected") and a.get("digest"):
-                history.add("|".join((*key,a["digest"],"v1")))
+                history.add("|".join((*key,a["digest"],"functional-v2" if c.get("functionalChecks") else "v1")))
     return sorted(history)
 
 

@@ -62,7 +62,7 @@ def chunks(text):
 
 def score(cell, tokens, normalized):
     hits=(set(cell["terms"])-GENERIC)&tokens
-    phrases=[re.sub(r"[^a-z0-9]+"," ",t.lower()).strip() for t in cell["aliases"]+[cell["label"]]]
+    phrases=[re.sub(r"[^a-z0-9]+"," ",t.lower()).strip() for t in cell["aliases"]+cell.get("functionalChecks",[])+[cell["label"]]]
     exact=any(len(t)>=6 and len(t.split())>=2 and " "+t+" " in " "+normalized+" " for t in phrases)
     if len(hits)<2 and not exact:
         return 0
@@ -120,7 +120,7 @@ def scan(pid,spec,cells,policies,budget,live):
             continue
         seen[d["digest"]]=u
         if x.get("raw_html"):
-            for link in extract_candidate_links(dest,x["raw_html"],hosts,[c["label"] for c in cells],set(urls),max_per_source=10):
+            for link in extract_candidate_links(dest,x["raw_html"],hosts,[term for c in cells for term in c.get("functionalChecks",[c["label"]])],set(urls),max_per_source=10):
                 v=link["url"]
                 if v not in urls and relevant(v):
                     urls[v]="link"
