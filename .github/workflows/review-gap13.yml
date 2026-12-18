@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   gap-audit:
-    if: github.event.before == 'f68d01d647d1917bcf4ec328b019779ed76567e7' && github.run_attempt == 1
+    if: github.event.before == '438d9f7d162911448722688dd3fd88587b02da90' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -35,12 +35,14 @@ jobs:
           hashes=["38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3","6ce4ec496a6b23d18449694bfd54493e1d5b3e84a8e5a2e2a68ca82052d82dd2","32e196f6f68038bc81963c6ea85ae305d73bc1f9d7efbb94b9957eaf7c5f9530","acf5b48453f8f34b7e6f0e580facd7ebd8fe076b0cf2837cf5c256771a8ffab5","70629ce9647e43ad82b915ed2052d36f413278ac06ba89f5df0f2c57c5da898d","863866e7c74c4c5915820f9ab845615cb132b6d70c5575a23bd490751962b0e4","64ff0a0c853f0e7c3f0c6c3ec087a26fb060bfc421de09cf27e2621c0e78e716","ec11ee5b8899799d5776744dd4e8bfee21edadb56e0947f9f393612ef6284c57","5e48f7094ab3ebf28ce9a3a944442ea77cc13711fcc41f834d04745c83d45c6a"]
           bound=p.binding_index(p.read_products(p.ROOT),p.ROOT)
           budget=p.RuntimeBudget(time.monotonic()+360)
+          terms=[["automatically block","internal emails","spam detection"],["measurements","tampering","automatic remediation"],[],["DDM","macOS 15"],["misdirected","unintended","wrong recipient","DMARC","DKIM"],[],[],[],[]]
           for i,url in enumerate(urls):
+              if not terms[i]: continue
               x=p._fetch_single_official_source(url,p.load_source_policies(),{},budget)
-              print("CHECK",i,x.get("access_status"),x.get("content_usage"),x.get("sha256")==hashes[i],bound.get(url),x.get("resolved_url")==url)
+              print("CHECK",i,x.get("access_status"),x.get("content_usage"),x.get("sha256"),x.get("checked_at"),bound.get(url),x.get("resolved_url")==url)
               if x.get("content_usage")!='facts_only': continue
               s=x.get("cleaned_text") or ""
               for t in terms[i]:
                   hits=list(re.finditer(re.escape(t),s,re.I))
-                  print("TERM",i,t,len(hits),[s[max(0,h.start()-35):h.end()+45] for h in hits[-2:]])
+                  print("TERM",i,t,len(hits),[s[max(0,h.start()-65):h.end()+95] for h in hits[:4]])
           PY
