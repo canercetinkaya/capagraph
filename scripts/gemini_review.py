@@ -33,8 +33,10 @@ def main():
     os.environ.update(ENABLE_DEEPSEEK="1",DISABLE_PAID_PROVIDERS="1")
     if not os.getenv("DEEPSEEK_API_KEY") or not (os.getenv("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY_2")):
         raise SystemExit("DeepSeek and Gemini credentials required")
-    rows=select(json.loads((ROOT/"votes.json").read_text()))
-    assert len(rows)==len({(x["product"],x["node"]) for x in rows})==27
+    archive=json.loads((ROOT/"votes.json").read_text())
+    remaining=os.getenv("REVIEW_BATCH")=="remaining"
+    rows=[x for x in archive if x["status"]=="insufficient"] if remaining else select(archive)
+    assert len(rows)==len({(x["product"],x["node"]) for x in rows})==(92 if remaining else 27)
     specs={}
     for f in ("vendor_index","vendor_expansion"):
         specs.update(json.loads((v.p.ROOT/"config"/(f+".json")).read_text()))
