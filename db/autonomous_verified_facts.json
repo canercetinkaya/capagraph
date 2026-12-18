@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18T11:03:48.927743+00:00",
+  "updatedAt": "2026-12-18T11:13:36+00:00",
   "activeProvider": "deepseek_deepseek_flash",
-  "totalVerifiedFacts": 1741,
-  "newlyPromotedInLastRun": 184,
+  "totalVerifiedFacts": 1743,
+  "newlyPromotedInLastRun": 2,
   "sourceChecks": {
     "https://www.keepit.com/services/backup-microsoft-365/": {
       "attemptedAt": "2026-12-15T09:00:02.409484+00:00",
@@ -33604,6 +33604,30 @@
       "officialSourceUrl": "https://zoom.us/pricing",
       "sourceSha256": "b99d7c58c1e70e8fe20808ec8f539c0574d45fb060de88f6ff0ee1c0c6158634",
       "verifiedAt": "2026-12-18T10:49:22.406229+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-email",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.baseline_antispam_antimalware",
+      "supportLevel": "partial",
+      "factSummaryTr": "Check Point Email Security’nin Advanced Protect ve Complete Protect paketleri gelen ve kurum içi iletilerde kimlik avı denetimi ve bilinen zararlı yazılımlara karşı koruma sağlar.",
+      "factSummaryEn": "Check Point Email Security Advanced Protect and Complete Protect include anti-phishing for inbound and internal mail and antivirus protection against known malware.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf",
+      "sourceSha256": "38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3",
+      "verifiedAt": "2026-12-18T11:06:49.577826+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "vendorSlug": "fortinet",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.unmanaged_rogue_device_discovery",
+      "supportLevel": "partial",
+      "factSummaryTr": "FortiEDR 7.2.3, IoT Device Discovery etkinleştirildiğinde Collector aracılığıyla ağa yeni katılan yazıcı ve kamera gibi cihazları keşfeder.",
+      "factSummaryEn": "FortiEDR 7.2.3 Collectors can discover newly connected non-workstation devices such as printers and cameras when ongoing IoT Device Discovery is enabled.",
+      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/559754/iot-device-discovery",
+      "sourceSha256": "32e196f6f68038bc81963c6ea85ae305d73bc1f9d7efbb94b9957eaf7c5f9530",
+      "verifiedAt": "2026-12-18T09:00:55.805975+00:00",
       "verificationMethod": "extractor-critic"
     }
   ],
