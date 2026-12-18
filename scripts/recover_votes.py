@@ -24,8 +24,14 @@ def main():
     plan={(c["productId"],c["capabilityNodeId"]):c for c in json.loads((v.cr.OUT/"plan.json").read_text())}
     policies=v.p.load_source_policies()
     budget=v.p.RuntimeBudget.from_environment()
+    props=dict(decision=dict(type="string",enum=["direct","partial","insufficient"]),
+               reason=dict(type="string",enum=["explicit","edition","integration","adjacent","missing","generic"]),
+               section=dict(type="integer"),quote=dict(type="string"),
+               supportedChecks=dict(type="array",items=dict(type="integer")))
+    schema={"type":"object","additionalProperties":False,"properties":props,"required":list(props)}
+    os.environ["CAPAGRAPH_VOTE_SCHEMA"]=json.dumps(dict(type="json_schema",json_schema=dict(name="decision",strict=True,schema=schema)))
     pending=defaultdict(list)
-    r.PROMPT+=" For decision insufficient simply return the decision and reason. Use short valid JSON. Do not output reasoning."
+    r.PROMPT+=" For insufficient return empty supportedChecks and quote, section 0. Use short valid JSON. Do not output reasoning."
     for row in rows:
         if row["groq"]["decision"]=="unavailable":
             pending[row["product"]].append(row)
@@ -52,21 +58,10 @@ def main():
         while batch:
             if budget.remaining()<100:
                 break
-            size=1 if batch[0][0]["deepseek"]["decision"]!="insufficient" else 2
-            group,batch=batch[:size],batch[size:]
+            group,batch=batch[:1],batch[1:]
             budget.sleep(max(0,deadline-time.monotonic()))
-            if len(group)==1:
-                votes=[r.vote("critic",group[0][1],budget)]
-            else:
-                data=[dict(id=i,product=p["product"],feature=p["feature"],checks=p["checks"],
-                           sections=[dict(text=s["text"],url=s["url"]) for s in p["sections"]])
-                      for i,(_,p) in enumerate(group)]
-                system=r.PROMPT+' Apply this schema independently to each item. Return one JSON object {"results":[...]} with a separate decision object including the integer id for every item. Never combine evidence between items.'
-                response,provider=r.router(system,json.dumps(data),role="critic",budget=budget)
-                values=response.get("results") if isinstance(response,dict) else None
-                mapped={item.get("id"):item for item in (values or []) if isinstance(item,dict) and type(item.get("id")) is int}
-                votes=[r.validate_vote(mapped.get(i),provider,p) for i,(_,p) in enumerate(group)]
-            deadline=time.monotonic()+10*len(group)
+            votes=[r.vote("critic",group[0][1],budget)]
+            deadline=time.monotonic()+15
             for (row,payload),vote in zip(group,votes):
                 row["groq"]=vote
                 row["status"]=r.verdict(row["deepseek"],vote)

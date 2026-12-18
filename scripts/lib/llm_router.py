@@ -811,6 +811,8 @@ def call_structured_llm(
                 "temperature": 0.0,
                 "response_format": {"type": "json_object"},
             }
+            if role=="critic" and os.getenv("CAPAGRAPH_VOTE_SCHEMA"):
+                payload["response_format"]=json.loads(os.environ["CAPAGRAPH_VOTE_SCHEMA"])
             try:
                 req = urllib.request.Request(
                     "https://api.groq.com/openai/v1/chat/completions",
