@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == '984b80142fefc195d63fdc9ac3ec4b51b2756ae8' && github.run_attempt == 1)
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == 'e21a2f2ad405b0ee3d1c990ec187f15c71ec8c5b' && github.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -36,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 50342711667 -n completed-review -D artifacts/previous
+          gh run download 50372007627 -n gemini-review -D artifacts/first
           python3 scripts/cell_research.py
       - name: Recheck 92 remaining cells with DeepSeek and Gemini
         env:
