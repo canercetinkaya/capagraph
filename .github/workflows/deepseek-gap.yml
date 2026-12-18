@@ -1,0 +1,195 @@
+name: Coverage 70 - targeted guide review with DeepSeek and Groq
+on:
+  push:
+    branches: [evidence/coverage70-guides-59fb121]
+    paths: ['.github/workflows/deepseek-gap.yml']
+permissions:
+  contents: read
+concurrency:
+  group: capagraph-autonomous-sync
+  cancel-in-progress: false
+jobs:
+  gap-audit:
+    if: github.event.before == '59fb121feeb1e91293c2f1cee573701540c670c9' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 59fb121feeb1e91293c2f1cee573701540c670c9
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - name: Extract official-source gaps with DeepSeek and verify with Groq only
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ENABLE_DEEPSEEK: '1'
+          DEEPSEEK_MODEL: deepseek-flash
+          DEEPSEEK_THINKING_MODE: disabled
+          DISABLE_PAID_PROVIDERS: '1'
+          CAPAGRAPH_ENABLE_SECOND_OPINION: '0'
+          CAPAGRAPH_MAX_TAVILY_QUERIES: '0'
+          CAPAGRAPH_MAX_EXTRACTIONS: '500'
+          CAPAGRAPH_MAX_RUNTIME_SEC: '2100'
+          PYTHONUTF8: '1'
+        run: |
+          PYTHONPATH=scripts python3 -u - <<'PY'
+          import json, os
+          from pathlib import Path
+          import capagraph_agent_pipeline as pipeline
+          import lib.product_evidence as pe
+          from lib.llm_router import call_structured_llm, get_router_telemetry
+          from evidence_publish_guard import load_scoped_keys, evaluate_snapshot, is_valid_fact
+          if not os.environ.get("DEEPSEEK_API_KEY") or not os.environ.get("GROQ_API_KEY"):
+              raise SystemExit("Required DeepSeek or Groq key is not configured.")
+          baseline = json.loads(Path("db/autonomous_verified_facts.json").read_text())
+          scoped = load_scoped_keys()
+          existing = {(f["productId"], f["capabilityNodeId"]) for f in baseline["facts"]
+                      if is_valid_fact(f) and f["supportLevel"] != "related"}
+          print("Baseline verified", len(evaluate_snapshot(baseline["facts"], scoped)["resolved"]), "of", len(scoped), flush=True)
+          original_extract = pe.extract_verified_facts
+          def gap_only(target, product, nodes, call, copyright_guard):
+              missing = {n: label for n,label in nodes.items() if (product["id"],n) not in existing}
+              if not missing:
+                  return [], "not-applicable", {}, set()
+              return original_extract(target, product, missing, call, copyright_guard)
+          def restricted_call(system_prompt, user_prompt, *args, role="extractor", **kwargs):
+              blocked_key = "DEEPSEEK_API_KEY" if role == "critic" else "GROQ_API_KEY"
+              kept = os.environ.pop(blocked_key, None)
+              try:
+                  result, provider = call_structured_llm(system_prompt,user_prompt,*args,role=role,**kwargs)
+                  expected = "groq_" if role == "critic" else "deepseek_"
+                  if not str(provider).startswith(expected):
+                      return None, "no-approved-provider"
+                  return result,provider
+              finally:
+                  if kept is not None:
+                      os.environ[blocked_key] = kept
+          pe.extract_verified_facts = gap_only
+          pipeline.call_structured_llm = restricted_call
+          import time, functools, collections, urllib.parse
+          budget=pipeline.RuntimeBudget.from_environment()
+          policies=pipeline.load_source_policies()
+          products=pe.read_products(pipeline.ROOT)
+          bindings=pe.binding_index(products,pipeline.ROOT)
+          names={n["id"]:n["name"]["en"] for n in json.loads(pipeline.ONTOLOGY_FILE.read_text())["nodes"]}
+          groups=collections.defaultdict(dict)
+          for pid,n in sorted(scoped-existing):
+              if pid in products and n in names and n in products[pid]["inScopeNodes"] and (pid,n) not in pe.SCOPED_GUIDES:
+                  groups[pid][n]=names[n]
+          priority={"endpoint_security","data_security","email_collab_security"}
+          order=sorted(groups,key=lambda p:(not any(n.split(".")[0] in priority for n in groups[p]),-len(groups[p]),p))
+          sources=collections.defaultdict(list)
+          for u,ps in bindings.items():
+              if len(ps)!=1 or u in pe.PILOTS: continue
+              pid=next(iter(ps))
+              pol=pipeline.policy_for_url(u,policies) or {}
+              if pid in groups and pol.get("tosReviewed") and pol.get("robotsTxtAllowed") and pol.get("contentUsagePolicy")=="facts_only" and pipeline.matches_document(pid,u):
+                  sources[pid].append(u)
+          for pid,urls in sources.items():
+              urls.sort(key=lambda u:(not u.lower().endswith(".pdf"),not any(k in u.lower() for k in ["guide","admin","help","docs","support","manual"]),-len(u),u))
+          queue=[(p,sources[p][i]) for i in range(12) for p in order if len(sources[p])>i]
+          print("Planned",len(queue),"sources across",len(sources),"products")
+          blocked=set()
+          seen=set()
+          calls=0
+          rows=[]
+          stats=collections.Counter()
+          def fetch(item):
+              pid,u=item
+              host=urllib.parse.urlsplit(u).hostname
+              if host in blocked: return pid,None
+              x=pipeline._fetch_single_official_source(u,policies,{},budget)
+              if x.get("access_status") in ("http_403","http_429","robots_disallowed","redirect_robots_disallowed"): blocked.add(host)
+              return pid,x
+          for start in range(0,len(queue),24):
+              if calls>=500 or budget.remaining()<15: break
+              batch=list(pipeline._collect_until_deadline(queue[start:start+24],fetch,budget))
+              for pid,x in batch:
+                  if not x or not groups[pid] or calls>=500 or budget.remaining()<15: continue
+                  stats[x.get("access_status","unknown")]+=1
+                  if x.get("access_status")!="ok" or x.get("content_usage")!="facts_only" or len(x.get("cleaned_text",""))<500: continue
+                  if bindings.get(x.get("resolved_url") or x["url"],{pid})!={pid}: continue
+                  if (pid,x["sha256"]) in seen: continue
+                  seen.add((pid,x["sha256"]))
+                  chunks=collections.defaultdict(dict)
+                  for n,label in groups[pid].items():
+                      k=n.split(".")[1] if len(x["cleaned_text"])>25000 else "all"
+                      chunks[k][n]=label
+                  for nodes in sorted(chunks.values(),key=len,reverse=True):
+                      if calls>=500 or budget.remaining()<15: break
+                      calls+=1
+                      try:
+                          records,provider,counts,_=original_extract(x,products[pid],nodes,functools.partial(restricted_call,budget=budget),pipeline.copyright_similarity_guard)
+                      except pipeline.RuntimeBudgetExpired: break
+                      for f in records:
+                          n=f["capabilityNodeId"]
+                          if f["supportLevel"]!="related" and n in groups[pid] and f["productId"]==pid:
+                              rows.append(f)
+                              groups[pid].pop(n)
+              print("Progress",calls,len(rows),dict(stats),flush=True)
+          clean,dropped=pe.sanitize_snapshot_for_publication({"facts":rows},products,bindings,policies)
+          print("Accepted",len(clean["facts"]),"Dropped",len(dropped))
+          baseline["facts"].extend(clean["facts"])
+          baseline["totalVerifiedFacts"]=len(baseline["facts"])
+          Path("db/autonomous_verified_facts.json").write_text(json.dumps(baseline,ensure_ascii=False))
+          pipeline.flush_router_telemetry()
+          telemetry = get_router_telemetry()
+          Path("gap-provider-run.json").write_text(json.dumps(telemetry,indent=2)+"\n")
+          print("Provider successes", {k:v.get("success",0) for k,v in telemetry.items()},flush=True)
+          PY
+      - name: Prepare strictly additive review bundle and guard reports
+        if: always()
+        run: |
+          mkdir -p artifacts/gap-review
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from collections import Counter
+          from evidence_publish_guard import load_scoped_keys, evaluate_snapshot, evaluate_publish_guard, is_valid_fact
+          base = json.loads(subprocess.check_output(["git","show","HEAD:db/autonomous_verified_facts.json"],text=True))
+          cand = json.loads(Path("db/autonomous_verified_facts.json").read_text())
+          scoped = load_scoped_keys()
+          before = evaluate_snapshot(base["facts"],scoped)
+          after = evaluate_snapshot(cand["facts"],scoped)
+          prior_exact = {(f["productId"],f["capabilityNodeId"]) for f in base["facts"] if is_valid_fact(f) and f["supportLevel"]!="related"}
+          rows = [after["resolved"][k] for k in sorted(set(after["resolved"])-prior_exact-set(before["conflicts"]))]
+          report = evaluate_publish_guard(base["facts"],base["facts"]+rows,scoped)
+          raw = evaluate_publish_guard(base["facts"],cand["facts"],scoped)
+          out = Path("artifacts/gap-review")
+          rev = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          (out/"new-gap-candidates.json").write_text(json.dumps({"baseline":rev,"facts":rows},ensure_ascii=False,indent=2)+"\n")
+          (out/"additive-review-guard.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          (out/"raw-diagnostic-guard.json").write_text(json.dumps(raw,ensure_ascii=False,indent=2)+"\n")
+          summary = {"baseline":rev,"scopedTotal":len(scoped),"baselineVerified":len(before["resolved"]),
+                     "newCandidates":len(rows),"candidateProducts":dict(Counter(f["productId"] for f in rows)),
+                     "additiveGuardAllowed":report["allowed"],"additiveGuardSummary":report["summary"],
+                     "rawDiagnosticGuardAllowed":raw["allowed"],"rawDiagnosticSummary":raw["summary"],"published":False}
+          (out/"gap-review-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          print("GAP_REVIEW_SUMMARY",json.dumps(summary,ensure_ascii=False))
+          if not report["allowed"]:
+              raise SystemExit("Additive candidate guard blocked; do not publish.")
+          PY
+      - name: Save review-only evidence and run telemetry
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deepseek-gap-review
+          path: |
+            artifacts/gap-review/
+            gap-provider-run.json
+            db/autonomous_discovered_sources.json
+            db/autonomous_source_status.json
+            db/autonomous_quarantine_log.json
+          retention-days: 14
+          if-no-files-found: warn
