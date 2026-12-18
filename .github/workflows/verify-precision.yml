@@ -1,0 +1,73 @@
+name: Vendor guide qualification
+on:
+  push:
+    branches: [evidence/alternate-sources-f68d01d]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - run: pip install --quiet pypdf
+      - name: Test candidate guides and extract only uncovered features
+        if: github.event.before == 'f68d01d647d1917bcf4ec328b019779ed76567e7' && github.run_attempt == 1
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ENABLE_DEEPSEEK: '1'
+          DEEPSEEK_MODEL: deepseek-flash
+          DEEPSEEK_THINKING_MODE: disabled
+          DISABLE_PAID_PROVIDERS: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import capagraph_agent_pipeline as p, time
+          import json,functools
+          from lib.llm_router import call_structured_llm,get_router_telemetry
+          from lib.product_evidence import extract_verified_facts
+          b=p.RuntimeBudget(time.monotonic()+840)
+          products=p.read_products(p.ROOT)
+          facts=json.loads((p.ROOT/'db/autonomous_verified_facts.json').read_text())['facts']
+          rows=[]
+          bound=p.binding_index(products,p.ROOT)
+          pol=p.load_source_policies()
+          for pid,urls in {"sentinelone-singularity":["https://www.sentinelone.com/resources/datasheets/singularity-complete-ai-powered-endpoint-and-cloud-security/"],"cybereason-edr":["https://www.cybereason.com/hubfs/Data%20Sheets/cybereason-defense-platform-data-sheet.pdf"],"broadcom-symantec-endpoint":["https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/General-Availability-Announcement-for-Symantec-Endpoint-Protection-16-for-Linux-on-Symantec-Endpoint-Security--SES-/37341","https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ReleaseAnnouncements/General-Availability-Announcement-for-Symantec-Endpoint-Protection-16-for-Windows-on-Symantec-Endpoint-Security--SES-/25809"],"bigid-dspm":["https://bigid.com/products/microsoft-purview/","https://bigid.com/data-labeling/","https://bigid.com/discovery-classification/"],"one-identity-manager":["https://docs.oneidentity.com/bundle/one-identity-manager_installation_9.3/page/sources/install/oneim/oneimoverview.htm"]}.items():
+              if pid not in products: continue
+              prod=products[pid].copy()
+              if pid=='checkpoint-harmony-endpoint': prod['name']='Check Point Harmony Endpoint'
+              nodes={n['id']:n['name']['en'] for n in json.loads(p.ONTOLOGY_FILE.read_text())['nodes'] if n['id'] in prod['inScopeNodes']}
+              for r in facts:
+                  if r['productId']==pid and r['supportLevel']!='related': nodes.pop(r['capabilityNodeId'],None)
+              print('GAPS',pid,len(nodes))
+              for i,url in enumerate(urls):
+                  x=p._fetch_single_official_source(url,pol,{},b)
+                  text=x.get('cleaned_text') or ''
+                  print('GUIDE',pid,i,x.get('access_status'),x.get('content_usage'),len(text),text.count('[PDF page '),x.get('pdf_freshness'),flush=True)
+                  if x.get('access_status') in ('http_403','http_429','robots_disallowed','redirect_robots_disallowed'): break
+                  if x.get('access_status')!='ok' or x.get('content_usage')!='facts_only' or not nodes: continue
+                  if any(bound.get(u,{pid})!={pid} for u in [url,x.get('resolved_url') or url]): continue
+                  if len(text)<500 or not any(k in text.lower() for k in {"sentinelone-singularity":"singularity","kaseya-vsa":"vsa|patch management","one-identity-manager":"one identity manager","fortinet-fortiedr":"fortiedr","bigid-dspm":"bigid","trellix-endpoint-edr":"trellix","withsecure-elements":"withsecure","fortinet-fortimail":"fortimail","cisco-secure-email":"email threat defense","cybereason-edr":"cybereason","broadcom-symantec-endpoint":"symantec endpoint security","symantec-dlp":"data loss prevention","kaspersky-next-edr":"next edr","paloalto-prisma-access":"prisma access"}[pid].split('|')): continue
+                  print('MATCH',pid,i,x.get('resolved_url')==url,x['sha256'],flush=True)
+                  records,provider,counts,_=extract_verified_facts(x,prod,nodes,functools.partial(call_structured_llm,budget=b),p.copyright_similarity_guard)
+                  for r in records:
+                      if r['supportLevel']!='related' and nodes.pop(r['capabilityNodeId'],None):
+                          rows.append(r)
+                  print('Reviewed',pid,i,provider,len(records),counts,flush=True)
+          print('Candidates',len(rows))
+          print('Calls',[(k,v['success']) for k,v in get_router_telemetry().items()])
+          open('candidates.json','w').write(json.dumps(rows,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vendor-candidates
+          path: candidates.json
+          retention-days: 14
