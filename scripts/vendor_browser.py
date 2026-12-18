@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import os
 import urllib.request
 import urllib.error
 from pathlib import Path
@@ -33,12 +34,15 @@ def render(browser,u,spec,policies,budget,cache):
     context=browser.new_context(service_workers="block",accept_downloads=False,user_agent=UA)
     opener=urllib.request.build_opener(NoRedirect())
     page=context.new_page()
-    state=dict(requests=0,blocked=0,bytes=0,status="no_content")
+    state=dict(externalHosts=[],requests=0,blocked=0,bytes=0,status="no_content")
     def relay(route):
         req=route.request
         url=req.url
         try:
-            if not eligible(url,u,req.method,req.resource_type,spec,policies) or state["requests"]>=45 or state["bytes"]>=12000000:
+            if state["status"] in ("http_429","http_403") or not eligible(url,u,req.method,req.resource_type,spec,policies) or state["requests"]>=45 or state["bytes"]>=12000000:
+                host=urlsplit(url).hostname
+                if host and host!=urlsplit(u).hostname and host not in state["externalHosts"] and len(state["externalHosts"])<10:
+                    state["externalHosts"].append(host)
                 state["blocked"]+=1
                 return route.abort()
             state["requests"]+=1
@@ -117,6 +121,8 @@ def main():
                 rows.append(row)
                 print(d["product"],row["status"],flush=True)
                 (OUT/"pages.json").write_text(json.dumps(rows,indent=2))
+                if os.getenv("BROWSER_SAMPLE")=="1" and row["status"]!="policy_hold":
+                    break
         browser.close()
 
 

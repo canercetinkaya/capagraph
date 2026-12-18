@@ -24,9 +24,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: ${{ fromJSON(github.event_name == 'push' && '["review"]' || '["review","browser","expansion"]') }}
+        task: ${{ fromJSON(github.event_name == 'push' && '["browser"]' || '["review","browser","expansion"]') }}
     env:
-      LIVE: ${{ inputs.live || (github.event_name == 'push' && github.event.before == '1463143c6e94a3d0b8a35af17dbfd8e043654323' && github.run_attempt == 1) }}
+      LIVE: ${{ inputs.live || (github.event_name == 'push' && github.event.before == '9e75485f74fc7148f981e8d4775e1a73b791a34e' && github.run_attempt == 1) }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -55,13 +55,6 @@ jobs:
         run: |
           [[ "$SOURCE" =~ ^[0-9]+$ ]]
           gh run download "$SOURCE" -n vendor-index -D artifacts/previous
-      - name: Recover completed decisions from the interrupted run
-        if: env.LIVE == 'true' && github.event_name == 'push' && matrix.task == 'review'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 50309575761 -n vendor-review -D artifacts/prior
-          test -f artifacts/prior/vendor-review/votes.json
       - name: Double review of twenty matches
         if: env.LIVE == 'true' && matrix.task == 'review'
         env:
@@ -81,6 +74,8 @@ jobs:
           CAPAGRAPH_MAX_RUNTIME_SEC: '900'
         run: |
           pip install --quiet playwright
+          TEST_RENDER=1 python3 -m unittest discover -s scripts/tests -p 'test_vendor_render.py'
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then export BROWSER_SAMPLE=1; fi
           python3 -u scripts/vendor_browser.py
       - name: Index next ten products
         if: matrix.task == 'expansion'
