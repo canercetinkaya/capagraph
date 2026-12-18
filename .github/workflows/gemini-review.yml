@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == 'c83f8642d946e3d6c15c006e44befa49c9c65ce2' && github.run_attempt == 1)
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == 'cd410064d1094553e99d355b89dd4ca1949c85f2' && github.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -36,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 50342711667 -n completed-review -D artifacts/previous
+          gh run download 50350785003 -n gemini-review -D artifacts/first
           python3 scripts/cell_research.py
       - name: Recheck 21 missing and 6 disputed cells with DeepSeek and Gemini
         env:
@@ -44,7 +45,7 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           DEEPSEEK_MODEL: deepseek-flash
           DEEPSEEK_THINKING_MODE: disabled
-          GEMINI_MODEL: gemini-3.1-flash-lite,gemini-flash-latest,gemini-3.1-flash-lite-preview
+          GEMINI_MODEL: gemini-3.1-flash-lite
           GEMINI_MIN_INTERVAL_SEC: '7'
           CAPAGRAPH_MAX_RUNTIME_SEC: '1500'
           DISABLE_PAID_PROVIDERS: '1'

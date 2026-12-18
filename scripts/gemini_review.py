@@ -44,12 +44,25 @@ def main():
     cache={}
     blocked=set()
     results=[]
+    previous=Path("artifacts/first/votes.json")
+    saved={(x["product"],x["node"]):x for x in json.loads(previous.read_text())} if previous.exists() else {}
+    good={"direct","partial","insufficient"}
     OUT.mkdir(parents=True,exist_ok=True)
     e.OUT=OUT
     for old in rows:
         pid,node=old["product"],old["node"]
         c=cells[pid,node]
         assert c["functionalChecks"]==old["checks"] and c["label"]==old["label"]
+        prior=saved.get((pid,node),{})
+        if prior and any(prior[k]!=old[k] for k in ("sources","checks","label")):
+            raise ValueError("Changed evidence")
+        a=prior.get("deepseek",{})
+        b=prior.get("gemini",{})
+        reuse_a=a.get("provider","").startswith("deepseek_") and a.get("decision") in good
+        reuse_b=b.get("provider","").startswith("google_") and b.get("decision") in good
+        if reuse_a and reuse_b:
+            results.append(prior)
+            continue
         sections=[]
         for s in old["sources"]:
             u=s["url"]
@@ -63,15 +76,26 @@ def main():
         row.update(previouslyMissing=old["groq"]["decision"]=="unavailable",status="source_changed_or_unavailable")
         if sections and len(sections)==len(old["sources"]):
             payload=dict(product=c["product"],feature=c["question"],checks=row["checks"],sections=sections)
-            a=evaluate(payload,budget,False)
-            b=evaluate(payload,budget,True)
+            for attempt in range(3):
+                if not reuse_a:
+                    a=evaluate(payload,budget,False)
+                    reuse_a=a["decision"] in good
+                if not reuse_b:
+                    b=evaluate(payload,budget,True)
+                    reuse_b=b["decision"] in good
+                if reuse_a and reuse_b:
+                    break
+                if attempt<2:
+                    budget.sleep(9)
+                    payload=dict(payload,formatHint="Include a zero-based integer section and exact verbatim quote for positive claims. Respond in JSON only.")
             row.update(deepseek=a,gemini=b,status=r.verdict(a,b))
         results.append(row)
         e.save("votes",results)
         e.save("providers",get_router_telemetry())
         print(len(results),row["status"],row.get("gemini",{}).get("provider"),flush=True)
+    e.save("votes",results)
     missing=sum(any(x.get(k,{}).get("decision","unavailable")=="unavailable" for k in ("deepseek","gemini")) for x in results)
-    e.save("summary",dict(cells=len(results),urls=len(cache),missing=missing,decisions=Counter(x["status"] for x in results),published=False))
+    e.save("summary",dict(cells=len(results),urls=len({s["url"] for x in results for s in x["sources"]}),refetched=len(cache),missing=missing,decisions=Counter(x["status"] for x in results),published=False))
     if missing:
         raise SystemExit("Incomplete independent review")
 
