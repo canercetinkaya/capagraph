@@ -39,6 +39,12 @@ jobs:
               body=x.get('cleaned_text','').lower()
               print('CHECK',r['productId'],r['capabilityNodeId'].split('.')[-1],x.get('access_status'),x.get('sha256')==r['sourceSha256'],flush=True)
               assert x['access_status']=='ok' and x['content_usage']=='facts_only'
+              if r['capabilityNodeId'].split('.')[-1] in ('cloud_ocr_inspection','exact_data_match_edm'):
+                  assert 'optical character recognition' in body and 'exact data matching' in body
+                  assert 'prisma access' in body and 'enterprise dlp' in body and 'license' in body
+                  print('METHODS confirmed',x['sha256'])
+              else:
+                  assert x['sha256']==r['sourceSha256']
               if r['productId']=='fortinet-fortiedr':
                   assert all(t in body for t in ('mobile devices','malicious','mobile','ip addresses'))
               if r['productId']=='fortinet-fortimail':
