@@ -1,4 +1,4 @@
-name: DeepSeek and Gemini - targeted vendor guides
+name: DeepSeek and Gemini - eight product administration guide index
 on:
   workflow_dispatch:
   push:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == '3b5b0596b652e02cc0cc12e7b54e38bc72a46a80' && github.run_attempt == 1)
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == '56d8801389e14785be3f9df5bfe93a32b5adc7e9' && github.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -31,13 +31,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
       - run: npm run check:compliance
-      - name: Load unfinished matches
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 50385320193 -n gemini-review -D artifacts/previous
-          python3 scripts/cell_research.py
-      - name: Retry invalid Gemini votes against unchanged sources
+      - run: python3 scripts/cell_research.py
+      - name: Index official guides and evaluate functional matches
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -49,7 +44,7 @@ jobs:
           GEMINI_MIN_INTERVAL_SEC: '7'
           CAPAGRAPH_MAX_RUNTIME_SEC: '3200'
           DISABLE_PAID_PROVIDERS: '1'
-        run: python3 -u scripts/targeted_retry.py
+        run: python3 -u scripts/guide_index.py
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json
