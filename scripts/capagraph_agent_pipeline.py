@@ -263,7 +263,7 @@ def _parse_retry_after_seconds(header_val: str | None) -> float:
 
 def _fetch_single_official_source(
     url: str, source_policies: dict[str, dict[str, Any]], prev_hashes: dict[str, str], budget: RuntimeBudget,
-    *, known_pdfs: frozenset[str] = frozenset(),
+    *, known_pdfs: frozenset[str] = frozenset(), retry_transient: bool = True,
 ) -> dict[str, Any]:
     parsed = urllib.parse.urlparse(url)
     pol = policy_for_url(url, source_policies)
@@ -306,7 +306,7 @@ def _fetch_single_official_source(
                     resp_data = (ctype, last_modified, is_pdf, raw)
                     break
             except urllib.error.HTTPError as http_exc:
-                if http_exc.code in (429, 503) and attempt == 0:
+                if retry_transient and http_exc.code in (429, 503) and attempt == 0:
                     delay = _parse_retry_after_seconds(http_exc.headers.get("Retry-After") if http_exc.headers else None)
                     http_exc.close()
                     budget.sleep(delay)
