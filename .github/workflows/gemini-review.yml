@@ -1,4 +1,4 @@
-name: DeepSeek and Gemini - 27 outstanding functional reviews
+name: DeepSeek and Gemini - 92 remaining functional reviews
 on:
   workflow_dispatch:
   push:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resume:
-    if: github.event_name == 'workflow_dispatch' || (github.event.before == 'f3583e5c9d8a7b69a1b1f3fc08ee5afcbdff9500' && github.run_attempt == 1)
+    if: github.event_name == 'workflow_dispatch' || (github.event.before == '984b80142fefc195d63fdc9ac3ec4b51b2756ae8' && github.run_attempt == 1)
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
@@ -36,10 +36,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 50342711667 -n completed-review -D artifacts/previous
-          gh run download 50352880438 -n gemini-review -D artifacts/first
           python3 scripts/cell_research.py
-      - name: Recheck 21 missing and 6 disputed cells with DeepSeek and Gemini
+      - name: Recheck 92 remaining cells with DeepSeek and Gemini
         env:
+          REVIEW_BATCH: remaining
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -48,7 +48,7 @@ jobs:
           GEMINI_MODEL: gemini-3.1-flash-lite
           CAPAGRAPH_GEMINI_REVIEW: '1'
           GEMINI_MIN_INTERVAL_SEC: '7'
-          CAPAGRAPH_MAX_RUNTIME_SEC: '1500'
+          CAPAGRAPH_MAX_RUNTIME_SEC: '3200'
           DISABLE_PAID_PROVIDERS: '1'
         run: python3 -u scripts/gemini_review.py
       - name: Ensure the published snapshot was untouched
