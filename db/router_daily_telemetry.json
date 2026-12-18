@@ -181,8 +181,94 @@
         "completion_tokens": 5931,
         "verified_unique_mappings": 2
       }
+    },
+    "2026-12-18": {
+      "tavily:search": {
+        "provider": "tavily",
+        "modelFamily": "search",
+        "success": 12,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "cloudflare:@cf/baai/bge-m3": {
+        "provider": "cloudflare_workers_ai",
+        "modelFamily": "baai",
+        "success": 77,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 469797,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "deepseek:deepseek-flash": {
+        "provider": "deepseek",
+        "modelFamily": "deepseek",
+        "success": 400,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 1202354,
+        "completion_tokens": 36909,
+        "verified_unique_mappings": 122
+      },
+      "groq:openai/gpt-oss-120b": {
+        "provider": "groq",
+        "modelFamily": "openai",
+        "success": 11,
+        "http_429": 2,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 15008,
+        "completion_tokens": 5959,
+        "verified_unique_mappings": 8
+      },
+      "groq:openai/gpt-oss-20b": {
+        "provider": "groq",
+        "modelFamily": "openai",
+        "success": 0,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "verified_unique_mappings": 0
+      },
+      "gemini:gemini-3.1-flash-lite-preview:k1": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 27,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 39364,
+        "completion_tokens": 542,
+        "verified_unique_mappings": 62
+      },
+      "gemini:gemini-3.1-flash-lite-preview:k2": {
+        "provider": "google_gemini",
+        "modelFamily": "google",
+        "success": 26,
+        "http_429": 0,
+        "http_503": 0,
+        "timeout": 0,
+        "other_error": 0,
+        "prompt_tokens": 32511,
+        "completion_tokens": 496,
+        "verified_unique_mappings": 52
+      }
     }
   },
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T19:24:40.402960+00:00"
+  "updatedAt": "2026-12-18T11:11:41.072740+00:00"
 }

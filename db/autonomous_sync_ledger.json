@@ -2,19 +2,19 @@
   "orchestratorVersion": "1.3.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "37 4, 23 11 * * * (Daily UTC)",
-  "startedAt": "2026-12-17T18:45:40.420465+00:00",
-  "completedAt": "2026-12-17T19:24:40.214703+00:00",
+  "startedAt": "2026-12-18T10:47:18.949155+00:00",
+  "completedAt": "2026-12-18T11:11:40.854706+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2449,
+  "microsoftRoadmapTracked": 2443,
   "extractorCritic": {
     "activeProvider": "deepseek_deepseek_flash",
-    "totalVerifiedFacts": 1661,
-    "newlyPromotedInLastRun": 113,
+    "totalVerifiedFacts": 1741,
+    "newlyPromotedInLastRun": 184,
     "budgetExhausted": false
   },
   "autoOnboarding": {
@@ -25,199 +25,103 @@
     "tavily:search": {
       "provider": "tavily",
       "modelFamily": "search",
-      "success": 35,
+      "success": 12,
       "http_429": 0,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
       "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
+    },
+    "cloudflare:@cf/baai/bge-m3": {
+      "provider": "cloudflare_workers_ai",
+      "modelFamily": "baai",
+      "success": 77,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 469797,
       "completion_tokens": 0,
       "verified_unique_mappings": 0
     },
     "deepseek:deepseek-flash": {
       "provider": "deepseek",
       "modelFamily": "deepseek",
-      "success": 1380,
+      "success": 400,
       "http_429": 0,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 4185232,
-      "completion_tokens": 128849,
-      "verified_unique_mappings": 392
+      "prompt_tokens": 1202354,
+      "completion_tokens": 36909,
+      "verified_unique_mappings": 122
     },
     "groq:openai/gpt-oss-120b": {
       "provider": "groq",
       "modelFamily": "openai",
-      "success": 34,
-      "http_429": 15,
+      "success": 11,
+      "http_429": 2,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 52247,
-      "completion_tokens": 21662,
-      "verified_unique_mappings": 39
+      "prompt_tokens": 15008,
+      "completion_tokens": 5959,
+      "verified_unique_mappings": 8
     },
     "groq:openai/gpt-oss-20b": {
       "provider": "groq",
       "modelFamily": "openai",
-      "success": 15,
-      "http_429": 1,
+      "success": 0,
+      "http_429": 0,
       "http_503": 0,
       "timeout": 0,
-      "other_error": 3,
-      "prompt_tokens": 21917,
-      "completion_tokens": 8419,
-      "verified_unique_mappings": 23
+      "other_error": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
     },
     "gemini:gemini-3.1-flash-lite-preview:k1": {
       "provider": "google_gemini",
       "modelFamily": "google",
-      "success": 89,
+      "success": 27,
       "http_429": 0,
-      "http_503": 4,
-      "timeout": 2,
+      "http_503": 0,
+      "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 115691,
-      "completion_tokens": 1699,
-      "verified_unique_mappings": 160
+      "prompt_tokens": 39364,
+      "completion_tokens": 542,
+      "verified_unique_mappings": 62
     },
     "gemini:gemini-3.1-flash-lite-preview:k2": {
       "provider": "google_gemini",
       "modelFamily": "google",
-      "success": 89,
-      "http_429": 0,
-      "http_503": 6,
-      "timeout": 3,
-      "other_error": 0,
-      "prompt_tokens": 127448,
-      "completion_tokens": 1785,
-      "verified_unique_mappings": 168
-    },
-    "cloudflare:@cf/baai/bge-m3": {
-      "provider": "cloudflare_workers_ai",
-      "modelFamily": "baai",
-      "success": 175,
+      "success": 26,
       "http_429": 0,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 1056854,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemini-2.5-flash-lite:k2": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 0,
-      "timeout": 0,
-      "other_error": 1,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemini-2.5-flash-lite:k1": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 0,
-      "timeout": 0,
-      "other_error": 1,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemma-4-31b-it:k2": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 3,
-      "timeout": 3,
-      "other_error": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemma-4-31b-it:k1": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 3,
-      "timeout": 3,
-      "other_error": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemma-4-26b-a4b-it:k2": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 2,
-      "timeout": 4,
-      "other_error": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemma-4-26b-a4b-it:k1": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 5,
-      "timeout": 0,
-      "other_error": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
-    "gemini:gemini-3-flash-preview:k2": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 3,
-      "http_429": 0,
-      "http_503": 1,
-      "timeout": 0,
-      "other_error": 0,
-      "prompt_tokens": 7330,
-      "completion_tokens": 9221,
-      "verified_unique_mappings": 13
-    },
-    "gemini:gemini-3-flash-preview:k1": {
-      "provider": "google_gemini",
-      "modelFamily": "google",
-      "success": 2,
-      "http_429": 0,
-      "http_503": 0,
-      "timeout": 0,
-      "other_error": 0,
-      "prompt_tokens": 2730,
-      "completion_tokens": 5931,
-      "verified_unique_mappings": 2
+      "prompt_tokens": 32511,
+      "completion_tokens": 496,
+      "verified_unique_mappings": 52
     }
   },
   "steps": [
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 0.7,
+      "durationSec": 0.59,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2449 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2443 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
       "step": "Project Microsoft Service Plan evidence onto atomic features",
       "status": "passed",
-      "durationSec": 0.03,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "Wrote src/data/subfeatures.generated.ts · 223 atomic capabilities · provenance {'csv': 121, 'rule': 27, 'third_party': 38, 'separate_sku': 37}"
@@ -226,19 +130,19 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 2337.21,
+      "durationSec": 1460.09,
       "exitCode": 0,
       "logTail": [
+        "[llm_router] groq(openai/gpt-oss-20b) HTTP 400:",
         "[llm_router] groq(openai/gpt-oss-120b) HTTP 429:",
-        "[llm_router] groq(openai/gpt-oss-120b) HTTP 429:",
-        "[extraction] Saved 1661 verified facts in 1335.1s (budget exhausted: False)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2437, \"discoveredFeatureDocs\": 1596, \"reachableUrlsVerified\": 1615, \"changedDocsDetected\": 69, \"totalAutoVerifiedFacts\": 1661, \"newlyPromotedFacts\": 113, \"quarantinedClaims\": 48, \"activeLlmProvider\": \"deepseek"
+        "[extraction] Saved 1741 verified facts in 470.6s (budget exhausted: False)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2406, \"discoveredFeatureDocs\": 1297, \"reachableUrlsVerified\": 1613, \"changedDocsDetected\": 270, \"totalAutoVerifiedFacts\": 1741, \"newlyPromotedFacts\": 184, \"quarantinedClaims\": 43, \"activeLlmProvider\": \"deepsee"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
       "status": "passed",
-      "durationSec": 1.31,
+      "durationSec": 0.55,
       "exitCode": 0,
       "logTail": [
         "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
@@ -250,13 +154,13 @@
       "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-17 (total days=13, verified_facts=1661, discovered_sources=1596, roadmap_items=2449, watchlist_changes=69)"
+        "[timeseries] Recorded 2026-12-18 (total days=14, verified_facts=1741, discovered_sources=1297, roadmap_items=2443, watchlist_changes=270)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.35,
+      "durationSec": 0.43,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 132 vendor policies verified, 367 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -265,7 +169,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.03,
+      "durationSec": 0.04,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
