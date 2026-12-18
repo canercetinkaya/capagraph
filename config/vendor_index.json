@@ -1,0 +1,113 @@
+{
+  "broadcom-symantec-endpoint": {
+    "vendor": "broadcom-symantec",
+    "pattern": "sescloud|symantec.endpoint|endpoint.security|ses.complete",
+    "urls": [
+      "https://knowledge.broadcom.com/external/article/279969",
+      "https://knowledge.broadcom.com/external/article/218895",
+      "https://knowledge.broadcom.com/external/article/273480/threat-defense-for-active-directory-poli.html",
+      "https://knowledge.broadcom.com/external/article/209446/events-retention-period-on-endpoint-secu.html",
+      "https://knowledge.broadcom.com/external/article/371347/block-powershell-in-endpoint-security.html",
+      "https://knowledge.broadcom.com/external/article/439944/licensing-requirements-for-ses-siem-api.html",
+      "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/ProductAdvisories/Now-available---Workflows-that-make-it-easy-to-migrate-from-SEP-and-EDR-on-prem-to-SES-Complete-/20565",
+      "https://www.broadcom.com/products/cybersecurity/endpoint/end-user/complete"
+    ]
+  },
+  "cybereason-edr": {
+    "vendor": "cybereason",
+    "pattern": "defense.platform|ngav|endpoint|edr|prevention",
+    "urls": [
+      "https://www.cybereason.com/hubfs/Data%20Sheets/Cybereason%20Endpoint%20Detection%20and%20Response%20Data%20Sheet.pdf?hsLang=en",
+      "https://www.levelblue.com/hubfs/Web/Library/Documents_pdf/Cybereason-Defense-Platform.pdf",
+      "https://www.cybereason.com/hubfs/Data%20Sheets/cybereason-defense-platform-data-sheet.pdf",
+      "https://www.cybereason.com/hubfs/dam/collateral/data-sheets/cr-defense-platform.pdf",
+      "https://www.cybereason.com/platform/endpoint-prevention",
+      "https://www.cybereason.com/hubfs/dam/collateral/data-sheets/cr-ngav-redefined-data-sheet.pdf",
+      "https://www.cybereason.com/edr-sem"
+    ]
+  },
+  "kaspersky-next-edr": {
+    "vendor": "kaspersky",
+    "pattern": "kedr.expert|kedr.optimum|next.edr",
+    "urls": [
+      "https://support.kaspersky.com/kedr-expert/index",
+      "https://support.kaspersky.com/kedr-expert/228641",
+      "https://support.kaspersky.com/kedr-expert/220114",
+      "https://support.kaspersky.com/kedr-expert/220121",
+      "https://support.kaspersky.com/kedr-expert/220147",
+      "https://support.kaspersky.com/kedr-expert/228799",
+      "https://support.kaspersky.com/kedr-expert/68247",
+      "https://support.kaspersky.com/kedr-expert/221551",
+      "https://support.kaspersky.com/kedr-expert/226514",
+      "https://support.kaspersky.com/kedr-expert/221315",
+      "https://support.kaspersky.com/kedr-expert/221313"
+    ]
+  },
+  "darktrace-email": {
+    "vendor": "darktrace",
+    "pattern": "email|dmarc|phishing|quishing",
+    "urls": [
+      "https://www.darktrace.com/resources/email-solution-brief",
+      "https://www.darktrace.com/resources/darktrace-email-dlp-solution-brief",
+      "https://www.darktrace.com/resources/whats-new-with-darktrace-email",
+      "https://www.darktrace.com/resources/darktrace-email-dmarc-solution-brief",
+      "https://www.darktrace.com/resources/darktrace-email-teams-solution-brief",
+      "https://www.darktrace.com/resources/at-a-glance-inside-darktrace-email-multi-layered-ai",
+      "https://www.darktrace.com/solutions/phishing"
+    ]
+  },
+  "iboss-zero-trust-sse": {
+    "vendor": "iboss",
+    "pattern": "swg|browser.isolation|dlp|sse|casb|genai|zero.trust|ai.chat",
+    "urls": [
+      "https://www.iboss.com/browser-isolation",
+      "https://www.iboss.com/wp-content/uploads/2024/03/proxy-replacement-solution-brief-sase.pdf",
+      "https://www.iboss.com/resources/rbi-product-brief",
+      "https://www.iboss.com/storage/2023/02/iboss-zero-trust-sse-solution-brief.pdf",
+      "https://www.iboss.com/storage/2023/09/browser-isolation-for-unmanaged-device-access-solution-brief.pdf",
+      "https://www.iboss.com/swg",
+      "https://www.iboss.com/dlp",
+      "https://www.iboss.com/casb",
+      "https://www.iboss.com/resources/dlp-product-brief",
+      "https://www.iboss.com/data-security",
+      "https://www.iboss.com/solution-briefs/chat-based-genai-protection",
+      "https://www.iboss.com/ai-security",
+      "https://www.iboss.com/ai-chat-monitoring"
+    ]
+  },
+  "cyera-dspm": {
+    "vendor": "cyera",
+    "pattern": "dspm|purview|classification|insider|labeling",
+    "urls": [
+      "https://www.cyera.com/solution-briefs/cyera-dspm-classification",
+      "https://www.cyera.com/solution-briefs/cyera-dspm",
+      "https://www.cyera.com/integrations",
+      "https://www.cyera.com/platform/dspm"
+    ]
+  },
+  "varonis-dspm": {
+    "vendor": "varonis",
+    "pattern": "netapp|nas|file.server|purview|classification|labeling|dspm|sensitive.data",
+    "urls": [
+      "https://www.varonis.com/solutions/data-classification",
+      "https://www.varonis.com/platform/coverage",
+      "https://www.varonis.com/platform/coverage/netapp",
+      "https://www.varonis.com/platform/changelog",
+      "https://www.varonis.com/platform/coverage/azure-netapp-files",
+      "https://www.varonis.com/platform/data-security-platform"
+    ]
+  },
+  "spirion-data-classification": {
+    "vendor": "archtis",
+    "pattern": "spirion|sensitive.data",
+    "urls": [
+      "https://www.archtis.com/spirion-sensitive-data-platform/",
+      "https://www.archtis.com/spirion-platform-overview/",
+      "https://www.archtis.com/sensitive-data-discovery/",
+      "https://www.archtis.com/wp-content/uploads/2026/09/NC_ProtectSpirion_Integration_Guide_6-26.pdf",
+      "https://www.archtis.com/spirion-sensitive-data-manager/",
+      "https://www.archtis.com/spirion-cadia/",
+      "https://www.archtis.com/spirion-sensitive-data-finder/"
+    ]
+  }
+}

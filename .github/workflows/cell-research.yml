@@ -1,17 +1,16 @@
-name: Cell research - official guides and independent review
+name: Vendor index - official document discovery
 on:
   workflow_dispatch:
     inputs:
       live:
         type: boolean
         default: false
-        description: Research using DeepSeek and Groq
+        description: Index public vendor documents
   push:
     branches: [evidence/cell-research-59fb121]
-    paths: ['.github/workflows/cell-research.yml']
+    paths: ['.github/workflows/cell-research.yml', 'scripts/vendor_index.py', 'config/vendor_index.json']
 permissions:
   contents: read
-  actions: read
 concurrency:
   group: capagraph-autonomous-sync
   cancel-in-progress: false
@@ -37,38 +36,20 @@ jobs:
       - run: npm run check:compliance
       - name: Validate plan without model calls
         run: python3 scripts/cell_research.py
-      - name: Resume from first review on this branch
-        if: github.event_name == 'push' && github.event.before == '7af27784262e6d9dc529592662620a95bed84ea8' && github.run_attempt == 1
+      - run: python3 scripts/vendor_index.py
+        if: github.event_name == 'workflow_dispatch' && !inputs.live
+      - name: Discover and index official vendor documents
+        if: github.event_name == 'push' || inputs.live
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 50302062463 -n cell-research -D "$RUNNER_TEMP/first"
-          echo "RESUME_FIRST=1" >> "$GITHUB_ENV"
-      - name: Extract official-source gaps with DeepSeek and verify with Groq only
-        if: env.RESUME_FIRST == '1' || inputs.live
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          ENABLE_DEEPSEEK: '1'
-          DEEPSEEK_MODEL: deepseek-flash
-          DEEPSEEK_THINKING_MODE: disabled
-          DISABLE_PAID_PROVIDERS: '1'
-          CAPAGRAPH_ENABLE_SECOND_OPINION: '0'
-          CAPAGRAPH_MAX_TAVILY_QUERIES: '0'
-          CAPAGRAPH_MAX_EXTRACTIONS: '500'
-          CAPAGRAPH_MAX_RUNTIME_SEC: '1200'
-          PYTHONUTF8: '1'
-        run: |
-          opts=()
-          if [[ "${RESUME_FIRST:-}" == 1 ]]; then opts+=(--resume "$RUNNER_TEMP/first"); fi
-          python3 -u scripts/cell_research.py --live --limit 500 "${opts[@]}"
+          CAPAGRAPH_MAX_RUNTIME_SEC: '600'
+        run: python3 -u scripts/vendor_index.py --live
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: cell-research
-          path: artifacts/cell-research/
+          name: vendor-index
+          path: artifacts/vendor-index/
           retention-days: 14
           if-no-files-found: error
