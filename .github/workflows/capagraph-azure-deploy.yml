@@ -85,6 +85,7 @@ jobs:
           PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
           PG_APP_PASS: ${{ secrets.POSTGRES_APP_PASSWORD }}
         run: |
+          set -eo pipefail
           APP_NAME="capagraph-app-${ENV_TYPE}"
           if az containerapp show -n "$APP_NAME" -g "$RG_NAME" >/dev/null 2>&1; then
             ACR_NAME=$(az acr list -g "$RG_NAME" --query "[0].name" -o tsv)
@@ -123,6 +124,12 @@ jobs:
             APP_URL=$(echo "$OUT" | jq -r '.capagraphAppUrl.value')
           fi
 
+          LOCKS=$(az lock list --resource-group "$RG_NAME" --resource "$PG_SERVER" \
+            --resource-type Microsoft.DBforPostgreSQL/flexibleServers -o json)
+          if ! jq -e 'type == "array" and length == 0' <<< "$LOCKS" >/dev/null; then
+            echo "::error::PostgreSQL has a direct or inherited management lock. No temporary firewall access will be created."
+            exit 1
+          fi
           # Keep existing exact rules. Limit migration writes so data rollouts can proceed during cutover.
           EGRESS_JSON=$(az containerapp show -n "$APP_NAME" -g "$RG_NAME" \
             --query "properties.outboundIpAddresses" -o json)
@@ -141,6 +148,10 @@ jobs:
               <<< "$RULES" >/dev/null
           }
           RULES=$(current_rules)
+          if ! jq -e 'type == "array" and all(.[]; (.name | test("^gh-runner-[0-9]+$") | not))' <<< "$RULES" >/dev/null; then
+            echo "::error::Unresolved runner rules exist. Review them before another deployment."
+            exit 1
+          fi
           ATTEMPTS=0
           for IP in "${EGRESS[@]}"; do
             if [[ ! "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
@@ -170,6 +181,11 @@ jobs:
             if [[ "$MISSING" -eq 0 ]]; then
               az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" \
                 --server-name "$PG_SERVER" --name "$LEGACY_RULE" --yes --output none
+              RULES=$(current_rules)
+              jq -e 'type == "array" and all(.[]; .startIpAddress != "0.0.0.0" or .endIpAddress != "0.0.0.0")' <<< "$RULES" >/dev/null || {
+                echo "::error::A broad Azure firewall exception remains after cutover."
+                exit 1
+              }
             else
               echo "::notice::Egress cutover is in progress. $MISSING exact IPs remain; the existing connection rule is still in place."
             fi
@@ -207,10 +223,17 @@ jobs:
           PG_PASS: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
           POSTGRES_APP_PASSWORD: ${{ secrets.POSTGRES_APP_PASSWORD }}
         run: |
+          set -eo pipefail
           npm ci --omit=dev --ignore-scripts
           RUNNER_IP=$(curl --fail --silent --show-error --proto '=https' --tlsv1.2 --max-time 10 https://api.ipify.org | tr -d '[:space:]')
           if ! [[ "$RUNNER_IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] || [[ "$RUNNER_IP" == "0.0.0.0" ]]; then
             echo "ERROR: Invalid runner IPv4 returned: '$RUNNER_IP'"
+            exit 1
+          fi
+          LOCKS=$(az lock list --resource-group "$RG_NAME" --resource "$PG_SERVER" \
+            --resource-type Microsoft.DBforPostgreSQL/flexibleServers -o json)
+          if ! jq -e 'type == "array" and length == 0' <<< "$LOCKS" >/dev/null; then
+            echo "::error::PostgreSQL has a direct or inherited management lock. No temporary firewall access will be created."
             exit 1
           fi
           RULE_NAME="gh-runner-${GITHUB_RUN_ID}"
@@ -233,12 +256,23 @@ jobs:
           PG_SERVER: ${{ steps.infra.outputs.pg_server }}
           RULE_NAME: ${{ steps.pgseed.outputs.rule_name }}
         run: |
-          az postgres flexible-server firewall-rule delete \
-            --resource-group "$RG_NAME" \
-            --server-name "$PG_SERVER" \
-            --name "$RULE_NAME" \
-            --yes \
-            --output none || true
+          set -euo pipefail
+          [[ "$RULE_NAME" == "gh-runner-$GITHUB_RUN_ID" && "$GITHUB_RUN_ID" =~ ^[0-9]+$ ]]
+          for pass in 1 2 3; do
+            RULES=$(az postgres flexible-server firewall-rule list --resource-group "$RG_NAME" --server-name "$PG_SERVER" -o json)
+            if jq -e --arg name "$RULE_NAME" 'type == "array" and all(.[]; .name != $name)' <<< "$RULES" >/dev/null; then
+              exit 0
+            fi
+            if [[ "$pass" != 3 ]]; then
+              if ! az postgres flexible-server firewall-rule delete --resource-group "$RG_NAME" \
+                --server-name "$PG_SERVER" --name "$RULE_NAME" --yes --output none; then
+                echo "::warning::Runner firewall delete failed. Verifying actual state."
+              fi
+              sleep 5
+            fi
+          done
+          echo "::error::Unable to confirm removal of the temporary runner firewall rule."
+          exit 1
 
       - name: Roll Out New Container Revision (Preserving Custom Domains) & Smoke-Test /api/health
         env:
