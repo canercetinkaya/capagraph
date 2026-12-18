@@ -946,6 +946,15 @@ def call_structured_llm(
                         "responseMimeType": "application/json",
                     },
                 }
+            if not is_gemma and role=="critic" and os.getenv("CAPAGRAPH_GEMINI_REVIEW")=="1":
+                props={
+                    "decision":{"type":"STRING","enum":["direct","partial","insufficient"]},
+                    "reason":{"type":"STRING","enum":["explicit","edition","integration","adjacent","missing","generic"]},
+                    "section":{"type":"INTEGER"},
+                    "quote":{"type":"STRING"},
+                    "supportedChecks":{"type":"ARRAY","items":{"type":"INTEGER"}},
+                }
+                payload["generationConfig"]["responseSchema"]={"type":"OBJECT","properties":props,"required":list(props)}
             encoded = json.dumps(payload).encode("utf-8")
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent"
 

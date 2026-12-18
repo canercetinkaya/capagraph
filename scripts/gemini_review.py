@@ -20,7 +20,7 @@ def select(rows):
 
 def evaluate(payload,budget,critic):
     # Exclude the opposite model family before dispatch and check the actual transport.
-    result,provider=call_structured_llm(r.PROMPT+" "+v.cr.RULE,json.dumps(payload,ensure_ascii=False),
+    result,provider=call_structured_llm(r.PROMPT+" Use an exact 40 to 120 character quote. Section and check indices start at 0. For insufficient use section 0, an empty quote and empty supportedChecks. "+v.cr.RULE,json.dumps(payload,ensure_ascii=False),
         role="critic" if critic else "extractor",exclude_family="deepseek" if critic else "google",budget=budget)
     if not str(provider).startswith("google_" if critic else "deepseek_"):
         return dict(provider="unavailable",decision="unavailable")
