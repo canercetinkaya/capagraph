@@ -14,7 +14,7 @@ env:
   SOURCE: '50333834235'
 jobs:
   verify:
-    if: github.event.before == '96ae80e36449e34bb894a823722343ccd7249135' && github.run_attempt == 1
+    if: github.event.before == 'feda82fdc06891c09ce8f29b99dc08d069c2b1f7' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 95
     outputs:
@@ -50,7 +50,8 @@ jobs:
           done
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$BASE"
           git diff --exit-code "$BASE" HEAD -- db/ src/ config/vendor_registry.json config/product_scope.json config/curated_datasheets.json
-          gh run download "$SOURCE" -n functional-review -D artifacts/review
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50338285558" | jq -e '.head_sha == "feda82fdc06891c09ce8f29b99dc08d069c2b1f7" and .run_attempt == 1' >/dev/null
+          gh run download 50338285558 -n completed-review -D artifacts/review
           python3 scripts/cell_research.py
       - name: Finish interrupted votes on matching document digests
         env:

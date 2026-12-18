@@ -25,6 +25,7 @@ def main():
     policies=v.p.load_source_policies()
     budget=v.p.RuntimeBudget.from_environment()
     pending=defaultdict(list)
+    r.PROMPT+=" For decision insufficient simply return the decision and reason. Use short valid JSON. Do not output reasoning."
     for row in rows:
         if row["groq"]["decision"]=="unavailable":
             pending[row["product"]].append(row)
@@ -49,7 +50,9 @@ def main():
                 batch.append((row,dict(product=cell["product"],feature=cell["question"],checks=row["checks"],sections=sections)))
         batch.sort(key=lambda x:x[0]["deepseek"]["decision"]=="insufficient")
         while batch:
-            size=1 if batch[0][0]["deepseek"]["decision"]!="insufficient" else 3
+            if budget.remaining()<100:
+                break
+            size=1 if batch[0][0]["deepseek"]["decision"]!="insufficient" else 2
             group,batch=batch[:size],batch[size:]
             budget.sleep(max(0,deadline-time.monotonic()))
             if len(group)==1:
@@ -63,7 +66,7 @@ def main():
                 values=response.get("results") if isinstance(response,dict) else None
                 mapped={item.get("id"):item for item in (values or []) if isinstance(item,dict) and type(item.get("id")) is int}
                 votes=[r.validate_vote(mapped.get(i),provider,p) for i,(_,p) in enumerate(group)]
-            deadline=time.monotonic()+8*len(group)
+            deadline=time.monotonic()+10*len(group)
             for (row,payload),vote in zip(group,votes):
                 row["groq"]=vote
                 row["status"]=r.verdict(row["deepseek"],vote)
