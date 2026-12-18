@@ -1,0 +1,26 @@
+name: Validate merged evidence
+on:
+  push:
+    branches: [evidence/verified-gap13-aadbb45a]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: 59fb121feeb1e91293c2f1cee573701540c670c9
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: pip install --quiet pypdf
+      - run: python3 scripts/evidence_publish_guard.py --baseline-ref aadbb45afdb1d3ba440f19d4902f00155bfcd336
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - run: npx tsc --noEmit && npm run lint && npm run build
