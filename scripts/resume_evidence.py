@@ -117,6 +117,19 @@ def load_sections(spec,d,policies,budget,blocked):
 def scan(spec,d,pending,policies,budget,blocked):
     rows=[]
     pid=d["product"]
+    saved=Path("artifacts/prior")/("queue-"+pid+".json")
+    if saved.exists():
+        rows=json.loads(saved.read_text())
+        if {x["url"] for x in rows}!={x["url"] for x in pending} or len(rows)!=len(pending):
+            raise ValueError("Mismatched saved queue")
+        if pid!=S1 or os.environ.get("COOLED_SENTINEL")!="1":
+            save("queue-"+pid,rows)
+            return rows
+        budget.sleep(180)
+        retry={x["url"] for x in rows if x["status"]=="paused"}
+        rows=[x for x in rows if x["url"] not in retry]
+        pending=[x for x in pending if x["url"] in retry]
+
     seen={a["digest"] for a in d["documents"] if a["status"]=="indexed"}
     for doc in pending:
         u=doc["url"]
@@ -160,6 +173,7 @@ def main():
         return batch,pool.submit(scan,spec,d,pending,policies,budget,blocked)
     queues=[]
     next_call=0
+    cooling=0
     with cf.ThreadPoolExecutor(max_workers=10) as pool:
         futures=[pool.submit(worker,j) for j in jobs]
         for future in cf.as_completed(futures):
@@ -177,12 +191,13 @@ def main():
                         if name=="groq":
                             budget.sleep(max(0,next_call-time.monotonic()))
                         result=r.vote(role,payload,budget)
-                        if result["decision"]=="unavailable" and budget.remaining()>300:
+                        if result["decision"]=="unavailable" and budget.remaining()>500 and cooling<1:
+                            cooling+=1
                             budget.sleep(185)
                             result=r.vote(role,payload,budget)
                         row[name]=result
                         if name=="groq":
-                            next_call=time.monotonic()+max(5,1.8*len(payload["sections"]))
+                            next_call=time.monotonic()+max(8,2.65*len(payload["sections"]))
                     row["status"]=r.verdict(row["deepseek"],row["groq"])
                 rows.append(row)
                 save("votes",rows)
