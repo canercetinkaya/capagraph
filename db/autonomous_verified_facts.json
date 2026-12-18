@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T22:17:12.560876+00:00",
+  "updatedAt": "2026-12-18T11:07:47+00:00",
   "activeProvider": "deepseek_deepseek_flash",
-  "totalVerifiedFacts": 1679,
-  "newlyPromotedInLastRun": 15,
+  "totalVerifiedFacts": 1688,
+  "newlyPromotedInLastRun": 9,
   "sourceChecks": {
     "https://slack.com/pricing": {
       "attemptedAt": "2026-12-07T19:26:35.082746+00:00",
@@ -36032,6 +36032,114 @@
       "officialSourceUrl": "https://docs.fortinet.com/document/fortimail/7.6.1/cli-reference/622553/system-fortiguard-url-protection",
       "sourceSha256": "2910066b52f14465c80554c9ecb56157dd85d03415236dce14d33374de8b2b52",
       "verifiedAt": "2026-12-17T22:17:12.560876+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-email",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.baseline_antispam_antimalware",
+      "supportLevel": "partial",
+      "factSummaryTr": "Check Point Email Security’nin Advanced Protect ve Complete Protect paketleri gelen ve kurum içi iletilerde kimlik avı denetimi ve bilinen zararlı yazılımlara karşı koruma sağlar.",
+      "factSummaryEn": "Check Point Email Security Advanced Protect and Complete Protect include anti-phishing for inbound and internal mail and antivirus protection against known malware.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf",
+      "sourceSha256": "38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3",
+      "verifiedAt": "2026-12-18T11:06:49.577826+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-email",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.internal_ato_lateral_email_defense",
+      "supportLevel": "partial",
+      "factSummaryTr": "Check Point Email Security, ele geçirildiğini tespit ettiği hesapları yapılandırmaya bağlı olarak otomatik engelleyebilir.",
+      "factSummaryEn": "Check Point Email Security can automatically block accounts identified as compromised when configured to do so.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf",
+      "sourceSha256": "38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3",
+      "verifiedAt": "2026-12-18T11:06:49.577826+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "checkpoint-harmony-endpoint",
+      "vendorSlug": "checkpoint",
+      "capabilityNodeId": "endpoint_security.epp_prevention.firmware_bios_kernel_integrity",
+      "supportLevel": "partial",
+      "factSummaryTr": "Check Point Endpoint Security, önyüklemede firmware ve BIOS bileşenleri için TPM ölçümleri kullanır. Firmware güncellemelerini kolaylaştıran ayar bu ölçümleri devre dışı bırakır.",
+      "factSummaryEn": "Check Point Endpoint Security uses TPM measurements for firmware and BIOS components during boot. Its firmware update compatibility setting disables these measurements.",
+      "officialSourceUrl": "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf",
+      "sourceSha256": "6ce4ec496a6b23d18449694bfd54493e1d5b3e84a8e5a2e2a68ca82052d82dd2",
+      "verifiedAt": "2026-12-18T11:06:59.319312+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "vendorSlug": "fortinet",
+      "capabilityNodeId": "endpoint_security.edr_xdr_hunting.unmanaged_rogue_device_discovery",
+      "supportLevel": "partial",
+      "factSummaryTr": "FortiEDR 7.2.3, IoT Device Discovery etkinleştirildiğinde Collector aracılığıyla ağa yeni katılan yazıcı ve kamera gibi cihazları keşfeder.",
+      "factSummaryEn": "FortiEDR 7.2.3 Collectors can discover newly connected non-workstation devices such as printers and cameras when ongoing IoT Device Discovery is enabled.",
+      "officialSourceUrl": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/559754/iot-device-discovery",
+      "sourceSha256": "32e196f6f68038bc81963c6ea85ae305d73bc1f9d7efbb94b9957eaf7c5f9530",
+      "verifiedAt": "2026-12-18T09:00:55.805975+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "vendorSlug": "hornetsecurity",
+      "capabilityNodeId": "email_collab_security.email_secops_training.dmarc_dkim_enforcement",
+      "supportLevel": "partial",
+      "factSummaryTr": "Hornetsecurity 365 Total Protection kapsamındaki DMARC Manager, birden çok etki alanı için DMARC raporlaması ile DMARC, DKIM ve SPF politikalarının merkezi yönetimini sağlar.",
+      "factSummaryEn": "Hornetsecurity 365 Total Protection lists DMARC Manager for DMARC reporting and centralized management of DMARC, DKIM and SPF policies across domains.",
+      "officialSourceUrl": "https://www.hornetsecurity.com/en/services/365-total-protection/",
+      "sourceSha256": "678d26365fc57a2ec2b60eb73a284458db686ea60632f8ff090287336378c2e1",
+      "verifiedAt": "2026-12-18T11:07:00.639044+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "hornetsecurity-365",
+      "vendorSlug": "hornetsecurity",
+      "capabilityNodeId": "email_collab_security.email_secops_training.outbound_misdirected_email_guard",
+      "supportLevel": "full",
+      "factSummaryTr": "Hornetsecurity 365 Total Protection’da AI Cyber Assistant’ın alıcı doğrulama özelliği, kullanıcıların yanlış kişiye e-posta göndermesini önlemeye yardımcı olur.",
+      "factSummaryEn": "In Hornetsecurity 365 Total Protection, AI Recipient Validation powered by AI Cyber Assistant helps users avoid sending email to the wrong recipient.",
+      "officialSourceUrl": "https://www.hornetsecurity.com/en/services/365-total-protection/",
+      "sourceSha256": "678d26365fc57a2ec2b60eb73a284458db686ea60632f8ff090287336378c2e1",
+      "verifiedAt": "2026-12-18T11:07:00.639044+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "kaseya-vsa",
+      "vendorSlug": "kaseya",
+      "capabilityNodeId": "uem_vdi_remote.remote_epm_vdi.rbac_helpdesk_remote_control",
+      "supportLevel": "partial",
+      "factSummaryTr": "Kaseya VSA 10’da ekip izinleri, tek tıkla uzaktan bağlantı ve talep üzerine uzaktan kontrol özelliklerine erişimi belirler.",
+      "factSummaryEn": "Kaseya VSA 10 team permissions control access to 1-Click remote sessions and Remote Control on Demand.",
+      "officialSourceUrl": "https://help.vsa10.kaseya.com/help/Content/2-Administration/configuration/teams-and-users/team-permissions.htm",
+      "sourceSha256": "863866e7c74c4c5915820f9ab845615cb132b6d70c5575a23bd490751962b0e4",
+      "verifiedAt": "2026-12-18T08:47:16.318196+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "kaseya-vsa",
+      "vendorSlug": "kaseya",
+      "capabilityNodeId": "uem_vdi_remote.unified_endpoint_mgmt.windows_driver_firmware_autopatch",
+      "supportLevel": "partial",
+      "factSummaryTr": "Kaseya VSA 10’da Managed OS and Software Patching politikası, Windows özellik güncellemelerini ertelemek ve güncelleme türlerine göre yükleme kuralları belirlemek için kullanılabilir.",
+      "factSummaryEn": "Kaseya VSA 10 supports Windows feature update deferral and installation rules by update type under the Managed OS and Software Patching policy.",
+      "officialSourceUrl": "https://help.vsa10.kaseya.com/help/Content/1-Modules/patch-management/policies-manage-software.htm",
+      "sourceSha256": "64ff0a0c853f0e7c3f0c6c3ec087a26fb060bfc421de09cf27e2621c0e78e716",
+      "verifiedAt": "2026-12-18T08:47:12.261043+00:00",
+      "verificationMethod": "extractor-critic"
+    },
+    {
+      "productId": "sophos-email-security",
+      "vendorSlug": "sophos",
+      "capabilityNodeId": "email_collab_security.inbound_phish_malware.api_inline_deployment_modes",
+      "supportLevel": "partial",
+      "factSummaryTr": "Sophos Email, Gateway ve Microsoft 365 bağlayıcısını kullanan Mailflow bağlantılarını ayrı panellerde gösterir. Bu belge yerel API üzerinden dağıtımı doğrulamıyor.",
+      "factSummaryEn": "Sophos Email reports Gateway and Microsoft 365 connector-based Mailflow connections separately. This dashboard guide does not establish native API deployment.",
+      "officialSourceUrl": "https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailDashboard/index.html",
+      "sourceSha256": "5e48f7094ab3ebf28ce9a3a944442ea77cc13711fcc41f834d04745c83d45c6a",
+      "verifiedAt": "2026-12-18T08:46:59.878037+00:00",
       "verificationMethod": "extractor-critic"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T19:00:12.321043+00:00",
-  "totalDiscoveredSources": 1596,
+  "updatedAt": "2026-12-18T11:07:47+00:00",
+  "totalDiscoveredSources": 1597,
   "productsCovered": 140,
   "exhaustedExtractionVersion": 6,
   "exhaustedUrls": [
@@ -15287,6 +15287,14 @@
       "anchor": "canali di chat,",
       "discoveredFrom": "https://www.zoom.com/it/products/collaboration-tools/features/",
       "discoveredAt": "2026-12-10T01:47:01.423434+00:00"
+    },
+    {
+      "productId": "fortinet-fortiedr",
+      "url": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/559754/iot-device-discovery",
+      "score": 16,
+      "anchor": "IoT Device Discovery",
+      "discoveredFrom": "https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/236616/out-of-the-box-policies",
+      "discoveredAt": "2026-12-18T08:59:03.758507+00:00"
     }
   ]
 }
