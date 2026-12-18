@@ -144,13 +144,18 @@ def scan(pid,spec,cells,policies,budget,live):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--live",action="store_true")
+    parser.add_argument("--expand",action="store_true")
     args=parser.parse_args()
-    specs=json.loads((p.ROOT/"config/vendor_index.json").read_text())
+    specs=json.loads((p.ROOT/"config"/("vendor_expansion.json" if args.expand else "vendor_index.json")).read_text())
     plan=json.loads((cr.OUT/"plan.json").read_text())
     policies=p.load_source_policies()
     budget=p.RuntimeBudget.from_environment()
     def task(pid):
         cells=[dict(c,matches={}) for c in plan if c["productId"]==pid]
+        if args.expand:
+            for c in cells:
+                for field in ("sources","leads"):
+                    c[field]=[u for u in c[field] if re.search(specs[pid]["pattern"],unquote(urlsplit(u).path),re.I)]
         return review_scope(scan(pid,specs[pid],cells,policies,budget,args.live))
     OUT.mkdir(exist_ok=True,parents=True)
     report={}

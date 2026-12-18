@@ -6,6 +6,10 @@ on:
         type: boolean
         default: false
         description: Index public vendor documents
+      source_run:
+        description: Reviewed eight-product vendor-index run ID
+        type: string
+        default: '50307734717'
   push:
     branches: [evidence/cell-research-59fb121]
     paths: ['.github/workflows/cell-research.yml', 'scripts/vendor_index.py', 'config/vendor_index.json']
@@ -17,6 +21,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   gap-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [review, browser, expansion]
+    env:
+      LIVE: ${{ inputs.live || (github.event_name == 'push' && github.event.before == '0996ededdc0bea541391c50186584b8aa638c97f' && github.run_attempt == 1) }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -37,42 +47,52 @@ jobs:
       - run: npm run check:compliance
       - name: Validate plan without model calls
         run: python3 scripts/cell_research.py
-      - run: python3 scripts/vendor_index.py
-        if: "!inputs.live && github.event.before != '75c7b18ac47d43b1bd82ae4dbf708cf9c7069a52'"
-      - name: Discover and index official vendor documents
-        if: inputs.live
-        env:
-          CAPAGRAPH_MAX_RUNTIME_SEC: '600'
-        run: python3 -u scripts/vendor_index.py --live
-      - name: Recheck the archived discovery with current scope rules
-        if: github.event_name == 'push' && github.event.before == '75c7b18ac47d43b1bd82ae4dbf708cf9c7069a52'
+      - name: Load scoped research metadata
+        if: env.LIVE == 'true' && matrix.task != 'expansion'
         env:
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: scripts
+          SOURCE: ${{ inputs.source_run || '50307734717' }}
         run: |
-          gh run download 50306272749 -n vendor-index -D "$RUNNER_TEMP/discovery"
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          from vendor_index import review_scope, OUT
-          OUT.mkdir(exist_ok=True,parents=True)
-          report={}
-          for path in (Path(os.environ["RUNNER_TEMP"])/"discovery").glob("*.json"):
-              if path.stem=="summary":
-                  continue
-              d=review_scope(json.loads(path.read_text()))
-              (OUT/path.name).write_text(json.dumps(d,indent=2))
-              report[path.stem]=dict(cells=len(d["cells"]),matched=d["matched"],counts=d["counts"])
-          assert len(report)==8 and sum(r["cells"] for r in report.values())==156
-          (OUT/"summary.json").write_text(json.dumps(report,indent=2))
-          PY
+          [[ "$SOURCE" =~ ^[0-9]+$ ]]
+          gh run download "$SOURCE" -n vendor-index -D artifacts/previous
+      - name: Double review of twenty matches
+        if: env.LIVE == 'true' && matrix.task == 'review'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ENABLE_DEEPSEEK: '1'
+          DEEPSEEK_MODEL: deepseek-flash
+          DEEPSEEK_THINKING_MODE: disabled
+          DISABLE_PAID_PROVIDERS: '1'
+          GROQ_MODEL: openai/gpt-oss-120b,openai/gpt-oss-20b
+          CAPAGRAPH_ENABLE_SECOND_OPINION: '0'
+          CAPAGRAPH_MAX_RUNTIME_SEC: '900'
+        run: python3 -u scripts/vendor_review.py
+      - name: Render public JS pages
+        if: env.LIVE == 'true' && matrix.task == 'browser'
+        env:
+          CAPAGRAPH_MAX_RUNTIME_SEC: '900'
+        run: |
+          pip install --quiet playwright
+          python3 -u scripts/vendor_browser.py
+      - name: Index next ten products
+        if: matrix.task == 'expansion'
+        env:
+          CAPAGRAPH_MAX_RUNTIME_SEC: '1000'
+        run: |
+          flags=()
+          if [[ "$LIVE" == true ]]; then flags+=(--live); fi
+          python3 -u scripts/vendor_index.py --expand "${flags[@]}"
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: vendor-index
-          path: artifacts/vendor-index/
+          name: vendor-${{ matrix.task }}
+          path: |
+            artifacts/vendor-index/
+            artifacts/vendor-review/
+            artifacts/vendor-browser/
           retention-days: 14
-          if-no-files-found: error
+          if-no-files-found: warn

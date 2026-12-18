@@ -1,0 +1,52 @@
+{
+  "checkpoint-harmony-endpoint": {
+    "vendor": "checkpoint",
+    "pattern": "harmony.endpoint|endpoint.security",
+    "urls": []
+  },
+  "bigid-dspm": {
+    "vendor": "bigid",
+    "pattern": "dspm|classification|discovery|overview",
+    "urls": []
+  },
+  "sentinelone-singularity": {
+    "vendor": "sentinelone",
+    "pattern": "singularity|xdr|endpoint",
+    "urls": []
+  },
+  "trellix-endpoint-edr": {
+    "vendor": "trellix",
+    "pattern": "xagent|edr|endpoint|trellix-helix-edr|indicator.detection",
+    "urls": []
+  },
+  "perception-point-email": {
+    "vendor": "perception-point",
+    "pattern": "advanced.collaboration|email",
+    "urls": []
+  },
+  "thales-ciphertrust-dsp": {
+    "vendor": "thales",
+    "pattern": "ciphertrust",
+    "urls": []
+  },
+  "digital-guardian-dlp": {
+    "vendor": "digitalguardian",
+    "pattern": "digital.guardian|endpoint.dlp|fta.dg",
+    "urls": []
+  },
+  "withsecure-elements": {
+    "vendor": "withsecure",
+    "pattern": "elements.endpoint",
+    "urls": []
+  },
+  "kaseya-vsa": {
+    "vendor": "kaseya",
+    "pattern": "vsa10|remote.control|application.catalog",
+    "urls": []
+  },
+  "cyberhaven-ddr": {
+    "vendor": "cyberhaven",
+    "pattern": "exfiltration|data.loss|data.platform|data.security",
+    "urls": []
+  }
+}
