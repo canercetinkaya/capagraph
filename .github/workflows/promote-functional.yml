@@ -1,4 +1,4 @@
-name: Promote verified gains from functional review
+name: Publish independently checked Linux integrity scope
 on:
   push:
     branches: [evidence/cell-research-59fb121]
@@ -14,7 +14,7 @@ env:
   SOURCE: '50333834235'
 jobs:
   verify:
-    if: github.event.before == '019cf99d394942cb84c8842e560656e46bcd0d15' && github.run_attempt == 1
+    if: github.event.before == 'f6d000e5556ac1d9a2b23595630949a4d3437cf2' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 95
     outputs:
@@ -35,49 +35,17 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
-      - name: Check interrupted source identity and unchanged main
+      - name: Validate pinned record, both quotes and current publisher document
+        id: gate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          while true; do
-            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE")
-            jq -e '.head_sha == "464dc872fc72ac0aaa628f47203f3be6f207c720" and .run_attempt == 1 and .path == ".github/workflows/review-index.yml"' <<< "$result" >/dev/null
-            if [[ $(jq -r .status <<< "$result") == completed ]]; then
-              jq -e '.conclusion == "failure"' <<< "$result" >/dev/null
-              break
-            fi
-            sleep 45
-          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50342711667" | jq -e '.head_sha == "f6d000e5556ac1d9a2b23595630949a4d3437cf2" and .run_attempt == 1' >/dev/null
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$BASE"
           git diff --exit-code "$BASE" HEAD -- db/ src/ config/vendor_registry.json config/product_scope.json config/curated_datasheets.json
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50340705812" | jq -e '.head_sha == "019cf99d394942cb84c8842e560656e46bcd0d15" and .run_attempt == 1' >/dev/null
-          gh run download 50340705812 -n completed-review -D artifacts/review
-          python3 scripts/cell_research.py
-      - name: Finish interrupted votes on matching document digests
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DISABLE_PAID_PROVIDERS: '1'
-          GROQ_MODEL: openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b
-          CAPAGRAPH_MAX_RUNTIME_SEC: '2400'
-        run: python3 -u scripts/recover_votes.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: completed-review
-          path: artifacts/review/
-      - name: Recheck official evidence and require positive net gain
-        id: gate
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          ENABLE_DEEPSEEK: '1'
-          DEEPSEEK_MODEL: deepseek-flash
-          DEEPSEEK_THINKING_MODE: disabled
-          DISABLE_PAID_PROVIDERS: '1'
-          GROQ_MODEL: openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b
-          CAPAGRAPH_ENABLE_SECOND_OPINION: '0'
-          CAPAGRAPH_MAX_RUNTIME_SEC: '900'
-        run: python3 -u scripts/promote_review.py
+          gh run download 50342711667 -n completed-review -D artifacts/review
+          unset GH_TOKEN
+          python3 scripts/publish_checked_cell.py
       - name: Test exact production candidate
         if: steps.gate.outputs.delta != '0'
         id: checksum
