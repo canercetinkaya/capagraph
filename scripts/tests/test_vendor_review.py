@@ -38,3 +38,12 @@ class ReviewTests(unittest.TestCase):
         result=r.vote("extractor",dict(sections=[s]),None)
         self.assertEqual(result["offset"],21)
         self.assertNotIn(q,str(result))
+
+    def test_resume_requires_unchanged_input(self):
+        row=dict(label="name",sections=1,reindexed=0)
+        old=dict(row,deepseek=dict(provider="deepseek_flash",decision="insufficient"),
+                 groq=dict(provider="groq_model",decision="invalid_quote"))
+        self.assertTrue(r.prior_vote(old,"extractor",row,1))
+        self.assertIsNone(r.prior_vote(old,"critic",row,1))
+        self.assertIsNone(r.prior_vote(old,"extractor",dict(row,reindexed=1),1))
+        self.assertIsNone(r.prior_vote(old,"extractor",row,2))

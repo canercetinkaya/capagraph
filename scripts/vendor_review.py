@@ -2,6 +2,7 @@
 import json
 import hashlib
 import os
+import time
 from pathlib import Path
 import vendor_index as v
 from cell_research import router,get_router_telemetry
@@ -59,10 +60,21 @@ def archived():
             yield spec,index
 
 
+def prior_vote(previous,role,row,total):
+    name="deepseek" if role=="extractor" else "groq"
+    saved=previous.get(name,{})
+    if (previous.get("label")==row["label"] and previous.get("sections")==row["sections"]==total
+            and previous.get("reindexed")==row["reindexed"]==0 and saved.get("provider","").startswith(name+"_")
+            and saved.get("decision") in ("direct","partial","insufficient")):
+        return saved
+
+
 def main():
     policies=v.p.load_source_policies()
     budget=v.p.RuntimeBudget.from_environment()
     OUT.mkdir(parents=True,exist_ok=True)
+    path=Path("artifacts/prior/vendor-review/votes.json")
+    prior={(r["product"],r["node"]):r for r in json.loads(path.read_text())} if path.exists() else {}
     rows=[]
     access={}
     for spec,d in archived():
@@ -102,8 +114,15 @@ def main():
                      reindexed=sum(s["changed"] for s in sections),status="source_unavailable")
             if sections:
                 payload=dict(product=c["product"],feature=c["label"],sections=sections)
-                a=vote("extractor",payload,budget)
-                b=vote("critic",payload,budget)
+                previous=prior.get((row["product"],row["node"]),{})
+                a=prior_vote(previous,"extractor",row,len(c["matches"]))
+                b=prior_vote(previous,"critic",row,len(c["matches"]))
+                row["reused"]=[k for k,value in (("deepseek",a),("groq",b)) if value]
+                if not a:
+                    a=vote("extractor",payload,budget)
+                if not b:
+                    time.sleep(6)
+                    b=vote("critic",payload,budget)
                 row.update(deepseek=a,groq=b,status=verdict(a,b))
             rows.append(row)
             print(len(rows),row["status"],flush=True)

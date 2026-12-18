@@ -24,9 +24,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [review, browser, expansion]
+        task: ${{ fromJSON(github.event_name == 'push' && '["review"]' || '["review","browser","expansion"]') }}
     env:
-      LIVE: ${{ inputs.live || (github.event_name == 'push' && github.event.before == '0996ededdc0bea541391c50186584b8aa638c97f' && github.run_attempt == 1) }}
+      LIVE: ${{ inputs.live || (github.event_name == 'push' && github.event.before == '1463143c6e94a3d0b8a35af17dbfd8e043654323' && github.run_attempt == 1) }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -55,6 +55,13 @@ jobs:
         run: |
           [[ "$SOURCE" =~ ^[0-9]+$ ]]
           gh run download "$SOURCE" -n vendor-index -D artifacts/previous
+      - name: Recover completed decisions from the interrupted run
+        if: env.LIVE == 'true' && github.event_name == 'push' && matrix.task == 'review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50309575761 -n vendor-review -D artifacts/prior
+          test -f artifacts/prior/vendor-review/votes.json
       - name: Double review of twenty matches
         if: env.LIVE == 'true' && matrix.task == 'review'
         env:
