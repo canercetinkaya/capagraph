@@ -11,6 +11,7 @@ on:
     paths: ['.github/workflows/cell-research.yml', 'scripts/vendor_index.py', 'config/vendor_index.json']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: capagraph-autonomous-sync
   cancel-in-progress: false
@@ -37,12 +38,34 @@ jobs:
       - name: Validate plan without model calls
         run: python3 scripts/cell_research.py
       - run: python3 scripts/vendor_index.py
-        if: github.event_name == 'workflow_dispatch' && !inputs.live
+        if: "!inputs.live && github.event.before != '75c7b18ac47d43b1bd82ae4dbf708cf9c7069a52'"
       - name: Discover and index official vendor documents
-        if: github.event_name == 'push' || inputs.live
+        if: inputs.live
         env:
           CAPAGRAPH_MAX_RUNTIME_SEC: '600'
         run: python3 -u scripts/vendor_index.py --live
+      - name: Recheck the archived discovery with current scope rules
+        if: github.event_name == 'push' && github.event.before == '75c7b18ac47d43b1bd82ae4dbf708cf9c7069a52'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          gh run download 50306272749 -n vendor-index -D "$RUNNER_TEMP/discovery"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from vendor_index import review_scope, OUT
+          OUT.mkdir(exist_ok=True,parents=True)
+          report={}
+          for path in (Path(os.environ["RUNNER_TEMP"])/"discovery").glob("*.json"):
+              if path.stem=="summary":
+                  continue
+              d=review_scope(json.loads(path.read_text()))
+              (OUT/path.name).write_text(json.dumps(d,indent=2))
+              report[path.stem]=dict(cells=len(d["cells"]),matched=d["matched"],counts=d["counts"])
+          assert len(report)==8 and sum(r["cells"] for r in report.values())==156
+          (OUT/"summary.json").write_text(json.dumps(report,indent=2))
+          PY
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json

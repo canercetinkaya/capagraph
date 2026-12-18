@@ -29,6 +29,27 @@ def kind(url):
     return cr.source_kind(url)
 
 
+def review_scope(result):
+    """Apply the same scope rules to live results and archived discovery metadata."""
+    valid=set()
+    for d in result["documents"]:
+        if d["status"] not in ("indexed","duplicate"):
+            continue
+        dest=d["resolved"]
+        path=urlsplit(dest).path.lower()
+        if dest!=d["url"] and re.fullmatch(r"/(?:[a-z]{2}(?:-[a-z]{2})?/?)?",path):
+            d["status"]="generic_redirect"
+        elif "support-content-notification" in path or "release-announcements" in path:
+            d["status"]="announcement"
+        elif d["status"]=="indexed":
+            valid.add(d["url"])
+    for c in result["cells"]:
+        c["matches"]=[m for m in c["matches"] if m["url"] in valid]
+    result["counts"]=dict(Counter(d["status"] for d in result["documents"]))
+    result["matched"]=sum(bool(c["matches"]) for c in result["cells"])
+    return result
+
+
 def chunks(text):
     # Offsets refer to the normalized digest, not to raw HTML.
     markers=list(re.finditer(r"\[PDF page (\d+)\]",text))
@@ -130,7 +151,7 @@ def main():
     budget=p.RuntimeBudget.from_environment()
     def task(pid):
         cells=[dict(c,matches={}) for c in plan if c["productId"]==pid]
-        return scan(pid,specs[pid],cells,policies,budget,args.live)
+        return review_scope(scan(pid,specs[pid],cells,policies,budget,args.live))
     OUT.mkdir(exist_ok=True,parents=True)
     report={}
     for result in p._collect_until_deadline(specs,task,budget):

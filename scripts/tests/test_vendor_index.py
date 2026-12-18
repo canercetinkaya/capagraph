@@ -29,3 +29,10 @@ class VendorTest(unittest.TestCase):
         r=v.scan("p",dict(vendor="v",urls=["https://unknown.example/guide"]),[],{},v.p.RuntimeBudget.from_environment(),True)
         fetch.assert_not_called()
         self.assertEqual(r["counts"],{"policy_review":1})
+
+    def test_review_excludes_non_documents(self):
+        docs=[dict(url="a",resolved="https://support.example.com/us",status="indexed"),
+              dict(url="b",resolved="https://support.example.com/support-content-notification/news",status="indexed")]
+        result=v.review_scope(dict(documents=docs,cells=[dict(matches=[dict(url="a"),dict(url="b")])]))
+        self.assertEqual(result["matched"],0)
+        self.assertEqual(result["counts"],{"generic_redirect":1,"announcement":1})
