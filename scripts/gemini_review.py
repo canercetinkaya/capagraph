@@ -81,7 +81,15 @@ def main():
                     a=evaluate(payload,budget,False)
                     reuse_a=a["decision"] in good
                 if not reuse_b:
-                    b=evaluate(payload,budget,True)
+                    if attempt==0 and prior and len(sections)>1:
+                        individual=[evaluate(dict(payload,sections=[s]),budget,True) for s in sections]
+                        row["sectionReviews"]=individual
+                        if all(x["decision"]=="insufficient" for x in individual):
+                            b=dict(provider=individual[0]["provider"],decision="insufficient",reason="missing")
+                        else:
+                            b=evaluate(payload,budget,True)
+                    else:
+                        b=evaluate(payload,budget,True)
                     reuse_b=b["decision"] in good
                 if reuse_a and reuse_b:
                     break
