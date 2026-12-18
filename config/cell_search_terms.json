@@ -1,0 +1,274 @@
+{
+  "ai_hallucination_groundedness": [
+    "grounded response evaluation",
+    "factual consistency checks"
+  ],
+  "ai_label_inheritance_block": [
+    "sensitivity label propagation",
+    "restrict AI access to labeled files"
+  ],
+  "attack_path_chokepoint": [
+    "attack graph",
+    "critical exposure paths"
+  ],
+  "automatic_attack_disruption": [
+    "automatic containment",
+    "real time incident disruption"
+  ],
+  "baseline_antispam_antimalware": [
+    "spam filtering",
+    "malware scanning"
+  ],
+  "byo_storage_azure_aws": [
+    "customer managed storage",
+    "bring your own bucket"
+  ],
+  "certificate_browser_ext_inventory": [
+    "certificate inventory",
+    "browser extension discovery"
+  ],
+  "client_auto_labeling": [
+    "automatic classification",
+    "client side labeling"
+  ],
+  "cloud_attachment_point_in_time": [
+    "linked file versions",
+    "cloud attachment preservation"
+  ],
+  "cloud_pki_scep_certificates": [
+    "certificate enrollment",
+    "SCEP profiles"
+  ],
+  "communication_compliance": [
+    "communications supervision",
+    "message policy review"
+  ],
+  "continuous_access_token_binding": [
+    "token protection",
+    "continuous access evaluation"
+  ],
+  "crm_screenpop_integration": [
+    "CRM screen pop",
+    "caller record lookup"
+  ],
+  "decentralized_verified_id": [
+    "verifiable credentials",
+    "decentralized identity"
+  ],
+  "deep_apple_macos_declarative": [
+    "declarative device management",
+    "macOS update enforcement"
+  ],
+  "deskphone_sip_gateway": [
+    "SIP handset provisioning",
+    "desk phone integration"
+  ],
+  "diagramming_architecture_canvas": [
+    "process mapping",
+    "architecture diagrams"
+  ],
+  "dmarc_dkim_enforcement": [
+    "domain authentication policy",
+    "DMARC reporting"
+  ],
+  "dynamic_e911_location": [
+    "emergency call routing",
+    "dynamic location identification"
+  ],
+  "ediscovery_review_threading": [
+    "email threading",
+    "conversation review"
+  ],
+  "ediscovery_standard_hold_export": [
+    "litigation hold",
+    "legal export"
+  ],
+  "endpoint_privilege_elevation": [
+    "temporary admin rights",
+    "application elevation"
+  ],
+  "enterprise_intranet_portals": [
+    "employee intranet",
+    "corporate portal"
+  ],
+  "enterprise_mailbox_50_100gb": [
+    "mailbox quota",
+    "mailbox storage limits"
+  ],
+  "enterprise_video_portal_clips": [
+    "video library",
+    "screen recording editor"
+  ],
+  "external_unmanaged_customer_support": [
+    "ad hoc remote support",
+    "guest support session"
+  ],
+  "financial_project_portfolio": [
+    "portfolio budgeting",
+    "project cost tracking"
+  ],
+  "frontline_shifts_walkie": [
+    "shift scheduling",
+    "push to talk"
+  ],
+  "hr_resignation_connector": [
+    "HR data integration",
+    "employee departure triggers"
+  ],
+  "identity_verified_kyc_signing": [
+    "signer identity verification",
+    "electronic signature authentication"
+  ],
+  "inactive_mailbox_legal_hold": [
+    "departed user mailbox",
+    "inactive mailbox preservation"
+  ],
+  "lakehouse_unified_data_fabric": [
+    "unified analytics platform",
+    "data lakehouse"
+  ],
+  "linux_desktop_compliance": [
+    "Linux device posture",
+    "Linux compliance policy"
+  ],
+  "longterm_audit_log_retention": [
+    "audit event retention",
+    "audit archive duration"
+  ],
+  "mobile_sim_unified_number": [
+    "mobile carrier integration",
+    "single business number"
+  ],
+  "mobile_threat_defense": [
+    "mobile threat detection",
+    "mobile device risk"
+  ],
+  "multisession_pooled_vdi": [
+    "pooled desktops",
+    "multi session hosts"
+  ],
+  "network_span_tap_appliance": [
+    "traffic mirroring",
+    "network inspection appliance"
+  ],
+  "onprem_ad_lateral_movement_mdi": [
+    "directory threat detection",
+    "lateral movement detection"
+  ],
+  "outbound_misdirected_email_guard": [
+    "recipient validation",
+    "wrong recipient warning"
+  ],
+  "paginated_operational_reports": [
+    "pixel perfect reporting",
+    "print ready reports"
+  ],
+  "payg_metered_agent_consumption": [
+    "usage based billing",
+    "agent consumption credits"
+  ],
+  "pdf_native_label_encryption": [
+    "protected PDF",
+    "PDF rights management"
+  ],
+  "pdf_pro_editing_redaction": [
+    "PDF editing",
+    "permanent redaction"
+  ],
+  "per_app_mfa_legacy_kerberos": [
+    "application MFA",
+    "Kerberos constrained delegation"
+  ],
+  "per_user_1tb_cloud_drive": [
+    "personal storage quota",
+    "user cloud storage"
+  ],
+  "persistent_cloud_pc_vdi": [
+    "dedicated virtual desktop",
+    "persistent desktop"
+  ],
+  "personal_desktop_bi_authoring": [
+    "desktop report designer",
+    "self service analytics"
+  ],
+  "premium_sql_erp_connectors": [
+    "SQL integration",
+    "ERP connector licensing"
+  ],
+  "prompt_injection_shield": [
+    "indirect prompt injection",
+    "jailbreak detection"
+  ],
+  "pseudonymized_analyst_privacy": [
+    "anonymized investigation",
+    "user identity masking"
+  ],
+  "pstn_dialin_audio_conf": [
+    "conference dial in",
+    "telephone audio bridge"
+  ],
+  "rbac_helpdesk_remote_control": [
+    "remote assistance permissions",
+    "attended remote support"
+  ],
+  "realtime_office_coauthoring": [
+    "document coediting",
+    "simultaneous editing"
+  ],
+  "records_disposition_review": [
+    "retention disposition",
+    "records disposal approval"
+  ],
+  "relational_dataverse_backend": [
+    "relational data platform",
+    "application tables"
+  ],
+  "seeded_m365_workflow_apps": [
+    "included automation rights",
+    "workflow entitlements"
+  ],
+  "self_service_password_writeback": [
+    "password reset synchronization",
+    "password writeback"
+  ],
+  "server_edr": [
+    "server workload detection",
+    "Linux server response"
+  ],
+  "sharepoint_restricted_search": [
+    "restricted content discovery",
+    "search access controls"
+  ],
+  "siem_native_streaming_connector": [
+    "event forwarding",
+    "SIEM log streaming"
+  ],
+  "supervisor_whisper_barge": [
+    "call monitoring",
+    "supervisor call intervention"
+  ],
+  "teams_site_container_labels": [
+    "workspace classification",
+    "site sensitivity labels"
+  ],
+  "unattended_server_ot_remote": [
+    "unattended remote access",
+    "industrial remote support"
+  ],
+  "universal_tenant_restrictions": [
+    "cross tenant access restrictions",
+    "external tenant controls"
+  ],
+  "unlimited_autoexpanding_archive": [
+    "automatic archive expansion",
+    "archive quota"
+  ],
+  "unmanaged_rogue_device_discovery": [
+    "unmanaged asset discovery",
+    "rogue device detection"
+  ],
+  "workstation_edr": [
+    "workstation detection and response",
+    "desktop EDR"
+  ]
+}

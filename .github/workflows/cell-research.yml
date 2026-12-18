@@ -1,16 +1,22 @@
 name: Cell research - official guides and independent review
 on:
+  workflow_dispatch:
+    inputs:
+      live:
+        type: boolean
+        default: false
+        description: Research using DeepSeek and Groq
   push:
     branches: [evidence/cell-research-59fb121]
     paths: ['.github/workflows/cell-research.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: capagraph-autonomous-sync
   cancel-in-progress: false
 jobs:
   gap-audit:
-    if: github.event.before == '59fb121feeb1e91293c2f1cee573701540c670c9' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -29,7 +35,17 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
       - run: npm run check:compliance
+      - name: Validate plan without model calls
+        run: python3 scripts/cell_research.py
+      - name: Resume from first review on this branch
+        if: github.event_name == 'push' && github.event.before == '7af27784262e6d9dc529592662620a95bed84ea8' && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50302062463 -n cell-research -D "$RUNNER_TEMP/first"
+          echo "RESUME_FIRST=1" >> "$GITHUB_ENV"
       - name: Extract official-source gaps with DeepSeek and verify with Groq only
+        if: env.RESUME_FIRST == '1' || inputs.live
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -42,7 +58,10 @@ jobs:
           CAPAGRAPH_MAX_EXTRACTIONS: '500'
           CAPAGRAPH_MAX_RUNTIME_SEC: '1200'
           PYTHONUTF8: '1'
-        run: python3 -u scripts/cell_research.py --live --limit 500
+        run: |
+          opts=()
+          if [[ "${RESUME_FIRST:-}" == 1 ]]; then opts+=(--resume "$RUNNER_TEMP/first"); fi
+          python3 -u scripts/cell_research.py --live --limit 500 "${opts[@]}"
       - name: Ensure the published snapshot was untouched
         if: always()
         run: git diff --exit-code -- db/autonomous_verified_facts.json

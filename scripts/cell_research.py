@@ -13,7 +13,7 @@ import capagraph_agent_pipeline as p
 import evidence_publish_guard as guard
 from lib import product_evidence as pe
 from lib.doc_discovery import _tokenize, extract_candidate_links
-from lib.evidence_precision import search_terms, matches_document
+from lib.evidence_precision import search_terms, matches_document, document_nodes
 from lib.llm_router import call_structured_llm, get_router_telemetry
 
 OUT = Path("artifacts/cell-research")
@@ -52,6 +52,7 @@ def make_plan(products, bindings, policies, scope, baseline):
     snapshot = guard.evaluate_snapshot(baseline, scope)
     names = {x["id"]: x["name"]["en"] for x in json.loads(p.ONTOLOGY_FILE.read_text())["nodes"]}
     syn = p.load_capability_synonyms(p.ROOT)
+    extra = json.loads((p.ROOT/"config/cell_search_terms.json").read_text())
     prior = json.loads(p.SOURCE_STATUS_FILE.read_text())["products"]
     docs = defaultdict(list)
     for u, ids in bindings.items():
@@ -64,7 +65,7 @@ def make_plan(products, bindings, policies, scope, baseline):
         product = products[pid]
         label = names[nid]
         name, hint = search_terms(pid, product["name"], {nid: label}, cycle=0)
-        aliases = syn.get(nid, {}).get("aliases", [])
+        aliases = syn.get(nid, {}).get("aliases") or extra.get(nid.split(".")[-1], [])
         terms = sorted(_tokenize(" ".join([hint, label, *aliases])))
         def rank(u):
             k = source_kind(u)
@@ -96,6 +97,16 @@ def router(system, user, *, role="extractor", budget=None, **kwargs):
     if not provider or not provider.startswith("groq_" if role == "critic" else "deepseek_"):
         return None, "unavailable"
     return result, provider
+
+
+def locator(text, quote):
+    """Store a source location, not a copy of the publisher's passage."""
+    offset = pe._find_verbatim_offset(text, [(0,text)], quote)
+    if offset is None:
+        return None
+    pages = re.findall(r"\[PDF page (\d+)\]",text[:offset])
+    return {"characterOffset":offset,"pdfPage":int(pages[-1]) if pages else None,
+            "quoteSha256":hashlib.sha256(quote.encode()).hexdigest()}
 
 
 def reason(counts, provider, nid):
@@ -135,7 +146,6 @@ def discover(cells, products, bindings, policies, budget):
 
 
 def run(cells, products, bindings, policies, limit, budget, history):
-    from functools import partial
     discover(cells, products, bindings, policies, budget)
     by_product = defaultdict(list)
     for key, c in cells.items():
@@ -197,7 +207,7 @@ def run(cells, products, bindings, policies, limit, budget, history):
             matching = []
             for c in active:
                 nid = c["capabilityNodeId"]
-                if u not in c["sources"]:
+                if u not in c["sources"] or not document_nodes(pid, dest, {nid: True}) or not document_nodes(pid, u, {nid: True}):
                     continue
                 hit = set(c["terms"]) & tokens
                 signature = "|".join((pid, nid, x["sha256"], "v1"))
@@ -205,15 +215,26 @@ def run(cells, products, bindings, policies, limit, budget, history):
                     c["attempts"].append(dict(url=u, result="already_checked" if signature in reviewed else "low_relevance"))
                     continue
                 matching.append((-len(hit), nid, signature))
-            for pos in range(0, min(len(matching), 12), 4):
+            for pos in range(0, len(matching), 4):
                 if calls >= limit or budget.remaining() < 15:
                     break
                 group = sorted(matching)[pos:pos+4]
-                nodes = {n: cells[pid,n]["label"] for _, n, _ in group}
+                nodes = {n: cells[pid,n]["label"] + " (search terms only: " +
+                         ", ".join(cells[pid,n].get("aliases",[])[:3]) + ")" for _, n, _ in group}
+                refs = {}
+                def trace(system, user, **kwargs):
+                    result, provider = router(system, user, budget=budget, **kwargs)
+                    if kwargs.get("role") == "critic" and isinstance(result,dict) and isinstance(result.get("approved"),list):
+                        proposals = json.loads(user)["candidates"]
+                        for i in result["approved"]:
+                            if type(i) is int and 0 <= i < len(proposals):
+                                item = proposals[i]
+                                refs[item["nodeId"]] = locator(text,item["quote"])
+                    return result,provider
                 calls += 1
                 try:
                     records, provider, counts, judged = pe.extract_verified_facts(
-                        x, products[pid], nodes, partial(router, budget=budget), p.copyright_similarity_guard)
+                        x, products[pid], nodes, trace, p.copyright_similarity_guard)
                 except p.RuntimeBudgetExpired:
                     break
                 valid, dropped = pe.sanitize_snapshot_for_publication({"facts":records}, products, bindings, policies)
@@ -225,14 +246,16 @@ def run(cells, products, bindings, policies, limit, budget, history):
                         outcome = "quote_or_rule_rejected"
                     if any(r["capabilityNodeId"] == nid for r in dropped):
                         outcome = "snapshot_rejected"
-                    if len(found) == 1 and provider and provider.startswith("deepseek_") and str(counts.get("_criticProvider")).startswith("groq_"):
+                    if len(found) == 1 and refs.get(nid) and provider and provider.startswith("deepseek_") and str(counts.get("_criticProvider")).startswith("groq_"):
+                        c["locator"] = refs.get(nid)
+                        c["reviewRequired"] = ["exact product and edition","license and add-ons","all functional components"]
                         results.append(found[0])
                         outcome = c["status"] = "candidate"
                     elif len(found) > 1:
                         outcome = "ambiguous_claim"
                     c["attempts"].append(dict(url=u, result=outcome, digest=x["sha256"], extractor=provider,
                                               critic=counts.get("_criticProvider"), kind=source_kind(u)))
-                    if provider and outcome not in ("candidate", "ambiguous_claim"):
+                    if provider and outcome in ("no_direct_evidence","critic_rejected","quote_or_rule_rejected"):
                         reviewed.add(sig)
         print("Research", len(fetched), calls, len(results), flush=True)
     for c in cells.values():
@@ -243,8 +266,11 @@ def run(cells, products, bindings, policies, limit, budget, history):
             outcomes = [a["result"] for a in c["attempts"]]
             c["status"] = next((r for r in outcomes if r not in ("low_relevance","already_checked")),
                                outcomes[0] if outcomes else "deferred")
-            if not outcomes and all(fetched.get(u) in BLOCK for u in c["sources"]):
-                c["status"] = "source_blocked"
+            if not outcomes and all(u in fetched for u in c["sources"]):
+                if all(fetched[u] in BLOCK for u in c["sources"]):
+                    c["status"] = "source_blocked"
+                elif all(fetched[u] != "ok" for u in c["sources"]):
+                    c["status"] = "source_unreadable"
         if c["status"] == "source_missing" and c["discoveryQueue"]:
             c["status"] = "binding_review"
     return results, sorted(reviewed), fetched
@@ -254,22 +280,75 @@ def save(name, data):
     (OUT/name).write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n")
 
 
+def resume(cells, previous):
+    """Only reuse decisions when the baseline and the evidence task are unchanged."""
+    summary = json.loads((previous/"summary.json").read_text())
+    if summary["baselineSha256"] != hashlib.sha256(p.VERIFIED_FACTS_FILE.read_bytes()).hexdigest():
+        raise ValueError("Prior research refers to a different baseline")
+    history = set()
+    for old in json.loads((previous/"ledger.json").read_text()):
+        key = old["productId"],old["capabilityNodeId"]
+        if key not in cells:
+            continue
+        c = cells[key]
+        if old["status"] == "candidate":
+            c["status"] = "prior_review_pending"
+        if old.get("aliases") != c["aliases"] or old["label"] != c["label"]:
+            continue
+        for a in old["attempts"]:
+            if a["result"] in ("no_direct_evidence","critic_rejected","quote_or_rule_rejected") and a.get("digest"):
+                history.add("|".join((*key,a["digest"],"v1")))
+    return sorted(history)
+
+
+def research_bindings(products, policies):
+    # Temporary discovery inputs. Never change the publication registry.
+    bindings = pe.binding_index(products,p.ROOT)
+    ses = "https://techdocs.broadcom.com/us/en/symantec-security-software/endpoint-security-and-management/endpoint-security/sescloud/"
+    edr = ses+"Endpoint-Detection-and-Response/"
+    sources = {
+        "broadcom-symantec-endpoint": [edr+path+".html" for path in (
+            "about-endpoint-detection-and-response-edr-v134644400-d38e88760",
+            "EDR-Actions", "About-Incidents", "default-detection-and-response-policy-details-v134153921-d38e87208"
+        )]+[ses+"Using-Adaptive-Protection/adaptive-isolation.html"],
+        "kaspersky-next-edr": ["https://support.kaspersky.com/kedr-optimum/3.1/"+n
+                               for n in ("220583","216935","221149","220373","220372")],
+        "cybereason-edr": ["https://www.cybereason.com/hubfs/dam/collateral/data-sheets/cr-edr-datasheet.pdf"]
+    }
+    for pid,urls in sources.items():
+        if pid not in products:
+            continue
+        vendors = {(p.policy_for_url(u,policies) or {}).get("vendorSlug") for u in products[pid]["sources"]}
+        for url in urls:
+            if allowed(url,policies) and p.policy_for_url(url,policies).get("vendorSlug") in vendors:
+                bindings.setdefault(url,set()).add(pid)
+    return bindings
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--limit", type=int, default=500)
     parser.add_argument("--history", type=Path)
+    parser.add_argument("--resume", type=Path)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     facts = json.loads(p.VERIFIED_FACTS_FILE.read_text())["facts"]
     scope = guard.load_scoped_keys()
     products = pe.read_products(p.ROOT)
     policies = p.load_source_policies()
-    bindings = pe.binding_index(products,p.ROOT)
+    bindings = research_bindings(products,policies)
     cells = make_plan(products,bindings,policies,scope,facts)
     save("plan.json",list(cells.values()))
     rows, history, access = [], json.loads(args.history.read_text()) if args.history else [], {}
+    if args.resume:
+        history = sorted(set(history) | set(resume(cells,args.resume)))
     if args.live:
+        required = {"ENABLE_DEEPSEEK":"1", "DISABLE_PAID_PROVIDERS":"1", "GROQ_MODEL":"openai/gpt-oss-120b,openai/gpt-oss-20b",
+                    "DEEPSEEK_MODEL":"deepseek-flash","CAPAGRAPH_ENABLE_SECOND_OPINION":"0"}
+        os.environ.update(required)
+        for key in ("GEMINI_API_KEY","GEMINI_API_KEY_2","GEMINI_API_KEYS","OPENROUTER_API_KEY","CLOUDFLARE_API_TOKEN","TAVILY_API_KEY"):
+            os.environ.pop(key,None)
         if not all(os.getenv(k) for k in ("DEEPSEEK_API_KEY","GROQ_API_KEY")):
             raise SystemExit("Both providers required")
         rows, history, access = run(cells,products,bindings,policies,args.limit,p.RuntimeBudget.from_environment(),history)
