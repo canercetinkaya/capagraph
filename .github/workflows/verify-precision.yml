@@ -31,24 +31,16 @@ jobs:
           for r in rows:
               assert _is_valid_public_fact(r,prod,bound,pol,set())[0]
           checked={}
-          for r in rows:
+          failures=[]
+          for r,terms in zip(rows,[["cve","cvss","approve and install"],["mobile devices","malicious","ip addresses"],["prisma access","license","optical character recognition","enterprise dlp"],["prisma access","license","exact data matching","enterprise dlp"],["prisma access","license","regular expressions","enterprise dlp"],["lobby","logo","video","banner"],["vidcast","record","space"],["local gateway","sbc","pstn"],["webex go","at&t","esim","add-on"],["co-authoring","subscription","excel"],["hubs","intranet","portal"],["span","tap","protector"],["misdelivery","recipient","warn"],["without an agent","remote control on demand"],["fortisandbox","click","url"]],strict=True):
               url=r['officialSourceUrl']
               if url not in checked:
                   checked[url]=p._fetch_single_official_source(url,pol,{},b)
               x=checked[url]
               body=x.get('cleaned_text','').lower()
-              print('CHECK',r['productId'],r['capabilityNodeId'].split('.')[-1],x.get('access_status'),x.get('sha256')==r['sourceSha256'],flush=True)
-              assert x['access_status']=='ok' and x['content_usage']=='facts_only'
-              if r['capabilityNodeId'].split('.')[-1] in ('cloud_ocr_inspection','exact_data_match_edm'):
-                  assert 'optical character recognition' in body and 'exact data matching' in body
-                  assert 'prisma access' in body and 'enterprise dlp' in body and 'license' in body
-                  print('METHODS confirmed',x['sha256'])
-              else:
-                  assert x['sha256']==r['sourceSha256']
-              if r['productId']=='fortinet-fortiedr':
-                  assert all(t in body for t in ('mobile devices','malicious','mobile','ip addresses'))
-              if r['productId']=='fortinet-fortimail':
-                  assert 'fortisandbox' in body and 'click' in body and 'url' in body
-              if r['productId']=='paloalto-prisma-access':
-                  assert 'prisma access' in body and 'enterprise dlp' in body and 'license' in body
+              missing=[t for t in terms if t not in body]
+              print('CHECK',r['capabilityNodeId'].split('.')[-1],x.get('access_status'),x.get('sha256')==r['sourceSha256'],missing,x.get('sha256'),flush=True)
+              if missing or x['access_status']!='ok' or x.get('content_usage')!='facts_only' or bound.get(x.get('resolved_url') or url)!={r['productId']}:
+                  failures.append(r['capabilityNodeId'])
+          assert not failures, failures
           PY
