@@ -1,0 +1,46 @@
+name: Recheck thirteen official sources
+on:
+  push:
+    branches: [evidence/recheck-13-50259762633]
+    paths: ['.github/workflows/review-gap13.yml']
+permissions:
+  contents: read
+jobs:
+  gap-audit:
+    if: github.event.before == 'f68d01d647d1917bcf4ec328b019779ed76567e7' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f68d01d647d1917bcf4ec328b019779ed76567e7
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - run: npm run check:compliance
+      - name: Verify references and inspect feature terms
+        run: |
+          PYTHONPATH=scripts python3 -u - <<'PY'
+          import capagraph_agent_pipeline as p, time, re, json
+          urls=["https://sc1.checkpoint.com/documents/Harmony_Email_and_Collaboration/CP_Check_Point_Email_Security_Admin_Guide.pdf","https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Endpoint-Admin-Guide/CP_Check_Point_Endpoint_Security_Admin_Guide.pdf","https://docs.fortinet.com/document/fortiedr/7.2.3/administration-guide/559754/iot-device-discovery","https://www.hexnode.com/mobile-device-management/help/configure-macos-software-update-preferences-with-hexnode/","https://www.hornetsecurity.com/en/services/365-total-protection/","https://help.vsa10.kaseya.com/help/Content/2-Administration/configuration/teams-and-users/team-permissions.htm","https://help.vsa10.kaseya.com/help/Content/1-Modules/patch-management/policies-manage-software.htm","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailPolicies/EmailSecurityPolicy/index.html","https://docs.sophos.com/central/customer/help/en-us/ManageYourProducts/EmailSecurity/EmailDashboard/index.html"]
+          terms=[["anti-spam","anti-phishing","anti-virus","compromised accounts","lateral","SPF","DKIM"],["LOLbins","trusted processes","Playblocks","incident correlation","pre-boot","TPM","BIOS"],["IoT device discovery","non-workstation","license"],["declarative","same-day","software update preferences"],["DMARC Manager","AI Recipient Validation","AI Cyber Assistant","add-on"],["Remote Control","consent","1-click"],["driver","firmware","defer"],["S/MIME","TLS","encryption"],["Mailflow","Gateway","API","connector"]]
+          hashes=["38827c3c532aeb4484d36e2d5a115beca8169b958e120ee14d9c1380e0c72db3","6ce4ec496a6b23d18449694bfd54493e1d5b3e84a8e5a2e2a68ca82052d82dd2","32e196f6f68038bc81963c6ea85ae305d73bc1f9d7efbb94b9957eaf7c5f9530","acf5b48453f8f34b7e6f0e580facd7ebd8fe076b0cf2837cf5c256771a8ffab5","70629ce9647e43ad82b915ed2052d36f413278ac06ba89f5df0f2c57c5da898d","863866e7c74c4c5915820f9ab845615cb132b6d70c5575a23bd490751962b0e4","64ff0a0c853f0e7c3f0c6c3ec087a26fb060bfc421de09cf27e2621c0e78e716","ec11ee5b8899799d5776744dd4e8bfee21edadb56e0947f9f393612ef6284c57","5e48f7094ab3ebf28ce9a3a944442ea77cc13711fcc41f834d04745c83d45c6a"]
+          bound=p.binding_index(p.read_products(p.ROOT),p.ROOT)
+          budget=p.RuntimeBudget(time.monotonic()+360)
+          for i,url in enumerate(urls):
+              x=p._fetch_single_official_source(url,p.load_source_policies(),{},budget)
+              print("CHECK",i,x.get("access_status"),x.get("content_usage"),x.get("sha256")==hashes[i],bound.get(url),x.get("resolved_url")==url)
+              if x.get("content_usage")!='facts_only': continue
+              s=x.get("cleaned_text") or ""
+              for t in terms[i]:
+                  hits=list(re.finditer(re.escape(t),s,re.I))
+                  print("TERM",i,t,len(hits),[s[max(0,h.start()-35):h.end()+45] for h in hits[-2:]])
+          PY
