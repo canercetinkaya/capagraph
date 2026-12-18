@@ -14,7 +14,7 @@ env:
   SOURCE: '50333834235'
 jobs:
   verify:
-    if: github.event.before == '464dc872fc72ac0aaa628f47203f3be6f207c720' && github.run_attempt == 1
+    if: github.event.before == '96ae80e36449e34bb894a823722343ccd7249135' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 95
     outputs:
@@ -35,7 +35,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund && pip install --quiet pypdf
       - run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
-      - name: Require successful pinned review and unchanged main
+      - name: Check interrupted source identity and unchanged main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -43,7 +43,7 @@ jobs:
             result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE")
             jq -e '.head_sha == "464dc872fc72ac0aaa628f47203f3be6f207c720" and .run_attempt == 1 and .path == ".github/workflows/review-index.yml"' <<< "$result" >/dev/null
             if [[ $(jq -r .status <<< "$result") == completed ]]; then
-              jq -e '.conclusion == "success"' <<< "$result" >/dev/null
+              jq -e '.conclusion == "failure"' <<< "$result" >/dev/null
               break
             fi
             sleep 45
@@ -51,6 +51,19 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$BASE"
           git diff --exit-code "$BASE" HEAD -- db/ src/ config/vendor_registry.json config/product_scope.json config/curated_datasheets.json
           gh run download "$SOURCE" -n functional-review -D artifacts/review
+          python3 scripts/cell_research.py
+      - name: Finish interrupted votes on matching document digests
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          DISABLE_PAID_PROVIDERS: '1'
+          GROQ_MODEL: openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b
+          CAPAGRAPH_MAX_RUNTIME_SEC: '2400'
+        run: python3 -u scripts/recover_votes.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: completed-review
+          path: artifacts/review/
       - name: Recheck official evidence and require positive net gain
         id: gate
         env:
@@ -60,7 +73,7 @@ jobs:
           DEEPSEEK_MODEL: deepseek-flash
           DEEPSEEK_THINKING_MODE: disabled
           DISABLE_PAID_PROVIDERS: '1'
-          GROQ_MODEL: qwen/qwen3.8-27b,openai/gpt-oss-20b,openai/gpt-oss-120b
+          GROQ_MODEL: openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b
           CAPAGRAPH_ENABLE_SECOND_OPINION: '0'
           CAPAGRAPH_MAX_RUNTIME_SEC: '900'
         run: python3 -u scripts/promote_review.py

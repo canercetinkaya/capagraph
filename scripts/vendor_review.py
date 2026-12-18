@@ -25,6 +25,10 @@ are covered. Do not use aliases as evidence."""
 
 def vote(role,payload,budget):
     response,provider=router(PROMPT,json.dumps(payload,ensure_ascii=False),role=role,budget=budget)
+    return validate_vote(response,provider,payload)
+
+
+def validate_vote(response,provider,payload):
     out=dict(provider=provider,decision="unavailable")
     if not isinstance(response,dict):
         return out

@@ -16,6 +16,8 @@ def agreement(row):
         return False
     if row["status"]!="manual_review" or review.verdict(a,b)!="manual_review":
         return False
+    if any(v.get("reason") in ("adjacent","missing","generic") for v in (a,b)):
+        return False
     checks=a.get("supportedChecks",[])
     if not checks or a["digest"]!=b["digest"] or row["checks"]!=facets(row["node"],row["label"]):
         return False
