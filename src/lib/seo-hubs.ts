@@ -438,9 +438,23 @@ export interface CapabilityHubModel {
   servicePlanCodes: string[];
   keywords: string[];
   faqItems: { question: LocalizedText; answer: LocalizedText }[];
+  pageTitle?: LocalizedText;
+  firstAnswer?: LocalizedText;
+  firstAnswerSource?: string;
   metadataTitle: string;
   metadataDescription: string;
 }
+
+const INTUNE_CORE_PAGE = {
+  pageTitle: { en: "Microsoft Intune Core Capabilities", tr: "Microsoft Intune’un Temel Özellikleri" },
+  firstAnswer: {
+    en: "Intune Plan 1 covers enrollment, configuration, device compliance and app deployment. On supported iOS and Android apps, it can protect work data without enrolling the personal device. Microsoft 365 Business Premium, E3 and E5 include Plan 1. For advanced features, check the exact entitlement in your subscription rather than assuming it comes with Plan 1.",
+    tr: "Intune Plan 1 ile cihazları kaydedebilir, yapılandırabilir, uyumluluğu denetleyebilir ve uygulama dağıtabilirsiniz. Kişisel iOS ve Android cihazları kaydetmeden de desteklenen uygulamalardaki iş verilerini koruyabilirsiniz. Microsoft 365 Business Premium, E3 ve E5, Plan 1’i içerir. İleri özellikler de gerekiyorsa her birinin aboneliğinize dahil olup olmadığını ayrıca kontrol edin.",
+  },
+  firstAnswerSource: "https://learn.microsoft.com/en-us/intune/fundamentals/licensing",
+  metadataTitle: "Microsoft Intune Core Capabilities: Plan 1, MDM & MAM",
+  metadataDescription: "See what Intune Plan 1 covers: device enrollment, compliance, app deployment and BYOD app protection. Check Microsoft 365 Business Premium, E3 and E5.",
+};
 
 export function buildCapabilityHubBySlug(slug: string): CapabilityHubModel | null {
   const capability = CAPABILITIES.find((c) => c.id === slug);
@@ -541,6 +555,7 @@ export function buildCapabilityHubBySlug(slug: string): CapabilityHubModel | nul
     faqItems,
     metadataTitle: `${capability.name.en} — M365 E3 vs E5, Add-ons & ${competitors.length} Alternatives`,
     metadataDescription: `${capability.description.en} Explore ${subFeatures.length} atomic features, official Microsoft Service Plan codes (${servicePlanCodes.slice(0, 4).join(", ")}), and ${competitors.length} enterprise alternatives.`,
+    ...(slug === "core-intune-mdm" ? INTUNE_CORE_PAGE : {}),
   };
 }
 

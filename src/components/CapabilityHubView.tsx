@@ -45,9 +45,19 @@ export default function CapabilityHubView({ model }: Props) {
             {isTr ? "Microsoft 365 Yetenek & Lisans Rehberi" : "Microsoft 365 Capability & Licensing Guide"} ·{" "}
             {model.subFeatures.length} {isTr ? "Atomik Özellik" : "Atomic Features"}
           </div>
-          <h1 style={{ margin: "0.25rem 0 0.45rem" }}>{capability.name[dataLocale]}</h1>
+          <h1 style={{ margin: "0.25rem 0 0.45rem" }}>
+            {model.pageTitle?.[dataLocale] ?? capability.name[dataLocale]}
+          </h1>
           <p className="hero-subtitle" style={{ marginBottom: "0.75rem" }}>
-            {capability.description[dataLocale]}
+            {model.firstAnswer?.[dataLocale] ?? capability.description[dataLocale]}
+            {model.firstAnswerSource && (
+              <>
+                {" "}
+                <a href={model.firstAnswerSource} className="doc-link">
+                  {isTr ? "Microsoft Learn: Intune lisansları" : "Microsoft Learn: Intune licensing"}
+                </a>
+              </>
+            )}
           </p>
           {model.servicePlanCodes.length > 0 && (
             <details className="v9-disclosure" style={{ marginBottom: "0.65rem" }}>
