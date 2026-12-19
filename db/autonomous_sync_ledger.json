@@ -2,19 +2,19 @@
   "orchestratorVersion": "1.3.0",
   "mode": "ZERO_TOUCH_SELF_VALIDATING_AUTONOMOUS",
   "scheduleCron": "37 4, 23 11 * * * (Daily UTC)",
-  "startedAt": "2026-12-18T10:47:18.949155+00:00",
-  "completedAt": "2026-12-18T11:11:40.854706+00:00",
+  "startedAt": "2026-12-19T10:17:11.187585+00:00",
+  "completedAt": "2026-12-19T10:40:22.709406+00:00",
   "autoDeployApproved": true,
   "microsoftCatalog": {
     "totalCsvMappings": 6002,
     "totalOfficialSkus": 620,
     "totalUniqueServicePlans": 796
   },
-  "microsoftRoadmapTracked": 2443,
+  "microsoftRoadmapTracked": 2439,
   "extractorCritic": {
     "activeProvider": "deepseek_deepseek_flash",
-    "totalVerifiedFacts": 1741,
-    "newlyPromotedInLastRun": 184,
+    "totalVerifiedFacts": 1798,
+    "newlyPromotedInLastRun": 157,
     "budgetExhausted": false
   },
   "autoOnboarding": {
@@ -34,18 +34,6 @@
       "completion_tokens": 0,
       "verified_unique_mappings": 0
     },
-    "cloudflare:@cf/baai/bge-m3": {
-      "provider": "cloudflare_workers_ai",
-      "modelFamily": "baai",
-      "success": 77,
-      "http_429": 0,
-      "http_503": 0,
-      "timeout": 0,
-      "other_error": 0,
-      "prompt_tokens": 469797,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
-    },
     "deepseek:deepseek-flash": {
       "provider": "deepseek",
       "modelFamily": "deepseek",
@@ -54,11 +42,23 @@
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 1202354,
-      "completion_tokens": 36909,
-      "verified_unique_mappings": 122
+      "prompt_tokens": 1192280,
+      "completion_tokens": 36831,
+      "verified_unique_mappings": 110
     },
     "groq:openai/gpt-oss-120b": {
+      "provider": "groq",
+      "modelFamily": "openai",
+      "success": 12,
+      "http_429": 2,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 16808,
+      "completion_tokens": 6760,
+      "verified_unique_mappings": 12
+    },
+    "groq:openai/gpt-oss-20b": {
       "provider": "groq",
       "modelFamily": "openai",
       "success": 11,
@@ -66,62 +66,62 @@
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 15008,
-      "completion_tokens": 5959,
-      "verified_unique_mappings": 8
-    },
-    "groq:openai/gpt-oss-20b": {
-      "provider": "groq",
-      "modelFamily": "openai",
-      "success": 0,
-      "http_429": 0,
-      "http_503": 0,
-      "timeout": 0,
-      "other_error": 1,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "verified_unique_mappings": 0
+      "prompt_tokens": 14607,
+      "completion_tokens": 7062,
+      "verified_unique_mappings": 11
     },
     "gemini:gemini-3.1-flash-lite-preview:k1": {
       "provider": "google_gemini",
       "modelFamily": "google",
-      "success": 27,
+      "success": 22,
       "http_429": 0,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 39364,
-      "completion_tokens": 542,
-      "verified_unique_mappings": 62
+      "prompt_tokens": 34689,
+      "completion_tokens": 460,
+      "verified_unique_mappings": 50
     },
     "gemini:gemini-3.1-flash-lite-preview:k2": {
       "provider": "google_gemini",
       "modelFamily": "google",
-      "success": 26,
+      "success": 21,
       "http_429": 0,
       "http_503": 0,
       "timeout": 0,
       "other_error": 0,
-      "prompt_tokens": 32511,
-      "completion_tokens": 496,
-      "verified_unique_mappings": 52
+      "prompt_tokens": 30213,
+      "completion_tokens": 443,
+      "verified_unique_mappings": 38
+    },
+    "cloudflare:@cf/baai/bge-m3": {
+      "provider": "cloudflare_workers_ai",
+      "modelFamily": "baai",
+      "success": 55,
+      "http_429": 0,
+      "http_503": 0,
+      "timeout": 0,
+      "other_error": 0,
+      "prompt_tokens": 336974,
+      "completion_tokens": 0,
+      "verified_unique_mappings": 0
     }
   },
   "steps": [
     {
       "step": "Agent 1 — Microsoft Official SKU CSV & Live Roadmap Sync",
       "status": "passed",
-      "durationSec": 0.59,
+      "durationSec": 0.61,
       "exitCode": 0,
       "logTail": [
         "[OK] Ingested 6002 official mappings -> 620 Microsoft SKUs & 796 unique Service Plans.",
-        "[OK] Ingested 2443 live M365 Roadmap items (saved top 350 latest updates)."
+        "[OK] Ingested 2439 live M365 Roadmap items (saved top 350 latest updates)."
       ]
     },
     {
       "step": "Project Microsoft Service Plan evidence onto atomic features",
       "status": "passed",
-      "durationSec": 0.04,
+      "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
         "Wrote src/data/subfeatures.generated.ts · 223 atomic capabilities · provenance {'csv': 121, 'rule': 27, 'third_party': 38, 'separate_sku': 37}"
@@ -130,19 +130,19 @@
     {
       "step": "Agent 2 & 3 — 35-Vendor SHA-256 Watcher, Extractor & Literal-Quote Critic",
       "status": "passed",
-      "durationSec": 1460.09,
+      "durationSec": 1389.25,
       "exitCode": 0,
       "logTail": [
-        "[llm_router] groq(openai/gpt-oss-20b) HTTP 400:",
         "[llm_router] groq(openai/gpt-oss-120b) HTTP 429:",
-        "[extraction] Saved 1741 verified facts in 470.6s (budget exhausted: False)",
-        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2406, \"discoveredFeatureDocs\": 1297, \"reachableUrlsVerified\": 1613, \"changedDocsDetected\": 270, \"totalAutoVerifiedFacts\": 1741, \"newlyPromotedFacts\": 184, \"quarantinedClaims\": 43, \"activeLlmProvider\": \"deepsee"
+        "[llm_router] groq(openai/gpt-oss-20b) HTTP 429:",
+        "[extraction] Saved 1798 verified facts in 452.8s (budget exhausted: False)",
+        "[OK] Capagraph Multi-Agent Watcher+Extractor+Critic completed: {\"totalCatalogUrlsWatched\": 2062, \"discoveredFeatureDocs\": 1276, \"reachableUrlsVerified\": 1576, \"changedDocsDetected\": 352, \"totalAutoVerifiedFacts\": 1798, \"newlyPromotedFacts\": 157, \"quarantinedClaims\": 54, \"activeLlmProvider\": \"deepsee"
       ]
     },
     {
       "step": "Agent 4 — Demand-Queue Vendor Auto-Onboarding & Verification",
       "status": "passed",
-      "durationSec": 0.55,
+      "durationSec": 0.66,
       "exitCode": 0,
       "logTail": [
         "[OK] Auto-Onboarding Agent completed: 2 dossiers tracked (0 newly verified via deterministic_extractive_fallback)."
@@ -151,16 +151,16 @@
     {
       "step": "Record Daily Ecosystem Time-Series",
       "status": "passed",
-      "durationSec": 0.04,
+      "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
-        "[timeseries] Recorded 2026-12-18 (total days=14, verified_facts=1741, discovered_sources=1297, roadmap_items=2443, watchlist_changes=270)"
+        "[timeseries] Recorded 2026-12-19 (total days=15, verified_facts=1798, discovered_sources=1276, roadmap_items=2439, watchlist_changes=352)"
       ]
     },
     {
       "step": "Gate A — Compliance-as-Code Policy & Copyright Verification",
       "status": "passed",
-      "durationSec": 0.43,
+      "durationSec": 0.63,
       "exitCode": 0,
       "logTail": [
         "✅ COMPLIANCE-AS-CODE GATE PASSED: 132 vendor policies verified, 367 official HTTPS citations validated, 100% product scope & ontology binding verified, legal/AI-Act gates verified, 0 copyright/neutrality violations."
@@ -169,7 +169,7 @@
     {
       "step": "Gate B — 115-Question Ground-Truth Licensing Accuracy Benchmark",
       "status": "passed",
-      "durationSec": 0.04,
+      "durationSec": 0.06,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH BENCHMARK RESULT: 115/115 (100.0%) [Threshold: >= 100.0%] -> PASSED"
@@ -178,7 +178,7 @@
     {
       "step": "Gate C — 25-Scenario Piecewise-TUM MILP Mathematical Optimality Proof",
       "status": "passed",
-      "durationSec": 0.1,
+      "durationSec": 0.16,
       "exitCode": 0,
       "logTail": [
         "✅ CAPAGRAPH MILP SOLVER VERIFIED: 25/25 integer programming instances matched exhaustive global optimum (100.0%)."

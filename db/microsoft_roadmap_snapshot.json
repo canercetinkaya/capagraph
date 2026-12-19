@@ -1,7 +1,131 @@
 {
-  "generatedAt": "2026-12-18T10:47:19.526849+00:00",
-  "totalRoadmapFeaturesTracked": 2443,
+  "generatedAt": "2026-12-19T10:17:11.782786+00:00",
+  "totalRoadmapFeaturesTracked": 2439,
   "items": [
+    {
+      "id": 583626,
+      "title": "SharePoint: Target news notifications to a specific audience",
+      "description": "Authors of news posts in organizational news sites, including home sites, can choose to notify only the intended audience of a news post instead of using SharePoint's automatic notifications. This gives corporate communicators a predictable way to reach the colleagues a post is meant for, and readers no longer need to follow the site to b",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-18",
+      "products": [
+        "SharePoint",
+        "Microsoft Viva"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583626"
+    },
+    {
+      "id": 583361,
+      "title": "Microsoft Edge: Separate Copilot conversations across browser tabs",
+      "description": "Copilot in Edge will support separate conversations across browser tabs, so users can keep multiple conversations open at the same time. When users switch tabs, Edge displays the conversation associated with that tab. Tabs opened from an existing tab or a Copilot conversation retain that conversation, helping users continue the same task.",
+      "status": "In development",
+      "gaDate": "January CY2027",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Edge",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583361"
+    },
+    {
+      "id": 583236,
+      "title": "Microsoft Power Platform governance and administration: Auto-claim Power Apps Premium licenses for Copilot Managed Runtime app launches",
+      "description": "The auto-claim policy for Power Apps Premium will also assign licenses when users launch apps on Copilot Managed Runtime. This change applies only to organizations that have an auto-claim policy for Power Apps Premium turned on in the Microsoft 365 admin center. When it's on: If the user launching the app has no license and is not covered",
+      "status": "In development",
+      "gaDate": "February CY2027",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Power Platform governance and administration"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=583236"
+    },
+    {
+      "id": 519571,
+      "title": "Microsoft 365 admin center: Usage reports – Microsoft 365 Copilot Connectors",
+      "description": "A new usage report will be available in the Microsoft 365 admin center for Copilot Connectors in Microsoft 365 Copilot, designed to give organizations a detailed view of how connectors are being used within Microsoft 365 Copilot. This report provides insights into overall connector activity, and connector powered response patterns over ti",
+      "status": "Launched",
+      "gaDate": "November CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)",
+        "Microsoft 365 admin center"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=519571"
+    },
+    {
+      "id": 561035,
+      "title": "Microsoft Edge: Allow M365 authentication popups in work profiles",
+      "description": "When users are signed in with a work account, some Microsoft 365 sites (for example, microsoft.com, cloud.microsoft, and microsoft365.com) may open authentication pop-up windows to Microsoft sign-in endpoints such as login.microsoftonline.com, login.live.com, or login.microsoft.com. These pop-ups are required to complete sign-in. Microsof",
+      "status": "Cancelled",
+      "gaDate": "November CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Edge"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=561035"
+    },
+    {
+      "id": 569208,
+      "title": "SharePoint: HTML pages",
+      "description": "Create HTML with Copilot in SharePoint or upload your own HTML from another source. Once stored in the pages library, you can render HTML as a page in SharePoint, make additional edits, and share with your audience. HTML gives you new ways to present your content beautifully alongside our existing ASPX pages.",
+      "status": "Launched",
+      "gaDate": "October CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "SharePoint",
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=569208"
+    },
+    {
+      "id": 571400,
+      "title": "Microsoft Copilot (Microsoft 365): Chat: Access to UBB models via the model selector",
+      "description": "Users will be able to access models that require usage-based billing (UBB) from the model selector in Chat. Tenant admins will need to allocate credits so that users can interact with these models. If users consume their allotted credits, they will be able to request credits from their tenant admins.",
+      "status": "Launched",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Copilot (Microsoft 365)"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=571400"
+    },
+    {
+      "id": 576781,
+      "title": "PowerApps: Building modern apps - Modernize model-driven apps with the header and navigation refresh feature",
+      "description": "The header and navigation refresh feature delivers a modern, intuitive, and efficient model app experience across the app shell, form pages, and view pages. This update improves visual clarity, reduces vertical space usage, and aligns with modern Microsoft 365 design patterns. As the feature transitions to general availability (GA), the r",
+      "status": "Launched",
+      "gaDate": "September CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "Power Apps"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=576781"
+    },
+    {
+      "id": 573622,
+      "title": "Dynamics 365 Business Central: Finland - Install Finland localization as an extension to the base app",
+      "description": "The localized version for Finland is available as a set of extensions on the W1 base app. This version includes a data upgrade feature to simplify the transition from the previous localization. This release moves the product closer to full delocalization, so ISVs can reach a wider market. Some features move to the base app or become globa",
+      "status": "In development",
+      "gaDate": "March CY2027",
+      "modified": "2026-12-18",
+      "products": [
+        "Dynamics 365 Business Central"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=573622"
+    },
+    {
+      "id": 579860,
+      "title": "Microsoft Teams: Tenant policy controls who can record and transcribe",
+      "description": "Teams administrators can use meeting policies to control who can start recording and transcription, helping organizations apply consistent meeting settings. Administrators can restrict these permissions to organizers and co-organizers or extend them to presenters. They can also determine whether meeting organizers can modify these setting",
+      "status": "Rolling out",
+      "gaDate": "December CY2026",
+      "modified": "2026-12-18",
+      "products": [
+        "Microsoft Teams"
+      ],
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=579860"
+    },
     {
       "id": 583238,
       "title": "Microsoft Edge: Personalize Microsoft 365 Copilot responses with Edge browsing data",
@@ -4188,131 +4312,6 @@
         "Planner"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582252"
-    },
-    {
-      "id": 582071,
-      "title": "Dynamics 365 Commerce: Advanced product search",
-      "description": "Advanced product search prepares and publishes product data for search in Microsoft Dynamics 365 Commerce. It combines product, variant, channel, and attribute relationships in headquarters to simplify search publishing. Administrators turn on the pipeline for selected legal entities and manage its synchronization and background processin",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Dynamics 365 Supply Chain Management",
-        "Dynamics 365 Commerce"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582071"
-    },
-    {
-      "id": 582069,
-      "title": "Microsoft Copilot (Microsoft 365): Copilot Workspaces - Organize shared workspace content into sections",
-      "description": "In Copilot Workspaces, you can now group files, pages, and other content into named sections such as Planning, Research, and Deliverables. Create and reorder sections, move content between them, and expand or collapse each section as needed. Everyone in the workspace sees the same organization.",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft 365 app",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582069"
-    },
-    {
-      "id": 582068,
-      "title": "Microsoft Copilot (Microsoft 365): Copilot Workspaces - Add an existing Project as a reference",
-      "description": "In Copilot Workspaces, you can now link an existing Project in Copilot from \"Add content\" just like you add files and other references. Copilot in the Workspace can use supported files from the project’s context and outputs to inform chat responses in the workspace, without copying those files.",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft 365 app",
-        "Microsoft Copilot (Microsoft 365)"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582068"
-    },
-    {
-      "id": 582057,
-      "title": "Power Automate: Invoke LLM with expanded model and tool support in desktop flows",
-      "description": "We're expanding the Invoke LLM action in Power Automate for desktop, enabling makers to incorporate AI-powered reasoning, content processing, and tool-based capabilities into their desktop flows. Makers can connect to their preferred AI models, submit natural language prompts, process files, and use model-generated responses in subsequent",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Power Automate"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582057"
-    },
-    {
-      "id": 582054,
-      "title": "Microsoft Clipchamp: Create videos from PowerPoint with Copilot",
-      "description": "We're introducing a new way to transform PowerPoint presentations into engaging, shareable videos using Copilot and Clipchamp. Users can create videos directly from PowerPoint, making it easier to repurpose existing presentations into compelling video content.",
-      "status": "In development",
-      "gaDate": "December CY2026",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft Clipchamp"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=582054"
-    },
-    {
-      "id": 581966,
-      "title": "Dynamics 365 Finance: Financial Close Center",
-      "description": "Run and steer the financial close in Dynamics 365 Finance from one workspace, with a live view of close progress, risk by legal entity, task dependencies and blockers. Turn your existing close checklist into a period plan, choose which tasks are completed manually or by AI agents, and keep finance in control with role-based visibility and",
-      "status": "In development",
-      "gaDate": "April CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Dynamics 365 Finance"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581966"
-    },
-    {
-      "id": 581786,
-      "title": "Microsoft Power Platform governance and administration: Operational health metrics for Power Pages sites in Power Platform Monitor",
-      "description": "What's changing: Power Pages sites now appear in Monitor in the Power Platform admin center. Admins can track site health in the same place they already monitor apps, flows and agents. Each site shows three daily metrics with 30 days of history: Session count Average session duration Page load time (P75) How this affects your organization",
-      "status": "In development",
-      "gaDate": "January CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft Power Platform governance and administration"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581786"
-    },
-    {
-      "id": 581785,
-      "title": "Microsoft Power Platform governance and administration: Low-latency alerts and metrics in Monitor",
-      "description": "What's changing: Monitor can now check alert rules on business-critical resources every hour instead of once a day. When admins create an alert rule, they can set the Data review period to 1 hour for a supported metric on a specific app, flow or agent. You can edit the Data review period on an alert rule once it has been set. The rule is ",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft Power Platform governance and administration",
-        "Microsoft 365 admin center"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581785"
-    },
-    {
-      "id": 581784,
-      "title": "Microsoft Power Platform governance and administration: Export Monitor metrics via API or PAC CLI",
-      "description": "What's changing: Tenant admins can now export Monitor metrics out of the Power Platform admin center or the Microsoft admin center through a new Power Platform API endpoint or the Power Platform CLI (PAC CLI). The export returns daily metric totals for selected resources in OpenTelemetry (OTLP JSON) format. Admins can store the data in a ",
-      "status": "In development",
-      "gaDate": "February CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Microsoft Power Platform governance and administration",
-        "Microsoft 365 admin center"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581784"
-    },
-    {
-      "id": 581781,
-      "title": "Dynamics 365 Commerce: Czech Republic EET 2.0 fiscal integration",
-      "description": "This feature provides an EFSTA/EFR fiscal integration sample for implementation partners and developers connecting Store Commerce transactions to the Czech Republic's EET 2.0 electronic sales reporting model. The sample uses EFSTA's unified integration interfaces to prepare supported retail transaction information and process registration",
-      "status": "In development",
-      "gaDate": "March CY2027",
-      "modified": "2026-12-01",
-      "products": [
-        "Dynamics 365 Commerce"
-      ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/roadmap?featureid=581781"
     }
   ]
 }
